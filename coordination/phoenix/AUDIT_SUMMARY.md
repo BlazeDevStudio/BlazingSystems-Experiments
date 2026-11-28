@@ -1,3 +1,21 @@
+## PHX-MASTER UTC22 — Hardware cleanup child and live integration audit (2026-11-28T22:42Z)
+
+**Result:** new Hardware cleanup-only child #381 identified and pinned separately from combined integration candidate #380. PR #288 remains OPEN/DRAFT/UNMERGED; this activation updates coordination/phoenix only.
+
+- Exact refs: Experiments main `6be5d19b`, development `aad3aade`, active v0.6 `2fbd2475`, Master input `fe0e1240`; COE main `a6513ab4`, #26 `b382d233`.
+- #381 current head `dda2967`, source/test `8ed7b58e`, child of #354@`fc842342`. Poll PASS; Mbed still running; Full validation job fails QA-owned Controller protocol parity while overall matrix remains in progress. Its PR body is stale at `6431b636`.
+- #380 current head `6189b047`; Poll/Mbed PASS; Full parity FAIL after 14/14 target jobs. Keep it the separate combined DRAFT child of #377.
+- #177 remains OPEN; active v0.6 still polls before first coin sample on ESP8266 (354→357) and ESP32 (314→318).
+- COE #26 remains FROZEN: runtime 61/61, tests 19/19 exact; actual 46/15 vs 47/14 summary; voucher map row missing, two stale hashes, four in-scope legal artifacts exact; five workflows CANCELLED. No staging.
+- Cleanup #266 OPEN / 0-of-7. Private Drive registry v11/newer corrections NOT RECOVERED; no Google Drive connector/action. Master suite/validator/CI NOT RUN; no authenticated non-Codex checkout.
+- CORE remained read-only under its separate owner continuation. No competing CORE work or automation change.
+
+**Disposition:** PRODUCTION NO-GO. No subsystem source, COE destination, private registry, signer, secret, device, payment or production state changed.
+
+[UTC22 report](PHX_MASTER_UTC22_20261128_HW381_CLEANUP_CHILD_ROLE_CI_COE26_RECONCILIATION.md)
+
+---
+
 ## PHX-MASTER UTC21 — live audit summary (2026-11-28T21:38Z)
 
 **Result:** current-head governance, HARDWARE CI, P0 source order and COE #26 exact-tree revalidation. PR #288 remains OPEN/DRAFT/UNMERGED; only `coordination/phoenix/` changes are proposed.
