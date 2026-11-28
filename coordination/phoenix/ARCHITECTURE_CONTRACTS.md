@@ -1,3 +1,16 @@
+## PHX-MASTER UTC22 — controller boundary unchanged; Hardware cleanup scope isolated (2026-11-28T22:42Z)
+
+- CORE remains the authenticated versioned controller/configuration and receipt/disposition producer; HARDWARE remains the deny-only consumer/intake-inhibit owner; QA owns semantic fail-closed and controller-parity tests; MASTER owns cross-role contracts only.
+- Hardware #381 splits the host poll-preflight lab into contract/harness/cases modules and updates workflow path selection. The live 10-path PR contains no production sketch, shared controller schema, finance, QA-owned test or COE destination change. It does not establish a new producer/consumer contract.
+- #381 current head `dda296775cecb9c8bb0b41f7629eb3618235dd8c`: Poll PASS; Mbed in progress; Full validation fails at QA-owned Controller protocol parity while the target matrix is still running.
+- #380 current head `6189b0471fa11e3aa96274754531dd2582056107`: Poll/Mbed PASS; Full fails at QA-owned `config_revision` parity. #354 parent also remains deny-only with Native pending-disposition and Full parity failures.
+- No flat/nested guessing, decoy `config_revision`, invented `response_sig`, or positive coin/relay admission. Keep admission DENIED until CORE/HARDWARE/QA agree and verify the canonical envelope.
+- Active v0.6 poll-before-first-sample P0 remains unresolved; source-order inspection is not physical pulse acceptance.
+
+[UTC22 report](PHX_MASTER_UTC22_20261128_HW381_CLEANUP_CHILD_ROLE_CI_COE26_RECONCILIATION.md)
+
+---
+
 ## PHX-MASTER UTC21 — controller boundary and current deny-only evidence (2026-11-28T21:38Z)
 
 - CORE owns the canonical versioned authenticated controller/configuration and receipt/disposition producer. HARDWARE owns the consumer and deny/inhibit behavior. QA owns semantic fail-closed/controller-parity tests. Master owns this cross-role contract only.
