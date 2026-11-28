@@ -58,3 +58,13 @@ Obtain exact-head child CI, then ask PHX-QA to reconcile its two owned assertion
 - Focused exact-head run [#46196133339](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196133339), job `141137631795`: PASS. Module boundary, both board cases, 3500 ms poll-wait simulation and injected deny/control-flow mutations passed.
 - Full run [#46196133295](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196133295), validation job `141137738626`: FAIL at the canonical handover freshness gate; this commit updates PROJECT_HANDOVER, CURRENT_STATE and CHANGE_LEDGER after the source/workflow changes. Re-run Full at the resulting docs head before interpreting integrated target results.
 - The initial split head failure was a missing import, fixed at `b3673eecded5ba5f8145d34b625099895edc8b27`; it remains visible in commit history.
+
+
+## Terminal exact-head CI and preservation audit
+
+- Branch/docs head before this terminal ledger append: `9d5047624b746b27ca267876aaabf0476a6ec604`; implementation source/workflow head: `fae8b11e5061f74794f590ed069634dc698280e2`.
+- Byte-for-byte audit: 14/14 top-level function bodies preserved from parent #354 original monolith.
+- Poll [#46196347911](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196347911), job `141138285858`: PASS; module boundaries, both board guards, polarity 4/4, 3500 ms blocking wait, zero samples/acceptance during wait, injected control-flow/pending-clear mutations rejected.
+- Mbed [#46196347920](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196347920): 3/3 PASS (source contract, ESP32 core 3.3.13 and 4.0.0).
+- Full [#46196347965](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196347965): handover freshness PASS; validation job `141138411768` FAIL at QA-owned `tests/controllers.sh:21` literal `config_revision` requirement; all 14/14 target/platform jobs PASS; downstream update/simulation/signing/publication skipped.
+- Parent #354 Native failure remains QA-owned at `tests/v060_vendo_sequence_contract.py:20`. No QA test edited. Physical hardware acceptance remains NOT TESTED; production NO-GO.

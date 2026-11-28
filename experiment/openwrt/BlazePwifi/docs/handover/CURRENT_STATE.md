@@ -972,3 +972,17 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 ## NEXT EXACT ACTION
 
 Await the post-handover Full run on the new child head. PHX-QA must reconcile the deny-only pending-evidence and controller-parity assertions; PHX-CORE must publish the canonical authenticated register/poll/receipt/disposition contract; PHX-MASTER must decide whether #381 remains a cleanup-only child of #354 and refresh its own role/integration pins. PHX-HARDWARE must not add positive admission or change sketches until that sequencing is explicit. No merge, flash, reset, migration, signing, release tag or deployment.
+
+
+## 2026-11-28 UTC22 terminal status — poll-lab modularization #381
+
+- PR #381 remains OPEN/DRAFT/UNMERGED, cleanup-only child of #354. Docs head `9d5047624b746b27ca267876aaabf0476a6ec604`; source/workflow implementation head `fae8b11e5061f74794f590ed069634dc698280e2`.
+- 14/14 function bodies were independently compared and are byte-for-byte identical to the parent monolith; only module ownership/imports/entrypoint changed.
+- Poll #46196347911 job 141138285858 PASS; Mbed #46196347920 3/3 PASS.
+- Full #46196347965 handover freshness PASS; validation job 141138411768 FAIL at QA-owned tests/controllers.sh:21 literal config_revision assertion. All 14/14 target/platform jobs PASS; update/simulation/signing/publication skipped.
+- This refactor changes no production sketch or controller API. The active v0.6 P0 poll-before-first-sample remains unresolved; CORE/QA contract sequencing is still required. Parent #354 Native pending-clear assertion also remains QA-owned.
+- Physical relay/coin/pulse acceptance, EEPROM/NVS brown-out, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak, protected signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.
+
+## NEXT EXACT ACTION
+
+PHX-QA: replace literal controller/pending-clear assertions with reviewed semantic deny-only vectors. PHX-CORE: publish the authenticated versioned register/poll/receipt/disposition contract and golden vectors. PHX-MASTER: refresh the live #380 pin and decide whether #381 remains a cleanup-only child of #354; preserve #239/#254/#283 and their ancestry. PHX-HARDWARE: make no positive-admission or sketch change until that review/sequence is explicit. No merge, flash, reset, migration, signing, release tag or deployment.

@@ -3627,3 +3627,12 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - Initial focused failure at `bf7c811` identified a missing `_poll_call_matches` import; fixed and covered by the module-contract test. Final exact source/test head focused run #46196133339 job 141137631795 PASS.
 - Full run #46196133295 validation job 141137738626 failed only at the canonical handover freshness gate; this entry and the paired PROJECT_HANDOVER/CURRENT_STATE append are the corrective record. Await a post-handover Full run; do not claim integration PASS.
 - Parent #354 Native assertion failure and controller parity remain QA-owned. Physical hardware acceptance NOT TESTED; production NO-GO.
+
+
+## 2026-11-28 — PHX-HARDWARE poll-lab modularization #381 terminal CI
+
+- Independent content comparison: all 14 top-level function bodies from the original parent #354 poll-preflight lab are byte-for-byte identical in the contract/harness/cases modules. No assertion, C++ fixture or board case was rewritten.
+- Exact-head Poll #46196347911 job 141138285858 PASS: module boundary; both board guards; 4/4 relay/LED polarity; 3500 ms/80 ms pulse wait simulation; zero samples during wait; all pre/post control-flow and pending-clear mutations rejected. SIMULATED_ONLY remains explicit.
+- Exact-head Mbed #46196347920: source-contract + ESP32 core 3.3.13 + 4.0.0 = 3/3 PASS.
+- Exact-head Full #46196347965: handover freshness PASS; validation job 141138411768 FAIL at QA-owned tests/controllers.sh:21 literal config_revision expectation. All 14/14 target/platform jobs PASS; downstream update/simulation/signing/release/publication skipped. Parent #354 Native remains QA-owned FAIL at tests/v060_vendo_sequence_contract.py:20.
+- No firmware sketch/API/finance/migration/signer/witness/COE source change. Physical hardware acceptance NOT TESTED; production NO-GO.
