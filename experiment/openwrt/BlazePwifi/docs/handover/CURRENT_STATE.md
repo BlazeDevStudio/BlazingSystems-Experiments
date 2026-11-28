@@ -959,3 +959,16 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - Native [#45799349143](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45799349143) remains FAIL at QA-owned active-`clearPending` assertion. Full [#45799349134](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45799349134) requires a post-handover exact-head rerun. Mbed TLS matrix [#45799349049](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45799349049) was still pending at this entry.
 - Production sketches and behavior unchanged by this task. GPIO voltage/contact transient, physical coin acceptor, LittleFS power-loss, electrical recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
 - See [narrow handover](2026-11-26-hw-output-enable-active-write-guards-utc10.md).
+
+
+## 2026-11-28 UTC22 — PHX-HARDWARE active v0.6 poll-lab modularization
+
+- Parent #354: OPEN/DRAFT/UNMERGED at `fc842342596786e072630179acfbbc4feeb2ba02`; cleanup child #381 is OPEN/DRAFT/UNMERGED, exact tested source/test head `fae8b11e5061f74794f590ed069634dc698280e2`.
+- Focused exact-head run #46196133339 / job 141137631795: PASS. Module-boundary AST check, source-extracted poll/deny host simulation, both board variants, relay/LED polarity combinations and negative mutations passed.
+- Full run #46196133295 / validation job 141137738626: FAILED at the mandatory handover freshness gate; this commit appends the missing canonical records. No Full integration PASS is claimed.
+- The child changes host-lab organization only; firmware sketches and shared controller/finance APIs remain unchanged. Parent #354 Native and Full integration remain blocked by QA-owned assertions; CORE authenticated poll contract remains pending.
+- Physical GPIO/relay/pulse acceptance, EEPROM/NVS brown-out, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak, protected signer/witness, migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED.
+
+## NEXT EXACT ACTION
+
+Await the post-handover Full run on the new child head. PHX-QA must reconcile the deny-only pending-evidence and controller-parity assertions; PHX-CORE must publish the canonical authenticated register/poll/receipt/disposition contract; PHX-MASTER must decide whether #381 remains a cleanup-only child of #354 and refresh its own role/integration pins. PHX-HARDWARE must not add positive admission or change sketches until that sequencing is explicit. No merge, flash, reset, migration, signing, release tag or deployment.

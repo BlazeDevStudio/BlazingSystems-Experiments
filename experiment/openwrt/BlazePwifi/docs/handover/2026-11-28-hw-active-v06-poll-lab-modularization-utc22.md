@@ -50,3 +50,11 @@ Obtain exact-head child CI, then ask PHX-QA to reconcile its two owned assertion
 - Initial split head `bf7c811abfa1a58c12d1b78f45d3c7c4e049172a`: module-boundary check passed, then the source-extracted lab exposed a real missing import (`_poll_call_matches`) in the new case module. The focused job failed with `NameError`; this was recorded, not called PASS.
 - Fix commit `b3673eecded5ba5f8145d34b625099895edc8b27` imports the missing contract helper. Follow-up `c407a45df697de21b2d561677cca78130d9caeda` strengthens the AST module contract to require all three poll-contract imports.
 - Exact-head focused run on `c407a45df697de21b2d561677cca78130d9caeda`: [#46196013273](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196013273), job `141137256034` — PASS. Logs include `POLL_LAB_MODULE_BOUNDARIES_PASS`, both-board `POLL_INTAKE_GUARD_PASS`, 3500 ms blocking-wait simulation, 4/4 polarity combinations, and the existing negative mutation suite. The first split attempt's missing-import failure is retained in history. Full run [#46196013333](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196013333) was cancelled before terminal target evidence; push-triggered Full [#46196010791](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196010791) remained in progress at this readback.
+
+
+## Final source/test and CI pin at this checkpoint
+
+- Child exact tested source/test head: `fae8b11e5061f74794f590ed069634dc698280e2`.
+- Focused exact-head run [#46196133339](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196133339), job `141137631795`: PASS. Module boundary, both board cases, 3500 ms poll-wait simulation and injected deny/control-flow mutations passed.
+- Full run [#46196133295](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196133295), validation job `141137738626`: FAIL at the canonical handover freshness gate; this commit updates PROJECT_HANDOVER, CURRENT_STATE and CHANGE_LEDGER after the source/workflow changes. Re-run Full at the resulting docs head before interpreting integrated target results.
+- The initial split head failure was a missing import, fixed at `b3673eecded5ba5f8145d34b625099895edc8b27`; it remains visible in commit history.

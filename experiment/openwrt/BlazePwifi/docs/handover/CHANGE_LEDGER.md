@@ -3618,3 +3618,12 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - **Coordination:** PHX-QA owns both assertion reconciliations; PHX-CORE owns authenticated register/poll and receipt/disposition contract; PHX-MASTER must refresh #354 pin from stale `bbb209f55ddcd48f248eb8d700629db8754dc13a` to current branch docs head. Private Drive registry v11 remains unavailable in this runtime.
 - **Next:** request QA/CORE/Master action; retain deny-only behavior; no merge, flash, reset, live money, migration, signer, release tag or deployment.
 
+
+
+## 2026-11-28 — PHX-HARDWARE active v0.6 poll-lab modularization
+
+- Added DRAFT child PR #381 against parent #354 at exact base `fc842342596786e072630179acfbbc4feeb2ba02`; child source/test head `fae8b11e5061f74794f590ed069634dc698280e2`.
+- Split the 776-line poll-preflight host lab into contract, harness and case modules; retained the original CLI path as a thin wrapper; added AST import/function-ownership checks; updated the Hardware workflow path filters. No production firmware/API/QA/finance/COE changes.
+- Initial focused failure at `bf7c811` identified a missing `_poll_call_matches` import; fixed and covered by the module-contract test. Final exact source/test head focused run #46196133339 job 141137631795 PASS.
+- Full run #46196133295 validation job 141137738626 failed only at the canonical handover freshness gate; this entry and the paired PROJECT_HANDOVER/CURRENT_STATE append are the corrective record. Await a post-handover Full run; do not claim integration PASS.
+- Parent #354 Native assertion failure and controller parity remain QA-owned. Physical hardware acceptance NOT TESTED; production NO-GO.
