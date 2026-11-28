@@ -1,3 +1,30 @@
+## PHX-MASTER UTC22 — exact Hardware stacks and COE gate (2026-11-28T22:42Z)
+
+### HARDWARE #380 — combined integration candidate
+- Current PR head `6189b0471fa11e3aa96274754531dd2582056107`, base #377@`95ace1236c2b3e4816515c372edd4853ceeed064`.
+- Latest commit is an append-only ledger evidence update; the tested source/docs checkpoint is recorded as `32b71d32ea28e10bd9dcf89b201ba5cc46f50427`.
+- Poll #46193828734 PASS; Mbed #46193828578 3/3 PASS; Full #46193828625 FAIL at QA-owned Controller protocol parity after 14/14 target/platform jobs PASS.
+- Keep #380 OPEN/DRAFT. Preserve #378/#379 OPEN/unmerged; #376 separate.
+
+### HARDWARE #381 — cleanup-only child of #354
+- Current PR head `dda296775cecb9c8bb0b41f7629eb3618235dd8c`; source/test head `8ed7b58e90393416190960ba5966f9ce47d0c508`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- The 10 changed paths are host-lab Python modules, workflow path filters and append-only handovers; no production sketch, finance, shared schema, QA test or COE destination path.
+- Poll #46198284435 PASS. Mbed #46198284454 remains in progress (source-contract PASS; two target builds running). Full #46198284446 remains in progress overall; validation job failed at QA-owned Controller protocol parity after freshness/static checks passed; target matrix was still running.
+- #381 is not a replacement or competitor for #380. Hardware must refresh its stale PR body (still pins `6431b636`) and report terminal exact-head CI.
+
+### P0 #177
+Active v0.6 still polls before first coin sample: ESP8266 354→357; ESP32 314→318; synchronous timeout 3,500 ms. Source inspection / simulated host CI only; no physical coin, relay or power-cut acceptance.
+
+### COE #26 exact-tree gate
+- Source snapshot `6d4c9b487af4d768c4d7627654d119417fcc6e00`; Experiments main `6be5d19b`; COE main `a6513ab4`; candidate #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- Prior exact-tree audit remains applicable because these refs did not move: runtime 61/61 blob+mode matches; actual 46 identical / 15 derived vs declared 47/14; tests 19/19 identities exact but map 18/19 (voucher row missing); two stale hashes; four in-scope legal artifacts exact.
+- Five candidate workflows remain CANCELLED; destination branch pin stale. **FROZEN / NO STAGING / NO DESTINATION WRITE.**
+
+### Ownership
+CORE produces the authenticated versioned controller contract; HARDWARE consumes deny-only; QA owns semantic fail-closed/controller parity; Master owns integration records only.
+
+---
+
 ## PHX-MASTER UTC21 — current exact-head integration gates (2026-11-28T21:38Z)
 
 ### HARDWARE #380
