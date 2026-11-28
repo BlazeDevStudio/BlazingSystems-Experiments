@@ -3666,3 +3666,18 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - process deviation: no pre-change CURRENT_STATE IN PROGRESS entry preceded source commits; this is disclosed and not backdated.
 - blockers: CORE authenticated controller contract; QA semantic parity/PAY-0745; MASTER #381 stack decision and #380 matrix refresh; private registry v11 unavailable.
 - NEXT ACTION: Master resolves #381 placement; CORE publishes reviewed contract; QA resolves parity; Hardware remains deny-only and DRAFT.
+
+
+## PHX-HW-177-POLL-LAB-EXIT-CODE-003 — 2026-11-28 UTC22 — terminal Full integration result
+
+- updated_utc: 2026-11-28T22:55:13.719Z; scope: Hardware-owned host-lab test reliability on PR #381 branch phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22; source/test head 8ed7b58e90393416190960ba5966f9ce47d0c508; docs head f96da11e6f4ca216354c70148a4e66a3cca206f9.
+- priority/status: P2 / focused Poll CI VERIFIED; Mbed CI VERIFIED 3/3; Full terminal FAIL at QA-owned controller parity. PR #381 remains OPEN/DRAFT/UNMERGED, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- exact Poll: #46198625092 job 141145463748 PASS at final docs head; both boards; expected mutation exits 19/12/11; 3500 ms simulated wait; SIMULATED_ONLY=1.
+- exact Mbed: #46198284454 3/3 PASS at docs head dda296775cecb9c8bb0b41f7629eb3618235dd8c with same source/test head; 3.3.13 clean A/B da74df48d89f0f41af5c7088cd3552bc13f23c16e59f7eeb9dd2130740c61626; 4.0.0 clean A/B 5731fe1a903159148fffd1a88537df3be58171b57319ce4cad06cf01a2585d50.
+- exact Full: #46198625106 at docs head f96da; handover freshness/CI-0701 PASS; validation job 141145519911 FAIL at tests/controllers.sh:21 config_revision; all 14/14 target/platform jobs PASS; update/simulation/signing/publication skipped.
+- active source correction: branch blazepwifi-v0.6.0-audit-foundation ref 2fbd2475e9f54878c316fa7cea2f228386b0e859; issue #177 body now clarifies old 9df0a7e pin was stale. Poll/sample lines ESP8266 354/357; ESP32 314/318.
+- Master #288 current head 9c53f6fe823ed27908c58b8c16ec337d5cf55e4f now registers #381 as cleanup-only child of #354 at prior docs head dda296; Master should refresh pin to final docs head f96da. Live #380 head 6189b0471fa11e3aa96274754531dd2582056107.
+- no production sketch, shared API, QA test, finance, migration, signer, witness, COE destination, device or release change. Physical acceptance, 150 power cuts, 30-device/24-hour soak, electrical pulse/recovery, LittleFS durability and durable accounting/replay remain NOT TESTED / NOT ACCEPTED.
+- process deviation: no pre-change CURRENT_STATE IN PROGRESS entry preceded the source commits; disclosed, not backdated.
+- blockers: CORE authenticated contract; QA semantic parity/PAY-0745; MASTER final #381 docs pin; private Drive registry v11 unavailable.
+- NEXT ACTION: QA resolves parity/PAY-0745; CORE publishes contract; Master refreshes #381 pin. Hardware keeps deny-only and DRAFT.
