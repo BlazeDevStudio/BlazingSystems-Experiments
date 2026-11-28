@@ -238,9 +238,39 @@ int main() {
 }
 """
 
+def _assert_expected_exit_code(
+    run_result: subprocess.CompletedProcess,
+    expect_success: bool,
+    label: str,
+    expected_exit_code: int | None,
+):
+    """Require each negative mutation to fail at its intended assertion."""
+    if expect_success:
+        expected = 0 if expected_exit_code is None else expected_exit_code
+        if expected != 0:
+            raise AssertionError(
+                f"{label}: successful case cannot expect nonzero exit {expected}"
+            )
+    else:
+        if expected_exit_code is None or expected_exit_code <= 0:
+            raise AssertionError(
+                f"{label}: negative mutation must declare its expected nonzero exit code"
+            )
+        expected = expected_exit_code
+
+    if run_result.returncode != expected:
+        raise AssertionError(
+            f"{label}: expected exit code {expected}, got {run_result.returncode}: "
+            f"{run_result.stdout}{run_result.stderr}"
+        )
+    if expected != 0:
+        print(f"{label}: mutation rejected at expected exit {expected}")
+
+
 def compile_blocking_poll_and_run(
     apply_fn: str, deny_fn: str, poll_block: str,
     expect_success: bool, label: str,
+    expected_exit_code: int | None = None,
 ):
     with tempfile.TemporaryDirectory(prefix="phx-blocking-poll-") as temp:
         source = Path(temp) / "blocking_poll.cpp"
@@ -260,22 +290,20 @@ def compile_blocking_poll_and_run(
                 f"{compile_result.stdout}\\n{compile_result.stderr}"
             )
         run_result = subprocess.run([str(binary)], text=True, capture_output=True)
-        if expect_success and run_result.returncode != 0:
-            raise AssertionError(
-                f"{label}: blocking-poll harness failed "
-                f"({run_result.returncode}): {run_result.stdout}{run_result.stderr}"
-            )
-        if not expect_success and run_result.returncode == 0:
-            raise AssertionError(f"{label}: fail-open poll-block mutation survived")
         if run_result.stdout.strip():
             print(run_result.stdout.strip())
         if run_result.stderr.strip():
             print(run_result.stderr.strip())
-        if not expect_success:
-            print(f"{label}: mutation rejected (exit {run_result.returncode})")
+        _assert_expected_exit_code(
+            run_result, expect_success, label, expected_exit_code
+        )
         return run_result
 
-def compile_and_run(apply_fn: str, deny_fn: str, expect_success: bool, label: str):
+
+def compile_and_run(
+    apply_fn: str, deny_fn: str, expect_success: bool, label: str,
+    expected_exit_code: int | None = None,
+):
     with tempfile.TemporaryDirectory(prefix="phx-poll-inhibit-") as temp:
         source = Path(temp) / "poll_inhibit.cpp"
         binary = Path(temp) / "poll_inhibit"
@@ -287,18 +315,15 @@ def compile_and_run(apply_fn: str, deny_fn: str, expect_success: bool, label: st
         )
         if compile_result.returncode != 0:
             raise AssertionError(
-                f"{label}: C++ harness compile failed:\n{compile_result.stdout}\n{compile_result.stderr}"
+                f"{label}: C++ harness compile failed:\\n"
+                f"{compile_result.stdout}\\n{compile_result.stderr}"
             )
         run_result = subprocess.run([str(binary)], text=True, capture_output=True)
-        if expect_success and run_result.returncode != 0:
-            raise AssertionError(
-                f"{label}: safe-state harness failed ({run_result.returncode}): "
-                f"{run_result.stdout}{run_result.stderr}"
-            )
-        if not expect_success and run_result.returncode == 0:
-            raise AssertionError(f"{label}: fail-open mutation was not detected")
         if run_result.stdout.strip():
             print(run_result.stdout.strip())
-        if not expect_success:
-            print(f"{label}: mutation rejected (exit {run_result.returncode})")
+        if run_result.stderr.strip():
+            print(run_result.stderr.strip())
+        _assert_expected_exit_code(
+            run_result, expect_success, label, expected_exit_code
+        )
         return run_result
