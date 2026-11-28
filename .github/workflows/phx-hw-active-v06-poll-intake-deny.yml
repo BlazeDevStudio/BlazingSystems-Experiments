@@ -114,6 +114,8 @@ jobs:
           fetch-depth: 0
       - name: Verify exact checkout
         run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Verify canonical handover freshness before Hardware host tests
+        run: sh experiment/openwrt/BlazePwifi/tests/handover_gate.sh
       - name: Verify historical hardware ledger is preserved byte-for-byte
         env:
           LEDGER_BASE_REF: phoenix/hw-active-v06-poll-intake-deny-20261126-utc05
