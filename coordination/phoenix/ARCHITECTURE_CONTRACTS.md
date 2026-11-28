@@ -1,3 +1,9 @@
+## PHX-MASTER UTC22 correction — latest #381 docs head bc1e28f
+
+#381 current docs head is `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`, source/test remains `8ed7b58e`. New exact-head Poll/Full runs are in progress and Mbed pending. The prior same-source terminal Full run at f96 failed QA-owned Controller protocol parity after 14/14 target builds passed. No producer/consumer contract or production firmware changed; CORE/HARDWARE/QA ownership remains unchanged.
+
+---
+
 ## PHX-MASTER UTC22 — controller boundary unchanged; Hardware cleanup scope isolated (2026-11-28T22:42Z)
 
 - CORE remains the authenticated versioned controller/configuration and receipt/disposition producer; HARDWARE remains the deny-only consumer/intake-inhibit owner; QA owns semantic fail-closed and controller-parity tests; MASTER owns cross-role contracts only.
