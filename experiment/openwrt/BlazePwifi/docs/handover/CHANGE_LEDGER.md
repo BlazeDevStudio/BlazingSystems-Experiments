@@ -3652,3 +3652,17 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - blockers/owners: PHX-CORE owns authenticated register/poll/receipt/disposition; PHX-QA owns config_revision parity and PAY-0745 semantics; PHX-MASTER owns integration matrix and stack decision. Parent #354 Native/Full QA assertions remain separate blockers. Physical coin/relay/electrical acceptance, LittleFS recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
 - process deviation: required pre-change CURRENT_STATE IN PROGRESS entry was not written before the source commits; this is disclosed, not backdated.
 - NEXT ACTION: rerun exact-head Full after the ledger commit; confirm freshness passes and record the remaining QA-owned controller parity result. Keep PR #381 DRAFT/unmerged.
+
+
+## PHX-HW-177-POLL-LAB-EXIT-CODE-002 — 2026-11-28 UTC22 — terminal exact-head revalidation
+
+- updated_utc: 2026-11-28T22:50:02.724Z; scope: PR #381 Hardware-owned host-lab only; branch phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22; docs head before this record dda296775cecb9c8bb0b41f7629eb3618235dd8c; source/test head 8ed7b58e90393416190960ba5966f9ce47d0c508.
+- priority/status: P2 / Poll CI VERIFIED; Mbed CI VERIFIED 3/3 at docs head 32d09be3ebaf59bb8194ace3b43583fabf7cb5d0; Full integration BLOCKED by QA-owned controller parity at docs head dda296775cecb9c8bb0b41f7629eb3618235dd8c.
+- exact Poll: #46198284435 job 141144393760 PASS; both boards; 3500 ms simulated wait; negative mutations require expected exits 19/12/11; SIMULATED_ONLY=1.
+- exact Mbed: #46198098103 jobs 141143971698, 141143971663, 141143971413 PASS 3/3; clean A/B hashes 3.3.13 f84d49a5f084cb4f644a271841f12e8840a8fa5f229fa7ca626aaed0ebde0ad6 and 4.0.0 858e8147cd5867970ad30aab5fc6092721ca20f3f40af31d8cccbfb94384ce74.
+- exact Full: #46198284446 validation job 141144489473 FAIL after handover freshness PASS at QA-owned tests/controllers.sh:21 config_revision. 13/14 target/platform jobs passed at last readback; Android still running; downstream update/simulation/publication skipped.
+- active baseline correction: branch blazepwifi-v0.6.0-audit-foundation ref is 2fbd2475e9f54878c316fa7cea2f228386b0e859; the 9df0a7e pin in issue #177 is stale. Current poll-before-first-sample line pairs are ESP8266 354/357 and ESP32 314/318.
+- no production .ino, API, QA test, finance, migration, signer, witness, COE destination, device or release change. Physical hardware gates remain NOT TESTED.
+- process deviation: no pre-change CURRENT_STATE IN PROGRESS entry preceded source commits; this is disclosed and not backdated.
+- blockers: CORE authenticated controller contract; QA semantic parity/PAY-0745; MASTER #381 stack decision and #380 matrix refresh; private registry v11 unavailable.
+- NEXT ACTION: Master resolves #381 placement; CORE publishes reviewed contract; QA resolves parity; Hardware remains deny-only and DRAFT.
