@@ -1,3 +1,44 @@
+# CURRENT STATE — PHX-HARDWARE UTC22 — exact poll mutation exit-code contract CI verified
+
+
+**Role:** PHX-HARDWARE · **Issue:** [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) · **Cleanup child PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381)  
+**Branch:** phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22 · **Parent:** #354@fc842342596786e072630179acfbbc4feeb2ba02  
+**Source/test head:** 8ed7b58e90393416190960ba5966f9ce47d0c508 · **Current docs head before this sync:** 32d09be3ebaf59bb8194ace3b43583fabf7cb5d0  
+**PR #381:** OPEN / DRAFT / UNMERGED. It is a host-lab cleanup child of #354, not a replacement for Master’s #380 integration candidate.
+
+### Current Hardware-owned change
+
+The split poll-lab harness now asserts the exact expected exit code for each negative mutation instead of accepting any nonzero process exit. The shared helper pins 19 for blocking-poll safety/polarity failures, 12 for independent relay/LED OFF-polarity failures, and 11 for deny-state failures. The AST module contract rejects future negative mutation callsites that omit an explicit positive expected code. A stale comment about the number of polarity combinations was corrected.
+
+Changed paths:
+- experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab_harness.py
+- experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab_cases.py
+- experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab_module_contract.py
+
+Source commits: 82fa2ea3a923192d4b9154c567000ae6575ac1c9, c942d03d018b0365ced15a98045cc9bb9a3cc9c2, 8ed7b58e90393416190960ba5966f9ce47d0c508.
+
+### Exact CI and current gate state
+
+- Poll Intake Deny [#46197920165](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46197920165), job 141143818477: PASS at source/test SHA 8ed7b58e90393416190960ba5966f9ce47d0c508. Logs prove both-board guard PASS, 3500 ms simulated wait, zero samples/acceptance during wait, and negative mutations rejected at exact expected exits 19/12/11. SIMULATED_ONLY=1 remains explicit.
+- Mbed TLS [#46198098103](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198098103): source-contract job passed; ESP32 core 3.3.13 and 4.0.0 builds were still running at this checkpoint.
+- Full [#46198097975](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198097975), validation job 141143934279: FAIL at handover freshness, specifically because CHANGE_LEDGER.md was not yet updated after the source/test commits. This is not a controller-parity result. The prior source-only Full attempt also failed the same gate at PROJECT_HANDOVER.md; the project/current-state docs have now been synchronized, and this ledger append is the remaining gate repair.
+
+### Ownership, safety and release boundary
+
+PHX-MASTER’s current matrix still lists #380 as the canonical combined integration candidate; #381 is a separate cleanup-only child of #354 and has not been added to Master’s matrix. Request Master’s decision; do not change Master-owned coordination files. PHX-CORE owns the authenticated register/poll/receipt/disposition contract; PHX-QA owns controller parity and PAY-0745. The active v0.6 P0 pulse-loss ordering remains unresolved on the source baseline; the #354 deny-only candidate is not hardware acceptance.
+
+No production sketch, shared API, QA test, finance, migration, signer, witness, COE destination, device, relay, coin admission or release path changed. Physical relay/coin/electrical behavior, EEPROM/NVS and LittleFS power-loss, 150 power cuts, 30-device/24-hour soak and electrical pulse/recovery remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+**Process deviation disclosed:** the source commits preceded the required pre-change CURRENT_STATE.md IN PROGRESS entry. This checkpoint records the actual order; no retroactive claim is made that the pre-change step occurred.
+
+**Next exact action:** append the corresponding CHANGE_LEDGER record, then verify a new exact-head Full run passes freshness and reaches the QA-owned controller-parity assertion. Keep #381 DRAFT and unmerged.
+
+**Checkpoint updated:** 2026-11-28T22:45:50.098Z
+
+---
+
+
+
 # CURRENT STATE — 2026-11-27 UTC17 — focused and target builds verified; integrated validation blocked
 
 **Role:** PHX-HARDWARE · **Issue:** [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) · **Draft PR:** [#354](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/354)  
