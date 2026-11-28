@@ -64,6 +64,9 @@ if {"poll_preflight_inhibit_lab_harness", "poll_preflight_inhibit_lab_cases"} & 
     raise SystemExit("contract module must not depend on harness/case orchestration")
 if not {"poll_preflight_inhibit_lab_contract", "poll_preflight_inhibit_lab_harness"} <= cases_imports:
     raise SystemExit("case orchestration must depend on contract and harness modules")
+case_contract_imports = {alias.name for node in ast.walk(cases) if isinstance(node, ast.ImportFrom) and node.module == "poll_preflight_inhibit_lab_contract" for alias in node.names}
+if not {"_coin_post_matches", "_poll_call_matches", "poll_guard_locations"} <= case_contract_imports:
+    raise SystemExit("case orchestration must import every required poll-contract helper")
 if {"subprocess", "tempfile"} & cases_imports:
     raise SystemExit("case orchestration must not own compiler/process implementation")
 if entry_imports != {"poll_preflight_inhibit_lab_cases"} or function_names(entry):
