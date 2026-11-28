@@ -1168,3 +1168,13 @@ No firmware sketch, CORE controller contract, QA assertion, finance, signer, wit
 - Full [#46203106765](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203106765): CI-0701 docs-only sync job `141159557569` **PASS**; validation job `141159606605` **FAIL** at QA-owned `tests/controllers.sh:21` (`grep -q 'config_revision' "$f"`). All **14/14 target/platform jobs PASS**. Update bundle, simulations, signing and publication skipped. This is terminal Full failure, not a Full pass.
 - The validation failure is a shared-contract assertion mismatch, not a target build failure. Hardware did not add a decoy `config_revision` field or change controller APIs.
 - Source/test SHA unchanged. This update records evidence only; no firmware or host-test implementation changed. Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## PHX-HARDWARE UTC23 — terminal exact-docs-head 479970 CI result (2026-11-28T23:58Z)
+
+- Exact docs head tested: `479970a5af1a85259e81f9099399269fa8615b65`; source/test SHA remains `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+- Poll [#46203451387](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203451387), job `141160639822`: **PASS**. Both ESP boards pass; relay/LED polarity 4/4; 3500 ms blocking-wait simulation; mutation guards pass; `POLL_INTAKE_GUARD_SIMULATED_ONLY=1`; physical acceptance markers remain 0.
+- Mbed [#46203451370](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203451370): **3/3 PASS** — source contract `141160640232`, core 3.3.13 `141160640370`, core 4.0.0 `141160640378`.
+- Full [#46203451388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203451388): CI-0701 `141160640381` **PASS**; validation `141160692656` **FAIL** at QA-owned `tests/controllers.sh:21` (`grep -q 'config_revision' "$f"`). All **14/14 target/platform jobs PASS**. Update bundle, simulations, signing and publication skipped. Terminal Full failure; not a release or candidate pass.
+- No firmware or host-test implementation changed after source/test SHA `8ed7b58e`. The failure is QA-owned controller-contract parity, not a target compile failure. No decoy field or shared API change was added.
+- Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.

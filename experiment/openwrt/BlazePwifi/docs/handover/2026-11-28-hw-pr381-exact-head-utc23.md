@@ -44,3 +44,13 @@ The exact docs head `2bee032e6d2952ab25196ac3a4602424d9c643cd` has terminal work
 - Full [#46203106765](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203106765): CI-0701 `141159557569` PASS; validation `141159606605` FAIL at QA-owned `tests/controllers.sh:21` literal `config_revision`; all 14/14 target/platform jobs PASS; update/simulation/signing/publication skipped.
 
 No firmware/test implementation changed after source/test SHA 8ed7b. The Full failure is not a build failure. QA must replace the literal assertion with reviewed source-linked deny-only vectors; CORE must publish the approved authenticated controller contract. Hardware remains deny-only and DRAFT. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## Final exact-docs-head CI readback — 2026-11-28T23:58Z
+
+- Docs head tested: `479970a5af1a85259e81f9099399269fa8615b65`; source/test SHA unchanged: `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+- Poll [#46203451387](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203451387), job `141160639822`: PASS; both boards, expected mutation guards, 3500 ms wait simulation; SIMULATED_ONLY=1.
+- Mbed [#46203451370](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203451370): 3/3 PASS — source contract `141160640232`, core 3.3.13 `141160640370`, core 4.0.0 `141160640378`.
+- Full [#46203451388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203451388): CI-0701 `141160640381` PASS; validation `141160692656` FAIL at QA-owned `tests/controllers.sh:21` literal `config_revision`; all 14/14 target/platform jobs PASS; downstream update/simulation/signing/publication skipped.
+
+The Full result is terminal failure due to the QA-owned contract assertion, not a firmware build failure. No source/test implementation changed after 8ed7b. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.

@@ -3705,3 +3705,13 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - No source/test implementation changed. This is a terminal QA contract mismatch, not a hardware build failure. Hardware did not insert a decoy config_revision field or alter the shared API.
 - Classification: host lab CI VERIFIED; poll wait SIMULATED; physical coin/relay/electrical, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 - Next: QA owns semantic parity; CORE owns the authenticated register/poll/receipt/disposition contract; MASTER owns stack selection and pins. Hardware remains deny-only.
+
+
+## PHX-HW-381-EXACT-HEAD-CI-RECONCILIATION-20261128T23Z — terminal 479970 result (2026-11-28T23:58Z)
+
+- Docs head tested `479970a5af1a85259e81f9099399269fa8615b65`; source/test SHA unchanged `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+- Poll #46203451387 job 141160639822 PASS; Mbed #46203451370 jobs 141160640232, 141160640370, 141160640378 PASS 3/3.
+- Full #46203451388: CI-0701 141160640381 PASS; validation 141160692656 FAIL at QA-owned tests/controllers.sh:21 literal config_revision; all 14/14 target/platform jobs PASS; update/simulation/signing/publication skipped.
+- This is a terminal QA parity failure, not a target build failure. No production sketch or host-test implementation changed. Hardware did not add a decoy config_revision field or alter the shared API.
+- Classification: host-lab source contract CI VERIFIED; poll timing SIMULATED; physical coin/relay/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- Next: PHX-QA owns semantic parity; PHX-CORE owns authenticated register/poll/receipt/disposition; PHX-MASTER owns stack selection and pins. Hardware remains deny-only.
