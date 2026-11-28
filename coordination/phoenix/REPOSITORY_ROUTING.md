@@ -1,3 +1,11 @@
+## PHX-MASTER UTC22 correction — #381 current head bc1e28f
+
+- #381 current API head `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`; source/test head remains `8ed7b58e`; four post-f96 commits are handover-only.
+- Current-head Poll #46199049900 IN PROGRESS; Mbed #46199049888 PENDING; Full #46199049961 IN PROGRESS. Prior same-source terminal result at f96: Poll/Mbed PASS, Full Controller parity FAIL.
+- PR body still pins stale `6431b636`; PHX-HARDWARE owns its refresh. #381 remains separate from #380.
+
+---
+
 ## PHX-MASTER UTC22 — exact refs and role routing (2026-11-28T22:42Z)
 
 - Exact refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master pre-update `fe0e12403b6e68b90276fad481101d47bc18975a`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
