@@ -1,0 +1,45 @@
+# PHX-HARDWARE UTC22 — Active v0.6 poll-lab modularization
+
+**Status:** DRAFT / cleanup-only / no firmware behavior change.
+
+## Provenance and branch boundary
+
+- Parent PR: [#354](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/354), active v0.6 deny-only candidate.
+- Parent exact base HEAD at child creation: `fc842342596786e072630179acfbbc4feeb2ba02`.
+- Parent base branch: `blazepwifi-v0.6.0-audit-foundation` at `2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- Child branch: `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`.
+- This child changes Hardware-owned host-lab organization only. It does not modify either production sketch, shared controller schema, QA-owned assertions, finance, migration, signer, witness, or release behavior.
+
+## Cleanup scope
+
+The 776-line `poll_preflight_inhibit_lab.py` is split into three one-way modules:
+
+1. `poll_preflight_inhibit_lab_contract.py` — pure source extraction and poll/deny control-flow assertions.
+2. `poll_preflight_inhibit_lab_harness.py` — C++ fixture generation, compilation and execution only.
+3. `poll_preflight_inhibit_lab_cases.py` — board cases, negative mutations and orchestration.
+4. `poll_preflight_inhibit_lab.py` remains a stable thin CLI entry point.
+5. `poll_preflight_inhibit_lab_module_contract.py` prevents circular imports, duplicated functions and responsibility drift.
+
+The original host-lab assertions and expected output are preserved. The workflow is updated to watch every new module and run the module-boundary check before the existing source-extracted regression.
+
+## Parent exact-head evidence revalidated before refactor
+
+- Focused Poll Intake Deny: [#45864684458](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45864684458), job `140064347437` — PASS.
+- ESP32 Mbed TLS/core matrix: [#45864684325](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45864684325) — 3/3 PASS.
+- Native Synthetic Journal: [#45864684295](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45864684295), job `140064349112` — FAIL at QA-owned `tests/v060_vendo_sequence_contract.py:20`, which still requires active `clearPending(true/false)` callsites despite deny-only pending preservation.
+- Full BlazePwifi: [#45864684497](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45864684497), validation job `140064596999` — FAIL at QA-owned controller parity; 14/14 target/platform builds PASS, downstream simulation/update/signing/publication skipped.
+
+These parent results are not attributed to the child. Child exact-head CI is pending.
+
+## Acceptance and boundaries
+
+- No firmware/API semantics change; no new positive coin/relay admission.
+- Parent #354 remains OPEN/DRAFT/UNMERGED. #239, #254, #283 and #340 remain separate OPEN/DRAFT candidates.
+- CORE owns the authenticated register/poll/receipt/disposition contract; QA owns the two failing assertions; MASTER owns integration ordering and matrix pins.
+- Physical relay polarity, coin pulse retention, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+**HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.**
+
+## Next exact action
+
+Obtain exact-head child CI, then ask PHX-QA to reconcile its two owned assertions and PHX-CORE to publish the canonical authenticated contract. PHX-MASTER decides whether this cleanup-only child is retained in the #354 stack and refreshes its own role/integration pins. No merge or deployment is requested.
