@@ -104,3 +104,12 @@ No firmware sketch, CORE controller contract, QA assertion, finance, signer, wit
 - Full [#46198284446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198284446), validation job 141144489473: handover freshness PASS; QA-owned tests/controllers.sh:21 config_revision parity FAIL. At last readback 13/14 target/platform jobs passed; Android remained in progress. Update bundle and simulations skipped.
 - Active v0.6 branch ref verified at 2fbd2475e9f54878c316fa7cea2f228386b0e859; issue #177 body’s 9df0a7e pin is stale. Poll-before-first-sample remains ESP8266 354/357 and ESP32 314/318. No production sketch changed.
 - Registry v11 remains inaccessible; no Google Drive connector. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## UTC22 terminal Full result
+
+- Full [#46198625106](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198625106) at docs head f96da is terminal **FAIL**: handover freshness/CI-0701 PASS; validation job 141145519911 fails QA-owned tests/controllers.sh:21 config_revision; 14/14 target/platform jobs PASS; downstream update, simulations, signing and publication skipped.
+- Poll #46198625092 job 141145463748 PASS at docs head f96da; expected exits 19/12/11; SIMULATED_ONLY=1.
+- Mbed #46198284454 3/3 PASS at docs head dda296, same source/test head 8ed7b; exact A/B hashes recorded in PROJECT_HANDOVER and CHANGE_LEDGER.
+- Master PR #288 at 9c53f6fe now registers #381 at prior docs head dda296; final PR docs head is f96da. Master should refresh the matrix pin.
+- No firmware sketch changed; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
