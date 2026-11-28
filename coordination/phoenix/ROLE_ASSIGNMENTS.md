@@ -1,3 +1,29 @@
+## PHX-MASTER UTC22 — live role heads and exact-head CI (2026-11-28T22:42Z)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE owner-only |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API21/23 smoke, native auth/recovery, APK identity PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow; mergeable=false |
+| HARDWARE #354 parent | `fc842342596786e072630179acfbbc4feeb2ba02` | Poll/Mbed PASS; Native `clearPending(true/false)` assertion FAIL; Full controller parity FAIL |
+| HARDWARE #376 | `0f5968b232f411943c4be3a4d4911a0da4f83fff` | Poll/Mbed/Full PASS; no physical acceptance |
+| HARDWARE #377 | `95ace1236c2b3e4816515c372edd4853ceeed064` | Poll/Mbed PASS; Native PAY-0745 FAIL; Full parity FAIL |
+| HARDWARE #378 | `3f67ba41dc3e087f868d3c57f6604e69f7a0e17b` | Poll/Mbed PASS; Full CANCELLED; mergeable=false |
+| HARDWARE #379 | `5ac75dbb53bc36abc161fb276b6e7e80534e9b28` | Poll/Mbed PASS; Full parity FAIL |
+| HARDWARE #380 | `6189b0471fa11e3aa96274754531dd2582056107` | Poll #46193828734 PASS; Mbed #46193828578 3/3 PASS; Full #46193828625 controller parity FAIL |
+| HARDWARE #381 | `dda296775cecb9c8bb0b41f7629eb3618235dd8c` | Source/test `8ed7b58e`; child of #354@fc842342; Poll #46198284435 PASS; Mbed #46198284454 in progress; Full #46198284446 validation parity FAIL / overall in progress |
+| COE RELEASE #35 | `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3` | Case-collision PASS; sandbox + Hardware/Shared FAIL |
+| COE CORE #45 | `9d76a134c1f6512aa40c20ec4d247306a71a8cce` | Overlay/Shell + case-collision PASS; durable authority blocked |
+| COE INTERCON #49 | `aeb8ff11b2f5db9a5f86280ab62ab988245f3919` | Stage 5.1 + case-collision PASS; Hardware/Shared FAIL |
+
+#381 is a separate Hardware-owned host-lab cleanup child of #354, not a replacement for #380. Its PR body still pins old docs head `6431b636`; current API head is `dda2967`. Request Hardware to refresh its own PR body/handover. CORE remains owner-only under the separate CORE continuation; Master made no CORE source changes.
+
+---
+
 ## PHX-MASTER UTC21 — live role heads and exact-head CI (2026-11-28T21:38Z)
 
 | Role / PR | Exact head | Exact-head evidence |
