@@ -1,3 +1,16 @@
+## PHX-MASTER UTC21 — controller boundary and current deny-only evidence (2026-11-28T21:38Z)
+
+- CORE owns the canonical versioned authenticated controller/configuration and receipt/disposition producer. HARDWARE owns the consumer and deny/inhibit behavior. QA owns semantic fail-closed/controller-parity tests. Master owns this cross-role contract only.
+- HARDWARE #380 current head `7afe00f78a3c62b98460e996e71be3d90828c5aa` has source/test commit `b355d92b392c81b539e3f4e80b7839b186ef74ab`. Its host-lab guard rejects 11 alternate GPIO output APIs and direct output-register writes; Poll reports 54/54 mutation rejections SIMULATED_ONLY. No production sketch change or physical acceptance is implied.
+- Exact-head Poll #46188411345 and Mbed #46188411372 pass; Full #46188411414 fails QA-owned Controller protocol parity at `tests/controllers.sh:21` requiring `config_revision`, after 14/14 target/platform jobs pass. Native Synthetic Journal NOT RUN by path filter.
+- No flat/nested guessing, decoy `config_revision`, invented `response_sig`, or positive coin/relay admission. Keep admission DENIED until CORE/HARDWARE/QA agree and verify the canonical envelope.
+- Active v0.6@2fbd2475 still performs synchronous poll before first coin sample: ESP8266 354→357; ESP32 314→318. Source inspection only; P0 #177 remains OPEN and its body pin is stale.
+- Financial promotion still requires protected signing/anti-rollback witness, crash-atomic durable state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized gates.
+
+[UTC21 report](PHX_MASTER_UTC21_20261128_GOVERNANCE_HW380_COE26_REAUDIT.md)
+
+---
+
 ## PHX-MASTER UTC20 — P0 poll order and controller producer/consumer boundary (2026-11-28T20:34Z)
 
 - Active v0.6@2fbd2475: ESP8266 timeout line 263, synchronous poll line 354, first coin sample line 357; ESP32 timeout line 230, poll line 314, first coin sample line 318. Source order confirms poll-before-first-sample; no physical pulse/relay test is claimed. P0 #177 remains OPEN.

@@ -1,3 +1,24 @@
+## PHX-MASTER UTC21 — current exact-head integration gates (2026-11-28T21:38Z)
+
+### HARDWARE #380
+- Current PR head `7afe00f78a3c62b98460e996e71be3d90828c5aa`, source/test `b355d92b392c81b539e3f4e80b7839b186ef74ab`, base #377@`95ace1236c2b3e4816515c372edd4853ceeed064`.
+- Compare from prior Master pin `52977603` is 5 commits / 6 paths: two Hardware-owned host-lab Python files plus four append-only handovers.
+- Poll #46188411345 PASS (54/54 GPIO writer mutations rejected; SIMULATED_ONLY); Mbed #46188411372 3/3 PASS; Full #46188411414 FAIL at QA-owned Controller protocol parity (`tests/controllers.sh:21`, `config_revision`) after 14/14 target/platform jobs PASS; Native NOT RUN by path filter.
+- Keep #380 OPEN/DRAFT; preserve #378/#379 OPEN/unmerged and #376 separate. No hardware acceptance or merge approval.
+
+### COE #26 exact-tree migration gate
+- Source snapshot `6d4c9b487af4d768c4d7627654d119417fcc6e00`: 2,391 entries; current Experiments main: 2,341; candidate #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`: 286. All trees complete/non-truncated.
+- Runtime 61/61 source/destination blob+mode identities exact; actual 46 byte-identical / 15 derived vs summary 47/14; current-main drift 33 unchanged / 20 changed / 8 absent.
+- Tests 4 original + 15 derived = 19/19 exact; map misses `tests/voucher_txn_journal.sh`; stale `run_focus.sh` and `member_txn_journal.sh` hashes.
+- Four in-scope legal artifacts exact. Destination branch pin stale. Five candidate workflows CANCELLED. No staging/write.
+
+### Governance and ownership
+- Experiments main/development/Master and COE main report `protected=false`, no required checks; both ruleset lists are empty. Repository administrator must establish and verify protections.
+- CORE produces the authenticated versioned controller contract; HARDWARE consumes only after contract review; QA owns semantic fail-closed parity. Master owns this matrix only.
+- COE #26 remains FROZEN. See [UTC21 report](PHX_MASTER_UTC21_20261128_GOVERNANCE_HW380_COE26_REAUDIT.md).
+
+---
+
 ## PHX-MASTER UTC20 — HARDWARE #380 and COE #26 integration gate (2026-11-28T20:34Z)
 
 ### HARDWARE #380

@@ -1,3 +1,20 @@
+## PHX-MASTER UTC21 — live audit summary (2026-11-28T21:38Z)
+
+**Result:** current-head governance, HARDWARE CI, P0 source order and COE #26 exact-tree revalidation. PR #288 remains OPEN/DRAFT/UNMERGED; only `coordination/phoenix/` changes are proposed.
+
+- Exact refs: Experiments main `6be5d19b`, development `aad3aade`, active v0.6 `2fbd2475`, Master input `0d8a48b9`; COE main `a6513ab4`, #26 `b382d233`.
+- Branch protection confirmed disabled for Experiments main/development/Master and COE main; no required checks or rulesets. Admin action required.
+- #380 current head `7afe00f7`, source/test `b355d92b`; Poll/Mbed PASS, Full Controller parity FAIL after 14/14 target jobs PASS; Native NOT RUN. This head includes two source/test Python files, not docs-only.
+- Active v0.6 still polls before first coin sample on ESP8266 (354→357) and ESP32 (314→318); P0 #177 OPEN and issue-body pin stale.
+- COE #26 remains FROZEN: runtime 61/61 exact; actual 46/15 vs 47/14 summary; tests 19/19 exact but map omits voucher row and has two stale hashes; 4/4 in-scope legal artifacts exact; five workflows CANCELLED. No staging.
+- Cleanup #266 OPEN / 0-of-7. Private Drive registry v11/newer corrections NOT RECOVERED; no Drive connector. Master suite and Master CI NOT RUN; no authenticated non-Codex checkout.
+
+**Disposition:** PRODUCTION NO-GO. No subsystem source, COE destination, private registry, signer, secret, device, payment or production state changed.
+
+[UTC21 report](PHX_MASTER_UTC21_20261128_GOVERNANCE_HW380_COE26_REAUDIT.md)
+
+---
+
 ## PHX-MASTER UTC20 — live audit summary (2026-11-28T20:34Z)
 
 **Result:** coordination-only exact-head, CI and migration-provenance revalidation. PR #288 remains OPEN/DRAFT/UNMERGED; this activation changes coordination/phoenix only.

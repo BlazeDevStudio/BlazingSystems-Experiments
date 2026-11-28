@@ -1,3 +1,27 @@
+## PHX-MASTER UTC21 — live role heads and exact-head CI (2026-11-28T21:38Z)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE owner-only |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API21/23 smoke, native auth/recovery, APK identity PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow; mergeable=false |
+| HARDWARE #376 | `0f5968b232f411943c4be3a4d4911a0da4f83fff` | Poll/Mbed/Full PASS |
+| HARDWARE #377 | `95ace1236c2b3e4816515c372edd4853ceeed064` | Poll/Mbed PASS; Native PAY-0745 FAIL; Full parity FAIL |
+| HARDWARE #378 | `3f67ba41dc3e087f868d3c57f6604e69f7a0e17b` | Poll/Mbed PASS; Full CANCELLED; mergeable=false |
+| HARDWARE #379 | `5ac75dbb53bc36abc161fb276b6e7e80534e9b28` | Poll/Mbed PASS; Full parity FAIL |
+| HARDWARE #380 | `7afe00f78a3c62b98460e996e71be3d90828c5aa` | Source/test `b355d92b`; Poll #46188411345 PASS (54/54 simulated mutations); Mbed #46188411372 3/3 PASS; Full #46188411414 FAIL; Native NOT RUN |
+| COE RELEASE #35 | `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3` | Case-collision PASS; sandbox + Hardware/Shared FAIL |
+| COE CORE #45 | `9d76a134c1f6512aa40c20ec4d247306a71a8cce` | Overlay/Shell + case-collision PASS; durable authority blocked |
+| COE INTERCON #49 | `aeb8ff11b2f5db9a5f86280ab62ab988245f3919` | Stage 5.1 + case-collision PASS; Hardware/Shared FAIL |
+
+CORE remains owner-only and read-only to PHX-MASTER. The visible separate enabled production-development automation is PHX-HARDWARE; Master did not start or modify CORE work. #380 remains DRAFT; preserve #378/#379 history and #376 separate.
+
+---
+
 ## PHX-MASTER UTC20 — live role heads and exact-head CI (2026-11-28T20:34Z)
 
 | Role / PR | Exact head | Exact-head evidence |

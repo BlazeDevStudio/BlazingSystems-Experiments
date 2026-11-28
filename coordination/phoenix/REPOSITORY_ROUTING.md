@@ -1,3 +1,17 @@
+## PHX-MASTER UTC21 — refs, ownership, governance and private registry access (2026-11-28T21:38Z)
+
+- Exact refs: Experiments main `6be5d19b`; development `aad3aade`; active v0.6 `2fbd2475`; Master input `0d8a48b9`; COE main `a6513ab4`; COE #26 `b382d233`.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER source `coordination/phoenix/`, target null. No route or owner changed.
+- Experiments root `AGENTS.md` read at blob `d8777e3b58efc41caa5aa3c969c932aee9103d5f`; COE main tree has no `AGENTS.md`.
+- Experiments main/development/Master and COE main all report `protected=false`, no required checks; ruleset lists are empty. Admin verification/protection is a P0 governance action.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections NOT RECOVERED. Library contains a later checkpoint referencing v11, not the registry; no Google Drive connector/action is exposed. No older registry substitute or private IDs/data were published.
+- Cleanup #266 remains OPEN / 0-of-7; P0 #177 OPEN; COE #26 FROZEN. CORE remains read-only to Master. Visible active production-development automation is PHX-HARDWARE; no parallel CORE worker was started or modified.
+- No route, subsystem source, COE destination, Drive artifact or protection setting was changed.
+
+[UTC21 report](PHX_MASTER_UTC21_20261128_GOVERNANCE_HW380_COE26_REAUDIT.md)
+
+---
+
 ## PHX-MASTER UTC20 — refs, route authority and private-registry access (2026-11-28T20:34Z)
 
 - Exact refs: Experiments main 6be5d19b; development aad3aade; active v0.6 2fbd2475; Master input a4630ce9; COE main a6513ab4; COE PR #26 b382d233.

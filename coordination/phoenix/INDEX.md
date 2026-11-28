@@ -1,3 +1,14 @@
+## PHX-MASTER UTC21 — 2026-11-28T21:38Z
+
+- [UTC21 governance, current #380 exact-head CI and COE #26 re-audit](PHX_MASTER_UTC21_20261128_GOVERNANCE_HW380_COE26_REAUDIT.md).
+- Live refs: Experiments main `6be5d19b`, development `aad3aade`, active v0.6 `2fbd2475`, Master input `0d8a48b9`; COE main `a6513ab4`, #26 `b382d233`.
+- #380 current head `7afe00f7`, source/test `b355d92b`; exact-head Poll/Mbed PASS, Full Controller parity FAIL, Native NOT RUN. Its 5-commit/6-path delta includes two source/test Python files and four handover files; it is not docs-only.
+- Branch protection is confirmed disabled for Experiments main/development/Master and COE main; both ruleset lists are empty.
+- COE #26 remains FROZEN: runtime 61/61, tests 19/19 exact; actual runtime 46/15 vs summary 47/14; voucher map row missing, two stale hashes, 4/4 in-scope legal artifacts exact, five workflows CANCELLED. No staging.
+- Private Drive v11/newer corrections NOT RECOVERED; cleanup #266 0/7; P0 #177 OPEN; Master tests NOT RUN; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC20 — 2026-11-28T20:34Z
 
 - [UTC20 exact-head, migration-map and governance report](PHX_MASTER_UTC20_20261128_HW380_COE26_SOURCE_TESTMAP_ROLE_CI_REVALIDATION.md).
