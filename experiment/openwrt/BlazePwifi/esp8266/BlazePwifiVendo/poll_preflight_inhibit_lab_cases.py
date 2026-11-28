@@ -88,6 +88,7 @@ def verify_board(name: str, path: Path):
     compile_blocking_poll_and_run(
         apply_fn, deny_fn, mutated_poll_block, False,
         f"{name} missing pre-poll deny during blocking wait",
+        expected_exit_code=19,
     )
 
     # Failure injection: the relay OFF branch must use relay polarity even
@@ -102,11 +103,12 @@ def verify_board(name: str, path: Path):
     compile_blocking_poll_and_run(
         mutated_apply, deny_fn, poll_block, False,
         f"{name} relay OFF borrows LED polarity during blocking wait",
+        expected_exit_code=19,
     )
 
-    # Failure injection: the relay OFF path must use relay polarity, not LED polarity.
-    # The existing two-case harness gives both outputs the same polarity, so this
-    # mutation currently survives; the RED run proves that blind spot.
+    # Repeat the relay-polarity mutation against the startup/safe-state harness.
+    # The blocking harness above checks the same defect during the 3500 ms poll;
+    # this simpler case pins the pre-poll OFF-state failure independently.
     mutated_relay_polarity = apply_fn.replace(
         "writeLogical(runRelayPin,false,runRelayActiveHigh)",
         "writeLogical(runRelayPin,false,runLedActiveHigh)",
@@ -117,6 +119,7 @@ def verify_board(name: str, path: Path):
     compile_and_run(
         mutated_relay_polarity, deny_fn, False,
         f"{name} relay OFF incorrectly borrows LED polarity",
+        expected_exit_code=12,
     )
 
     # The status LED is independent too; its OFF write must not borrow relay polarity.
@@ -130,6 +133,7 @@ def verify_board(name: str, path: Path):
     compile_and_run(
         mutated_led_polarity, deny_fn, False,
         f"{name} LED OFF incorrectly borrows relay polarity",
+        expected_exit_code=12,
     )
 
     # Failure injection: remove all four actuation-deny assignments. The
@@ -138,7 +142,10 @@ def verify_board(name: str, path: Path):
     for token in ("controllerEnabled=false;", "coinEnabled=false;",
                   "relayEnabled=false;", "insertMode=false;"):
         mutated_deny = remove_first_code_token(mutated_deny, token)
-    compile_and_run(apply_fn, mutated_deny, False, f"{name} deny-state mutation")
+    compile_and_run(
+        apply_fn, mutated_deny, False, f"{name} deny-state mutation",
+        expected_exit_code=11,
+    )
 
     # Failure injection: remove the pre-poll guard while retaining the
     # post-poll guard. The source-order assertion must reject this regression.
