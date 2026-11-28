@@ -2322,3 +2322,39 @@ Physical relay/acceptor polarity, EEPROM/NVS brown-out, LittleFS recovery, 150 p
 Protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff: NOT ACCEPTED.
 
 **HARDWARE ACCEPTED = NO. PRODUCTION READY = NO-GO.**
+
+
+## PHX-HARDWARE UTC21 — GPIO writer-authority contract module split
+
+**Updated:** 2026-11-28T21:50Z  
+**Task:** PHX-HW-177-GPIO-CONTRACT-MODULE-SPLIT-20261128T21Z  
+**PR:** [#380](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/380), OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-gpio-writer-reconcile-20261128-utc17`  
+**Base/source checkpoint:** `6ba00822fe91b93861a886443cbd993090260c06`  
+**Source/test commit:** `6ba00822fe91b93861a886443cbd993090260c06`
+
+### Cleanup performed
+
+- Extracted the GPIO output-authority contract from the 459-line mixed poll/register/storage contract into `gpio_write_authority_lab_contract.py` (126 lines).
+- Kept `gpio_write_authority_locations` available through the existing contract module as a compatibility re-export; existing case callers remain unchanged.
+- The poll contract module is now 349 lines and retains poll, register and startup-storage responsibilities.
+- Added the new module to both Poll workflow path filters and the current Hardware branch push filter.
+- Added the canonical handover freshness gate to the Hardware Poll workflow so source/test runs fail early when handover records lag.
+
+No ESP8266/ESP32 sketch, controller API, finance, signer, witness, QA-owned assertion, or COE destination file changed. No runtime behavior or admission state was changed.
+
+### Exact CI evidence at source/test commit
+
+- Poll Intake Deny [run #46193394622](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46193394622), job `141129075823`: **PASS**. Both board source guards passed; 54/54 GPIO API/register failure mutations were rejected; simulated-only marker remained set.
+- Full BlazePwifi [run #46193394619](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46193394619), validation job `141129177161`: **FAIL before product assertions** because `PROJECT_HANDOVER.md` had not yet been refreshed after the source/workflow commit. Target builds were still running at this checkpoint; do not treat this as a controller-parity result.
+- ESP32 Mbed TLS run #46193394635: pending at this checkpoint.
+
+The next documentation update is intended to bring the canonical handover gate current; the subsequent Poll run will verify that gate at the refreshed branch head. This does not retroactively change the Full run result above.
+
+### Release status
+
+Source-contract refactor: CI VERIFIED / SIMULATED only.  
+Physical GPIO/relay/coin behavior: NOT TESTED.  
+HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+**Next exact action:** finish the append-only canonical handover sync, verify the new Poll handover gate at the refreshed head, and preserve the existing Full/CORE/QA blockers.
