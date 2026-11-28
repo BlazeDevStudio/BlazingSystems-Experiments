@@ -4306,3 +4306,16 @@ Extracted the GPIO writer-authority API/register bypass checks into `gpio_write_
 Poll run #46193394622 job 141129075823 PASS: 54/54 GPIO API/register mutations rejected across ESP8266/ESP32; both board guards PASS; simulated-only. Full run #46193394619 validation job 141129177161 failed at the pre-existing handover freshness gate before product assertions; target jobs were still running at the first read. Mbed run #46193394635 was pending at the first read. The complete historical ledger is restored byte-for-byte from its prior blob before this entry; the append-only Poll guard will verify the prefix.
 
 No production sketch/API/finance/signer/witness/QA/COE source changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## 2026-11-28T21:56Z — PHX-HARDWARE final exact-head correction
+
+The canonical handover freshness gate is now **PASS** at tested commit `32b71d32ea28e10bd9dcf89b201ba5cc46f50427`; the append-only ledger guard also passes with `base_bytes=1132798` and `appended_bytes=95305`. The earlier Full run #46193394619 failed before product assertions because the handover had not yet been refreshed; that is historical and superseded by the final run below.
+
+- Poll Intake Deny [run #46193828734](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46193828734), job `141130420054`: **SUCCESS**; exact checkout verified as `32b71d32ea28e10bd9dcf89b201ba5cc46f50427`; handover freshness PASS; append-only ledger PASS; 54 GPIO API/register mutations rejected; ESP8266 and ESP32 poll guards PASS; simulated-only marker retained.
+- ESP32 Mbed TLS [run #46193828578](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46193828578): **3/3 PASS** at the same exact SHA — source-contract job `141130570968`, core 3.3.13 job `141130570746`, core 4.0.0 job `141130570564`.
+- Full BlazePwifi [run #46193828625](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46193828625): **overall FAILURE** at QA-owned `tests/controllers.sh:21`, which requires literal `config_revision` in both sketches. The handover gate passed; validation reached the controller assertion. All 14 target/platform jobs passed (ESP32, ESP8266, Android and 11 OpenWrt target jobs). This is not a GPIO-module failure and is not permission to add a decoy field or change QA's test.
+
+The prior #380 Full run #46187906187 had the same controller-parity failure. CORE owns the authenticated response contract; QA owns semantic parity/PAY-0745 tests; MASTER owns stack/matrix updates. Active v0.6 poll-before-first-sample P0 remains unresolved and blocked on the reviewed shared contract.
+
+Status: source-contract cleanup **CI VERIFIED / SIMULATED**; physical GPIO/relay/coin acceptance **NOT TESTED**; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
