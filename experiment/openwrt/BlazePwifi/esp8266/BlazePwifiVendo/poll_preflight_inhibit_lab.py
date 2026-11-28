@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stable CLI entry point for the modular poll-intake host lab."""
+"""Stable CLI entry point; contract, harness and board cases live in separate modules."""
 from poll_preflight_inhibit_lab_cases import main
 
 
