@@ -1,3 +1,49 @@
+# CURRENT STATE — PHX-HARDWARE UTC22 — poll mutation exact-exit guard CI VERIFIED; Full parity blocked
+
+
+**Role:** PHX-HARDWARE · **Issue:** [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) · **Cleanup child:** [PR #381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381)  
+**Branch:** phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22 · **Parent:** #354@fc842342596786e072630179acfbbc4feeb2ba02  
+**Source/test head:** 8ed7b58e90393416190960ba5966f9ce47d0c508 · **Docs head before this status sync:** dda296775cecb9c8bb0b41f7629eb3618235dd8c  
+**PR #381:** OPEN / DRAFT / UNMERGED. This is a host-lab cleanup child of #354, not a replacement for Master’s #380 integration candidate.
+
+### Hardware-owned change
+
+The poll-lab C++ harness now requires exact expected exit codes for negative mutations instead of accepting any nonzero process exit. Blocking-poll safety and relay/LED polarity failures pin exit 19; startup output-polarity failures pin 12; deny-state mutation pins 11. The AST module contract rejects negative mutation callsites without an explicit positive expected code. A stale comment about a two-combination harness was corrected; the actual fixture covers all four independent relay/LED polarity combinations.
+
+Changed files:
+- experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab_harness.py
+- experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab_cases.py
+- experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab_module_contract.py
+
+Source commits: 82fa2ea3a923192d4b9154c567000ae6575ac1c9, c942d03d018b0365ced15a98045cc9bb9a3cc9c2, 8ed7b58e90393416190960ba5966f9ce47d0c508.
+
+### Exact CI evidence
+
+- Poll Intake Deny [#46198284435](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198284435), job 141144393760: **PASS** at docs head dda296775cecb9c8bb0b41f7629eb3618235dd8c. Logs show both-board guard PASS, 3500 ms simulated poll wait, zero samples/acceptance during the wait, and every negative mutation rejected at its expected exit 19/12/11. SIMULATED_ONLY=1 remains explicit.
+- Mbed TLS [#46198098103](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198098103): **3/3 PASS** at docs head 32d09be3ebaf59bb8194ace3b43583fabf7cb5d0 (same source/test head 8ed7b). Source-contract, ESP32 core 3.3.13 and 4.0.0 passed. Clean A/B binary SHA256: core 3.3.13 f84d49a5f084cb4f644a271841f12e8840a8fa5f229fa7ca626aaed0ebde0ad6; core 4.0.0 858e8147cd5867970ad30aab5fc6092721ca20f3f40af31d8cccbfb94384ce74.
+- Full [#46198284446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198284446), validation job 141144489473: **FAIL** at QA-owned experiment/openwrt/BlazePwifi/tests/controllers.sh:21, which requires literal config_revision in both deny-only sketches. The mandatory handover freshness gate passed. At last readback, 13/14 target/platform jobs had passed and Android was still in progress; update bundle and v0.4 simulations were skipped because validation failed. This is a controller-contract parity blocker, not a poll-lab failure.
+- A second Mbed run [#46198284454](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198284454) on docs head dda296775cecb9c8bb0b41f7629eb3618235dd8c had source-contract and ESP32 core 3.3.13 pass; core 4.0.0 remained in progress at last readback. The earlier exact source/test Mbed run above is the completed 3/3 evidence.
+
+### Live source, ownership and blockers
+
+The actual active branch ref blazepwifi-v0.6.0-audit-foundation is 2fbd2475e9f54878c316fa7cea2f228386b0e859 (not the stale 9df0a7e7 pin in the #177 body). Poll remains before the first coin sample: ESP8266 lines 354/357 and ESP32 lines 314/318. Parent #354 is a deny-only DRAFT mitigation; it is not positive coin admission or hardware acceptance.
+
+Master PR #288 is OPEN/DRAFT at fe0e12403b6e68b90276fad481101d47bc18975a. Its ROLE_ASSIGNMENTS/INTEGRATION_MATRIX still identify #380 as the canonical combined integration candidate and do not yet register #381. Request Master to decide whether #381 remains a cleanup-only child of #354; do not edit Master-owned files. CORE owns the authenticated register/poll/receipt/disposition contract; QA owns config_revision parity and PAY-0745.
+
+PRs #239/#254/#283 remain OPEN/DRAFT/UNMERGED at their revalidated heads. Cleanup #266 remains OPEN / 0-of-7. Issues #31/#32/#34/#43 remain OPEN. COE main remains a6513ab; COE PR #26 remains OPEN/DRAFT/FROZEN at b382d233. The private BLAZE_PROJECT_REGISTRY_v11_20261027.json was not found after the accessible Library listing was exhausted; no Google Drive connector is exposed.
+
+No production .ino, shared API, QA test, finance, migration, signer, witness, COE destination, physical device, relay, coin admission or release path changed. Physical relay/coin/electrical behavior, EEPROM/NVS and LittleFS power-loss, 150 power cuts, 30-device/24-hour soak and electrical pulse/recovery remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+**Process deviation disclosed:** the required pre-change CURRENT_STATE IN PROGRESS entry was not written before the source commits; the actual ordering is recorded, not backdated.
+
+**Next exact action:** PHX-QA resolves semantic controller parity and PAY-0745; PHX-CORE publishes the canonical authenticated controller contract; PHX-MASTER pins or rejects #381’s cleanup-only position. PHX-HARDWARE keeps #381 DRAFT and deny-only, then resumes active-v0.6 P0 mitigation only after shared contract review.
+
+**Checkpoint updated:** 2026-11-28T22:50:02.724Z
+
+---
+
+
+
 # CURRENT STATE — PHX-HARDWARE UTC22 — exact poll mutation exit-code contract CI verified
 
 
