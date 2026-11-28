@@ -1,3 +1,9 @@
+## PHX-MASTER UTC22 correction — latest #381 docs head bc1e28f
+
+#381 current API head advanced to `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`; source/test remains `8ed7b58e`. Four post-f96 commits are handover-only. Current-head Poll #46199049900 is in progress, Mbed #46199049888 pending, and Full #46199049961 in progress. Prior terminal same-source evidence at f96: Poll/Mbed pass; Full fails Controller protocol parity after 14/14 target builds pass. The PR description still pins stale `6431b636`. This supersedes the earlier f96 current-head note.
+
+---
+
 ## PHX-MASTER UTC22 — Hardware cleanup child and live integration audit (2026-11-28T22:42Z)
 
 **Result:** new Hardware cleanup-only child #381 identified and pinned separately from combined integration candidate #380. PR #288 remains OPEN/DRAFT/UNMERGED; this activation updates coordination/phoenix only.
