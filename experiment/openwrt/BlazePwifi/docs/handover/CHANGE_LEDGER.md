@@ -3695,3 +3695,13 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - **Blockers/owners:** PHX-QA owns semantic controller/pending assertions; PHX-CORE owns authenticated versioned register/poll/receipt/disposition; PHX-MASTER owns branch/stack and role pins. Parent #354 Native still fails QA-owned `tests/v060_vendo_sequence_contract.py:20` because it requires literal `clearPending(true/false)` callsites on deny-only firmware.
 - **Classification:** host-lab source contract CI VERIFIED; blocking-poll scenario SIMULATED; physical coin/relay/electrical, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 - **Next exact action:** QA publishes reviewed deny-only semantic vectors; CORE publishes the approved controller contract; MASTER confirms stack selection; Hardware revalidates and makes no positive-admission change before those dependencies.
+
+
+## PHX-HW-381-EXACT-HEAD-CI-RECONCILIATION-20261128T23Z — terminal exact-docs-head update (2026-11-28T23:52Z)
+
+- Docs head tested: `2bee032e6d2952ab25196ac3a4602424d9c643cd`; source/test SHA unchanged at `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+- Poll #46203106726 job 141159557024 PASS; Mbed #46203106723 jobs 141159557323, 141159557488, 141159557179 PASS 3/3.
+- Full #46203106765: CI-0701 job 141159557569 PASS; validation job 141159606605 FAIL at QA-owned tests/controllers.sh:21 literal config_revision; 14/14 target/platform jobs PASS; downstream update/simulation/signing/publication skipped.
+- No source/test implementation changed. This is a terminal QA contract mismatch, not a hardware build failure. Hardware did not insert a decoy config_revision field or alter the shared API.
+- Classification: host lab CI VERIFIED; poll wait SIMULATED; physical coin/relay/electrical, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- Next: QA owns semantic parity; CORE owns the authenticated register/poll/receipt/disposition contract; MASTER owns stack selection and pins. Hardware remains deny-only.

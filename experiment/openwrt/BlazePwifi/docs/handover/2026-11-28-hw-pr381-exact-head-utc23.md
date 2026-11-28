@@ -33,3 +33,14 @@ No shared API, finance, signer, witness, migration, COE destination, physical de
 ## Next exact action
 
 PHX-QA must publish reviewed source-linked deny-only semantic vectors; PHX-CORE must publish the approved controller contract; PHX-MASTER must confirm the stack. PHX-HARDWARE revalidates the current branch and remains deny-only until those dependencies are explicit.
+
+
+## Terminal exact-docs-head CI result — 2026-11-28T23:52Z
+
+The exact docs head `2bee032e6d2952ab25196ac3a4602424d9c643cd` has terminal workflow evidence; source/test SHA remains `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+
+- Poll [#46203106726](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203106726), job `141159557024`: PASS; both boards; negative exits 19/12/11; SIMULATED_ONLY=1.
+- Mbed [#46203106723](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203106723): 3/3 PASS — source contract `141159557323`, core 3.3.13 `141159557488`, core 4.0.0 `141159557179`.
+- Full [#46203106765](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203106765): CI-0701 `141159557569` PASS; validation `141159606605` FAIL at QA-owned `tests/controllers.sh:21` literal `config_revision`; all 14/14 target/platform jobs PASS; update/simulation/signing/publication skipped.
+
+No firmware/test implementation changed after source/test SHA 8ed7b. The Full failure is not a build failure. QA must replace the literal assertion with reviewed source-linked deny-only vectors; CORE must publish the approved authenticated controller contract. Hardware remains deny-only and DRAFT. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.

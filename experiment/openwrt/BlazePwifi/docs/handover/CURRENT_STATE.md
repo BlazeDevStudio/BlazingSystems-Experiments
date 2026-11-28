@@ -1158,3 +1158,13 @@ No firmware sketch, CORE controller contract, QA assertion, finance, signer, wit
 - Parent #354 Native remains blocked by QA-owned `tests/v060_vendo_sequence_contract.py:20` literal `clearPending(true/false)` expectation; CORE owns the authenticated register/poll/receipt/disposition contract; QA owns semantic parity; MASTER owns stack selection and integration pins.
 - No shared API, finance, signer, witness, migration, COE destination, physical device, release or customer state changed. Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 - Next: QA replaces the literal controller assertion with reviewed source-linked deny-only vectors; CORE publishes the approved versioned contract/golden vectors; MASTER confirms the stack. Hardware remains deny-only until those gates are explicit.
+
+
+## PHX-HARDWARE UTC23 — terminal exact-docs-head CI result (2026-11-28T23:52Z)
+
+- Docs head tested: `2bee032e6d2952ab25196ac3a4602424d9c643cd`; source/test SHA remains `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+- Poll [#46203106726](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203106726), job `141159557024`: **PASS**; both board guards and expected mutation exits 19/12/11; `SIMULATED_ONLY=1`.
+- Mbed [#46203106723](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203106723): **3/3 PASS** — source contract `141159557323`, ESP32 core 3.3.13 `141159557488`, core 4.0.0 `141159557179`.
+- Full [#46203106765](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203106765): CI-0701 docs-only sync job `141159557569` **PASS**; validation job `141159606605` **FAIL** at QA-owned `tests/controllers.sh:21` (`grep -q 'config_revision' "$f"`). All **14/14 target/platform jobs PASS**. Update bundle, simulations, signing and publication skipped. This is terminal Full failure, not a Full pass.
+- The validation failure is a shared-contract assertion mismatch, not a target build failure. Hardware did not add a decoy `config_revision` field or change controller APIs.
+- Source/test SHA unchanged. This update records evidence only; no firmware or host-test implementation changed. Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
