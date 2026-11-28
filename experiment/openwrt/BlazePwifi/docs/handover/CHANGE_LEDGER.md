@@ -3636,3 +3636,19 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - Exact-head Mbed #46196347920: source-contract + ESP32 core 3.3.13 + 4.0.0 = 3/3 PASS.
 - Exact-head Full #46196347965: handover freshness PASS; validation job 141138411768 FAIL at QA-owned tests/controllers.sh:21 literal config_revision expectation. All 14/14 target/platform jobs PASS; downstream update/simulation/signing/release/publication skipped. Parent #354 Native remains QA-owned FAIL at tests/v060_vendo_sequence_contract.py:20.
 - No firmware sketch/API/finance/migration/signer/witness/COE source change. Physical hardware acceptance NOT TESTED; production NO-GO.
+
+
+## PHX-HW-177-POLL-LAB-EXIT-CODE-001 — 2026-11-28 UTC22 — test reliability hardening
+
+- local checkpoint: 2026-11-29 06:45 Asia/Manila; updated_utc: 2026-11-28T22:45:50.098Z
+- scope: Hardware-owned host-lab test harness only; PR #381 branch phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22, parent #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- priority/status: P2 / validated for focused Poll CI; integrated Full remains blocked at handover freshness pending this ledger append.
+- why: negative C++ mutation cases previously accepted any nonzero exit, which could hide a regression failing at the wrong assertion. The new helper requires the intended exit code; the AST contract requires explicit positive codes at every negative mutation callsite.
+- paths: poll_preflight_inhibit_lab_harness.py, poll_preflight_inhibit_lab_cases.py, poll_preflight_inhibit_lab_module_contract.py under experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/.
+- commits: 82fa2ea3a923192d4b9154c567000ae6575ac1c9; c942d03d018b0365ced15a98045cc9bb9a3cc9c2; 8ed7b58e90393416190960ba5966f9ce47d0c508.
+- exact test: Poll run #46197920165, job 141143818477, PASS at source/test head 8ed7b58e90393416190960ba5966f9ce47d0c508; both boards pass, 3500 ms simulated wait, expected negative exits 19/12/11, SIMULATED_ONLY marker retained.
+- other CI: Mbed run #46198098103 source-contract PASS; 3.3.13 and 4.0.0 target jobs in progress at this entry. Full run #46198097975 validation job #141143934279 FAIL at CHANGE_LEDGER freshness because this entry was not yet present; do not mislabel as controller parity. A new Full run is required after this append.
+- reversibility/impact: test-only changes; revert the three source commits to restore the previous harness. No firmware .ino, shared controller contract, money state, persistent data, device, signer or release artifact changed.
+- blockers/owners: PHX-CORE owns authenticated register/poll/receipt/disposition; PHX-QA owns config_revision parity and PAY-0745 semantics; PHX-MASTER owns integration matrix and stack decision. Parent #354 Native/Full QA assertions remain separate blockers. Physical coin/relay/electrical acceptance, LittleFS recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+- process deviation: required pre-change CURRENT_STATE IN PROGRESS entry was not written before the source commits; this is disclosed, not backdated.
+- NEXT ACTION: rerun exact-head Full after the ledger commit; confirm freshness passes and record the remaining QA-owned controller parity result. Keep PR #381 DRAFT/unmerged.
