@@ -1,3 +1,14 @@
+## PHX-MASTER UTC22 — 2026-11-28T22:42Z
+
+- [UTC22 Hardware cleanup-child, exact-head CI, role and COE #26 reconciliation](PHX_MASTER_UTC22_20261128_HW381_CLEANUP_CHILD_ROLE_CI_COE26_RECONCILIATION.md).
+- Live refs: Experiments main `6be5d19b`, development `aad3aade`, active v0.6 `2fbd2475`, Master input `fe0e1240`; COE main `a6513ab4`, #26 `b382d233`.
+- #381 is a separate cleanup-only child of #354 at `dda2967` (source/test `8ed7b58e`); Poll PASS, Mbed in progress, Full validation parity failed while target matrix still runs. Its PR body pins stale `6431b636`.
+- #380 remains the combined DRAFT child of #377 at `6189b047`; Poll/Mbed PASS, Full Controller parity FAIL.
+- COE #26 remains FROZEN; prior exact tree identities 61/61 runtime and 19/19 tests, but intake/map defects and five cancelled workflows remain. No staging.
+- Cleanup #266 0/7; P0 #177 OPEN; private Drive v11/newer corrections NOT RECOVERED; Master suite NOT RUN; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC21 — 2026-11-28T21:38Z
 
 - [UTC21 governance, current #380 exact-head CI and COE #26 re-audit](PHX_MASTER_UTC21_20261128_GOVERNANCE_HW380_COE26_REAUDIT.md).
