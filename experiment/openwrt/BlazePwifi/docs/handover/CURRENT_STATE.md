@@ -1144,3 +1144,17 @@ Negative C++ mutation cases previously accepted any nonzero process exit. The sh
 No firmware sketch, CORE controller contract, QA assertion, finance, signer, witness, migration, COE destination, physical device, coin/relay admission or release path changed. This is host-lab test-quality hardening only. Physical relay/coin behavior, EEPROM/NVS and LittleFS power-loss, 150 power cuts, 30-device/24-hour soak and electrical pulse/recovery remain **NOT TESTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 
 **Next exact action:** verify the post-handover exact-head Poll/Mbed/Full workflows; Full must pass handover freshness and will still be blocked if the QA-owned controller parity assertion remains unresolved.
+
+
+## PHX-HARDWARE UTC23 — PR #381 exact-head CI reconciliation
+
+## PHX-HARDWARE UTC23 — PR #381 exact-head CI reconciliation (2026-11-28T23:36:30Z)
+
+- PR #381 remains OPEN / DRAFT / UNMERGED; cleanup-only child of #354 at base `fc842342596786e072630179acfbbc4feeb2ba02`. Branch: `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`. Pre-sync docs head: `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`; source/test head unchanged at `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+- Poll Intake Deny [#46199049900](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049900), job `141146871328`: PASS. Both board fixtures and exact-exit mutations 19/12/11 pass; `SIMULATED_ONLY=1`.
+- Mbed TLS [#46199049888](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049888): 3/3 PASS — source contract `141146991298`, ESP32 core 3.3.13 `141146991086`, core 4.0.0 `141146991326`.
+- Full [#46199049961](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049961): CI-0701 docs-only sync job `141146883855` PASS; validation job `141146928966` FAIL at QA-owned `experiment/openwrt/BlazePwifi/tests/controllers.sh:21` literal `config_revision` parity. All 14/14 target/platform jobs PASS (ESP8266, ESP32, Android, and 11 OpenWrt targets). Update bundle, simulations, signing and publication skipped. This is not a Hardware source/test failure and not a Full pass.
+- The current active v0.6 branch remains `2fbd2475e9f54878c316fa7cea2f228386b0e859`; synchronous poll-before-first-sample remains ESP8266 lines 354/357 and ESP32 lines 314/318. No production sketch changed.
+- Parent #354 Native remains blocked by QA-owned `tests/v060_vendo_sequence_contract.py:20` literal `clearPending(true/false)` expectation; CORE owns the authenticated register/poll/receipt/disposition contract; QA owns semantic parity; MASTER owns stack selection and integration pins.
+- No shared API, finance, signer, witness, migration, COE destination, physical device, release or customer state changed. Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- Next: QA replaces the literal controller assertion with reviewed source-linked deny-only vectors; CORE publishes the approved versioned contract/golden vectors; MASTER confirms the stack. Hardware remains deny-only until those gates are explicit.

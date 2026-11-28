@@ -3681,3 +3681,17 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - process deviation: no pre-change CURRENT_STATE IN PROGRESS entry preceded the source commits; disclosed, not backdated.
 - blockers: CORE authenticated contract; QA semantic parity/PAY-0745; MASTER final #381 docs pin; private Drive registry v11 unavailable.
 - NEXT ACTION: QA resolves parity/PAY-0745; CORE publishes contract; Master refreshes #381 pin. Hardware keeps deny-only and DRAFT.
+
+
+## PHX-HW-381-EXACT-HEAD-CI-RECONCILIATION-20261128T23Z — 2026-11-28T23:36:30Z
+
+- **Role/task:** PHX-HARDWARE / `PHX-HW-381-EXACT-HEAD-CI-RECONCILIATION-20261128T23Z`.
+- **PR/branch:** #381 OPEN/DRAFT/UNMERGED; `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- **Pre-sync docs head:** `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`; **source/test SHA:** `8ed7b58e90393416190960ba5966f9ce47d0c508` (unchanged). This activation changes only canonical handovers and one narrow handover file; no firmware or host-test implementation changed.
+- **Poll:** [#46199049900](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049900), job `141146871328`, PASS; expected negative exits 19/12/11; both board fixtures; SIMULATED_ONLY=1.
+- **Mbed:** [#46199049888](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049888), 3/3 PASS — source contract `141146991298`, core 3.3.13 `141146991086`, core 4.0.0 `141146991326`.
+- **Full:** [#46199049961](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049961), CI-0701 `141146883855` PASS; validation `141146928966` FAIL at QA-owned `tests/controllers.sh:21` literal `config_revision` assertion; 14/14 target/platform jobs PASS; downstream update/simulation/signing/publication skipped.
+- **Active v0.6 P0:** live branch `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; poll precedes first sample on ESP8266 (354/357) and ESP32 (314/318). No production sketch changed in this task.
+- **Blockers/owners:** PHX-QA owns semantic controller/pending assertions; PHX-CORE owns authenticated versioned register/poll/receipt/disposition; PHX-MASTER owns branch/stack and role pins. Parent #354 Native still fails QA-owned `tests/v060_vendo_sequence_contract.py:20` because it requires literal `clearPending(true/false)` callsites on deny-only firmware.
+- **Classification:** host-lab source contract CI VERIFIED; blocking-poll scenario SIMULATED; physical coin/relay/electrical, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- **Next exact action:** QA publishes reviewed deny-only semantic vectors; CORE publishes the approved controller contract; MASTER confirms stack selection; Hardware revalidates and makes no positive-admission change before those dependencies.
