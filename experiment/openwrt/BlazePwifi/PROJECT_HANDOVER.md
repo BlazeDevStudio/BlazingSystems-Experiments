@@ -985,3 +985,29 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - Parent #354 Native Synthetic Journal remains QA-owned FAIL at `tests/v060_vendo_sequence_contract.py:20` (`clearPending(true/false)` literal callsite expectation); parent controller parity remains unresolved. This child changes no QA-owned assertion.
 
 **Disposition:** host-lab modularization is CI VERIFIED; poll timing is SIMULATED only. Physical coin/relay/electrical behavior, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## PHX-HARDWARE UTC22 — exact failure-code mutation contract (2026-11-28)
+
+**Task:** harden the cleanup-only poll-lab split in DRAFT PR #381. No production firmware sketch or shared API changed.
+
+- Branch: `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354 at `fc842342596786e072630179acfbbc4feeb2ba02`.
+- Source/test implementation head: `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+- Source commits: `82fa2ea3a923192d4b9154c567000ae6575ac1c9` (central expected-exit assertion helper), `c942d03d018b0365ced15a98045cc9bb9a3cc9c2` (mutation callsites pinned), `8ed7b58e90393416190960ba5966f9ce47d0c508` (AST contract requires pins).
+- Changed Hardware-owned host-lab files: `poll_preflight_inhibit_lab_harness.py`, `poll_preflight_inhibit_lab_cases.py`, and `poll_preflight_inhibit_lab_module_contract.py`.
+
+### Concrete change
+
+Negative C++ mutation cases previously accepted any nonzero process exit. The shared harness now requires the specific intended failure code: 19 for blocking-poll safety/polarity mutations, 12 for independent output-polarity mutations, and 11 for deny-state mutation. The AST module contract rejects any future negative mutation callsite without an explicit positive `expected_exit_code`. A stale comment claiming the harness exercised only two polarity combinations was corrected; the fixtures actually exercise all four independent relay/LED polarity combinations.
+
+### Exact source/test CI
+
+- Poll Intake Deny [#46197920165](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46197920165), job `141143260659`: **PASS** at source/test head `8ed7b58e90393416190960ba5966f9ce47d0c508`. Logs show module-boundary PASS, both-board guard PASS, 3500 ms simulated poll wait, and each negative mutation rejected at its pinned exit code (19/12/11). `POLL_INTAKE_GUARD_SIMULATED_ONLY=1` remains explicit.
+- Mbed TLS run [#46197920205](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46197920205): pending at this handover snapshot; do not claim a result yet.
+- Full run [#46197920142](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46197920142), validation job `141143307100`: **FAIL at handover freshness**, because this source/test commit is newer than `PROJECT_HANDOVER.md`. This is a documentation gate, not a controller-parity result. The docs sync in the next commit must be followed by a new exact-head Full run. Target jobs were still running at this snapshot.
+
+### Boundaries
+
+No firmware sketch, CORE controller contract, QA assertion, finance, signer, witness, migration, COE destination, physical device, coin/relay admission or release path changed. This is host-lab test-quality hardening only. Physical relay/coin behavior, EEPROM/NVS and LittleFS power-loss, 150 power cuts, 30-device/24-hour soak and electrical pulse/recovery remain **NOT TESTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+**Next exact action:** verify the post-handover exact-head Poll/Mbed/Full workflows; Full must pass handover freshness and will still be blocked if the QA-owned controller parity assertion remains unresolved.
