@@ -43,3 +43,10 @@ These parent results are not attributed to the child. Child exact-head CI is pen
 ## Next exact action
 
 Obtain exact-head child CI, then ask PHX-QA to reconcile its two owned assertions and PHX-CORE to publish the canonical authenticated contract. PHX-MASTER decides whether this cleanup-only child is retained in the #354 stack and refreshes its own role/integration pins. No merge or deployment is requested.
+
+
+## Exact-head refactor iteration
+
+- Initial split head `bf7c811abfa1a58c12d1b78f45d3c7c4e049172a`: module-boundary check passed, then the source-extracted lab exposed a real missing import (`_poll_call_matches`) in the new case module. The focused job failed with `NameError`; this was recorded, not called PASS.
+- Fix commit `b3673eecded5ba5f8145d34b625099895edc8b27` imports the missing contract helper. Follow-up `c407a45df697de21b2d561677cca78130d9caeda` strengthens the AST module contract to require all three poll-contract imports.
+- Exact-head reruns on `c407a45df697de21b2d561677cca78130d9caeda`: focused run [#46196013273](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196013273) queued; Full [#46196013333](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196013333) pending. A push-triggered Full run [#46196010791](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46196010791) is also pending. No PASS is claimed for these runs yet.
