@@ -1,3 +1,10 @@
+## PHX-MASTER UTC22 correction — #381 latest docs head
+
+- #381 current head `bc1e28f` (source/test `8ed7b58e`); new current-head Poll/Full runs in progress, Mbed pending. Prior same-source terminal evidence at f96: Poll/Mbed PASS, Full Controller parity FAIL after 14/14 target jobs PASS. PR body remains stale at `6431b636`.
+- See [UTC22 full audit](PHX_MASTER_UTC22_20261128_HW381_CLEANUP_CHILD_ROLE_CI_COE26_RECONCILIATION.md).
+
+---
+
 ## PHX-MASTER UTC22 — 2026-11-28T22:42Z
 
 - [UTC22 Hardware cleanup-child, exact-head CI, role and COE #26 reconciliation](PHX_MASTER_UTC22_20261128_HW381_CLEANUP_CHILD_ROLE_CI_COE26_RECONCILIATION.md).
