@@ -1,10 +1,17 @@
 """Source-level contracts for fail-closed startup, register and poll handling in both Vendo sketches."""
 import re
 
-__all__ = ["coin_post_matches", "poll_call_matches", "poll_guard_locations", "register_call_matches", "register_guard_locations"]
-
 from firmware_source_extract import extract_braced, extract_function, mask_non_code
+from gpio_write_authority_lab_contract import gpio_write_authority_locations
 
+__all__ = [
+    "coin_post_matches",
+    "gpio_write_authority_locations",
+    "poll_call_matches",
+    "poll_guard_locations",
+    "register_call_matches",
+    "register_guard_locations",
+]
 
 def poll_call_matches(source: str):
     """Find executable post("poll") calls, excluding comments and literals."""
@@ -336,3 +343,6 @@ def startup_storage_guard_locations(source: str):
         )
 
     return setup
+
+
+
