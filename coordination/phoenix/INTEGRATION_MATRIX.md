@@ -1,3 +1,16 @@
+## PHX-MASTER UTC22 follow-up — #381 advanced to current docs head bc1e28f
+
+The Hardware branch advanced again after the f96 terminal evidence snapshot. This correction supersedes the prior #381 current-head line.
+
+- Current PR #381 exact API head: `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`; source/test head remains `8ed7b58e90393416190960ba5966f9ce47d0c508`.
+- Compare f96da11e→bc1e28f: 4 commits / 4 paths, all append-only handover records; no source/test or production sketch changed.
+- The PR description still pins stale docs head `6431b6365a0d3ca9e55a8b8e05926b4a08b9a05e`; Hardware owner must refresh it.
+- New exact-current-head workflow runs at #381@bc1e28f: Poll [#46199049900](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049900) IN PROGRESS; Mbed [#46199049888](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049888) PENDING; Full [#46199049961](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46199049961) IN PROGRESS. These current-docs-head runs are not terminal.
+- Most recent terminal source/test evidence at prior docs head f96da11e (same source/test SHA): Poll #46198625092 PASS; Mbed #46198284454 3/3 PASS; Full #46198625106 terminal FAIL at QA-owned Controller protocol parity with 14/14 target/platform jobs PASS. Downstream update bundle, simulations, signing and publication were skipped.
+- Do not treat the prior terminal run set as final CI for the newer docs head bc1e28f. #381 remains a cleanup-only child of #354, separate from #380.
+
+---
+
 ## PHX-MASTER UTC22 — exact Hardware stacks and COE gate (2026-11-28T22:42Z)
 
 ### HARDWARE #380 — combined integration candidate
