@@ -1,3 +1,17 @@
+## PHX-MASTER UTC22 — exact refs and role routing (2026-11-28T22:42Z)
+
+- Exact refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master pre-update `fe0e12403b6e68b90276fad481101d47bc18975a`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER owns only `coordination/phoenix/`, target null. No route changed.
+- HARDWARE #381 is owner-controlled child of #354; its current API head is `dda296775cecb9c8bb0b41f7629eb3618235dd8c`, not the stale `6431b636` in its PR body. #380 remains the separate combined integration candidate.
+- CORE remains owner-only under the user's separate CORE continuation. No CORE branch, issue, PR or automation was modified.
+- Root Experiments AGENTS.md blob `d8777e3b58efc41caa5aa3c969c932aee9103d5f` and latest available README_FIRST / COMMUNICATION_PROTOCOL were read. COE main has no root AGENTS.md.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections NOT RECOVERED. Library search found historical v3–v7 snapshots/checkpoints only; no Google Drive connector/action is exposed. No substitute, private ID or private data was published.
+- Cleanup #266 remains OPEN / 0-of-7; P0 #177 OPEN; COE #26 FROZEN. No staging or Drive artifact operation occurred.
+
+[UTC22 report](PHX_MASTER_UTC22_20261128_HW381_CLEANUP_CHILD_ROLE_CI_COE26_RECONCILIATION.md)
+
+---
+
 ## PHX-MASTER UTC21 — refs, ownership, governance and private registry access (2026-11-28T21:38Z)
 
 - Exact refs: Experiments main `6be5d19b`; development `aad3aade`; active v0.6 `2fbd2475`; Master input `0d8a48b9`; COE main `a6513ab4`; COE #26 `b382d233`.
