@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 from firmware_source_extract import extract_function, has_empty_string_assignment, mask_non_code
-from poll_preflight_inhibit_lab_contract import _coin_post_matches, poll_guard_locations
+from poll_preflight_inhibit_lab_contract import _coin_post_matches, _poll_call_matches, poll_guard_locations
 from poll_preflight_inhibit_lab_harness import compile_and_run, compile_blocking_poll_and_run
 
 
