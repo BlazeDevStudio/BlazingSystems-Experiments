@@ -94,3 +94,13 @@ Negative C++ mutation cases previously accepted any nonzero process exit. The sh
 No firmware sketch, CORE controller contract, QA assertion, finance, signer, witness, migration, COE destination, physical device, coin/relay admission or release path changed. This is host-lab test-quality hardening only. Physical relay/coin behavior, EEPROM/NVS and LittleFS power-loss, 150 power cuts, 30-device/24-hour soak and electrical pulse/recovery remain **NOT TESTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 
 **Next exact action:** verify the post-handover exact-head Poll/Mbed/Full workflows; Full must pass handover freshness and will still be blocked if the QA-owned controller parity assertion remains unresolved.
+
+
+## UTC22 follow-up — exact failure-code assertions and integrated gate revalidation
+
+- Source/test head: 8ed7b58e90393416190960ba5966f9ce47d0c508; current docs head before this append: dda296775cecb9c8bb0b41f7629eb3618235dd8c; PR #381 remains OPEN/DRAFT/UNMERGED, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- Poll [#46198284435](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198284435), job 141144393760: PASS; expected mutation exits 19/12/11; both boards; 3500 ms simulated wait; SIMULATED_ONLY=1.
+- Mbed [#46198098103](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198098103): 3/3 PASS at 32d09be3ebaf59bb8194ace3b43583fabf7cb5d0 with the same source/test head; core 3.3.13 binary SHA256 f84d49a5f084cb4f644a271841f12e8840a8fa5f229fa7ca626aaed0ebde0ad6; core 4.0.0 binary SHA256 858e8147cd5867970ad30aab5fc6092721ca20f3f40af31d8cccbfb94384ce74.
+- Full [#46198284446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46198284446), validation job 141144489473: handover freshness PASS; QA-owned tests/controllers.sh:21 config_revision parity FAIL. At last readback 13/14 target/platform jobs passed; Android remained in progress. Update bundle and simulations skipped.
+- Active v0.6 branch ref verified at 2fbd2475e9f54878c316fa7cea2f228386b0e859; issue #177 body’s 9df0a7e pin is stale. Poll-before-first-sample remains ESP8266 354/357 and ESP32 314/318. No production sketch changed.
+- Registry v11 remains inaccessible; no Google Drive connector. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
