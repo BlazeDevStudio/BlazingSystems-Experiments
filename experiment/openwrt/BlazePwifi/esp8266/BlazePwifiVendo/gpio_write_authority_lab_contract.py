@@ -99,6 +99,11 @@ def gpio_write_authority_locations(source: str):
         match for match in re.finditer(r"\bwriteLogical\s*\(", masked)
         if match.start() != definition_name
     ]
+    logical_symbols = list(re.finditer(r"\bwriteLogical\b", masked))
+    if len(logical_symbols) != len(all_calls) + 1:
+        raise AssertionError(
+            "writeLogical may only be referenced by its definition and approved direct callsites"
+        )
 
     if len(configure_calls) != 6 or len(apply_calls) != 4:
         raise AssertionError(

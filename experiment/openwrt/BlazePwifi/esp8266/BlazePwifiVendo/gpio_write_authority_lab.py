@@ -129,6 +129,16 @@ def verify_gpio_write_authority_mutations():
                 "void bypass(){ auto writer = &analogWrite; writer(runRelayPin,255); }",
                 "alternative GPIO writer API 'analogWrite' must remain absent; use writeLogical",
             ),
+            (
+                "macro-writeLogical-alias",
+                "#define GPIO_WRITE writeLogical\nvoid bypass(){ GPIO_WRITE(runRelayPin,true,runRelayActiveHigh); }",
+                "writeLogical may only be referenced by its definition and approved direct callsites",
+            ),
+            (
+                "function-pointer-writeLogical-alias",
+                "void bypass(){ auto writer = &writeLogical; writer(runRelayPin,true,runRelayActiveHigh); }",
+                "writeLogical may only be referenced by its definition and approved direct callsites",
+            ),
         )
         for label, statement, expected in symbol_aliases:
             mutated = source.replace(
@@ -188,8 +198,8 @@ def verify_gpio_write_authority_mutations():
         print(f"GPIO_WRITE_BYPASS_COMMENT_STRING_DECOYS_IGNORED {name}")
 
     print(f"GPIO_WRITE_AUTHORITY_MUTATIONS_REJECTED={rejected}")
-    if rejected != 62:
-        raise AssertionError(f"expected 62 GPIO writer mutations, got {rejected}")
+    if rejected != 66:
+        raise AssertionError(f"expected 66 GPIO writer mutations, got {rejected}")
     print("PHYSICAL_GPIO_RELAY_ACCEPTANCE=0")
     print("PHYSICAL_POWER_CUT_ACCEPTANCE=0")
 
