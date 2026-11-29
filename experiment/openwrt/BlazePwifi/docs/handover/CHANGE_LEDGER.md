@@ -4038,3 +4038,18 @@ An initial fixture commit `e81469c8` used an over-escaped newline and was not co
 - Exact-head CI was pending when this ledger entry was authored; local execution NOT RUN. Record returned run/job IDs and terminal results in a follow-on append, not by editing this entry.
 - CORE/QA authenticated register/poll/receipt/disposition review remains required before any active-v0.6 intake-inhibit behavior port. Prior Native PAY-0745 and Full controller parity failures remain unresolved.
 - Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Private v11 Drive registry inaccessible; no older registry substituted.
+
+
+## PHX-HARDWARE UTC08 terminal CI — remote-config deny-lab modularization (2026-11-29)
+
+- Exact source/test commit: 743097db48017a7dc08e0d4ab182a752e3ab61ff; PR #381 remains OPEN/DRAFT/UNMERGED, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- Poll #46244722584 job 141289155977 PASS: new remote-config AST module boundary, existing remote-config 6/6 payload/polarity cases, poll/relay/pending lab, request-auth, output-enable, GPIO module boundary and 66/66 GPIO writer mutations all passed.
+- Mbed #46244722570 3/3 PASS: source-contract 141289156272, ESP32 core 4.0.0 141289156378, ESP32 core 3.3.13 141289156454. Both core builds completed clean A/B image comparisons.
+- Native #46244722571 job 141289155947 FAIL at QA-owned PAY-0745 clearPending(true/false) assertion. Candidate sketches have zero such callsites; no dummy calls added.
+- Full #46244722565 terminal FAIL at Controller protocol parity, validate job 141289206823. Handover freshness/HND-0700/CI-0701 PASS; 13/13 target/platform build jobs PASS; Android job 141289206793 PASS; update/simulation/signing/publication skipped.
+- Source comparison: candidate blobs 4eac4226 / 0c698078 have zero config_revision, response_sig and clearPending(true/false); active v0.6 blobs 12c4bb82 / 29f1125d have one config_revision and one clearPending(true/false) per board but no response_sig. Active synchronous poll-before-first-sample remains a P0 source finding.
+- No production .ino behavior, shared API, finance, journal, signer, witness, migration, QA-owned source or COE destination changed. No local test, physical relay/GPIO/coin, electrical recovery, flash, reset or live-money operation performed.
+- Master #288 remains at 01a482c86689ae7c3e792fbf3baf86a356e2fef5 with stale #381 role/matrix pins; refresh requested. #239 d83b715b, #254 84c442a4, #283 4dd0b01b and parent #354 fc842342 revalidated; no edits.
+- #266 0/7; #177/#34/#31/#32/#43 open. COE main a6513ab4 and PR #26 b382d233 remain frozen/no staging. Private v11 Drive registry unavailable; no older registry substituted.
+- Readiness: source-lab and Mbed CI VERIFIED; poll wait SIMULATED; Native and Full integration gates FAILED; physical acceptance NOT TESTED; protected signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- Next: Master refreshes #381 pins; CORE/QA resolve authenticated controller and pending-disposition contract; Hardware remains deny-only.
