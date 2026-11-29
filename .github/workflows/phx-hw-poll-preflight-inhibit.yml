@@ -17,6 +17,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-poll-harness-real-gpio-writer-utc14.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-deny-macro-override-utc15.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-poll-harness-timeout-bounds-utc16.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-preprocessor-conditional-deny-utc17.md'
   workflow_dispatch:
 permissions:
   contents: read

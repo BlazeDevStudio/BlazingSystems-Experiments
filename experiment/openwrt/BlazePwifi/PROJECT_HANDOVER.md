@@ -1,3 +1,19 @@
+<!-- PHX-HARDWARE UTC17 PREPROCESSOR-CONDITIONAL DENY:START -->
+> **PHX-HARDWARE UTC17 PREPROCESSOR-CONDITIONAL DENY — source CI VERIFIED; handover synchronized; final docs-head CI pending; deny-only; production NO-GO.**
+>
+> - Repository: `BlazeDevStudio/BlazingSystems-Experiments`; [issue #177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177); [DRAFT PR #382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382).
+> - Branch: `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`; direct child of active v0.6 base `2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+> - Source/test commit: `405c7a14a2928f5bd147d3370e2508e43fb52921`.
+> - Change: the host source contract now rejects `denyRemoteControl()` callsites enclosed by `#if`, `#ifdef`, or `#ifndef` in both `setup()` and `loop()`. Failure injections cover `#if 0`, undefined `#ifdef`, and a continued `#if`; comment/string decoys remain accepted. The compiled GPIO harness also disables the deny call with `#if 0` and must detect the unsafe energized state.
+> - Poll [run #46288737666](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46288737666), exact-source job `141427236646`: **PASS**. Both ESP8266 and ESP32 reject all three conditional mutations, ignore decoys, and reject the compiled preprocessor-disabled deny call. Existing GPIO polarity, poll-order, pending-send 6/6 and startup/config 7/7 checks pass. Append-only ledger self-test 5/5 and exact active-v0.6 base-prefix verification pass.
+> - Mbed TLS [run #46288737666](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46288737666): ESP32 core 3.3.13 job `141427236300` **PASS**; core 4.0.0 job `141427236628` **PASS**.
+> - Native Synthetic Journal [run #46288737651](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46288737651), job `141427236678`: **PASS**.
+> - Initial Full [run #46288737679](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46288737679), validate job `141427301763`: **FAIL at HND-0700** because the source commit preceded this handover update. The gate was not bypassed. This docs commit synchronizes the handover; a fresh docs-head Full run is required.
+> - No production `.ino`, controller API, pending journal, finance, signer, witness, migration, QA-owned source or COE destination changed. Coin and relay remain denied. Host behavior is SIMULATED; physical GPIO/coin/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+>
+> **Next exact action:** inspect the new docs-head Poll/Mbed/Native/Full results, then request MASTER/CORE/QA review; retain DRAFT and deny-only behavior.
+<!-- PHX-HARDWARE UTC17 PREPROCESSOR-CONDITIONAL DENY:END -->
+
 <!-- PHX-HARDWARE UTC16 FULL TERMINAL:START -->
 > **PHX-HARDWARE UTC16 final Full result — #382 remains deny-only / production NO-GO.**
 >

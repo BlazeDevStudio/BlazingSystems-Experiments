@@ -3483,3 +3483,5 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - 2026-11-29T16:42:30Z — PHX-HARDWARE #382 poll-lab runner: source/test e2b37376281565e97c9d6627673ad0c217bd2a68; compile timeout 30s, harness timeout 5s, timeout/partial-output failure injections; host-lab only, no firmware actuation or financial semantics changed. Exact-head CI pending.
 
 - 2026-11-29T16:42:30Z — PHX-HARDWARE #382 timeout-diagnostic correction; source/test e170fa32a4b7b62797568a5756b9a1a0ad723c43; preserve actual newline formatting in bounded timeout diagnostics; exact-head CI pending.
+
+- 2026-11-29T17:19:37.420Z — PHX-HARDWARE #382; source/test 405c7a14a2928f5bd147d3370e2508e43fb52921; reject preprocessor-conditional deny callsites in ESP8266/ESP32 setup/loop; #if 0, #ifdef, continued-directive, decoy and compiled-harness failure injections; Poll/Mbed/Native PASS; source-head Full correctly blocked by HND-0700 until this synchronization; no production firmware or shared API change.
