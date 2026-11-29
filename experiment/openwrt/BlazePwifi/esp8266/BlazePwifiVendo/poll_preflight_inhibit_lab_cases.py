@@ -80,6 +80,29 @@ def verify_board(name: str, path: Path):
         )
     print(f"POLL_GUARD_MACRO_OVERRIDE_MUTATION_REJECTED {name}")
 
+    # RED fixture: a function-like applyOutputs macro defined after the real
+    # function body but before denyRemoteControl() rewrites its OFF call to a
+    # no-op. The source contract must reject this on both boards.
+    apply_macro_mutated_source = source.replace(
+        "void denyRemoteControl(){",
+        "#define applyOutputs() ((void)0)\\nvoid denyRemoteControl(){",
+        1,
+    )
+    if apply_macro_mutated_source == source:
+        raise AssertionError(f"{name}: applyOutputs macro mutation anchor missing")
+    try:
+        poll_guard_locations(apply_macro_mutated_source)
+    except AssertionError as exc:
+        if "applyOutputs" not in str(exc):
+            raise AssertionError(
+                f"{name}: applyOutputs macro mutation failed for an unexpected reason: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(
+            f"{name}: applyOutputs macro override mutation was not rejected"
+        )
+    print(f"POLL_GUARD_APPLY_OUTPUTS_MACRO_MUTATION_REJECTED {name}")
+
     # Independently prove that the same preprocessor override leaves the
     # source-extracted relay/admission state unsafe during the blocking wait.
     macro_mutated_poll_block = poll_block.replace(
