@@ -1,3 +1,16 @@
+## PHX-MASTER UTC22 — current status and blockers (2026-11-29T22:38:56Z)
+
+**Current starting Master head:** e9877965a7f06feff6bf08129655703cc8cfe669 · **PR #288:** OPEN / DRAFT / UNMERGED · **COE #26:** FROZEN / NO STAGING · **cleanup #266:** OPEN / 0-of-7 · **P0 #177:** OPEN · **PRODUCTION NO-GO**.
+
+- New exact-head evidence: HARDWARE #384@45a06670 Poll PASS / Full FAIL at controller parity; 14/14 target/platform jobs PASS. No exact-head Native run. Candidate config_revision mismatch and active-v0.6 poll-before-first-sample P0 remain unresolved.
+- COE #26 exact tree revalidation: 61/61 runtime identities, 4/4 original tests, 4/4 scoped legal artifacts match. Intake 47/14 summary is wrong (actual 46/15); derived-test map is 14/15, with two stale hashes and a missing voucher row; destination branch pin is stale. No staging or destination writes.
+- Branch API metadata reports protected=false for relevant branches; repository rulesets lists are empty; classic protection reads return 403. Effective protection is NOT VERIFIED; administrator evidence required.
+- Canonical private registry v11/newer corrections unavailable; no Google Drive connector. Older registry snapshots were not substituted.
+- git ls-remote failed due GitHub DNS resolution. Master suite/verifiers NOT RUN; API-backed source/tree/CI audits are not represented as local test-suite passes.
+- Automation inventory did not show the exact title Blaze Production Continuation; the visible active production-development task is PHX-HARDWARE. CORE remained reserved and untouched.
+
+Next: HARDWARE refreshes its handover/issue pointers and provides bounded ledger evidence; CORE/QA/HARDWARE resolve the authenticated controller contract; HARDWARE resolves P0 without enabling admission; COE owner repairs the intake/map/branch pin and supplies Hardware provenance; registry custodian and repository administrator supply private-registry and protection evidence; MASTER obtains a network-enabled non-Codex checkout.
+
 ## PHX-MASTER UTC21 — current evidence and blocker disposition (2026-11-29T21:44:31.447Z)
 
 - Master start `c01c7fd3ccdf8ec2100ff80e70c57b63cd142cae`; exact default/development refs and COE refs are recorded in ROLE_ASSIGNMENTS / INTEGRATION_MATRIX.

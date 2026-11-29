@@ -1,3 +1,25 @@
+## PHX-MASTER UTC22 — exact integration/provenance matrix (2026-11-29T22:38:56Z)
+
+- Master starting head e9877965a7f06feff6bf08129655703cc8cfe669; PR #288 OPEN / DRAFT / UNMERGED, historical base f4e8a891, live main 6be5d19b. Starting PR tree has 308 changed paths, all under coordination/phoenix/. No rebase, retarget or merge.
+- OWNERSHIP_ROUTES.json remains blob e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null.
+- HARDWARE #384 current PR/docs head 45a06670dabe43fa75d4e044ff98e3e251e76d32, source/test cf24f4052c1a7a743033eb58b399b0f5992d23c8, parent #383@47dd4c91; #382@89660598 remains deny-only. Poll #46317589505 PASS; Full #46317589504 FAILs QA-owned controller parity after HND-0700/CI-0701 and 14/14 target/platform jobs pass. No exact-head Native run returned.
+- #384 changes only the Hardware host lab/workflow/handover files; production ESP8266/ESP32 sketch blobs remain a5751ab8 / 97bc0678. The host lab now covers LF, CRLF and mixed continued includes on both boards with 18 guard-removal injections. This does not change the runtime/API contract.
+- Controller test blob 53a7af25 requires config_revision; both candidate sketches contain zero, while active-v0.6 base blobs 12c4bb82 / 29f1125d contain one each. Do not add a decoy or weaken QA.
+- P0 #177 remains OPEN: active base poll-before-first-sample ESP8266 354→357 / ESP32 314→318; candidate #384 377→382 / 336→341. Keep coin/relay admission denied.
+- #384's PROJECT_HANDOVER.md and CURRENT_STATE.md still cite docs head 3aa6cf4 while PR head is 45a06670; HARDWARE owns pointer refresh. The oversized CHANGE_LEDGER body was not returned for full independent reread.
+
+### COE #26 pinned source/destination provenance
+
+- PR #26 remains FROZEN / NO STAGING at b382d233, branch integration/ecosystem-nonproprietary-candidate-20261111, base main a6513ab4.
+- Pinned source 6d4c9b48: tree 9b0ec594, 2,391 entries, not truncated. Destination b382d233: tree 8a7d4cf8, 286 entries, not truncated.
+- Intake blob 1b9018ff, map blob b54fc15d. Runtime identities 61/61 exact by blob and mode; actual classification 46 identical / 15 derived vs stale 47/14 summary.
+- Original tests 4/4 exact. Fifteen derived test files exist; map has 14 rows, 12 correct hashes, stale run_focus.sh and member_txn_journal.sh hashes, and no voucher_txn_journal.sh row.
+- Four scoped legal artifacts match exact source/destination blobs and modes: PisoWiFi LICENSE, QR LICENSE, TailAdmin LICENSE and TailAdmin NOTICE.
+- Intake destination pin feature/pisowifi-cleanup-stabilization differs from live PR branch integration/ecosystem-nonproprietary-candidate-20261111. Separate Hardware provenance remains required.
+- Five candidate workflows remain CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632. No destination staging/copy/move/write.
+
+---
+
 ## PHX-MASTER UTC21 — exact integration and provenance matrix (2026-11-29T21:44:31.447Z)
 
 - Master starting head `c01c7fd3ccdf8ec2100ff80e70c57b63cd142cae`; PR #288 OPEN / DRAFT / UNMERGED, historical base `f4e8a891`; live Experiments main `6be5d19b`. The starting 307 PR paths were all under `coordination/phoenix/`. No rebase, retarget or merge.

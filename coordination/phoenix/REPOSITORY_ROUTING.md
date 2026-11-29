@@ -1,3 +1,17 @@
+## PHX-MASTER UTC22 routing addendum (2026-11-29T22:38:56Z)
+
+PHX-MASTER continues to own only coordination/phoenix/, architecture/interface contracts, cross-repository provenance and integration matrices. OWNERSHIP_ROUTES.json remains 11 routes / DRAFT_REVIEW_ONLY; PHX-MASTER target remains null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.
+
+HARDWARE #384 remains on the existing PHX-HARDWARE route, child of #383@47dd4c91 and #382@89660598 (deny-only). Its host-lab offset regression is CI-verified; Full still fails QA-owned controller parity. HARDWARE owns its stale handover/#177 pointers and ledger readback; CORE owns producer semantics; QA owns independent assertions. MASTER did not edit Hardware files or issues.
+
+COE #26 remains FROZEN / NO STAGING. The 61-row runtime intake matches exact source/destination blob+mode identities, but the 47/14 summary, two derived-test hashes, missing voucher row and destination branch pin remain wrong. Four scoped legal artifacts match; separate Hardware provenance is still required. No destination writes.
+
+CORE remains reserved by the user's separate-worker instruction. The current automation inventory shows an active PHX-HARDWARE task; the exact title Blaze Production Continuation did not surface. No CORE work or automation change occurred.
+
+The canonical private registry v11/newer corrections remain inaccessible; no older snapshot was substituted. Branch metadata reports protected=false and repository rulesets lists are empty; detailed classic protection reads return 403, so effective organization-level protection remains NOT VERIFIED.
+
+---
+
 ## PHX-MASTER UTC21 routing addendum (2026-11-29T21:44:31.447Z)
 
 PHX-MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.

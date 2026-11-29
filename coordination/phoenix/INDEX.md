@@ -1,3 +1,13 @@
+## PHX-MASTER UTC22 — 2026-11-29 exact-head checkpoint
+
+- [UTC22 HARDWARE #384 / COE #26 exact-tree, role-CI and governance audit](./PHX_MASTER_UTC22_20261129_HW384_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md)
+- Starting Master HEAD e9877965a7f06feff6bf08129655703cc8cfe669; PR #288 OPEN / DRAFT / UNMERGED; all existing changed paths remain under coordination/phoenix/.
+- HARDWARE #384@45a06670: Poll PASS, Full controller parity FAIL, 14/14 target/platform PASS; P0 #177 remains open.
+- COE #26 remains FROZEN / NO STAGING; 61/61 runtime, 4/4 original tests and 4/4 scoped legal artifacts match; intake/map/branch-pin defects remain.
+- Cleanup #266 remains 0/7. Private registry v11, effective branch protection and local Master test execution remain blocked. PRODUCTION NO-GO.
+
+---
+
 ## Latest PHX-MASTER checkpoint — UTC21 (2026-11-29T21:44:31.447Z)
 
 - [UTC21 exact #383 bounded-process, controller-contract, COE #26 tree/provenance and role-CI audit](PHX_MASTER_UTC21_20261129_HW383_BOUNDED_PROCESS_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
