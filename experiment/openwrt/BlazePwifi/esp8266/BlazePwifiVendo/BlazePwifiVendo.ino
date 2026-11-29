@@ -392,7 +392,9 @@ void loop(){
     applyOutputs();
   }
 
-  if(pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
+  // Preserved pending evidence is not authorization to submit or credit it.
+  // Keep it queued while the controller is in the deny-only state.
+  if(controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
     String r=post("coin",String(pendingPulses),pendingTarget,pendingNonce);
     lastSend=millis();
     if(r.indexOf("\"ok\":true")>=0){
