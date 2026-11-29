@@ -1,3 +1,17 @@
+## PHX-MASTER UTC06 — current audit summary
+
+- Master input head `9856f555`; Experiments main `6be5d19b`, named development `aad3aade`, active v0.6 `2fbd2475`; COE main `a6513ab4`, #26 `b382d233`.
+- PR #288 remains OPEN / DRAFT / UNMERGED, 760 ahead / 1 behind current main; 292/292 changed paths are under `coordination/phoenix/`. The branch base remains f4e8a891; no rebase or merge.
+- #381 current docs/source-test heads `f734bee8` / `82e5eadd`: Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full controller `config_revision` FAIL; HND-0700/CI-0701 PASS and 14/14 target/platform jobs PASS. Hardware PR/#177 summary needs owner refresh.
+- COE #26 exact provenance remains FROZEN: 61/61 runtime row blob/modes match; actual 46/15 vs summary 47/14; 4/4 original and 15/15 derived test blobs match intake; map 18/19 with voucher missing and two stale hashes; four scoped legal blobs exact; root NOTICE absent; five workflows CANCELLED. No staging.
+- Ownership manifest unchanged: 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null. Private v11/newer registry NOT RECOVERED; latest accessible snapshot v7 not substituted. No Drive connector/action.
+- Master structural checks: final index links 291/291 resolve after repairing three legacy redundant-prefix links; 11-route manifest invariants pass; no Master exact-head Actions run. Local Master verifier/suite NOT RUN because GitHub DNS is unavailable. Physical tests NOT TESTED.
+- CONTROL PLANE #172 OPEN; cleanup #266 OPEN / 0-of-7; P0 #177 OPEN. PRODUCTION NO-GO.
+
+[UTC06 full audit](PHX_MASTER_UTC06_20261129_HW381_F734BEE_COE26_EXACT_TREE_ROLE_CI_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC05 — current audit summary
 
 - Master branch before update: `phoenix/master-coordination@804f9dd9`; Experiments main `6be5d19b`; named development `aad3aade`; active v0.6 `2fbd2475`; COE main `a6513ab4`; COE #26 `b382d233`.

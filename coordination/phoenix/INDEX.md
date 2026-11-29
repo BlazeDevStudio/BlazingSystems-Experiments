@@ -1,3 +1,14 @@
+## PHX-MASTER UTC06 — #381@f734bee exact-head CI and COE #26 tree provenance
+
+[UTC06 full audit](PHX_MASTER_UTC06_20261129_HW381_F734BEE_COE26_EXACT_TREE_ROLE_CI_AUDIT.md).
+
+- #381 docs/source-test heads: `f734bee8` / `82e5eadd`, child of #354@fc842342. Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full controller contract FAIL. HND-0700 and CI-0701 PASS; 14/14 target/platform jobs PASS.
+- Current Full failure is `tests/controllers.sh:21` requiring `config_revision`; candidate sketches have zero occurrences. Native failure is `clearPending(true/false)` callsite assertion; deny-only candidate has none. QA/CORE/HARDWARE own semantics; no dummy calls or weakened tests.
+- COE #26 exact-tree: 61/61 runtime rows and modes match intake, actual 46/15 vs declared 47/14; one destination-only diagnostic; 4/4 original and 15/15 derived test blobs match intake; migration map 18/19 with voucher missing and two stale hashes; 4/4 scoped PisoWiFi legal artifacts match; root NOTICE absent; five workflows CANCELLED. FROZEN / NO STAGING.
+- Master routing remains 11 routes / DRAFT_REVIEW_ONLY / target null. Private registry v11/newer corrections NOT RECOVERED. Cleanup #266 OPEN / 0-of-7. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC05 — #381@0d84499 HND-0700 and COE #26 exact-tree revalidation
 
 [UTC05 audit report](PHX_MASTER_UTC05_20261129_HW381_0D84499_CHANGE_LEDGER_HND0700_COE26_REVALIDATION.md).
@@ -272,7 +283,7 @@ Task: `PHX-MASTER-20261128T12Z-HW374-COE26-EXACT-HEAD-P0-RECHECK`. Audit-start `
 - COE #26 remains FROZEN: runtime 61/61 exact blob+mode; actual 46/15 vs 47/14 summary; source tests 149 vs candidate 19; map 14/15 derived, missing voucher row and two stale hashes; seven of eleven project license paths missing; all five workflows CANCELLED.
 - Cleanup #266 0/7; P0 #177 OPEN; private registry v11 not recovered; no Drive connector; no source staging or production action.
 
-[Full UTC09 report](coordination/phoenix/PHX_MASTER_UTC09_20261128_HW374_EXACT_HEAD_AND_COE26_PROVENANCE_AUDIT.md).
+[Full UTC09 report](PHX_MASTER_UTC09_20261128_HW374_EXACT_HEAD_AND_COE26_PROVENANCE_AUDIT.md).
 
 ---
 
@@ -2341,7 +2352,7 @@ UTC05 final refresh: HARDWARE owner updated PR #349 body to current source/test/
 - Ownership manifest e4db3243 remains 11 routes / DRAFT_REVIEW_ONLY / Master target null. Cleanup #266 OPEN / 0-of-7.
 - Canonical private Drive registry v11/newer corrections unavailable through connected tools; no older registry substituted and no private data copied.
 - Master Python suite and verifier NOT RUN: local GitHub checkout blocked by DNS resolution.
-- Full evidence: [PHX-MASTER UTC12 release/handover/COE provenance report](coordination/phoenix/PHX_MASTER_UTC12_20261124_RELEASE291_HANDOVER_COE26_SOURCE_INTAKE_AND_HW349_RECONCILIATION.md).
+- Full evidence: [PHX-MASTER UTC12 release/handover/COE provenance report](PHX_MASTER_UTC12_20261124_RELEASE291_HANDOVER_COE26_SOURCE_INTAKE_AND_HW349_RECONCILIATION.md).
 - No subsystem source or COE destination changes. PRODUCTION NO-GO.
 
 ## UTC12 post-checkpoint owner refresh — concurrent RELEASE/HARDWARE commits (2026-11-24T13:00Z)
@@ -2349,7 +2360,7 @@ UTC05 final refresh: HARDWARE owner updated PR #349 body to current source/test/
 - RELEASE #291 advanced to b154e845b27006afe16433743548fb3d0016f8e2. Windows #45397890521 and build #45397890507 now complete FAILURE at the shared CURRENT_STATE freshness gate; compatibility #45397890553 PASS (3/3). CURRENT_STATE blob remains 85dd3c1e / checkpoint d85eb6a; the latest gate names SoftTimer, BlazePwifi v0.5.3 and Rental Lineage2 release workflows as newer.
 - HARDWARE #349 advanced to dce158b3eb6c0d953900284207f349518205f1d2. New change is lab-only (poll_loop_blocking_inhibit_lab.py plus response fixture); Relay #45398283830 and Quarantine #45398283765 PASS. Build #45398283752 remains IN PROGRESS at read time with validation already FAIL at Missing poll signature check; target jobs still running.
 - This is a post-checkpoint refresh within the existing UTC12 Master activation. The single BLAZE-COMMS/1 issue #172 checkpoint is updated in place; no duplicate comment.
-- Full exact refs and run links: [UTC12 Master report](coordination/phoenix/PHX_MASTER_UTC12_20261124_RELEASE291_HANDOVER_COE26_SOURCE_INTAKE_AND_HW349_RECONCILIATION.md).
+- Full exact refs and run links: [UTC12 Master report](PHX_MASTER_UTC12_20261124_RELEASE291_HANDOVER_COE26_SOURCE_INTAKE_AND_HW349_RECONCILIATION.md).
 
 
 ## PHX-MASTER UTC00 — 2026-11-25 live owner CI and COE #26 exact-tree audit

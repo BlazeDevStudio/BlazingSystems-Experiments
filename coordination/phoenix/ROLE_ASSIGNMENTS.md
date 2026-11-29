@@ -1,3 +1,26 @@
+## PHX-MASTER UTC06 — exact role heads and CI (2026-11-29)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| PHX-CORE #252 | `c82705f2` | Build #42698139210 PASS; owner-only |
+| PHX-RENTAL #289 | `68928774` | Build #43653329229 + native-auth #43653329235 PASS |
+| PHX-RENTAL #328 | `10fc200b` | Build #45622918468 FAIL; API21/23, native-auth/recovery and APK identity PASS |
+| PHX-PISONET #255 | `d01fd164` | Windows Release #42462978704 PASS |
+| PHX-QA #290 | `5c29d159` | Windows synthetic #43633486963 PASS |
+| PHX-QA #292 | `75a3f66d` | No exact-head workflow result |
+| PHX-RELEASE #291 | `bf339a76` | No exact-head workflow result; mergeable=false |
+| PHX-HARDWARE #381 | docs `f734bee8`, source/test `82e5eadd` | Poll #46234447597 PASS; Mbed #46234447587 3/3 PASS; Native #46234447603 PAY-0745 FAIL; Full #46234447600 controller contract FAIL after HND-0700/CI-0701 PASS and 14/14 target jobs PASS |
+| COE RELEASE #35 | `bc57ba8e` | Case-collision PASS; sandbox + Hardware/Shared FAIL |
+| COE CORE #45 | `9d76a134` | Overlay/Shell + case-collision PASS |
+| COE INTERCON #49 | `aeb8ff11` | Stage 5.1 + case-collision PASS; Hardware/Shared FAIL |
+| COE integration #26 | `b382d233` | Five candidate workflows CANCELLED; FROZEN |
+
+#381 source/test commit only corrected the host-lab macro fixture newline; no production `.ino` change. PAY-0745 and `config_revision` are owner contract issues; QA/CORE/HARDWARE retain their respective authority. HARDWARE must refresh its stale PR description and #177 pointer. CORE remained read-only; no parallel CORE worker was started.
+
+[UTC06 full audit](PHX_MASTER_UTC06_20261129_HW381_F734BEE_COE26_EXACT_TREE_ROLE_CI_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC05 — exact role heads and CI (2026-11-29T05Z scheduled event)
 
 | Role / PR | Exact head | Exact-head evidence |

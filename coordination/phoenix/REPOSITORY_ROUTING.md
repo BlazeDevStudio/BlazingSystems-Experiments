@@ -1,3 +1,16 @@
+## PHX-MASTER UTC06 — current refs and migration routing
+
+- Experiments main `6be5d19b`; named development `blazepwifi-v0.5.3-development@aad3aade`; active v0.6 `2fbd2475`; Master branch input `9856f555`; COE main `a6513ab4`; COE #26 `b382d233`.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER source `coordination/phoenix/`, destination target null. Its source_ref f4e8a891 is historical and not current main. No route/owner changed.
+- COE #26 intake/map source pin is historical Experiments@6d4c9b and destination branch `feature/pisowifi-cleanup-stabilization`, while live PR #26 branch is `integration/ecosystem-nonproprietary-candidate-20261111`. Keep FROZEN; no destination staging or write.
+- Exact #26 provenance: 61/61 runtime blobs/modes resolve; 46/15 actual vs 47/14 summary; 19 test blobs match intake but map 18/19; four scoped legal artifacts exact; source root NOTICE absent from COE root. Correct map/summary/branch pin and license scope before staging review.
+- Exact #381 current docs/source-test refs are f734bee8/82e5eadd. Owner PR/#177 pointer is stale; HARDWARE owns refresh. CORE/QA/HARDWARE retain controller and PAY-0745 contract authority.
+- Private registry v11 and newer corrections are NOT_RECOVERED. The latest accessible Library registry is v7 and is not a substitute. No Google Drive connector/action is exposed; no private IDs/content were published.
+
+[UTC06 full audit](PHX_MASTER_UTC06_20261129_HW381_F734BEE_COE26_EXACT_TREE_ROLE_CI_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC05 — current refs and migration routing
 
 - Experiments main `6be5d19b`; named development `blazepwifi-v0.5.3-development@aad3aade`; active v0.6 `2fbd2475`; Master branch before update `804f9dd9`; COE main `a6513ab4`; COE #26 `b382d233`.

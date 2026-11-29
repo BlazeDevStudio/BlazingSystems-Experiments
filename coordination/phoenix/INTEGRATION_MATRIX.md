@@ -1,3 +1,24 @@
+## PHX-MASTER UTC06 — exact-head integration gates
+
+### HARDWARE #381
+
+- Docs/PR head `f734bee84a526c38013f1a38903dd44942d4a80d`; source/test `82e5eadd4508939d43a98ee637b75ad2ae3eb307`; child of #354@fc842342.
+- Poll #46234447597 PASS; Mbed #46234447587 3/3 PASS; Native #46234447603 FAIL at PAY-0745; Full #46234447600 FAIL at `tests/controllers.sh:21` config_revision. HND-0700 and CI-0701 PASS; 14/14 target/platform jobs PASS; simulation/update/signing/publication skipped.
+- Candidate ESP8266/ESP32 sketches contain zero `config_revision` and zero `clearPending(true/false)` callsites; active v0.6 has one of each per board. Do not add dummy calls or weaken QA. QA owns assertions; CORE/HARDWARE own contract and firmware semantics.
+- The previous HND-0700 freshness and x86 package retrieval blockers are cleared at this head. PR description and #177 pointer remain stale and need HARDWARE-owner refresh.
+
+### COE #26 — FROZEN
+
+- Pinned source `6d4c9b48`; destination PR `b382d233`; source tree 2,391 entries, destination 286; rootfs 61 source / 62 destination (one unmapped diagnostic extra).
+- All 61 mapped runtime blobs/modes match; actual 46 identical / 15 derived vs summary 47/14. Pinned source vs current main: 33 same / 20 different / 8 absent.
+- Original tests 4/4 source/destination exact; derived tests 15/15 destination exact; migration map 18/19, omits voucher journal, and has stale run_focus/member_txn_journal hashes.
+- Four scoped PisoWiFi legal artifacts exact; source root NOTICE absent from COE root and other source-only license files are outside the selected intake. No blanket legal-completeness claim.
+- Intake/map destination branch pin differs from live PR branch. Five workflows CANCELLED. No staging/copy/move/overwrite/cherry-pick/retarget/destination write.
+
+[UTC06 full audit](PHX_MASTER_UTC06_20261129_HW381_F734BEE_COE26_EXACT_TREE_ROLE_CI_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC05 — exact-head integration gates
 
 ### HARDWARE #381

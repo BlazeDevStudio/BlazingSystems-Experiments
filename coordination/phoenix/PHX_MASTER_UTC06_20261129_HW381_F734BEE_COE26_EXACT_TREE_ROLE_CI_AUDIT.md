@@ -90,7 +90,7 @@ The intake/map still pin destination branch `feature/pisowifi-cleanup-stabilizat
 ## 5. Master structural and governance checks
 
 - `OWNERSHIP_ROUTES.json`: schema valid, 11 routes, one PHX-MASTER coordination-only route, target null, valid role names.
-- `INDEX.md`: 290 relative Markdown links resolve against the exact Master tree.
+- `INDEX.md`: initial 290-link scan found three legacy links with a redundant `coordination/phoenix/` prefix; the Master follow-up corrected those paths and added the UTC06 report link. Final index: 291/291 relative Markdown links resolve.
 - PR #288: 292/292 current changed paths are under `coordination/phoenix/`.
 - Master exact-head PR-triggered CI: no runs returned.
 - Experiments and COE ruleset lists: empty. Experiments main, named development, active v0.6 and COE main report `protected=false`.
