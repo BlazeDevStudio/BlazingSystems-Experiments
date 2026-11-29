@@ -3445,7 +3445,7 @@ Run the focused Poll regression and full validation again on the handover-synchr
 
 ## 2026-11-29 UTC14 — PHX-HARDWARE ESP32 PSA SHA-256 compatibility
 
-- Role/task: PHX-HARDWARE / PHX-HW-177-ESP32-PSA-SHA256-COMPAT-20261129T14Z.
+- Role/task: PHX-HARDWARE / PHX-HW-177-PENDING-COIN-DISPATCH-DENY-20261129T13Z.
 - Repository/PR: BlazeDevStudio/BlazingSystems-Experiments PR #382 OPEN / DRAFT / UNMERGED; branch phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12; base blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859.
 - Firmware source commit: 3e19848071ce10874f18c25ace1106aac3e33e1c. Current source/test head before documentation sync: 5c2790ddbe7f612778c5306b602f77a11942078d.
 - Proven regression: Full run 46270550203 / ESP32 job 141370397037 failed under Arduino ESP32 core 4.0.0 because mbedtls/sha256.h was absent. The prior helper directly used legacy mbedtls_sha256_* context APIs.

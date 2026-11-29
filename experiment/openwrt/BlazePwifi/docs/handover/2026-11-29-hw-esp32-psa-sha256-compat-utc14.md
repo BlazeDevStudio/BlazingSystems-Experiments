@@ -1,7 +1,7 @@
 # PHX-HARDWARE UTC14 — ESP32 PSA SHA-256 compatibility
 
 **Role:** PHX-HARDWARE  
-**Task:** `PHX-HW-177-ESP32-PSA-SHA256-COMPAT-20261129T14Z`  
+**Task:** `PHX-HW-177-PENDING-COIN-DISPATCH-DENY-20261129T13Z`  
 **Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
 **Issue:** [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177)  
 **Draft PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)  

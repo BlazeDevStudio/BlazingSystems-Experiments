@@ -723,7 +723,7 @@ Run the focused Poll regression and full validation again on the handover-synchr
 
 ## PHX-HARDWARE UTC14 — ESP32 PSA SHA-256 compatibility
 
-**Role:** PHX-HARDWARE · **Task:** PHX-HW-177-ESP32-PSA-SHA256-COMPAT-20261129T14Z  
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-177-PENDING-COIN-DISPATCH-DENY-20261129T13Z  
 **PR:** #382 (OPEN / DRAFT / UNMERGED) · **Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`  
 **Firmware source commit:** `3e19848071ce10874f18c25ace1106aac3e33e1c`  
 **Current source/test HEAD:** `5c2790ddbe7f612778c5306b602f77a11942078d`  
