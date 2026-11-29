@@ -1,3 +1,18 @@
+## PHX-MASTER UTC09 — current integration evidence (2026-11-29T09:40Z)
+
+| Boundary | Exact refs | Result |
+|---|---|---|
+| Active v0.6 poll / first coin sample | v0.6@`2fbd2475`; ESP8266 blob `12c4bb82`; ESP32 blob `29f1125d` | P0 #177 OPEN: synchronous poll precedes first coin sample on both boards |
+| HARDWARE cleanup-only #381 | docs `8f949f66`; source/test `f442fa37`; parent #354@`fc842342` | Poll/Mbed pass; Native PAY-0745 and Full validation fail; no physical acceptance |
+| #381 controller/pending interface | candidate blobs `4eac4226` / `0c698078`; active v0.6 `12c4bb82` / `29f1125d` | Candidate lacks `config_revision` and pending-clear callsites; do not add lexical decoys or weaken QA |
+| COE PisoWiFi intake | source `6d4c9b48`; destination PR #26@`b382d233`; COE main `a6513ab4` | 61 runtime rows: actual 46 identical / 15 derived; summary 47/14 stale |
+| COE test provenance | PR #26@`b382d233` | 4 original + 15 derived tests in intake; map has 14 derived rows, omits voucher and has two stale hashes |
+| COE branch/license | source `6d4c9b48`; destination `integration/ecosystem-nonproprietary-candidate-20261111` | Intake/map pin wrong branch `feature/pisowifi-cleanup-stabilization`; root LICENSE exact; prior 4/4 scoped legal audit exact |
+| COE release workflows | PR #26@`b382d233` | Five candidate workflows CANCELLED; release, hardware, full-CI and source-admission flags false |
+
+COE remains FROZEN / NO STAGING. Do not stage until the COE owner corrects classification, test row, hashes and branch pin and obtains non-cancelled exact-head CI. Full details: [UTC09 audit](PHX_MASTER_UTC09_20261129_HW381_F442FA37_COE26_SOURCE_INTAKE_AND_ROLE_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC08 — current integration evidence (2026-11-29T08:39Z)
 
 | Boundary | Exact refs | Result |
