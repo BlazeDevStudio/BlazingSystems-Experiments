@@ -1,3 +1,23 @@
+## PHX-MASTER UTC11 — exact live role heads and CI (2026-11-29T12:02:15.413Z)
+
+| Role / PR | Exact head | Exact-head result / owner action |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE remains owner-only |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL at HND-0700 freshness and ESP32 compile (`mbedtls/sha256.h` missing); API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow |
+| HARDWARE #381 | docs `348b63254e981f638895c1b2d74265cf2595610e`; source/test `b79defd2694da5cf1e7c18cbdd63daf372008248` | Poll #46259595807 PASS; Mbed #46259595772 3/3 PASS; Native #46259595785 FAIL at PAY-0745; Full #46259595765 FAIL at Controller protocol parity after HND-0700/CI-0701 PASS; 14/14 target/platform jobs + Android PASS; downstream release stages skipped |
+| COE RELEASE #35 | `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3` | Case-collision #45897198239 PASS; ImageBuilder sandbox #45897198204 FAIL at bubblewrap availability; Hardware/Shared #45897198326 FAIL at appliance-profile/staging validation |
+| COE CORE #45 | `9d76a134c1f6512aa40c20ec4d247306a71a8cce` | Overlay/Shell #44295049727 + case-collision #44295049903 PASS |
+| COE INTERCON #49 | `aeb8ff11b2f5db9a5f86280ab62ab988245f3919` | Stage 5.1 #44646341873 + case-collision #44646341992 PASS; Hardware/Shared #44646341922 fails ESP32 compile (`mbedtls/sha256.h` missing) |
+| COE integration #26 | `b382d233ff06c8791b1028bed3c617cc7b670d12` | Five candidate workflows #43096752563 / #43096752800 / #43096752557 / #43096752609 / #43096752632 CANCELLED; FROZEN / NO STAGING |
+
+HARDWARE updated issue #177 comment #7255026916 and the #172 control-plane pointer #7255030313 to docs head `348b6325` / source-test `b79defd2`. CORE remains separately owned by the active production continuation; Master did not start or perform CORE work.
+
+---
 ## PHX-MASTER UTC09 — exact live role heads and CI (2026-11-29T09:40Z)
 
 | Role / PR | Exact head | Exact-head result / owner action |

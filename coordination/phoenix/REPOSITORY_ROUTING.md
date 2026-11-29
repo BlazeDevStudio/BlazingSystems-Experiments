@@ -1,3 +1,14 @@
+## PHX-MASTER UTC11 — live ownership and destination routing (2026-11-29T12:03:33.624Z)
+
+- Canonical Experiments repository is `BlazeDevStudio/BlazingSystems-Experiments`; Master branch input is `5e4fa8e0cc846f8f70a6e20585826ae7b700cb0d`. Live main is `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named development is `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 is `2fbd2475e9f54878c316fa7cea2f228386b0e859`. No literal `development` branch was found.
+- `OWNERSHIP_ROUTES.json` remains unchanged: 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER owns `coordination/phoenix/` only and has target `null`. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source paths were changed.
+- PR #288 remains OPEN / DRAFT / UNMERGED; its base pointer `f4e8a891` differs from live main `6be5d19b`. Do not rebase or retarget without owner review.
+- HARDWARE #381 docs/source-test heads are `348b63254e981f638895c1b2d74265cf2595610e` / `b79defd2694da5cf1e7c18cbdd63daf372008248`. Hardware refreshed its #177 and #172 pointers; current exact-head CI is recorded in the UTC11 report.
+- COE #26 source intake pins Experiments@`6d4c9b487af4d768c4d7627654d119417fcc6e00` and destination branch `feature/pisowifi-cleanup-stabilization`, while live PR #26 uses `integration/ecosystem-nonproprietary-candidate-20261111`@`b382d233ff06c8791b1028bed3c617cc7b670d12`. Keep FROZEN until the COE owner corrects the manifest summary, test map, hashes and branch pin and obtains non-cancelled exact-head CI.
+- Four in-scope PisoWiFi legal blobs are exact. The source repository-root `NOTICE.md` is outside the PisoWiFi project root; no project-level `NOTICE.md` exists at source. Do not treat the absent COE root notice as a project-scope missing notice.
+- Private Drive v11/newer corrections remain NOT_ACCESSIBLE; no older snapshot substituted and no private IDs/content published.
+
+---
 ## PHX-MASTER UTC09 — routing, canonical repository and migration pin checkpoint (2026-11-29T09:40Z)
 
 - Canonical Experiments repository is `BlazeDevStudio/BlazingSystems-Experiments`; the active Master branch is `phoenix/master-coordination`. The root README at main still labels the project “BlazingSystems — Experiments” and links the legacy `github.com/BlazingSystems` profile/projects/labs/archives URLs; Repo-Admin metadata cleanup is required. Master does not edit root README in this coordination-only update.

@@ -2907,3 +2907,17 @@ For the COE #26 PisoWiFi candidate, the authoritative immutable source is SOURCE
 At the audited PR #26 head, all 61 runtime source/destination blob+mode rows and 4 original test identities match; 15 derived test blobs match, but MIGRATION_MAP has only 14 rows, omits voucher_txn_journal.sh and has two stale hashes. The runtime summary is 46 identical / 15 derived, not 47 / 14. The destination branch pin is stale. Keep FROZEN / NO STAGING until the owning COE roles repair these records and independent QA reviews the exact head.
 
 This is a provenance and review contract only. It does not authorize copying, migration, merge, release, payment admission or hardware acceptance.
+
+## 7.28 Exact-head role evidence and COE intake-map correction — UTC11 (2026-11-29T12:03:33.624Z)
+
+HARDWARE PR #381 currently has docs head `348b63254e981f638895c1b2d74265cf2595610e` and source/test commit `b79defd2694da5cf1e7c18cbdd63daf372008248`, child of #354@`fc842342596786e072630179acfbbc4feeb2ba02`. The source/test commit adds bounded host-lab runner timeouts and three deterministic timeout tests; the docs commit refreshes Hardware-owned handovers/ledger. No production ESP sketch, controller schema, financial journal, signer, witness or COE destination changed.
+
+- Exact docs-head Poll #46259595807 PASS; Mbed #46259595772 3/3 PASS.
+- Native #46259595785 FAILs QA-owned PAY-0745 because candidate sketches have zero `clearPending(true)` / `clearPending(false)` callsites. Active v0.6 has one of each per board.
+- Full #46259595765 passes HND-0700 and CI-0701, then fails Controller protocol parity: `tests/controllers.sh` requires `config_revision`; candidate ESP8266/ESP32 blobs `4eac4226` / `0c698078` contain zero, while active v0.6 blobs `12c4bb82` / `29f1125d` contain one each. Fourteen target/platform jobs and Android pass; update, simulations, signing and publication are skipped.
+- CORE owns the authenticated/versioned producer contract, HARDWARE owns firmware and host-lab consumers, QA owns independent semantic assertions, and MASTER owns cross-role coordination only. Do not add lexical decoys or weaken assertions.
+- Hardware refreshed issue #177 comment #7255026916 and control-plane pointer #7255030313 to docs head `348b6325` / source-test `b79defd2`. The active v0.6 poll-before-first-sample P0 remains unresolved.
+
+COE #26 remains FROZEN / NO STAGING. At source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00` and destination PR #26@`b382d233ff06c8791b1028bed3c617cc7b670d12`, complete recursive trees contain 2,391 source entries and 286 destination entries. All 61 runtime blob+mode identities match the intake; actual statuses are 46 identical / 15 derived, not the stale 47/14 summary. Four original tests and all 15 derived test blobs match intake; the map has 18 rows, omits `voucher_txn_journal.sh`, and has stale `run_focus.sh` / `member_txn_journal.sh` hashes. Four in-scope license/notice blobs are exact. The source repository-root NOTICE is outside the PisoWiFi project root, and no project-level NOTICE exists there; do not classify the absence of a COE root NOTICE as a PisoWiFi project-level omission. The destination branch pin is stale and all five candidate workflows are cancelled.
+
+This section records evidence and owner boundaries only. It authorizes no source change outside `coordination/phoenix/`, no staging, migration, merge, payment admission, physical acceptance or release.

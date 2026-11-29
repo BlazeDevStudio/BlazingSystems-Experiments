@@ -1,3 +1,13 @@
+## PHX-MASTER UTC11 — current live checkpoint (2026-11-29T12:02:15.413Z)
+
+- [UTC11 exact-head role-CI and COE provenance report](PHX_MASTER_UTC11_20261129_HW381_B79DEF_COE26_EXACT_TREE_AND_ROLE_CI_REVALIDATION.md).
+- Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master input `5e4fa8e0cc846f8f70a6e20585826ae7b700cb0d`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- HARDWARE #381 current docs head `348b63254e981f638895c1b2d74265cf2595610e` / source-test `b79defd2694da5cf1e7c18cbdd63daf372008248`: Poll #46259595807 PASS; Mbed #46259595772 3/3 PASS; Native #46259595785 PAY-0745 FAIL; Full #46259595765 Controller protocol parity FAIL after HND-0700/CI-0701 PASS, 14/14 target/platform jobs and Android PASS. Downstream update/simulation/signing/publication skipped.
+- P0 #177 remains OPEN: active v0.6 synchronous poll precedes first coin sample on ESP8266 (354→357) and ESP32 (314→318); source inspection only, no physical acceptance.
+- COE #26 remains FROZEN / NO STAGING: 61/61 runtime blob+mode identities match the pinned intake; actual 46 identical / 15 derived vs stale 47/14 summary; 4/4 original tests and 15/15 derived tests match intake; map has 18 rows, omits voucher, and has two stale hashes; 4/4 scoped legal artifacts exact; destination branch pin mismatches live PR.
+- Ownership remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. Private Drive v11/newer corrections NOT_ACCESSIBLE. Cleanup #266 remains OPEN / 0-of-7. Master verifier/suite NOT RUN. PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC09 — current live checkpoint (2026-11-29T09:40Z)
 
 - [UTC09 exact-head / COE intake-map / role-CI report](PHX_MASTER_UTC09_20261129_HW381_F442FA37_COE26_SOURCE_INTAKE_AND_ROLE_CI_REVALIDATION.md)

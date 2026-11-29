@@ -1,3 +1,18 @@
+## PHX-MASTER UTC11 — current integration evidence (2026-11-29T12:02:15.413Z)
+
+| Boundary | Exact refs | Result |
+|---|---|---|
+| Active v0.6 poll / first coin sample | v0.6@`2fbd2475e9f54878c316fa7cea2f228386b0e859`; ESP8266 blob `12c4bb82b6fddafe813674a0b5f692c1d3634073`; ESP32 blob `29f1125d52ff474a0d028ad41f7af201be1f0f9d` | P0 #177 OPEN: 3,500 ms synchronous poll at ESP8266 line 354 / ESP32 line 314 precedes first coin sample at 357 / 318 |
+| HARDWARE #381 current heads | docs `348b63254e981f638895c1b2d74265cf2595610e`; source/test `b79defd2694da5cf1e7c18cbdd63daf372008248`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02` | Poll #46259595807 PASS; Mbed #46259595772 3/3 PASS; Native #46259595785 PAY-0745 FAIL; Full #46259595765 Controller parity FAIL; HND-0700/CI-0701 PASS; 14/14 targets + Android PASS; downstream stages skipped |
+| #381 owner checkpoint | issue #177 comment [7255026916](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7255026916) | Updated in place to current docs/source heads; #172 pointer #7255030313 references it |
+| COE runtime intake | Experiments source@`6d4c9b487af4d768c4d7627654d119417fcc6e00`; COE PR #26@`b382d233ff06c8791b1028bed3c617cc7b670d12` | 61/61 source/destination blob+mode identities match intake; actual 46 identical / 15 derived vs stale summary 47/14 |
+| COE test provenance | PR #26@`b382d233` | 4/4 original tests and 15/15 derived test blobs/modes match intake; MIGRATION_MAP has 18 rows (4 original +14 derived), omits `voucher_txn_journal.sh`, and has stale `run_focus.sh` / `member_txn_journal.sh` hashes |
+| COE license scope | Source tree@`6d4c9b48`; destination #26@`b382d233` | Project LICENSE, QR LICENSE, TailAdmin LICENSE and TailAdmin NOTICE are 4/4 exact. Repository-level source NOTICE is outside `experiment/openwrt/BlazePwifi/`; no project-level NOTICE exists at source, so its absence at COE root is not a PisoWiFi project-level omission |
+| COE branch and CI | Intake source@`6d4c9b48`; live PR branch `integration/ecosystem-nonproprietary-candidate-20261111` | Manifest pins `feature/pisowifi-cleanup-stabilization`; five candidate workflows CANCELLED; release/hardware/full-CI/source-admission flags false. FROZEN / NO STAGING |
+
+COE source and destination recursive trees were complete/non-truncated (2,391 source entries / 286 destination entries). No staging, copy, move, overwrite, cherry-pick or destination write occurred. Full provenance and role evidence: [UTC11 report](PHX_MASTER_UTC11_20261129_HW381_B79DEF_COE26_EXACT_TREE_AND_ROLE_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC09 — current integration evidence (2026-11-29T09:40Z)
 
 | Boundary | Exact refs | Result |

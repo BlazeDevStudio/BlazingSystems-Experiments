@@ -1,3 +1,18 @@
+## PHX-MASTER UTC11 — terminal live-state summary (2026-11-29T12:03:33.624Z)
+
+- Master input `5e4fa8e0cc846f8f70a6e20585826ae7b700cb0d`; PR #288 OPEN / DRAFT / UNMERGED. Live main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` differs from PR base pointer `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; no rebase/retarget.
+- #381 current docs/source-test `348b63254e981f638895c1b2d74265cf2595610e` / `b79defd2694da5cf1e7c18cbdd63daf372008248`: docs-head Poll #46259595807 PASS; Mbed #46259595772 3/3 PASS; Native #46259595785 PAY-0745 FAIL; Full #46259595765 Controller protocol parity FAIL after HND-0700/CI-0701 PASS; 14/14 target/platform jobs and Android PASS; downstream update/simulation/signing/publication skipped.
+- #381 issue #177 comment #7255026916 and #172 pointer #7255030313 are updated to current docs/source heads. Candidate sketches still have zero `config_revision` and zero `clearPending(true/false)`; active v0.6 sketches have one of each per board. No dummy fields/calls or weakened QA.
+- Active v0.6 P0 remains: ESP8266 synchronous poll line 354 precedes first coin sample line 357; ESP32 line 314 precedes line 318. Source inspection only; no physical pulse/relay acceptance.
+- RENTAL #328 current exact-head Build #45622918468 FAILs HND-0700 freshness and ESP32 compile (`mbedtls/sha256.h` missing); focused API21/23, native-auth and APK identity checks pass.
+- COE #26 exact pinned tree audit: 61/61 runtime identities, actual 46/15 vs stale 47/14 summary; 4 original +15 derived test identities exact, map 18 rows with voucher missing and two stale hashes; four in-scope legal artifacts exact; branch pin mismatch; five workflows CANCELLED. FROZEN / NO STAGING.
+- COE main remains scaffold-only (3 tree entries); PR #26 candidate tree has 286 entries. No destination write.
+- Private Drive registry v11/newer corrections NOT_ACCESSIBLE; no Google Drive connector. No older registry substituted and no private IDs/content published. Cleanup #266 OPEN / 0-of-7.
+- Master Python suite and `verify_coordination.py` NOT RUN; no coordination-specific GitHub workflow exists and no authenticated local checkout is available. API-backed source/tree comparisons are not a local test run.
+
+PRODUCTION NO-GO. Full evidence and owner actions: [UTC11 report](PHX_MASTER_UTC11_20261129_HW381_B79DEF_COE26_EXACT_TREE_AND_ROLE_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC09 — terminal live-state summary (2026-11-29T09:40Z)
 
 - Master input `775930fa`; PR #288 OPEN / DRAFT / UNMERGED; live main `6be5d19b` differs from PR base pointer `f4e8a891`; no rebase/retarget.
