@@ -1,3 +1,15 @@
+## PHX-MASTER UTC15 — exact-head and provenance audit (2026-11-29T15:50:59Z)
+
+Master-only coordination update. New report: [UTC15 exact-head, deny-macro regression and COE provenance revalidation](PHX_MASTER_UTC15_20261129_HW382_F37013165_COE26_PROVENANCE_ROLE_CI_AUDIT.md).
+
+- Master starts at 9103ad1a; PR #288 remains OPEN/DRAFT/UNMERGED. Live main 6be5d19b; named development aad3aade; Master is 787 commits ahead / 1 behind main. No rebase or retarget.
+- HARDWARE #382 advanced to f37013165. Poll #46280370075 and Native #46280370077 PASS; the new harness rejects function-like, continued and undef denyRemoteControl macro mutations on both boards. Full #46280370073 fails HND-0700 freshness because handovers lag the source/workflow change; other target jobs were still running. PR body and canonical handovers still pin ed041495 / 3ddc5e49.
+- #381 remains separate: Native PAY-0745 and Full controller parity fail. Active v0.6 P0 #177 remains OPEN with poll-before-first-sample at ESP8266 354→357 and ESP32 314→318.
+- Role CI revalidated: CORE #252 build PASS; RENTAL #289 build/native-auth PASS; RENTAL #328 Full fails HND-0700 and ESP32 mbedtls header; PISONET #255 Windows Release PASS; QA #290 synthetic PASS, #292 no exact-head run; RELEASE #291 no exact-head run / non-mergeable.
+- COE #26 remains FROZEN: intake 61 runtime rows actual 46/15 vs summary 47/14; four original test pairs re-fetched, 15 derived tests vs 14 map rows, voucher row missing, two stale hashes; four scoped legal artifacts exact; separate Hardware firmware blobs differ and are not covered by PisoWiFi intake; five candidate workflows cancelled. No staging.
+- OWNERSHIP_ROUTES remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. Cleanup #266 OPEN / 0-of-7. Private Drive v11/newer corrections NOT ACCESSIBLE. Master Python suite NOT RUN. PRODUCTION NO-GO.
+---
+
 ## PHX-MASTER UTC14 — exact-head and provenance audit (2026-11-29T14:42:36Z)
 
 Master-only coordination update. New report: [PHX-MASTER UTC14 #382 / COE #26 exact-tree revalidation](PHX_MASTER_UTC14_20261129_HW382_EC182A20_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
