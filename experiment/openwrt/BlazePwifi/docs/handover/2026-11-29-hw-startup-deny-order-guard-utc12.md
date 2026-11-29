@@ -1,3 +1,13 @@
+## Terminal docs-head CI at `76baeb385e6c9cddae8b7944943bac0b97144c00` (source/test `9d0f8a91e01d097fe707c3e7c00deb129584abeb`)
+
+- Poll [#46261556941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261556941), job `141342180249`: PASS. Startup order plus six startup mutations across ESP8266/ESP32 pass; host poll model remains SIMULATED_ONLY; physical acceptance markers 0.
+- Mbed [#46261556961](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261556961): 3/3 PASS (source contract and ESP32 core 3.3.13/4.0.0).
+- Native [#46261557004](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261557004), job `141342180529`: FAIL at QA-owned PAY-0745.
+- Full [#46261557122](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261557122): TERMINAL FAIL at Controller protocol parity; HND-0700/CI-0701 PASS; 14/14 target/platform and Android PASS; downstream release stages skipped.
+- Physical coin/GPIO/relay/electrical/power-cut acceptance NOT TESTED; production NO-GO.
+
+---
+
 # PHX-HARDWARE UTC12 — startup deny order regression
 
 **Work item:** GitHub issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) · **Role:** PHX-HARDWARE  
@@ -15,8 +25,7 @@ Three deterministic failure injections run per board: missing startup deny, cond
 
 ## Exact-source CI
 
-- Poll [#46261090779](
-  https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261090779), job `141340713785`: **PASS**. Both boards report `STARTUP_DENY_ORDER_PASS`; all six startup mutations rejected (3 per board); existing 4/4 polarity combinations, 3,500 ms blocking-wait model, 80 pulse ticks, zero samples/acceptance during wait, remote-config/request-auth/output/GPIO suites pass; 14/14 GPIO writer bypass mutations rejected per board. `SIMULATED_ONLY=1`.
+- Poll [#46261090779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261090779), job `141340713785`: **PASS**. Both boards report `STARTUP_DENY_ORDER_PASS`; all six startup mutations rejected (3 per board); existing 4/4 polarity combinations, 3,500 ms blocking-wait model, 80 pulse ticks, zero samples/acceptance during wait, remote-config/request-auth/output/GPIO suites pass; 14/14 GPIO writer bypass mutations rejected per board. `SIMULATED_ONLY=1`.
 - ESP32 Mbed TLS [#46261094494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094494): **3/3 PASS** — source contract `141340834805`, core 3.3.13 `141340834448`, core 4.0.0 `141340834778`; both target builds clean-staged twice and matched their A/B application images.
 - Native Synthetic Journal [#46261094443](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094443), job `141340735247`: **FAIL** at QA-owned PAY-0745 `clearPending(true/false)` assertion. No dummy disposition calls added.
 - Full build [#46261094490](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094490): **PENDING** at this source checkpoint; no result inferred. Final docs-head Full run must be checked after handover synchronization.

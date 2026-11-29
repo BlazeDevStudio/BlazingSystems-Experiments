@@ -4152,3 +4152,13 @@ No production sketches, shared API, financial state, pending journal, signer, wi
 - Native [46261094443](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094443), job 141340735247: FAIL at QA-owned PAY-0745 clearPending(true/false) assertion; no dummy disposition calls.
 - Full source-head [46261094490](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094490): pending at this record; docs-head rerun required.
 - No production sketch/API/finance/journal/signer/witness/migration/QA source/COE destination changed. Active v0.6 poll-before-first-sample P0 remains open. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## 2026-11-29 — PHX-HARDWARE UTC12 terminal docs-head CI
+
+- PR #381 docs HEAD `76baeb385e6c9cddae8b7944943bac0b97144c00`; source/test SHA `9d0f8a91e01d097fe707c3e7c00deb129584abeb`; OPEN/DRAFT/UNMERGED, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- Poll [46261556941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261556941), job 141342180249: PASS; both board startup deny contracts and 6/6 startup mutations; 3,500 ms host wait/80 pulse-tick simulation, 4/4 polarity combinations, remote-config/request-auth, and 11 GPIO writer bypass API mutations per board all pass. SIMULATED_ONLY=1.
+- Mbed [46261556961](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261556961): 3/3 PASS; source contract 141342180665, ESP32 core 3.3.13 141342180632, core 4.0.0 141342180350; clean A/B images matched per core.
+- Native [46261557004](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261557004), job 141342180529: FAIL at QA-owned PAY-0745 clearPending(true/false) assertion.
+- Full [46261557122](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261557122): TERMINAL FAIL at validate job 141342244291, Controller protocol parity; HND-0700/CI-0701 PASS; 14/14 target/platform jobs and Android PASS; update bundle/browser simulation/signing/publication skipped.
+- No production sketch/API/finance/journal/signer/witness/migration/QA source/COE destination/physical device changed. P0 #177 remains open; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.

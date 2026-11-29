@@ -1,3 +1,15 @@
+## PHX-HARDWARE UTC12 — terminal exact docs-head CI (2026-11-29)
+
+- **PR #381 docs HEAD:** `76baeb385e6c9cddae8b7944943bac0b97144c00`; **source/test SHA:** `9d0f8a91e01d097fe707c3e7c00deb129584abeb`; PR remains OPEN / DRAFT / UNMERGED, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- **Poll** [#46261556941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261556941), job `141342180249`: **PASS**. ESP8266/ESP32 startup deny order passes; missing/conditional/late-deny mutations rejected 3/3 per board; 3,500 ms wait model, 80 pulse ticks, zero samples/acceptance during wait, 4/4 polarity combinations, remote-config and request-auth tests pass; GPIO writer bypass mutations rejected for all 11 API families on both boards. SIMULATED_ONLY=1; physical coin/relay/GPIO/power-cut markers remain 0.
+- **Mbed TLS** [#46261556961](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261556961): **3/3 PASS** — source contract `141342180665`, ESP32 core 3.3.13 `141342180632`, core 4.0.0 `141342180350`; clean A/B application images matched per core.
+- **Native Synthetic Journal** [#46261557004](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261557004), job `141342180529`: **FAIL** at QA-owned PAY-0745 `clearPending(true/false)` assertion. No dummy calls added.
+- **Full build** [#46261557122](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261557122): **TERMINAL FAIL** at validation job `141342244291`, Controller protocol parity (`tests/controllers.sh`). HND-0700, handover regression and CI-0701 PASS. ESP8266, ESP32, Android and all 14/14 target/platform jobs PASS. Update bundle, browser simulation, signing handoff and publication SKIPPED.
+- No production sketch/API/finance/journal/signer/witness/migration/QA source/COE destination or physical device changed. Active v0.6 poll-before-first-sample P0 remains OPEN. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- Updated UTC: 2026-11-29T12:22:36.091Z.
+
+---
+
 ## PHX-HARDWARE UTC12 — startup deny order guard (source/test terminal; docs-head integration pending)
 
 - PR #381 remains OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`, base #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
