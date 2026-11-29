@@ -83,7 +83,10 @@ def assert_gpio_writer_macro_compile_guards(source: str) -> dict:
             raise RuntimeError(f"GPIO writer compile guard must follow all includes: {name}")
         if match.end() >= first_declaration.start():
             raise RuntimeError(f"GPIO writer compile guard must precede declarations: {name}")
-        original = source[match.start():match.end()]
+        # Match offsets belong to the continuation-normalized view. The guard
+        # block itself contains no continuations, so keep the exact matched text
+        # instead of slicing the unnormalized source with shifted offsets.
+        original = match.group(0)
         if "GPIO writer macro override:" not in original:
             raise RuntimeError(f"GPIO writer compile guard has no diagnostic: {name}")
         guards[name] = original
