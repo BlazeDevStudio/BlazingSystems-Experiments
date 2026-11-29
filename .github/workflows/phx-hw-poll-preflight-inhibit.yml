@@ -7,6 +7,10 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
+      - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-pending-dispatch-deny-utc13.md'
   workflow_dispatch:
 permissions:
   contents: read

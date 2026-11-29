@@ -678,3 +678,45 @@ Member and rental code now fail closed on corrupt, noncanonical, overflowing pai
 From live development HEAD, create an isolated #31 work branch. Inspect the **existing** `tests/v060_member_receipt_failure_repro.sh`, `member.sh` paid mutation/transfer, and `tools/v060_journal_authority_native.c`; do not repeat established RED fixtures. Implement a bounded, crash-recoverable single authoritative paid-member balance+receipt journal with durable event deduplication and failure-injection for ACK-lost/partial writes. Keep #43/#34 and v0.6 migration blocked. Append verified evidence to the ledger and update the short CURRENT_STATE, not another megabyte-long root document.
 
 **Copy to new chat:** @GitHub CONTINUE `BlazingSystems/BlazingSystems-Experiments` Full BlazePwifi draft PR #30. Read `experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md`; check live HEAD. P0-0710 source `e0229927` Full #38076579117 PASS. P0 #31/#32/#34/#43 open; VERSION=0.5.3, no production v0.6.0. Next #31 integrated member money+receipt durability. No Codex, no Standalone Rental edits.
+
+## PHX-HARDWARE UTC13 PENDING DISPATCH DENY
+
+**Role:** PHX-HARDWARE  
+**Task:** `PHX-HW-177-PENDING-COIN-DISPATCH-DENY-20261129T13Z`  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
+**Issue:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177  
+**Draft PR:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382  
+**Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`  
+**Base:** `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`  
+**Source/test SHA:** `0f0b39e14e8d4c7e3dea91aa7e4d0d85a9df9b9d`
+
+### Proven defect and correction
+
+The deny-only v0.6 sketches disabled controller/coin/relay outputs before and after the synchronous poll, and preserved the pending journal, but the later pending-dispatch branch still called `post("coin", ...)` whenever pending data and Wi-Fi were ready. That could submit a preserved event while controller authorization was denied. It was a real fail-closed gap for coin/finance/replay.
+
+Both ESP8266 and ESP32 pending-dispatch conditions now additionally require `controllerEnabled && coinEnabled && insertMode`. The deny-only path therefore preserves pending evidence but does not submit it, receive an ACK, or clear it. No pending record is rewritten or discarded. This is intentionally deny-only and may require later CORE/QA reconciliation before a preserved event can be submitted.
+
+### Source and regression changes
+
+- Updated both active v0.6 Vendo sketches.
+- Extended `poll_preflight_inhibit_lab.py` to extract the actual enclosing `post("coin")` condition from each sketch.
+- Added six source mutations per board for missing controller, coin, insert-mode, pending-count, pending-ready and Wi-Fi guards.
+- Added a host C++ harness using the exact extracted condition. It checks each authorization flag independently, pending-ready and transport failures, an allowed fixture path, and that `denyRemoteControl()` leaves pending state intact while preventing dispatch.
+- The host harness remains SIMULATED; it does not model the complete firmware loop, persistent storage timing, a real controller, or physical coin/electrical behavior.
+
+### Exact-head CI at source commit
+
+- Focused Poll run [46270314031](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46270314031), job `141369550010`, checked out exact source SHA `0f0b39e14e8d4c7e3dea91aa7e4d0d85a9df9b9d`. It stopped at the new handover freshness assertion because this source commit intentionally preceded the append-only documentation sync. The source-specific assertions were not reached; a fresh run after this docs commit is required.
+- Native Synthetic Journal run [46270314025](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46270314025), job `141369549908`: PASS. Host/native CI only.
+- Full BlazePwifi run [46270314042](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46270314042): CI-0701 passed; validate failed in the existing controller-parity suite because this deny-only candidate does not publish the unapproved `config_revision` field. The ESP8266 build passed; the ESP32 and remaining target matrix were still running at this checkpoint. No production publication/signing was enabled.
+
+### Ownership, rollback and safety
+
+This is a continuation of Hardware-owned active v0.6 PR #382. PRs #239, #254 and #283 remain untouched. No CORE API, credit authority, ledger schema, receipt contract, pending-journal implementation, signer, witness, migration, QA-owned test, or CoinOperatedEcosystem destination was changed. No secrets, live money, flashing, device resets, production migration, signing, deployment, merge, or release tag.
+
+Physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, v1-to-v2 migration, durable accounting/replay, protected anti-rollback signer/witness and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
+
+### Next exact action
+
+Run the focused Poll regression and full validation again on the handover-synchronized PR head; inspect exact job results. Then obtain MASTER stack/base confirmation, CORE review of the authenticated-controller boundary, and QA review of pending-event disposition semantics. Keep coin/relay admission denied.
+

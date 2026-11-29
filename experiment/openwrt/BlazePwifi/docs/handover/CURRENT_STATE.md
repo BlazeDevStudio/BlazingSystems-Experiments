@@ -706,3 +706,45 @@
 > **COIN-20261021 LOGO REVIEW FAILURE — 2026-10-21 Asia/Manila, UNCOMMITTED:** Independent review reproduced a valid APK URL containing the literal branding marker being rewritten into image data because logo substitution ran after user URL insertion. New logo source is not accepted yet. Add URL-preservation RED and move logo substitution before inserting user-controlled values, then recheck all setup tests. Original three fixes at `b9d988a0df1570445ac2820f83e91e4f5891e98f` are exact-HEAD verified: Full #39492236306 and #39492187314, Windows #39492236189 all completed success. Owner additionally authorized R281 standalone tests; SSH read-only board query confirms Notion R281/OpenWrt 24.10.8. Browser inspection of `/rental` is blocked by the router's untrusted certificate; no warning bypass, config change, firmware write or paid operation performed. Credentials are not recorded in repository evidence. NEXT: repair proven logo interpolation bug, finish read-only installed-source inventory, push synchronized source and run fresh CI.
 
 > **COIN-20261021 OWNER ZIP SOURCE — IN PROGRESS, 2026-10-21 Asia/Manila:** Owner identified `branding/Logo-V2/Logo-V2-Branding-Package.zip` as the asset source. Use its exact `Logo-V2/ASSETS/logo-on-dark-from-board.png` (278x175, SHA-256 `c4e61f370a1a9541722f4fcee522cec8d20c3c9e2917fc1a32286f4870193690`; archive SHA-256 `8cd0d32f8023e7d8259a268f9bdbb6c7b3dfdf55d7ba2a205fd39f800bfa22b9`) instead of the larger original board. Keep bytes unchanged, display logo panel through viewport excluding packaged caption/white stripe, embed PNG offline and retain valid marker-containing URLs. Prior local logo source `977ec3fd90cf83ee589e82671c181ca41ed463c9` is superseded by this explicit source instruction and is not CI-proven. NEXT: switch to ZIP asset, rerun setup/branding tests, synchronize all handovers before push. R281 permission also permits isolated temporary entropy routine smoke tests in RAM only; installed service and persistent configuration remain untouched, no power-cut or release acceptance implied.
+
+## PHX-HARDWARE UTC13 PENDING DISPATCH DENY
+
+**Role:** PHX-HARDWARE  
+**Task:** `PHX-HW-177-PENDING-COIN-DISPATCH-DENY-20261129T13Z`  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
+**Issue:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177  
+**Draft PR:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382  
+**Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`  
+**Base:** `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`  
+**Source/test SHA:** `0f0b39e14e8d4c7e3dea91aa7e4d0d85a9df9b9d`
+
+### Proven defect and correction
+
+The deny-only v0.6 sketches disabled controller/coin/relay outputs before and after the synchronous poll, and preserved the pending journal, but the later pending-dispatch branch still called `post("coin", ...)` whenever pending data and Wi-Fi were ready. That could submit a preserved event while controller authorization was denied. It was a real fail-closed gap for coin/finance/replay.
+
+Both ESP8266 and ESP32 pending-dispatch conditions now additionally require `controllerEnabled && coinEnabled && insertMode`. The deny-only path therefore preserves pending evidence but does not submit it, receive an ACK, or clear it. No pending record is rewritten or discarded. This is intentionally deny-only and may require later CORE/QA reconciliation before a preserved event can be submitted.
+
+### Source and regression changes
+
+- Updated both active v0.6 Vendo sketches.
+- Extended `poll_preflight_inhibit_lab.py` to extract the actual enclosing `post("coin")` condition from each sketch.
+- Added six source mutations per board for missing controller, coin, insert-mode, pending-count, pending-ready and Wi-Fi guards.
+- Added a host C++ harness using the exact extracted condition. It checks each authorization flag independently, pending-ready and transport failures, an allowed fixture path, and that `denyRemoteControl()` leaves pending state intact while preventing dispatch.
+- The host harness remains SIMULATED; it does not model the complete firmware loop, persistent storage timing, a real controller, or physical coin/electrical behavior.
+
+### Exact-head CI at source commit
+
+- Focused Poll run [46270314031](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46270314031), job `141369550010`, checked out exact source SHA `0f0b39e14e8d4c7e3dea91aa7e4d0d85a9df9b9d`. It stopped at the new handover freshness assertion because this source commit intentionally preceded the append-only documentation sync. The source-specific assertions were not reached; a fresh run after this docs commit is required.
+- Native Synthetic Journal run [46270314025](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46270314025), job `141369549908`: PASS. Host/native CI only.
+- Full BlazePwifi run [46270314042](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46270314042): CI-0701 passed; validate failed in the existing controller-parity suite because this deny-only candidate does not publish the unapproved `config_revision` field. The ESP8266 build passed; the ESP32 and remaining target matrix were still running at this checkpoint. No production publication/signing was enabled.
+
+### Ownership, rollback and safety
+
+This is a continuation of Hardware-owned active v0.6 PR #382. PRs #239, #254 and #283 remain untouched. No CORE API, credit authority, ledger schema, receipt contract, pending-journal implementation, signer, witness, migration, QA-owned test, or CoinOperatedEcosystem destination was changed. No secrets, live money, flashing, device resets, production migration, signing, deployment, merge, or release tag.
+
+Physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, v1-to-v2 migration, durable accounting/replay, protected anti-rollback signer/witness and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
+
+### Next exact action
+
+Run the focused Poll regression and full validation again on the handover-synchronized PR head; inspect exact job results. Then obtain MASTER stack/base confirmation, CORE review of the authenticated-controller boundary, and QA review of pending-event disposition semantics. Keep coin/relay admission denied.
+
