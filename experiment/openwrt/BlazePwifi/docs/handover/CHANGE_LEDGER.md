@@ -3640,3 +3640,14 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Exact-head Poll/Mbed CI is pending the isolated branch push trigger. No production firmware, GPIO runtime, coin/relay admission, controller API, journal, finance, signer, witness, migration, QA source or COE destination changed.
 - Physical coin/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
 - Next: run exact-head Poll/Mbed, then synchronized Full; preserve deny-only admission.
+
+
+## 2026-11-29 — PHX-HARDWARE bounded process-output contract correction (UTC22)
+
+- PR #384 remains OPEN / DRAFT / UNMERGED on phoenix/hw-active-v06-output-guard-offsets-20261129-utc21, child of #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd; MASTER task ID remains null/unassigned.
+- Runtime helper commit c8da420 replaces subprocess.run(capture_output=True) with Popen, concurrent pipe readers, incremental UTF-8 decoding and a 4,000-character tail per stream; compile/harness bounds remain 30s/5s.
+- Exact-head Poll runtime tests passed in #46320017023 and #46320468847: timeout injections, 256 KiB stdout/stderr tail cap, real timeout partial tails, nonpositive timeout rejection, and both-board deny/poll source regressions. Both runs then failed in the structural contract, not runtime helper behavior. First failure: the contract did not recognize the injectable popen_factory default; second failure: AST default-argument alignment was incorrect.
+- Corrected structural contract commit 43a8b56 aligns defaults with trailing positional arguments and requires popen_factory=subprocess.Popen, concurrent readers, and absence of run/communicate/capture_output. Exact-head Poll/Mbed at 43a8b56 is pending.
+- Test-first commit 3e6a04f added the successful-output cap regression. The first Full run #46319516713 failed at HND-0700 before source tests; no CI RED is claimed. Local behavioral reproduction using c8da420 passed the timeout/output tests and C++ compile/run smoke.
+- No production firmware, GPIO runtime, coin/relay admission, controller API, journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
+- Next: verify exact-head Poll/Mbed and synchronized Full; keep default-deny.
