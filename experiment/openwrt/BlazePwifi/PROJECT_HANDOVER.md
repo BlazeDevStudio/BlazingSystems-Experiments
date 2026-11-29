@@ -1,13 +1,13 @@
 <!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:START -->
-> **PHX-HARDWARE UTC20 — IN PROGRESS; cleanup-only module extraction in existing DRAFT #383.**
+> **PHX-HARDWARE UTC20 — test-first RED captured; module extraction remains IN PROGRESS in DRAFT #383.**
 >
-> Task: `PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z` · branch `phoenix/hw-active-v06-output-preload-20261129-utc17` · base `9e09035fad7aeba24871c4db03842ec768c19272`.
-> Intent: move the inline C++ output-sequence harness into an adjacent fixture module; preserve every fixture byte and substitution marker; add a structural boundary regression and Poll workflow coverage.
-> Hazards: host-test tooling only. No production sketch/GPIO, coin or relay admission, controller/API, pending journal, finance, signer/witness, migration, QA source or COE destination changes. Parent #382 stays deny-only.
-> Success: test-first RED on the inline fixture, then exact-preserving extraction and final-head Poll/Mbed PASS. Full controller parity remains a separate gate.
-> Failure/rollback: leave #383 DRAFT; revert only this branch's new commits, without force-push. No physical hardware or customer state is involved.
-> **Next exact action:** add the module-boundary contract test and Poll workflow step, then verify its expected RED result.
+> Task: PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z · branch phoenix/hw-active-v06-output-preload-20261129-utc17 · current head 7020141f18620339dde062f004c2fb8a55820f7d · base #382@89660598ea4d375a4c4b249c87e9e0cae2814c4d.
+> The new structural guard intentionally fails while CPP is still embedded in output_enable_sequence_lab.py: Poll #46309039440, exact-source job 141490971129, failed at the new module-boundary step with OUTPUT_FIXTURE_MODULE_BOUNDARY_FAIL: CPP is still defined inline in the runner. This is the expected RED proof, not a production failure.
+> Native #46309039462, job 141490971267, PASS. Mbed TLS core 3.3.13/4.0.0 and Full #46309039444 were still running at this checkpoint.
+> Hazards remain limited to host-test organization. No production sketch/GPIO, coin/relay admission, controller/API, pending journal, finance, signer/witness, migration, QA source or COE destination changed. Parent #382 stays deny-only.
+> **Next exact action:** move the exact C++ fixture literal into the adjacent module, import it from the runner, verify byte equality against parent #383, then rerun Poll/Mbed and synchronized Full.
 <!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:END -->
+
 
 <!-- PHX-HARDWARE UTC19 SHARED CXX EXTRACTOR:START -->
 > **PHX-HARDWARE UTC19 — output-enable lab now reuses the shared lexical-safe C++ extractor; duplicate parser removed. Poll/Mbed 3/3 and Native CI VERIFIED; synchronized Full #46302359722 HND/CI PASS, controller parity FAIL, 14/14 target/platform PASS.**

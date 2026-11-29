@@ -3530,3 +3530,15 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - **Code commit:** not committed.
 - **Ledger provenance:** current candidate preserves the exact #382 parent ledger prefix (base 1,089,880 bytes; candidate 1,098,057 bytes) before this new append.
 - **NEXT EXACT ACTION:** add the structural module-boundary test and wire it into the Hardware Poll workflow, then capture the expected RED run.
+
+## PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-RED-20261129T20Z — 2026-11-30 04:44 Asia/Manila
+
+- ID/scope: PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z; P2; Hardware-owned host-lab module boundary only.
+- Status: failed (expected test-first RED; implementation remains in_progress).
+- Repository/branch: BlazeDevStudio/BlazingSystems-Experiments; phoenix/hw-active-v06-output-preload-20261129-utc17; PR #383 remains OPEN / DRAFT / UNMERGED; parent #382@89660598ea4d375a4c4b249c87e9e0cae2814c4d.
+- Code/test commit: 7020141f18620339dde062f004c2fb8a55820f7d adds .github/scripts/phx-hw-output-enable-module-contract.py and wires it into .github/workflows/phx-hw-poll-preflight-inhibit.yml.
+- Expected RED evidence: Poll #46309039440, exact-source job 141490971129, failed at the new module-boundary step with OUTPUT_FIXTURE_MODULE_BOUNDARY_FAIL: CPP is still defined inline in the runner. The earlier poll/preflight regression in the same job passed before the intentional failure.
+- Other exact-head evidence at checkpoint: Native #46309039462, job 141490971267, PASS. Mbed TLS 3.3.13 job 141490971434 and 4.0.0 job 141490971389 were IN_PROGRESS; Full #46309039444 was IN_PROGRESS.
+- Failure meaning: the new contract correctly detects the existing inline C++ fixture. This is expected RED, not evidence of a runtime/firmware defect.
+- Safety/rollback: no .ino, GPIO, coin/relay admission, API, journal, finance, signer, witness, migration, QA source or COE destination changed. Revert only this branch's new test/module commits if needed; no force-push, flash, reset or production action.
+- NEXT EXACT ACTION: extract the exact CPP literal into adjacent output_enable_sequence_lab_cpp.py, import it in the runner, compare fixture bytes against parent #383, then rerun exact-head Poll/Mbed and synchronized Full.
