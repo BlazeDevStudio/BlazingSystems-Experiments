@@ -14,7 +14,7 @@ import re
 import subprocess
 import tempfile
 
-from firmware_source_extract import mask_non_code
+from firmware_source_extract import extract_function, mask_non_code
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARDS = (
@@ -24,86 +24,11 @@ BOARDS = (
 
 
 def extract(source: str, name: str) -> str:
-    """Extract one C++ function while ignoring braces in lexical non-code regions."""
-    match = re.search(r"\bvoid\s+" + re.escape(name) + r"\s*\([^)]*\)\s*\{", source)
-    if not match:
-        raise RuntimeError(f"missing production function: {name}")
-
-    opening = match.end() - 1
-    if source[opening] != "{":
-        raise RuntimeError(f"missing function body opener: {name}")
-
-    depth = 0
-    index = opening
-    while index < len(source):
-        if source.startswith("//", index):
-            # C++ translation splices backslash-newline before recognizing
-            # line comments, including CRLF source files.
-            index += 2
-            while index < len(source):
-                newline = source.find("\n", index)
-                if newline < 0:
-                    index = len(source)
-                    break
-                line_end = newline - 1 if newline > 0 and source[newline - 1] == "\r" else newline
-                continued = line_end > index and source[line_end - 1] == "\\"
-                index = newline + 1
-                if not continued:
-                    break
-            continue
-
-        if source.startswith("/*", index):
-            close = source.find("*/", index + 2)
-            if close < 0:
-                raise RuntimeError(f"unterminated block comment in function: {name}")
-            index = close + 2
-            continue
-
-        if source.startswith('R"', index):
-            # C++ raw-string delimiters are at most 16 characters and cannot
-            # contain whitespace, parentheses, or a backslash.
-            open_paren = source.find("(", index + 2, min(len(source), index + 19))
-            if open_paren >= 0:
-                delimiter = source[index + 2:open_paren]
-                if len(delimiter) > 16 or any(
-                    character.isspace() or character in "()\\" for character in delimiter
-                ):
-                    raise RuntimeError(f"invalid raw-string delimiter in function: {name}")
-                terminator = ")" + delimiter + '"'
-                close = source.find(terminator, open_paren + 1)
-                if close < 0:
-                    raise RuntimeError(f"unterminated raw string literal in function: {name}")
-                index = close + len(terminator)
-                continue
-
-        character = source[index]
-        if character in ("'", '"'):
-            quote = character
-            index += 1
-            while index < len(source):
-                if source[index] == "\\":
-                    index += 2
-                    continue
-                if source[index] == quote:
-                    index += 1
-                    break
-                index += 1
-            else:
-                raise RuntimeError(f"unterminated string/character literal in function: {name}")
-            continue
-
-        if character == "{":
-            depth += 1
-        elif character == "}":
-            depth -= 1
-            if depth == 0:
-                return source[match.start():index + 1]
-            if depth < 0:
-                raise RuntimeError(f"unexpected closing brace in function: {name}")
-        index += 1
-
-    raise RuntimeError(f"unbalanced production function: {name}")
-
+    """Use the shared lexical-safe C/C++ extractor used by Hardware host labs."""
+    try:
+        return extract_function(source, f"void {name}")
+    except AssertionError as exc:
+        raise RuntimeError(str(exc)) from exc
 CPP = r'''
 #include <iostream>
 #include <vector>
