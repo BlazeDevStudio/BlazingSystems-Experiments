@@ -1,3 +1,12 @@
+## 7.32 Deny-callsite preprocessor integrity and exact-head handover gate (2026-11-29T15:50:59Z)
+
+A visible source call to the deny primitive is not sufficient evidence if preprocessing can replace or undefine it before compilation. HARDWARE #382's Poll harness at source/test HEAD f37013165 now masks non-code, folds continued preprocessor directives, rejects function-like #define, continued #define and #undef overrides of denyRemoteControl, and compiles a macro-neutralized harness that must fail. Exact Poll #46280370075 logged all three mutation classes rejected on ESP8266 and ESP32; Native #46280370077 also passed. This is host/source-extracted CI evidence, not physical GPIO/electrical acceptance.
+
+The current Full run #46280370073 fails the mandatory HND-0700 freshness gate because the Hardware source/workflow change is newer than PROJECT_HANDOVER.md. Do not bypass the gate or claim controller parity was freshly tested at f37013165; the previous tested head ed041495 failed tests/controllers.sh because candidate sketches have zero config_revision occurrences while the active base has one per board. The candidate remains deny-only.
+
+CORE owns the authenticated/versioned register-poll-receipt-disposition producer contract and golden vectors. HARDWARE owns firmware consumers and source-extracted labs. QA owns independent semantic assertions. MASTER owns cross-role contract coordination only. No decoy field, dummy disposition call, weakened assertion or positive coin/relay admission is authorized by this finding.
+---
+
 ## 7.31 HARDWARE #381 / #382 — distinct deny-only and controller-parity boundaries (2026-11-29T14:42:36Z)
 
 Do not collapse the two Hardware tracks into one result:
