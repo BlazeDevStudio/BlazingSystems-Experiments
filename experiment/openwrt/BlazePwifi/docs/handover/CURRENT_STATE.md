@@ -1,3 +1,15 @@
+## PHX-HARDWARE UTC11 — poll-lab subprocess timeout guard
+
+- Source/test SHA: `6ee3bfd7f90454a9b43c5e4c22db2e2c676e7850`; PR #381 remains OPEN / DRAFT / UNMERGED.
+- RED #46258394444 job 141332210696 confirmed both injected TimeoutExpired paths escaped uncaught.
+- GREEN Poll #46258536596 job 141332656476 and PR Poll #46258543636 job 141332677409: PASS; timeout failure-injection tests 2/2 PASS and existing Hardware host-lab checks PASS.
+- Native #46258543637 job 141332677658 still fails at QA-owned PAY-0745. Full #46258543634 failed HND-0700 because the source SHA was not yet in this handover; exact docs-head rerun required. Mbed #46258543630 was pending at this checkpoint.
+- No production firmware or shared API changed. Coin/relay remains denied. Host pulse behavior SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+See [narrow UTC11 handover](2026-11-29-hw-poll-runner-timeout-utc11.md).
+
+---
+
 ## PHX-HARDWARE UTC11 terminal CI reconciliation (2026-11-29T11:20:25.003Z)
 
 - **PR #381** remains OPEN / DRAFT / UNMERGED. Source/test commit: `7db102109721b9a7a70041719b714a39b98378a9`; docs head before this reconciliation: `d6fd6db1c0e138353c5106a7bcca068aa03e12bb`.

@@ -4104,3 +4104,15 @@ No production sketches, shared API, financial state, pending journal, signer, wi
 - Poll docs-head #46256225030 job 141325329158 PASS. Mbed docs-head #46256225116 3/3 PASS: source contract 141325464947, core 3.3.13 job 141325464659, core 4.0.0 job 141325464883.
 - Native docs-head #46256225073 job 141325329181 FAIL at QA-owned PAY-0745 clearPending(true/false) assertion. Full docs-head #46256225181: HND-0700 and CI-0701 PASS; controller protocol parity FAIL; 14/14 target/platform jobs PASS including ESP8266, ESP32 and Android. Update bundle/simulation/signing/publication skipped.
 - This is test-lab modularization only; no production sketch, API, finance, journal, signer, witness, migration, QA source or COE destination changed. Physical coin/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## 2026-11-29 UTC11 — PHX-HARDWARE bounded poll-lab subprocess deadlines
+
+- Task `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`; PR #381 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- Source/test commit `6ee3bfd7f90454a9b43c5e4c22db2e2c676e7850`: added 30-second compile and 5-second harness deadlines, labeled TimeoutExpired diagnostics with partial output, AST boundary checks, and two deterministic failure-injection tests. Both compile and harness runner paths use the shared bounded helper.
+- Test-first RED: Poll #46258394444 job 141332210696 failed as expected because TimeoutExpired escaped uncaught and subprocess.run had no timeout kwarg.
+- GREEN: Poll #46258536596 job 141332656476 PASS; PR Poll #46258543636 job 141332677409 PASS; timeout failure-injection tests 2/2 PASS; existing poll/deny/relay/pending and GPIO writer mutation checks PASS. Physical GPIO/power-cut markers remain 0.
+- Native #46258543637 job 141332677658 FAIL at QA-owned PAY-0745; no unsafe disposition calls added. Full #46258543634 validate job 141332806276 failed HND-0700 freshness because the source commit was not yet in the handover; this record and the canonical handover updates above resolve the missing source reference, and an exact docs-head Full rerun is required. Mbed #46258543630 was still in progress when this entry was prepared.
+- No production sketch, controller API, financial state, pending journal, signer, witness, migration, QA source or COE destination changed. Coin/relay admission remains denied.
+- Runner and host-lab checks CI VERIFIED; pulse behavior SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+

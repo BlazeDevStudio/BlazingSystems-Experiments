@@ -1,3 +1,18 @@
+## PHX-HARDWARE UTC11 — bounded poll-lab subprocess deadlines (2026-11-29T11:44:30Z)
+
+- **Role/task:** PHX-HARDWARE · `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`
+- **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- **Source/test SHA:** `6ee3bfd7f90454a9b43c5e4c22db2e2c676e7850`.
+- **Change:** poll host-lab compiler and harness subprocesses now have finite 30-second / 5-second deadlines. TimeoutExpired becomes a labeled AssertionError with captured partial output. Added two deterministic failure-injection tests and AST checks that both entry points use the bounded helper.
+- **Test-first RED:** [Poll #46258394444](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46258394444), job `141332210696`, failed as expected: both injected compile/run TimeoutExpired exceptions escaped uncaught; no timeout keyword was passed.
+- **GREEN:** [Poll #46258536596](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46258536596), job `141332656476`, PASS; [PR Poll #46258543636](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46258543636), job `141332677409`, PASS. New failure-injection tests 2/2 PASS; existing poll/deny/relay/pending and 66 GPIO writer mutations PASS. Physical GPIO/power-cut markers remain 0.
+- **Inherited independent gates:** Native [#46258543637](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46258543637), job `141332677658`, FAIL at QA-owned PAY-0745 pending-disposition assertion. Full source-head [#46258543634](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46258543634), validate job `141332806276`, failed HND-0700 freshness because this source SHA was not yet recorded in the canonical handover; this docs update resolves that sequencing condition, and an exact docs-head Full rerun is required. Mbed source-head run #46258543630 was still in progress at this checkpoint; no result is inferred.
+- **Scope boundary:** no production `.ino`, controller API, financial state, pending journal, signer, witness, migration, QA-owned source or CoinOperatedEcosystem destination changed. Coin/relay admission remains denied.
+- **Readiness:** poll-lab timeout handling and mutation checks **CI VERIFIED**; blocking-poll pulse behavior **SIMULATED** only; physical coin/GPIO/relay/electrical acceptance and 150 power cuts / 30-device 24-hour soak **NOT TESTED**; signer/witness, v1→v2 migration, durable accounting/replay and independent release signoff **NOT ACCEPTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- **Next:** exact docs-head Poll/Full/Mbed revalidation; CORE/QA publish and independently accept authenticated controller and pending-disposition semantics; Hardware remains deny-only.
+
+---
+
 ## PHX-HARDWARE UTC11 terminal CI reconciliation (2026-11-29T11:20:25.003Z)
 
 - **PR #381** remains OPEN / DRAFT / UNMERGED. Source/test commit: `7db102109721b9a7a70041719b714a39b98378a9`; docs head before this reconciliation: `d6fd6db1c0e138353c5106a7bcca068aa03e12bb`.
