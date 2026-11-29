@@ -1,3 +1,28 @@
+## PHX-MASTER UTC07 — exact role heads and CI (2026-11-29)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| PHX-CORE #252 | `c82705f2` | Build #42698139210 PASS; owner-only |
+| PHX-RENTAL #289 | `68928774` | Build #43653329229 + native-auth #43653329235 PASS |
+| PHX-RENTAL #328 | `10fc200b` | Build #45622918468 FAIL; ESP32 core 4.0.0 missing `mbedtls/sha256.h`; API21/23, native-auth/recovery and APK identity PASS |
+| PHX-PISONET #255 | `d01fd164` | Windows Release #42462978704 PASS |
+| PHX-QA #290 | `5c29d159` | Windows synthetic #43633486963 PASS |
+| PHX-QA #292 | `75a3f66d` | No exact-head workflow; base is stale Master `b1ca02e2` |
+| PHX-RELEASE #291 | `bf339a76` | No exact-head workflow; mergeable=false |
+| PHX-RELEASE #242 | `36c0d0bb` | No exact-head workflow; mergeable=false |
+| PHX-HARDWARE #381 | docs `f734bee8`, source/test `82e5eadd` | Poll #46234447597 PASS; Mbed #46234447587 3/3 PASS; Native #46234447603 PAY-0745 FAIL; Full #46234447600 controller `config_revision` FAIL after HND-0700/CI-0701 PASS and 14/14 targets PASS |
+| PHX-HARDWARE #380 | `6189b047` | Poll #46194206217 + Mbed #46194206233 PASS; Full #46194206228 FAIL; Native not run |
+| PHX-HARDWARE #354 | `fc842342` | Poll/Mbed PASS; Native #45864684295 + Full #45864684497 FAIL |
+| COE RELEASE #35 | live API head `bc57ba8e` | Case-collision PASS; sandbox + Hardware/Shared FAIL; PR body still cites `e1ad4fad`, owner reconciliation needed |
+| COE CORE #45 | `9d76a134` | Overlay/Shell + case-collision PASS |
+| COE INTERCON #49 | `aeb8ff11` | Stage 5.1 + case-collision PASS; Hardware/Shared FAIL |
+| COE integration #26 | `b382d233` | Five candidate workflows CANCELLED; FROZEN |
+
+#381 is a cleanup-only child of #354. The source/test change at `82e5eadd` fixes a host-lab fixture newline; no production `.ino` behavior changed. QA owns PAY-0745 and controller assertion semantics; CORE/HARDWARE own producer/firmware semantics. HARDWARE owns its stale Master-pin paragraph and #177 pointer. CORE remained read-only; no parallel CORE worker was started.
+
+[UTC07 full audit](PHX_MASTER_UTC07_20261129_HW381_F734BEE_COE26_MANIFEST_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC06 — exact role heads and CI (2026-11-29)
 
 | Role / PR | Exact head | Exact-head evidence |
