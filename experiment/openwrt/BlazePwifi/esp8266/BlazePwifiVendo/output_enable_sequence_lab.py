@@ -199,10 +199,10 @@ def assert_gpio_writer_macros_unmodified(source: str) -> None:
     harness still sees the original call text. Fail closed before extraction.
     """
     masked = mask_non_code(source)
-    logical = re.sub(r"\\\\\\r?\\n", "", masked)
+    logical = re.sub(r"\\\r?\n", "", masked)
     names = "|".join(re.escape(name) for name in GPIO_WRITER_MACROS)
     match = re.search(
-        rf"(?m)^[ \\t]*#[ \\t]*(?:define|undef)[ \\t]+(?:{names})\\b",
+        rf"(?m)^[ \t]*#[ \t]*(?:define|undef)[ \t]+(?:{names})\b",
         logical,
     )
     if match:
@@ -306,11 +306,11 @@ def verify_gpio_writer_macro_regressions(
     """Prove local GPIO writer macros are rejected and decoys remain harmless."""
     assert_gpio_writer_macros_unmodified(source)
     mutations = (
-        ("writeLogical function-like", "#define writeLogical(...) ((void)0)\\n", "", "#define writeLogical(...) ((void)0)\\n"),
-        ("digitalWrite function-like", "#define digitalWrite(...) ((void)0)\\n", "#define digitalWrite(...) ((void)0)\\n", ""),
-        ("pinMode object-like", "#define pinMode noPinMode\\n", "", "#define pinMode noPinMode\\n"),
-        ("continued digitalWrite", "#define digitalWrite(...) \\\\n    ((void)0)\\n", "#define digitalWrite(...) \\\\n    ((void)0)\\n", ""),
-        ("undef pinMode", "#undef pinMode\\n", "", "#undef pinMode\\n"),
+        ("writeLogical function-like", "#define writeLogical(...) ((void)0)\n", "", "#define writeLogical(...) ((void)0)\n"),
+        ("digitalWrite function-like", "#define digitalWrite(...) ((void)0)\n", "#define digitalWrite(...) ((void)0)\n", ""),
+        ("pinMode object-like", "#define pinMode noPinMode\n", "", "#define pinMode noPinMode\n"),
+        ("continued digitalWrite", "#define digitalWrite(...) \\\n    ((void)0)\n", "#define digitalWrite(...) \\\n    ((void)0)\n", ""),
+        ("undef pinMode", "#undef pinMode\n", "", "#undef pinMode\n"),
     )
     for label, directive, before_write, before_configure in mutations:
         mutated = directive + source
@@ -330,8 +330,8 @@ def verify_gpio_writer_macro_regressions(
         print(f"{board}: {label} source mutation rejected")
 
     decoy = (
-        'const char *macroDecoy = "#define digitalWrite(...) ((void)0)";\\n'
-        "// #undef pinMode\\n"
+        'const char *macroDecoy = "#define digitalWrite(...) ((void)0)";\n'
+        "// #undef pinMode\n"
         + source
     )
     assert_gpio_writer_macros_unmodified(decoy)
