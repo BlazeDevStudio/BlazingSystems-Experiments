@@ -2871,3 +2871,14 @@ Do not add decoy config_revision/response_sig fields, enable positive admission,
 - Do not add a decoy config_revision, infer flat/nested response shapes, invent response_sig, or enable positive coin/relay admission to satisfy a literal test. Keep admission DENIED until CORE contract review, HARDWARE implementation and independent QA verify the same exact source SHA.
 - Active v0.6@2fbd2475 still calls synchronous post("poll") before the first coin sample: ESP8266 lines 354→357 and ESP32 314→318. P0 #177 remains OPEN. This is source-order inspection, not physical pulse acceptance.
 - HARDWARE #381's current docs-head Full workflow still fails Controller parity after 14/14 target/platform jobs pass; this is not hardware acceptance or a reason to alter the shared contract without CORE/QA review.
+---
+
+## 7.27 Ownership routing metadata is not a migration source pin
+
+OWNERSHIP_ROUTES.json describes role ownership and candidate destination routing. Its source_ref value f4e8a891 is a historical routing baseline; it is not the file-level source identity for COE #26 and must not be used as an implicit copy or staging authority.
+
+For the COE #26 PisoWiFi candidate, the authoritative immutable source is SOURCE_INTAKE.json source.commit 6d4c9b487af4d768c4d7627654d119417fcc6e00. Verify each mapped file against source_git_blob, destination_git_blob and git_mode, and verify derived tests separately. The live destination PR branch must also match the branch pin before any staging review.
+
+At the audited PR #26 head, all 61 runtime source/destination blob+mode rows and 4 original test identities match; 15 derived test blobs match, but MIGRATION_MAP has only 14 rows, omits voucher_txn_journal.sh and has two stale hashes. The runtime summary is 46 identical / 15 derived, not 47 / 14. The destination branch pin is stale. Keep FROZEN / NO STAGING until the owning COE roles repair these records and independent QA reviews the exact head.
+
+This is a provenance and review contract only. It does not authorize copying, migration, merge, release, payment admission or hardware acceptance.

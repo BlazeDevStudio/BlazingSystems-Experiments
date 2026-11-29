@@ -1,3 +1,31 @@
+## PHX-MASTER UTC07 FINAL — exact-head integration and migration gates
+
+### HARDWARE #381
+
+- Docs/PR head f734bee84a526c38013f1a38903dd44942d4a80d; source/test 82e5eadd4508939d43a98ee637b75ad2ae3eb307; child of #354@fc842342.
+- Poll #46234447597 PASS; Mbed #46234447587 3/3 PASS; Native #46234447603 FAIL at PAY-0745; Full #46234447600 FAIL at Controller protocol parity. HND-0700/CI-0701 PASS; 14/14 target/platform jobs PASS; update/simulation/signing/publication skipped.
+- Candidate sketches omit config_revision and clearPending(true/false) callsites required by existing QA assertions. Active v0.6 contains them. CORE/HARDWARE/QA must resolve semantics; no decoy fields/calls or weakened tests.
+- P0 #177 remains OPEN; synchronous poll-before-first-coin-sample remains unresolved. CI is not physical acceptance.
+
+### COE #26 — FROZEN / NO STAGING
+
+- COE main tree 3 entries; destination PR tree 286; pinned source tree 2,391; both recursive trees non-truncated.
+- 61/61 runtime source/destination blobs and modes match intake; actual 46 identical / 15 derived, summary claims 47/14.
+- Original tests 4/4 exact; derived tests 15/15 exact; map has 14 rows, omits voucher_txn_journal.sh, and has stale run_focus.sh and member_txn_journal.sh hashes.
+- Four scoped legal artifacts match; COE root NOTICE absent. Destination branch pin in intake/map differs from live PR #26 branch.
+- Five candidate workflows CANCELLED; release_authorized, hardware_tested, full_ci_tested and source_admission_complete false. No staging/copy/move/overwrite/cherry-pick/retarget/write.
+
+### COE role PRs
+
+- #35 live head bc57ba8e: case-collision PASS; sandbox fails because bubblewrap is unavailable; shared profile validation fails because site-scoped ULA /48 authority is absent.
+- #45 9d76a134: Overlay/Shell and case-collision PASS.
+- #49 aeb8ff11: Stage 5.1 and case-collision PASS; Hardware/Shared fails ESP32 compile because mbedtls/sha256.h is missing.
+
+### Migration authority
+
+OWNERSHIP_ROUTES.json source_ref f4e8a891 is historical routing metadata. COE #26 file-level provenance is pinned by SOURCE_INTAKE.json source.commit 6d4c9b487af4d768c4d7627654d119417fcc6e00 and its per-file source/destination blob and mode records. Do not use the route manifest as a copy plan.
+
+---
 ## PHX-MASTER UTC07 — exact-head integration gates
 
 ### HARDWARE #381

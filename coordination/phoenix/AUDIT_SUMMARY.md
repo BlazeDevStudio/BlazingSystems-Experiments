@@ -1,3 +1,18 @@
+## PHX-MASTER UTC07 FINAL — audit summary (2026-11-29T07:30Z)
+
+- Live refs at audit start: Experiments main 6be5d19b; named development aad3aade; active v0.6 2fbd2475; Master 34aa9345; COE main a6513ab4; COE PR #26 b382d233.
+- PR #288 OPEN/DRAFT/UNMERGED, base main@f4e8a891. Its live head at audit start was 34aa9345; its body still cited d0297491. Existing 294/294 changed paths are coordination-only; this run adds one report path.
+- Bounded in-memory structural checks: 10/10 PASS. Master Python unittest and verify_coordination.py NOT RUN; git ls-remote failed because the container could not resolve github.com. No Master exact-head Actions run returned.
+- #381 current exact-head CI: Poll/Mbed PASS, Native PAY-0745 FAIL, Full controller parity FAIL; 14/14 targets pass, downstream release stages skipped.
+- #328 Build FAIL at HND-0700 and ESP32 mbedTLS include. QA/CORE/HARDWARE ownership unchanged.
+- COE #26 FROZEN: 61 runtime records actual 46/15 vs summary 47/14; 4 original tests exact, 15 derived tests exact, map 14/15 with two stale hashes; 4 scoped legal files exact, root NOTICE absent, destination branch pin stale.
+- OWNERSHIP_ROUTES remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. Main branch reports protected=false; repository rulesets list empty; protection details API returned 403.
+- Exact private registry v11/newer corrections NOT_RECOVERED; no Google Drive connector. No older registry substituted or private data published.
+- CONTROL PLANE #172 OPEN; cleanup #266 OPEN / 0-of-7; P0 #177 OPEN. PRODUCTION NO-GO.
+
+[Final UTC07 report](coordination/phoenix/PHX_MASTER_UTC07_20261129_FINAL_LIVE_RECONCILIATION_0730Z.md).
+
+---
 ## PHX-MASTER UTC07 — current audit summary
 
 - Master input head `d2ccce602`; Experiments main `6be5d19b`, named development `aad3aade`, active v0.6 `2fbd2475`; COE main `a6513ab4`, PR #26 `b382d233`.

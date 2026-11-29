@@ -1,3 +1,14 @@
+## PHX-MASTER UTC07 FINAL — live exact-head and COE provenance reconciliation
+
+[Final UTC07 audit report](coordination/phoenix/PHX_MASTER_UTC07_20261129_FINAL_LIVE_RECONCILIATION_0730Z.md).
+
+- Input Master head 34aa9345; Experiments main 6be5d19b; named development aad3aade; active v0.6 2fbd2475; COE main a6513ab4; COE #26 b382d233.
+- PR #288 remains OPEN / DRAFT / UNMERGED. At audit start, all 294 changed paths were under coordination/phoenix/; this report adds one path. No subsystem or COE destination path changed.
+- HARDWARE #381 Poll/Mbed PASS; Native PAY-0745 and Full controller parity FAIL. RENTAL #328 Build FAIL at HND-0700 and ESP32 mbedTLS compile. Other role CI is listed in ROLE_ASSIGNMENTS.md.
+- COE #26 remains FROZEN: 61/61 runtime identities, 4/4 original tests, 15/15 derived test identities and 4/4 scoped legal artifacts match; summary 46/15 is stale, map has 14/15 derived rows and two stale hashes, branch pin differs.
+- Ownership remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. Private registry v11/newer corrections NOT_RECOVERED. Cleanup #266 OPEN / 0-of-7. PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC07 — live #381 CI and COE #26 manifest/map revalidation
 
 [UTC07 full audit](PHX_MASTER_UTC07_20261129_HW381_F734BEE_COE26_MANIFEST_CI_REVALIDATION.md).

@@ -1,3 +1,15 @@
+## PHX-MASTER UTC07 FINAL — current refs and migration routing
+
+- Experiments main 6be5d19b; named development blazepwifi-v0.5.3-development@aad3aade; active v0.6@2fbd2475; Master input@34aa9345; COE main@a6513ab4; COE PR #26@b382d233.
+- OWNERSHIP_ROUTES.json blob e4db324315a1b3543fec17a148fbf960170fcb29 remains 11 routes / DRAFT_REVIEW_ONLY; PHX-MASTER owns coordination/phoenix/ and target remains null.
+- The route manifest source_ref f4e8a891 is historical metadata. COE #26 source intake is pinned to Experiments@6d4c9b487af4d768c4d7627654d119417fcc6e00. Do not infer file provenance from the routing manifest.
+- COE #26 intake/map destination branch feature/pisowifi-cleanup-stabilization differs from live PR branch integration/ecosystem-nonproprietary-candidate-20261111. Keep FROZEN until owner corrects the pin, map and summary.
+- Private registry v11/newer corrections NOT_RECOVERED. Exact file not surfaced in Library search and no Google Drive connector is exposed. No older snapshot substituted; no private IDs/content published.
+- No migration staging or destination writes.
+
+[Final UTC07 audit](coordination/phoenix/PHX_MASTER_UTC07_20261129_FINAL_LIVE_RECONCILIATION_0730Z.md).
+
+---
 ## PHX-MASTER UTC07 — current refs and migration routing
 
 - Experiments main `6be5d19b`; named development `blazepwifi-v0.5.3-development@aad3aade`; active v0.6 `2fbd2475`; Master input `d2ccce602`; COE main `a6513ab4`; COE PR #26 `b382d233`.
