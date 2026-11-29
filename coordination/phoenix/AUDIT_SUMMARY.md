@@ -1,3 +1,11 @@
+## PHX-MASTER UTC04 terminal #381 CI update (2026-11-29T04:53:46Z)
+
+- #381 docs head 2fe696f7; source/test 71f64b73.
+- Poll PASS; Native PAY-0745 FAIL; Mbed remains in progress; build terminal FAIL at Controller protocol parity after 14/14 target/platform jobs pass.
+- No Master Hardware files changed; HARDWARE owns handover/PR/#177 updates. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC04 final CI update — #381@2fe696f7 (2026-11-29T04:50:59Z)
 
 - Current docs head 2fe696f7; source/test 71f64b73.

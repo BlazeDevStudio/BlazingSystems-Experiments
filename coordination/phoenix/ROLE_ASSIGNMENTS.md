@@ -1,3 +1,13 @@
+## PHX-MASTER UTC04 terminal role CI — HARDWARE #381 (2026-11-29T04:53:46Z)
+
+| Role / PR | Current head | Exact-head CI |
+|---|---|---|
+| PHX-HARDWARE #381 | `2fe696f70fae2c4263ec96513467ac5a874b86e5` (source/test `71f64b73`) | Poll PASS; Native PAY-0745 FAIL; Mbed IN_PROGRESS (source-contract PASS, both targets running); build COMPLETED/FAIL at Controller parity after 14/14 targets PASS |
+
+HARDWARE owns PR/#177/handover refresh; CORE/QA own producer/consumer and PAY-0745 semantics.
+
+---
+
 ## PHX-MASTER UTC04 final exact-head update — HARDWARE #381 (2026-11-29T04:50:59Z)
 
 | Role / PR | Current head | Exact-head CI |

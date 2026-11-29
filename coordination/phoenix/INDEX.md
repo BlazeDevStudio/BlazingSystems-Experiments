@@ -1,3 +1,14 @@
+## PHX-MASTER UTC04 terminal CI update — #381@2fe696f7 (2026-11-29T04:53:46Z)
+
+[Exact-head terminal CI report](PHX_MASTER_UTC04_TERMINAL_CI_20261129_HW381_2FE696F7.md).
+
+- Poll #46226536730 PASS; Native #46226536825 FAIL at PAY-0745.
+- Mbed #46226536771 remains IN_PROGRESS (source-contract PASS; both target builds running).
+- Build #46226536790 is COMPLETED / FAIL at Controller protocol parity; 14/14 target/platform jobs passed, downstream simulation/update/signing/publication skipped.
+- HARDWARE owns PR #381/#177/handover refresh; CORE/QA own contract semantics. Master remains coordination-only.
+
+---
+
 ## PHX-MASTER UTC04 final CI update — #381@2fe696f7 (2026-11-29T04:50:59Z)
 
 [Exact-head CI correction](PHX_MASTER_UTC04_FINAL_CI_UPDATE_20261129_HW381_2FE696F7.md).

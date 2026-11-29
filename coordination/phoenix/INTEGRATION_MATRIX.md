@@ -1,3 +1,11 @@
+## PHX-MASTER UTC04 terminal #381 CI — 2fe696f7 (2026-11-29T04:53:46Z)
+
+- Current docs head `2fe696f7`, source/test `71f64b73`.
+- Poll PASS; Native PAY-0745 FAIL; Mbed IN_PROGRESS (source-contract PASS; both target builds running); build COMPLETED/FAIL at Controller protocol parity after 14/14 target/platform jobs PASS. Downstream simulation/update/signing/publication skipped.
+- HARDWARE owns PR/#177/canonical handover refresh; CORE/QA own contract semantics.
+
+---
+
 ## PHX-MASTER UTC04 final #381 CI update (2026-11-29T04:50:59Z)
 
 - #381@2fe696f7, source/test 71f64b73: Poll #46226536730 PASS; Native #46226536825 FAIL PAY-0745; Mbed #46226536771 PENDING; build #46226536790 remains IN_PROGRESS with validate FAIL at Controller parity, ESP32/Android still running and 12 other target/platform jobs succeeded.
