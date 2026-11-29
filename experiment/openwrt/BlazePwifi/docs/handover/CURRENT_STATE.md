@@ -855,7 +855,7 @@ The source-backed GPIO polarity test compiles the actual `writeLogical()` body a
 **Role:** PHX-HARDWARE · **Task:** PHX-HW-177-DENY-MACRO-OVERRIDE-20261129T15Z  
 **Repository:** `BlazeDevStudio/BlazingSystems-Experiments` · **PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) · **Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`  
 **Base:** active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`  
-**Source/test commit:** [`f37013165b7b589aed0028705379d116810fc420`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/f37013165b7b589aed0028705379d116810fc420)
+**source/test SHA:** `f37013165b7b589aed0028705379d116810fc420` ([commit](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/f37013165b7b589aed0028705379d116810fc420))
 
 A source-contract gap was proven in the deny-only candidate: lexical `denyRemoteControl();` checks do not detect a function-like preprocessor macro that rewrites those callsites to a no-op. The Hardware host lab now rejects direct and line-continued `#define denyRemoteControl` plus `#undef denyRemoteControl` directives before treating callsites as authoritative. Per-board failure injection covers all three forms, and a compiled C++ mutation defines the no-op macro after the real deny function but before its callsite; the harness rejects the still-energized/authorized state.
 
