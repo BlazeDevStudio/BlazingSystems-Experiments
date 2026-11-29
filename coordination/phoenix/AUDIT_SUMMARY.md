@@ -1,3 +1,13 @@
+## PHX-MASTER UTC05 — current audit summary
+
+- Master branch before update: `phoenix/master-coordination@804f9dd9`; Experiments main `6be5d19b`; named development `aad3aade`; active v0.6 `2fbd2475`; COE main `a6513ab4`; COE #26 `b382d233`.
+- #381 current docs/source heads `0d84499` / `94fbfdbd`; Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full HND-0700 + x86 package retrieval FAIL. `CHANGE_LEDGER.md` remains stale; owner action required.
+- COE #26 exact recursive-tree audit: source 2,391 entries, destination 286, neither truncated; 61/61 runtime rows exact; actual 46/15 vs stale 47/14 summary; 4/4 original tests and 15/15 derived destination tests exact in SOURCE_INTAKE; map 18/19 with two stale hashes and voucher row missing; 4/4 legal blobs exact; no staging.
+- Private canonical registry v11 and newer full correction remain unavailable; a later Library checkpoint derivative is not a substitute. No Drive connector is exposed and no private IDs/content were published.
+- Master repository test suite and `verify_coordination.py` NOT RUN: `git ls-remote` failed DNS for `github.com`. Bounded in-memory structural/tree assertions and remote CI inspection were performed; no local checkout is claimed.
+- CONTROL PLANE #172 OPEN; cleanup #266 OPEN / 0-of-7; P0 #177 OPEN; PR #288 remains DRAFT/UNMERGED. PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC04 terminal #381 CI update (2026-11-29T04:53:46Z)
 
 - #381 docs head 2fe696f7; source/test 71f64b73.
