@@ -215,6 +215,8 @@ void loadCfg(){
   saveCfg();
 }
 
+// Sole physical output writer. Keep relay/LED transitions here so per-output polarity
+// and the fail-closed logical-OFF path cannot be bypassed by another GPIO API.
 void writeLogical(int pin,bool on,bool activeHigh){ digitalWrite(pin,(on==activeHigh)?HIGH:LOW); }
 
 void configureRuntimePins(int coinPin,int relayPin,int ledPin){
