@@ -1,3 +1,13 @@
+## PHX-MASTER UTC15 in-hour correction — HARDWARE #382 (2026-11-29T15:58:39Z)
+
+| Role / PR | Current exact head | Latest exact-head evidence |
+|---|---|---|
+| HARDWARE #382 | docs/PR b775705ac770960c19101c93acc134e80ccdf7e8; source/test f37013165b7b589aed0028705379d116810fc420 | Poll #46281084433 PASS; Native #46281084509 PASS; Full #46281084416 passes CI-0701/HND-0700 but validate job 141403302432 FAILS at Controller protocol parity. ESP8266/ESP32/x86_64 and listed firmware targets pass; Android still in progress. |
+| HARDWARE #382 handover state | CURRENT_STATE/PROJECT_HANDOVER contain later f370 source/test entry; CHANGE_LEDGER records f370 | Leading terminal blocks and issue #177 still pin 3ddc5e49 / ed041495. PR body contains both old and new docs-head pins. Hardware owns cleanup. |
+
+The f370 macro-override Poll/Native results remain valid; b775 is docs-only. This correction supersedes the earlier HND-0700 failure at f370; current Full has reached and failed controller parity. No positive coin/relay admission.
+---
+
 ## PHX-MASTER UTC15 — exact live role heads and CI (2026-11-29T15:50:59Z)
 
 | Role / PR | Exact head | Exact-head evidence |
