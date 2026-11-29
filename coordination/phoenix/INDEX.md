@@ -1,3 +1,14 @@
+## Latest PHX-MASTER checkpoint — UTC18 (2026-11-29T19:05:03Z)
+
+- [UTC18 active-v0.6 #382→#383 output-preload stack, exact CI and COE #26 revalidation](PHX_MASTER_UTC18_20261129_HW383_ACTIVE_V06_OUTPUT_PRELOAD_COE26_REVALIDATION.md)
+- Starting Master HEAD 1f6e72178c473bffdf8cf4a3fbe911f344ca9415; PR #288 remains OPEN / DRAFT / UNMERGED. New commit is recorded in this checkpoint after creation; all changed paths remain coordination-only.
+- #383 current head f79161f35e647255f17283d1337d2f740ea0adc0, direct child of #382@89660598. Poll exact-source/Mbed and Native PASS; Full HND-0700 PASS but Controller protocol parity FAIL. Master selects #383 as the preferred active-v0.6 output-preload review path only; #320→#322→#323 remains separate.
+- #382 remains deny-only with controller parity failure; #381 remains a separate #354 child with PAY-0745 and controller parity failures. P0 #177 remains OPEN.
+- COE #26 remains FROZEN / NO STAGING; intake/map defects remain. Private Drive v11/newer corrections NOT ACCESSIBLE; Master suite NOT RUN; PRODUCTION NO-GO.
+- Ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null.
+
+---
+
 ## Latest PHX-MASTER checkpoint — UTC17 (2026-11-29)
 
 - [UTC17 exact-head role/CI, HARDWARE #382 and COE #26/#27 lineage audit](PHX_MASTER_UTC17_20261129_HW382_89660598_COE26_PR27_LINEAGE_AUDIT.md)

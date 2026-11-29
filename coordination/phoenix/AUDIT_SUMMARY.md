@@ -4898,3 +4898,13 @@ Cleanup #266 remains OPEN / 0-of-7. P0 #177 remains OPEN. Branch API reports pro
 - COE #26 manifest/map defects remain: 61 runtime rows actual 46/15 vs declared 47/14; 19 candidate tests vs 18 map rows; voucher missing; two stale hashes; destination branch pin mismatch; four in-scope legal blobs exact; five workflows CANCELLED. No staging.
 - Branch protection metadata false and rulesets empty. Private Drive v11/newer corrections NOT RECOVERED; no Drive connector. CORE remained read-only; other active automation is PHX-HARDWARE.
 - 20/20 bounded in-memory structural assertions PASS. Master verifier/suite/CI NOT RUN because local GitHub DNS resolution failed; physical tests NOT TESTED.
+
+---
+
+## PHX-MASTER UTC18 — execution summary (2026-11-29T19:05:03Z)
+
+Master-only work registered active-v0.6 HARDWARE #382→#383 ancestry, selected #383 as the preferred review path for the narrow output-preload ordering correction, and preserved #320→#322→#323 as separate historical lineage. #383 current head f79161f35e647255f17283d1337d2f740ea0adc0: Poll exact-source/Mbed PASS, Native PASS, Full HND-0700 PASS but Controller protocol parity FAIL. #382 Full controller parity still fails; #381 Native PAY-0745 and Full parity fail. P0 #177 remains OPEN.
+
+COE #26 remains FROZEN / NO STAGING. Intake and map blobs were re-read; stale 47/14 summary, missing voucher test row, two stale hashes and wrong destination branch pin remain. Prior complete recursive-tree audit at unchanged refs measured 2,391 source / 286 destination entries, 61 runtime rows 46 identical / 15 derived. All five candidate workflows remain CANCELLED.
+
+Live refs: Experiments main 6be5d19b; development aad3aade; active v0.6 2fbd2475; Master starting head 1f6e72178c473bffdf8cf4a3fbe911f344ca9415; COE main a6513ab4; COE #26 b382d233. Routing manifest 11 routes / DRAFT_REVIEW_ONLY / Master target null. Cleanup #266 OPEN / 0-of-7; private Drive registry v11/newer corrections NOT ACCESSIBLE; Master suite/verifier NOT RUN; physical acceptance NOT TESTED. No source branch or destination changed. PRODUCTION NO-GO.

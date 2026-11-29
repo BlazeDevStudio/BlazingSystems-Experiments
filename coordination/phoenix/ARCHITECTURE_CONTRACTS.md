@@ -3008,3 +3008,16 @@ The exact source/test commit contains candidate ESP8266/ESP32 sketch blobs `ce03
 Keep coin/relay admission DENIED. Do not infer positive authorization from poll text, do not add `config_revision` solely to satisfy grep, do not add `response_sig` or alter pending disposition without the approved CORE contract and independent QA review. Active v0.6 P0 #177 still has synchronous poll before first coin sample on ESP8266 (354→357) and ESP32 (314→318); the issue body retains historical refs, but latest Hardware comment [#7258866494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7258866494) records current docs/ledger `ec57c374` and source/test `737b95f`; Hardware should refresh the issue body. Hardware owns its PR/issue/handovers refresh.
 
 COE #26 remains a separate frozen migration candidate. Its 61 runtime rows and 19 test paths do not include the two divergent Hardware firmware sketches. A separate Hardware-owned source/test provenance map is mandatory before any future staging review. No migration, merge, flash, physical acceptance or production admission is authorized.
+
+
+---
+
+## 7.34 Active-v0.6 relay/LED OFF latch ordering is not coin-pulse capture or admission (UTC18 2026-11-29T19:05:03Z)
+
+For both ESP8266 and ESP32, the reviewed output-preload candidate writes logical OFF to each newly selected relay and LED output latch before switching that pin to OUTPUT, then preserves post-enable OFF confirmation. The host/source-order lab exercises active-high and active-low configurations and rejects unsafe order/macro mutations. HARDWARE #383 head f79161f35e647255f17283d1337d2f740ea0adc0 Poll #46298030163 reports 4/4 sequence checks PASS; this is source/host CI only, not proof of GPIO voltage, relay-contact state or electrical acceptance.
+
+MASTER selects #383 as the preferred review child for this narrow ordering correction on active v0.6. The older #320→#322→#323 lineage remains separate; no cherry-pick, auto-composition, retarget or merge is implied. Parent #382 remains deny-only. Do not infer positive coin/relay authorization from an OFF-latch test.
+
+This contract does not solve the independent P0 poll-before-first-sample defect: active v0.6 still performs synchronous 3.5-second post("poll") before the first coin sample (ESP8266 354→357; ESP32 314→318). P0 #177 remains OPEN. Controller parity also remains unresolved: the current #383 Full run fails Controller protocol parity after HND-0700 passes. CORE owns the authenticated/versioned producer, HARDWARE the consumer/firmware, QA independent semantic assertions, and MASTER only the cross-role contract.
+
+No physical acceptance, power-cut testing, soak, financial migration, signer/witness acceptance or release authorization is implied. PRODUCTION NO-GO.

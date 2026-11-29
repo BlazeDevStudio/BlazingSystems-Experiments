@@ -6392,3 +6392,28 @@ Branch API metadata reports protected=false and required-check enforcement off f
 | COE INTERCON #49 | aeb8ff11 | Stage 5.1 and case-collision PASS; Hardware/Shared FAIL. |
 
 CORE remained read-only. The active “Blaze Hourly Production Development” automation is PHX-HARDWARE; the exact title “Blaze Production Continuation” was not surfaced in the automation inventory. No competing CORE work was started.
+
+---
+
+## PHX-MASTER UTC18 — active-v0.6 #382/#383 and exact-head role CI (2026-11-29T19:05:03Z)
+
+Live refs: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; named development blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 foundation 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master input 1f6e72178c473bffdf8cf4a3fbe911f344ca9415; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12.
+
+| Role / PR | Exact head / parent | Exact-head evidence |
+|---|---|---|
+| PHX-MASTER #288 | input 1f6e72178c473bffdf8cf4a3fbe911f344ca9415; base f4e8a891 | OPEN / DRAFT / UNMERGED; existing paths coordination-only. |
+| CORE #252 | c82705f2 | Build #42698139210 PASS; CORE owner-reserved. |
+| RENTAL #289 | 68928774 | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b | Full #45622918468 FAIL; API21/23 #45622918364, native-auth/recovery #45622918551 and APK identity #45622918340 PASS. |
+| PISONET #255 | d01fd164 | Windows synthetic release #42462978704 PASS; not hardware acceptance. |
+| QA #290 | 5c29d159 | Windows synthetic #43633486963 PASS. |
+| QA #292 | 75a3f66d | No exact-head workflow; no QA gate inferred. |
+| RELEASE #291 | bf339a76 | No exact-head workflow; mergeable=false. |
+| HARDWARE #381 | 8ad96e67, child of #354@fc842342 | Poll #46261961361 PASS; Mbed #46261961368 3/3 PASS; Native #46261961398 FAIL PAY-0745; Full #46261961393 FAIL Controller parity. |
+| HARDWARE #382 | docs 89660598; source/test 405c7a14; firmware deny source 3e198480 | Direct active-v0.6 child. Poll #46289526874 PASS; Native #46289526844 PASS; Full #46289526928 FAIL Controller parity. Deny-only. |
+| HARDWARE #383 | docs/PR head f79161f35e647255f17283d1337d2f740ea0adc0; parent #382@89660598; test head 2a1e5672; firmware correction e3b09b0b | Poll #46298030163 exact-source/Mbed 3.3.13/4.0.0 PASS; Native #46298030185 PASS; Full #46298030169 FAIL Controller parity after HND-0700. Current PR body still pins older docs beae3a06 / test cab022bf; Hardware owns refresh. |
+| COE RELEASE #35 | bc57ba8e | Case-collision #45897198239 PASS; sandbox #45897198204 FAIL; Hardware/Shared #45897198326 FAIL. |
+| COE CORE #45 | 9d76a134 | Overlay/Shell #44295049727 and case-collision #44295049903 PASS; not durable-finance acceptance. |
+| COE INTERCON #49 | aeb8ff11 | Stage 5.1 #44646341873 and case-collision #44646341992 PASS; Hardware/Shared #44646341922 FAIL. |
+
+PR #383 is a narrow active-v0.6 child of #382. It preloads logical OFF into newly selected relay/LED latches before OUTPUT mode on both ESP boards. It imports no ISR, pulse-capture, event, coin-admission, controller, finance, pending-journal or signer behavior. Its latest test-harness head is 2a1e5672; latest docs/PR head is f79161f35e647255f17283d1337d2f740ea0adc0. CORE remained read-only. The ownership manifest remains 11 routes, DRAFT_REVIEW_ONLY, with PHX-MASTER target null.
