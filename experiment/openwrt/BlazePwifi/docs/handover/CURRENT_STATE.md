@@ -1,3 +1,34 @@
+# CURRENT STATE — PHX-HARDWARE UTC03 — logical-writer alias guard CI VERIFIED; QA/release gates remain open
+
+## PHX-HARDWARE UTC03 — logical-writer alias reference guard (source/test head fc9f1f5ab487)
+
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-381-WRITELOGICAL-ALIAS-GUARD-20261129T03Z  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
+**PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent:** #354@fc842342596786e072630179acfbbc4feeb2ba02  
+**Source/test commit:** [fc9f1f5ab4873c22939745f40ad0385bb6cb98b9](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/fc9f1f5ab4873c22939745f40ad0385bb6cb98b9)
+
+### Actual change
+- `gpio_write_authority_lab_contract.py` now counts every executable `writeLogical` symbol reference, not only direct calls. It permits only the function definition and the approved direct callsites in `configureRuntimePins()` and `applyOutputs()`.
+- `gpio_write_authority_lab.py` adds macro and function-pointer alias failure injections for `writeLogical` on both ESP8266 and ESP32; total negative mutations increase from 62 to 66.
+- No production sketch, GPIO runtime behavior, shared API, pending-sequence journal, CORE/QA file, finance, signer, witness or COE destination changed.
+
+### Exact source-head CI
+- Poll [#46221858374](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46221858374), job `141218110996`: **PASS**. `GPIO_WRITE_AUTHORITY_MUTATIONS_REJECTED=66`; both new alias mutations rejected on both boards; comment/string decoys ignored; physical GPIO and power-cut acceptance markers remain zero.
+- Mbed [#46221858327](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46221858327): **3/3 PASS** — source contract `141218111147`, ESP32 core 3.3.13 `141218111324`, core 4.0.0 `141218111322`.
+- Native [#46221858368](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46221858368), job `141218111260`: **FAIL** at QA-owned `tests/v060_vendo_sequence_contract.py:20`, which requires `clearPending(true/false)` callsites absent from the active deny-only branch. No unsafe callsite was added.
+- Full source-head runs [#46221855185](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46221855185) and [#46221858394](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46221858394): validation failed at the expected handover-freshness gate because this record had not yet been committed after the source change. These are not controller-parity conclusions. Full docs-head rerun is required after this sync.
+- Prior docs-head Full [#46220342168](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46220342168) at 642ddc passed CI-0701, failed QA controller parity at `config_revision`, and passed 14/14 target/platform jobs. This is prior-head evidence, not a new exact-head result.
+
+### Status and boundaries
+Static GPIO writer contract and Mbed matrix: **CI VERIFIED**. Native QA: **FAILED**. Full at this source head: **NOT YET VALIDATED** after handover freshness. Poll/pulse model remains **SIMULATED**. Physical coin, GPIO voltage, relay contact/polarity, electrical recovery, LittleFS power loss, 150 power cuts and 30-device/24-hour soak: **NOT TESTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+CORE owns the authenticated register/poll/receipt/disposition contract. QA owns PAY-0745 and controller parity. Master owns the #381 integration-matrix pin. Hardware remains deny-only; no positive admission is introduced.
+
+Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains unavailable in accessible Library; no Google Drive connector is exposed in this runtime.
+
+---
+
 # CURRENT STATE — PHX-HARDWARE UTC03 — final bfe474 CI: Poll/Mbed PASS; Native/Full QA blockers remain
 
 **Role:** PHX-HARDWARE · **Issue:** [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) · **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED  
