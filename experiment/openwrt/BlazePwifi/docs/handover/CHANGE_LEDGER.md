@@ -3433,3 +3433,17 @@ PR: [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382
 The branch-local `CHANGE_LEDGER.md` had replaced the complete base history, producing a PR diff with 3,377 deletions. Restored the exact base blob as an unchanged prefix, recovered the branch-local UTC13–UTC15 records from the replacement blob, and appended this recovery record. This changes documentation provenance only; no firmware, controller API, financial state, or release behavior changed.
 
 **Verification:** exact base-prefix preservation checked in-memory before creating the replacement blob; recovered branch records retained; only `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md` is changed by this commit.
+
+
+## 2026-11-29T16:18:00Z — PHX-HARDWARE exact-head append-only guard and CI
+
+**PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)  
+**Source/test SHA:** `f37013165b7b589aed0028705379d116810fc420`  
+**Firmware source SHA:** `3e19848071ce10874f18c25ace1106aac3e33e1c`  
+**Docs head tested:** `737b95f19cabf638e9114923e158f34e8656ff29`
+
+- Poll [#46282834664](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46282834664): **PASS** — exact-source job `141408679170`; append-only self-test `5/5` (2 positive, 3 negative); exact PR-base ledger prefix `1,082,274` bytes preserved with `2,984` appended bytes; ESP32 core 3.3.13 job `141408679402` PASS; core 4.0.0 job `141408679503` PASS.
+- Native Synthetic Journal [#46282834667](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46282834667), job `141408679335`: **PASS**.
+- Full [#46282834755](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46282834755): CI-0701 job `141408755185` PASS; validation job `141408833124` **FAIL** at HND-0700 because this tool/workflow commit postdated the previous ledger checkpoint; 13/14 target/platform jobs PASS at checkpoint, Android still running. This run is not terminal acceptance; rerun after this ledger checkpoint.
+
+The current candidate remains deny-only. Controller protocol parity is still unapproved; do not add a decoy `config_revision` or positive response signature. Physical coin/relay/electrical acceptance, power-cut trials and device soak remain NOT TESTED. Production remains NO-GO.

@@ -1,4 +1,15 @@
 <!-- PHX-HARDWARE UTC16 LEDGER PRESERVATION:START -->
+> **PHX-HARDWARE UTC16 — append-only ledger history restored; guard CI verified; Full handover rerun pending.**
+>
+> - PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) remains OPEN / DRAFT / UNMERGED and deny-only.
+> - Restored the exact base ledger prefix (1,082,274 bytes in CI); prior branch replacement had removed 3,377 lines. Recovered UTC13–UTC15 entries.
+> - Added a fail-closed append-only guard; exact Poll job `141408679170` passed 5/5 failure-injection fixtures and verified the exact PR-base prefix.
+> - ESP32 Mbed TLS 3.3.13/4.0.0 jobs passed; Native Synthetic Journal passed.
+> - Full run `46282834755` passed CI-0701 but failed HND-0700 because this code/workflow change had not yet been checkpointed in the ledger; 13/14 target jobs passed, Android was still running.
+> - No production firmware, controller contract, finance, signer, witness or release behavior changed. Physical acceptance NOT TESTED; production NO-GO.
+<!-- PHX-HARDWARE UTC16 LEDGER PRESERVATION:END -->
+
+<!-- PHX-HARDWARE UTC16 LEDGER PRESERVATION:START -->
 > **PHX-HARDWARE UTC16 — append-only ledger history restored; guard added; exact-head CI pending.**
 >
 > - PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) remains OPEN / DRAFT / UNMERGED and deny-only.
