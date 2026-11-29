@@ -111,7 +111,7 @@ def verify_gpio_write_authority_mutations():
         symbol_aliases = (
             (
                 "macro-digitalWrite-alias",
-                "#define GPIO_WRITE digitalWrite\\nvoid bypass(){ GPIO_WRITE(runRelayPin,HIGH); }",
+                "#define GPIO_WRITE digitalWrite\nvoid bypass(){ GPIO_WRITE(runRelayPin,HIGH); }",
                 "digitalWrite may only be referenced once, inside writeLogical",
             ),
             (
@@ -121,7 +121,7 @@ def verify_gpio_write_authority_mutations():
             ),
             (
                 "macro-alternative-writer-alias",
-                "#define GPIO_WRITE analogWrite\\nvoid bypass(){ GPIO_WRITE(runRelayPin,255); }",
+                "#define GPIO_WRITE analogWrite\nvoid bypass(){ GPIO_WRITE(runRelayPin,255); }",
                 "alternative GPIO writer API 'analogWrite' must remain absent; use writeLogical",
             ),
             (
@@ -133,7 +133,7 @@ def verify_gpio_write_authority_mutations():
         for label, statement, expected in symbol_aliases:
             mutated = source.replace(
                 "void denyRemoteControl(){",
-                "void denyRemoteControl(){\\n  " + statement,
+                "void denyRemoteControl(){\n  " + statement,
                 1,
             )
             if mutated == source:
