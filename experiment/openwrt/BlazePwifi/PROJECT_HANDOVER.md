@@ -1,3 +1,21 @@
+<!-- PHX-HARDWARE UTC15 ESP32 PSA SIGNED-REQUEST FAILURE BOUNDARY:START -->
+> **PHX-HARDWARE UTC15 ESP32 PSA signed-request failure boundary — DRAFT / deny-only / focused CI VERIFIED; Full integration BLOCKED; production NO-GO.**
+>
+> - Repository: \`BlazeDevStudio/BlazingSystems-Experiments\`; issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177); DRAFT PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382).
+> - Branch: \`phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12\`; direct child of active v0.6 base \`2fbd2475e9f54878c316fa7cea2f228386b0e859\`.
+> - Source/test commit: \`3ddc5e4921097f0057d9db9edc036966f89966d7\`.
+> - Proven test gap: the PSA lab compiled the actual \`hexDigest()\` body, but only source-checked the actual \`signedBody()\` and \`post()\` fail-closed guards. It did not execute those callers together.
+> - Correction: the lab now extracts and compiles the actual ESP32 \`hexDigest()\`, \`signedBody()\`, and \`post()\` bodies with fixed PSA/HTTP boundary stubs. It checks known SHA-256 vectors, a deterministic signed request body, and PSA init failure, hash failure, and short-output failure. Each failure must return an empty request before HTTP \`begin\`, \`POST\`, or \`end\`; the success path must submit the exact expected body once.
+> - Local C++ integration fixture using the extracted firmware function bodies: PASS. This is a local harness check, not cryptographic certification.
+> - Exact-source Poll run [#46277476007](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46277476007): PASS — exact-source job \`141391874483\`; ESP32 core 3.3.13 job \`141391874406\`; core 4.0.0 job \`141391874258\`.
+> - Native Synthetic Journal [#46277476009](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46277476009), job \`141391875658\`: PASS.
+> - Initial Full [#46277476068](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46277476068), validate job \`141391947615\`: FAIL at HND-0700 because \`PROJECT_HANDOVER.md\` predates source commit \`3ddc5e4\`. The guard was not bypassed. A fresh Full run is required after this documentation update.
+> - No production sketch or shared CORE API changed. Coin/relay admission remains denied; pending journal semantics remain untouched.
+> - Host tests are SIMULATED / CI VERIFIED only. Physical coin/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+>
+> **Next exact action:** rerun Full after this handover synchronization; CORE/QA own the remaining \`config_revision\` producer/consumer contract. Hardware keeps admission denied until that contract and independent acceptance are approved.
+<!-- PHX-HARDWARE UTC15 ESP32 PSA SIGNED-REQUEST FAILURE BOUNDARY:END -->
+
 <!-- PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION:START -->
 > **PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION — DRAFT / deny-only / CI VERIFIED PARTIAL; production NO-GO.**
 >
