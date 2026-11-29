@@ -1,3 +1,29 @@
+## PHX-MASTER UTC07 — exact-head integration gates
+
+### HARDWARE #381
+
+- Docs/PR head `f734bee84a526c38013f1a38903dd44942d4a80d`; source/test `82e5eadd4508939d43a98ee637b75ad2ae3eb307`; child of #354@`fc842342`.
+- Poll #46234447597 PASS; Mbed #46234447587 3/3 PASS; Native #46234447603 FAIL at PAY-0745; Full #46234447600 FAIL at `tests/controllers.sh` controller `config_revision` requirement.
+- HND-0700 and CI-0701 PASS; 14/14 target/platform jobs PASS; update bundle, simulations, signing and publication skipped.
+- Candidate ESP8266/ESP32 sketches have zero `config_revision` and zero `clearPending(true/false)` callsites; active v0.6 sketches have one of each per board. QA owns assertions; CORE/HARDWARE own contract and firmware semantics. No dummy fields/calls or weakened QA.
+- The active v0.6 synchronous poll-before-first-coin-sample P0 remains unresolved. Host-lab/CI evidence is not physical acceptance.
+
+### COE #26 — FROZEN / NO STAGING
+
+- Main `a6513ab4`; PR #26 `b382d233`; live branch `integration/ecosystem-nonproprietary-candidate-20261111`; source intake pins Experiments@`6d4c9b`, not current main.
+- Intake has 61 runtime rows; actual 46 identical / 15 derived vs summary 47/14. Intake has 19 test identities; map has 18 rows and omits voucher; `run_focus.sh` and `member_txn_journal.sh` map hashes are stale; destination branch pin is wrong.
+- PisoWiFi LICENSE, QRCode LICENSE, TailAdmin LICENSE and TailAdmin NOTICE blobs are exact; source root NOTICE has no destination root counterpart. No blanket license-completeness claim.
+- Five candidate workflows CANCELLED. `release_authorized`, `hardware_tested`, `full_ci_tested` and `source_admission_complete` remain false. No staging/copy/move/overwrite/cherry-pick/retarget/destination write.
+
+### COE role PRs
+
+- #35 live head `bc57ba8e`: case-collision PASS; sandbox and Hardware/Shared FAIL; body head pin stale.
+- #45 `9d76a134`: Overlay/Shell + case-collision PASS.
+- #49 `aeb8ff11`: Stage 5.1 + case-collision PASS; Hardware/Shared FAIL.
+
+[UTC07 full audit](PHX_MASTER_UTC07_20261129_HW381_F734BEE_COE26_MANIFEST_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC06 — exact-head integration gates
 
 ### HARDWARE #381
