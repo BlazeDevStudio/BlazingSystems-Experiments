@@ -35,7 +35,7 @@ The output-enable host lab had five direct `subprocess.run` call sites with no h
 - Exact-source logs include `FIRMWARE_LAB_COMPILE_TIMEOUT_FAILURE_INJECTION_REJECTED`, `FIRMWARE_LAB_HARNESS_TIMEOUT_FAILURE_INJECTION_REJECTED`, `FIRMWARE_LAB_NONPOSITIVE_TIMEOUT_REJECTED`, `OUTPUT_PROCESS_BOUNDARY_PASS`, poll/startup deny checks, 4/4 output sequencing, PSA SHA-256 failure injection and append-only ledger prefix preservation.
 - Latest docs-head Full [#46312272956](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46312272956) at docs head `6deb44d82e4ce7429a5b4cc885486735b9460025`: HND-0700 and CI-0701 PASS; validate job `141501230263` fails at the same QA-owned `config_revision` parity assertion; all 14/14 target/platform jobs PASS, including ESP32, Android and x86_64.
 - The earlier Full [#46311535512](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311535512) failed at the handover freshness gate because CHANGE_LEDGER had not yet been appended. It is superseded by #46311668837, whose HND-0700 and CI-0701 gates pass.
-- Append-only ledger check: base 1,091,352 bytes; candidate 1,111,674 bytes; 20,322 appended; exact base prefix preserved.
+- Append-only ledger check: the CI guard measured UTF-8 bytes — base 1,091,352; candidate 1,111,674; 20,322 appended; exact base prefix preserved. **Correction:** the appended CHANGE_LEDGER record's displayed 1,089,880 / 1,107,387 figures came from decoded JavaScript string lengths, not UTF-8 byte counts; do not treat those labels as byte sizes. The CI guard's byte counts are authoritative. No historical ledger bytes were rewritten.
 
 ## Scope and safety
 
