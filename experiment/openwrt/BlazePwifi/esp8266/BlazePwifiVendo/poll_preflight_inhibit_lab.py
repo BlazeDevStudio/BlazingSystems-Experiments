@@ -33,6 +33,18 @@ def _poll_call_matches(source: str):
 
 
 def poll_guard_locations(source: str):
+    # A function-like preprocessor macro can preserve every visible callsite
+    # while replacing the deny operation with a no-op before C++ compilation.
+    # Reject both definitions and undefinitions, including continued directives.
+    masked_source = mask_non_code(source)
+    logical_preprocessor = re.sub(r"\\\r?\n", "", masked_source)
+    if re.search(
+        r"(?m)^[ \t]*#[ \t]*(?:define|undef)[ \t]+denyRemoteControl\b",
+        logical_preprocessor,
+    ):
+        raise AssertionError(
+            "denyRemoteControl must not be macro-defined or undefined"
+        )
     loop = extract_function(source, "void loop()")
     masked_loop = mask_non_code(loop)
     condition = re.search(
@@ -246,8 +258,34 @@ def remove_first_code_token(source: str, token: str) -> str:
     return source[:start] + source[start + len(token):]
 
 
+def verify_deny_macro_override_mutations(name: str, source: str):
+    expected = "denyRemoteControl must not be macro-defined or undefined"
+    mutations = (
+        ("function-like", "#define denyRemoteControl() ((void)0)\n"),
+        ("continued", "#define denyRemoteControl() \\\n    ((void)0)\n"),
+        ("undef", "#undef denyRemoteControl\n"),
+    )
+    for label, directive in mutations:
+        mutated = source.replace("void loop()", directive + "void loop()", 1)
+        if mutated == source:
+            raise AssertionError(f"{name}: deny macro mutation anchor missing")
+        try:
+            poll_guard_locations(mutated)
+        except AssertionError as exc:
+            if expected not in str(exc):
+                raise AssertionError(
+                    f"{name}: {label} deny macro mutation failed for an unexpected reason: {exc}"
+                ) from exc
+        else:
+            raise AssertionError(
+                f"{name}: {label} deny macro mutation was not rejected"
+            )
+        print(f"DENY_PREPROCESSOR_{label.upper()}_MUTATION_REJECTED {name}")
+
+
 def verify_board(name: str, path: Path):
     source = path.read_text(encoding="utf-8")
+    verify_deny_macro_override_mutations(name, source)
     loop, pre_guard, poll_at, post_guard = poll_guard_locations(source)
     if not (pre_guard < poll_at < post_guard):
         raise AssertionError(f"{name}: invalid poll guard order")
@@ -302,6 +340,22 @@ def verify_board(name: str, path: Path):
 
     safe = make_harness(write_fn, apply_fn, deny_fn, pending_guard)
     compile_and_run(safe, True, f"{name} safe pre-poll state")
+
+    # Reproduce the actual preprocessor bypass: the function body remains
+    # intact, but a macro defined before loop() turns its callsite into a no-op.
+    macro_mutated_harness = safe.replace(
+        "int main() {",
+        "#define denyRemoteControl() ((void)0)\nint main() {",
+        1,
+    )
+    if macro_mutated_harness == safe:
+        raise AssertionError(f"{name}: macro-neutralized harness anchor missing")
+    compile_and_run(
+        macro_mutated_harness,
+        False,
+        f"{name} macro-neutralized deny callsite",
+    )
+    print(f"DENY_MACRO_NEUTRALIZED_HARNESS_REJECTED {name}")
     mutated_write = write_fn.replace("(on==activeHigh)", "(on!=activeHigh)", 1)
     if mutated_write == write_fn:
         raise AssertionError(f"{name}: cannot create GPIO writer polarity mutation")

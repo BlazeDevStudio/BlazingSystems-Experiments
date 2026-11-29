@@ -14,6 +14,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-pending-dispatch-deny-utc13.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-esp32-psa-sha256-compat-utc14.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-poll-harness-real-gpio-writer-utc14.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-deny-macro-override-utc15.md'
   workflow_dispatch:
 permissions:
   contents: read
