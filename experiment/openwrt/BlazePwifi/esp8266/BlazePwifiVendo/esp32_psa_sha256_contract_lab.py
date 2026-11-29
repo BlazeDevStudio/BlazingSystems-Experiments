@@ -39,6 +39,7 @@ def assert_source_contract(source):
         "PSA_SUCCESS",
         "psa_hash_compute",
         "PSA_ALG_SHA_256",
+        "!=PSA_SUCCESS ||",
         "digestLength",
         "sizeof(out)",
         "sprintf",
