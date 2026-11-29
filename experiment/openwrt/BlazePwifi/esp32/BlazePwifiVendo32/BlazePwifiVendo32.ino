@@ -236,6 +236,8 @@ String post(const String &action,const String &pulses="0",const String &target="
   String r=code>0?h.getString():""; h.end(); return r;
 }
 
+// Sole physical output writer. Keep relay/LED transitions here so per-output polarity
+// and the fail-closed logical-OFF path cannot be bypassed by another GPIO API.
 void writeLogical(int pin,bool on,bool activeHigh){ digitalWrite(pin,(on==activeHigh)?HIGH:LOW); }
 
 void configureRuntimePins(int coinPin,int relayPin,int ledPin){
