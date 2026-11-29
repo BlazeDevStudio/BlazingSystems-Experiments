@@ -32,6 +32,41 @@ def _poll_call_matches(source: str):
     ]
 
 
+def _preprocessor_conditional_spans(source: str):
+    """Return source ranges enclosed by #if/#ifdef/#ifndef through matching #endif."""
+    masked = mask_non_code(source)
+    stack = []
+    spans = []
+    directive = re.compile(r"(?m)^[ \t]*#[ \t]*(if|ifdef|ifndef|endif)\b")
+    for match in directive.finditer(masked):
+        kind = match.group(1)
+        if kind in ("if", "ifdef", "ifndef"):
+            stack.append(match.start())
+        elif stack:
+            spans.append((stack.pop(), match.end()))
+    spans.extend((start, len(masked)) for start in stack)
+    return spans
+
+
+def assert_deny_calls_unconditional(source: str, signature: str):
+    """Reject deny callsites hidden inside any preprocessor conditional."""
+    function = extract_function(source, signature)
+    function_offset = source.find(function)
+    if function_offset < 0:
+        raise AssertionError(f"cannot locate extracted function: {signature}")
+    masked_function = mask_non_code(function)
+    calls = list(re.finditer(r"\bdenyRemoteControl\s*\(\s*\)\s*;", masked_function))
+    if not calls:
+        raise AssertionError(f"{signature} is missing denyRemoteControl call")
+    conditional_spans = _preprocessor_conditional_spans(source)
+    for call in calls:
+        absolute = function_offset + call.start()
+        if any(start <= absolute < end for start, end in conditional_spans):
+            raise AssertionError(
+                "denyRemoteControl callsite must not be preprocessor-conditional"
+            )
+
+
 def poll_guard_locations(source: str):
     # A function-like preprocessor macro can preserve every visible callsite
     # while replacing the deny operation with a no-op before C++ compilation.
@@ -46,6 +81,7 @@ def poll_guard_locations(source: str):
             "denyRemoteControl must not be macro-defined or undefined"
         )
     loop = extract_function(source, "void loop()")
+    assert_deny_calls_unconditional(source, "void loop()")
     masked_loop = mask_non_code(loop)
     condition = re.search(
         r"if\s*\(\s*WiFi\.status\(\)\s*==\s*WL_CONNECTED\s*&&\s*"
@@ -387,9 +423,48 @@ def verify_deny_macro_override_mutations(name: str, source: str):
         print(f"DENY_PREPROCESSOR_{label.upper()}_MUTATION_REJECTED {name}")
 
 
+def verify_deny_preprocessor_conditional_mutations(name: str, source: str):
+    loop = extract_function(source, "void loop()")
+    masked_loop = mask_non_code(loop)
+    call = re.search(r"\bdenyRemoteControl\s*\(\s*\)\s*;", masked_loop)
+    if not call:
+        raise AssertionError(f"{name}: cannot locate poll-loop deny call for conditional mutation")
+    token = loop[call.start():call.end()]
+    mutations = (
+        ("if-zero", f"#if 0\n{token}\n#endif"),
+        ("ifdef", f"#ifdef PHX_TEST_DISABLE_DENY\n{token}\n#endif"),
+        ("continued-if", "#if " + "\\" + "\n  0\n" + token + "\n#endif"),
+    )
+    for label, wrapped in mutations:
+        mutated_loop = loop[:call.start()] + wrapped + loop[call.end():]
+        mutated_source = source.replace(loop, mutated_loop, 1)
+        if mutated_source == source:
+            raise AssertionError(f"{name}: {label} conditional mutation anchor missing")
+        try:
+            poll_guard_locations(mutated_source)
+        except AssertionError as exc:
+            if "preprocessor-conditional" not in str(exc):
+                raise AssertionError(
+                    f"{name}: {label} conditional mutation failed for an unexpected reason: {exc}"
+                ) from exc
+        else:
+            raise AssertionError(
+                f"{name}: {label} conditional deny mutation was not rejected"
+            )
+        print(f"DENY_PREPROCESSOR_{label.upper()}_MUTATION_REJECTED {name}")
+
+    # A #if-looking string/comment is not a directive and must not cause a false positive.
+    decoy = '    const char *phxPreprocessorDecoy = "#if 0"; // #ifdef PHX_TEST_DISABLE_DENY\n'
+    decoy_loop = loop[:call.start()] + decoy + loop[call.start():]
+    decoy_source = source.replace(loop, decoy_loop, 1)
+    poll_guard_locations(decoy_source)
+    print(f"DENY_PREPROCESSOR_DECOYS_IGNORED {name}")
+
+
 def verify_board(name: str, path: Path):
     source = path.read_text(encoding="utf-8")
     verify_deny_macro_override_mutations(name, source)
+    verify_deny_preprocessor_conditional_mutations(name, source)
     loop, pre_guard, poll_at, post_guard = poll_guard_locations(source)
     if not (pre_guard < poll_at < post_guard):
         raise AssertionError(f"{name}: invalid poll guard order")
@@ -460,6 +535,19 @@ def verify_board(name: str, path: Path):
         f"{name} macro-neutralized deny callsite",
     )
     print(f"DENY_MACRO_NEUTRALIZED_HARNESS_REJECTED {name}")
+    conditional_mutated_harness = safe.replace(
+        "        denyRemoteControl();",
+        "#if 0\n        denyRemoteControl();\n#endif",
+        1,
+    )
+    if conditional_mutated_harness == safe:
+        raise AssertionError(f"{name}: conditional-disabled harness anchor missing")
+    compile_and_run(
+        conditional_mutated_harness,
+        False,
+        f"{name} preprocessor-disabled deny callsite",
+    )
+    print(f"DENY_PREPROCESSOR_DISABLED_HARNESS_REJECTED {name}")
     mutated_write = write_fn.replace("(on==activeHigh)", "(on!=activeHigh)", 1)
     if mutated_write == write_fn:
         raise AssertionError(f"{name}: cannot create GPIO writer polarity mutation")
@@ -668,6 +756,7 @@ def assert_pending_submission_guard(source: str) -> str:
 
 def assert_startup_guard(source: str):
     setup = extract_function(source, "void setup()")
+    assert_deny_calls_unconditional(source, "void setup()")
     code = mask_non_code(setup)
     required = re.compile(
         r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
@@ -737,6 +826,15 @@ def verify_startup_and_registration_mutations(name: str, source: str):
         )),
         f"{name} late startup deny",
     )
+    disabled_setup = setup.replace(
+        "denyRemoteControl();",
+        "#if 0\n  denyRemoteControl();\n#endif",
+        1,
+    )
+    expect_rejected(
+        lambda: assert_startup_guard(source.replace(setup, disabled_setup, 1)),
+        f"{name} preprocessor-disabled startup deny",
+    )
 
     connect = extract_function(source, "void connectSta()")
     expect_rejected(
@@ -756,7 +854,7 @@ def verify_startup_and_registration_mutations(name: str, source: str):
         f"{name} remote-config actuation enable",
     )
     print(f"STARTUP_DENY_AND_REGISTER_DISCARD_PASS {name}")
-    print(f"STARTUP_AND_CONFIG_MUTATIONS_REJECTED {name} 5/5")
+    print(f"STARTUP_AND_CONFIG_MUTATIONS_REJECTED {name} 7/7")
 
 
 
