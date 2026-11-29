@@ -3659,3 +3659,10 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Fix/source-test commit `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`: POSIX session isolation, process-group SIGKILL on deadline, one monotonic deadline for process wait and pipe drain, bounded reader joins, and AST structural assertions.
 - Exact-head Poll #46322280676: exact-source `141532914924`, Mbed TLS 3.3.13 `141532915156`, Mbed TLS 4.0.0 `141532915175` PASS. PR Poll #46322287099 SUCCESS. Full #46322287091 failed only at stale HND-0700 before this docs sync; synchronized Full rerun required.
 - Host-lab only; no production firmware/runtime, controller API, coin/relay admission, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
+
+## 2026-11-29 — PHX-HARDWARE UTC23 synchronized Full result
+
+- Synchronized docs-head Full #46322763936 at `3a788419d5c4c73841f3e0444f4920122d4c319e`: CI-0701 `141534503086` PASS; HND-0700 freshness gate passed; QA-owned validate `141534575550` FAIL at `tests/controllers.sh:21` because `config_revision` is absent in both candidate sketch blobs (0 occurrences each) while current main has one occurrence in each board sketch.
+- Full target matrix 14/14 PASS: ESP8266, ESP32, Android, Orange Pi PC/One/Zero3, optional Orange Pi PC Plus/One Plus/PC2/Zero/Zero2/Zero2W, x86_64 and Ruijie. Update bundle, simulations, signing and release jobs skipped.
+- Exact-head Poll #46322755927 at docs head `3a788419d5c4c73841f3e0444f4920122d4c319e`: exact-source `141534479142`, Mbed TLS 3.3.13 `141534479418`, Mbed TLS 4.0.0 `141534479468` PASS. The descendant-held-pipe failure injection and structural process-tree boundary passed.
+- Controller parity remains CORE/QA-owned; no dummy `config_revision`, ad-hoc response signature or weakened assertion was added. Host-lab only; no production firmware/runtime, coin/relay admission, finance, signer, witness, migration or physical acceptance. PRODUCTION NO-GO.

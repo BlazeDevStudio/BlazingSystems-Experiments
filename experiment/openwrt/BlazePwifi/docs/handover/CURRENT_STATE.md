@@ -10,7 +10,7 @@ A test-first POSIX fixture proved that a parent could exit successfully while a 
 
 Fix [6d83c7a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/6d83c7a69be4f08e53d47d2409094dcd51cac6e5) isolates the POSIX process group, includes pipe drains in a monotonic deadline, kills descendants on timeout and bounds reader cleanup.
 
-GREEN: [Poll #46322280676](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322280676) exact-source `141532914924`, Mbed 3.3.13 `141532915156`, and Mbed 4.0.0 `141532915175` all PASS. [PR Poll #46322287099](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287099) SUCCESS. Full [#46322287091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287091) failed HND-0700 because this checkpoint was not yet synchronized; rerun after docs commit.
+GREEN: [Poll #46322280676](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322280676) exact-source `141532914924`, Mbed 3.3.13 `141532915156`, and Mbed 4.0.0 `141532915175` all PASS. [PR Poll #46322287099](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287099) SUCCESS. Synchronized Full [#46322763936](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322763936) at docs head `3a788419d5c4c73841f3e0444f4920122d4c319e`: CI-0701 job `141534503086` PASS and the handover freshness gate passed. Validation job `141534575550` FAILED at QA-owned `tests/controllers.sh:21`, which requires `config_revision`; candidate ESP8266/ESP32 sketch blobs `a5751ab8c870027101af2626bfce539f5c5d99b2` / `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` contain zero occurrences, while current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` contain one each. The Full target matrix completed 14/14 PASS: ESP8266, ESP32, Android, Orange Pi PC/One/Zero3, optional Orange Pi PC Plus/One Plus/PC2/Zero/Zero2/Zero2W, x86_64 and Ruijie. Update bundle, simulations, signing and release jobs were skipped. This is the existing controller producer/consumer parity blocker, not a process-helper regression; do not add a dummy field or weaken the assertion.
 
 Scope is Hardware host-lab tooling only; no production firmware/runtime or shared API changed. Coin/relay admission remains deny-only. Physical GPIO/coin/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
 
@@ -18,7 +18,7 @@ Registry v11 private Drive file remains inaccessible via current connectors. #38
 
 ## NEXT EXACT ACTION
 
-Rerun synchronized Full at the new docs head; preserve the controller parity failure if it remains and request Master to refresh the #384 role/matrix pin. Keep coin/relay admission denied.
+Coordinate CORE/QA on the missing config_revision producer-consumer contract; request Master to register #384 and refresh the role/matrix pin. Keep coin/relay admission denied.
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:END -->
 
 <!-- PHX-HARDWARE UTC22 BOUNDED PROCESS OUTPUT TAIL:START -->

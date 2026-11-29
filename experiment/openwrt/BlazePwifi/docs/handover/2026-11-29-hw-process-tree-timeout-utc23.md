@@ -37,7 +37,7 @@ Poll [#46322280676](https://github.com/BlazeDevStudio/BlazingSystems-Experiments
 - ESP32 PSA compatibility 4.0.0 job `141532915175`: PASS.
 - Logs include `FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED`, `OUTPUT_PROCESS_BOUNDARY_PASS ... process-tree-timeout`, existing timeout/output-tail regressions, both-board poll/deny checks, lexical extractor regression, 4/4 output-sequence checks and PSA failure-injection checks.
 - PR Poll [#46322287099](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287099): completed SUCCESS at the same exact SHA.
-- Full build [#46322287091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287091) initially failed HND-0700 because this handover had not yet been synchronized after the source commit. That run is not treated as final integration evidence; rerun after this docs commit. Target jobs were still running at this checkpoint.
+- Synchronized Full [#46322763936](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322763936) at docs head `3a788419d5c4c73841f3e0444f4920122d4c319e`: CI-0701 job `141534503086` PASS and the handover freshness gate passed. Validation job `141534575550` FAILED at QA-owned `tests/controllers.sh:21`, which requires `config_revision`; candidate ESP8266/ESP32 sketch blobs `a5751ab8c870027101af2626bfce539f5c5d99b2` / `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` contain zero occurrences, while current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` contain one each. The Full target matrix completed 14/14 PASS: ESP8266, ESP32, Android, Orange Pi PC/One/Zero3, optional Orange Pi PC Plus/One Plus/PC2/Zero/Zero2/Zero2W, x86_64 and Ruijie. Update bundle, simulations, signing and release jobs were skipped. This is the existing controller producer/consumer parity blocker, not a process-helper regression; do not add a dummy field or weaken the assertion.
 
 ## Ownership, scope and release status
 
@@ -53,4 +53,4 @@ Private Google Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not availabl
 
 No physical flashing, device reset, live money, production migration, signer provisioning, release tagging, merge or deployment occurred.
 
-**Next exact action:** rerun synchronized Full on the new docs head; then report the remaining CORE/QA controller parity result without weakening the contract.
+**Next exact action:** CORE to publish the authenticated controller response/configuration contract; QA to reconcile the source-exact parity assertion; Master to register #384 and refresh pins. Hardware will re-audit only after the contract is approved.
