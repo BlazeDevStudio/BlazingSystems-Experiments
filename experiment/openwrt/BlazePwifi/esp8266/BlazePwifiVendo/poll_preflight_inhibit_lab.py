@@ -1,0 +1,480 @@
+#!/usr/bin/env python3
+"""Source-extracted regression for fail-closed coin-intake inhibition before blocking poll.
+
+This is a host simulation. It compiles the actual applyOutputs() and
+denyRemoteControl() bodies from both sketches against a tiny GPIO boundary,
+checks both relay polarities, and rejects unsafe source-order/state mutations.
+It does not claim electrical or physical hardware acceptance.
+"""
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from firmware_source_extract import extract_braced, extract_function, has_empty_string_assignment, mask_non_code
+
+
+BLAZEPWIFI = Path(__file__).resolve().parents[2]
+SKETCHES = {
+    "ESP8266": BLAZEPWIFI / "esp8266/BlazePwifiVendo/BlazePwifiVendo.ino",
+    "ESP32": BLAZEPWIFI / "esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino",
+}
+
+
+def _poll_call_matches(source: str):
+    # Match the literal argument in source, but accept it only when the call
+    # identifier itself is code rather than a comment/string decoy.
+    pattern = re.compile(r'\bpost\s*\(\s*"poll"\s*\)')
+    masked = mask_non_code(source)
+    return [
+        match for match in pattern.finditer(source)
+        if masked[match.start():match.start() + 4] == "post"
+    ]
+
+
+def poll_guard_locations(source: str):
+    loop = extract_function(source, "void loop()")
+    masked_loop = mask_non_code(loop)
+    condition = re.search(
+        r"if\s*\(\s*WiFi\.status\(\)\s*==\s*WL_CONNECTED\s*&&\s*"
+        r"millis\(\)\s*-\s*lastPoll\s*>\s*1500\s*\)",
+        masked_loop,
+    )
+    if not condition:
+        raise AssertionError("missing bounded synchronous poll condition")
+    brace = masked_loop.find("{", condition.end())
+    poll_block = extract_braced(loop, brace)
+    masked_poll_block = mask_non_code(poll_block)
+    loop_poll_matches = _poll_call_matches(loop)
+    poll_matches = _poll_call_matches(poll_block)
+    if len(loop_poll_matches) != len(poll_matches):
+        raise AssertionError("synchronous poll request exists outside the bounded guarded block")
+    if not poll_matches:
+        raise AssertionError("missing synchronous poll request")
+
+    # Until CORE publishes an authenticated poll/configuration contract, the
+    # response must be explicitly discarded and no remote config may be applied
+    # anywhere in this loop. This closes a transient relay-enable window between
+    # the pre-poll and post-poll deny calls.
+    for match in poll_matches:
+        prefix = masked_poll_block[max(0, match.start() - 32):match.start()]
+        suffix = masked_poll_block[match.end():]
+        if not re.search(r"\(\s*void\s*\)\s*$", prefix):
+            raise AssertionError("poll response must be explicitly discarded until authenticated contract approval")
+        if not re.match(r"\s*;", suffix):
+            raise AssertionError("poll response must not be consumed before post-poll deny")
+    if re.search(r"\bapplyRemoteConfig\s*\(", masked_loop):
+        raise AssertionError("remote configuration must remain unapplied until authenticated contract approval")
+
+    first_pre_guard = -1
+    last_post_guard = -1
+    for index, match in enumerate(poll_matches):
+        previous_end = 0 if index == 0 else poll_matches[index - 1].end()
+        next_start = (
+            poll_matches[index + 1].start()
+            if index + 1 < len(poll_matches)
+            else len(poll_block)
+        )
+        pre_guard = masked_poll_block.rfind(
+            "denyRemoteControl();", previous_end, match.start()
+        )
+        if pre_guard < 0:
+            raise AssertionError(
+                f"coin intake is not denied before blocking poll request {index + 1}"
+            )
+        post_guard = masked_poll_block.find(
+            "denyRemoteControl();", match.end(), next_start
+        )
+        if post_guard < 0:
+            raise AssertionError(
+                f"post-poll deny guard is missing for request {index + 1}"
+            )
+        if index == 0:
+            first_pre_guard = pre_guard
+        last_post_guard = post_guard
+
+    global_last_poll = brace + poll_matches[-1].start()
+    sample = masked_loop.find("digitalRead(runCoinPin)")
+    if sample < 0 or sample <= global_last_poll:
+        raise AssertionError(
+            "coin input sampling moved before/inside the blocking poll sequence"
+        )
+    return loop, first_pre_guard, poll_matches[0].start(), last_post_guard
+
+def make_harness(apply_fn: str, deny_fn: str) -> str:
+    return r"""
+#include <string>
+#include <iostream>
+
+bool controllerEnabled = true;
+bool coinEnabled = true;
+bool relayEnabled = true;
+bool ledEnabled = true;
+bool insertMode = true;
+bool fsReady = true;
+bool pendingReady = false;
+bool runRelayActiveHigh = true;
+bool runLedActiveHigh = true;
+int runRelayPin = 4;
+int runLedPin = 5;
+bool relayLevelHigh = false;
+bool ledLevelHigh = false;
+std::string activeTarget = "target-12345678";
+
+void writeLogical(int pin, bool on, bool activeHigh) {
+    const bool levelHigh = (on == activeHigh);
+    if (pin == runRelayPin) relayLevelHigh = levelHigh;
+    if (pin == runLedPin) ledLevelHigh = levelHigh;
+}
+
+""" + apply_fn + "\n" + deny_fn + r"""
+
+int main() {
+    for (int polarity = 0; polarity < 2; ++polarity) {
+        controllerEnabled = true;
+        coinEnabled = true;
+        relayEnabled = true;
+        ledEnabled = true;
+        insertMode = true;
+        fsReady = true;
+        pendingReady = false;
+        runRelayActiveHigh = (polarity != 0);
+        runLedActiveHigh = (polarity != 0);
+
+        applyOutputs();
+        if (relayLevelHigh != runRelayActiveHigh) return 10;
+
+        denyRemoteControl();
+        if (controllerEnabled || coinEnabled || relayEnabled ||
+            ledEnabled || insertMode || !activeTarget.empty()) return 11;
+
+        // Hold the state through a simulated 3500 ms synchronous HTTP wait.
+        if (relayLevelHigh == runRelayActiveHigh) return 12;
+
+        // Simulate 80 samples during the 3.5-second synchronous wait.
+        // The acceptor relay is already de-energized, so no pulse is admitted.
+        int acceptedDuringWait = 0;
+        for (int tick = 0; tick < 80; ++tick) {
+            const bool pulse = (tick >= 36 && tick < 38);
+            const bool relayEnergized = (relayLevelHigh == runRelayActiveHigh);
+            if (pulse && relayEnergized) ++acceptedDuringWait;
+        }
+        if (acceptedDuringWait != 0) return 13;
+        std::cout << "SIMULATED_WAIT_TICKS=80 COIN_ACCEPTED=0\n";
+    }
+    std::cout << "POLL_INTAKE_GPIO_POLARITY_PASS 2/2\n";
+    return 0;
+}
+"""
+
+
+def compile_and_run(apply_fn: str, deny_fn: str, expect_success: bool, label: str):
+    with tempfile.TemporaryDirectory(prefix="phx-poll-inhibit-") as temp:
+        source = Path(temp) / "poll_inhibit.cpp"
+        binary = Path(temp) / "poll_inhibit"
+        source.write_text(make_harness(apply_fn, deny_fn), encoding="utf-8")
+        compile_result = subprocess.run(
+            ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+             str(source), "-o", str(binary)],
+            text=True, capture_output=True,
+        )
+        if compile_result.returncode != 0:
+            raise AssertionError(
+                f"{label}: C++ harness compile failed:\n{compile_result.stdout}\n{compile_result.stderr}"
+            )
+        run_result = subprocess.run([str(binary)], text=True, capture_output=True)
+        if expect_success and run_result.returncode != 0:
+            raise AssertionError(
+                f"{label}: safe-state harness failed ({run_result.returncode}): "
+                f"{run_result.stdout}{run_result.stderr}"
+            )
+        if expect_success:
+            print(run_result.stdout, end="")
+        if not expect_success and run_result.returncode == 0:
+            raise AssertionError(f"{label}: fail-open mutation was not detected")
+        return run_result
+
+
+def remove_first_code_token(source: str, token: str) -> str:
+    masked = mask_non_code(source)
+    start = masked.find(token)
+    if start < 0:
+        raise AssertionError(f"missing code token for mutation: {token}")
+    return source[:start] + source[start + len(token):]
+
+
+def verify_board(name: str, path: Path):
+    source = path.read_text(encoding="utf-8")
+    loop, pre_guard, poll_at, post_guard = poll_guard_locations(source)
+    if not (pre_guard < poll_at < post_guard):
+        raise AssertionError(f"{name}: invalid poll guard order")
+
+    apply_fn = extract_function(source, "void applyOutputs()")
+    deny_fn = extract_function(source, "void denyRemoteControl()")
+    deny_code = mask_non_code(deny_fn)
+    apply_code = mask_non_code(apply_fn)
+    required = (
+        "controllerEnabled=false;",
+        "coinEnabled=false;",
+        "relayEnabled=false;",
+        "insertMode=false;",
+        "applyOutputs();",
+    )
+    for token in required:
+        if token not in deny_code:
+            raise AssertionError(f"{name}: denyRemoteControl missing {token!r}")
+    if not has_empty_string_assignment(deny_fn, "activeTarget"):
+        raise AssertionError(f"{name}: denyRemoteControl does not clear active target")
+    assert_deny_preserves_pending(deny_fn)
+    mutated_pending_deny = deny_fn.replace("applyOutputs();", "pendingPulses=0; applyOutputs();", 1)
+    expect_rejected(lambda: assert_deny_preserves_pending(mutated_pending_deny),
+                    f"{name} pending journal mutation")
+    if "bool accepting=controllerEnabled && coinEnabled && insertMode && fsReady && !pendingReady;" not in apply_code:
+        raise AssertionError(f"{name}: relay acceptance predicate changed unexpectedly")
+    if "if(relayEnabled)" not in apply_code or "writeLogical(runRelayPin,false,runRelayActiveHigh)" not in apply_code:
+        raise AssertionError(f"{name}: relay-off GPIO branch is not explicit")
+
+    compile_and_run(apply_fn, deny_fn, True, f"{name} safe pre-poll state")
+
+    # Failure injection: remove all four actuation-deny assignments. The
+    # source-extracted GPIO model must detect that the relay stays energized.
+    mutated_deny = deny_fn
+    for token in ("controllerEnabled=false;", "coinEnabled=false;",
+                  "relayEnabled=false;", "insertMode=false;"):
+        mutated_deny = remove_first_code_token(mutated_deny, token)
+    compile_and_run(apply_fn, mutated_deny, False, f"{name} deny-state mutation")
+
+    # Failure injection: remove the pre-poll guard while retaining the
+    # post-poll guard. The source-order assertion must reject this regression.
+    mutated_loop = loop
+    loop_start = mutated_loop.find("void loop()")
+    pre_guard_global = loop_start + mask_non_code(mutated_loop[loop_start:]).find("denyRemoteControl();")
+    if pre_guard_global < loop_start:
+        raise AssertionError(f"{name}: pre-poll guard not found for mutation")
+    mutated_loop = mutated_loop[:pre_guard_global] + mutated_loop[pre_guard_global + len("denyRemoteControl();"):]
+    try:
+        poll_guard_locations(mutated_loop)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError(f"{name}: missing pre-poll guard mutation was not rejected")
+
+    # Failure injection: removing the post-poll deny must also be rejected.
+    masked_loop = mask_non_code(loop)
+    poll_match = _poll_call_matches(loop)[0]
+    post_guard = masked_loop.find("denyRemoteControl();", poll_match.end())
+    if post_guard < 0:
+        raise AssertionError(f"{name}: post-poll guard not found for mutation")
+    mutated_loop = loop[:post_guard] + loop[post_guard + len("denyRemoteControl();"):]
+    try:
+        poll_guard_locations(mutated_loop)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError(f"{name}: missing post-poll guard mutation was not rejected")
+
+    # Failure injection: a poll request outside the bounded guarded block
+    # must be rejected, not hidden by the first guarded site.
+    poll_matches = _poll_call_matches(loop)
+    poll_at = poll_matches[0].start() if poll_matches else -1
+    sample_at = mask_non_code(loop).find("digitalRead(runCoinPin)", poll_at)
+    if poll_at < 0 or sample_at < 0:
+        raise AssertionError(f"{name}: cannot place unguarded second-poll mutation")
+    mutated_loop = loop[:sample_at] + '    post("poll");\n    ' + loop[sample_at:]
+    try:
+        poll_guard_locations(mutated_loop)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError(f"{name}: unguarded second-poll mutation was not rejected")
+
+    print(f"POLL_INTAKE_GUARD_PASS {name}")
+    print(f"POLL_INTAKE_DENY_MUTATION_REJECTED {name}")
+    print(f"POLL_PREPOLL_ORDER_MUTATION_REJECTED {name}")
+
+
+def verify_source_extractor_decoy_regressions():
+    # A source guard must select real definitions, not comments or literals.
+    cases = {
+        "block-comment decoy": (
+            "/* void loop() { fake_poll(); } */\\n"
+            "void loop() { actual_poll(); }\\n"
+        ),
+        "string-literal decoy": (
+            'const char *note = "void loop() { quoted_decoy(); }";\\n'
+            "void loop() { actual_poll(); }\\n"
+        ),
+        "raw-string brace": (
+            'void loop() { const char *payload = R"tag( } " // /* { )tag"; '
+            "actual_poll(); }\\n"
+        ),
+    }
+    for label, source in cases.items():
+        try:
+            extracted = extract_function(source, "void loop()")
+        except AssertionError as exc:
+            raise AssertionError(f"{label}: source extractor failed: {exc}") from exc
+        if "actual_poll();" not in extracted:
+            raise AssertionError(
+                f"{label}: source extractor selected a non-code decoy or truncated the function"
+            )
+
+
+    poll_source = r'''
+void loop() {
+    // post("poll"); denyRemoteControl();
+    const char *note = "post(\"poll\");";
+    if (WiFi.status() == WL_CONNECTED && millis() - lastPoll > 1500) {
+        denyRemoteControl();
+        (void)post("poll");
+        denyRemoteControl();
+    }
+    digitalRead(runCoinPin);
+}
+'''
+    poll_guard_locations(poll_source)
+    # Failure injection: both response consumption and independent remote-config
+    # application must be rejected until the authenticated contract is approved.
+    unsafe_poll_source = poll_source.replace(
+        '        (void)post("poll");',
+        '        String response = post("poll");\n        applyRemoteConfig(response);',
+    )
+    try:
+        poll_guard_locations(unsafe_poll_source)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("poll-response consumption mutation was not rejected")
+    unsafe_config_source = poll_source.replace(
+        '        (void)post("poll");',
+        '        (void)post("poll");\n        applyRemoteConfig(staleResponse);',
+    )
+    try:
+        poll_guard_locations(unsafe_config_source)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("remote-config application mutation was not rejected")
+    print("POLL_RESPONSE_USE_MUTATION_REJECTED")
+    print("POLL_REMOTE_CONFIG_MUTATION_REJECTED")
+    if not has_empty_string_assignment('void f() { activeTarget = ""; }', "activeTarget"):
+        raise AssertionError("empty-target assignment was not recognized")
+    if has_empty_string_assignment('void f() { /* activeTarget = ""; */ }', "activeTarget"):
+        raise AssertionError("comment-only empty-target decoy was accepted")
+
+
+def assert_deny_preserves_pending(deny_fn: str):
+    code = mask_non_code(deny_fn)
+    if re.search(r"\b(pendingPulses|pendingReady|pendingNonce|pendingTarget|pendingSequenceState)\s*=", code):
+        raise AssertionError("denyRemoteControl must preserve pending journal state")
+    if re.search(r"\b(clearPending|persistPendingSequence|savePending)\s*\(", code):
+        raise AssertionError("denyRemoteControl must not dispose or rewrite pending evidence")
+
+
+def assert_startup_guard(source: str):
+    setup = extract_function(source, "void setup()")
+    code = mask_non_code(setup)
+    required = re.compile(
+        r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
+        r"denyRemoteControl\s*\(\s*\)\s*;\s*"
+        r"setupPortal\s*\(\s*\)\s*;\s*"
+        r"connectSta\s*\(\s*\)\s*;"
+    )
+    if not required.search(code):
+        raise AssertionError("setup must configure pins, deny outputs, then start portal/network")
+
+
+def assert_register_discard(source: str):
+    connect = extract_function(source, "void connectSta()")
+    masked = mask_non_code(connect)
+    match = re.search(r"\(\s*void\s*\)\s*post\s*\(", masked)
+    if not match or not re.match(r'\(\s*void\s*\)\s*post\s*\(\s*"register"\s*\)\s*;', connect[match.start():]):
+        raise AssertionError("register response must be explicitly discarded")
+    if re.search(r"\bapplyRemoteConfig\s*\(", masked):
+        raise AssertionError("register response must not be applied as remote configuration")
+    deny = masked.find("denyRemoteControl();", match.end())
+    if deny < 0:
+        raise AssertionError("register discovery must leave controller denied")
+
+
+def assert_remote_config_deny(source: str):
+    apply = extract_function(source, "void applyRemoteConfig(")
+    masked = mask_non_code(apply)
+    if not re.search(r"\(\s*void\s*\)\s*response\s*;", masked):
+        raise AssertionError("remote configuration response must be discarded")
+    if not re.search(r"\bdenyRemoteControl\s*\(\s*\)\s*;", masked):
+        raise AssertionError("remote configuration compatibility stub must deny")
+    if re.search(r"\bjson(?:String|True|Int)\s*\(", masked):
+        raise AssertionError("unauthenticated remote configuration parser remains active")
+    if re.search(r"\b(controllerEnabled|coinEnabled|relayEnabled|ledEnabled)\s*=\s*(?:true|1)\b", masked):
+        raise AssertionError("remote configuration stub can re-enable actuation")
+
+
+def expect_rejected(check, label: str):
+    try:
+        check()
+    except AssertionError:
+        return
+    raise AssertionError(f"{label}: unsafe mutation was not rejected")
+
+
+def verify_startup_and_registration_mutations(name: str, source: str):
+    assert_startup_guard(source)
+    assert_register_discard(source)
+    assert_remote_config_deny(source)
+
+    setup = extract_function(source, "void setup()")
+    expect_rejected(
+        lambda: assert_startup_guard(source.replace(setup, setup.replace("denyRemoteControl();", "", 1), 1)),
+        f"{name} missing startup deny",
+    )
+    expect_rejected(
+        lambda: assert_startup_guard(source.replace(
+            setup, setup.replace("denyRemoteControl();", "if(WiFi.status()==WL_CONNECTED) denyRemoteControl();", 1), 1
+        )),
+        f"{name} conditional startup deny",
+    )
+    expect_rejected(
+        lambda: assert_startup_guard(source.replace(
+            setup,
+            setup.replace("denyRemoteControl();", "", 1).replace("connectSta();", "connectSta(); denyRemoteControl();", 1),
+            1
+        )),
+        f"{name} late startup deny",
+    )
+
+    connect = extract_function(source, "void connectSta()")
+    expect_rejected(
+        lambda: assert_register_discard(source.replace(
+            connect, connect.replace('(void)post("register");', 'String response=post("register"); applyRemoteConfig(response);', 1), 1
+        )),
+        f"{name} consumed register response",
+    )
+
+    apply = extract_function(source, "void applyRemoteConfig(")
+    expect_rejected(
+        lambda: assert_remote_config_deny(source.replace(apply, apply.replace("denyRemoteControl();", "", 1), 1)),
+        f"{name} missing remote-config deny",
+    )
+    expect_rejected(
+        lambda: assert_remote_config_deny(source.replace(apply, apply.replace("(void)response;", "(void)response; controllerEnabled=true;", 1), 1)),
+        f"{name} remote-config actuation enable",
+    )
+    print(f"STARTUP_DENY_AND_REGISTER_DISCARD_PASS {name}")
+    print(f"STARTUP_AND_CONFIG_MUTATIONS_REJECTED {name} 5/5")
+
+
+def main():
+    verify_source_extractor_decoy_regressions()
+    for name, path in SKETCHES.items():
+        if not path.is_file():
+            raise SystemExit(f"missing sketch: {path}")
+        verify_board(name, path)
+        verify_startup_and_registration_mutations(name, source=path.read_text(encoding="utf-8"))
+    print("POLL_INTAKE_GUARD_SIMULATED_ONLY=1")
+    print("PHYSICAL_COIN_RELAY_ACCEPTANCE=0")
+    print("PHYSICAL_POWER_CUT_ACCEPTANCE=0")
+
+
+if __name__ == "__main__":
+    main()
