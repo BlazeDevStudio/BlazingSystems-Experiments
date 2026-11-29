@@ -1,3 +1,32 @@
+# CURRENT STATE — PHX-HARDWARE UTC03 — terminal exact-head CI at 2327db7; production NO-GO
+
+## PHX-HARDWARE UTC03 — terminal exact-head rerun at docs head 2327db7896dc
+
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-381-WRITELOGICAL-ALIAS-GUARD-20261129T03Z  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments` · **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent:** #354@fc842342596786e072630179acfbbc4feeb2ba02  
+**Source/test SHA:** `fc9f1f5ab4873c22939745f40ad0385bb6cb98b9`  
+**Tested docs head:** `2327db7896dc2e55597a8f78f1e96348fc148214`
+
+### Final exact-head CI at docs head 2327db7
+- Poll [#46222441402](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46222441402), job `141219964454`: **PASS**, 66/66 GPIO writer mutations rejected; comment/string decoys ignored; physical GPIO/power-cut markers remain 0.
+- Mbed [#46222441351](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46222441351): **3/3 PASS** — source contract `141219964895`, ESP32 core 3.3.13 `141219964681`, core 4.0.0 `141219964894`.
+- Native [#46222441357](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46222441357), job `141219964542`: **FAIL** at QA-owned `tests/v060_vendo_sequence_contract.py:20`, requiring `clearPending(true/false)` callsites absent from the active deny-only firmware.
+- Full [#46222441446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46222441446): **terminal FAIL**. CI-0701 job `141219965190` PASS; mandatory handover freshness PASS; controller validation job `141220018933` FAIL at `tests/controllers.sh`; **14/14 target/platform jobs PASS** (Android, ESP32, ESP8266, Ruijie, Orange Pi variants and x86). Update bundle, simulations, signing handoff, candidate gate and publication skipped.
+- Candidate ESP8266/ESP32 sketch blobs `4eac4226690d5c79dda14c3f6e4061bea4623467` / `0c69807887a021c668c763d9c710ff97ff38222b` contain zero `config_revision`; main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each contain one. The QA controller parity failure is source-proven and remains outside Hardware ownership.
+
+### Actual source/test change
+The GPIO authority contract now counts every executable `writeLogical` symbol reference, not only direct calls, and rejects macro/function-pointer aliases outside the approved definition and callsites. Two new negative mutations per board raised the suite from 62 to 66. Only Hardware-owned Python lab files changed at source/test SHA fc9f1f5; no production sketch/runtime behavior, shared API, pending journal, finance, signer, witness, QA-owned test or COE destination changed.
+
+### Status
+GPIO writer source contract: **CI VERIFIED**. ESP32 Mbed TLS 3.3.13/4.0.0: **CI VERIFIED**. Native PAY-0745: **FAILED**. Full controller parity: **FAILED** despite 14/14 target/platform builds passing. Poll wait model: **SIMULATED**. Physical coin/GPIO/relay/electrical recovery, LittleFS power loss, 150 controlled power cuts and 30-device/24-hour soak: **NOT TESTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+CORE owns authenticated register/poll/receipt/disposition. QA owns PAY-0745 and controller parity. Master owns the #381 role/matrix pin. Hardware remains deny-only; no positive admission is introduced.
+
+Master PR #288 is at `b883d1dcda07ac0a7a003040bc4373e10652aa86`; Master role/matrix blobs `dc14c6a4` / `8f6d3bc1` still pin #381 at `3a8b47a7`. Refresh requested. Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` is not in the accessible Library; no Google Drive connector is exposed.
+
+---
+
 # CURRENT STATE — PHX-HARDWARE UTC03 — terminal docs-head evidence; production remains NO-GO
 
 ## PHX-HARDWARE UTC03 — terminal docs-head CI at d5af8af9f54f
