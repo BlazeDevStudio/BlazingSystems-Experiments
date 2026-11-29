@@ -61,3 +61,15 @@ P0 #177 poll-before-first-sample remains OPEN / NOT ACCEPTED. Physical GPIO/rela
 ## Next exact action
 
 Complete exact-head Poll/Mbed/Full reruns on the synchronized documentation head. Keep the P0 coin path denied until PHX-CORE publishes the approved event/receipt contract and PHX-QA independently reviews it. MASTER must register PR #384 in its own assignment/integration files.
+
+
+## Final synchronized docs-head CI — 2026-11-29 UTC22
+
+**Docs head at terminal read:** `3aa6cf4dbd87b80b4deb1bed6d90f2c21623c500`  
+**Source/test SHA:** `cf24f4052c1a7a743033eb58b399b0f5992d23c8`
+
+- Poll [#46317026722](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46317026722): exact-source `141516148293` PASS; Mbed TLS 3.3.13 `141516148545` PASS; core 4.0.0 `141516148581` PASS.
+- Full [#46317026769](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46317026769): CI-0701 `141516226711` PASS; HND-0700 and CI-0701 PASS; validate `141516299936` FAILS at QA-owned `tests/controllers.sh` / controller protocol parity. All 14/14 target/platform jobs PASS; downstream update/simulation/signing/publication stages are SKIPPED.
+- Candidate sketches lack `config_revision`, while current main has one in each. CORE owns the authenticated/versioned producer contract; QA owns semantic parity. No decoy field or weakened assertion was introduced.
+- Poll logs confirm LF, CRLF and mixed-multiple continuation fixtures on both boards, 18 missing-guard failure injections, output-enable 4/4, bounded-process timeout injections, PSA SHA-256 failure injections, and append-only ledger verification.
+- Ledger recovery: docs commit `fba8567f6766ebb996be24ca85b246d17730e170` temporarily wrote an empty ledger due an oversized fetch response. Corrective commit `3aa6cf4dbd87b80b4deb1bed6d90f2c21623c500` restored the exact parent blob and appended the UTC22 record only. The intermediate commit remains unmerged.

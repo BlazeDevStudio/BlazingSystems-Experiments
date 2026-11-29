@@ -1,16 +1,21 @@
 <!-- PHX-HARDWARE UTC22 GPIO GUARD LINE-ENDING REGRESSIONS:START -->
-> **PHX-HARDWARE UTC22 — continued-include guard offset regression coverage expanded; exact-source Poll PASS.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+> **PHX-HARDWARE UTC22 — continued-include guard regression expanded and exact-head CI VERIFIED.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >
-> Task ID: **unassigned by MASTER** (the current Master assignment index has not registered #384). Branch: `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`. Source/test SHA: `cf24f4052c1a7a743033eb58b399b0f5992d23c8`.
+> Task ID: **unassigned by MASTER** (the current Master assignment index has not registered #384). Branch: `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`. Source/test SHA: `cf24f4052c1a7a743033eb58b399b0f5992d23c8`. Docs head at terminal read: `3aa6cf4dbd87b80b4deb1bed6d90f2c21623c500`.
 >
-> The GPIO guard regression exercises LF, CRLF, and mixed multiple continued `#include` directives on both ESP8266 and ESP32. Each case verifies exact original guard bytes and diagnostic preservation, confirms normalized offsets differ from original offsets, and injects removal of each writer guard. Exact-source Poll job `141514969101` PASS in run [#46316652789](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46316652789). ESP32 Mbed TLS core 3.3.13 job `141514969271` and core 4.0.0 job `141514968846` were still running at the initial source checkpoint. The pre-sync Full run stopped at handover freshness and is superseded.
+> The GPIO guard regression exercises LF, CRLF, and mixed multiple continued `#include` directives on both ESP8266 and ESP32. Each case verifies exact original guard bytes and diagnostic preservation, confirms normalized offsets differ from original offsets, and injects removal of each writer guard.
 >
-> **Ledger recovery note:** the first documentation-sync commit `fba8567f6766ebb996be24ca85b246d17730e170` received an empty oversized-file response for `CHANGE_LEDGER.md`. Before merge, this correction restores the exact prior ledger blob `7aae93274d50eb2d3e0db342d7d14c48fcde17ce` (1,112,472 bytes) and appends only the UTC22 record. The final ledger is verified by exact-prefix comparison; the intermediate commit remains unmerged.
+> Exact-head Poll [#46317026722](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46317026722): exact-source job `141516148293` PASS; ESP32 Mbed TLS 3.3.13 job `141516148545` PASS; core 4.0.0 job `141516148581` PASS. The exact-source log confirms all six board/fixture combinations, 18 missing-guard failure injections, 4/4 output-enable sequence checks, timeout injections, and append-only ledger prefix verification.
+>
+> Full [#46317026769](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46317026769): CI-0701 job `141516226711` PASS; HND-0700 and CI-0701 PASS in validate job `141516299936`; the same validation job FAILS at QA-owned `tests/controllers.sh` / controller protocol parity. All 14/14 target/platform jobs PASS. Update bundle, simulations, signing handoff and publication remain SKIPPED. Candidate ESP8266/ESP32 sketches still lack `config_revision` while current main has one in each; no decoy field or weakened QA assertion was added.
+>
+> **Ledger recovery note:** documentation commit `fba8567f6766ebb996be24ca85b246d17730e170` received an empty oversized-file response for `CHANGE_LEDGER.md`. Corrective commit `3aa6cf4dbd87b80b4deb1bed6d90f2c21623c500` restored the exact prior ledger blob `7aae93274d50eb2d3e0db342d7d14c48fcde17ce` and appended the UTC22 record. Exact-prefix recovery was verified from the blob; Poll append-only verification passed. The intermediate commit remains unmerged.
 >
 > Host-lab only: no production sketch, GPIO runtime, controller contract, coin/relay admission, pending journal, finance, signer, witness, migration, QA assertion or CoinOperatedEcosystem destination changed. Physical GPIO/relay/electrical acceptance remains NOT TESTED; production remains NO-GO.
 >
 > Detailed report: [UTC22 handover](docs/handover/2026-11-29-hw-guard-offset-line-ending-regressions-utc22.md).
 <!-- PHX-HARDWARE UTC22 GPIO GUARD LINE-ENDING REGRESSIONS:END -->
+
 
 <!-- PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS:START -->
 > **PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS — test-first defect fixed; exact-source Poll and both ESP32 core builds CI VERIFIED. Full integration needs a post-handover rerun.**

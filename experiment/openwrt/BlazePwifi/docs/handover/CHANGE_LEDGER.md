@@ -3618,3 +3618,13 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Pre-sync Full #46316652791 validation stopped at handover freshness before this docs sync; it is superseded.
 - A documentation-sync attempt received an empty oversized `fetch_file` result for the 1,112,472-byte ledger. The next commit restored the exact prior blob `7aae93274d50eb2d3e0db342d7d14c48fcde17ce` and appends this entry only; the transient truncation commit remains unmerged.
 - Host-lab-only; no production sketch, controller API, coin/relay admission, pending journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
+
+## 2026-11-29 UTC22 follow-up — terminal docs-head CI for GPIO guard line-ending regressions
+
+- Source/test SHA `cf24f4052c1a7a743033eb58b399b0f5992d23c8`; docs head at terminal read `3aa6cf4dbd87b80b4deb1bed6d90f2c21623c500`; PR #384 remains OPEN / DRAFT / UNMERGED.
+- Poll #46317026722: exact-source job 141516148293 PASS; Mbed TLS 3.3.13 job 141516148545 PASS; core 4.0.0 job 141516148581 PASS.
+- Full #46317026769: CI-0701 job 141516226711 PASS; HND-0700 and CI-0701 PASS; validate job 141516299936 fails at QA-owned controller protocol parity / `tests/controllers.sh`. All 14/14 target/platform jobs PASS. Downstream update/simulation/signing/publication stages SKIPPED.
+- Exact-source logs confirm LF, CRLF and mixed-multiple continued-include cases for both ESP8266 and ESP32; 18 missing-guard failure injections; output-enable 4/4; timeout and PSA failure injections; append-only ledger prefix verification.
+- The prior docs commit fba8567 temporarily truncated the large ledger after an empty fetch result. Commit 3aa6cf4 restored the exact prior blob and appended only the UTC22 record; the Poll append-only check passed. The intermediate commit remains unmerged.
+- No production sketch/runtime, controller API, coin/relay admission, pending journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
