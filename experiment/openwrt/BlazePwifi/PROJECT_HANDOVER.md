@@ -1,3 +1,44 @@
+## PHX-HARDWARE UTC06 — current exact-source and handover reconciliation
+
+**Role:** PHX-HARDWARE · **Repository:** `BlazeDevStudio/BlazingSystems-Experiments`
+**PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED; child of #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Source/test HEAD:** `82e5eadd4508939d43a98ee637b75ad2ae3eb307`.
+**Docs checkpoint:** this commit; its exact SHA is recorded in the updated PR body and #177/#172 BLAZE-COMMS/1 pointers.
+
+## AUTHORITATIVE LIVE LINKS
+
+- [Control Plane #172](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172)
+- [Cleanup-first #266](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/266)
+- [Hardware P0 #177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177)
+- [Safety/power-cut #34](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/34)
+- [Durable accounting #31](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/31) · [Rental receipts #32](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/32)
+- [Independent witness #43](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/43)
+- [Master coordination PR #288](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/288)
+- [Hardware PR #381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) · [deny-only parent #354](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/354)
+
+New append-only CHANGE_LEDGER blob: `d53b6cfce8d92dcd95e0fca5eadcff13f663f1f0`.
+
+## Latest exact-source CI — `82e5eadd4508939d43a98ee637b75ad2ae3eb307`
+
+- Poll [#46232603916](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46232603916) job `141251536803`: **PASS**; both boards reject deny/applyOutputs/digitalRead macro overrides; GPIO writer mutations 66/66; four polarity combinations per board. Host wait model is SIMULATED; physical acceptance markers are zero.
+- Mbed [#46232603905](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46232603905): **3/3 PASS** — source contract and ESP32 core 3.3.13/4.0.0 clean builds.
+- Native [#46232603920](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46232603920) job `141251537122`: **FAIL** at QA-owned PAY-0745 `clearPending(true/false)` callsite assertion. No unsafe callsites added.
+- Full [#46232603977](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46232603977) validate job `141251650279`: **FAIL** at mandatory handover freshness because `PROJECT_HANDOVER.md` checkpoint `0d84499` predates source/test files. HND-0700/controller validation skipped; 14/14 target jobs passed; downstream update/simulation/signing/publication skipped.
+
+## Scope and release boundary
+
+The latest `82e5eadd` commit corrects the digitalRead macro-mutation fixture newline; the inherited `94fbfdbd` change guards macro overrides of `denyRemoteControl` and `applyOutputs`. These are Hardware host-lab changes; no production `.ino`, shared API, financial, witness, migration or release code changed. The active v0.6 coin pulse race remains open because the synchronous poll precedes the first physical coin sample.
+
+CORE owns authenticated register/poll/receipt/disposition; QA owns PAY-0745 and controller parity; MASTER owns role/matrix pins. Keep admission denied. Physical coin/GPIO/relay/electrical recovery, 150 power cuts and 30-device/24-hour soak are NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff are NOT ACCEPTED.
+
+Master PR #288 is at `9856f5552eec400aed931161b93ed3bcc15fb36b`; its latest matrix still pins #381 to docs `0d84499` / source `94fbfdbd`. Refresh requested after this checkpoint. The authoritative private Drive registry v11 remains unavailable; no older registry substituted.
+
+## NEXT EXACT ACTION
+
+Rerun Full on this synchronized handover, confirm the freshness gate and HND-0700 path-selection result, then report any downstream failure without weakening QA or enabling positive admission.
+
+---
+
 ## PHX-HARDWARE UTC03 — terminal exact-head rerun at docs head 2327db7896dc
 
 **Role:** PHX-HARDWARE · **Task:** PHX-HW-381-WRITELOGICAL-ALIAS-GUARD-20261129T03Z  
