@@ -1,3 +1,25 @@
+<!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
+> **PHX-HARDWARE UTC23 — descendant-held pipe timeout escape reproduced and fixed; exact-head Poll/Mbed CI VERIFIED.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> Task ID: **null (MASTER has not assigned a task ID)** · branch `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · parent #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd · source/test SHA `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`.
+>
+> **Defect:** `run_with_timeout()` bounded the parent process wait but joined stdout/stderr readers without a deadline. A successful parent could leave a forked descendant holding inherited pipes open, causing an unbounded wait and false success.
+>
+> **Test-first RED:** commit [3143e61](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3143e6186d6eb9ecb912c61af245d9ed28868480); Poll [#46322069485](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322069485), exact-source job `141532227009`, failed at the new expected assertion: `process returned success while a descendant still held stdout/stderr open`.
+>
+> **Fix:** [commit 6d83c7a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/6d83c7a69be4f08e53d47d2409094dcd51cac6e5) isolates the POSIX process group, applies one monotonic deadline to process wait and pipe drains, kills descendants with `os.killpg(SIGKILL)` on timeout, and bounds cleanup joins. Structural AST guard enforces the boundary.
+>
+> **GREEN:** Poll [#46322280676](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322280676) at `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`: exact-source `141532914924` PASS; Mbed TLS 3.3.13 `141532915156` PASS; Mbed TLS 4.0.0 `141532915175` PASS. Logs contain `FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED` and `OUTPUT_PROCESS_BOUNDARY_PASS ... process-tree-timeout`. PR Poll [#46322287099](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287099) SUCCESS.
+>
+> Full [#46322287091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287091) is **not final evidence**: its validation failed HND-0700 because this handover was not yet synchronized after the source commit; target jobs were still running. A synchronized Full rerun is required after this record.
+>
+> Host-lab only. No production sketch/runtime, controller contract, coin/relay admission, pending journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; PRODUCTION NO-GO.
+>
+> Master #288@d90686f has not registered #384; task ID remains null. Private Drive v11 registry remains unavailable; no older registry substituted. Repository owner rename to BlazeDevStudio verified; legacy root README links remain Repo-Admin-owned.
+>
+> Detailed record: [UTC23 handover](docs/handover/2026-11-29-hw-process-tree-timeout-utc23.md).
+<!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:END -->
+
 <!-- PHX-HARDWARE UTC22 BOUNDED PROCESS OUTPUT TAIL:START -->
 > **PHX-HARDWARE UTC22 — bounded-memory process output capture implemented; runtime failure-injection suite passes; structural-contract corrections are being revalidated.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >

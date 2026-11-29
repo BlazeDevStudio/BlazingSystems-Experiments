@@ -1,3 +1,26 @@
+<!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
+## PHX-HARDWARE UTC23 — descendant-held pipe timeout containment
+
+**PR:** [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`  
+**Source/test SHA:** `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`  
+**Task ID:** null — not assigned by MASTER.
+
+A test-first POSIX fixture proved that a parent could exit successfully while a forked descendant retained inherited stdout/stderr, causing the shared host-lab runner to return success after waiting beyond its deadline. RED: [Poll #46322069485](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322069485), exact-source job `141532227009`.
+
+Fix [6d83c7a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/6d83c7a69be4f08e53d47d2409094dcd51cac6e5) isolates the POSIX process group, includes pipe drains in a monotonic deadline, kills descendants on timeout and bounds reader cleanup.
+
+GREEN: [Poll #46322280676](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322280676) exact-source `141532914924`, Mbed 3.3.13 `141532915156`, and Mbed 4.0.0 `141532915175` all PASS. [PR Poll #46322287099](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287099) SUCCESS. Full [#46322287091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287091) failed HND-0700 because this checkpoint was not yet synchronized; rerun after docs commit.
+
+Scope is Hardware host-lab tooling only; no production firmware/runtime or shared API changed. Coin/relay admission remains deny-only. Physical GPIO/coin/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
+
+Registry v11 private Drive file remains inaccessible via current connectors. #384 remains unregistered in Master #288@d90686f; task ID is null.
+
+## NEXT EXACT ACTION
+
+Rerun synchronized Full at the new docs head; preserve the controller parity failure if it remains and request Master to refresh the #384 role/matrix pin. Keep coin/relay admission denied.
+<!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:END -->
+
 <!-- PHX-HARDWARE UTC22 BOUNDED PROCESS OUTPUT TAIL:START -->
 > **PHX-HARDWARE UTC22 — bounded-memory process output capture implemented; runtime failure-injection suite passes; structural-contract corrections are being revalidated.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >

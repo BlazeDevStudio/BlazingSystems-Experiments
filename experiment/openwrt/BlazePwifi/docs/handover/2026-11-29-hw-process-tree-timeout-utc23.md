@@ -1,0 +1,56 @@
+# PHX-HARDWARE — process-tree and inherited-pipe timeout containment (UTC23)
+
+**Role:** PHX-HARDWARE  
+**Task ID:** null — MASTER has not assigned a task ID for PR #384  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) — OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`  
+**Parent:** PR #383 at `47dd4c91a68a5184b9ba0daccb391a34965cd4dd`  
+**Tested source/test SHA:** `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`
+
+## Defect reproduced
+
+The shared `firmware_lab_process.py` helper bounded `process.wait()`, but then joined stdout/stderr reader threads without a timeout. A process could fork a descendant that inherited either pipe, print a final line, and exit successfully. The parent returned code 0 while the descendant kept the pipe open, so the helper waited beyond its advertised hard timeout and falsely returned success.
+
+## Test-first evidence
+
+- RED test-only commit: [`3143e618`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3143e6186d6eb9ecb912c61af245d9ed28868480).
+- Poll [#46322069485](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322069485), exact-source job `141532227009`: expected FAIL. Log reached `AssertionError: process returned success while a descendant still held stdout/stderr open`. Existing compile timeout, harness timeout, bounded-output and real-timeout partial-tail tests passed before this new assertion.
+- The fixture is POSIX-only and uses a forked child holding inherited pipes; the Ubuntu runner reproduces the defect without touching firmware or devices.
+
+## Fix
+
+[Fix commit `6d83c7a`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/6d83c7a69be4f08e53d47d2409094dcd51cac6e5):
+
+- POSIX Popen launches the host process in a new session/process group.
+- The same monotonic deadline covers parent completion and both output-reader joins.
+- If the process or pipe drain exceeds the deadline, terminate the isolated process group with `os.killpg(..., SIGKILL)`, then use bounded wait/join cleanup.
+- Non-POSIX and injected test doubles retain a direct-child kill fallback.
+- The structural AST guard now requires session isolation, process-group termination, monotonic deadline accounting and bounded reader joins.
+- The existing 30-second compile timeout, 5-second harness timeout, 4,000-character per-stream tail and no-`subprocess.run/communicate/capture_output` rule remain.
+
+## Exact-head verification
+
+Poll [#46322280676](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322280676) at source/test SHA `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`:
+- Exact-source job `141532914924`: PASS.
+- ESP32 PSA compatibility 3.3.13 job `141532915156`: PASS.
+- ESP32 PSA compatibility 4.0.0 job `141532915175`: PASS.
+- Logs include `FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED`, `OUTPUT_PROCESS_BOUNDARY_PASS ... process-tree-timeout`, existing timeout/output-tail regressions, both-board poll/deny checks, lexical extractor regression, 4/4 output-sequence checks and PSA failure-injection checks.
+- PR Poll [#46322287099](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287099): completed SUCCESS at the same exact SHA.
+- Full build [#46322287091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287091) initially failed HND-0700 because this handover had not yet been synchronized after the source commit. That run is not treated as final integration evidence; rerun after this docs commit. Target jobs were still running at this checkpoint.
+
+## Ownership, scope and release status
+
+Only the Hardware-owned host process helper, its structural test, handovers and workflow path filter changed. No production ESP8266/ESP32 sketch, GPIO runtime, coin/relay admission, controller/shared API, pending journal, financial state, signer, witness, migration, QA-owned source or CoinOperatedEcosystem destination changed. The existing active-v0.6 coin/relay path remains deny-only.
+
+PR #384 is not registered in the latest Master-owned role/matrix files at PR #288 HEAD `d90686fd2aaee977d3aa65f4622e5905b0d94ddf`; no task ID is invented and no Master-owned file is edited. A pin/registration refresh is requested separately.
+
+Repository rename verified: canonical owner is `BlazeDevStudio`; the old `BlazingSystems` owner path redirects. Root README still contains legacy owner links and remains a Repo-Admin task.
+
+Private Google Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not available through the connected tool surface. Older Library snapshots were not substituted.
+
+**Status:** process-tree timeout regression and fix CI VERIFIED; output/relay sequence remains SIMULATED; physical GPIO/coin/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
+
+No physical flashing, device reset, live money, production migration, signer provisioning, release tagging, merge or deployment occurred.
+
+**Next exact action:** rerun synchronized Full on the new docs head; then report the remaining CORE/QA controller parity result without weakening the contract.

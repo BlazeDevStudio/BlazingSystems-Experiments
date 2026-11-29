@@ -33,6 +33,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-guard-offset-line-ending-regressions-utc22.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-bounded-process-output-tail-utc22.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-guard-offset-regression-utc21.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-process-tree-timeout-utc23.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-guard-offset-line-ending-regressions-utc22.md'
   workflow_dispatch:
 permissions:

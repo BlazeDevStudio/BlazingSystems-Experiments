@@ -3651,3 +3651,11 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Test-first commit 3e6a04f added the successful-output cap regression. The first Full run #46319516713 failed at HND-0700 before source tests; no CI RED is claimed. Local behavioral reproduction using c8da420 passed the timeout/output tests and C++ compile/run smoke.
 - No production firmware, GPIO runtime, coin/relay admission, controller API, journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
 - Next: verify exact-head Poll/Mbed and synchronized Full; keep default-deny.
+
+## 2026-11-29 — PHX-HARDWARE UTC23 process-tree timeout containment
+
+- PR #384 remains OPEN / DRAFT / UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`; task ID remains null pending MASTER assignment.
+- Test-first RED commit `3143e6186d6eb9ecb912c61af245d9ed28868480`; Poll #46322069485 exact-source job `141532227009` reproduced false success when a forked descendant held inherited stdout/stderr after the parent exited.
+- Fix/source-test commit `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`: POSIX session isolation, process-group SIGKILL on deadline, one monotonic deadline for process wait and pipe drain, bounded reader joins, and AST structural assertions.
+- Exact-head Poll #46322280676: exact-source `141532914924`, Mbed TLS 3.3.13 `141532915156`, Mbed TLS 4.0.0 `141532915175` PASS. PR Poll #46322287099 SUCCESS. Full #46322287091 failed only at stale HND-0700 before this docs sync; synchronized Full rerun required.
+- Host-lab only; no production firmware/runtime, controller API, coin/relay admission, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
