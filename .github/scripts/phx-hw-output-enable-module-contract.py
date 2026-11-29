@@ -123,16 +123,42 @@ process_functions = {
 if not {"_read_bounded_tail", "run_with_timeout", "compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(process_functions):
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: shared helper API is incomplete")
 
-process_calls = [
-    node for node in ast.walk(process_module)
-    if isinstance(node, ast.Call)
-    and isinstance(node.func, ast.Attribute)
-    and isinstance(node.func.value, ast.Name)
-    and node.func.value.id == "subprocess"
+run_with_timeout_fn = next(
+    (node for node in process_module.body
+     if isinstance(node, ast.FunctionDef) and node.name == "run_with_timeout"),
+    None,
+)
+if run_with_timeout_fn is None:
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: run_with_timeout is missing")
+popen_defaults = [
+    default
+    for arg, default in zip(
+        run_with_timeout_fn.args.args,
+        run_with_timeout_fn.args.defaults[-len(run_with_timeout_fn.args.args):],
+    )
+    if arg.arg == "popen_factory"
 ]
-if not any(node.func.attr == "Popen" for node in process_calls):
-    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: shared runner must use streaming subprocess.Popen")
-if any(node.func.attr in {"run", "communicate"} for node in process_calls):
+if len(popen_defaults) != 1 or not (
+    isinstance(popen_defaults[0], ast.Attribute)
+    and popen_defaults[0].attr == "Popen"
+    and isinstance(popen_defaults[0].value, ast.Name)
+    and popen_defaults[0].value.id == "subprocess"
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: popen_factory must default to subprocess.Popen")
+if not any(
+    isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Name)
+    and node.func.id == "popen_factory"
+    for node in ast.walk(run_with_timeout_fn)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: run_with_timeout must invoke its injectable Popen factory")
+subprocess_attributes = [
+    node.attr for node in ast.walk(process_module)
+    if isinstance(node, ast.Attribute)
+    and isinstance(node.value, ast.Name)
+    and node.value.id == "subprocess"
+]
+if any(name in {"run", "communicate"} for name in subprocess_attributes):
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: unbounded subprocess.run/communicate is forbidden")
 if any(
     isinstance(node, ast.keyword) and node.arg == "capture_output"
