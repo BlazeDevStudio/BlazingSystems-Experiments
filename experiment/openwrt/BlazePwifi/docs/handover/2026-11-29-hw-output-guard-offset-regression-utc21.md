@@ -28,7 +28,8 @@ The final correction builds an explicit mapping from each normalized character o
   - ESP32 core 3.3.13 job `141506912971`: PASS.
   - ESP32 core 4.0.0 job `141506913187`: PASS.
   - Logs show continued-include guard/mutation rejection for both ESP8266 and ESP32, 4/4 output sequence checks, timeout failure injections, poll/startup deny checks, PSA SHA-256 failure injections and append-only ledger prefix verification.
-- Full [#46314107585](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46314107585), validate job `141507053639`: failed at `handover_gate.sh` because source/workflow changes were newer than `PROJECT_HANDOVER.md`. This is the expected pre-sync freshness blocker; the synchronized documentation commit triggers a new exact-head Full run. Do not treat this run as controller-parity evidence.
+- Pre-sync Full [#46314107585](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46314107585), validate job `141507053639`, failed at the handover freshness gate and is superseded.
+- Final synchronized docs-head Full [#46314600730](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46314600730), docs head `a92678cb8c17864fffd0ee4432a89fe64dab808f`: CI-0701 job `141508504304` PASS; HND-0700 and CI-0701 PASS in validate job `141508567696`; Controller protocol parity then FAILS in that job at `tests/controllers.sh:21`. Candidate ESP8266 blob `a5751ab8c870027101af2626bfce539f5c5d99b2` and ESP32 blob `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` each contain zero `config_revision` tokens; current main has one in each sketch. All 14/14 target/platform jobs PASS, including Android job `141508567723`. Update bundle, simulations, signing and publication remain skipped. This remains a CORE/QA contract blocker; do not add a decoy field or weaken the assertion.
 
 ## Scope and safety
 

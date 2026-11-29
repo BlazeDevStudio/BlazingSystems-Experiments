@@ -3598,3 +3598,12 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - GREEN: Poll #46314107587 exact-source 141506913191 PASS; ESP32 core 3.3.13 141506912971 PASS; ESP32 core 4.0.0 141506913187 PASS.
 - Full #46314107585 validate job 141507053639 stopped at handover freshness before this documentation sync; rerun on the synchronized docs head is required.
 - Host-lab-only; no production sketch, shared API, financial state, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
+
+
+## 2026-11-29 UTC21 follow-up — synchronized Full result for PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS
+
+- PR #384 docs head at this read: `a92678cb8c17864fffd0ee4432a89fe64dab808f`; source/test SHA remains `3ab47c2acf6649745ce71c739cdabe0a70686a93`.
+- Full #46314600730: CI-0701 job 141508504304 PASS; HND-0700 and CI-0701 pass; validate job 141508567696 fails at Controller protocol parity / `tests/controllers.sh:21`.
+- Candidate ESP8266/ESP32 sketches have zero `config_revision` tokens; current main has one each. CORE owns the authenticated producer contract and QA owns semantic parity.
+- All 14/14 target/platform jobs pass, including Android 141508567723. Downstream update/simulation/signing/publication stages skipped.
+- Poll #46314600746 at docs head a92678: exact-source 141508503844, ESP32 core 3.3.13 141508504182, ESP32 core 4.0.0 141508504077 all PASS.
