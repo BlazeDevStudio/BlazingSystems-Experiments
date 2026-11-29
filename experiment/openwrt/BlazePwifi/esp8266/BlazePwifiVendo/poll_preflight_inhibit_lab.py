@@ -211,11 +211,11 @@ int main() {
 """
 
 
-def compile_and_run(apply_fn: str, deny_fn: str, pending_guard: str, expect_success: bool, label: str):
+def compile_and_run(harness_source: str, expect_success: bool, label: str):
     with tempfile.TemporaryDirectory(prefix="phx-poll-inhibit-") as temp:
         source = Path(temp) / "poll_inhibit.cpp"
         binary = Path(temp) / "poll_inhibit"
-        source.write_text(make_harness(apply_fn, deny_fn, pending_guard), encoding="utf-8")
+        source.write_text(harness_source, encoding="utf-8")
         compile_result = subprocess.run(
             ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
              str(source), "-o", str(binary)],
@@ -316,7 +316,8 @@ def verify_board(name: str, path: Path):
     for token in ("controllerEnabled=false;", "coinEnabled=false;",
                   "relayEnabled=false;", "insertMode=false;"):
         mutated_deny = remove_first_code_token(mutated_deny, token)
-    compile_and_run(apply_fn, mutated_deny, pending_guard, False, f"{name} deny-state mutation")
+    mutated_deny_harness = make_harness(write_fn, apply_fn, mutated_deny, pending_guard)
+    compile_and_run(mutated_deny_harness, False, f"{name} deny-state mutation")
 
     # Failure injection: remove the pre-poll guard while retaining the
     # post-poll guard. The source-order assertion must reject this regression.
