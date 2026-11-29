@@ -1,59 +1,124 @@
 """Bounded subprocess execution shared by source-extracted firmware host labs."""
 
+import codecs
+import io
 import subprocess
+import sys
 import tempfile
+import threading
 from pathlib import Path
 
 COMPILE_TIMEOUT_SECONDS = 30
 HARNESS_TIMEOUT_SECONDS = 5
-MAX_TIMEOUT_OUTPUT_CHARS = 4000
+MAX_PROCESS_OUTPUT_CHARS = 4000
 
 
-def _timeout_output(value):
-    if value is None:
-        return ""
-    if isinstance(value, bytes):
-        return value.decode("utf-8", errors="replace")
-    return str(value)
+def _read_bounded_tail(stream):
+    """Drain a binary pipe while retaining only its final diagnostic characters."""
+    decoder = codecs.getincrementaldecoder("utf-8")("replace")
+    tail = ""
+    while True:
+        chunk = stream.read(4096)
+        if not chunk:
+            break
+        decoded = decoder.decode(chunk)
+        if decoded:
+            tail = (tail + decoded)[-MAX_PROCESS_OUTPUT_CHARS:]
+    final = decoder.decode(b"", final=True)
+    if final:
+        tail = (tail + final)[-MAX_PROCESS_OUTPUT_CHARS:]
+    return tail
 
 
-def run_with_timeout(command, timeout_seconds: int, label: str, runner=subprocess.run):
-    """Run one process with a hard timeout and bounded partial-output diagnostics."""
+def run_with_timeout(
+    command,
+    timeout_seconds: int,
+    label: str,
+    popen_factory=subprocess.Popen,
+):
+    """Run a process with a hard timeout and bounded-memory stdout/stderr tails."""
     if timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be positive")
+
+    process = popen_factory(
+        command,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        bufsize=0,
+    )
+    captured = {"stdout": "", "stderr": ""}
+    capture_errors = {}
+
+    def drain(name, pipe):
+        try:
+            captured[name] = _read_bounded_tail(pipe)
+        except Exception as exc:
+            capture_errors[name] = exc
+        finally:
+            pipe.close()
+
+    readers = (
+        threading.Thread(target=drain, args=("stdout", process.stdout), daemon=True),
+        threading.Thread(target=drain, args=("stderr", process.stderr), daemon=True),
+    )
+    for reader in readers:
+        reader.start()
+
     try:
-        return runner(
-            command,
-            text=True,
-            capture_output=True,
-            timeout=timeout_seconds,
-        )
+        returncode = process.wait(timeout=timeout_seconds)
     except subprocess.TimeoutExpired as exc:
-        stdout = _timeout_output(exc.stdout)
-        stderr = _timeout_output(exc.stderr)
+        try:
+            process.kill()
+        except OSError:
+            pass
+        process.wait()
+        for reader in readers:
+            reader.join()
+
         details = []
-        if stdout:
-            details.append("partial stdout:\n" + stdout[-MAX_TIMEOUT_OUTPUT_CHARS:])
-        if stderr:
-            details.append("partial stderr:\n" + stderr[-MAX_TIMEOUT_OUTPUT_CHARS:])
+        if captured["stdout"]:
+            details.append("partial stdout:\n" + captured["stdout"])
+        if captured["stderr"]:
+            details.append("partial stderr:\n" + captured["stderr"])
         suffix = "\n".join(details) if details else "no partial output captured"
         raise AssertionError(
             f"{label}: timed out after {timeout_seconds}s\n{suffix}"
         ) from exc
 
+    for reader in readers:
+        reader.join()
+    if capture_errors:
+        name, error = next(iter(capture_errors.items()))
+        raise RuntimeError(f"{label}: failed to capture {name}: {error}") from error
 
-def compile_and_run(harness_source: str, expect_success: bool, label: str, runner=subprocess.run):
+    return subprocess.CompletedProcess(
+        command,
+        returncode,
+        captured["stdout"],
+        captured["stderr"],
+    )
+
+
+def compile_and_run(
+    harness_source: str,
+    expect_success: bool,
+    label: str,
+    popen_factory=subprocess.Popen,
+):
     """Compile a generated C++ harness and run it under separate hard bounds."""
     with tempfile.TemporaryDirectory(prefix="phx-firmware-lab-") as temp:
         source = Path(temp) / "firmware_lab.cpp"
         binary = Path(temp) / "firmware_lab"
         source.write_text(harness_source, encoding="utf-8")
         compile_result = run_with_timeout(
-            ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
-             str(source), "-o", str(binary)],
+            [
+                "g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+                str(source), "-o", str(binary),
+            ],
             timeout_seconds=COMPILE_TIMEOUT_SECONDS,
             label=f"{label} compile",
-            runner=runner,
+            popen_factory=popen_factory,
         )
         if compile_result.returncode != 0:
             raise AssertionError(
@@ -64,7 +129,7 @@ def compile_and_run(harness_source: str, expect_success: bool, label: str, runne
             [str(binary)],
             timeout_seconds=HARNESS_TIMEOUT_SECONDS,
             label=f"{label} harness",
-            runner=runner,
+            popen_factory=popen_factory,
         )
         if expect_success and run_result.returncode != 0:
             raise AssertionError(
@@ -79,34 +144,48 @@ def compile_and_run(harness_source: str, expect_success: bool, label: str, runne
 
 
 def verify_subprocess_timeout_regressions():
-    """Inject compile/harness timeouts and reject invalid timeout configuration."""
-    class InjectedTimeoutRunner:
+    """Inject phase timeouts and prove successful/failed output remains bounded."""
+    class InjectedTimeoutProcess:
+        def __init__(self, command, should_timeout):
+            self.command = command
+            self.stdout = io.BytesIO(b"partial stdout from timeout")
+            self.stderr = io.BytesIO(b"partial stderr from timeout")
+            self.should_timeout = should_timeout
+            self.killed = False
+            self.returncode = None
+
+        def wait(self, timeout=None):
+            if self.should_timeout and not self.killed:
+                raise subprocess.TimeoutExpired(self.command, timeout)
+            self.returncode = 0
+            return self.returncode
+
+        def kill(self):
+            self.killed = True
+
+    class InjectedTimeoutPopen:
         def __init__(self, timeout_on_call):
             self.timeout_on_call = timeout_on_call
             self.calls = 0
 
         def __call__(self, command, **kwargs):
             self.calls += 1
-            if self.calls == self.timeout_on_call:
-                raise subprocess.TimeoutExpired(
-                    command,
-                    kwargs["timeout"],
-                    output=b"partial stdout from timeout",
-                    stderr=b"partial stderr from timeout",
-                )
-            return subprocess.CompletedProcess(command, 0, "", "")
+            return InjectedTimeoutProcess(
+                command,
+                should_timeout=self.calls == self.timeout_on_call,
+            )
 
     for timeout_on_call, stage, expected_timeout in (
         (1, "compile", COMPILE_TIMEOUT_SECONDS),
         (2, "harness", HARNESS_TIMEOUT_SECONDS),
     ):
-        runner = InjectedTimeoutRunner(timeout_on_call)
+        runner = InjectedTimeoutPopen(timeout_on_call)
         try:
             compile_and_run(
                 "int main() { return 0; }",
                 True,
                 "timeout-fixture",
-                runner=runner,
+                popen_factory=runner,
             )
         except AssertionError as exc:
             message = str(exc)
@@ -128,34 +207,65 @@ def verify_subprocess_timeout_regressions():
             )
         print(f"FIRMWARE_LAB_{stage.upper()}_TIMEOUT_FAILURE_INJECTION_REJECTED")
 
-    # Successful process output must be bounded too, not only timeout diagnostics.
-    import sys
-    payload_size = MAX_TIMEOUT_OUTPUT_CHARS + 257
+    payload_size = 256 * 1024
     output_script = (
         "import sys; "
-        f"sys.stdout.write('O' * {payload_size}); "
-        f"sys.stderr.write('E' * {payload_size})"
+        f"sys.stdout.write('O' * {payload_size}); sys.stdout.flush(); "
+        f"sys.stderr.write('E' * {payload_size}); sys.stderr.flush()"
     )
     output_result = run_with_timeout(
         [sys.executable, "-c", output_script],
         timeout_seconds=5,
         label="bounded-output-fixture",
     )
-    expected_stdout = "O" * MAX_TIMEOUT_OUTPUT_CHARS
-    expected_stderr = "E" * MAX_TIMEOUT_OUTPUT_CHARS
+    expected_stdout = "O" * MAX_PROCESS_OUTPUT_CHARS
+    expected_stderr = "E" * MAX_PROCESS_OUTPUT_CHARS
     if output_result.stdout != expected_stdout or output_result.stderr != expected_stderr:
         raise AssertionError(
             "successful process diagnostics must retain only the final "
-            f"{MAX_TIMEOUT_OUTPUT_CHARS} characters per stream; "
+            f"{MAX_PROCESS_OUTPUT_CHARS} characters per stream; "
             f"got stdout={len(output_result.stdout)} stderr={len(output_result.stderr)}"
         )
     print("FIRMWARE_LAB_OUTPUT_TAIL_BOUND_PASS")
 
-    def unexpected_runner(*args, **kwargs):
-        raise AssertionError("nonpositive timeout reached subprocess runner")
+    timeout_script = (
+        "import sys,time; "
+        f"sys.stdout.write('S' * {payload_size}); sys.stdout.flush(); "
+        f"sys.stderr.write('T' * {payload_size}); sys.stderr.flush(); "
+        "time.sleep(5)"
+    )
+    try:
+        run_with_timeout(
+            [sys.executable, "-c", timeout_script],
+            timeout_seconds=0.2,
+            label="real-timeout-tail-fixture",
+        )
+    except AssertionError as exc:
+        message = str(exc)
+        stdout_marker = "partial stdout:\n"
+        stderr_marker = "\npartial stderr:\n"
+        if stdout_marker not in message or stderr_marker not in message:
+            raise AssertionError(f"real timeout lost partial stream diagnostics: {message}") from exc
+        stdout_tail = message.split(stdout_marker, 1)[1].split(stderr_marker, 1)[0]
+        stderr_tail = message.split(stderr_marker, 1)[1]
+        if stdout_tail != "S" * MAX_PROCESS_OUTPUT_CHARS:
+            raise AssertionError("real timeout stdout tail is not bounded/exact")
+        if stderr_tail != "T" * MAX_PROCESS_OUTPUT_CHARS:
+            raise AssertionError("real timeout stderr tail is not bounded/exact")
+    else:
+        raise AssertionError("real subprocess timeout failure injection was not rejected")
+    print("FIRMWARE_LAB_REAL_TIMEOUT_PARTIAL_TAIL_PASS")
+
+    def unexpected_factory(*args, **kwargs):
+        raise AssertionError("nonpositive timeout reached subprocess factory")
 
     try:
-        run_with_timeout(["unused"], 0, "invalid timeout", runner=unexpected_runner)
+        run_with_timeout(
+            ["unused"],
+            0,
+            "invalid timeout",
+            popen_factory=unexpected_factory,
+        )
     except ValueError:
         pass
     else:
