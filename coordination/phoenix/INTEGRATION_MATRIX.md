@@ -1,3 +1,18 @@
+## PHX-MASTER UTC08 — current integration evidence (2026-11-29T08:39Z)
+
+| Boundary | Exact refs | Result |
+|---|---|---|
+| Active v0.6 poll / first coin sample | v0.6@`2fbd2475`; ESP8266 blob `12c4bb82`; ESP32 blob `29f1125d` | P0 #177 remains OPEN: synchronous `post("poll")` precedes first `digitalRead(runCoinPin)` on both boards |
+| HARDWARE cleanup-only #381 | docs `e620e55b`; source/test `648a21cb`; parent #354@`fc842342` | Poll/Mbed pass; Native PAY-0745 and Full controller parity fail; no physical acceptance |
+| COE PisoWiFi intake | source `6d4c9b48`; destination PR #26@`b382d233`; COE main `a6513ab4` | 61/61 runtime blobs/modes exact; 46 identical / 15 derived; declared 47/14 is stale |
+| COE test provenance | PR #26@`b382d233` | 4/4 original tests exact; 15/15 derived destination tests exact; map has 18 rows, omits voucher test, and has two stale hashes |
+| COE legal scope | pinned source / PR #26 destination | Four scoped LICENSE/NOTICE files exact; root NOTICE absent in both; no blanket completeness claim |
+| COE release workflows | PR #26@`b382d233` | Five candidate workflows CANCELLED; release, hardware, full-CI and source-admission flags false |
+
+COE migration remains FROZEN / NO STAGING. The intake/map destination branch pin still differs from live PR #26. Do not stage until the COE owner corrects the map, summary, hashes, missing voucher row and branch pin and obtains exact-head CI. Full details: [UTC08 audit](PHX_MASTER_UTC08_20261129_HW381_CURRENT_HEAD_COE26_BLOB_MAP_AND_ROLE_CI_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC07 FINAL — exact-head integration and migration gates
 
 ### HARDWARE #381

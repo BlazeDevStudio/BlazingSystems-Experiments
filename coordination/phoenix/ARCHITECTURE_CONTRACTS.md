@@ -1,3 +1,17 @@
+## PHX-MASTER UTC08 — source-order and ownership contract checkpoint (2026-11-29T08:39Z)
+
+### P0: poll-before-first-sample remains an unresolved source-order contract
+
+At active v0.6@`2fbd2475e9f54878c316fa7cea2f228386b0e859`, ESP8266 blob `12c4bb82b6fddafe813674a0b5f692c1d3634073` executes `post("poll")` at line 354 before the first `digitalRead(runCoinPin)` at line 357. ESP32 blob `29f1125d52ff474a0d028ad41f7af201be1f0f9d` executes `post("poll")` at line 314 before the first `digitalRead(runCoinPin)` at line 318. Issue #177 remains OPEN. #381 host-lab/module CI does not establish a production-source fix or physical acceptance.
+
+### Cross-owner contract boundary
+
+HARDWARE #381@`e620e55b25f4a62d10be5da1230b0a8c437da581` (source/test@`648a21cb43eac14926acd85561bd4a5b4fe6330f`) remains deny-only and cleanup-scoped. Exact CI still fails at QA-owned `clearPending(true/false)` PAY-0745 and `config_revision` controller parity. CORE owns authenticated controller production semantics; HARDWARE owns firmware/host-lab implementation; QA owns independent assertions. Do not add dummy fields/calls or weaken tests to clear these failures.
+
+Financial interfaces remain unaccepted until independent signer/anti-rollback, crash-atomic durable state, reversible migration and independent QA evidence exist. See [UTC08 evidence](PHX_MASTER_UTC08_20261129_HW381_CURRENT_HEAD_COE26_BLOB_MAP_AND_ROLE_CI_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC07 — controller producer/consumer and pending-disposition mismatch
 
 At HARDWARE #381 source/test `82e5eadd` and docs head `f734bee8`, two independent QA assertions fail:

@@ -1,3 +1,14 @@
+## PHX-MASTER UTC08 — current live checkpoint (2026-11-29T08:39Z)
+
+- [UTC08 exact-head / COE provenance report](PHX_MASTER_UTC08_20261129_HW381_CURRENT_HEAD_COE26_BLOB_MAP_AND_ROLE_CI_AUDIT.md)
+- Master input: `01a482c86689ae7c3e792fbf3baf86a356e2fef5`; PR #288 remains OPEN / DRAFT / UNMERGED.
+- Current #381 docs/source-test heads: `e620e55b` / `648a21cb`; Poll and Mbed PASS, Native PAY-0745 and Full controller parity FAIL.
+- P0 #177 poll-before-first-sample remains OPEN; active v0.6 source order is unchanged.
+- COE #26 remains FROZEN / NO STAGING; 61 runtime identities match, but manifest classification, test map and destination branch pin are stale.
+- Private registry v11 is NOT_ACCESSIBLE; no Drive connector. Cleanup #266 remains 0/7. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC07 FINAL — live exact-head and COE provenance reconciliation
 
 [Final UTC07 audit report](coordination/phoenix/PHX_MASTER_UTC07_20261129_FINAL_LIVE_RECONCILIATION_0730Z.md).

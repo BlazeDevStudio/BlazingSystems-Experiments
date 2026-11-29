@@ -1,3 +1,31 @@
+## PHX-MASTER UTC08 — exact live role heads and CI (2026-11-29T08:39Z)
+
+| Role / PR | Exact head | Exact-head result / owner action |
+|---|---|---|
+| CORE #252 | `c82705f2` | Build PASS; CORE remains owner-only |
+| RENTAL #289 | `68928774` | Build + native-auth PASS |
+| RENTAL #328 | `10fc200b` | Full build fails HND-0700 handover freshness; API21/23, native-auth, APK identity and ESP32 build pass. Prior mbedTLS-failure note is stale for this head |
+| PISONET #255 | `d01fd164` | Windows Release PASS |
+| QA #290 | `5c29d159` | Windows synthetic PASS |
+| QA #292 | `75a3f66d` | No exact-head workflow |
+| RELEASE #291 | `bf339a76` | No exact-head workflow; non-mergeable |
+| HARDWARE #239 | `d83b715b` | Native synthetic + build PASS |
+| HARDWARE #254 | `84c442a4` | Focused controller header PASS; build FAIL |
+| HARDWARE #283 | `4dd0b01b` | Quarantine append PASS; build FAIL |
+| HARDWARE #340 | `f70f6af7` | Six workflows PASS; legacy lineage |
+| HARDWARE #354 | `fc842342` | Poll/Mbed PASS; Native/Full FAIL |
+| HARDWARE #377 | `95ace123` | Poll/Mbed PASS; Native/build FAIL |
+| HARDWARE #380 | `6189b047` | Poll/Mbed PASS; build FAIL |
+| HARDWARE #381 | `e620e55b` (source/test `648a21cb`) | Poll PASS; Mbed 3/3 PASS; Native PAY-0745 FAIL; Full controller parity FAIL; 14/14 targets + Android PASS |
+| COE #35 | `bc57ba8e` | Case-collision PASS; sandbox bubblewrap missing; 10/10 profile checks fail for missing approved ULA /48 |
+| COE #45 | `9d76a134` | Overlay/shell + case-collision PASS |
+| COE #49 | `aeb8ff11` | Stage 5.1 + case-collision PASS; ESP32 compile missing `mbedtls/sha256.h` |
+| COE #26 | `b382d233` | Five candidate workflows CANCELLED; FROZEN / NO STAGING |
+
+Exact run URLs and detailed owner actions are in [the UTC08 audit](PHX_MASTER_UTC08_20261129_HW381_CURRENT_HEAD_COE26_BLOB_MAP_AND_ROLE_CI_AUDIT.md). No subsystem source branch was modified by Master. The separate CORE continuation and active HARDWARE worker retain their source ownership.
+
+---
+
 ## PHX-MASTER UTC07 FINAL — exact live role heads and CI (2026-11-29T07:30Z)
 
 | Role / PR | Exact head | Exact-head evidence |

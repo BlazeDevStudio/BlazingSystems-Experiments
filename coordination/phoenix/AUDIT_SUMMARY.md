@@ -1,3 +1,17 @@
+## PHX-MASTER UTC08 — terminal live-state summary (2026-11-29T08:39Z)
+
+- Master input `01a482c86689ae7c3e792fbf3baf86a356e2fef5`; PR #288 OPEN / DRAFT / UNMERGED. All 295 existing changed paths are coordination-only; live main@`6be5d19b` differs from the PR API base pointer `f4e8a891`; no rebase/retarget performed.
+- Exact #381 docs/source-test `e620e55b` / `648a21cb`: Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full controller parity FAIL; 14/14 target/platform + Android PASS; downstream update/simulation/signing/publication skipped.
+- P0 #177 source-order issue remains OPEN; active v0.6 source polls before first coin sample on both ESP boards.
+- RENTAL #328's current Full failure is HND-0700 handover freshness; separate ESP32 build and focused API/native-auth/APK checks pass.
+- COE #26 exact trees are complete: runtime 61/61 identities; actual 46/15 vs stale 47/14 summary; original tests 4/4 and derived destination tests 15/15 exact; map omits voucher test and has two stale hashes; four scoped legal artifacts exact; root NOTICE absent; five workflows CANCELLED.
+- Private registry v11/newer corrections NOT_ACCESSIBLE; no Google Drive connector. #266 remains 0/7.
+- Source/tree/CI inspection is not a Master test-suite execution. Master exact-head Actions: none; Python suite and `verify_coordination.py`: NOT RUN.
+
+PRODUCTION NO-GO. Full owner actions and links: [UTC08 audit](PHX_MASTER_UTC08_20261129_HW381_CURRENT_HEAD_COE26_BLOB_MAP_AND_ROLE_CI_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC07 FINAL — audit summary (2026-11-29T07:30Z)
 
 - Live refs at audit start: Experiments main 6be5d19b; named development aad3aade; active v0.6 2fbd2475; Master 34aa9345; COE main a6513ab4; COE PR #26 b382d233.
