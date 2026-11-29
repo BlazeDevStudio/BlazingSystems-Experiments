@@ -1,3 +1,13 @@
+<!-- PHX-HARDWARE UTC16 LEDGER PRESERVATION:START -->
+> **PHX-HARDWARE UTC16 — append-only ledger history restored; guard added; exact-head CI pending.**
+>
+> - PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) remains OPEN / DRAFT / UNMERGED and deny-only.
+> - Restored the exact 1,080,830-character base ledger blob as an unchanged prefix after finding a branch replacement of only 1,841 characters (the PR diff had 3,377 deletions).
+> - Recovered the branch-local UTC13–UTC15 records and added a byte-prefix verifier with truncation, middle-edit and prepend failure injections.
+> - No production firmware, controller contract, finance, pending disposition, signer, witness or release behavior changed.
+> - Physical acceptance remains NOT TESTED; production remains NO-GO.
+<!-- PHX-HARDWARE UTC16 LEDGER PRESERVATION:END -->
+
 <!-- PHX-HARDWARE UTC15 TERMINAL EXACT-HEAD EVIDENCE:START -->
 > **PHX-HARDWARE UTC15 terminal exact-head evidence — focused CI VERIFIED; Full controller integration BLOCKED; physical acceptance NOT TESTED; production NO-GO.**
 >

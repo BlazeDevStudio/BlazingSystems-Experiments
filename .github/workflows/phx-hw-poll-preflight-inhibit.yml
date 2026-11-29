@@ -7,6 +7,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
+      - 'experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py'
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
@@ -28,6 +29,17 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Verify exact checkout
         run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Verify append-only ledger guard failure injections
+        run: python3 experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py --self-test
+      - name: Fetch exact pull-request base for ledger prefix verification
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test -n "$BASE_SHA"
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git cat-file -e "$BASE_SHA^{commit}"
+          python3 experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py --base-sha "$BASE_SHA"
       - name: Compile source-extracted poll, startup-deny and actual GPIO writer polarity regression
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
       - name: Verify ESP32 PSA SHA-256 source contract and failure injections
