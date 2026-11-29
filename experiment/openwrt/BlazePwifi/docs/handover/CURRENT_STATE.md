@@ -1,9 +1,10 @@
 <!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:START -->
-> **PHX-HARDWARE UTC21 — bounded shared process runner added; exact-source Poll job PASS; downstream CI pending at checkpoint.**
+> **PHX-HARDWARE UTC21 — shared bounded process runner implemented; focused Poll/Mbed/Native CI VERIFIED.**
 >
-> #383 head at source/test commit `a7e68b8bae32d5b8571abeaf39da16dc0744144e`; current handover commit is being synchronized on the same role branch. Shared helper sets 30s compile / 5s harness limits, preserves bounded partial timeout output, and tests injected compile/harness/nonpositive timeouts. Poll lab reuses the helper; output lab now has five bounded process call sites and zero direct `subprocess.run` calls.
-> Exact-source Poll [#46311236282](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311236282), job `141497865984`: PASS; `OUTPUT_PROCESS_BOUNDARY_PASS`, timeout failure injections, poll/startup deny, output sequence 4/4 and PSA failure-injection pass. Mbed/Native/Full still pending at this checkpoint.
-> No production firmware, GPIO runtime, coin/relay admission, controller/API, finance, journal, signer, witness, migration, QA source or COE destination changed. #382 remains deny-only; P0 #177 remains OPEN. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
+> #383 source/test head `a7e68b8bae32d5b8571abeaf39da16dc0744144e`; docs/workflow sync commit `a03efe8570ff78846b2742227d9704a2ff10f8db`. Shared helper uses 30s compile / 5s harness timeouts, bounded partial diagnostics and injected timeout tests. Poll lab reuses it; output lab has five bounded calls and zero direct `subprocess.run`.
+> Poll [#46311236282](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311236282): exact-source `141497865984`, Mbed 3.3.13 `141497865782`, Mbed 4.0.0 `141497866064` all PASS. Native [#46311236257](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311236257), `141497869380`: PASS. Timeout failure injections, output-process boundary, poll/startup deny, 4/4 output sequencing, PSA failure injection and append-only ledger prefix check passed.
+> Preliminary Full [#46311236324](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311236324), validate `141498194735`: FAIL at handover freshness because the code/workflow update preceded this synchronization; target jobs were cancelled. Final synchronized Full is pending.
+> No production firmware, GPIO runtime, coin/relay admission, controller/API, pending journal, finance, signer, witness, migration, QA source or COE destination changed. #382 remains deny-only; P0 #177 remains OPEN. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
 > [Detailed UTC21 handover](2026-11-29-hw-shared-bounded-process-helper-utc21.md).
 <!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:END -->
 
