@@ -1,3 +1,12 @@
+## PHX-MASTER UTC09 — routing, canonical repository and migration pin checkpoint (2026-11-29T09:40Z)
+
+- Canonical Experiments repository is `BlazeDevStudio/BlazingSystems-Experiments`; the active Master branch is `phoenix/master-coordination`. The root README at main still labels the project “BlazingSystems — Experiments” and links the legacy `github.com/BlazingSystems` profile/projects/labs/archives URLs; Repo-Admin metadata cleanup is required. Master does not edit root README in this coordination-only update.
+- `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER owns `coordination/phoenix/` only and has no destination target.
+- The routing manifest's `source_ref` is historical routing metadata, not an executable migration pin. COE #26 `SOURCE_INTAKE.json` pins source commit `6d4c9b48` and destination branch `feature/pisowifi-cleanup-stabilization`, which differs from live PR #26 branch `integration/ecosystem-nonproprietary-candidate-20261111`.
+- Keep COE #26 FROZEN. Exact intake/map and selected blob audit is in [UTC09 report](PHX_MASTER_UTC09_20261129_HW381_F442FA37_COE26_SOURCE_INTAKE_AND_ROLE_CI_REVALIDATION.md). No staging or destination writes.
+- Private Drive v11/newer corrections remain NOT_ACCESSIBLE. No older snapshot substituted; no private IDs/content published.
+
+---
 ## PHX-MASTER UTC07 FINAL — current refs and migration routing
 
 - Experiments main 6be5d19b; named development blazepwifi-v0.5.3-development@aad3aade; active v0.6@2fbd2475; Master input@34aa9345; COE main@a6513ab4; COE PR #26@b382d233.
