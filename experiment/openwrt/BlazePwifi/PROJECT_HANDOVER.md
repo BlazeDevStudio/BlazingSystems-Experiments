@@ -1441,3 +1441,21 @@ No firmware runtime, CORE API, QA-owned tests, finance, witness, COE destination
 - The earlier source-head Full run #46228229455 failed only because the handover predated source/test SHA `c35aa26a`; the docs-head rerun above resolved that freshness failure and exposed the separate controller-parity blocker.
 
 QA owns the legacy positive `config_revision` assertion and PAY-0745 active-clear assertion. CORE owns the authenticated controller response/disposition contract. Hardware did not add unsigned configuration consumption, positive admission, or pending-clear behavior. All physical acceptance remains NOT TESTED.
+
+
+
+### UTC05 terminal exact-head results — 2026-11-29T05:25Z
+
+**Current tested docs HEAD:** `d9e2093719f80b9f1d8c7e53a6618c245c0a6bda`  
+**Source/test HEAD:** `c35aa26a1c36e3bd26c8cfa9bf4a2a03a175946e`
+
+- Poll [#46228840555](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46228840555), job `141239870320`: PASS. Macro override rejected on both ESP8266/ESP32; compiled macro-neutralized guard mutation rejected at expected exit 19; 3,500 ms wait, 80 pulse ticks, zero samples/accepted ticks during wait; four relay/LED polarity combinations. This is SIMULATED host evidence.
+- Mbed [#46228840545](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46228840545): 3/3 PASS — source contract `141239870348`; ESP32 core 3.3.13 `141239870602`; ESP32 core 4.0.0 `141239870543`. Both clean A/B builds were byte-identical within each core. Staged source tree SHA256 `af224e5ad5e1b19436298277c33b0a32b6ec6f242f134269b93f9eae162a4ad5`; core 3.3.13 image SHA256 `6c884d72650d96399678ad90e176af171261501ddc870665a265c5fd5b34c93b`; core 4.0.0 image SHA256 `442870b9577f59c5e259e80ad2cb8ca1efae37ee32b9933c57e6e475ace2a967`. Artifacts: `15296722453` and `15296912117`.
+- Native [#46228840542](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46228840542), job `141239870471`: FAIL at QA-owned PAY-0745 active `clearPending(true/false)` assertion. Hardware did not add those unsafe callsites.
+- Full [#46228840552](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46228840552): CI-0701 `141239874051` PASS; handover freshness PASS; all 14/14 firmware/platform + Android target jobs PASS. Validation `141239920045` FAIL at QA-owned `tests/controllers.sh:21`, which requires `config_revision` in both deny-only sketches. Update bundle, browser simulation, signing and publication were skipped.
+- The earlier source-head Full #46228229455 failed only because the canonical handover predated source/test SHA `c35aa26a`; the docs-head Full above passed freshness and reached the independent controller-parity assertion.
+
+### Test-authoring transparency
+An initial fixture commit `e81469c8` used an over-escaped newline and was not counted as valid macro evidence. The fixture was corrected in `a9524a8f`, producing the valid RED at #46228178254; the implementation at `c35aa26a` then passed the corrected macro test. The invalid fixture attempt is retained in Git history and is not acceptance evidence.
+
+**Final classification:** source-contract and Mbed compatibility are CI VERIFIED; blocking-poll and macro-neutralized relay behavior are SIMULATED; physical coin/GPIO/relay/electrical recovery, LittleFS power loss, 150 power cuts and 30-device/24-hour soak are NOT TESTED. HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO. The active v0.6 baseline still samples the coin input after the synchronous poll; #354 remains a deny-only candidate, not a pulse-capture fix.
