@@ -1,3 +1,12 @@
+## PHX-MASTER UTC05 — current refs and migration routing
+
+- Experiments main `6be5d19b`; named development `blazepwifi-v0.5.3-development@aad3aade`; active v0.6 `2fbd2475`; Master branch before update `804f9dd9`; COE main `a6513ab4`; COE #26 `b382d233`.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER owns only `coordination/phoenix/` and retains target null.
+- COE #26 source intake is pinned to Experiments@`6d4c9b`, not current main@`6be5d19b`; destination manifest/map pin `feature/pisowifi-cleanup-stabilization` disagrees with live PR branch `integration/ecosystem-nonproprietary-candidate-20261111`.
+- Current exact tree comparison shows 61/61 runtime manifest blob/mode records match the pinned source and destination, but the summary is 46/15 rather than 47/14; derived test manifest 15/15 exact while the map is 18/19 and has two stale hashes. Four scoped legal blobs are exact. Keep destination FROZEN and do not stage.
+- The exact private registry v11 and complete newer corrections were not available through the current connector surface. No historical registry substituted and no private registry data published.
+
+---
 ## PHX-MASTER UTC02 — exact refs and ownership routing (2026-11-29T02:35Z)
 
 - Experiments main 6be5d19b; development branch blazepwifi-v0.5.3-development aad3aade; active v0.6 2fbd2475; Master branch f740c53f; COE main a6513ab4; COE PR #26 b382d233.
