@@ -1,3 +1,21 @@
+## PHX-HARDWARE UTC11 — terminal poll runner timeout evidence (2026-11-29T11:54:00Z)
+
+- **Role/task:** PHX-HARDWARE · `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`
+- **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- **Source/test SHA:** [`b79defd2694da5cf1e7c18cbdd63daf372008248`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/b79defd2694da5cf1e7c18cbdd63daf372008248). This source head contains the bounded runner, AST contract, three timeout tests and canonical handover sync.
+- **Implementation:** 30-second C++ compile deadline; 5-second generated-harness deadline; TimeoutExpired becomes a labeled AssertionError with partial stdout/stderr. Both runner entry points use the bounded helper. AST contract enforces constants/helper use. Three deterministic failure-injection tests cover compile timeout, harness timeout and nonpositive timeout before process start.
+- **Test-first RED:** [Poll #46258394444](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46258394444), job `141332210696`, failed as expected because both injected TimeoutExpired exceptions escaped uncaught.
+- **Exact-source PR Poll:** [#46259128458](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46259128458), job `141334515921`: **PASS**. All 3 timeout tests PASS; poll/deny/relay/pending source lab and 66 GPIO writer mutations PASS. Physical GPIO/power-cut markers remain 0.
+- **Exact-source Mbed:** [#46259128550](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46259128550): **3/3 PASS** — source contract `141334516715`, ESP32 core 3.3.13 `141334516534`, core 4.0.0 `141334516693`.
+- **Native:** [#46259128525](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46259128525), job `141334516448`: **FAIL** at QA-owned PAY-0745 durable pending-sequence assertion requiring `clearPending(true/false)`; no dummy/unsafe calls added.
+- **Full:** [#46259128490](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46259128490), validation job `141334651493`: HND-0700, handover regression and CI-0701 **PASS**; **FAIL** at Controller protocol parity. All **14/14** target/platform jobs PASS, including ESP8266, ESP32, Android and OpenWrt targets. Update bundle, simulations, signing handoff and publication were SKIPPED. This is an integration failure, not a production acceptance.
+- **Scope:** no production sketch, shared controller API, finance, pending journal, signer, witness, migration, QA-owned source or COE destination changed. Coin/relay admission remains denied.
+- **Readiness:** poll runner/host-lab tests **CI VERIFIED**; pulse behavior **SIMULATED** only; physical coin/GPIO/relay/electrical acceptance and 150 power cuts / 30-device 24-hour soak **NOT TESTED**; protected signer/witness, v1→v2 migration, durable accounting/replay and independent QA/release signoff **NOT ACCEPTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- **Coordination:** Master #288 still pins stale #381 docs/source heads and is based on historical main `f4e8a891`, while live Experiments main is `6be5d19b`. Master-owned refresh/rebase requested; Hardware did not edit coordination files. CORE/QA contract remains required before firmware intake-inhibit implementation.
+- **Registry:** private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains unavailable; Library search surfaced v7 and older only, and no Google Drive connector/action is exposed. No older registry substituted.
+
+---
+
 ## PHX-HARDWARE UTC11 — poll runner timeout guard final source/test checkpoint (2026-11-29T11:47:30Z)
 
 - **Role/task:** PHX-HARDWARE · `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`

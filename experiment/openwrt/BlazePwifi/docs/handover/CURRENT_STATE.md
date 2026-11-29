@@ -1,3 +1,17 @@
+## PHX-HARDWARE UTC11 — terminal poll runner timeout evidence
+
+- Source/test SHA `b79defd2694da5cf1e7c18cbdd63daf372008248`; PR #381 remains OPEN / DRAFT / UNMERGED.
+- Poll #46259128458 job 141334515921 PASS; all 3 timeout failure-injection tests PASS and existing poll/deny/relay/pending/GPIO host checks PASS.
+- Mbed #46259128550 3/3 PASS (source contract + ESP32 core 3.3.13/4.0.0).
+- Native #46259128525 job 141334516448 FAIL at QA-owned PAY-0745 pending-disposition assertion.
+- Full #46259128490: HND-0700/HND regression/CI-0701 PASS; controller protocol parity FAIL; 14/14 target/platform jobs PASS including Android. Downstream update/simulation/signing/publication skipped.
+- No production sketch/API/finance/journal/signer/witness/migration/QA source/COE destination changed. Coin/relay remains denied.
+- Host lab CI VERIFIED; pulse model SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+See [narrow UTC11 handover](2026-11-29-hw-poll-runner-timeout-utc11.md).
+
+---
+
 ## PHX-HARDWARE UTC11 — poll runner timeout guard
 
 - Compiler and harness subprocesses now have 30 s / 5 s deadlines; TimeoutExpired diagnostics retain partial output.

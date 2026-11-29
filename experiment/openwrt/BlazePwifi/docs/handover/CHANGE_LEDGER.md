@@ -4128,3 +4128,15 @@ No production sketches, shared API, financial state, pending journal, signer, wi
 - No production sketches, shared API, financial state, pending journal, signer, witness, migration, QA source or COE destination changed. Coin/relay admission remains denied.
 - Host-lab runner CI VERIFIED; pulse behavior SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 
+
+
+## 2026-11-29 UTC11 — PHX-HARDWARE terminal poll runner timeout evidence
+
+- Task `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`; PR #381 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; source/test SHA `b79defd2694da5cf1e7c18cbdd63daf372008248`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- Added finite 30-second compiler and 5-second generated-harness subprocess deadlines. TimeoutExpired becomes a labeled assertion with partial stdout/stderr. Both runner entry points use the helper; AST contract enforces constants and helper use. Three failure-injection tests cover compile timeout, harness timeout and nonpositive timeout before process start.
+- RED Poll #46258394444 job 141332210696: expected failure because old runner allowed TimeoutExpired to escape. GREEN exact-head Poll #46259128458 job 141334515921: PASS; all 3 timeout tests and existing host-lab tests PASS.
+- Mbed #46259128550 3/3 PASS (source contract 141334516715, core 3.3.13 job 141334516534, core 4.0.0 job 141334516693).
+- Native #46259128525 job 141334516448 FAIL at QA-owned PAY-0745 clearPending(true/false) assertion. Full #46259128490 validate job 141334651493: HND-0700/HND regression/CI-0701 PASS; Controller protocol parity FAIL; all 14/14 target/platform jobs PASS including Android; update/simulation/signing/publication skipped.
+- No production sketch, shared API, finance, pending journal, signer, witness, migration, QA source or COE destination changed. Coin/relay remains denied.
+- Runner/host-lab checks CI VERIFIED; pulse model SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
