@@ -307,9 +307,9 @@ def verify_gpio_writer_macro_regressions(
     assert_gpio_writer_macros_unmodified(source)
     mutations = (
         ("writeLogical function-like", "#define writeLogical(...) ((void)0)\n", "", "#define writeLogical(...) ((void)0)\n"),
-        ("digitalWrite function-like", "#define digitalWrite(...) ((void)0)\n", "#define digitalWrite(...) ((void)0)\n", ""),
+        ("digitalWrite function-like", "#define digitalWrite(pin,level) ((void)(pin),(void)(level))\n", "#define digitalWrite(pin,level) ((void)(pin),(void)(level))\n", ""),
         ("pinMode function-like", "#define pinMode(...) ((void)0)\n", "", "#define pinMode(...) ((void)0)\n"),
-        ("continued digitalWrite", "#define digitalWrite(...) \\\n    ((void)0)\n", "#define digitalWrite(...) \\\n    ((void)0)\n", ""),
+        ("continued digitalWrite", "#define digitalWrite(pin,level) \\\n    ((void)(pin),(void)(level))\n", "#define digitalWrite(pin,level) \\\n    ((void)(pin),(void)(level))\n", ""),
         ("undef pinMode", "#undef pinMode\n", "", ""),
     )
     for label, directive, before_write, before_configure in mutations:
