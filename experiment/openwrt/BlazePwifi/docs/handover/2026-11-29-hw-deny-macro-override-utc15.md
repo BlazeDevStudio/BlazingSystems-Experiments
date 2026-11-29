@@ -40,3 +40,12 @@ Only the Hardware-owned host lab and its workflow changed. No production sketch 
 ## Next exact action
 
 Run exact-docs-head Poll/Mbed/Native/Full after this handover commit, then request CORE/QA review of the authenticated controller contract. Keep coin/relay admission denied.
+
+
+## PHX-HARDWARE UTC13 PENDING DISPATCH DENY — predecessor checkpoint
+
+This UTC15 update preserves the exact prior pending-dispatch safety checkpoint as historical context; it does not claim that the earlier source SHA is current.
+
+source/test SHA: `0f0b39e14e8d4c7e3dea91aa7e4d0d85a9df9b9d`  
+PR: [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)  
+Historical handover: [2026-11-29-hw-pending-dispatch-deny-utc13.md](2026-11-29-hw-pending-dispatch-deny-utc13.md)
