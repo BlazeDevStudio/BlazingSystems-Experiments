@@ -1,3 +1,13 @@
+## PHX-MASTER UTC15 — current live report (2026-11-29T15:50:59Z)
+
+- [UTC15 exact-head, deny-macro regression and COE provenance audit](PHX_MASTER_UTC15_20261129_HW382_F37013165_COE26_PROVENANCE_ROLE_CI_AUDIT.md).
+- Master starts at 9103ad1a; PR #288 remains OPEN / DRAFT / UNMERGED. Live main 6be5d19b; named development branch aad3aade. Compare: Master 787 ahead / 1 behind the live main history; no rebase or retarget.
+- HARDWARE #382 advanced to f37013165. Poll #46280370075 and Native #46280370077 PASS; Full #46280370073 fails mandatory HND-0700 freshness because handovers lag the new source/test commit. PR body still pins ed041495 / 3ddc5e49.
+- #381 remains separate with PAY-0745 and controller-parity failures. Active v0.6 P0 #177 remains OPEN.
+- COE #26 remains FROZEN: 61 runtime rows, actual 46/15 vs summary 47/14; four original tests verified, 15 derived tests vs 14 map rows; voucher row missing, two stale hashes, destination branch pin mismatch, four scoped legal artifacts exact, five workflows cancelled. Hardware firmware provenance remains separate/unproven.
+- Private Drive v11/newer corrections NOT ACCESSIBLE; cleanup #266 OPEN / 0-of-7; Master Python suite NOT RUN; PRODUCTION NO-GO.
+---
+
 ## PHX-MASTER UTC14 — current live report (2026-11-29T14:42:36Z)
 
 - [UTC14 exact-head, #382 PSA/pending-dispatch, #381 separation and COE #26 exact-tree audit](PHX_MASTER_UTC14_20261129_HW382_EC182A20_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
