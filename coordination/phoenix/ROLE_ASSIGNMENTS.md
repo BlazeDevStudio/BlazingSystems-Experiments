@@ -1,3 +1,23 @@
+## PHX-MASTER UTC09 — exact live role heads and CI (2026-11-29T09:40Z)
+
+| Role / PR | Exact head | Exact-head result / owner action |
+|---|---|---|
+| CORE #252 | `c82705f2` | Build PASS; CORE remains owner-only |
+| RENTAL #289 | `68928774` | Build + native-auth PASS |
+| RENTAL #328 | `10fc200b` | Build fails HND-0700 freshness and ESP32 compile (`mbedtls/sha256.h` missing); API21/23, native-auth and APK identity PASS |
+| PISONET #255 | `d01fd164` | Windows Release PASS |
+| QA #290 | `5c29d159` | Windows synthetic PASS |
+| QA #292 | `75a3f66d` | No exact-head workflow |
+| RELEASE #291 | `bf339a76` | No exact-head workflow; non-mergeable |
+| HARDWARE #381 | docs `8f949f66`; source/test `f442fa37` | Poll PASS; Mbed 3/3 PASS; Native PAY-0745 FAIL; Full validate FAIL at pending-sequence and controller parity; 14 target/platform jobs incl. Android PASS |
+| COE #35 | `bc57ba8e` | Case-collision PASS; sandbox + Hardware/Shared FAIL |
+| COE #45 | `9d76a134` | Overlay/shell + case-collision PASS |
+| COE #49 | `aeb8ff11` | Stage 5.1 + case-collision PASS; Hardware/Shared FAIL |
+| COE #26 | `b382d233` | Five candidate workflows CANCELLED; FROZEN / NO STAGING |
+
+Exact run links and owner actions are in [the UTC09 audit](PHX_MASTER_UTC09_20261129_HW381_F442FA37_COE26_SOURCE_INTAKE_AND_ROLE_CI_REVALIDATION.md). CORE remains separately owned by the active continuation; HARDWARE owns #381 source changes. Master made no subsystem source edits and started no parallel worker.
+
+---
 ## PHX-MASTER UTC08 — exact live role heads and CI (2026-11-29T08:39Z)
 
 | Role / PR | Exact head | Exact-head result / owner action |
