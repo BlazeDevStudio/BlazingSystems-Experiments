@@ -1,3 +1,19 @@
+## PHX-MASTER UTC13 — integration and migration matrix (2026-11-29T13:28:46Z)
+
+| Boundary | Exact refs | Result |
+|---|---|---|
+| Active v0.6 coin intake | 2fbd2475; ESP8266 354→357; ESP32 314→318 | P0 #177 OPEN: synchronous poll precedes first coin sample; source inspection only. |
+| HARDWARE #381 | docs 8ad96e67; source/test 9d0f8a91; parent #354@fc842342 | Poll PASS; Mbed 3/3 PASS; Native PAY-0745 FAIL; Full Controller parity FAIL; 14/14 targets + Android pass. |
+| #381 controller/pending contract | candidate blobs 4eac4226 / 0c698078 | Candidate has zero config_revision and zero clearPending(true/false); active v0.6 has one each per board. Do not add decoys or weaken QA. |
+| COE runtime | source 6d4c9b48; destination #26@b382d233 | 61/61 source+destination blob/mode identities exact; actual 46 identical / 15 derived vs stale 47/14 summary. |
+| COE tests | same exact trees | 4/4 original tests source/destination exact; 15/15 derived destination tests exact; map has 14 derived rows, two stale hashes and missing voucher row. |
+| COE licensing | same exact trees | Root LICENSE + QR LICENSE + TailAdmin LICENSE + TailAdmin NOTICE exact (4/4). UTC12 missing-NOTICE statement corrected. |
+| COE branch and CI | PR #26 branch integration/ecosystem-nonproprietary-candidate-20261111 | Intake/map pin feature/pisowifi-cleanup-stabilization; five candidate workflows CANCELLED; all release/hardware/full-CI/source-admission flags false. FROZEN / NO STAGING. |
+
+No COE staging, copy, move, overwrite, cherry-pick or destination write. Full source/test/license comparisons are in the UTC13 report.
+
+---
+
 ## PHX-MASTER UTC12 — integration and migration matrix (2026-11-29T12:21Z)
 
 | Boundary | Exact refs | Result |

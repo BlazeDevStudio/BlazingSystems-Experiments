@@ -1,3 +1,20 @@
+## PHX-MASTER UTC13 — controller, pending-disposition and startup-deny boundary (2026-11-29T13:28:46Z)
+
+HARDWARE #381 docs head 8ad96e67; source/test 9d0f8a91; parent #354@fc842342. Poll and Mbed pass; Native PAY-0745 fails because the deny-only candidate lacks clearPending(true/false); Full controller parity fails because candidate sketches lack config_revision required by tests/controllers.sh. No dummy fields/calls or QA weakening.
+
+- CORE owns the authenticated/versioned register-poll-receipt-disposition producer contract and golden vectors.
+- HARDWARE owns deny-only firmware intake/consumer and host labs.
+- QA owns independent semantic/source-linked assertions.
+- MASTER owns cross-role reconciliation and architecture/interface contracts only.
+
+Active v0.6 remains P0 #177: ESP8266 poll line 354 before first sample line 357; ESP32 line 314 before line 318. Host CI does not fix the production source-order race or prove physical relay-off/coin capture.
+
+Financial interfaces remain unaccepted until independent protected signing/anti-rollback, crash-atomic durable state, reversible migration and independent QA evidence exist. Physical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+See [UTC13 exact-head and provenance report](PHX_MASTER_UTC13_20261129_LIVE_HEAD_HW381_COE26_PROVENANCE_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC09 — controller/pending boundary and current P0 contract (2026-11-29T09:40Z)
 
 HARDWARE #381 docs head is now `8f949f66`; source/test commit `f442fa37`; parent #354@`fc842342`. Its latest output-enable lab modularization is host-lab/test structure only. Poll and Mbed CI pass; Native PAY-0745 and Full validation fail. The full exact-head run passes CI-0701 and 14 target/platform jobs including Android, but its `validate` job fails. Physical GPIO/relay/coin acceptance is NOT TESTED.

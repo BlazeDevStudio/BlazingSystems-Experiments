@@ -1,3 +1,18 @@
+## PHX-MASTER UTC13 — audit summary (2026-11-29T13:28:46Z)
+
+Master-only coordination update; parent 0122ab40. PR #288 OPEN / DRAFT / UNMERGED; all 299 pre-existing changed paths are coordination-only. Live main 6be5d19b differs from PR base f4e8a891; no rebase/retarget.
+
+- #381 latest docs/source-test 8ad96e67 / 9d0f8a91: Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full Controller parity FAIL. Startup deny/host-lab CI is not physical acceptance.
+- #177 remains P0 OPEN: poll-before-first-sample on both boards.
+- COE #26 exact trees: 61/61 runtime, 4/4 original tests, 15/15 derived tests and 4/4 legal artifacts exact. Actual 46/15 vs stale 47/14 summary; map has 14 derived rows, two stale hashes and missing voucher row; branch pin mismatch; five workflows CANCELLED. No staging.
+- Role heads/CI refreshed in ROLE_ASSIGNMENTS.md. CORE remains owner-only; separate PHX-HARDWARE automation left untouched.
+- Private Drive v11/newer corrections inaccessible. Rulesets empty; main protected=false; protection details 403. Cleanup #266 remains 0/7.
+- GitHub API tree/blob and workflow/job inspections executed. Master Python suite, verifier and Master CI NOT RUN; physical tests NOT TESTED.
+
+PRODUCTION NO-GO. Full evidence and next owner actions: [UTC13 audit](PHX_MASTER_UTC13_20261129_LIVE_HEAD_HW381_COE26_PROVENANCE_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC12 — audit summary (2026-11-29T12:21Z)
 
 Master-only coordination update. Parent 8806d78a0a0b344a5ce3d11bd8db534c73a9633e; PR #288 OPEN/DRAFT/UNMERGED; live main 6be5d19b, PR base f4e8a891. The 298 pre-existing PR files were all verified under coordination/phoenix; this update adds only Master-owned documents/report.

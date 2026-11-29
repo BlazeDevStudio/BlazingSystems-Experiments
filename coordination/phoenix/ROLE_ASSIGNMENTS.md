@@ -1,3 +1,23 @@
+## PHX-MASTER UTC13 — exact live role heads and CI (2026-11-29T13:28:46Z)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS; owner-only. |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 + native-auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full #45622918468 FAIL: HND-0700 freshness + ESP32 missing mbedtls/sha256.h; API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS. |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS. |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic #43633486963 PASS. |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head workflow; base Master b1ca02e2 is stale. |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow; mergeable=false. |
+| HARDWARE #381 | docs 8ad96e67463efd8ece37899810e822dafb7d052f; source/test 9d0f8a91e01d097fe707c3e7c00deb129584abeb | Poll #46261961361 PASS; Mbed #46261961368 3/3 PASS; Native #46261961398 PAY-0745 FAIL; Full #46261961393 Controller parity FAIL. HND-0700/CI-0701 PASS; 14/14 target/platform + Android PASS; downstream release stages skipped. |
+| COE RELEASE #35 | bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3 | Case-collision #45897198239 PASS; sandbox #45897198204 FAIL; Hardware/Shared #45897198326 FAIL. |
+| COE CORE #45 | 9d76a134c1f6512aa40c20ec4d247306a71a8cce | Overlay/Shell #44295049727 + case-collision #44295049903 PASS. |
+| COE INTERCON #49 | aeb8ff11b2f5db9a5f86280ab62ab988245f3919 | Stage 5.1 #44646341873 + case-collision #44646341992 PASS; Hardware/Shared #44646341922 fails ESP32 mbedtls/sha256.h. |
+
+CORE remained read-only. Automation inventory showed the other enabled Blaze/Phoenix development task is PHX-HARDWARE; it was left untouched. No enabled task with exact title “Blaze Production Continuation” was surfaced. No parallel CORE or subsystem source work was started.
+
+---
+
 ## PHX-MASTER UTC12 — exact live role heads and CI (2026-11-29T12:21Z)
 
 | Role / PR | Exact head | Exact-head evidence |

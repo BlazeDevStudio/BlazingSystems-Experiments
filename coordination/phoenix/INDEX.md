@@ -1,3 +1,14 @@
+## PHX-MASTER UTC13 — current live state (2026-11-29T13:28:46Z)
+
+- [UTC13 exact-head, Hardware and COE provenance report](PHX_MASTER_UTC13_20261129_LIVE_HEAD_HW381_COE26_PROVENANCE_REVALIDATION.md).
+- Master parent at audit start 0122ab40; PR #288 OPEN / DRAFT / UNMERGED. Live main 6be5d19b; PR base f4e8a891 remains historical/stale; no rebase or retarget.
+- HARDWARE #381 docs/source-test 8ad96e67 / 9d0f8a91: Poll #46261961361 PASS; Mbed #46261961368 3/3 PASS; Native #46261961398 PAY-0745 FAIL; Full #46261961393 Controller protocol parity FAIL. All 14/14 targets + Android pass; downstream release stages skipped.
+- Active v0.6 P0 #177 remains OPEN: synchronous poll precedes first coin sample on both ESP boards.
+- COE #26 remains FROZEN / NO STAGING. Exact trees: 61/61 runtime, 4/4 original tests, 15/15 derived tests, 4/4 legal artifacts exact; actual 46/15 vs stale 47/14 summary; map has 14 derived rows, two stale hashes and missing voucher row; destination branch pin mismatch; five workflows CANCELLED.
+- Private Drive v11/newer corrections inaccessible. Master suite/verifier NOT RUN. Cleanup #266 OPEN / 0-of-7. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC12 — current live state (2026-11-29T12:21Z)
 
 - [UTC12 exact-head, startup-deny and COE #26 provenance report](PHX_MASTER_UTC12_20261129_HW381_STARTUP_DENY_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
