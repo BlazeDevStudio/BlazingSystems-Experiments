@@ -5933,3 +5933,27 @@ COE #35 PR body still cites older head e1ad4fad, while live API head is bc57ba8e
 Automation inventory: Phoenix Master Hourly Development and Blaze Hourly Production Development are enabled. The exact label Blaze Production Continuation was not visible. CORE was left read-only; no competing CORE worker or branch activity was started.
 
 Branch API metadata reports protected=false and required-check enforcement off for Experiments main, development, Master coordination and COE main. Repository-admin action is required.
+
+
+---
+
+## PHX-MASTER UTC01 — exact role heads and CI (2026-11-29T01:32:52Z)
+
+| Role / PR | Exact head | Exact-head evidence / routing |
+|---|---|---|
+| CORE #252 | c82705f2 | Build #42698139210 PASS; CORE owner-only. |
+| RENTAL #289 | 68928774 | Build #43653329229 and native auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b | Build #45622918468 FAIL; API21/23 #45622918364, native auth/recovery #45622918551 and APK identity #45622918340 PASS. |
+| PISONET #255 | d01fd164 | Windows synthetic release #42462978704 PASS. |
+| QA #290 | 5c29d159 | Windows synthetic #43633486963 PASS. |
+| QA #292 | 75a3f66d | No exact-head workflow/status. |
+| RELEASE #291 | bf339a76 | No exact-head workflow/status; mergeable=false. |
+| HARDWARE #354 | fc842342 | Poll/Mbed PASS; Native/Full FAIL. |
+| HARDWARE #340 | f70f6af7 | Six workflows PASS; legacy PendingRecord lineage, unselected for active v0.6. |
+| HARDWARE #380 | 6189b047 | Poll/Mbed PASS; Full Controller parity FAIL; Native not run by path filter. |
+| HARDWARE #381 | 3a8b47a7 | Poll #46208166545 PASS; Mbed #46208166586 3/3 PASS; Full #46208166578 parity FAIL after 14/14 target jobs PASS. PR body current; canonical handovers still need current run IDs. |
+| COE RELEASE #35 | bc57ba8e | Case-collision PASS; sandbox and Hardware/Shared FAIL. |
+| COE CORE #45 | 9d76a134 | Overlay/Shell and case-collision PASS; not durable-finance acceptance. |
+| COE INTERCON #49 | aeb8ff11 | Stage 5.1 and case-collision PASS; Hardware/Shared FAIL. |
+
+CORE remained read-only. The active “Blaze Hourly Production Development” automation is PHX-HARDWARE; the exact title “Blaze Production Continuation” was not surfaced in the automation inventory. No competing CORE work was started.

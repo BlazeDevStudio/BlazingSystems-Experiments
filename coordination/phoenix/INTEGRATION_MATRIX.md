@@ -7272,3 +7272,19 @@ HARDWARE #380 remains OPEN/DRAFT/UNMERGED on #377@95ace123. Current docs head 52
 COE #26 remains OPEN/DRAFT/FROZEN at b382d233 on COE main a6513ab. All five candidate workflows are CANCELLED. Prior exact-tree audit remains valid at unchanged refs: 61/61 runtime blob+mode matches; 46 identical / 15 derived vs stale 47/14 summary; original tests 4/4 exact; derived tests 15/15 exact but map only 14/15 and omits voucher_txn_journal.sh; two migration-map hashes stale; four in-scope PisoWiFi legal artifacts exact. Candidate branch pin remains stale relative to live PR #26 branch. No staging/copy/move/write.
 
 COE #45 CORE receipt vectors are contract-only; #35 and #44 release/ULA work still lack complete site-prefix and sandbox evidence; #49 Stage 5.1 remains lab-only with Shared Contracts failure. See the UTC19 audit report for exact run links.
+
+
+---
+
+## PHX-MASTER UTC01 — #381 exact docs-head CI and COE #26 freeze (2026-11-29T01:32:52Z)
+
+### HARDWARE
+- #381@3a8b47a79cdf55462ba8fcc1d4e42ff394cbb53f (source/test 8ed7b58e; parent #354@fc842342): Poll #46208166545 PASS; Mbed #46208166586 3/3 PASS; Full #46208166578 FAIL at QA-owned Controller parity after 14/14 target/platform jobs PASS. Update/simulation/signing/publication skipped. Native not run by path filter.
+- The PR description contains the current 3a8b head and current runs. The four canonical handover files do not yet cite 462081 and must be refreshed by HARDWARE; Master does not edit them.
+- #380@6189b047 remains the separate combined DRAFT child of #377@95ace123; Poll/Mbed PASS, Full parity FAIL. #354@fc842342 remains the active-v0.6 deny-only child; Poll/Mbed PASS, Native/Full FAIL. #340@f70f6af is legacy PendingRecord lineage, not a direct active-v0.6 cherry-pick candidate.
+- Active v0.6@2fbd2475 still polls before first coin sample (ESP8266 354→357; ESP32 314→318). P0 #177 remains OPEN; source inspection only.
+
+### COE #26
+- COE main a6513ab; #26 b382d233. SOURCE_INTAKE schema 8 pins source snapshot 6d4c9b but destination branch feature/pisowifi-cleanup-stabilization differs from live PR branch integration/ecosystem-nonproprietary-candidate-20261111.
+- Runtime rows 61: actual 46 identical / 15 derived, while summary says 47/14. Candidate tests 4 original +15 derived =19; MIGRATION_MAP has 18 rows and omits voucher_txn_journal.sh. run_focus and member_txn_journal map hashes differ from intake hashes.
+- Four in-scope PisoWiFi license/notice blobs are exact; this is not a blanket five-module legal approval. All five candidate workflows are CANCELLED; release_authorized, hardware_tested and full_ci_tested are false. FROZEN / NO STAGING / NO DESTINATION WRITE.

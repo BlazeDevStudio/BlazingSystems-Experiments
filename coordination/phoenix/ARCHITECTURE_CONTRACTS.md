@@ -2810,3 +2810,13 @@ CORE COE PR #45 adds synthetic HMAC receipt vectors, but its own ledger records 
 Active v0.6 branch 2fbd2475 still calls synchronous post(poll) before the first coin sample: ESP8266 lines 354/357 and ESP32 lines 314/318. Issue #177 body still pins 9df0a7e7 and needs an owner refresh. No physical pulse, relay, power-cut or coin-slot test was performed.
 
 Do not add decoy config_revision/response_sig fields, enable positive admission, or satisfy literal tests by unsafe clearPending behavior. Coin and relay admission remain denied until CORE contract approval, HARDWARE implementation and independent QA verification converge on the same exact source SHA.
+
+
+---
+
+## PHX-MASTER UTC01 — controller boundary and P0 poll-order revalidation (2026-11-29T01:32:52Z)
+
+- CORE owns the canonical versioned authenticated controller/configuration and receipt/disposition producer. HARDWARE owns the deny-only consumer and local intake-inhibit behavior. QA owns semantic fail-closed and controller-parity assertions. MASTER owns only the cross-role contract and evidence matrix.
+- Do not add a decoy config_revision, infer flat/nested response shapes, invent response_sig, or enable positive coin/relay admission to satisfy a literal test. Keep admission DENIED until CORE contract review, HARDWARE implementation and independent QA verify the same exact source SHA.
+- Active v0.6@2fbd2475 still calls synchronous post("poll") before the first coin sample: ESP8266 lines 354→357 and ESP32 314→318. P0 #177 remains OPEN. This is source-order inspection, not physical pulse acceptance.
+- HARDWARE #381's current docs-head Full workflow still fails Controller parity after 14/14 target/platform jobs pass; this is not hardware acceptance or a reason to alter the shared contract without CORE/QA review.

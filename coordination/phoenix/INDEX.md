@@ -2337,3 +2337,17 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - HARDWARE #380 current docs head 52977603 is a one-file docs-only successor to a4ec0383; source/test SHA 83fc27e4 unchanged. Poll and Mbed PASS; Full Controller parity FAIL after 14/14 target/platform jobs; Native not run by path filter.
 - COE #26 remains FROZEN with five cancelled workflows. Prior exact provenance remains 61/61 runtime blobs/modes, 46/15 actual vs 47/14 summary, missing voucher map row and two stale hashes; no destination write.
 - Private Drive registry v11/newer corrections NOT RECOVERED; no Drive connector. Master tests and Master CI NOT RUN. Cleanup #266 OPEN / 0-of-7. PRODUCTION NO-GO.
+
+
+---
+
+## PHX-MASTER UTC01 — #381 current-head CI, P0 order and COE #26 intake gate (2026-11-29T01:32:52Z)
+
+[UTC01 full audit](PHX_MASTER_UTC01_20261129_0132Z_HW381_3A8B_COE26_REAUDIT.md).
+
+- Live refs: Experiments main 6be5d19b, development aad3aade, active v0.6 2fbd2475, Master input b9da9248, COE main a6513ab4 and #26 b382d233.
+- #381 is OPEN/DRAFT at docs head 3a8b47a7, source/test 8ed7b58e, child of #354. Current Poll #46208166545 PASS; Mbed #46208166586 3/3 PASS; Full #46208166578 FAIL at QA-owned Controller parity after 14/14 target/platform jobs pass. PR body has current runs; four canonical handovers still need those terminal run IDs appended.
+- #380 remains a separate combined DRAFT child of #377; #354 remains active-v0.6 deny-only. #340 remains unselected legacy PendingRecord lineage.
+- Active v0.6 still polls before first coin sample on both boards; P0 #177 OPEN. No physical pulse/relay acceptance.
+- COE #26 remains FROZEN: 61 runtime rows actual 46/15 vs summary 47/14; 19 candidate tests vs 18 map rows; voucher mapping absent; two stale hashes; destination branch pin mismatch; four in-scope legal artifacts exact; five workflows CANCELLED. No staging.
+- Private Drive v11/newer corrections NOT RECOVERED; no Drive connector. Cleanup #266 OPEN / 0-of-7. Master repository tests/CI NOT RUN. PRODUCTION NO-GO.
