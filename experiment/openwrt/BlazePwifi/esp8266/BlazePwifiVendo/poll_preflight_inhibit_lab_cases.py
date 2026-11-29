@@ -85,7 +85,7 @@ def verify_board(name: str, path: Path):
     # no-op. The source contract must reject this on both boards.
     apply_macro_mutated_source = source.replace(
         "void denyRemoteControl(){",
-        "#define applyOutputs() ((void)0)\\nvoid denyRemoteControl(){",
+        "#define applyOutputs() ((void)0)\nvoid denyRemoteControl(){",
         1,
     )
     if apply_macro_mutated_source == source:
@@ -102,6 +102,22 @@ def verify_board(name: str, path: Path):
             f"{name}: applyOutputs macro override mutation was not rejected"
         )
     print(f"POLL_GUARD_APPLY_OUTPUTS_MACRO_MUTATION_REJECTED {name}")
+
+    # Compile the extracted functions with applyOutputs neutralized only while
+    # denyRemoteControl() is defined, then restore the real function for main().
+    macro_neutralized_deny_fn = (
+        "#define applyOutputs() ((void)0)\n"
+        + deny_fn
+        + "\n#undef applyOutputs\n"
+    )
+    compile_blocking_poll_and_run(
+        apply_fn,
+        macro_neutralized_deny_fn,
+        poll_block,
+        False,
+        f"{name} macro-neutralized applyOutputs during blocking wait",
+        expected_exit_code=19,
+    )
 
     # Independently prove that the same preprocessor override leaves the
     # source-extracted relay/admission state unsafe during the blocking wait.
