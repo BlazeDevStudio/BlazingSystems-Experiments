@@ -1,36 +1,37 @@
-## CURRENT STATUS — PHX-HARDWARE UTC02 — GPIO writer guard CI VERIFIED; production remains NO-GO
+## CURRENT STATUS — PHX-HARDWARE UTC03 — indirect GPIO writer aliases rejected; production remains NO-GO
 
 **Role:** PHX-HARDWARE · **Issue:** [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) · **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED  
-**Branch:** phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22 · **Base:** #354@fc842342596786e072630179acfbbc4feeb2ba02  
-**Docs HEAD:** cf7b4579f292cb683f34dae98644661ed25f615a  
-**Source/test commit:** fbca257171c731c3774965f359e9f270e8c08be8  
-**Comment-only firmware documentation commit:** 9a9b5df15cbc645daf5267eb848bd01ede045d02  
-**Master:** PR #288@6cabc0b9c98f43fde95b4d5baa511f7f6b05e8d8; Master role/matrix files still pin #381 at 25aca8f1 and require refresh.
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent:** #354@`fc842342596786e072630179acfbbc4feeb2ba02`  
+**Pre-change docs HEAD:** `5c45173790e7ce71d01ed893d6f1d1aea8be1fd0` · **IN_PROGRESS marker:** `fd4e6d54c0c68378a404ab883056003be6584412`  
+**Final source/test HEAD:** `fa5a6cd2e2f90f8869f78cbfe94b54346d05d1ab`  
+**Master:** PR #288@`6cabc0b9c98f43fde95b4d5baa511f7f6b05e8d8`; Master-owned role/matrix files still pin #381 to `25aca8f1` and need refresh.
 
-### Exact current evidence
+### Actual source/test change
 
-- Poll / GPIO writer lab [#46217762750](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217762750), job 141205602779: **PASS** at 9a9b5df; nine steps passed; 54/54 writer-bypass mutations rejected (27 per board).
-- ESP32 Mbed matrix [#46217762738](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217762738): **3/3 PASS** at 9a9b5df (source contract, core 3.3.13 and core 4.0.0).
-- Native synthetic journal [#46217762723](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217762723), job 141205602922: **FAIL** at QA-owned tests/v060_vendo_sequence_contract.py:20; it requires clearPending(true/false) callsites that the active deny-only branch intentionally does not have. No unsafe callsite was added.
-- Full BlazePwifi [#46217992739](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217992739) at docs HEAD cf7b457: CI-0701 and handover freshness **PASS**; QA controller validation **FAIL** at tests/controllers.sh due config_revision parity. At last job read, 12/14 target/platform jobs passed and Android plus Orange Pi PC remained in progress. Update bundle, simulations, signing and publication skipped. No Full PASS is claimed.
-- Earlier Full [#46217762768](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217762768) was cancelled after the handover freshness gate correctly caught that the first docs commit preceded the later comment-only sketch commit. The later docs commit cf7b457 follows source commit 9a9b5df and the new Full run passed freshness.
+- `gpio_write_authority_lab_contract.py` now rejects any code reference to alternate GPIO writer APIs, not only direct calls, and requires the sole `digitalWrite` symbol reference to remain inside `writeLogical()`. This catches object-like macro aliases and function-pointer aliases.
+- `gpio_write_authority_lab.py` adds four indirect-alias mutations per board: macro and function-pointer aliases for `digitalWrite` and `analogWrite`; comment/string decoys remain ignored.
+- The focused workflow's `pull_request.paths` now includes both GPIO writer lab files. No production sketch, executable firmware token, GPIO behavior, shared API, pending-sequence journal, QA-owned test, finance, signer, witness or COE destination source changed.
 
-### Actual change
+### Exact evidence at source/test SHA
 
-A separate Hardware-owned static source contract and mutation runner now require the sole digitalWrite() to remain inside writeLogical(), reject 11 alternate Arduino/ESP-IDF GPIO writer APIs and 12 direct output-register forms, pin six startup logical-OFF writes, and pin the four applyOutputs() gated calls. The only sketch edits are two explanatory comments above writeLogical(); no executable token or runtime behavior changed. The existing CHANGE_LEDGER history was fetched as a full blob and its exact #354 base prefix was preserved before appending.
+- Poll / GPIO writer lab [#46219237410](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237410), job `141210057630`: **PASS**. All nine steps passed; 62/62 writer-bypass mutations rejected (31 per board), including all eight new indirect-alias cases. Logs explicitly report `PHYSICAL_GPIO_RELAY_ACCEPTANCE=0` and `PHYSICAL_POWER_CUT_ACCEPTANCE=0`.
+- Native synthetic journal [#46219237426](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237426), job `141210057871`: **FAIL** at QA-owned `tests/v060_vendo_sequence_contract.py:20`, which requires `clearPending(true/false)` callsites absent from the active deny-only firmware. Hardware did not add unsafe pending-clear calls.
+- ESP32 Mbed TLS 3/4 [#46219237417](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237417): **PENDING / no jobs allocated at last read**; no pass claimed. Prior #381 docs-head run #46218354087 was 3/3 PASS at `5c451737`, before this source/test change.
+- Full BlazePwifi [#46219237413](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237413): the validation job `141210171317` failed the mandatory handover-freshness gate because canonical handovers still referenced the previous source/test head. This is a pre-sync process failure, not a controller-parity result. Target jobs were still running at last read; no Full PASS is claimed. Re-run after this handover sync.
 
-### Live blockers and next exact action
+### Intermediate test-authoring failures retained
 
-- #177 P0 remains open: synchronous poll still precedes the first physical coin sample in the active baseline. #354's deny-before/after-poll child is deny-only; physical coin-inhibit polarity and pulse behavior are NOT TESTED.
-- PHX-QA owns controller config_revision parity and the Native pending-clear assertion. Do not add decoy fields or unapproved pending-clear calls.
-- PHX-CORE owns authenticated register/poll and event-bound receipt/disposition bytes and golden vectors.
-- PHX-MASTER owns the canonical stack/matrix. Sibling #355 contains a startup-output-before-LittleFS candidate but is not in the current matrix; #380 is separate and #381 is cleanup-only. No branch is selected or merged by Hardware.
-- #239, #254 and #283 remain OPEN / DRAFT / UNMERGED. #254 Full core-4.0.0 fails because mbedtls/sha256.h is absent; #283 quarantine helper is guarded but definition-only and main register/poll still lacks an approved response_sig.
-- Exact private Drive registry v11 is not available in the connected Library search; only older v7 and earlier snapshots surfaced. No direct Google Drive connector is exposed in this runtime.
+- Poll #46219101738 / job `141209656017` failed because the new symbol-count guard changed the diagnostic reached by the existing raw-`digitalWrite` mutation. The final correction checks direct calls first, then indirect symbol references; exact-head Poll #46219237410 passes.
+- The first mutation fixtures also used a literal backslash-n instead of a valid newline; corrected before the final passing source/test SHA. No intermediate run is counted as green.
 
-**Next:** PHX-MASTER refresh #381 pins and decide #355/#381/#380 ancestry; PHX-QA and PHX-CORE resolve their owned contracts. PHX-HARDWARE remains deny-only and performs no production/physical operation until those decisions and acceptance equipment exist.
+### Remaining blockers
 
-**Process note:** this activation did not create the required pre-change IN_PROGRESS marker before the test-only source addition. The deviation is recorded here; the next source-changing activation must create the marker first.
+- P0 #177 still has the historical poll-before-first-sample loss mode; deny-only intake inhibition is not physical pulse acceptance.
+- CORE owns authenticated register/poll/receipt/disposition bytes and golden vectors; QA owns controller parity and pending-disposition semantics.
+- Physical GPIO/relay/electrical recovery, LittleFS torn-write/power-loss, 150 controlled power cuts, and 30-device 24-hour soak remain NOT TESTED.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` is not available in the connected Library; no direct Google Drive connector is exposed.
+
+**Status:** Poll GPIO guard CI VERIFIED; Native QA assertion FAILED; Mbed NOT RUN/PENDING; Full handover freshness FAILED before sync; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 
 ---
 

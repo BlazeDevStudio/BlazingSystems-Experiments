@@ -3787,3 +3787,15 @@ No production sketches, CORE contract, QA tests, financial/COE/signer/witness/mi
 - Native #46217762723 FAIL at QA-owned clearPending(true/false) source assertion. Full #46217992739 passes CI-0701 and handover freshness, but QA controller validation fails on config_revision; 12/14 target jobs passed and two were still in progress at last read. No Full PASS claimed.
 - Updated PR #381 title/body and current status blocks; preserved the entire historical CHANGE_LEDGER prefix from #354. Physical acceptance remains NOT TESTED; production NO-GO.
 - Process deviation: the pre-change IN_PROGRESS marker was not created before this test-only source addition; the next source-changing activation must create it first.
+
+
+## 2026-11-29 UTC03 — indirect GPIO writer alias guard
+
+- Task `PHX-HW-381-GPIO-WRITER-INDIRECT-ALIAS-GUARD-20261129T03Z`; PR #381 remains OPEN/DRAFT/UNMERGED, child of #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- Pre-change IN_PROGRESS marker commit: `fd4e6d54c0c68378a404ab883056003be6584412`. Source/test commit: `fa5a6cd2e2f90f8869f78cbfe94b54346d05d1ab`.
+- The GPIO writer contract now rejects all references to alternate writer APIs and requires exactly one `digitalWrite` symbol, inside `writeLogical()`; the runner injects macro and function-pointer aliases for `digitalWrite` and `analogWrite` on both boards. The PR workflow's pull-request path filter now includes the GPIO writer lab and contract.
+- Poll [#46219237410](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237410), job `141210057630`: PASS; 62/62 mutations rejected, including eight new indirect aliases; physical GPIO/relay and power-cut acceptance explicitly 0.
+- Native [#46219237426](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237426), job `141210057871`: FAIL at QA-owned `tests/v060_vendo_sequence_contract.py:20` requiring pending-clear callsites not authorized on the deny-only branch.
+- Mbed #46219237417 was pending with no jobs allocated at last read; no pass claimed. Full #46219237413 validation job `141210171317` failed handover freshness before this sync; target matrix still running. Re-run after the handover commit.
+- Initial Poll test-authoring failure #46219101738/job `141209656017` is retained: new symbol check masked the expected legacy raw-write diagnostic. Final source/test ordering correction is covered by passing #46219237410.
+- No production sketch/runtime behavior, shared API, QA-owned tests, finance, journal, signer, witness or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
