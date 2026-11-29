@@ -1,3 +1,21 @@
+## PHX-MASTER UTC15 — integration and migration matrix (2026-11-29T15:50:59Z)
+
+| Boundary | Exact refs | Result |
+|---|---|---|
+| Master coordination | main 6be5d19b; Master start 9103ad1a; PR #288 base f4e8a891 | PR #288 OPEN/DRAFT/UNMERGED; 301/301 changed paths under coordination/phoenix; compare 787 ahead / 1 behind. No rebase/retarget. |
+| Ownership routes | OWNERSHIP_ROUTES.json e4db3243 | 11 routes; DRAFT_REVIEW_ONLY; PHX-MASTER target null. No owner/source route changes. |
+| Active v0.6 P0 #177 | base 2fbd2475 | ESP8266 poll 354 precedes first sample 357; ESP32 314 precedes 318. OPEN; source inspection only. |
+| HARDWARE #381 | docs 8ad96e67; source/test 9d0f8a91; parent #354@fc842342 | Poll/Mbed PASS; Native PAY-0745 FAIL (missing clearPending true/false); Full controller parity FAIL. |
+| HARDWARE #382 | current source/test f37013165; firmware source 3e198480; direct child of active v0.6 | Poll #46280370075 and Native #46280370077 PASS; Full #46280370073 fails HND-0700 freshness before controller parity. The new Poll harness rejects function-like, continued and undef denyRemoteControl macro mutations on both boards. PR body/handover pins stale. Deny-only; no physical acceptance. |
+| COE #26 runtime | source 6d4c9b48; destination PR b382d233 | Intake has 61 rows; status labels count 46 identical / 15 derived, while summary says 47/14. Prior full tree audit at same pins reported 61/61 mapped identities; this activation did not repeat all 61 fetches. |
+| COE #26 tests | intake blob 1b9018ff; map blob b54fc15d | Four original test pairs verified (config/integration derived; portal/security identical). Fifteen derived tests in intake, 14 rows in map; voucher row missing; run_focus and member_txn hashes stale; four derived tests still PENDING_CI_RUN. |
+| COE #26 licenses | same source/destination pins | Four scoped artifacts byte-identical: PisoWiFi LICENSE, QR LICENSE, TailAdmin LICENSE and TailAdmin NOTICE.md. This is not blanket legal clearance. |
+| COE #26 Hardware firmware | source 6d4c9b48 vs destination b382d233 | ESP32 and ESP8266 blobs differ; source lacks response_sig/register/poll markers required by destination Hardware test. Hardware firmware provenance is outside the Pisowifi 61-row intake and remains unestablished. |
+| COE #26 CI and routing | PR branch integration/ecosystem-nonproprietary-candidate-20261111; intake pin feature/pisowifi-cleanup-stabilization | Five candidate workflows cancelled; release_authorized, hardware_tested, full_ci_tested and source_admission_complete false. FROZEN / NO STAGING. |
+
+No destination staging, copy, move, overwrite, cherry-pick or write occurred. CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source ownership remains unchanged.
+---
+
 ## PHX-MASTER UTC14 — integration and migration matrix (2026-11-29T14:42:36Z)
 
 | Boundary | Exact refs | Result |
