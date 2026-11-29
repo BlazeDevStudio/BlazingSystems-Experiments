@@ -251,12 +251,12 @@ def run_with_timeout(command, timeout_seconds: int, label: str, runner=subproces
         stderr = _timeout_output(exc.stderr)
         details = []
         if stdout:
-            details.append("partial stdout:\\n" + stdout[-MAX_TIMEOUT_OUTPUT_CHARS:])
+            details.append("partial stdout:\n" + stdout[-MAX_TIMEOUT_OUTPUT_CHARS:])
         if stderr:
-            details.append("partial stderr:\\n" + stderr[-MAX_TIMEOUT_OUTPUT_CHARS:])
-        suffix = "\\n".join(details) if details else "no partial output captured"
+            details.append("partial stderr:\n" + stderr[-MAX_TIMEOUT_OUTPUT_CHARS:])
+        suffix = "\n".join(details) if details else "no partial output captured"
         raise AssertionError(
-            f"{label}: timed out after {timeout_seconds}s\\n{suffix}"
+            f"{label}: timed out after {timeout_seconds}s\n{suffix}"
         ) from exc
 
 
@@ -274,7 +274,7 @@ def compile_and_run(harness_source: str, expect_success: bool, label: str, runne
         )
         if compile_result.returncode != 0:
             raise AssertionError(
-                f"{label}: C++ harness compile failed:\\n{compile_result.stdout}\\n{compile_result.stderr}"
+                f"{label}: C++ harness compile failed:\n{compile_result.stdout}\n{compile_result.stderr}"
             )
         run_result = run_with_timeout(
             [str(binary)],
