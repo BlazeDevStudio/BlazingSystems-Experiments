@@ -148,3 +148,58 @@ Next exact actions:
 - UTC16 coordination commit: `28cdf4bc925e989d6eb28abbbc1d2cf5c5d78a36`, parent `30259da13b2249fe336defd7a88477bcb9792000`.
 - Seven changed paths, all under `coordination/phoenix/`; PR #288 now has 303 changed paths, all coordination-only.
 - No subsystem source, COE destination, ownership manifest, or production state was changed.
+
+
+## 9. UTC16 in-hour exact-head correction — 2026-11-29T16:35:54Z
+
+This section supersedes the report's earlier #382 docs/source-test pins. It is an additive correction; prior source snapshots and their run evidence remain historical.
+
+### 9.1 Live branch, Master and ownership refs
+
+- Experiments default main: `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`.
+- Named development: `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; no literal branch named `development` was found.
+- Active v0.6 base: `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- Master branch/PR #288 start: `050054d6e38aee149fa60c25434aa8208a1da535`; PR remains OPEN / DRAFT / UNMERGED, historical base `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, live main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`. The 303 existing PR paths are all under `coordination/phoenix/`; no rebase/retarget.
+- COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26: `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target null. No ownership route changed.
+
+### 9.2 HARDWARE #382 exact current head and CI
+
+Live [PR #382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) remains OPEN / DRAFT / UNMERGED, a direct child of active v0.6 and separate from #381/#354.
+
+| Identity | Exact SHA |
+|---|---|
+| PR/docs/ledger HEAD | `ec57c374c28a1834a52e35d488373fcaf0197e06` |
+| Guard/workflow source/test | `737b95f19cabf638e9114923e158f34e8656ff29` |
+| Deny firmware source | `3e19848071ce10874f18c25ace1106aac3e33e1c` |
+| Active v0.6 base | `2fbd2475e9f54878c316fa7cea2f228386b0e859` |
+
+Exact docs-head CI:
+- Poll [#46283955228](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46283955228): PASS; exact-source guard job 141412194433, append-only self-test 5/5, Mbed TLS 3.3.13 and 4.0.0 jobs PASS.
+- Native [#46283955296](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46283955296): PASS, job 141412195021.
+- Full [#46283955291](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46283955291): FAIL at controller parity, validate job 141412252739. CI-0701/HND-0700 pass; Android and all 13 target/platform jobs pass; dependent simulation, update bundle, signing and publication stages skip.
+
+At exact source/test `737b95f`, candidate ESP8266 blob `ce03d3d5572f5b8526f01137996c0e79b0d43924` and ESP32 blob `a25c0d86795ea791f07a64af0cfee154abdd85b8` each have zero `config_revision` occurrences and retain one `clearPending(true)` and one `clearPending(false)`. Active-base blobs `12c4bb82` and `29f1125d` each have one `config_revision`. The candidate branch's controller test blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` explicitly requires the field. This remains an unresolved producer/consumer contract mismatch. Do not add a decoy field, weaken QA or enable positive admission. CORE owns the authenticated producer contract; QA owns semantic assertions; HARDWARE owns firmware and host lab; MASTER owns coordination only.
+
+Issue #177 remains OPEN / P0 and its latest comment still pins older #382 docs/source refs `b775705a` / `f3701316`. Active v0.6 source order remains synchronous poll before first coin sample: ESP8266 lines 354→357; ESP32 lines 314→318. Hardware owns its PR/issue/leading-handover refresh. No physical coin/relay acceptance occurred.
+
+### 9.3 COE #26 exact source/destination revalidation
+
+- Source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00`, tree `9b0ec594cb5d2bfe62d09d4a7fb9a254b9ffad3f`, 2,391 entries, non-truncated.
+- Destination PR #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`, tree `8a7d4cf81d7227118b876c1138dd2da12345fefa`, 286 entries, non-truncated.
+- SOURCE_INTAKE `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`: all 61 source blob+mode rows and all 61 destination blob+mode rows match exactly. Actual classification is 46 byte-identical / 15 derived; summary incorrectly says 47 / 14.
+- Original tests: 4/4 source and destination blob/mode identities exact. Derived tests: 15/15 destination blob/mode identities match intake.
+- MIGRATION_MAP `b54fc15d83bc2269de03db8aadd0e76259fd13d9`: 14 derived-test rows, missing `tests/voucher_txn_journal.sh`; `run_focus.sh` map hash `fa1f4f2c6393504499d50659d8bf980caf7ff85b` vs actual `2b7b861ec63cf811d18d0e63b11a65efd1bec0e9`; `member_txn_journal.sh` map hash `01dc9c65ae9d74eaafb403d47aebcd20edd14390` vs actual `d04df3c6f3ada60b9fda8c8c04230dd31e37019a`.
+- Four scoped legal artifacts are byte-identical: PisoWiFi LICENSE `1ee55b94`, QR LICENSE `150770c0`, TailAdmin LICENSE `cb92d417`, TailAdmin NOTICE `f0425bbb`. This is scoped identity, not blanket legal clearance.
+- Separate Hardware firmware source/destination pairs differ: ESP32 `29f1125d` vs `3cc7ec54`; ESP8266 `12c4bb82` vs `c8be98f7`. They are outside the PisoWiFi SOURCE_INTAKE map and require a Hardware-owned provenance/test map.
+- SOURCE_INTAKE destination branch pin `feature/pisowifi-cleanup-stabilization` disagrees with live PR #26 branch `integration/ecosystem-nonproprietary-candidate-20261111`. All five candidate workflows are CANCELLED; release/hardware/full-CI/source-admission flags are false. FROZEN / NO STAGING.
+
+### 9.4 Governance, execution and next actions
+
+CONTROL PLANE #172 OPEN; cleanup #266 OPEN / 0-of-7; P0 #177 OPEN; PR #288 OPEN / DRAFT; COE #26 OPEN / DRAFT / FROZEN. The current automation inventory shows an enabled PHX-HARDWARE task named `Blaze Hourly Production Development`; the exact title `Blaze Production Continuation` did not surface. CORE remains reserved under the owner's separate-worker instruction; no CORE work was performed.
+
+The canonical private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections remain NOT ACCESSIBLE. No Google Drive connector/action is exposed; Library search surfaced only older registry derivatives and a checkpoint referring to v11, not the canonical v11 file. No older derivative was substituted and no private registry contents were published.
+
+GitHub API tree/blob/PR/workflow/job inspections were executed. Master Python suite, `verify_coordination.py` and `test_architecture_contracts.py` remain NOT RUN because an authorized network-enabled non-Codex checkout is unavailable. These source/tree checks are not test-suite execution. Physical coin/relay tests, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+No subsystem source, COE destination, private Drive record, owner branch, signing key, financial state or release artifact was changed. No merge, rebase, retarget, staging, copy, move, overwrite, cherry-pick, workflow dispatch, release, flash, payment operation, physical test or financial migration occurred. **PRODUCTION NO-GO.**

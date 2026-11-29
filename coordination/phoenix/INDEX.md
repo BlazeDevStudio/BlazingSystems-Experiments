@@ -1,3 +1,13 @@
+## PHX-MASTER UTC16 — in-hour exact-head correction (2026-11-29T16:35:54Z)
+
+- Starting Master HEAD `050054d6e38aee149fa60c25434aa8208a1da535`; PR #288 remains OPEN / DRAFT / UNMERGED, with 303 changed paths all under `coordination/phoenix/`. Historical PR base `f4e8a891` differs from live main `6be5d19b`; no rebase or retarget.
+- Current HARDWARE #382 docs/PR HEAD `ec57c374`, guard/workflow source/test `737b95f1`, deny firmware source `3e198480`. Poll #46283955228 and Native #46283955296 PASS; Full #46283955291 fails Controller protocol parity after HND-0700/CI-0701, Android and 13/13 target/platform jobs pass. Keep DENY-ONLY; do not add decoy `config_revision`.
+- Active v0.6 P0 #177 remains OPEN; issue pointer is stale relative to live #382 docs/source heads. Hardware owns its own handover refresh. #381 remains a separate #354 child with PAY-0745 and controller parity failures.
+- COE #26 exact source/destination trees are 2,391 / 286 entries, non-truncated. Runtime 61/61 source and destination blob+mode identities match intake; actual 46/15 vs stale 47/14 summary. Original tests 4/4 and derived tests 15/15 exact to intake; map has 14 rows, missing voucher, two stale hashes. Four scoped legal artifacts exact; Hardware firmware provenance remains separate and divergent. Five candidate workflows CANCELLED; destination branch pin mismatches live PR branch. FROZEN / NO STAGING.
+- Ownership remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. Cleanup #266 OPEN / 0-of-7. Private Drive v11/newer corrections NOT ACCESSIBLE; no old derivative substituted. Master suite/verifier NOT RUN. PRODUCTION NO-GO.
+- [Read the updated UTC16 exact-head and COE provenance report](PHX_MASTER_UTC16_20261129_HW382_8A741F61_COE26_EXACT_TREE_REVALIDATION.md).
+---
+
 ## PHX-MASTER UTC16 — current live-head checkpoint (2026-11-29T16:03:05Z)
 
 - Starting Master HEAD: `30259da13b2249fe336defd7a88477bcb9792000`; UTC16 work commit `28cdf4bc925e989d6eb28abbbc1d2cf5c5d78a36`; pointer corrections `745b3abf57dff37f43cb8631848560be6b3d908b` and `7cc63d04022c6d94522e97d1c6b334c849115fab`. At the last verified ref `7cc63d04`, PR #288 was OPEN / DRAFT / UNMERGED with 303 changed paths, all under `coordination/phoenix/`. Base pointer `f4e8a891` differs from live main `6be5d19b`; the starting compare was 798 commits ahead / 1 behind. No rebase, retarget or merge.

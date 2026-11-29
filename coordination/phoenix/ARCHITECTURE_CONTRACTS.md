@@ -2994,3 +2994,17 @@ The PR body and issue #177 are not synchronized to the current docs head: the PR
 COE #26's `Pisowifi/SOURCE_INTAKE.json` covers the PisoWiFi runtime rootfs and its tests/legal artifacts, not the separate `Hardware/esp32` and `Hardware/esp8266` firmware. At the pinned source/destination trees, the ESP32 firmware blobs differ (29f1125d vs 3cc7ec54) and ESP8266 blobs differ (12c4bb82 vs c8be98f7). Destination Hardware firmware contains `response_sig`, `|register|`, and `|poll|` signature markers and uses `void clearPending()`; the pinned source sketches have no such markers and use bool pending disposition. The destination Hardware test requires the signature markers. These are unproven separate Hardware changes, not byte-identical PisoWiFi migration. Require a Hardware-owned source/test provenance map and exact-head CI before any future staging review. No staging is authorized.
 
 These contracts do not authorize a merge, source ownership transfer, positive coin/relay admission, financial migration, hardware flash, release or production acceptance.
+
+
+
+## 7.32 HARDWARE #382 current exact-head controller parity and deny-only boundary — UTC16 in-hour correction (2026-11-29T16:35:54Z)
+
+HARDWARE PR #382 remains OPEN / DRAFT / UNMERGED as a direct child of active v0.6@`2fbd2475e9f54878c316fa7cea2f228386b0e859`. Track three distinct identities: PR/docs HEAD `ec57c374c28a1834a52e35d488373fcaf0197e06`; guard/workflow source/test `737b95f19cabf638e9114923e158f34e8656ff29`; deny firmware source `3e19848071ce10874f18c25ace1106aac3e33e1c`. It is not stacked on #381 or #354.
+
+Exact docs-head Poll #46283955228 and Native #46283955296 PASS. Full #46283955291 fails at `tests/controllers.sh` in validate job 141412252739; CI-0701/HND-0700, Android and all 13 target/platform jobs pass, while dependent simulation, update, signing and publication jobs are skipped.
+
+The exact source/test commit contains candidate ESP8266/ESP32 sketch blobs `ce03d3d5572f5b8526f01137996c0e79b0d43924` / `a25c0d86795ea791f07a64af0cfee154abdd85b8`. Both contain zero `config_revision` occurrences and retain one `clearPending(true)` plus one `clearPending(false)`. Active-v0.6 base blobs `12c4bb82` / `29f1125d` each contain one `config_revision`. The controller test blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires the field. This is a real producer/consumer contract mismatch; it is not permission to add a lexical decoy or weaken QA. CORE owns the authenticated/versioned producer contract, QA owns semantic assertions, HARDWARE owns the deny-only consumer/host lab, and MASTER records the interface boundary only.
+
+Keep coin/relay admission DENIED. Do not infer positive authorization from poll text, do not add `config_revision` solely to satisfy grep, do not add `response_sig` or alter pending disposition without the approved CORE contract and independent QA review. Active v0.6 P0 #177 still has synchronous poll before first coin sample on ESP8266 (354→357) and ESP32 (314→318); its latest issue comment still points to older #382 docs/source refs. Hardware owns its PR/issue/handovers refresh.
+
+COE #26 remains a separate frozen migration candidate. Its 61 runtime rows and 19 test paths do not include the two divergent Hardware firmware sketches. A separate Hardware-owned source/test provenance map is mandatory before any future staging review. No migration, merge, flash, physical acceptance or production admission is authorized.

@@ -1,3 +1,18 @@
+## PHX-MASTER UTC16 in-hour exact-head and COE provenance correction — 2026-11-29T16:35:54Z
+
+**Result:** actionable Master-only coordination refresh; PR #288 remains OPEN / DRAFT / UNMERGED. Starting Master HEAD `050054d6e38aee149fa60c25434aa8208a1da535`; Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243); COE PR #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+
+- Current HARDWARE #382 is docs/PR HEAD `ec57c374c28a1834a52e35d488373fcaf0197e06`, guard/workflow source/test `737b95f19cabf638e9114923e158f34e8656ff29`, firmware source `3e19848071ce10874f18c25ace1106aac3e33e1c`. Exact Poll #46283955228 and Native #46283955296 PASS; Full #46283955291 fails at Controller protocol parity in validate job 141412252739. HND-0700/CI-0701, Android and 13/13 target/platform jobs pass; downstream simulations/update/signing/publication skip. Candidate remains DENY-ONLY.
+- Exact candidate sketches have zero `config_revision` each; active-v0.6 base sketches have one each. Candidate retains one `clearPending(true)` and one `clearPending(false)` per board. The controller script requires the field; do not add a decoy or weaken the test. CORE owns the authenticated producer contract, QA owns semantic assertions, HARDWARE owns firmware/host lab, MASTER coordinates only.
+- #177 remains OPEN / P0. Active v0.6 still polls before the first coin sample on ESP8266 (354→357) and ESP32 (314→318). Latest #177 comment still pins older #382 docs/source refs `b775705a` / `f3701316`; Hardware owns its own PR/issue/handovers refresh.
+- #381 remains separate: docs `8ad96e67`, source/test `9d0f8a91`; Poll/Mbed pass, Native PAY-0745 and Full controller parity fail. No result transfer from #382.
+- COE #26 exact recursive trees are complete/non-truncated: source 2,391 entries / destination 286. SOURCE_INTAKE schema 8 pins source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00`; all 61 source and 61 destination runtime blob+mode identities match the intake, but actual classification is 46 identical / 15 derived vs summary 47/14. Original tests 4/4 and derived test destination blobs/modes 15/15 match intake. MIGRATION_MAP has 14 derived rows, omits voucher, and has stale run_focus/member_txn hashes. Four scoped legal artifacts are byte-identical. Hardware firmware source/destination pairs remain divergent and outside this intake. The destination branch pin disagrees with live PR #26 branch. Five candidate workflows are CANCELLED; release/hardware/full-CI/source-admission flags remain false. FROZEN / NO STAGING.
+- OWNERSHIP_ROUTES remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null. No subsystem source or COE destination was modified.
+- Cleanup #266 remains OPEN / 0-of-7. Private Drive registry v11 and newer corrections NOT ACCESSIBLE; no Drive connector surfaced and no older Library derivative was substituted. Master Python suite and `verify_coordination.py` NOT RUN; no authorized network-enabled checkout. Physical acceptance NOT TESTED.
+- No merge, rebase, retarget, staging, copy, move, overwrite, cherry-pick, release, signing, secret provisioning, flash, physical test, payment operation or financial migration occurred. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC16 — exact-head and migration provenance audit (2026-11-29T16:03:05Z)
 
 Master-only coordination update. Report: [UTC16 exact-head and COE provenance revalidation](PHX_MASTER_UTC16_20261129_HW382_8A741F61_COE26_EXACT_TREE_REVALIDATION.md).
