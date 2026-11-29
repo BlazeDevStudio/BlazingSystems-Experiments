@@ -3483,3 +3483,18 @@ No production sketch or shared controller/finance contract changed. Coin/relay a
 The first exact-head Poll attempt at docs head `bc44b0c89c711ff8f78ad90617bca28efd108fc7` stopped at the new handover guard because an intermediate tree update did not retain the documentation tree. The next attempt at `27306457ce640be8388f06f3052c8cfa213d8d4f` confirmed all handover markers but exposed a test-runner call-signature mismatch after the harness was changed to accept the complete generated C++ source. The runner now writes the supplied harness source directly, and the remaining deny-state mutation now constructs its harness through the same source-backed writer path. These were harness/coordination failures, not firmware target failures. Exact-head CI after this correction is pending.
 
 The source-backed GPIO polarity test compiles the actual `writeLogical()` body and injects an inverted mapping. No production sketch changed. Physical GPIO voltage/polarity acceptance remains NOT TESTED.
+
+## 2026-11-29 UTC15 — ESP32 PSA signed-request runtime failure boundary
+
+- Role: PHX-HARDWARE
+- PR: #382 OPEN / DRAFT / UNMERGED; branch \`phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12\`
+- Source/test commit: \`3ddc5e4921097f0057d9db9edc036966f89966d7\`
+- File: \`experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py\`
+- Change: compile the actual ESP32 firmware \`hexDigest()\`, \`signedBody()\`, and \`post()\` functions together in the host harness. Add deterministic signed-body vector and assert that PSA initialization, hash operation, or output-length failure prevents HTTP begin/POST/end. Preserve the successful request body and one-POST path.
+- Local C++ fixture using the extracted function bodies: PASS.
+- Exact-source Poll #46277476007: PASS (job 141391874483; ESP32 core 3.3.13 job 141391874406; core 4.0.0 job 141391874258).
+- Native #46277476009: PASS (job 141391875658).
+- Full #46277476068: HND-0700 freshness failure (job 141391947615) because the project handover had not yet recorded source commit 3ddc5e4; no bypass. Re-run after the handover synchronization.
+- No production .ino, CORE API, finance, pending journal, signer, witness, migration, QA-owned source, or COE destination changed. No physical acceptance or deployment.
+- Status: focused CI VERIFIED; Full integration pending fresh handover run; hardware NOT TESTED; production NO-GO.
+
