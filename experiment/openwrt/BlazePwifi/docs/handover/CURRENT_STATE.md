@@ -1188,3 +1188,15 @@ No firmware sketch, CORE controller contract, QA assertion, finance, signer, wit
 - Full [#46203451388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203451388): CI-0701 `141160640381` **PASS**; validation `141160692656` **FAIL** at QA-owned `tests/controllers.sh:21` (`grep -q 'config_revision' "$f"`). All **14/14 target/platform jobs PASS**. Update bundle, simulations, signing and publication skipped. Terminal Full failure; not a release or candidate pass.
 - No firmware or host-test implementation changed after source/test SHA `8ed7b58e`. The failure is QA-owned controller-contract parity, not a target compile failure. No decoy field or shared API change was added.
 - Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## PHX-HARDWARE UTC01 — poll deny adjacency failure-injection guard
+
+- **Task:** `PHX-HW-177-POLL-GUARD-ADJACENCY-20261129T01Z`; **PR:** #381 (existing cleanup-only DRAFT child of #354); **branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`.
+- **Pre-change HEAD:** `3a8b47a79cdf55462ba8fcc1d4e42ff394cbb53f`; source/test baseline `8ed7b58e90393416190960ba5966f9ce47d0c508`; no production sketch or shared API changed.
+- **Source changes:** the pure poll contract now requires the pre-poll deny to be the immediately preceding executable statement and the post-poll deny to be the immediately following executable statement after the discarded poll call. Comments/whitespace remain allowed. This closes a test-coverage gap where a positive-state assignment plus `applyOutputs()` could sit between the guards without violating previous ordering checks.
+- **Failure injection:** added per-board mutations that set controller/coin/relay/insert flags true and call `applyOutputs()` between the pre-deny and poll, and between poll and post-deny. Both must fail at the intended adjacency assertion.
+- **Tests at commit creation:** NOT RUN yet; exact-head Poll/Mbed/Full workflows will be checked after the commit. This is source-level/host-lab evidence, not physical GPIO evidence.
+- **Safety:** active-v0.6 production branch unchanged; #354 remains deny-only DRAFT; no positive coin/relay admission, finance, signer, witness, migration, COE, flash, reset or deployment change.
+- **Readiness:** CI pending; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- **Updated UTC:** 2026-11-29T01:43:05Z

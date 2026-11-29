@@ -203,6 +203,23 @@ def verify_board(name: str, path: Path):
         "post-poll: control transfer can bypass deny guard",
     )
 
+    # Failure injection: no executable statement may reopen admission after
+    # the pre-poll deny or before the post-poll deny. These mutations model a
+    # transient actuation window even when the response itself is discarded.
+    expect_poll_guard_mutation_rejected(
+        name, loop,
+        r"denyRemoteControl\\(\\);\\s*\\(void\\)post\\(\\\"poll\\\"\\);",
+        'denyRemoteControl();\n    controllerEnabled=true;\n    coinEnabled=true;\n    relayEnabled=true;\n    insertMode=true;\n    applyOutputs();\n    (void)post("poll");',
+        "pre-poll admission re-enable before blocking request",
+        "pre-poll: executable statement found between deny guard and blocking poll",
+    )
+    expect_poll_guard_mutation_rejected(
+        name, loop,
+        r"\\(void\\)post\\(\\\"poll\\\"\\);\\s*denyRemoteControl\\(\\);",
+        '(void)post("poll");\n    controllerEnabled=true;\n    coinEnabled=true;\n    relayEnabled=true;\n    insertMode=true;\n    applyOutputs();\n    denyRemoteControl();',
+        "post-poll admission re-enable before deny",
+        "post-poll: executable statement found between response and deny guard",
+    )
     # Failure injection: a poll request outside the bounded guarded block
     # must be rejected, not hidden by the first guarded site.
     poll_matches = _poll_call_matches(loop)

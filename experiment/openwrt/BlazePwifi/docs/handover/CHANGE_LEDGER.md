@@ -3728,3 +3728,15 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak remain NOT TESTED; protected signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT ACCEPTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 - Next: Master refreshes its own #381 docs-head pin after this sync; CORE publishes authenticated register/poll/receipt/disposition contract; QA resolves source-linked deny-only parity; Hardware keeps coin admission denied.
 
+
+
+## PHX-HARDWARE UTC01 — poll deny adjacency failure-injection guard
+
+- **Task:** `PHX-HW-177-POLL-GUARD-ADJACENCY-20261129T01Z`; **PR:** #381 (existing cleanup-only DRAFT child of #354); **branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`.
+- **Pre-change HEAD:** `3a8b47a79cdf55462ba8fcc1d4e42ff394cbb53f`; source/test baseline `8ed7b58e90393416190960ba5966f9ce47d0c508`; no production sketch or shared API changed.
+- **Source changes:** the pure poll contract now requires the pre-poll deny to be the immediately preceding executable statement and the post-poll deny to be the immediately following executable statement after the discarded poll call. Comments/whitespace remain allowed. This closes a test-coverage gap where a positive-state assignment plus `applyOutputs()` could sit between the guards without violating previous ordering checks.
+- **Failure injection:** added per-board mutations that set controller/coin/relay/insert flags true and call `applyOutputs()` between the pre-deny and poll, and between poll and post-deny. Both must fail at the intended adjacency assertion.
+- **Tests at commit creation:** NOT RUN yet; exact-head Poll/Mbed/Full workflows will be checked after the commit. This is source-level/host-lab evidence, not physical GPIO evidence.
+- **Safety:** active-v0.6 production branch unchanged; #354 remains deny-only DRAFT; no positive coin/relay admission, finance, signer, witness, migration, COE, flash, reset or deployment change.
+- **Readiness:** CI pending; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- **Updated UTC:** 2026-11-29T01:43:05Z

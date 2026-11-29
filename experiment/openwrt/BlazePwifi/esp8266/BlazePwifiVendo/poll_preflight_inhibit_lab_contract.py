@@ -113,6 +113,10 @@ def poll_guard_locations(source: str):
         )
         if pre_guard_end > match.start():
             raise AssertionError("pre-poll deny guard overlaps the blocking poll call")
+        if masked_poll_block[pre_guard_end:match.start()].strip():
+            raise AssertionError(
+                "pre-poll: executable statement found between deny guard and blocking poll"
+            )
         _assert_no_control_transfer(
             masked_poll_block, pre_guard_end, match.start(), "pre-poll"
         )
@@ -125,6 +129,16 @@ def poll_guard_locations(source: str):
                 f"post-poll deny guard is missing for request {index + 1}"
             )
         _assert_unconditional_guard(masked_poll_block, post_guard, "post-poll")
+        poll_semicolon = masked_poll_block.find(";", match.end())
+        if (
+            poll_semicolon < 0
+            or masked_poll_block[match.end():poll_semicolon].strip()
+        ):
+            raise AssertionError("poll request must remain a standalone statement")
+        if masked_poll_block[poll_semicolon + 1:post_guard].strip():
+            raise AssertionError(
+                "post-poll: executable statement found between response and deny guard"
+            )
         _assert_no_control_transfer(
             masked_poll_block, match.end(), post_guard, "post-poll"
         )
