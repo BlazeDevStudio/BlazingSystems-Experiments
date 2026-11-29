@@ -188,6 +188,12 @@ def startup_guard_location(source: str):
             "startup: missing pin configuration, deny, portal or network call"
         )
 
+    deny_end = _assert_unconditional_guard(masked_setup, deny_at, "startup")
+    if not (configure_at < deny_at < portal_at < connect_at):
+        raise AssertionError(
+            "startup: deny must follow pin configuration and precede portal/network setup"
+        )
+
     configure_semicolon = masked_setup.find(";", configure_at)
     if (
         configure_semicolon < 0
@@ -195,12 +201,6 @@ def startup_guard_location(source: str):
     ):
         raise AssertionError(
             "startup: executable statement found between pin configuration and deny"
-        )
-
-    deny_end = _assert_unconditional_guard(masked_setup, deny_at, "startup")
-    if not (configure_at < deny_at < portal_at < connect_at):
-        raise AssertionError(
-            "startup: deny must follow pin configuration and precede portal/network setup"
         )
     _assert_no_control_transfer(masked_setup, deny_end, portal_at, "startup")
     if masked_setup[deny_end:portal_at].strip():
