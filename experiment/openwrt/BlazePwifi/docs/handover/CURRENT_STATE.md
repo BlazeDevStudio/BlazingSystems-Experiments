@@ -1,3 +1,19 @@
+## PHX-HARDWARE UTC12 — startup deny order guard (source/test terminal; docs-head integration pending)
+
+- PR #381 remains OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`, base #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- Source/test SHA `9d0f8a91e01d097fe707c3e7c00deb129584abeb`: added a source-linked startup order contract and six negative mutations across ESP8266/ESP32 (missing, conditional and late deny).
+- Poll [#46261090779](
+  https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261090779), job `141340713785`: **PASS**; both boards and all startup mutations pass/reject as expected; existing 3,500 ms wait, polarity, remote-config, request-auth, output-enable and GPIO-writer suites pass. Host-only / SIMULATED_ONLY.
+- Mbed [#46261094494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094494): **3/3 PASS** (source contract + ESP32 core 3.3.13/4.0.0 clean A/B builds).
+- Native [#46261094443](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094443), job `141340735247`: **FAIL** at QA-owned PAY-0745 pending-disposition assertion; no dummy calls added.
+- Full source-head [#46261094490](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094490): pending at this checkpoint; final docs-head run required.
+- Initial test diagnostic-order failure at `c65475f2` was corrected in `9d0f8a91e01d097fe707c3e7c00deb129584abeb`; no production sketch/API/finance/journal/signer/witness/QA source/COE destination changed.
+- Active v0.6 poll-before-first-sample P0 remains OPEN; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+See [narrow UTC12 handover](docs/handover/2026-11-29-hw-startup-deny-order-guard-utc12.md).
+
+---
+
 ## PHX-HARDWARE UTC12 — startup guard first RED (CORRECTION IN_PROGRESS)
 
 - Source/test commit: `c65475f2ea093aea495a8bf13bd2ddafdb986892`; PR #381 remains OPEN / DRAFT / UNMERGED.

@@ -1,3 +1,20 @@
+## PHX-HARDWARE UTC12 — startup deny order regression
+
+- **Work item:** issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177); **role:** PHX-HARDWARE.
+- **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- **Source/test SHA:** [`9d0f8a91e01d097fe707c3e7c00deb129584abeb`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/9d0f8a91e01d097fe707c3e7c00deb129584abeb).
+- **Implementation:** source contract now requires `setup()` to configure runtime pins, then unconditionally deny outputs, then start setup portal and network connection. It rejects missing, conditional and late startup-deny mutations on both ESP8266 and ESP32; AST module contract verifies ownership/import.
+- **Poll:** [#46261090779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261090779), job `141340713785`: PASS; six startup mutations rejected; existing host-lab suites pass. SIMULATED_ONLY.
+- **Mbed:** [#46261094494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094494): 3/3 PASS — source contract `141340834805`, ESP32 core 3.3.13 `141340834448`, core 4.0.0 `141340834778`.
+- **Native:** [#46261094443](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094443), job `141340735247`: FAIL at QA-owned PAY-0745; no disposition decoys added.
+- **Full:** [#46261094490](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094490) pending at source checkpoint; docs-head revalidation required.
+- **Correction history:** initial Poll at `c65475f2` rejected the conditional mutation but failed because adjacency diagnostics preceded the unconditional-guard check. Check order corrected at `9d0f8a91e01d097fe707c3e7c00deb129584abeb`; exact-source Poll passed.
+- **Scope:** no production sketch, controller API, financial/pending state, signer, witness, migration, QA source, COE destination, physical device or live money changed. Coin/relay remains denied.
+- **Readiness:** startup guard CI VERIFIED; pulse behavior SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- **Next:** CORE/QA resolve authenticated controller and pending-disposition semantics; Hardware remains deny-only pending independent review.
+
+---
+
 ## PHX-HARDWARE UTC11 — terminal poll runner timeout evidence (2026-11-29T11:54:00Z)
 
 - **Role/task:** PHX-HARDWARE · `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`

@@ -4140,3 +4140,15 @@ No production sketches, shared API, financial state, pending journal, signer, wi
 - No production sketch, shared API, finance, pending journal, signer, witness, migration, QA source or COE destination changed. Coin/relay remains denied.
 - Runner/host-lab checks CI VERIFIED; pulse model SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 
+
+
+## 2026-11-29 — PHX-HARDWARE UTC12 startup deny order regression
+
+- Work item: issue #177; role PHX-HARDWARE; PR #381 OPEN/DRAFT/UNMERGED, branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`, base #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- Source/test SHA: `9d0f8a91e01d097fe707c3e7c00deb129584abeb`. Added `startup_guard_location()` to the poll-intake source contract and required setup order: `configureRuntimePins` → unconditional `denyRemoteControl` → `setupPortal` → `connectSta`. Cases exercise ESP8266 and ESP32; AST module contract verifies function ownership/import.
+- Failure injection: missing startup deny, conditional startup deny and late deny after `connectSta`, rejected on both boards (6/6). Initial Poll failure at c65475f2 was a diagnostic-precedence defect in the new test; order corrected at source SHA above.
+- Poll [46261090779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261090779), job 141340713785: PASS; startup guard, existing 4/4 polarity combinations, 3,500 ms wait/80 pulse-tick host model, remote-config/request-auth/output/GPIO labs pass; SIMULATED_ONLY=1.
+- Mbed [46261094494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094494): 3/3 PASS — source contract 141340834805, ESP32 core 3.3.13 141340834448, core 4.0.0 141340834778; clean A/B application images matched per core.
+- Native [46261094443](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094443), job 141340735247: FAIL at QA-owned PAY-0745 clearPending(true/false) assertion; no dummy disposition calls.
+- Full source-head [46261094490](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261094490): pending at this record; docs-head rerun required.
+- No production sketch/API/finance/journal/signer/witness/migration/QA source/COE destination changed. Active v0.6 poll-before-first-sample P0 remains open. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
