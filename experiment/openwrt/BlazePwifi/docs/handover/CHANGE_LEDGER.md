@@ -4010,3 +4010,19 @@ An initial fixture commit `e81469c8` used an over-escaped newline and was not co
 - **Risk/rollback:** isolated role branch and test-only modules; rollback by reverting the source commit(s), no device state or customer data touched.
 - **NEXT ACTION:** revalidate exact docs-head Poll/Mbed/Full; preserve fail-closed admission; CORE/QA resolve authenticated producer and PAY-0745 semantics.
 
+
+---
+## PHX-HARDWARE UTC07 terminal docs-head evidence — GPIO writer lab module split (2026-11-29)
+
+- **ID:** PHX-HW-381-GPIO-WRITER-LAB-MODULARIZATION-20261129T07Z-TERMINAL
+- **Status:** validated for scoped GPIO lab/module boundaries; integration blocked at QA-owned PAY-0745 and controller protocol parity.
+- **Source/test:** `648a21cb43eac14926acd85561bd4a5b4fe6330f`; tested docs head `88ca30f3036598c7ba8659413fa6a5c3ff27dbeb`; terminal evidence recorded in the following docs checkpoint.
+- **Poll:** [#46239335152](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239335152), job `141272363535`, PASS; module boundary and 66/66 GPIO writer mutations pass.
+- **Mbed:** [#46239335165](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239335165), 3/3 PASS — source contract `141272384563`, core 3.3.13 `141272384741`, core 4.0.0 `141272384857`.
+- **Native:** [#46239335159](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239335159), job `141272363822`, FAIL at QA-owned PAY-0745 `clearPending(true/false)` callsite assertion. No dummy calls added.
+- **Full:** [#46239335209](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239335209), validate job `141272466891`, TERMINAL FAIL at QA-owned Controller protocol parity. Mandatory freshness, HND-0700, CI-0701 and other validation checks passed; 14/14 target/platform jobs and Android PASS; update bundle, simulations, signing and publication skipped.
+- **Source proof:** candidate ESP8266/ESP32 blobs `4eac4226` / `0c698078` have zero `config_revision`; current main blobs `bfb94920` / `117c6e93` have one each. Candidate has zero `clearPending(true/false)` callsites. QA owns assertion semantics; CORE/HARDWARE own producer/consumer semantics.
+- **Scope:** test-only modularization; no production .ino, shared API, finance, journal, signer, witness, migration or COE destination changed.
+- **Readiness:** CI VERIFIED for lab/source builds only; SIMULATED poll model; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- **NEXT ACTION:** Master refreshes role/matrix pins; CORE/QA reconcile producer and pending-disposition contracts; Hardware remains deny-only.
+

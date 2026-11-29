@@ -25,3 +25,20 @@ Split the GPIO writer lab into a source contract, board cases/orchestration, and
 
 ## Next exact action
 Revalidate exact docs-head Poll/Mbed/Full. Keep PAY-0745 and controller parity with QA/CORE; do not add dummy clear calls or unsigned config fields.
+
+---
+
+## Terminal exact-docs-head CI update (2026-11-29 UTC07)
+
+Tested docs head: `88ca30f3036598c7ba8659413fa6a5c3ff27dbeb`.
+
+- Poll #46239335152 job 141272363535: PASS; module boundary and 66/66 GPIO mutations passed.
+- Mbed #46239335165: 3/3 PASS (source contract, ESP32 core 3.3.13 and 4.0.0).
+- Native #46239335159 job 141272363822: FAIL at QA-owned PAY-0745; no unsafe disposition calls added.
+- Full #46239335209: TERMINAL FAIL at Controller protocol parity; HND-0700 and freshness passed; 14/14 target/platform builds plus Android passed; update/simulation/signing/publication skipped.
+- Current candidate sketches have zero config_revision; main has one per board. The candidate also has no clearPending(true/false) callsites. Do not add decoy fields or calls.
+- The original #283 unconditional-clear audit lead is not present at live head 4dd0b01: failed quarantine append returns before clearPending, but the helper has no active callsite and current main still has no approved response_sig.
+- Private registry v11 remains inaccessible; only v7/older Library snapshots surfaced. No Drive connector is exposed.
+- HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+Next exact action: Master refreshes #381 pins; CORE/QA reconcile the controller and pending-disposition contracts; Hardware continues deny-only work.

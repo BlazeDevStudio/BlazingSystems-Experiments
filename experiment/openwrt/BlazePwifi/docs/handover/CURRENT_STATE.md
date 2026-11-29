@@ -1,3 +1,40 @@
+## PHX-HARDWARE UTC07 — terminal docs-head CI and module-boundary verification (2026-11-29)
+
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-381-GPIO-WRITER-LAB-MODULARIZATION-20261129T07Z  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments` · **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent stack:** #354@`fc842342596786e072630179acfbbc4feeb2ba02`  
+**Source/test SHA:** [`648a21cb43eac14926acd85561bd4a5b4fe6330f`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/648a21cb43eac14926acd85561bd4a5b4fe6330f)  
+**Tested docs head:** [`88ca30f3036598c7ba8659413fa6a5c3ff27dbeb`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/88ca30f3036598c7ba8659413fa6a5c3ff27dbeb). This commit records terminal evidence for that tested head.
+
+### Terminal exact-docs-head CI at `88ca30f`
+
+- Poll [#46239335152](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239335152), job `141272363535`: **PASS**. Exact checkout, poll/relay/pending-evidence host lab, remote-config deny lab, request-auth guard, output-enable guard, GPIO module-boundary AST guard and 66/66 GPIO writer mutations all passed.
+- Mbed TLS [#46239335165](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239335165): **3/3 PASS** — source contract job `141272384563`; ESP32 core 3.3.13 job `141272384741`; core 4.0.0 job `141272384857`. Both target builds performed clean A/B builds and matched their respective application images.
+- Native Synthetic Journal [#46239335159](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239335159), job `141272363822`: **FAIL** at QA-owned PAY-0745. Candidate sketches have zero `clearPending(true)` and zero `clearPending(false)` callsites; the QA assertion is at `tests/v060_vendo_sequence_contract.py:20`. No dummy or unsafe callsites added.
+- Full [#46239335209](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239335209): **TERMINAL FAIL**. Validate job `141272466891` passed mandatory handover freshness, HND-0700 and CI-0701, then failed only at QA-owned **Controller protocol parity** (`tests/controllers.sh:21`, literal `config_revision` requirement). All **14/14 target/platform firmware jobs PASS**, including ESP8266, ESP32, Android, Ruijie, x86_64 and the Orange Pi target matrix. Update bundle, v0.4 simulations, signing handoff and publication remained skipped because validation failed.
+- Source-level parity recheck at current Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`: candidate ESP8266/ESP32 blobs `4eac4226` / `0c698078` contain zero `config_revision` and zero disposition callsites; main blobs `bfb94920` / `117c6e93` contain one `config_revision` each. This is a real producer/consumer contract mismatch, not a test-only string decoy.
+
+### Earlier fixture correction retained
+
+Initial source commit `0a298c42eaa647a827f741270b6f2b43853d6f9b` failed Poll [#46239135821](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239135821), job `141271739754`, because the first module guard rejected the documented entrypoint docstring. The guard was corrected in `648a21c`; exact source-head Poll [#46239172264](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172264) passed. Native [#46239172273](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172273) also failed PAY-0745; Mbed source-head run `46239172280` was cancelled after docs-head supersession and is not counted as a pass.
+
+### Current cross-role and protected-branch audit
+
+- Master PR #288 current API head: `34aa9345a4cbed4476c4577dfc8807a9b596ca1b`. Master UTC07 `ROLE_ASSIGNMENTS.md` / `INTEGRATION_MATRIX.md` still pin #381 docs `f734bee8` / source `82e5eadd`; Master refresh requested through #172, no Master-owned file edited.
+- Protected DRAFT heads revalidated: #239 `d83b715b`; #254 `84c442a4`; #283 `4dd0b01b`; parent #354 `fc842342`. No branch rebases, cherry-picks or merges.
+- #283 current audit comments confirm both `quarantinePending()` helpers return false before `clearPending()` when append fails, but each helper remains definition-only with no active callsite. Current main register/poll producer still emits no approved `response_sig`. The original unconditional-clear audit lead is not present at current #283 head; end-to-end quarantine remains unaccepted.
+- #266 remains OPEN / 0-of-7 accepted. #177, #34, #31, #32 and #43 remain open; physical power-cut, soak, financial durability and independent witness acceptance are not established.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains unavailable. Library search surfaces v7 and older only; no Google Drive connector/action is exposed. No older registry substituted.
+- The hourly-signal YAML explicitly labels itself SIGNAL ONLY and says it does not wake ChatGPT or run AI development. This activation's GitHub work was performed directly; no Codex or hourly-signal execution assumption.
+
+### Readiness and next action
+
+GPIO lab module boundaries and source mutation checks: **CI VERIFIED**. Poll wait behavior: **SIMULATED**. Physical coin/GPIO/relay/electrical recovery, LittleFS power loss, 150 power cuts and 30-device/24-hour soak: **NOT TESTED**. PAY-0745 and controller parity: **FAILED / QA-CORE REVIEW REQUIRED**. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff: **NOT ACCEPTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+**NEXT EXACT ACTION:** Master refreshes #381 role/matrix pins; CORE and QA reconcile authenticated response and pending-disposition contracts; Hardware continues deny-only work after that review. No production sketch admission, merge, flash, migration or release.
+
+---
+
 ## PHX-HARDWARE UTC07 — GPIO writer lab module split (2026-11-29)
 
 **Role:** PHX-HARDWARE · **Task:** PHX-HW-381-GPIO-WRITER-LAB-MODULARIZATION-20261129T07Z  
