@@ -96,3 +96,27 @@ SOURCE_INTAKE is explicitly a PisoWiFi-only intake; it does not establish the br
 6. MASTER obtain an authorized non-Codex checkout and execute the actual coordination verifier and Python suite.
 
 **PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory. No merge, release, signing, secret provisioning, hardware flash, physical test, payment operation, financial migration or customer cutover occurred.
+
+
+## In-hour correction — HARDWARE #382 and exact COE #26 recheck (2026-11-29T13:40:29Z)
+
+### HARDWARE #382: new independent active-v0.6 deny-only child
+
+- PR #382: OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`; docs head `902de9b5e2c4dd9fecd6596e025ea06915c61d70`; source/test `885e5a5d7af79aab6c02594bad5bb12184a9aca6`; base active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- The two production sketches now deny outputs before startup/network and before/after the synchronous poll, discard register/poll bodies, and preserve pending-journal state. This intentionally prevents positive admission; it is not service restoration.
+- Exact docs-head Poll [#46264627713](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46264627713) PASS; Native [#46264627719](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46264627719) PASS.
+- Full [#46264627759](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46264627759) FAIL: ESP32 compile job 141351792146 reports `mbedtls/sha256.h` missing; validation job 141351792170 fails at `tests/controllers.sh`. Source inspection confirms the test requires `config_revision`, base sketches contain one occurrence per board, and #382 candidate sketches contain zero. Candidate retains three `clearPending` callsites per board, so it does not share #381's PAY-0745 missing-callsite failure.
+- #381 remains a separate cleanup-only child of #354 at docs/source-test 8ad96e67 / 9d0f8a91. Preserve both lineages; do not retarget, rebase or combine them without HARDWARE owner review.
+
+### COE #26 exact source/destination recheck
+
+- Source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00`: recursive tree 2,391 entries, non-truncated; 149 test blobs under the pinned PisoWiFi tests tree.
+- Destination #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`: recursive tree 286 entries, non-truncated; 19 test blobs.
+- Runtime intake 61/61 rows resolve to exact source/destination blob+mode records; 46 are actually byte-identical and 15 derived, while SOURCE_INTAKE summary remains 47/14.
+- Original tests 4/4 and derived tests 15/15 match pinned blob/mode identities in the current destination tree. MIGRATION_MAP has 18 test rows (4 original +14 derived), omits `voucher_txn_journal.sh`, and records stale `run_focus.sh` (`fa1f4f2c...` vs actual `2b7b861e...`) and `member_txn_journal.sh` (`01dc9c65...` vs actual `d04df3c6...`) hashes.
+- Four scoped legal artifacts (PisoWiFi LICENSE, QR LICENSE, TailAdmin LICENSE, TailAdmin NOTICE.md) match exact blobs and modes. Repository-root NOTICE.md is outside the pinned PisoWiFi project root; do not treat it as a missing project-level notice.
+- Intake destination branch pin `feature/pisowifi-cleanup-stabilization` still differs from live PR #26 branch `integration/ecosystem-nonproprietary-candidate-20261111`. Five candidate workflows remain CANCELLED. No staging, copy, move, overwrite, cherry-pick or destination write occurred.
+
+### Governance / limits
+
+Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR #288 remains OPEN / DRAFT / UNMERGED at its pre-correction head e12b036c during this report snapshot; its base pointer f4e8a891 differs from live main. The current branch update is a Master-only coordination commit. Private Drive v11/newer corrections remain inaccessible; no older registry substitute used. Master Python suite and verifier NOT RUN. Cleanup #266 remains 0/7; P0 #177 remains OPEN; production remains NO-GO.

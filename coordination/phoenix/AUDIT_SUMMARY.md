@@ -1,3 +1,11 @@
+## PHX-MASTER UTC13 — in-hour audit summary (2026-11-29T13:40:29Z)
+
+Master-only correction on the existing draft PR #288. HARDWARE #382 was present in the live open-PR inventory but absent from the 13:28Z Master snapshot; it is now registered without changing ownership. #382 docs/source-test 902de9b5 / 885e5a5d, direct child of active v0.6@2fbd2475: Poll #46264627713 PASS, Native #46264627719 PASS, Full #46264627759 FAIL at ESP32 mbedtls/sha256.h and `tests/controllers.sh` config_revision parity. Deny-only; pending journal preserved; no physical acceptance. #381 remains a separate child of #354 with its own PAY-0745 and controller-parity failures.
+
+COE #26 remains FROZEN / NO STAGING: 2,391-entry source tree and 286-entry destination tree are complete; 61 runtime rows yield 46 identical / 15 derived vs stale 47/14 summary; 4/4 original and 15/15 derived test identities match intake, but migration map records only 14 derived rows, two hashes are stale, and voucher row is absent; four scoped legal artifacts exact; five candidate workflows CANCELLED. Private Drive v11/newer corrections inaccessible. Master suite/verifier NOT RUN. Cleanup #266 0/7; P0 #177 OPEN; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC13 — audit summary (2026-11-29T13:28:46Z)
 
 Master-only coordination update; parent 0122ab40. PR #288 OPEN / DRAFT / UNMERGED; all 299 pre-existing changed paths are coordination-only. Live main 6be5d19b differs from PR base f4e8a891; no rebase/retarget.

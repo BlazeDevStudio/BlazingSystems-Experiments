@@ -1,3 +1,9 @@
+## PHX-MASTER UTC13 routing addendum (2026-11-29T13:40:29Z)
+
+HARDWARE PR #382 (`phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`) is covered by the existing PHX-HARDWARE source route for the two Vendo sketches and their host-lab/workflow files. It is a separate direct child of active v0.6@2fbd2475, not a destination-migration route and not a child of #381/#354. No ownership route, target path, or copy permission changes. OWNERSHIP_ROUTES.json remains 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null.
+
+---
+
 ## PHX-MASTER UTC13 — ownership and destination route revalidation (2026-11-29T13:28:46Z)
 
 - Experiments main 6be5d19b; named development blazepwifi-v0.5.3-development@aad3aade; no literal development branch; active v0.6@2fbd2475.

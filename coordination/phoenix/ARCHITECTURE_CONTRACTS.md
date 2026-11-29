@@ -2946,3 +2946,14 @@ This section records evidence and owner boundaries only. It authorizes no source
 - Active v0.6 2fbd2475 still calls synchronous poll before first coin sample (ESP8266 354→357; ESP32 314→318). P0 #177 remains OPEN. Do not conflate startup setup ordering with the separate loop-level pulse-loss defect.
 - Native #46261557004 still fails QA-owned PAY-0745 because the deny-only candidate lacks required pending-disposition callsites; Full #46261557122 still fails controller protocol parity. Do not add dummy clearPending calls or synthetic config_revision fields. CORE owns the authenticated/versioned producer contract; QA owns independent assertions; HARDWARE owns firmware implementation.
 - No physical acceptance, power-cut test, 30-device soak, signer/witness acceptance, or release authorization is implied. PRODUCTION NO-GO.
+
+
+## 7.30 HARDWARE #382 — deny-only active v0.6 poll-inhibit candidate (2026-11-29T13:40:29Z)
+
+PR #382 is OPEN / DRAFT / UNMERGED at docs head `902de9b5e2c4dd9fecd6596e025ea06915c61d70`, source/test `885e5a5d7af79aab6c02594bad5bb12184a9aca6`, directly based on active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`. It is a separate lineage from cleanup-only #381, which remains a child of #354.
+
+- The candidate configures pins then denies outputs before portal/network startup; discards register and poll response bodies; denies before and after the 3.5-second synchronous poll; and keeps the compatibility remote-config entry point deny-only. Pending journal fields/files are deliberately preserved.
+- This is intentionally **deny-only**: it does not restore positive coin/relay admission or service availability. Host simulation and CI do not establish electrical behavior.
+- Exact docs-head Poll #46264627713 PASS and Native #46264627719 PASS. The candidate retains three `clearPending` callsites per board, so the #381 PAY-0745 missing-callsite failure is not carried into #382.
+- Full #46264627759 fails in two independent jobs: ESP32 compile job 141351792146 cannot find `mbedtls/sha256.h`; validation job 141351792170 exits 1 at `tests/controllers.sh`. That script requires `config_revision`; each base sketch contains one occurrence, while each #382 candidate sketch contains zero. Do not add a decoy field or weaken QA. CORE owns the authenticated/versioned producer contract; HARDWARE owns this deny-only consumer candidate; QA owns independent semantics; MASTER owns coordination only.
+- No merge, firmware flash, signer/witness operation, payment operation, migration or physical test occurred. Positive admission remains blocked pending CORE contract, QA evidence, exact-target builds and physical acceptance.

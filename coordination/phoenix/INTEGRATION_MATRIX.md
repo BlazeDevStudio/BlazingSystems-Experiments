@@ -1,9 +1,10 @@
-## PHX-MASTER UTC13 — integration and migration matrix (2026-11-29T13:28:46Z)
+## PHX-MASTER UTC13 — integration and migration matrix (in-hour refresh 2026-11-29T13:40:29Z)
 
 | Boundary | Exact refs | Result |
 |---|---|---|
 | Active v0.6 coin intake | 2fbd2475; ESP8266 354→357; ESP32 314→318 | P0 #177 OPEN: synchronous poll precedes first coin sample; source inspection only. |
 | HARDWARE #381 | docs 8ad96e67; source/test 9d0f8a91; parent #354@fc842342 | Poll PASS; Mbed 3/3 PASS; Native PAY-0745 FAIL; Full Controller parity FAIL; 14/14 targets + Android pass. |
+| HARDWARE #382 | docs `902de9b5e2c4dd9fecd6596e025ea06915c61d70`; source/test `885e5a5d7af79aab6c02594bad5bb12184a9aca6`; direct child of active v0.6@`2fbd2475e9f54878c316fa7cea2f228386b0e859` | Poll #46264627713 PASS; Native #46264627719 PASS; Full #46264627759 FAIL: ESP32 `mbedtls/sha256.h` missing (job 141351792146) and `tests/controllers.sh` exit 1 because `config_revision` is absent (job 141351792170). Deny-only; no physical acceptance. |
 | #381 controller/pending contract | candidate blobs 4eac4226 / 0c698078 | Candidate has zero config_revision and zero clearPending(true/false); active v0.6 has one each per board. Do not add decoys or weaken QA. |
 | COE runtime | source 6d4c9b48; destination #26@b382d233 | 61/61 source+destination blob/mode identities exact; actual 46 identical / 15 derived vs stale 47/14 summary. |
 | COE tests | same exact trees | 4/4 original tests source/destination exact; 15/15 derived destination tests exact; map has 14 derived rows, two stale hashes and missing voucher row. |

@@ -1,3 +1,17 @@
+## PHX-MASTER UTC13 — in-hour correction: HARDWARE #382 (observed 2026-11-29T13:40:29Z)
+
+- [UTC13 live-head, Hardware and COE provenance report](PHX_MASTER_UTC13_20261129_LIVE_HEAD_HW381_COE26_PROVENANCE_REVALIDATION.md) now includes the #382 in-hour correction.
+- HARDWARE #382 is a separate direct child of active v0.6@2fbd2475, not a child of #381/#354. PR #382 docs head 902de9b5; source/test 885e5a5d; OPEN / DRAFT / UNMERGED.
+- Exact #382 CI: Poll #46264627713 PASS; Native #46264627719 PASS; Full #46264627759 FAIL. ESP32 compile job 141351792146 cannot find mbedtls/sha256.h. Validation job 141351792170 exits at tests/controllers.sh because candidate sketches contain zero config_revision occurrences while the base has one per board. clearPending callsites remain three per board; this is not #381's PAY-0745 failure.
+- #382 deliberately denies coin/relay outputs at startup and around the synchronous poll, discards register/poll responses, and preserves pending journal fields. It is a deny-only host/CI candidate, not restored service or physical acceptance.
+- #381 remains separate cleanup-only child of #354: docs 8ad96e67 / source-test 9d0f8a91; Poll/Mbed PASS, Native PAY-0745 FAIL, Full controller parity FAIL.
+- COE #26 remains FROZEN / NO STAGING. Current exact trees: source 2,391 entries (149 test blobs), destination 286 entries (19 test blobs); 61/61 runtime rows accounted, actual 46 identical / 15 derived vs stale 47/14 summary; 4/4 original tests and 15/15 derived tests match their pinned identities; map has only 14 derived test rows, two stale hashes and no voucher row; four scoped legal artifacts are exact. Five candidate workflows CANCELLED.
+- Live refs: Experiments main 6be5d19b; named development blazepwifi-v0.5.3-development@aad3aade; active v0.6@2fbd2475; Master before this correction e12b036c; COE main a6513ab4; COE #26 b382d233. PR #288 base remains f4e8a891, behind live main; no rebase/retarget.
+- OWNERSHIP_ROUTES remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. CORE and all subsystem source branches remain owner-only.
+- Private Drive v11/newer corrections remain inaccessible; no older registry substitute. Master Python suite/verifier NOT RUN. Cleanup #266 remains OPEN / 0-of-7; P0 #177 remains OPEN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC13 — current live state (2026-11-29T13:28:46Z)
 
 - [UTC13 exact-head, Hardware and COE provenance report](PHX_MASTER_UTC13_20261129_LIVE_HEAD_HW381_COE26_PROVENANCE_REVALIDATION.md).
