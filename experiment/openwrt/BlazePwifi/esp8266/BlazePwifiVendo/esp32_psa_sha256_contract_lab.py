@@ -56,7 +56,7 @@ def assert_source_contract(source):
     require("h.POST(body)" in post_fn, "post must transmit the checked body")
     require(post_fn.index('if(body.isEmpty()) return "";') < post_fn.index("h.begin"),
             "digest failure guard must precede HTTP client setup")
-    return hex_fn
+    return hex_fn, signed_fn, post_fn
 
 
 def expect_rejected(source, label):
@@ -67,11 +67,15 @@ def expect_rejected(source, label):
     raise AssertionError(f"failure injection was not rejected: {label}")
 
 
-def build_and_run(hex_fn):
+def build_and_run(hex_fn, signed_fn, post_fn):
     abc_bytes = bytes.fromhex(ABC_HEX)
     empty_bytes = bytes.fromhex(EMPTY_HEX)
+    request_base = "key|coin|device|nonce|2|target|key"
+    request_hex = hashlib.sha256(request_base.encode("utf-8")).hexdigest()
+    request_bytes = bytes.fromhex(request_hex)
     abc_initializer = ", ".join(f"0x{value:02x}" for value in abc_bytes)
     empty_initializer = ", ".join(f"0x{value:02x}" for value in empty_bytes)
+    request_initializer = ", ".join(f"0x{value:02x}" for value in request_bytes)
     harness = r'''
 #include <cstddef>
 #include <cstdint>
@@ -82,14 +86,29 @@ def build_and_run(hex_fn):
 
 class String {
 public:
-    String(const char *value) : value_(value ? value : "") {}
+    String(const char *value = "") : value_(value ? value : "") {}
+    String(const std::string &value) : value_(value) {}
     const char *c_str() const { return value_.c_str(); }
     size_t length() const { return value_.size(); }
     bool isEmpty() const { return value_.empty(); }
     const std::string &value() const { return value_; }
+    friend String operator+(const String &a, const String &b) {
+        return String(a.value_ + b.value_);
+    }
+    friend String operator+(const String &a, const char *b) {
+        return String(a.value_ + (b ? b : ""));
+    }
+    friend String operator+(const char *a, const String &b) {
+        return String((a ? a : "") + b.value_);
+    }
 private:
     std::string value_;
 };
+
+struct Config { String key, id, server; };
+Config cfg;
+String freshNonce() { return String("freshnonce"); }
+String esc(const String &value) { return value; }
 
 using psa_status_t = int;
 using psa_algorithm_t = int;
@@ -101,6 +120,8 @@ static size_t reported_length = 32;
 static int hash_calls = 0;
 static const uint8_t kAbcDigest[32] = { __ABC_BYTES__ };
 static const uint8_t kEmptyDigest[32] = { __EMPTY_BYTES__ };
+static const uint8_t kRequestDigest[32] = { __REQUEST_BYTES__ };
+static const char kRequestInput[] = "__REQUEST_INPUT__";
 
 psa_status_t psa_crypto_init() { return init_status; }
 
@@ -117,6 +138,9 @@ psa_status_t psa_hash_compute(psa_algorithm_t algorithm,
         std::memcpy(hash, kAbcDigest, 32);
     } else if (input_length == 0) {
         std::memcpy(hash, kEmptyDigest, 32);
+    } else if (input_length == sizeof(kRequestInput) - 1 &&
+               std::memcmp(input, kRequestInput, input_length) == 0) {
+        std::memcpy(hash, kRequestDigest, 32);
     } else {
         return -3;
     }
@@ -126,33 +150,118 @@ psa_status_t psa_hash_compute(psa_algorithm_t algorithm,
 
 __HEX_DIGEST__
 
+__SIGNED_BODY__
+
+static int wifi_status = 3;
+static int begin_calls = 0;
+static int post_calls = 0;
+static int end_calls = 0;
+static String last_url;
+static String last_body;
+
+class WiFiClass {
+public:
+    int status() const { return wifi_status; }
+};
+WiFiClass WiFi;
+static constexpr int WL_CONNECTED = 3;
+
+class WiFiClient {};
+
+class HTTPClient {
+public:
+    bool begin(WiFiClient &, const String &url) {
+        ++begin_calls;
+        last_url = url;
+        return true;
+    }
+    void setTimeout(int) {}
+    void addHeader(const char *, const char *) {}
+    int POST(const String &body) {
+        ++post_calls;
+        last_body = body;
+        return 200;
+    }
+    String getString() { return String("ok"); }
+    void end() { ++end_calls; }
+};
+
+__POST__
+
+static void reset_http() {
+    begin_calls = post_calls = end_calls = 0;
+    last_url = String("");
+    last_body = String("");
+}
+
 int main() {
+    cfg.key = String("key");
+    cfg.id = String("device");
+    cfg.server = String("controller");
+
     if (hexDigest(String("abc")).value() != "__ABC_HEX__") return 10;
     if (hexDigest(String("")).value() != "__EMPTY_HEX__") return 11;
 
     init_status = 1;
     hash_calls = 0;
     if (!hexDigest(String("abc")).isEmpty() || hash_calls != 0) return 12;
+    reset_http();
+    if (!signedBody(String("coin"), String("2"), String("target"),
+                    String("nonce")).isEmpty()) return 13;
+    if (!post(String("coin"), String("2"), String("target"),
+              String("nonce")).isEmpty() ||
+        begin_calls != 0 || post_calls != 0 || end_calls != 0) return 14;
 
     init_status = PSA_SUCCESS;
     hash_status = 1;
-    if (!hexDigest(String("abc")).isEmpty()) return 13;
+    if (!signedBody(String("coin"), String("2"), String("target"),
+                    String("nonce")).isEmpty()) return 15;
+    reset_http();
+    if (!post(String("coin"), String("2"), String("target"),
+              String("nonce")).isEmpty() ||
+        begin_calls != 0 || post_calls != 0 || end_calls != 0) return 16;
 
     hash_status = PSA_SUCCESS;
     reported_length = 31;
-    if (!hexDigest(String("abc")).isEmpty()) return 14;
+    if (!signedBody(String("coin"), String("2"), String("target"),
+                    String("nonce")).isEmpty()) return 17;
+    reset_http();
+    if (!post(String("coin"), String("2"), String("target"),
+              String("nonce")).isEmpty() ||
+        begin_calls != 0 || post_calls != 0 || end_calls != 0) return 18;
 
-    std::cout << "PSA_SHA256_VECTOR_FORMAT_PASS abc+empty\n";
-    std::cout << "PSA_SHA256_FAILURE_INJECTION_PASS init+hash+short-output\n";
+    reported_length = 32;
+    const std::string expected =
+        "action=coin&id=device&nonce=nonce&pulses=2&target=target&sig=__REQUEST_HEX__";
+    const String body = signedBody(String("coin"), String("2"), String("target"),
+                                   String("nonce"));
+    if (body.value() != expected) return 19;
+
+    reset_http();
+    const String response = post(String("coin"), String("2"), String("target"),
+                                 String("nonce"));
+    if (response.value() != "ok" ||
+        begin_calls != 1 || post_calls != 1 || end_calls != 1) return 20;
+    if (last_url.value() != "http://controller:4455/cgi-bin/vendo" ||
+        last_body.value() != expected) return 21;
+
+    std::cout << "PSA_SHA256_VECTOR_FORMAT_PASS abc+empty+signed-body\n";
+    std::cout << "PSA_SHA256_FAILURE_INJECTION_PASS init+hash+short-output+no-http-on-failure\n";
+    std::cout << "PSA_SHA256_SIGNED_BODY_POST_RUNTIME_PASS\n";
     return 0;
 }
 '''
     harness = (harness
                .replace("__ABC_BYTES__", abc_initializer)
                .replace("__EMPTY_BYTES__", empty_initializer)
+               .replace("__REQUEST_BYTES__", request_initializer)
+               .replace("__REQUEST_INPUT__", request_base)
                .replace("__HEX_DIGEST__", hex_fn)
+               .replace("__SIGNED_BODY__", signed_fn)
+               .replace("__POST__", post_fn)
                .replace("__ABC_HEX__", ABC_HEX)
-               .replace("__EMPTY_HEX__", EMPTY_HEX))
+               .replace("__EMPTY_HEX__", EMPTY_HEX)
+               .replace("__REQUEST_HEX__", request_hex))
     with tempfile.TemporaryDirectory(prefix="phx-esp32-psa-sha256-") as temp:
         source_path = Path(temp) / "psa_sha256_contract.cpp"
         binary_path = Path(temp) / "psa_sha256_contract"
@@ -163,17 +272,16 @@ int main() {
             text=True, capture_output=True,
         )
         require(compiled.returncode == 0,
-                f"PSA SHA-256 host harness compile failed:\n{compiled.stdout}\n{compiled.stderr}")
+                f"PSA SHA-256 integration harness compile failed:\n{compiled.stdout}\n{compiled.stderr}")
         executed = subprocess.run([str(binary_path)], text=True, capture_output=True)
         require(executed.returncode == 0,
-                f"PSA SHA-256 host harness failed ({executed.returncode}):\n"
+                f"PSA SHA-256 integration harness failed ({executed.returncode}):\n"
                 f"{executed.stdout}{executed.stderr}")
         print(executed.stdout, end="")
 
-
 def main():
     source = ESP32_SKETCH.read_text(encoding="utf-8")
-    hex_fn = assert_source_contract(source)
+    hex_fn, signed_fn, post_fn = assert_source_contract(source)
     require(ABC_HEX == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
             "Python SHA-256 abc reference vector changed")
     require(EMPTY_HEX == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -196,7 +304,7 @@ def main():
         expect_rejected(source.replace(original, replacement, 1), label)
         print(f"PSA_SHA256_MUTATION_REJECTED {label}")
 
-    build_and_run(hex_fn)
+    build_and_run(hex_fn, signed_fn, post_fn)
     print("ESP32_PSA_SHA256_SOURCE_CONTRACT_PASS")
 
 
