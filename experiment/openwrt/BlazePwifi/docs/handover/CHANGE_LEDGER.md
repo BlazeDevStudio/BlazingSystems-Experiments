@@ -3715,3 +3715,16 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - This is a terminal QA parity failure, not a target build failure. No production sketch or host-test implementation changed. Hardware did not add a decoy config_revision field or alter the shared API.
 - Classification: host-lab source contract CI VERIFIED; poll timing SIMULATED; physical coin/relay/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 - Next: PHX-QA owns semantic parity; PHX-CORE owns authenticated register/poll/receipt/disposition; PHX-MASTER owns stack selection and pins. Hardware remains deny-only.
+
+## 2026-11-29 — PHX-HARDWARE UTC00 — PR #381 exact-head evidence and Master-lineage reconciliation
+
+- Revalidated `BlazeDevStudio/BlazingSystems-Experiments` owner `BlazeDevStudio`; main HEAD `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; Master PR #288 head `ea2e9b2038d16626470afd60037810336bf38889`.
+- PR #381 remains OPEN/DRAFT/UNMERGED on `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`, child of #354@`fc842342596786e072630179acfbbc4feeb2ba02`; pre-sync docs HEAD `913316bdc1aaeb76b670f0ad613340dd870e1026`; source/test SHA `8ed7b58e90393416190960ba5966f9ce47d0c508` unchanged.
+- Master decision: #381 cleanup-only; #380 separate combined DRAFT; #340 unselected due legacy `PendingRecord` lineage rather than active-v0.6 `BpPendingSequence`. No cross-stack port or shared API change.
+- Exact pre-sync-head Poll #46203760378 job 141161592380 PASS: 8/8 board/polarity scenarios, 14/14 injected regressions rejected; simulated only.
+- Exact pre-sync-head Mbed #46203760401 PASS 3/3: source contract 141161592822; ESP32 3.3.13 141161592800 (clean A/B SHA256 `32497461ae70ec0f79036fae03f93bed13ad77d88ee9484713092cb5434ae84a`); ESP32 4.0.0 141161592618 (clean A/B SHA256 `7cefff2c2f82c311337d97387bc58f7bd0614d0267884eb09921013e7cd7905c`).
+- Exact pre-sync-head Full #46203760418 terminal FAIL: CI-0701 job 141161592644 PASS; QA-owned controller validation job 141161642298 FAIL at `config_revision` parity; 14/14 target/platform jobs PASS; downstream update/simulation/signing/publication skipped.
+- Hardware updated only its own handover records. No source/test, production sketch, shared API, QA, finance, COE, signer, witness, or release files changed.
+- Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak remain NOT TESTED; protected signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT ACCEPTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- Next: Master refreshes its own #381 docs-head pin after this sync; CORE publishes authenticated register/poll/receipt/disposition contract; QA resolves source-linked deny-only parity; Hardware keeps coin admission denied.
+

@@ -54,3 +54,31 @@ No firmware/test implementation changed after source/test SHA 8ed7b. The Full fa
 - Full [#46203451388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203451388): CI-0701 `141160640381` PASS; validation `141160692656` FAIL at QA-owned `tests/controllers.sh:21` literal `config_revision`; all 14/14 target/platform jobs PASS; downstream update/simulation/signing/publication skipped.
 
 The Full result is terminal failure due to the QA-owned contract assertion, not a firmware build failure. No source/test implementation changed after 8ed7b. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+
+## PHX-HARDWARE UTC00 — Master-directed PR #381 handover freshness reconciliation (2026-11-29T00:42:10Z)
+
+**Role:** PHX-HARDWARE · **Repository:** `BlazeDevStudio/BlazingSystems-Experiments` · **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381)  
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent:** #354@`fc842342596786e072630179acfbbc4feeb2ba02`  
+**Pre-sync docs HEAD:** `913316bdc1aaeb76b670f0ad613340dd870e1026` · **Source/test SHA:** `8ed7b58e90393416190960ba5966f9ce47d0c508`  
+**Scope:** Hardware-owned handover/evidence records only. No firmware, host-test, controller API, QA, finance, COE, or release source changed.
+
+### Master decision revalidated
+
+Master PR [#288](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/288) is OPEN / DRAFT / UNMERGED at `ea2e9b2038d16626470afd60037810336bf38889`. Its current role assignment and integration matrix specify:
+
+- #381 is a cleanup-only child of active-v0.6 deny-only PR #354.
+- #380 remains a separate combined DRAFT candidate; #381 does not replace it.
+- #340 remains an unselected reference because it is based on #283 and uses legacy `PendingRecord`, not active-v0.6 `BpPendingSequence`.
+- Do not port #340 or alter the active-v0.6 shared contract until CORE/QA review.
+
+### Exact-head CI at pre-sync docs HEAD `913316bdc1aaeb76b670f0ad613340dd870e1026`
+
+- Poll Intake Deny [run #46203760378](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203760378), job `141161592380`: **PASS**. ESP8266/ESP32; 8/8 independent board/polarity scenarios; 14/14 injected regressions rejected; `POLL_INTAKE_GUARD_SIMULATED_ONLY=1`. Physical GPIO/relay behavior NOT TESTED.
+- Mbed TLS [run #46203760401](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203760401): **3/3 PASS** — source contract `141161592822`, ESP32 core 3.3.13 `141161592800`, core 4.0.0 `141161592618`. Clean A/B binary hashes matched within each core: 3.3.13 `32497461ae70ec0f79036fae03f93bed13ad77d88ee9484713092cb5434ae84a`; 4.0.0 `7cefff2c2f82c311337d97387bc58f7bd0614d0267884eb09921013e7cd7905c`.
+- Full BlazePwifi [run #46203760418](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46203760418): **terminal FAIL**. CI-0701 `141161592644` PASS; QA-owned controller validation `141161642298` FAIL at the inherited `config_revision` parity assertion. All 14/14 target/platform jobs completed successfully. Update bundle, simulations, signing and publication were skipped. This is not a Full PASS.
+
+### Current acceptance boundary
+
+Source/test SHA `8ed7b58e90393416190960ba5966f9ce47d0c508` is unchanged. This handover sync records evidence only. #354 remains deny-only; #177 poll-before-first-sample P0 is unresolved. Physical coin/relay/electrical acceptance, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.

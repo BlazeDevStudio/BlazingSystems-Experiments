@@ -1,3 +1,13 @@
+# CURRENT STATE — PHX-HARDWARE UTC00 — PR #381 evidence synchronized
+
+- PR #381 OPEN / DRAFT / UNMERGED; cleanup-only child of #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- Pre-sync docs HEAD `913316bdc1aaeb76b670f0ad613340dd870e1026`; source/test SHA `8ed7b58e90393416190960ba5966f9ce47d0c508` unchanged.
+- Master #288@`ea2e9b2038d16626470afd60037810336bf38889`: #381 cleanup-only; #380 separate combined DRAFT; #340 unselected legacy-lineage reference.
+- Poll #46203760378 PASS; Mbed #46203760401 3/3 PASS; Full #46203760418 terminal FAIL at QA-owned controller parity after 14/14 target/platform jobs passed. See exact run links in PROJECT_HANDOVER and the narrow #381 handover.
+- No firmware/API/QA/finance/COE changes. P0 #177 remains open; physical acceptance NOT TESTED; production NO-GO.
+
+---
+
 # CURRENT STATE — PHX-HARDWARE UTC22 — poll mutation exact-exit guard CI VERIFIED; Full terminal parity failure
 
 

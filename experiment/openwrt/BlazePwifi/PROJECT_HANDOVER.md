@@ -1,3 +1,14 @@
+## CURRENT STATUS — PHX-HARDWARE UTC00 — PR #381 handover evidence reconciled; Full remains QA-blocked
+
+**Role:** PHX-HARDWARE · **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent:** #354@`fc842342596786e072630179acfbbc4feeb2ba02`  
+**Pre-sync docs HEAD:** `913316bdc1aaeb76b670f0ad613340dd870e1026` · **Source/test SHA:** `8ed7b58e90393416190960ba5966f9ce47d0c508`  
+**Master:** PR #288@`ea2e9b2038d16626470afd60037810336bf38889` classifies #381 as cleanup-only; #380 remains a separate combined DRAFT; #340 is unselected legacy-lineage reference.  
+**Exact CI at pre-sync docs HEAD:** Poll #46203760378 PASS (8/8 board/polarity scenarios; 14/14 mutations rejected; simulated only); Mbed #46203760401 3/3 PASS (ESP32 core 3.3.13 and 4.0.0 clean A/B builds); Full #46203760418 terminal FAIL at QA-owned controller parity after 14/14 target/platform jobs passed.  
+**No source/test change in this reconciliation.** Active v0.6 remains deny-only. #177 P0 poll-before-first-sample remains unresolved. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+---
+
 ## CURRENT STATUS — PHX-HARDWARE UTC22 — host-lab mutation contract CI VERIFIED; Full terminal FAIL at QA parity
 
 **Role:** PHX-HARDWARE · **Issue:** [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) · **Cleanup child:** [PR #381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381)  
