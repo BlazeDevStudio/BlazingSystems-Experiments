@@ -1,3 +1,14 @@
+## PHX-MASTER UTC16 — exact-head and migration provenance audit (2026-11-29T16:03:05Z)
+
+Master-only coordination update. Report: [UTC16 exact-head and COE provenance revalidation](PHX_MASTER_UTC16_20261129_HW382_8A741F61_COE26_EXACT_TREE_REVALIDATION.md).
+
+- Live refs: Experiments main `6be5d19b`, named development `blazepwifi-v0.5.3-development@aad3aade`, active v0.6 `2fbd2475`, Master `30259da1`; COE main `a6513ab4`, PR #26 `b382d233`.
+- PR #288 remains OPEN/DRAFT/UNMERGED, 302 changed paths all coordination-only, base pointer `f4e8a891` differs from live main; no rebase/retarget.
+- HARDWARE #382 current docs head `8a741f61`, source/test `f3701316`: Poll/Native PASS; Full #46281623760 fails controller parity because candidate sketches have zero `config_revision` while active base has one per board. Keep deny-only; do not add a decoy field. #381 remains separate with PAY-0745 and controller parity failures.
+- COE #26 exact trees 2,391/286; 61/61 runtime identities match; actual 46/15 vs stale 47/14 summary; 4/4 original and 15/15 derived test identities match intake, but migration map has 14 derived rows, missing voucher, two stale hashes and wrong destination branch pin. Four legal artifacts exact. Hardware firmware blobs differ and are outside the PisoWiFi intake. FROZEN / NO STAGING.
+- Cleanup #266 0/7; P0 #177 OPEN; private Drive v11/newer corrections NOT ACCESSIBLE; Master suite/verifier NOT RUN. No subsystem source or COE destination edits. PRODUCTION NO-GO.
+---
+
 ## PHX-MASTER UTC15 — exact-head and provenance audit (2026-11-29T15:50:59Z)
 
 Master-only coordination update. New report: [UTC15 exact-head, deny-macro regression and COE provenance revalidation](PHX_MASTER_UTC15_20261129_HW382_F37013165_COE26_PROVENANCE_ROLE_CI_AUDIT.md).

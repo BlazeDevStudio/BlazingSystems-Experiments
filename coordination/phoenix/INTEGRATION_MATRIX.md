@@ -1,3 +1,18 @@
+## PHX-MASTER UTC16 — exact-head integration matrix (2026-11-29T16:03:05Z)
+
+| Boundary | Exact current refs | Verified result | Gate |
+|---|---|---|---|
+| Experiments #382 | PR/docs `8a741f6125ce001410d187b3fa3e345d4f8e89cb`; source/test `f37013165b7b589aed0028705379d116810fc420`; base active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859` | Poll #46281623793 PASS; Native #46281623734 PASS; Full #46281623760 fails only at Controller protocol parity after HND-0700/CI-0701 and 13/13 target/platform + Android PASS. | DENY-ONLY; no positive admission or physical acceptance. |
+| Experiments #381 | docs `8ad96e67463efd8ece37899810e822dafb7d052f`; source/test `9d0f8a91e01d097fe707c3e7c00deb129584abeb`; parent #354 | Poll/Mbed PASS; Native PAY-0745 FAIL; Full controller parity FAIL. | Separate cleanup-only lineage; no result transfer from #382. |
+| COE #26 | PR head `b382d233ff06c8791b1028bed3c617cc7b670d12`; source pin `6d4c9b487af4d768c4d7627654d119417fcc6e00`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243` | Source/destination trees 2,391/286 entries, non-truncated; 61/61 runtime manifest blob+mode identities exact; actual 46 identical / 15 derived vs intake summary 47/14; original tests 4/4 exact; derived tests 15/15 exact to intake. | FROZEN / NO STAGING. |
+| COE Hardware firmware | Source ESP32 `29f1125d` / destination `3cc7ec54`; source ESP8266 `12c4bb82` / destination `c8be98f7` | Both firmware pairs differ; destination test expects response_sig and register/poll signatures; source snapshot does not contain those markers and uses bool pending disposition. | Separate Hardware provenance/test map required; not covered by PisoWiFi intake. |
+| Ownership | `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` | 11 routes; DRAFT_REVIEW_ONLY; PHX-MASTER target null. | Unchanged; no source ownership transfer. |
+
+COE intake details: schema 8, blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`; migration map blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9`. The map has 14 derived-test rows for 15 manifest entries, omits `tests/voucher_txn_journal.sh`, and carries stale `run_focus.sh` (`fa1f4f2c` vs actual `2b7b861e`) and `member_txn_journal.sh` (`01dc9c65` vs actual `d04df3c6`) hashes. All 15 derived test destination blobs/modes match the intake. Four scoped legal artifacts (PisoWiFi LICENSE, QR LICENSE, TailAdmin LICENSE and TailAdmin NOTICE.md) are byte-identical. The destination branch pin remains `feature/pisowifi-cleanup-stabilization` in the intake while live PR #26 uses `integration/ecosystem-nonproprietary-candidate-20261111`. All five PR #26 candidate workflows remain CANCELLED.
+
+No destination copy, move, overwrite, cherry-pick, staging or write occurred. No candidate workflow was started.
+---
+
 ## PHX-MASTER UTC15 in-hour correction — #382 handover and controller parity (2026-11-29T15:58:39Z)
 
 | Boundary | Current exact refs | Current result |

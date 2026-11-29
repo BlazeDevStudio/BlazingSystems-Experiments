@@ -1,3 +1,14 @@
+## PHX-MASTER UTC16 routing addendum (2026-11-29T16:03:05Z)
+
+PHX-MASTER continues to own only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.
+
+HARDWARE #382 remains on the PHX-HARDWARE source route: PR/docs head `8a741f6125ce001410d187b3fa3e345d4f8e89cb`, source/test `f37013165b7b589aed0028705379d116810fc420`, direct child of active v0.6@2fbd2475. Master records exact-head Poll/Native PASS and Full controller-parity FAIL; Hardware owns PR description, #177 pointer and canonical handover correction. No Hardware-owned file was changed.
+
+COE #26 remains FROZEN / NO STAGING. The Pisowifi intake pins source Experiments@6d4c9b48 and destination branch `feature/pisowifi-cleanup-stabilization`, while the live PR uses `integration/ecosystem-nonproprietary-candidate-20261111`. Its 61 runtime identities and 4+15 test identities match the intake; the summary/map defects and separate Hardware firmware provenance gap remain. No destination target or copy permission is granted.
+
+The private canonical Drive registry v11 and newer corrections remain NOT ACCESSIBLE through the current tool surface. No older snapshot was substituted and no private registry data was published. CORE remains owner-reserved; no parallel CORE work was started.
+---
+
 ## PHX-MASTER UTC15 routing addendum (2026-11-29T15:50:59Z)
 
 HARDWARE #382 remains on its existing PHX-HARDWARE source route and advanced to source/test HEAD f37013165, direct child of active v0.6@2fbd2475. The new change is a source-extracted Poll harness preprocessor-integrity test; no Master route, target path or ownership changes. Poll/Native exact-head runs pass; Full is blocked by HND-0700 because Hardware handovers lag the source/workflow change. The PR body and CURRENT_STATE/PROJECT_HANDOVER still pin prior refs. HARDWARE owns their refresh and rerun.

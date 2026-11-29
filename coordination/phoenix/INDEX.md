@@ -1,3 +1,12 @@
+## PHX-MASTER UTC16 — current live-head checkpoint (2026-11-29T16:03:05Z)
+
+- Current Master branch/PR #288 head: `30259da13b2249fe336defd7a88477bcb9792000`; PR remains OPEN / DRAFT / UNMERGED. Current PR diff has 302 paths, all under `coordination/phoenix/`. Base pointer `f4e8a891` differs from live main `6be5d19b`; compare is 798 commits ahead / 1 behind. No rebase, retarget or merge.
+- HARDWARE #382 current docs/PR head is `8a741f61`, source/test `f3701316`; exact-head Poll and Native pass, Full fails controller parity. PR body and issue #177 still carry older docs-head pointers; Hardware owns that refresh.
+- COE #26 remains FROZEN / NO STAGING: 61 runtime identities exact, actual 46/15 vs stale 47/14 summary; 4 original +15 derived test identities exact, but migration map has 14 derived rows, missing voucher, two stale hashes, and a wrong destination branch pin. Four in-scope legal artifacts exact; separate Hardware firmware blobs differ and lack an intake provenance map.
+- Cleanup #266 OPEN / 0-of-7; P0 #177 OPEN. Private Drive registry v11/newer corrections NOT ACCESSIBLE; no Drive connector surfaced. Master suite/verifier NOT RUN. PRODUCTION NO-GO.
+- [Read the UTC16 exact-head and COE provenance report](PHX_MASTER_UTC16_20261129_HW382_8A741F61_COE26_EXACT_TREE_REVALIDATION.md).
+---
+
 ## PHX-MASTER UTC15 — current in-hour correction (2026-11-29T15:58:39Z)
 
 - HARDWARE #382 current docs/PR head is b775705a; source/test remains f37013165. Poll #46281084433 and Native #46281084509 PASS. Full #46281084416 passes CI-0701/HND-0700 but fails Controller protocol parity at job 141403302432; Android was still running at last read.
