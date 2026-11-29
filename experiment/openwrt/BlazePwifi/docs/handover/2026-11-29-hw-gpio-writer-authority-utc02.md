@@ -1,0 +1,43 @@
+# PHX-HARDWARE UTC02 — GPIO writer authority regression guard
+
+**Repository:** \`BlazeDevStudio/BlazingSystems-Experiments\`  
+**Role:** PHX-HARDWARE  
+**PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) — OPEN / DRAFT / UNMERGED  
+**Branch:** \`phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22\`  
+**Source/test commit:** \`fbca257171c731c3774965f359e9f270e8c08be8\`  
+**Parent:** #354 at \`fc842342596786e072630179acfbbc4feeb2ba02\`
+
+## Change
+
+Added a standalone GPIO writer-authority source contract and mutation runner. The contract requires the sole \`digitalWrite()\` call to live inside \`writeLogical()\`, rejects alternate Arduino/ESP-IDF output APIs and direct ESP8266/ESP32 GPIO register assignments, limits \`configureRuntimePins()\` to six logical-OFF writes, and pins the four output-gated calls in \`applyOutputs()\`.
+
+Files:
+- \`experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab_contract.py\`
+- \`experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab.py\`
+- \`.github/workflows/phx-hw-active-v06-poll-intake-deny.yml\` — path filters and exact-source test step.
+
+No production sketch, shared API, controller contract, pending journal, coin admission, or relay polarity changed.
+
+## Exact CI
+
+[Workflow #46217425586](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217425586)  
+Job \`141204573669\`: **SUCCESS**, exact checkout \`fbca257171c731c3774965f359e9f270e8c08be8\`.
+
+- Nine workflow steps PASS.
+- 54/54 GPIO writer mutations rejected (27 per board).
+- Direct \`digitalWrite\`, 11 alternative APIs, 12 direct-register forms, direct logical writes, startup active writes and ungated outputs rejected.
+- Comment/string decoys ignored for both boards.
+- Existing poll, pending-evidence, request-auth and output-enable tests passed in the same focused job.
+
+## Limits
+
+This is static source-contract CI. Poll/pulse and polarity harnesses are simulated. Physical GPIO voltage, relay contact transient, real coin acceptor, electrical recovery, LittleFS power loss, 150 power cuts and 30-device/24-hour soak remain **NOT TESTED**. HARDWARE ACCEPTED = NO. PRODUCTION READY = NO-GO.
+
+## Cross-role blockers
+
+- PHX-MASTER: refresh role/integration matrix and select canonical #354/#355/#381/#380 ancestry.
+- PHX-QA: reconcile deny-only controller/native assertions without adding decoy fields or unsafe pending-clear expectations.
+- PHX-CORE: publish authenticated register/poll and receipt/disposition contract before positive response consumption or journal clearing.
+- PHX-RELEASE: no signing/publication/production gate until independent acceptance.
+
+No merge, force-push, flash, reset, live-money operation, migration, signing, release tag or deployment occurred.

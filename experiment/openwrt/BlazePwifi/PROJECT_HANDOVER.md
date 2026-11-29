@@ -1212,3 +1212,46 @@ Exact-head Poll run [#46213031556](https://github.com/BlazeDevStudio/BlazingSyst
 - **Intermediate failures retained honestly:** Poll #46212897909 and #46213031556 failed on earlier intermediate commits due to test-authoring issues (over-escaped mutation pattern / diagnostic-order mismatch). They were corrected by `6adbbf4`; final exact-head Poll #46213124425 passes. A duplicate Full run #46213124451 on the same SHA was still in progress at last read and is not used as terminal evidence.
 - **Not run:** Native Synthetic Journal workflow did not trigger for this path set. No manual dispatch action was available through the connected GitHub tools.
 - **Scope:** only Hardware-owned host-lab contract/cases and handovers changed. No production `.ino`, CORE API, QA test, financial, signer, witness, migration, COE or release source changed. Physical acceptance remains NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## PHX-HARDWARE UTC02 — GPIO writer authority regression guard (2026-11-29)
+
+**PR #381:** OPEN / DRAFT / UNMERGED  
+**Branch:** \`phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22\`  
+**Source/test commit:** \`fbca257171c731c3774965f359e9f270e8c08be8\`  
+**Parent #354:** \`fc842342596786e072630179acfbbc4feeb2ba02\`
+
+### Hardware-owned change
+
+Added a separate source-contract module and mutation runner:
+
+- \`esp8266/BlazePwifiVendo/gpio_write_authority_lab_contract.py\`
+- \`esp8266/BlazePwifiVendo/gpio_write_authority_lab.py\`
+
+The guard pins one implementation of \`writeLogical()\`, requires the sole \`digitalWrite()\` call to remain inside it, rejects alternate Arduino/ESP-IDF GPIO writers and direct ESP8266/ESP32 output-register writes, requires startup configuration to use six logical-OFF writes, and keeps the exact four \`applyOutputs()\` gated calls.
+
+The new lab is separate from the poll contract/harness/cases modules. It does not change production firmware, GPIO polarity, shared APIs, controller response semantics, or pending-journal behavior.
+
+### Exact-head evidence
+
+- Commit: \`fbca257171c731c3774965f359e9f270e8c08be8\`
+- Focused workflow: [#46217425586](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217425586)
+- Exact job: \`141204573669\` — **SUCCESS**
+- All nine workflow steps completed.
+- \`GPIO_WRITE_AUTHORITY_MUTATIONS_REJECTED=54\` (27 per board).
+- Direct writer, alternate API, direct-register, startup-on and ungated-output mutations were rejected.
+- Comment/string decoys were ignored on both boards.
+
+The run is static source-contract CI, not electrical or runtime hardware acceptance. Existing poll simulation and output-enable polarity tests also passed in the same focused job. The prior exact-docs-head Mbed matrix at \`25aca8f1\` was 3/3 PASS; no firmware or target header changed in this test-only commit. The prior Full run at \`25aca8f1\` failed QA-owned controller parity (\`config_revision\`) after target builds; no new Full PASS is claimed here.
+
+### Evidence classification and limits
+
+- GPIO writer source contract: **CI VERIFIED**
+- Poll/pulse and relay polarity harnesses: **SIMULATED**
+- Physical GPIO voltage/contact transient, coin acceptor, electrical recovery, LittleFS power-loss and power-cut acceptance: **NOT TESTED**
+- HARDWARE ACCEPTED: **NO**
+- PRODUCTION READY: **NO-GO**
+
+### Coordination
+
+PHX-MASTER owns the canonical stack/matrix and must refresh its #381 pin after this commit. PHX-QA owns the controller/native assertion reconciliation. PHX-CORE owns the authenticated register/poll and receipt/disposition contract. Hardware keeps all admission deny-only.

@@ -3763,3 +3763,11 @@ Source/test SHA `6adbbf4fca7a700e5838428bcbf53389fab6377c`:
 - Earlier Poll attempts #46212897909 and #46213031556 failed on intermediate test-authoring defects and were corrected in final source/test SHA `6adbbf4`.
 
 No production sketches, CORE contract, QA tests, financial/COE/signer/witness/migration/release source changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## 2026-11-29 UTC02 — PHX-HARDWARE GPIO writer authority guard
+
+- PR #381 source/test commit `fbca257171c731c3774965f359e9f270e8c08be8` adds a separate GPIO writer contract and mutation runner; production sketches and shared APIs are unchanged.
+- Exact focused workflow #46217425586 / job 141204573669 SUCCESS; 54/54 injected writer-bypass mutations rejected across ESP8266 and ESP32; comment/string decoys ignored.
+- Existing poll and output-enable host checks passed in the same run. This is CI VERIFIED / SIMULATED source evidence only; physical GPIO, relay, coin, power-cut and electrical acceptance remain NOT TESTED.
+- PR #381 remains OPEN / DRAFT / UNMERGED. QA controller parity remains failed at the previous exact head; CORE response/receipt contract and Master stack selection remain blockers. No merge, flash, reset, live money, migration, signer, release tag or deployment.
