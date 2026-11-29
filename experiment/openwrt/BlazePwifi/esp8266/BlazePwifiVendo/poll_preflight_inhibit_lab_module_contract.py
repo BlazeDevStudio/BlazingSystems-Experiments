@@ -48,6 +48,7 @@ expected = {
     "poll_preflight_inhibit_lab_contract.py": {
         "_poll_call_matches", "_coin_post_matches", "_assert_unconditional_guard",
         "_assert_no_control_transfer", "poll_guard_locations",
+        "startup_guard_location",
     },
     "poll_preflight_inhibit_lab_cpp.py": {
         "make_harness", "make_blocking_poll_harness",
@@ -109,7 +110,10 @@ if {"subprocess", "tempfile"} & cases_imports:
 if not {"poll_preflight_inhibit_lab_contract", "poll_preflight_inhibit_lab_harness"} <= cases_imports:
     raise SystemExit("case orchestration must depend on contract and compatibility façade")
 case_contract_imports = imported_names(cases, "poll_preflight_inhibit_lab_contract")
-if not {"_coin_post_matches", "_poll_call_matches", "poll_guard_locations"} <= case_contract_imports:
+if not {
+    "_coin_post_matches", "_poll_call_matches", "poll_guard_locations",
+    "startup_guard_location",
+} <= case_contract_imports:
     raise SystemExit("case orchestration must import every required poll-contract helper")
 case_harness_imports = imported_names(cases, "poll_preflight_inhibit_lab_harness")
 if not {"compile_and_run", "compile_blocking_poll_and_run"} <= case_harness_imports:

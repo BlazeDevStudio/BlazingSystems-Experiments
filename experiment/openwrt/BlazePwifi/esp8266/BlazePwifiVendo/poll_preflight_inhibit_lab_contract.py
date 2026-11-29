@@ -171,3 +171,39 @@ def poll_guard_locations(source: str):
             "coin input sampling moved before/inside the blocking poll sequence"
         )
     return loop, poll_block, first_pre_guard, poll_matches[0].start(), last_post_guard
+
+
+
+def startup_guard_location(source: str):
+    """Require the deny-only startup guard before portal and network setup."""
+    setup = extract_function(source, "void setup()")
+    masked_setup = mask_non_code(setup)
+
+    configure_at = masked_setup.find("configureRuntimePins(")
+    deny_at = masked_setup.find("denyRemoteControl();")
+    portal_at = masked_setup.find("setupPortal(")
+    connect_at = masked_setup.find("connectSta(")
+    if min(configure_at, deny_at, portal_at, connect_at) < 0:
+        raise AssertionError(
+            "startup: missing pin configuration, deny, portal or network call"
+        )
+
+    configure_semicolon = masked_setup.find(";", configure_at)
+    if (
+        configure_semicolon < 0
+        or masked_setup[configure_semicolon + 1:deny_at].strip()
+    ):
+        raise AssertionError(
+            "startup: executable statement found between pin configuration and deny"
+        )
+
+    deny_end = _assert_unconditional_guard(masked_setup, deny_at, "startup")
+    if not (configure_at < deny_at < portal_at < connect_at):
+        raise AssertionError(
+            "startup: deny must follow pin configuration and precede portal/network setup"
+        )
+    _assert_no_control_transfer(masked_setup, deny_end, portal_at, "startup")
+    if masked_setup[deny_end:portal_at].strip():
+        raise AssertionError(
+            "startup: executable statement found between deny and portal setup"
+        )

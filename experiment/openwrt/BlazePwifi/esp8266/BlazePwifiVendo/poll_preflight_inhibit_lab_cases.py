@@ -3,7 +3,12 @@ from pathlib import Path
 import re
 
 from firmware_source_extract import extract_function, has_empty_string_assignment, mask_non_code
-from poll_preflight_inhibit_lab_contract import _coin_post_matches, _poll_call_matches, poll_guard_locations
+from poll_preflight_inhibit_lab_contract import (
+    _coin_post_matches,
+    _poll_call_matches,
+    poll_guard_locations,
+    startup_guard_location,
+)
 from poll_preflight_inhibit_lab_harness import compile_and_run, compile_blocking_poll_and_run
 
 
@@ -53,6 +58,62 @@ def verify_board(name: str, path: Path):
     loop, poll_block, pre_guard, poll_at, post_guard = poll_guard_locations(source)
     if not (pre_guard < poll_at < post_guard):
         raise AssertionError(f"{name}: invalid poll guard order")
+
+    startup_guard_location(source)
+    print(f"STARTUP_DENY_ORDER_PASS {name}")
+
+    setup = extract_function(source, "void setup()")
+    startup_without_deny = setup.replace("denyRemoteControl();", "", 1)
+    if startup_without_deny == setup:
+        raise AssertionError(f"{name}: startup deny mutation anchor missing")
+    startup_without_deny_source = source.replace(setup, startup_without_deny, 1)
+    try:
+        startup_guard_location(startup_without_deny_source)
+    except AssertionError as exc:
+        if "startup:" not in str(exc):
+            raise AssertionError(
+                f"{name}: missing startup deny mutation failed unexpectedly: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(f"{name}: missing startup deny mutation was not rejected")
+    print(f"STARTUP_DENY_MISSING_MUTATION_REJECTED {name}")
+
+    startup_conditional = setup.replace(
+        "denyRemoteControl();",
+        "if (WiFi.status() == WL_CONNECTED) denyRemoteControl();",
+        1,
+    )
+    if startup_conditional == setup:
+        raise AssertionError(f"{name}: conditional startup deny mutation anchor missing")
+    startup_conditional_source = source.replace(setup, startup_conditional, 1)
+    try:
+        startup_guard_location(startup_conditional_source)
+    except AssertionError as exc:
+        if "unconditional standalone statement" not in str(exc):
+            raise AssertionError(
+                f"{name}: conditional startup deny mutation failed unexpectedly: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(f"{name}: conditional startup deny mutation was not rejected")
+    print(f"STARTUP_DENY_CONDITIONAL_MUTATION_REJECTED {name}")
+
+    startup_late = setup.replace("denyRemoteControl();", "", 1)
+    startup_late = startup_late.replace(
+        "connectSta();", "connectSta(); denyRemoteControl();", 1
+    )
+    if startup_late == setup:
+        raise AssertionError(f"{name}: late startup deny mutation anchor missing")
+    startup_late_source = source.replace(setup, startup_late, 1)
+    try:
+        startup_guard_location(startup_late_source)
+    except AssertionError as exc:
+        if "deny must follow pin configuration" not in str(exc):
+            raise AssertionError(
+                f"{name}: late startup deny mutation failed unexpectedly: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(f"{name}: late startup deny mutation was not rejected")
+    print(f"STARTUP_DENY_LATE_MUTATION_REJECTED {name}")
 
     apply_fn = extract_function(source, "void applyOutputs()")
     deny_fn = extract_function(source, "void denyRemoteControl()")
