@@ -70,3 +70,19 @@ The source-backed GPIO polarity test compiles the actual `writeLogical()` body a
 > - Host tests are SIMULATED / CI VERIFIED only. Physical coin/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
 >
 > **Next exact action:** rerun Full after this handover synchronization; CORE/QA own the remaining \`config_revision\` producer/consumer contract. Hardware keeps admission denied until that contract and independent acceptance are approved.
+
+
+## UTC15 terminal exact-head evidence after handover sync
+
+> **PHX-HARDWARE UTC15 terminal exact-head evidence — focused CI VERIFIED; Full controller integration BLOCKED; physical acceptance NOT TESTED; production NO-GO.**
+>
+> - PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) remains OPEN / DRAFT / UNMERGED on \`phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12\`, direct child of active v0.6@ \`2fbd2475e9f54878c316fa7cea2f228386b0e859\`.
+> - Source/test commit: \`3ddc5e4921097f0057d9db9edc036966f89966d7\`; prior tested documentation head: \`6c79f37e0402cbd4bac442538df56027cbe42933\`.
+> - Poll [run #46278085104](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46278085104): PASS — exact-source \`141393789701\`; ESP32 core 3.3.13 \`141393789886\`; core 4.0.0 \`141393789887\`.
+> - Native Synthetic Journal [run #46278085130](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46278085130), job \`141393805262\`: PASS.
+> - Full [run #46278085256](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46278085256): HND-0700 freshness and CI-0701 PASS; validate job \`141393857663\` FAILS at Controller protocol parity; 14/14 target/platform jobs and Android PASS. Update bundle, simulations, signing handoff, candidate gate and publication remain SKIPPED.
+> - Exact source comparison: each candidate sketch has zero \`config_revision\` occurrences; active v0.6 base has one per board. Both candidate sketches retain one \`clearPending(true)\` and one \`clearPending(false)\`; Native PAY-0745 passes. Do not add a decoy field or change QA's assertion. CORE owns the authenticated producer contract; QA owns independent semantic assertions.
+> - The new test commit compiles the actual ESP32 \`hexDigest()\`, \`signedBody()\`, and \`post()\` bodies and verifies that PSA init/hash/short-output failures cause no HTTP begin/POST/end. Poll CI executes this harness. This is host/CI evidence, not cryptographic certification.
+> - Coin/relay admission remains denied. Physical GPIO, coin pulse, electrical recovery, 150 power cuts, and 30-device/24-hour soak remain NOT TESTED.
+>
+> **Next exact action:** CORE/QA publish and independently validate the versioned controller response contract; MASTER refreshes its #382 source/docs pins; Hardware retains deny-only behavior pending that contract and physical acceptance.
