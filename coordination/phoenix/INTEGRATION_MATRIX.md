@@ -1,3 +1,20 @@
+## PHX-MASTER UTC05 — exact-head integration gates
+
+### HARDWARE #381
+
+- Current docs head `0d84499c43936570527c6a94185585fb255117bd`; source/test `94fbfdbd2a499dc914689824092d0bbd3352c5c0`; child of #354@`fc842342`.
+- Poll #46231490993 PASS; Mbed #46231490961 3/3 PASS; Native #46231490971 FAIL at PAY-0745 `clearPending(true/false)` callsites.
+- Full #46231490970 FAIL: validation job `141248190233` stops at HND-0700 because `CHANGE_LEDGER.md` is older than source/workflow changes; x86_64 job `141248190278` fails on `wget` exit 8 / `libsmartcols1` unexpected EOF. 13/14 target/platform jobs pass. Controller parity is not reached at this head.
+- HARDWARE must safely append the current record to the complete ledger and rerun HND-0700. QA/CORE must resolve PAY-0745 semantics; no dummy pending-clear calls.
+
+### COE #26 — FROZEN
+
+- Source intake @`6d4c9b`; destination PR @`b382d233`; live PR branch differs from the manifest/map branch pin.
+- Runtime 61/61 blobs/modes exact; actual 46 identical / 15 derived vs summary 47/14. Pinned source runtime vs current main: 33 same / 20 changed / 8 absent.
+- Original tests 4/4 exact; derived tests 15/15 destination blobs exact; migration map has 18/19 paths, omits `voucher_txn_journal.sh`, and retains stale `run_focus.sh` / `member_txn_journal.sh` hashes.
+- Four scoped legal blobs exact; five candidate workflows cancelled. No staging, copy, move, overwrite, cherry-pick or destination write.
+
+---
 ## PHX-MASTER UTC04 terminal #381 CI — 2fe696f7 (2026-11-29T04:53:46Z)
 
 - Current docs head `2fe696f7`, source/test `71f64b73`.
