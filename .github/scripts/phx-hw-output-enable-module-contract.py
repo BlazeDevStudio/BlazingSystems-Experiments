@@ -56,4 +56,93 @@ for marker in markers:
     if cpp.count(marker) != 1:
         raise SystemExit(f"OUTPUT_FIXTURE_MODULE_BOUNDARY_FAIL: expected one {marker} placeholder")
 
-print("OUTPUT_FIXTURE_MODULE_CONTRACT_PASS runner-imports-adjacent-fixture markers=4")
+
+# Keep subprocess execution bounded and shared across Hardware host labs.
+OUTPUT_LAB = LAB
+POLL_LAB = LAB.with_name("poll_preflight_inhibit_lab.py")
+PROCESS = LAB.with_name("firmware_lab_process.py")
+
+output_runner = ast.parse(OUTPUT_LAB.read_text(encoding="utf-8"), filename=str(OUTPUT_LAB))
+direct_subprocess_runs = [
+    node for node in ast.walk(output_runner)
+    if isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Attribute)
+    and node.func.attr == "run"
+    and isinstance(node.func.value, ast.Name)
+    and node.func.value.id == "subprocess"
+]
+if direct_subprocess_runs:
+    raise SystemExit(
+        "OUTPUT_PROCESS_BOUNDARY_FAIL: output lab still has "
+        f"{len(direct_subprocess_runs)} unbounded subprocess.run call(s)"
+    )
+
+output_imports = {
+    alias.name
+    for node in output_runner.body
+    if isinstance(node, ast.ImportFrom)
+    and node.module == "firmware_lab_process"
+    for alias in node.names
+}
+required_output_imports = {
+    "COMPILE_TIMEOUT_SECONDS",
+    "HARNESS_TIMEOUT_SECONDS",
+    "run_with_timeout",
+}
+if not required_output_imports.issubset(output_imports):
+    raise SystemExit(
+        "OUTPUT_PROCESS_BOUNDARY_FAIL: output lab must import shared compile/harness bounds"
+    )
+
+timeout_calls = [
+    node for node in ast.walk(output_runner)
+    if isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Name)
+    and node.func.id == "run_with_timeout"
+]
+if len(timeout_calls) != 5:
+    raise SystemExit(
+        "OUTPUT_PROCESS_BOUNDARY_FAIL: expected five bounded compile/harness call sites "
+        f"(found {len(timeout_calls)})"
+    )
+timeout_kinds = []
+for call in timeout_calls:
+    timeout_kw = next((kw.value for kw in call.keywords if kw.arg == "timeout_seconds"), None)
+    timeout_kinds.append(timeout_kw.id if isinstance(timeout_kw, ast.Name) else None)
+if timeout_kinds.count("COMPILE_TIMEOUT_SECONDS") != 3 or timeout_kinds.count("HARNESS_TIMEOUT_SECONDS") != 2:
+    raise SystemExit(
+        "OUTPUT_PROCESS_BOUNDARY_FAIL: compile/harness call sites use incorrect timeout classes"
+    )
+
+if not PROCESS.is_file():
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: missing shared firmware_lab_process.py")
+process_module = ast.parse(PROCESS.read_text(encoding="utf-8"), filename=str(PROCESS))
+process_functions = {
+    node.name for node in process_module.body if isinstance(node, ast.FunctionDef)
+}
+if not {"run_with_timeout", "compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(process_functions):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: shared helper API is incomplete")
+
+poll_runner = ast.parse(POLL_LAB.read_text(encoding="utf-8"), filename=str(POLL_LAB))
+poll_imports = {
+    alias.name
+    for node in poll_runner.body
+    if isinstance(node, ast.ImportFrom)
+    and node.module == "firmware_lab_process"
+    for alias in node.names
+}
+if not {"compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(poll_imports):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: poll lab does not import shared process helpers")
+local_process_helpers = {
+    node.name for node in poll_runner.body
+    if isinstance(node, ast.FunctionDef)
+    and node.name in {"_timeout_output", "run_with_timeout", "compile_and_run"}
+}
+if local_process_helpers:
+    raise SystemExit(
+        "OUTPUT_PROCESS_BOUNDARY_FAIL: duplicate poll process helpers remain: "
+        + ", ".join(sorted(local_process_helpers))
+    )
+
+print("OUTPUT_PROCESS_BOUNDARY_PASS shared-helper poll+output compile=30s harness=5s callsites=5")
+
