@@ -3498,3 +3498,15 @@ The source-backed GPIO polarity test compiles the actual `writeLogical()` body a
 - No production .ino, CORE API, finance, pending journal, signer, witness, migration, QA-owned source, or COE destination changed. No physical acceptance or deployment.
 - Status: focused CI VERIFIED; Full integration pending fresh handover run; hardware NOT TESTED; production NO-GO.
 
+
+## 2026-11-29 UTC15 — terminal exact-head result after handover sync
+
+- Role: PHX-HARDWARE; PR #382 OPEN / DRAFT / UNMERGED; direct child of active v0.6@2fbd2475e9f54878c316fa7cea2f228386b0e859.
+- Source/test: 3ddc5e4921097f0057d9db9edc036966f89966d7. Tested docs head: 6c79f37e0402cbd4bac442538df56027cbe42933.
+- Poll #46278085104 PASS: exact-source job 141393789701; ESP32 core 3.3.13 job 141393789886; core 4.0.0 job 141393789887.
+- Native #46278085130 PASS: job 141393805262.
+- Full #46278085256: HND-0700 freshness + CI-0701 PASS; validate 141393857663 FAIL at controller protocol parity; 14/14 target/platform jobs and Android PASS; update bundle, simulations, signing, candidate and publication stages SKIPPED.
+- Current candidate/base comparison: config_revision 0/board in candidate versus 1/board in active v0.6 base; clearPending(true/false) preserved one each per board. CORE owns authenticated producer semantics; QA owns independent assertion semantics.
+- The source/test improvement compiles actual ESP32 hexDigest/signedBody/post and verifies PSA init/hash/short-output failure prevents HTTP begin/POST/end. Host/CI only.
+- Physical coin/relay/electrical acceptance, 150 power cuts, and 30-device/24-hour soak NOT TESTED. Production NO-GO.
+
