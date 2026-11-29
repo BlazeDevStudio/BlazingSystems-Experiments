@@ -120,3 +120,19 @@ Next owner actions:
 5. MASTER obtains a non-Codex local checkout and runs its verifier and Python suite.
 
 **PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified. No merge, release, signing, secret provisioning, flashing, payment operation, financial migration or customer cutover occurred.
+
+
+---
+
+## UTC15 in-hour correction — HARDWARE #382 handover sync and current Full result (observed 2026-11-29T15:58:39Z)
+
+HARDWARE advanced PR #382 after the first UTC15 snapshot. Current PR/docs head is b775705ac770960c19101c93acc134e80ccdf7e8; the source/test commit remains f37013165b7b589aed0028705379d116810fc420. The b775705a commit is a docs/ledger synchronization, not a new firmware-source change. The PR body now contains a later current-docs-head line for b775705a, but its leading block still lists docs ed041495 and source/test 3ddc5e49. Issue #177's leading live block also still lists 3ddc5e49 / ed041495. CURRENT_STATE.md and PROJECT_HANDOVER.md retain those older leading terminal blocks but now contain a later f37013165 source/test entry; CHANGE_LEDGER.md records the f370 change.
+
+Current exact-head CI at b775705a:
+- Poll #46281084433 PASS.
+- Native Synthetic Journal #46281084509 PASS.
+- Full #46281084416: CI-0701 PASS and HND-0700 freshness PASS; validate job 141403302432 FAILS at Controller protocol parity. ESP8266, ESP32, x86_64 and all listed firmware target jobs pass; Android was still in progress at the last job read. Update bundle and simulation/publication stages remain skipped. The workflow had not yet reached a terminal overall state.
+- This supersedes the earlier f37013165 Full observation that failed HND-0700. After Hardware's handover append, the gate passes and the remaining controller-parity failure is exposed. The candidate sketches still contain zero config_revision occurrences versus one on each active v0.6 base sketch. Do not insert a decoy field or weaken QA.
+- Deny-macro regression remains verified at source/test f37013165: Poll #46280370075 rejected function-like, continued and undef macro mutations on both boards; Native #46280370077 passed. The new b775705a docs-only head preserves that source/test.
+
+Hardware owns the remaining PR/issue/leading-handover pin cleanup and Full rerun. CORE owns the authenticated/versioned producer contract; QA owns independent assertions. Master did not edit Hardware files or PR #382.
