@@ -1,3 +1,12 @@
+## PHX-MASTER UTC05 — deny-only consumer and current QA boundary
+
+- #381 source/test `94fbfdbd` adds a host-lab preprocessor guard rejecting `#define` / `#undef` of `denyRemoteControl` and `applyOutputs`; this prevents a macro from turning the physical output-OFF call into a no-op. It does not change production `.ino` behavior or establish physical acceptance.
+- Current Native Synthetic Journal fails QA-owned PAY-0745 because the deny-only candidate has no `clearPending(true)` / `clearPending(false)` callsites. Do not add meaningless disposition calls to satisfy a lexical assertion; CORE/QA/HARDWARE must agree on the authenticated receipt/disposition contract.
+- Current Full run at docs head `0d84499` fails HND-0700 before controller parity; do not carry forward a prior-head `config_revision` result as if it ran on this head.
+- Active v0.6 still polls before the first coin sample on ESP8266 (354→357) and ESP32 (314→318). #381 remains a simulated host-lab mitigation/cleanup child of #354, not a pulse-capture fix or physical acceptance.
+- Ownership remains CORE producer, HARDWARE deny-only consumer/intake inhibit, QA independent semantic verification, MASTER cross-role coordination only. Admission stays DENIED.
+
+---
 ## PHX-MASTER UTC03 — controller and pending-sequence contract boundary
 
 The exact #381 current docs-head run set exposes two distinct QA-owned assertions:
