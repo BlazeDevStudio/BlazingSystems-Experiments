@@ -108,6 +108,40 @@ def verify_gpio_write_authority_mutations():
             rejected += 1
             print(f"GPIO_WRITE_AUTHORITY_MUTATION_REJECTED {name} {label}")
 
+        symbol_aliases = (
+            (
+                "macro-digitalWrite-alias",
+                "#define GPIO_WRITE digitalWrite\\nvoid bypass(){ GPIO_WRITE(runRelayPin,HIGH); }",
+                "digitalWrite may only be referenced once, inside writeLogical",
+            ),
+            (
+                "function-pointer-digitalWrite-alias",
+                "void bypass(){ auto writer = &digitalWrite; writer(runRelayPin,HIGH); }",
+                "digitalWrite may only be referenced once, inside writeLogical",
+            ),
+            (
+                "macro-alternative-writer-alias",
+                "#define GPIO_WRITE analogWrite\\nvoid bypass(){ GPIO_WRITE(runRelayPin,255); }",
+                "alternative GPIO writer API 'analogWrite' must remain absent; use writeLogical",
+            ),
+            (
+                "function-pointer-alternative-writer-alias",
+                "void bypass(){ auto writer = &analogWrite; writer(runRelayPin,255); }",
+                "alternative GPIO writer API 'analogWrite' must remain absent; use writeLogical",
+            ),
+        )
+        for label, statement, expected in symbol_aliases:
+            mutated = source.replace(
+                "void denyRemoteControl(){",
+                "void denyRemoteControl(){\\n  " + statement,
+                1,
+            )
+            if mutated == source:
+                raise AssertionError(f"{name}: {label} mutation anchor missing")
+            _expect_gpio_writer_mutation_rejected(name, label, mutated, expected)
+            rejected += 1
+            print(f"GPIO_WRITE_INDIRECT_ALIAS_MUTATION_REJECTED {name} {label}")
+
         for label, statement in alternative_calls:
             mutated = source.replace(
                 "void denyRemoteControl(){",
@@ -147,13 +181,15 @@ def verify_gpio_write_authority_mutations():
             source
             + "\n// analogWrite(runRelayPin,255); GPOS = (1U << runRelayPin);"
             + '\nconst char *gpioWriterDecoy = "ledcWrite(0,255); GPIO.out_w1ts = BIT(runRelayPin);";'
+            + "\n// #define GPIO_WRITE digitalWrite; auto writer = &analogWrite;"
+            + '\nconst char *gpioAliasDecoy = "#define GPIO_WRITE analogWrite; auto writer = &digitalWrite;";'
         )
         gpio_write_authority_locations(decoy_source)
         print(f"GPIO_WRITE_BYPASS_COMMENT_STRING_DECOYS_IGNORED {name}")
 
     print(f"GPIO_WRITE_AUTHORITY_MUTATIONS_REJECTED={rejected}")
-    if rejected != 54:
-        raise AssertionError(f"expected 54 GPIO writer mutations, got {rejected}")
+    if rejected != 62:
+        raise AssertionError(f"expected 62 GPIO writer mutations, got {rejected}")
     print("PHYSICAL_GPIO_RELAY_ACCEPTANCE=0")
     print("PHYSICAL_POWER_CUT_ACCEPTANCE=0")
 

@@ -30,7 +30,9 @@ DIRECT_GPIO_OUTPUT_REGISTER_ASSIGNMENTS = (
 def _assert_no_gpio_write_bypasses(masked_source: str):
     """Reject alternate Arduino/ESP-IDF output APIs and direct GPIO register writes."""
     for api in ALTERNATIVE_GPIO_WRITE_APIS:
-        if re.search(rf"\b{re.escape(api)}\s*\(", masked_source):
+        # Reject any code reference, not only direct calls. A macro or
+        # function-pointer alias can otherwise bypass the single writer.
+        if re.search(rf"\b{re.escape(api)}\b", masked_source):
             raise AssertionError(
                 f"alternative GPIO writer API '{api}' must remain absent; use writeLogical"
             )
@@ -76,6 +78,12 @@ def gpio_write_authority_locations(source: str):
 
     write_function = extract_function(source, "void writeLogical")
     write_mask = mask_non_code(write_function)
+    digital_symbols = list(re.finditer(r"\bdigitalWrite\b", masked))
+    writer_digital_symbols = list(re.finditer(r"\bdigitalWrite\b", write_mask))
+    if len(digital_symbols) != 1 or len(writer_digital_symbols) != 1:
+        raise AssertionError(
+            "digitalWrite may only be referenced once, inside writeLogical"
+        )
     digital_calls = list(re.finditer(r"\bdigitalWrite\s*\(", masked))
     writer_digital_calls = list(re.finditer(r"\bdigitalWrite\s*\(", write_mask))
     if len(digital_calls) != 1 or len(writer_digital_calls) != 1:
