@@ -1,3 +1,16 @@
+# CURRENT STATE — PHX-HARDWARE UTC03 — IN_PROGRESS: indirect GPIO writer alias guard
+
+**Task:** PHX-HW-381-GPIO-WRITER-INDIRECT-ALIAS-GUARD-20261129T03Z  
+**PR:** #381 OPEN / DRAFT / UNMERGED · **Parent:** #354@fc842342596786e072630179acfbbc4feeb2ba02  
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Pre-change head:** `5c45173790e7ce71d01ed893d6f1d1aea8be1fd0`  
+**Scope:** Hardware-owned source-contract and mutation-runner only; no production sketch, runtime behavior, shared API, QA-owned test, finance, journal, signer, witness or COE path changes.
+
+This marker was committed before the source/test edit. The task adds failure injection for macro and function-pointer aliases that could bypass the single `writeLogical()` GPIO writer. Existing deny-only behavior and the pending-sequence journal remain unchanged. Exact-head Actions and handover reconciliation are pending.
+
+**Status:** IN_PROGRESS · CI evidence not yet available · physical GPIO/coin/relay acceptance NOT TESTED · HARDWARE ACCEPTED=NO · PRODUCTION READY=NO-GO
+
+---
+
 # CURRENT STATE — PHX-HARDWARE UTC02 — GPIO writer authority CI VERIFIED; Full remains QA-blocked
 
 - PR #381 OPEN / DRAFT / UNMERGED; Hardware cleanup/test child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
