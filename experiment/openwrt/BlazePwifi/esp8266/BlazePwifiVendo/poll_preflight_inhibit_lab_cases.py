@@ -62,7 +62,7 @@ def verify_board(name: str, path: Path):
     # contract must reject this even though the lexical call tokens remain.
     macro_mutated_source = source.replace(
         "void loop()",
-        "#define denyRemoteControl() ((void)0)\\nvoid loop()",
+        "#define denyRemoteControl() ((void)0)\nvoid loop()",
         1,
     )
     if macro_mutated_source == source:
@@ -84,7 +84,7 @@ def verify_board(name: str, path: Path):
     # source-extracted relay/admission state unsafe during the blocking wait.
     macro_mutated_poll_block = poll_block.replace(
         "denyRemoteControl();",
-        "#define denyRemoteControl() ((void)0)\\n        denyRemoteControl();",
+        "#define denyRemoteControl() ((void)0)\n        denyRemoteControl();",
         1,
     )
     if macro_mutated_poll_block == poll_block:
