@@ -1,3 +1,13 @@
+## PHX-MASTER UTC09 — current live checkpoint (2026-11-29T09:40Z)
+
+- [UTC09 exact-head / COE intake-map / role-CI report](PHX_MASTER_UTC09_20261129_HW381_F442FA37_COE26_SOURCE_INTAKE_AND_ROLE_CI_REVALIDATION.md)
+- Master input `775930fa`; Experiments main `6be5d19b`; named development `aad3aade`; active v0.6 `2fbd2475`; COE main `a6513ab4`; COE #26 `b382d233`.
+- HARDWARE #381 current docs/source-test heads `8f949f66` / `f442fa37`; Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full validate FAIL at pending-sequence/controller parity.
+- P0 #177 remains OPEN: active v0.6 still polls before the first coin sample on both ESP boards.
+- COE #26 remains FROZEN / NO STAGING: intake runtime classification 46/15 vs stale 47/14 summary; 15 derived tests vs 14 map rows; voucher row missing; two map hashes and destination branch pin stale; five workflows CANCELLED.
+- Ownership remains 11 routes / DRAFT_REVIEW_ONLY / Master target null. Private registry v11/newer corrections NOT_ACCESSIBLE. Cleanup #266 remains OPEN / 0-of-7. PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC08 — current live checkpoint (2026-11-29T08:39Z)
 
 - [UTC08 exact-head / COE provenance report](PHX_MASTER_UTC08_20261129_HW381_CURRENT_HEAD_COE26_BLOB_MAP_AND_ROLE_CI_AUDIT.md)
