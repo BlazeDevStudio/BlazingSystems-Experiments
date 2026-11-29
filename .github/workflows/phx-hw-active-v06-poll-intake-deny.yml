@@ -18,6 +18,10 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/remote_config_deny_lab_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_request_auth_guard_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_contract.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_harness.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_cases.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_module_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab_cases.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab_module_contract.py'
@@ -42,6 +46,10 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/remote_config_deny_lab_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_request_auth_guard_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_contract.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_harness.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_cases.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_module_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab_cases.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab_module_contract.py'
@@ -72,6 +80,8 @@ jobs:
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/remote_config_deny_lab.py
       - name: Verify per-board request signing and action guards
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_request_auth_guard_lab.py
+      - name: Verify output-enable lab module ownership and import boundaries
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_module_contract.py
       - name: Verify relay and LED OFF latch precedes output enable
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab.py
       - name: Verify GPIO writer lab module ownership and import boundaries
