@@ -53,7 +53,8 @@ expected = {
         "make_harness", "make_blocking_poll_harness",
     },
     "poll_preflight_inhibit_lab_runner.py": {
-        "_assert_expected_exit_code", "compile_blocking_poll_and_run", "compile_and_run",
+        "_run_with_timeout", "_assert_expected_exit_code",
+        "compile_blocking_poll_and_run", "compile_and_run",
     },
     "poll_preflight_inhibit_lab_harness.py": set(),
     "poll_preflight_inhibit_lab_cases.py": {
@@ -126,6 +127,36 @@ for function_name in ("compile_blocking_poll_and_run", "compile_and_run"):
         raise SystemExit(
             f"{function_name}: expected_exit_code must be explicit for mutation diagnostics"
         )
+
+runner_constants = {
+    target.id: value.value
+    for node in runner.body
+    if isinstance(node, ast.Assign) and len(node.targets) == 1
+    and isinstance(node.targets[0], ast.Name)
+    and isinstance(node.value, ast.Constant)
+    for target, value in [(node.targets[0], node.value)]
+}
+if runner_constants.get("COMPILE_TIMEOUT_SECONDS") != 30:
+    raise SystemExit("runner compile timeout must remain bounded at 30 seconds")
+if runner_constants.get("HARNESS_TIMEOUT_SECONDS") != 5:
+    raise SystemExit("runner harness timeout must remain bounded at 5 seconds")
+for function_name in ("compile_blocking_poll_and_run", "compile_and_run"):
+    calls = {
+        node.func.id for node in ast.walk(runner_functions[function_name])
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+    }
+    if "_run_with_timeout" not in calls:
+        raise SystemExit(f"{function_name}: subprocess calls must use the bounded timeout helper")
+timeout_helper_calls = [
+    node for node in ast.walk(runner_functions["_run_with_timeout"])
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+    and isinstance(node.func.value, ast.Name) and node.func.value.id == "subprocess"
+    and node.func.attr == "run"
+]
+if len(timeout_helper_calls) != 1 or not any(
+    keyword.arg == "timeout" for keyword in timeout_helper_calls[0].keywords
+):
+    raise SystemExit("timeout helper must pass a finite timeout to subprocess.run")
 
 call_positions = {
     "compile_blocking_poll_and_run": 3,
