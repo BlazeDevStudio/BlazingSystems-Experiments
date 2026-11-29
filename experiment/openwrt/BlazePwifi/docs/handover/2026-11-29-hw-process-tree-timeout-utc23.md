@@ -54,3 +54,15 @@ Private Google Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not availabl
 No physical flashing, device reset, live money, production migration, signer provisioning, release tagging, merge or deployment occurred.
 
 **Next exact action:** CORE to publish the authenticated controller response/configuration contract; QA to reconcile the source-exact parity assertion; Master to register #384 and refresh pins. Hardware will re-audit only after the contract is approved.
+
+## Follow-up — residual process-group members after output-pipe closure
+
+The previous fix correctly rejected descendants that kept inherited stdout/stderr pipes open. A second failure injection found a different escape: a descendant could redirect both output descriptors to /dev/null, close the inherited pipes, and continue running after its parent exited. The reader threads then completed and run_with_timeout() returned success.
+
+- Test-only RED commit [3c0fe9a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3c0fe9a06ed8380deab6e4bda8011b0645a6918c); Poll [#46325476044](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325476044), exact-source job 141543133240: expected failure, "process returned success while a descendant survived after closing inherited pipes".
+- Fix commit [5a469e5](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/5a469e50121ef820eee0fbafced60109a9195468) probes the isolated POSIX process group after parent exit and pipe drain, kills residual members, and fails closed. The structural AST contract requires the probe and its call from run_with_timeout().
+- Exact-head Poll [#46325559072](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325559072): exact-source job 141543398487, Mbed 3.3.13 job 141543398432, Mbed 4.0.0 job 141543398282 all PASS. Logs include the closed-pipe descendant failure injection, prior inherited-pipe timeout injection, bounded output-tail regression, compile/harness timeouts, poll-deny checks and PSA failure injections.
+- Full pre-sync run [#46325559075](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325559075) validate job 141543545842 failed at HND-0700 because the handover was behind source SHA 5a469e5. Target jobs were still running at readback; no terminal Full result is claimed. A synchronized docs-head Full rerun is triggered by this update.
+
+This remains POSIX host-lab containment only. No production sketch/runtime, GPIO, coin/relay admission, shared controller API, finance, signer, witness, migration, QA-owned source or COE destination changed. P0 #177 remains unresolved; keep coin and relay denied. Physical acceptance, power cuts, soak, signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.
+

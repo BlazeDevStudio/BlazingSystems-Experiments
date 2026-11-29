@@ -1,24 +1,50 @@
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
-## PHX-HARDWARE UTC23 — descendant-held pipe timeout containment
+## PHX-HARDWARE UTC23 — residual process-group descendants after pipe closure
 
 **PR:** [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) OPEN / DRAFT / UNMERGED  
-**Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`  
-**Source/test SHA:** `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`  
-**Task ID:** null — not assigned by MASTER.
+**Branch:** phoenix/hw-active-v06-output-guard-offsets-20261129-utc21  
+**Source/test SHA:** 5a469e50121ef820eee0fbafced60109a9195468  
+**Task ID:** null — MASTER has not assigned a task ID.
 
-A test-first POSIX fixture proved that a parent could exit successfully while a forked descendant retained inherited stdout/stderr, causing the shared host-lab runner to return success after waiting beyond its deadline. RED: [Poll #46322069485](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322069485), exact-source job `141532227009`.
+### Test-first defect and correction
 
-Fix [6d83c7a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/6d83c7a69be4f08e53d47d2409094dcd51cac6e5) isolates the POSIX process group, includes pipe drains in a monotonic deadline, kills descendants on timeout and bounds reader cleanup.
+A second host-lab process-tree gap remained after the inherited-pipe timeout fix: a descendant could redirect both stdout and stderr to /dev/null, close the inherited pipes, and continue running after the parent exited. The readers completed, so the helper returned success while a child remained in the isolated process group.
 
-GREEN: [Poll #46322280676](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322280676) exact-source `141532914924`, Mbed 3.3.13 `141532915156`, and Mbed 4.0.0 `141532915175` all PASS. [PR Poll #46322287099](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322287099) SUCCESS. Synchronized Full [#46322763936](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46322763936) at docs head `3a788419d5c4c73841f3e0444f4920122d4c319e`: CI-0701 job `141534503086` PASS and the handover freshness gate passed. Validation job `141534575550` FAILED at QA-owned `tests/controllers.sh:21`, which requires `config_revision`; candidate ESP8266/ESP32 sketch blobs `a5751ab8c870027101af2626bfce539f5c5d99b2` / `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` contain zero occurrences, while current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` contain one each. The Full target matrix completed 14/14 PASS: ESP8266, ESP32, Android, Orange Pi PC/One/Zero3, optional Orange Pi PC Plus/One Plus/PC2/Zero/Zero2/Zero2W, x86_64 and Ruijie. Update bundle, simulations, signing and release jobs were skipped. This is the existing controller producer/consumer parity blocker, not a process-helper regression; do not add a dummy field or weaken the assertion.
+- **RED:** test-only commit [3c0fe9a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3c0fe9a06ed8380deab6e4bda8011b0645a6918c); Poll [#46325476044](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325476044), exact-source job 141543133240: expected failure at "process returned success while a descendant survived after closing inherited pipes".
+- **Fix:** commit [5a469e5](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/5a469e50121ef820eee0fbafced60109a9195468) adds _process_group_has_members(), probes the isolated POSIX group after parent exit and pipe-reader completion, kills residual members, and fails closed instead of returning false success.
+- The structural AST guard now requires the group-emptiness probe and its use from run_with_timeout().
+- Existing process timeout, bounded-tail, compile/harness, output-enable, poll-deny and PSA failure-injection checks remain in place.
 
-Scope is Hardware host-lab tooling only; no production firmware/runtime or shared API changed. Coin/relay admission remains deny-only. Physical GPIO/coin/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
+### Exact-head focused CI
 
-Registry v11 private Drive file remains inaccessible via current connectors. #384 remains unregistered in Master #288@d90686f; task ID is null.
+Poll [#46325559072](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325559072) at source/test SHA 5a469e50121ef820eee0fbafced60109a9195468:
 
-## NEXT EXACT ACTION
+| Job | Exact job ID | Result |
+|---|---:|---|
+| Exact source / host labs | 141543398487 | PASS |
+| ESP32 Mbed TLS 3.3.13 | 141543398432 | PASS |
+| ESP32 Mbed TLS 4.0.0 | 141543398282 | PASS |
 
-Coordinate CORE/QA on the missing config_revision producer-consumer contract; request Master to register #384 and refresh the role/matrix pin. Keep coin/relay admission denied.
+Exact-source log markers include FIRMWARE_LAB_DESCENDANT_CLOSED_PIPE_FAILURE_INJECTION_REJECTED, FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED, OUTPUT_PROCESS_BOUNDARY_PASS ... process-group-residue, and append-only ledger prefix verification. The new regression proves a descendant cannot outlive a successful host-lab command merely by closing inherited output pipes.
+
+### Full integration and coordination
+
+Full [#46325559075](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325559075) checked out the PR merge commit and its validate job 141543545842 failed at HND-0700 because the Hardware handover had not yet been synchronized to the new source commit. The target matrix was still running at this read; no final target count or controller-parity result is claimed for that pre-sync run. This handover commit triggers a docs-head Full rerun.
+
+Master PR #288 is OPEN / DRAFT at 62458e068a5c5a2188ceb23d213d3a3374fdc595. ROLE_ASSIGNMENTS now registers #384 but still pins the previous docs/source heads 65cbed2d / 6d83c7a; INTEGRATION_MATRIX still pins the older 45a06670 / cf24f405. MASTER owns the matrix refresh; Hardware has not edited coordination/phoenix/*.
+
+Protected drafts revalidated: #239@ d83b715b116185107737fef721c2eece8feebf39d (Phase A deny), #254@ 84c442a46ee2ee48dcbe68b71ff0f54edbc09ba9 (ControllerAuthV1Lab), and #283@ 4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30 (parallel sketches). All remain OPEN / DRAFT / UNMERGED.
+
+### Scope and release status
+
+This is POSIX host-lab process containment only. No production sketch, GPIO runtime, coin/relay admission, controller API, pending journal, financial state, signer, witness, migration, QA-owned source, or CoinOperatedEcosystem destination changed. Coin and relay admission remain deny-only. P0 #177 poll-before-first-sample remains unresolved; no ISR/event integration without CORE's authenticated event/receipt contract and QA review.
+
+The old owner path BlazingSystems/BlazingSystems-Experiments resolves to canonical BlazeDevStudio/BlazingSystems-Experiments. Root README legacy owner links remain Repo-Admin-owned. The private Google Drive registry v11 is not exposed by the current connector surface and was not found in the available Library search; no older snapshot was substituted.
+
+**Status:** host-lab process-group correction CI VERIFIED; output-enable sequencing SIMULATED; physical GPIO/coin/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
+
+**Next exact action:** MASTER refreshes #384 pins in INTEGRATION_MATRIX; CORE publishes the authenticated controller/event/receipt/disposition contract; QA reconciles controller parity; Hardware keeps admission denied and re-audits pulse capture only after the approved contract.
+
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:END -->
 
 <!-- PHX-HARDWARE UTC22 BOUNDED PROCESS OUTPUT TAIL:START -->
