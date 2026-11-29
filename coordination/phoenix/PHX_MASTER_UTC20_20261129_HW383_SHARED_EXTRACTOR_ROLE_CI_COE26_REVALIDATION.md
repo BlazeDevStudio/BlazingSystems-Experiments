@@ -119,3 +119,31 @@ The earlier scoped legal audit found four selected LICENSE/NOTICE artifacts byte
 
 **Disposition:** ACTIVE / coordination-only. PR #288 remains OPEN / DRAFT / UNMERGED. COE #26 remains FROZEN / NO STAGING. P0 #177 remains OPEN. **PRODUCTION NO-GO.**
 
+
+
+## UTC20 in-hour governance revalidation — 2026-11-29T20:36:26Z
+
+This is an addendum to the existing UTC20 report, not a second hourly report. The live branch and owner PRs were re-read after the first UTC20 checkpoint.
+
+### Live ref and ownership readback
+
+- Experiments `main` remains `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named development `blazepwifi-v0.5.3-development` remains `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation remains `2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- Master branch started this revalidation at `618b224f9d67615a33652bfe354506eda739afae`; COE `main` remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 remains `b382d233ff06c8791b1028bed3c617cc7b670d12` on `integration/ecosystem-nonproprietary-candidate-20261111`.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target `null`. No owner route changed.
+- PR #288 remains OPEN / DRAFT / UNMERGED, with 307 changed paths and zero paths outside `coordination/phoenix/`. No rebase, retarget or merge.
+
+### Exact-head revalidation
+
+- HARDWARE #383 remains docs/PR `9e09035fad7aeba24871c4db03842ec768c19272`, source/test `f568179d42baca7bd07b0041754e329cf02f8720`, firmware guard `33b7e8f14a1206e156d7d79594075a12c23ddfa7`. Poll [#46302802498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46302802498) and Native [#46302802488](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46302802488) PASS; Full [#46302802624](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46302802624) FAILS at `validate` job `141471360845`. The job log shows `tests/controllers.sh` exits 1; source comparison identifies its `config_revision` grep as the mismatch: test blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires it, candidate ESP8266/ESP32 blobs `a5751ab8` / `97bc0678` have zero occurrences, and active-v0.6 base blobs `12c4bb82` / `29f1125d` have one each. The 14/14 target/platform jobs pass; downstream signing/publication stages are skipped. Keep deny-only; no dummy field or QA weakening.
+- COE #26 `SOURCE_INTAKE.json` is blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and `MIGRATION_MAP.md` is blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9`. The intake pins Experiments source `6d4c9b487af4d768c4d7627654d119417fcc6e00`, but its summary still says 47 identical / 14 derived while the 61 runtime rows classify 46 / 15. The derived-test list contains 15 entries; the map still omits `voucher_txn_journal.sh` and retains stale `run_focus.sh` / `member_txn_journal.sh` hashes. The intake destination branch pin remains `feature/pisowifi-cleanup-stabilization`, not the live PR branch. Five #26 workflows remain CANCELLED. No staging or destination write.
+- Role PR heads and exact-head CI were re-read: CORE #252 build PASS; RENTAL #289 build/native-auth PASS; RENTAL #328 full build FAIL with focused API/native-auth/APK checks PASS; PISONET #255 Windows PASS; QA #290 synthetic Windows PASS; QA #292 and RELEASE #291 have no exact-head PR runs returned; HARDWARE #239 build/native PASS, #254 focused PASS/full FAIL, #283 quarantine PASS/full FAIL, #354 poll/Mbed PASS with native/full failures, #381 poll/Mbed PASS with PAY-0745/native and Full failures, #382 poll/native PASS/full fail, #383 poll/native PASS/full fail. COE #27 case and Hardware/Shared PASS; #35 sandbox and Hardware/Shared FAIL; #45 overlay/shell and case PASS; #49 Stage 5.1 and case PASS, Hardware/Shared FAIL.
+
+### Governance and access limits
+
+- Read of Experiments `main` branch protection returned HTTP 403 `Resource not accessible by integration`. Repository metadata reports admin permission, but that does not prove effective branch protection. Protection/ruleset state is therefore **NOT VERIFIED**, not PASS or unprotected. A repository administrator must provide an authorized ruleset/branch-protection readback.
+- The available automation lookup surfaced this PHX-MASTER task only; it did not expose the separately named CORE automation. CORE remains reserved under the owner's instruction; no CORE branch work or automation change was made.
+- The canonical private Drive registry v11 and newer corrections remain inaccessible; no Google Drive connector surfaced. Older Library derivatives were not substituted and no private registry data was copied into this public repository.
+- Master Python suite, `verify_coordination.py` and `test_architecture_contracts.py` remain NOT RUN: no authorized local checkout/network-enabled clone is available. API/tree/blob/CI inspection is not represented as local test execution.
+- Cleanup #266 remains OPEN / 0-of-7 accepted. Production remains NO-GO.
+
+**Next exact actions:** repository administrator supplies protected-branch/ruleset evidence; registry custodian grants authorized access to canonical v11/newer corrections; CORE/QA/HARDWARE resolve the authenticated controller contract on one exact SHA; COE owner repairs intake/map/branch/provenance and obtains owner CI before any staging review; MASTER obtains a network-enabled non-Codex checkout and runs the actual coordination suite.
