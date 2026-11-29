@@ -3810,3 +3810,13 @@ No production sketches, CORE contract, QA tests, financial/COE/signer/witness/mi
 - Full docs-head [#46219525122](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219525122): CI-0701 and handover freshness PASS; validate job `141210965027` FAIL at Controller protocol parity. Candidate sketches each contain zero `config_revision`; main sketches each contain one. 13/14 target jobs PASS and Android was still in progress at last read; downstream simulations/update/signing/publication skipped.
 - Docs-head Mbed #46219525117 remained queued with no jobs; source-head Mbed is terminal 3/3 PASS. The prior Full source-head #46219237413 handover-freshness failure is superseded by post-sync Full #46219525122.
 - No production sketch/runtime change, shared API, finance, journal, signer, witness or COE destination write. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## 2026-11-29 UTC03 — final bfe474 docs-head CI terminal status
+
+- Docs head `bfe474bb0c5b8511df3f870f98e31ec84a8abace`; source/test head remains `fa5a6cd2e2f90f8869f78cbfe94b54346d05d1ab`.
+- Poll #46219849304 job `141211890979`: PASS, 62/62 mutations rejected.
+- Mbed #46219849266: 3/3 PASS — source contract `141212141201`, ESP32 core 3.3.13 `141212141357`, ESP32 core 4.0.0 `141212141369`.
+- Native #46219849309 job `141211891316`: FAIL at QA-owned PAY-0745 durable pending-sequence/corruption contract.
+- Full #46219849263: CI-0701 and handover freshness PASS; validate `141211932150` FAIL at Controller protocol parity; 14/14 target/platform jobs PASS; simulations/update/signing/publication skipped.
+- No production sketch/runtime change. Physical GPIO/coin/relay/power-cut markers remain 0; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.

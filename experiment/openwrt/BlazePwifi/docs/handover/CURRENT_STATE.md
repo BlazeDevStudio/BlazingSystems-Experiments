@@ -1,37 +1,34 @@
-# CURRENT STATE — PHX-HARDWARE UTC03 — GPIO alias guard CI VERIFIED; controller/native QA gates remain blocked
+# CURRENT STATE — PHX-HARDWARE UTC03 — final bfe474 CI: Poll/Mbed PASS; Native/Full QA blockers remain
 
 **Role:** PHX-HARDWARE · **Issue:** [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) · **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED  
 **Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent:** #354@`fc842342596786e072630179acfbbc4feeb2ba02`  
-**Evidence docs head:** `3d6f2a2e4273d342d0511dd372336f221706f2a7` · **Final source/test head:** `fa5a6cd2e2f90f8869f78cbfe94b54346d05d1ab`  
-**IN_PROGRESS marker:** `fd4e6d54c0c68378a404ab883056003be6584412`  
-**Master:** PR #288@`6cabc0b9c98f43fde95b4d5baa511f7f6b05e8d8`; Master-owned ROLE_ASSIGNMENTS/INTEGRATION_MATRIX still pin #381 at `25aca8f1`; Hardware requested refresh only.
+**Evidence docs head:** `bfe474bb0c5b8511df3f870f98e31ec84a8abace` · **Source/test head:** `fa5a6cd2e2f90f8869f78cbfe94b54346d05d1ab`  
+**Master:** PR #288@`6cabc0b9c98f43fde95b4d5baa511f7f6b05e8d8`; Master-owned ROLE_ASSIGNMENTS/INTEGRATION_MATRIX still pin #381 at `25aca8f1`; refresh requested.
 
 ### Actual source/test changes
 
-- `gpio_write_authority_lab_contract.py` rejects any executable reference to alternate GPIO writer APIs, not only direct calls, and requires the only `digitalWrite` symbol/call to remain inside `writeLogical()`. This closes macro and function-pointer alias bypasses in the static source contract.
-- `gpio_write_authority_lab.py` adds four indirect-alias mutations per board (macro and function pointer for `digitalWrite` and `analogWrite`), preserves comment/string decoys, and raises the mutation count from 54 to 62.
-- `.github/workflows/phx-hw-active-v06-poll-intake-deny.yml` now includes both GPIO lab files in `pull_request.paths`.
-- No production sketch, executable firmware token, GPIO runtime behavior, shared API, pending-sequence journal, QA-owned test, finance, signer, witness or COE destination changed.
+- `gpio_write_authority_lab_contract.py` rejects any executable reference to alternate GPIO writer APIs, not only direct calls, and requires the only `digitalWrite` symbol/call to remain inside `writeLogical()`.
+- `gpio_write_authority_lab.py` adds macro and function-pointer failure injections for `digitalWrite` and `analogWrite` on ESP8266 and ESP32, preserves comment/string decoys, and increases the mutation suite from 54 to 62.
+- `.github/workflows/phx-hw-active-v06-poll-intake-deny.yml` includes both GPIO lab files in `pull_request.paths`.
+- No production sketch, runtime GPIO behavior, shared API, pending-sequence journal, QA-owned test, finance, signer, witness or COE destination changed.
 
-### Exact CI evidence
+### Final exact-head CI at docs head bfe474
 
-- Poll at source/test SHA [#46219237410](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237410), job `141210057630`: **PASS**; all nine steps passed; 62/62 mutations rejected, including all eight indirect-alias mutations; physical GPIO/relay and power-cut markers remain 0.
-- Poll at evidence docs head [#46219525101](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219525101), job `141210924902`: **PASS**; 62/62 mutations rejected again.
-- ESP32 Mbed TLS matrix at source/test SHA [#46219237417](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237417): **3/3 PASS** — source contract job `141210864492`, core 3.3.13 job `141210864300`, core 4.0.0 job `141210864486`. Docs-head run #46219525117 remains queued with no jobs allocated; source-head result is terminal PASS.
-- Native synthetic journal at docs head [#46219525075](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219525075), job `141210925125`: **FAIL** at QA-owned `tests/v060_vendo_sequence_contract.py:20`, which requires `clearPending(true/false)` callsites absent from the active deny-only branch. No unsafe callsite was added.
-- Full BlazePwifi at docs head [#46219525122](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219525122): CI-0701 and mandatory handover freshness passed; validation job `141210965027` **FAIL** at Controller protocol parity. Candidate ESP8266/ESP32 sketches each have zero `config_revision` occurrences; current main sketches each have one. At last read, 13/14 target/platform jobs had passed and Android remained in progress; simulation/update/signing/publication gates were skipped. No Full PASS claimed.
-- Earlier Full #46219237413 at source/test SHA `fa5a6cd` failed handover freshness before this docs sync; superseded by the post-sync docs-head run above.
-- Intermediate Poll #46219101738 failed because the new symbol-count guard changed the expected diagnostic for the existing direct-write mutation. The final order preserves the direct-call diagnostic first; final source/test and docs-head Poll runs both pass.
+- Poll [#46219849304](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219849304), job `141211890979`: **PASS**, 62/62 mutations rejected; eight indirect-alias cases explicitly rejected.
+- Mbed [#46219849266](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219849266): **3/3 PASS** — source contract `141212141201`, core 3.3.13 `141212141357`, core 4.0.0 `141212141369`. Source/test SHA #46219237417 also 3/3 PASS.
+- Native [#46219849309](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219849309), job `141211891316`: **FAIL** at QA-owned PAY-0745 durable pending-sequence/corruption contract.
+- Full [#46219849263](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219849263): **terminal FAIL**; CI-0701 and handover freshness PASS, validation `141211932150` FAIL at Controller protocol parity, and **14/14 target/platform jobs PASS**. Simulation, update-bundle, signing and publication jobs skipped. Prior docs-head #46219525122 also completed 14/14 targets PASS with the same parity failure.
+- Current docs-only head bfe474 does not change source/test SHA fa5a6cd2. No Full PASS claimed.
 
-### Other live blockers
+### Current cross-role and production blockers
 
-- P0 #177 poll-before-first-sample remains open; deny-only intake inhibition is not physical pulse acceptance.
-- CORE owns the authenticated register/poll/receipt/disposition contract; QA owns controller parity and PAY-0745 semantics.
-- Physical GPIO/coin/relay, electrical recovery, LittleFS torn-write/power-loss, 150 controlled power cuts and 30-device 24-hour soak remain NOT TESTED.
+- P0 #177 poll-before-first-sample remains open. #354 is a deny-only DRAFT candidate; #381 is cleanup/test-only and does not modify production sketches.
+- CORE owns authenticated register/poll/receipt/disposition; QA owns controller parity and PAY-0745 semantics.
+- Physical GPIO/coin/relay/electrical recovery, LittleFS torn-write/power-loss, 150 controlled power cuts and 30-device 24-hour soak remain NOT TESTED.
 - Protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
-- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not found in the accessible Library; no direct Google Drive connector is exposed.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` is not in the accessible Library; no direct Google Drive connector is exposed.
 
-**Status:** Poll/GPIO alias guard CI VERIFIED; Mbed source-head CI VERIFIED; Native QA FAILED; Full controller parity FAILED with 13/14 targets PASS and Android in progress; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+**Status:** GPIO alias guard CI VERIFIED; Mbed CI VERIFIED; Native QA FAILED; Full controller parity FAILED after 14/14 target builds PASS; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
  
 
 ---
