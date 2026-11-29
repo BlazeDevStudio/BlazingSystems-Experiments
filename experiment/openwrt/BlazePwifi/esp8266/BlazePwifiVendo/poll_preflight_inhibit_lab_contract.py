@@ -117,13 +117,13 @@ def poll_guard_locations(source: str):
         )
         if pre_guard_end > match.start():
             raise AssertionError("pre-poll deny guard overlaps the blocking poll call")
+        _assert_no_control_transfer(
+            masked_poll_block, pre_guard_end, match.start(), "pre-poll"
+        )
         if masked_poll_block[pre_guard_end:poll_statement_starts[match.start()]].strip():
             raise AssertionError(
                 "pre-poll: executable statement found between deny guard and blocking poll"
             )
-        _assert_no_control_transfer(
-            masked_poll_block, pre_guard_end, match.start(), "pre-poll"
-        )
 
         post_guard = masked_poll_block.find(
             "denyRemoteControl();", match.end(), next_start
@@ -139,13 +139,13 @@ def poll_guard_locations(source: str):
             or masked_poll_block[match.end():poll_semicolon].strip()
         ):
             raise AssertionError("poll request must remain a standalone statement")
+        _assert_no_control_transfer(
+            masked_poll_block, match.end(), post_guard, "post-poll"
+        )
         if masked_poll_block[poll_semicolon + 1:post_guard].strip():
             raise AssertionError(
                 "post-poll: executable statement found between response and deny guard"
             )
-        _assert_no_control_transfer(
-            masked_poll_block, match.end(), post_guard, "post-poll"
-        )
         if index == 0:
             first_pre_guard = pre_guard
         last_post_guard = post_guard

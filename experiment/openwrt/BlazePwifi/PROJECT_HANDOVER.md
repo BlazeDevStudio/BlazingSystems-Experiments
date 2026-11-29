@@ -1196,3 +1196,8 @@ No firmware sketch, CORE controller contract, QA assertion, finance, signer, wit
 ## PHX-HARDWARE UTC01 — poll adjacency harness correction
 
 The first implementation commit `45697982e3818902de5615e4d682c7387195dcaf` was re-read before treating CI as evidence. Two source-authoring issues were found: the adjacency span began at `post` rather than the required `(void)post` statement, and the newly added mutation regexes were over-escaped. The contract now anchors adjacency at the discarded cast expression, and the cases use single-escape raw Python regexes. The initial exact-head Mbed workflow #46212897883 was in progress during this correction; its result will be reported separately from the corrected-head runs. No production sketch or shared interface changed.
+
+
+## PHX-HARDWARE UTC01 — preserve specific control-transfer diagnostics
+
+Exact-head Poll run [#46213031556](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46213031556), job `141190767158`, failed in the new source-extracted poll lab after module-boundary and earlier GPIO/poll simulations passed. The injected early-return case was correctly rejected, but the new adjacency assertion ran before the existing control-transfer assertion, so the test's expected diagnostic did not match. This is a test-order/oracle issue, not a firmware failure. The contract now checks control-transfer bypasses first, then checks executable-statement adjacency; this preserves the existing precise early-return diagnostic while still rejecting state-reenable/applyOutputs injections. The corrected exact-head Poll run is required before this task is considered CI VERIFIED.
