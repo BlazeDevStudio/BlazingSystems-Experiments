@@ -1,3 +1,11 @@
+## PHX-HARDWARE UTC08 — remote-config deny-lab modularization (2026-11-29)
+
+**PR #381:** OPEN / DRAFT / UNMERGED · **Pre-change HEAD:** e620e55b25f4a62d10be5da1230b0a8c437da581 · **Task:** PHX-HW-381-REMOTE-CONFIG-DENY-LAB-MODULARIZATION-20261129T08Z.
+
+A behavior-preserving cleanup separates the 173-line Hardware-owned remote-config deny lab into a pure source contract, C++ harness/compiler runner, board-case orchestrator and thin CLI. Added an AST module-boundary guard and wired its path filters/step into the exact-source Poll workflow. Existing source assertions, 6/6 payload/polarity cases and missing-deny mutation are moved without semantic changes. No production .ino, shared API, financial state, signer, witness or QA-owned source changed.
+
+**At commit creation:** local execution NOT RUN; exact-head Poll CI pending; physical acceptance NOT TESTED. CORE/QA contract review and prior PAY-0745/controller parity blockers remain open. Private v11 registry unavailable; no Drive connector. Keep coin/relay DENIED. Next: inspect exact-head Poll job and module-boundary output; do not port active-v0.6 behavior until CORE/QA review.
+
 ## PHX-HARDWARE UTC07 — terminal docs-head CI and module-boundary verification (2026-11-29)
 
 **Role:** PHX-HARDWARE · **Task:** PHX-HW-381-GPIO-WRITER-LAB-MODULARIZATION-20261129T07Z  

@@ -4026,3 +4026,15 @@ An initial fixture commit `e81469c8` used an over-escaped newline and was not co
 - **Readiness:** CI VERIFIED for lab/source builds only; SIMULATED poll model; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 - **NEXT ACTION:** Master refreshes role/matrix pins; CORE/QA reconcile producer and pending-disposition contracts; Hardware remains deny-only.
 
+
+
+## PHX-HARDWARE UTC08 — remote-config deny-lab modularization (2026-11-29)
+
+- Task: PHX-HW-381-REMOTE-CONFIG-DENY-LAB-MODULARIZATION-20261129T08Z; PR #381 remains OPEN / DRAFT / UNMERGED, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- Pre-change branch head: e620e55b25f4a62d10be5da1230b0a8c437da581.
+- Refactored the Hardware-owned 173-line remote_config_deny_lab.py into remote_config_deny_lab_contract.py, remote_config_deny_lab_harness.py, remote_config_deny_lab_cases.py and a thin remote_config_deny_lab.py CLI. Added remote_config_deny_lab_module_contract.py to enforce AST function ownership and import boundaries.
+- Added all four module paths to push/PR workflow path filters and a dedicated module-boundary verification step before the existing source-extracted deny-only regression.
+- Existing source assertions, six payload/polarity host cases and missing-deny mutation were moved without intended semantic changes. No production .ino, controller API, coin/relay admission, pending journal, finance, signer, witness, migration, QA-owned source or COE destination changed.
+- Exact-head CI was pending when this ledger entry was authored; local execution NOT RUN. Record returned run/job IDs and terminal results in a follow-on append, not by editing this entry.
+- CORE/QA authenticated register/poll/receipt/disposition review remains required before any active-v0.6 intake-inhibit behavior port. Prior Native PAY-0745 and Full controller parity failures remain unresolved.
+- Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Private v11 Drive registry inaccessible; no older registry substituted.
