@@ -140,6 +140,38 @@ def build_and_run(board: str, write_logical: str, configure: str, expect_pass: b
         print(f"{board}: unsafe-order mutation rejected at exit {result.returncode}")
 
 
+
+def verify_extractor_lexical_regressions():
+    fixture = r'''
+void fixture() {
+    // A closing brace in a comment must not terminate extraction: }
+    /* Neither should these braces: { } */
+    const char *quoted = "brace decoys: { } and escaped quote: \" }";
+    const char character = '}';
+    const char *raw = R"tag(raw braces { } and quotes " )tag";
+    if (true) { actual_poll(); }
+}
+'''
+    extracted = extract(fixture, "fixture")
+    if "actual_poll();" not in extracted or not extracted.rstrip().endswith("}"):
+        raise RuntimeError("source extractor stopped at a comment/string brace decoy")
+
+    malformed_cases = (
+        ("unterminated block comment", "void fixture() { /*"),
+        ("unbalanced function", "void fixture() { actual_poll();"),
+    )
+    for label, malformed in malformed_cases:
+        try:
+            extract(malformed, "fixture")
+        except RuntimeError:
+            continue
+        raise RuntimeError(f"source extractor accepted {label}")
+
+    print("SOURCE_EXTRACTOR_LEXICAL_REGRESSION_PASS comments strings chars raw-strings malformed-input")
+
+
+verify_extractor_lexical_regressions()
+
 for board, path in BOARDS:
     source = path.read_text(encoding="utf-8")
     write_logical = extract(source, "writeLogical")
