@@ -55,6 +55,19 @@ def _assert_no_control_transfer(
         raise AssertionError(f"{label}: control transfer can bypass deny guard")
 
 def poll_guard_locations(source: str):
+    # The C/C++ preprocessor can replace a lexically valid deny call with a
+    # no-op. Reject direct define/undef directives, including continued lines,
+    # before treating the source-level guard calls as authoritative.
+    masked_source = mask_non_code(source)
+    logical_preprocessor = re.sub(r"\\\r?\n", "", masked_source)
+    if re.search(
+        r"(?m)^[ \t]*#[ \t]*(?:define|undef)[ \t]+denyRemoteControl\b",
+        logical_preprocessor,
+    ):
+        raise AssertionError(
+            "denyRemoteControl must not be macro-defined or undefined"
+        )
+
     loop = extract_function(source, "void loop()")
     masked_loop = mask_non_code(loop)
     if _coin_post_matches(loop):
