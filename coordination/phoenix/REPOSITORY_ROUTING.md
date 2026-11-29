@@ -1,3 +1,14 @@
+## PHX-MASTER UTC07 — current refs and migration routing
+
+- Experiments main `6be5d19b`; named development `blazepwifi-v0.5.3-development@aad3aade`; active v0.6 `2fbd2475`; Master input `d2ccce602`; COE main `a6513ab4`; COE PR #26 `b382d233`.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER owns only `coordination/phoenix/` and target remains null.
+- COE #26 intake/map pins Experiments source `6d4c9b` and destination branch `feature/pisowifi-cleanup-stabilization`; live PR branch is `integration/ecosystem-nonproprietary-candidate-20261111`. Keep FROZEN until owner repairs summary, test map, hashes, branch pin and license scope.
+- Private v11 and newer registry corrections NOT_RECOVERED. The latest accessible Library snapshot is v7 and is not a substitute. No Google Drive connector/action is exposed; no private registry IDs/content were published.
+- No migration staging or destination writes occurred. Source/destination tree, test identity and license comparisons remain pinned to the immutable source/PR refs in the UTC07 report.
+
+[UTC07 full audit](PHX_MASTER_UTC07_20261129_HW381_F734BEE_COE26_MANIFEST_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC06 — current refs and migration routing
 
 - Experiments main `6be5d19b`; named development `blazepwifi-v0.5.3-development@aad3aade`; active v0.6 `2fbd2475`; Master branch input `9856f555`; COE main `a6513ab4`; COE #26 `b382d233`.
