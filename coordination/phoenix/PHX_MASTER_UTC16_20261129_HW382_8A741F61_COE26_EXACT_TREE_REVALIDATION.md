@@ -181,7 +181,7 @@ Exact docs-head CI:
 
 At exact source/test `737b95f`, candidate ESP8266 blob `ce03d3d5572f5b8526f01137996c0e79b0d43924` and ESP32 blob `a25c0d86795ea791f07a64af0cfee154abdd85b8` each have zero `config_revision` occurrences and retain one `clearPending(true)` and one `clearPending(false)`. Active-base blobs `12c4bb82` and `29f1125d` each have one `config_revision`. The candidate branch's controller test blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` explicitly requires the field. This remains an unresolved producer/consumer contract mismatch. Do not add a decoy field, weaken QA or enable positive admission. CORE owns the authenticated producer contract; QA owns semantic assertions; HARDWARE owns firmware and host lab; MASTER owns coordination only.
 
-Issue #177 remains OPEN / P0 and its latest comment still pins older #382 docs/source refs `b775705a` / `f3701316`. Active v0.6 source order remains synchronous poll before first coin sample: ESP8266 lines 354→357; ESP32 lines 314→318. Hardware owns its PR/issue/leading-handover refresh. No physical coin/relay acceptance occurred.
+Issue #177 remains OPEN / P0. Its body retains historical #382 docs/source refs `b775705a` / `f3701316`, while latest Hardware comment [#7258866494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7258866494) reports current docs/ledger `ec57c374` and source/test `737b95f`. Active v0.6 source order remains synchronous poll before first coin sample: ESP8266 lines 354→357; ESP32 lines 314→318. Hardware owns its PR/issue/leading-handover refresh. No physical coin/relay acceptance occurred.
 
 ### 9.3 COE #26 exact source/destination revalidation
 
@@ -203,3 +203,10 @@ The canonical private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corre
 GitHub API tree/blob/PR/workflow/job inspections were executed. Master Python suite, `verify_coordination.py` and `test_architecture_contracts.py` remain NOT RUN because an authorized network-enabled non-Codex checkout is unavailable. These source/tree checks are not test-suite execution. Physical coin/relay tests, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED.
 
 No subsystem source, COE destination, private Drive record, owner branch, signing key, financial state or release artifact was changed. No merge, rebase, retarget, staging, copy, move, overwrite, cherry-pick, workflow dispatch, release, flash, payment operation, physical test or financial migration occurred. **PRODUCTION NO-GO.**
+
+
+## 10. UTC16 in-hour correction — latest HARDWARE #177 checkpoint is current (2026-11-29T16:49:21.792Z)
+
+The earlier UTC16 wording that described the latest #177 comment as stale was incorrect. The issue body still contains historical #382 docs/source pins `b775705a` / `f3701316`, but the latest Hardware checkpoint comment [#7258866494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7258866494) reports current docs/ledger HEAD `ec57c374c28a1834a52e35d488373fcaf0197e06`, source/test `737b95f19cabf638e9114923e158f34e8656ff29`, and firmware source `3e19848071ce10874f18c25ace1106aac3e33e1c`.
+
+The remaining record-cleanup action is for HARDWARE to refresh the issue body itself. MASTER must not edit that Hardware-owned issue or branch. This correction does not change #382 CI, deny-only status, active-v0.6 P0 source ordering, or production gates.
