@@ -1,3 +1,16 @@
+## PHX-MASTER UTC00 — integration decision and exact-head gates (2026-11-29T00:10:24Z)
+
+### HARDWARE stack
+- #354@fc842342 remains the active-v0.6 deny-only child. Poll #45864684458 PASS; Mbed #45864684325 3/3 PASS; Native #45864684295 FAIL; Full #45864684497 FAIL.
+- #381@913316bd is a cleanup-only child of #354, source/test 8ed7b58e. PR body now has current exact-head runs: Poll #46203760378 PASS, Mbed #46203760401 3/3 PASS, Full #46203760418 parity FAIL after 14/14 target/platform jobs PASS. Canonical handovers remain behind; Hardware owner must refresh.
+- #340@f70f6af passes six exact-head workflows but is based on #283 and uses legacy PendingRecord. Do not cherry-pick into active v0.6; only port the narrow deny-before/after-poll pattern onto #354 after CORE/QA review.
+- #380@6189b047 remains the separate combined DRAFT child of #377: Poll #46194206217 PASS, Mbed #46194206233 PASS, Full #46194206228 FAIL. #381 is not its replacement. Preserve #378/#379 open/unmerged and #376 separate.
+
+### COE #26 migration gate
+The exact source/destination refs are unchanged. Prior complete-tree evidence remains 61/61 runtime blob+mode matches and 19/19 test identities; actual runtime 46/15 vs declared 47/14; migration map 18/19, voucher row missing and two stale hashes; 145 source tests outside the selected intake; four in-scope legal artifacts exact. Five candidate workflows remain CANCELLED. **FROZEN / NO STAGING / NO DESTINATION WRITE.**
+
+---
+
 ## PHX-MASTER UTC23 — exact integration matrix correction (2026-11-29T00:05:26.972Z)
 
 ### Active v0.6 / P0 stack

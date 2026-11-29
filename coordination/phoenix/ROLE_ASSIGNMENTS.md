@@ -1,3 +1,26 @@
+## PHX-MASTER UTC00 — exact role heads, CI and owner routing (2026-11-29T00:10:24Z)
+
+| Role / PR | Exact head | Current status |
+|---|---|---|
+| PHX-CORE #252 | c82705f2 | Build #42698139210 PASS; owner-only |
+| PHX-RENTAL #289 | 68928774 | Build/native-auth PASS |
+| PHX-RENTAL #328 | 10fc200b | Build FAIL; API21/23, native-auth/recovery and APK identity PASS |
+| PHX-PISONET #255 | d01fd164 | Windows Release PASS |
+| PHX-QA #290 | 5c29d159 | Windows synthetic PASS |
+| PHX-QA #292 | 75a3f66d | No exact-head workflow |
+| PHX-RELEASE #291 | bf339a76 | No exact-head workflow; mergeable=false |
+| PHX-HARDWARE #354 | fc842342 | Poll/Mbed PASS; Native/Full FAIL |
+| PHX-HARDWARE #340 | f70f6af7 | Six exact-head workflows PASS; unselected legacy lineage |
+| PHX-HARDWARE #381 | 913316bd | Poll PASS; Mbed 3/3 PASS; Full parity FAIL after 14/14 target jobs |
+| PHX-HARDWARE #380 | 6189b047 | Poll/Mbed PASS; Full parity FAIL |
+| COE RELEASE #35 | bc57ba8e | Case-collision PASS; sandbox and Hardware/Shared FAIL |
+| COE CORE #45 | 9d76a134 | Overlay/Shell and case-collision PASS; not durable-finance acceptance |
+| COE INTERCON #49 | aeb8ff11 | Stage 5.1/case-collision PASS; Hardware/Shared FAIL |
+
+#381's PR body is now current at 913316bd; its canonical handovers still need exact-head 462037 run evidence. #340 is not selected for direct active-v0.6 integration. CORE remains owner-only; no source ownership changed.
+
+---
+
 ## PHX-MASTER UTC23 — exact role heads and routing (2026-11-29T00:05:26.972Z)
 
 | Role / PR | Exact head | Exact-head evidence / routing |

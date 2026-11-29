@@ -1,3 +1,16 @@
+## PHX-MASTER UTC00 — live refs and routing boundary (2026-11-29T00:10:24Z)
+
+- Experiments main 6be5d19b; development aad3aade; active v0.6 2fbd2475; Master input ae9bd53; COE main a6513ab4; COE #26 b382d233.
+- PR #288 currently has 282 changed paths, all under coordination/phoenix/. This update adds one report path; no subsystem or COE destination path.
+- OWNERSHIP_ROUTES.json remains blob e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY; PHX-MASTER target null. No route or owner changed.
+- #381 PR body now reflects docs head 913316bd and current exact-head CI; canonical Hardware handovers still need a 913316/run-462037 refresh. #381 remains separate from #380.
+- #340 is an unselected #283-lineage reference; no direct cherry-pick. #354 remains active-v0.6.
+- COE #26 remains FROZEN; no staging/copy/move/overwrite/destination write.
+- Private registry v11/newer corrections remain unavailable; no Google Drive connector/action. No historical substitute or private data published.
+- Experiments main/development metadata protected=false; rulesets empty; detailed protection reads 403. Repository administrator action remains required.
+
+---
+
 ## PHX-MASTER UTC23 — live refs and routing decision (2026-11-29T00:05:26.972Z)
 
 - Experiments main 6be5d19b; development aad3aade; active v0.6 2fbd2475; Master parent 039afce; COE main a6513ab; COE #26 b382d233.

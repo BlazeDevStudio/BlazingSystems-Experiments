@@ -1,3 +1,11 @@
+## PHX-MASTER UTC00 — P0 poll/contract lineage decision (2026-11-29T00:10:24Z)
+
+The current #340 evidence confirms a useful local deny-before/after-synchronous-poll pattern, but not a safe source transplant: #340 sketches use legacy PendingRecord blobs (ESP8266 c7b31b57 / ESP32 fc883d20), while active v0.6 uses BpPendingSequence blobs (ESP8266 12c4bb82 / ESP32 29f1125d) via v060_pending_sequence.h. #340 is based on #283, not active v0.6. Keep #340 unselected; port only the narrow local intake-inhibit behavior onto #354 after CORE/QA review, preserving the active sequence journal.
+
+#381 is cleanup-only under #354. Its PR body now pins 913316bd and current Poll/Mbed/Full runs, but canonical handovers do not yet record that head. #380 remains the separate combined DRAFT candidate under #377. CORE owns the authenticated versioned producer contract; HARDWARE owns deny-only consumption/inhibit; QA owns semantic parity; MASTER owns cross-role contracts only. No positive admission or pending clear is authorized.
+
+---
+
 ## PHX-MASTER UTC23 decision — P0 pre-poll intake-inhibit lineage (2026-11-29T00:05:26.972Z)
 
 **Contract decision:** a blocking synchronous poll must not leave the coin acceptor/relay enabled while pulse sampling is suspended. Interim behavior is fail-closed local intake inhibit before the request and continued denial after it; no unsigned poll field may re-enable coin, relay, LED or pending disposition.

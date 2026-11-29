@@ -1,3 +1,15 @@
+## PHX-MASTER UTC00 — #381 handover freshness correction, #340 lineage and COE #26 hold (2026-11-29T00:10:24Z)
+
+[UTC00 full audit](PHX_MASTER_UTC00_20261129_HW381_HANDOVER_FRESHNESS_340_LINEAGE_COE26_ROLE_CI_AUDIT.md).
+
+- #381 PR body now pins docs head 913316bd and exact Poll/Mbed/Full runs; this supersedes UTC23's stale-PR-body note. Canonical PROJECT_HANDOVER/CURRENT_STATE/dedicated handover still do not record 913316bd and its 462037 runs; Hardware owns that refresh.
+- #340 passes its own six exact-head CI workflows but is based on #283 and uses legacy PendingRecord, not active-v0.6 BpPendingSequence. Do not cherry-pick; port only the narrow deny-before/after-poll pattern onto #354 after CORE/QA review.
+- #381 remains cleanup-only under #354; #380 remains the separate combined DRAFT under #377. COE #26 remains FROZEN with the existing exact-tree/test-map defects; no staging.
+- Live refs: main 6be5d19b; development aad3aade; active v0.6 2fbd2475; Master input ae9bd53; COE main a6513ab4; #26 b382d233.
+- Cleanup #266 OPEN / 0-of-7; P0 #177 OPEN; private registry v11/newer corrections NOT RECOVERED; Master tests/CI NOT RUN; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC23 — #381 exact head, #340 P0 lineage decision, COE #26 provenance (2026-11-29T00:05:26.972Z)
 
 [UTC23 full audit](PHX_MASTER_UTC23_20261128_HW381_913316_340_LINEAGE_COE26_PROVENANCE.md).

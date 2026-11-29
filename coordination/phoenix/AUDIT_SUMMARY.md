@@ -1,3 +1,19 @@
+## PHX-MASTER UTC00 — current-head audit (2026-11-29T00:10:24Z)
+
+**Result:** Master coordination-only update; PR #288 remains OPEN/DRAFT/UNMERGED; COE #26 FROZEN; cleanup #266 OPEN/0-of-7; P0 #177 OPEN; PRODUCTION NO-GO.
+
+- Current refs: Experiments main 6be5d19b, development aad3aade, active v0.6 2fbd2475, Master input ae9bd53; COE main a6513ab4 and #26 b382d233.
+- #381 PR body is current at docs head 913316bd, but canonical handovers remain stale (dedicated handover 479970a5; PROJECT_HANDOVER/CURRENT_STATE still cite #46199049900 at bc1e28f). Poll/Mbed PASS; Full parity FAIL after 14/14 target/platform jobs PASS.
+- #340 exact CI passes, but legacy PendingRecord/sketch blobs differ from active-v0.6 BpPendingSequence; no direct cherry-pick. #354 remains active deny-only parent; #380 remains separate combined candidate.
+- Role CI refreshed: CORE #252 PASS; RENTAL #289 PASS; #328 build FAIL with three scoped checks PASS; PISONET #255 PASS; QA #290 PASS; #292 and RELEASE #291 no exact-head runs; COE #35/#49 have Hardware/Shared failures; #45 scoped checks PASS.
+- COE #26 exact refs unchanged, so prior 61/61 runtime and 19/19 test identities remain valid; 46/15 vs 47/14 classification, 18/19 map rows, voucher omission and two stale hashes remain. Five workflows CANCELLED; no staging.
+- Private Drive v11/newer corrections not recovered; no Google Drive connector. Main/development metadata protected=false; rulesets empty; detailed protection API 403.
+- No authenticated non-Codex checkout; Master suite/verifier NOT RUN and Master Actions query returned zero runs.
+
+[UTC00 report](PHX_MASTER_UTC00_20261129_HW381_HANDOVER_FRESHNESS_340_LINEAGE_COE26_ROLE_CI_AUDIT.md)
+
+---
+
 ## PHX-MASTER UTC23 — audit summary (2026-11-29T00:05:26.972Z)
 
 **Result:** coordination audit committed; PR #288 remains OPEN/DRAFT/UNMERGED; COE #26 FROZEN; cleanup #266 OPEN/0-of-7; P0 #177 OPEN; PRODUCTION NO-GO.
