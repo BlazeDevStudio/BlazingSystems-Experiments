@@ -1,3 +1,13 @@
+## PHX-MASTER UTC12 — audit summary (2026-11-29T12:21Z)
+
+Master-only coordination update. Parent 8806d78a0a0b344a5ce3d11bd8db534c73a9633e; PR #288 OPEN/DRAFT/UNMERGED; live main 6be5d19b, PR base f4e8a891. The 298 pre-existing PR files were all verified under coordination/phoenix; this update adds only Master-owned documents/report.
+
+- #381 latest docs/source-test 76baeb38 / 9d0f8a91: Poll and Mbed pass; Native PAY-0745 and Full Controller parity fail. Startup deny order is host CI evidence, not pulse-loss fix or hardware acceptance.
+- COE #26 exact-tree audit: 61/61 runtime records, actual 46/15 vs 47/14 summary; 4+15 test identities, map 14 rows / 2 stale / voucher missing; 3 exact in-scope license files and TailAdmin NOTICE missing; wrong destination branch pin; five workflows cancelled. No staging.
+- Role PR exact-head CI is recorded in the UTC12 role matrix. CORE/HARDWARE source ownership unchanged.
+- Drive v11/newer corrections inaccessible; no Drive connector; no older registry substituted. Branch-protection endpoint 403. Cleanup #266 0/7; #172 and #177 OPEN.
+- Remote source/tree comparisons executed. Master Python suite, verifier and Master CI NOT RUN; physical tests NOT TESTED. PRODUCTION NO-GO.
+
 ## PHX-MASTER UTC11 — terminal live-state summary (2026-11-29T12:03:33.624Z)
 
 - Master input `5e4fa8e0cc846f8f70a6e20585826ae7b700cb0d`; PR #288 OPEN / DRAFT / UNMERGED. Live main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` differs from PR base pointer `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; no rebase/retarget.

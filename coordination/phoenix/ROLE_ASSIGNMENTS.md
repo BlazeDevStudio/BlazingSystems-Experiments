@@ -1,3 +1,21 @@
+## PHX-MASTER UTC12 — exact live role heads and CI (2026-11-29T12:21Z)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| CORE #252 | c82705f2 | Build #42698139210 PASS; owner-only. |
+| RENTAL #289 | 68928774 | Build #43653329229 + native-auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b | Full #45622918468 FAIL (ESP32 missing mbedtls/sha256.h); API21/23, native-auth and APK identity PASS. |
+| PISONET #255 | d01fd164 | Windows Release #42462978704 PASS. |
+| QA #290 | 5c29d159 | Windows synthetic #43633486963 PASS. |
+| QA #292 | 75a3f66d | No exact-head workflow; base Master b1ca02e2 is stale. |
+| RELEASE #291 | bf339a76 | No exact-head workflow returned. |
+| HARDWARE #381 | docs 76baeb38; source/test 9d0f8a91 | Poll #46261556941 PASS; Mbed #46261556961 3/3 PASS; Native #46261557004 PAY-0745 FAIL; Full #46261557122 Controller parity FAIL. PR body still pins older heads. |
+| COE RELEASE #35 | bc57ba8e | Case collision PASS; sandbox/Bubblewrap and Hardware/Shared appliance-profile validation FAIL. |
+| COE CORE #45 | 9d76a134 | Overlay/Shell and case-collision PASS. |
+| COE INTERCON #49 | aeb8ff11 | Stage 5.1 and case-collision PASS; ESP32 Hardware/Shared compile FAIL. |
+
+CORE remained read-only. Separate enabled PHX-HARDWARE continuation was left untouched. Master does not take over role source branches.
+
 ## PHX-MASTER UTC11 — exact live role heads and CI (2026-11-29T12:02:15.413Z)
 
 | Role / PR | Exact head | Exact-head result / owner action |

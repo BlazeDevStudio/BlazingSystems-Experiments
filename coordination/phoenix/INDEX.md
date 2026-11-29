@@ -1,3 +1,11 @@
+## PHX-MASTER UTC12 — current live state (2026-11-29T12:21Z)
+
+- [UTC12 exact-head, startup-deny and COE #26 provenance report](PHX_MASTER_UTC12_20261129_HW381_STARTUP_DENY_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
+- Master parent HEAD 8806d78a0a0b344a5ce3d11bd8db534c73a9633e; PR #288 OPEN / DRAFT / UNMERGED. Live main 6be5d19b; PR base f4e8a891 remains stale; no rebase/retarget.
+- HARDWARE #381 docs 76baeb38 / source-test 9d0f8a91: Poll/Mbed PASS, Native PAY-0745 FAIL, Full Controller parity FAIL. Startup deny-order host contract is CI VERIFIED only; active v0.6 poll-before-first-sample P0 #177 remains OPEN.
+- COE #26 remains FROZEN: runtime 61/61 identities, actual 46/15 vs summary 47/14; 4 original +15 derived test identities, map 14 derived rows with 2 stale hashes and missing voucher row; TailAdmin NOTICE missing; branch pin mismatch; five workflows CANCELLED.
+- Private Drive v11/newer corrections inaccessible; no Drive connector. Master suite/verifier NOT RUN. Cleanup #266 OPEN / 0-of-7. PRODUCTION NO-GO.
+
 ## PHX-MASTER UTC11 — current live checkpoint (2026-11-29T12:02:15.413Z)
 
 - [UTC11 exact-head role-CI and COE provenance report](PHX_MASTER_UTC11_20261129_HW381_B79DEF_COE26_EXACT_TREE_AND_ROLE_CI_REVALIDATION.md).

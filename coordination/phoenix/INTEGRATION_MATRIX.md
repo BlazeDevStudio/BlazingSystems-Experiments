@@ -1,3 +1,15 @@
+## PHX-MASTER UTC12 — integration and migration matrix (2026-11-29T12:21Z)
+
+| Boundary | Exact refs | Result |
+|---|---|---|
+| Active v0.6 coin intake | 2fbd2475; ESP8266 354→357; ESP32 314→318 | P0 #177 OPEN: synchronous poll precedes first coin sample; source inspection only. |
+| HARDWARE #381 startup deny | source/test 9d0f8a91; docs 76baeb38 | Startup setup-order mutation contract PASS in Poll; no production sketch or physical relay proof. |
+| HARDWARE #381 Native / Full | #46261557004 / #46261557122 | PAY-0745 disposition and Controller protocol parity FAIL; no dummy calls/fields. |
+| COE #26 runtime | source 6d4c9b48; destination b382d233 | 61/61 blob+mode records match; actual 46 identical / 15 derived vs stale 47/14 summary. |
+| COE #26 tests | same exact trees | 4/4 original and 15/15 derived test blobs match SOURCE_INTAKE; map has 14 derived rows, two stale hashes and missing voucher row. |
+| COE #26 licensing | same exact trees | Root LICENSE, QR LICENSE, TailAdmin LICENSE exact; TailAdmin NOTICE missing. |
+| COE #26 CI | PR #26@b382d233 | Five candidate workflows CANCELLED; FROZEN / NO STAGING. |
+
 ## PHX-MASTER UTC11 — current integration evidence (2026-11-29T12:02:15.413Z)
 
 | Boundary | Exact refs | Result |
