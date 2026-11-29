@@ -5,7 +5,8 @@
 > Shared `firmware_lab_process.py` bounds C++ compilation to 30s and generated harnesses to 5s; preserves bounded partial timeout output; tests compile/harness/nonpositive timeout injections. Poll lab reuses the helper; output lab has five bounded process call sites and zero direct `subprocess.run`.
 > Poll #46311668905: exact-source `141499221839`, Mbed 3.3.13 `141499222024`, Mbed 4.0.0 `141499221909` all PASS. Native #46311668860 job `141499222040` PASS. Poll logs also confirm append-only ledger, deny/startup, 4/4 output sequence and PSA failure-injection checks.
 > Full #46311668837: HND-0700 PASS, CI-0701 PASS, validate `141499367462` FAIL at `tests/controllers.sh:21` (`config_revision` absent in both candidate sketches; one occurrence in each current-main sketch). Target matrix 14/14 PASS, including Android job `141499367435`. Downstream update/simulation/signing/publication skipped.
-> No production firmware, GPIO runtime, coin/relay admission, controller/API, pending journal, finance, signer, witness, migration, QA source or COE destination changed. #382 remains deny-only; P0 #177 remains OPEN. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
+> Latest docs-head Full #46312272956 at docs head `6deb44d82e4ce7429a5b4cc885486735b9460025`: HND-0700/CI-0701 PASS; validation `141501230263` fails at the same controller parity assertion; all 14/14 target/platform jobs PASS.> No production firmware, GPIO runtime, coin/relay admission, controller/API, pending journal, finance, signer, witness, migration, QA source or COE destination changed. #382 remains deny-only; P0 #177 remains OPEN. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
 > [Detailed UTC21 handover](2026-11-29-hw-shared-bounded-process-helper-utc21.md).
 <!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:END -->
 
