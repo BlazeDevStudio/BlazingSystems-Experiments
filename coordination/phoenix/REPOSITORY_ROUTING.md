@@ -1,3 +1,12 @@
+## PHX-MASTER UTC15 routing addendum (2026-11-29T15:50:59Z)
+
+HARDWARE #382 remains on its existing PHX-HARDWARE source route and advanced to source/test HEAD f37013165, direct child of active v0.6@2fbd2475. The new change is a source-extracted Poll harness preprocessor-integrity test; no Master route, target path or ownership changes. Poll/Native exact-head runs pass; Full is blocked by HND-0700 because Hardware handovers lag the source/workflow change. The PR body and CURRENT_STATE/PROJECT_HANDOVER still pin prior refs. HARDWARE owns their refresh and rerun.
+
+COE #26 remains a frozen destination candidate on integration/ecosystem-nonproprietary-candidate-20261111 while SOURCE_INTAKE.json pins feature/pisowifi-cleanup-stabilization. Its Pisowifi intake covers 61 runtime files but not the separate Hardware firmware paths; those firmware blobs differ from the pinned source snapshot and need an owner-supplied Hardware provenance/test map. No destination staging or write is authorized by this addendum.
+
+OWNERSHIP_ROUTES.json remains 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null. CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source paths remain owner-only. The canonical private Drive registry v11 and newer corrections remain NOT ACCESSIBLE; no older registry snapshot was substituted.
+---
+
 ## PHX-MASTER UTC13 routing addendum (2026-11-29T13:40:29Z)
 
 HARDWARE PR #382 (`phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`) is covered by the existing PHX-HARDWARE source route for the two Vendo sketches and their host-lab/workflow files. It is a separate direct child of active v0.6@2fbd2475, not a destination-migration route and not a child of #381/#354. No ownership route, target path, or copy permission changes. OWNERSHIP_ROUTES.json remains 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null.
