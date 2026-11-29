@@ -1,3 +1,13 @@
+## PHX-MASTER UTC04 correction — current HARDWARE #381 head (2026-11-29T04:50:44Z)
+
+| Role / PR | Current exact head | Exact-head CI |
+|---|---|---|
+| PHX-HARDWARE #381 | `2fe696f70fae2c4263ec96513467ac5a874b86e5` | Source/test `71f64b73`; Poll #46226536730 PASS; Native #46226536825 IN_PROGRESS; Mbed #46226536771 PENDING; build #46226536790 QUEUED |
+
+Latest 2fe696f7 commit is a handover-only docs addition; source/test remains 71f64b73. Earlier 71f64b73 terminality must not be inferred for 2fe696f7. HARDWARE owns the PR body/#177/handover refresh.
+
+---
+
 ## PHX-MASTER UTC04 — exact role heads and CI (2026-11-29T04:45Z)
 
 | Role / PR | Exact head | Exact-head evidence |

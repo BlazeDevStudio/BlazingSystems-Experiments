@@ -1,3 +1,11 @@
+## PHX-MASTER UTC04 correction — #381 moved after initial checkpoint (2026-11-29T04:50:44Z)
+
+- #381 docs head advanced from 71f64b73 to 2fe696f7; source/test remains 71f64b73. New head adds a Hardware handover document only.
+- Current 2fe696f7 CI: Poll PASS, Native IN_PROGRESS, Mbed PENDING, build QUEUED. No current-head Full result; prior-head terminal results are not transferred.
+- HARDWARE owns PR/#177/handover freshness. CORE/QA own authenticated controller and PAY-0745 semantics. Master remains coordination-only.
+
+---
+
 ## PHX-MASTER UTC04 — exact-head audit and blockers (2026-11-29T04:45Z)
 
 - Master branch before update `b883d1dcda07ac0a7a003040bc4373e10652aa86`; main@6be5d19b; named development@aad3aade; active v0.6@2fbd2475; COE main@a6513ab4; #26@b382d233. PR #288 remains OPEN/DRAFT/UNMERGED on base main@f4e8a891; no rebase or merge.

@@ -1,3 +1,11 @@
+## PHX-MASTER UTC04 correction — #381 current docs head 2fe696f7 (2026-11-29T04:50:44Z)
+
+- Current #381 docs head `2fe696f70fae2c4263ec96513467ac5a874b86e5`; source/test remains `71f64b73cb293a3c7e25e39ba6e851cb9ea9ed75`.
+- Exact-head Poll #46226536730 PASS; Native #46226536825 IN_PROGRESS; Mbed #46226536771 PENDING; build #46226536790 QUEUED. No terminal Full result at this head.
+- The latest docs commit adds the Hardware-owned poll-response handover only. HARDWARE must refresh its PR body and #177 pointer; Master does not edit Hardware files.
+
+---
+
 ## PHX-MASTER UTC04 — current Hardware and COE integration gates (2026-11-29T04:45Z)
 
 ### HARDWARE / P0 #177

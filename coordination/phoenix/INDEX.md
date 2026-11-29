@@ -1,3 +1,13 @@
+## PHX-MASTER UTC04 correction — #381 latest docs head 2fe696f7 (2026-11-29T04:50:44Z)
+
+[Same-hour correction report](PHX_MASTER_UTC04_CORRECTION_20261129_HW381_2FE696F7.md).
+
+- #381 docs/PR head is now `2fe696f7`; latest source/test head remains `71f64b73` (test-only host-lab negative mutations). The new docs commit adds one HARDWARE handover file only.
+- Exact 2fe696f7 CI: Poll #46226536730 PASS; Native #46226536825 IN_PROGRESS; Mbed #46226536771 PENDING; BlazePwifi build #46226536790 QUEUED. No terminal Full result yet. Do not transfer earlier-head results.
+- #381 PR body and #177 pointer still need HARDWARE-owner refresh. CORE/QA retain contract ownership; Master did not edit Hardware files.
+
+---
+
 ## PHX-MASTER UTC04 — 2026-11-29T04:45Z: #381@71f64b73 exact-head CI and COE #26 frozen intake
 
 [UTC04 full report](PHX_MASTER_UTC04_20261129_HW381_71F64B_COE26_ROLE_CI_REVALIDATION.md).
