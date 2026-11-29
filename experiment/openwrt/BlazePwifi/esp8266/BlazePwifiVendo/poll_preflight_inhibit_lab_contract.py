@@ -55,12 +55,12 @@ def _assert_no_control_transfer(
         raise AssertionError(f"{label}: control transfer can bypass deny guard")
 
 def poll_guard_locations(source: str):
-    # The C/C++ preprocessor can neutralize either the deny function or the
-    # physical-output refresh it invokes. Reject direct define/undef directives
-    # for both safety-critical functions, including continued logical lines.
+    # The C/C++ preprocessor can neutralize the deny function, physical-output
+    # refresh, or coin-input sampler. Reject direct define/undef directives for
+    # all three safety-critical functions, including continued logical lines.
     masked_source = mask_non_code(source)
     logical_preprocessor = re.sub(r"\\\r?\n", "", masked_source)
-    for protected_function in ("denyRemoteControl", "applyOutputs"):
+    for protected_function in ("denyRemoteControl", "applyOutputs", "digitalRead"):
         if re.search(
             rf"(?m)^[ \t]*#[ \t]*(?:define|undef)[ \t]+{re.escape(protected_function)}\b",
             logical_preprocessor,
