@@ -82,7 +82,7 @@ def build_and_run(hex_fn):
 
 class String {
 public:
-    explicit String(const char *value) : value_(value ? value : "") {}
+    String(const char *value) : value_(value ? value : "") {}
     const char *c_str() const { return value_.c_str(); }
     size_t length() const { return value_.size(); }
     bool isEmpty() const { return value_.empty(); }
