@@ -84,3 +84,16 @@ No secret provisioning, live money, physical flash, device reset, migration, mer
   "updated_utc": "2026-11-29T04:50:21.212Z"
 }
 ```
+
+
+## Terminal docs-head recheck — 2fe696f (2026-11-29 UTC04)
+
+The earlier "pending/in progress at last check" status above is historical and is superseded by these terminal observations:
+
+- Poll [#46226536730](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226536730), job 141232754337: **PASS**.
+- Native [#46226536825](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226536825), job 141232754803: **FAIL** at QA-owned PAY-0745 assertion requiring clearPending(true/false) callsites; the deny-only candidate intentionally has no disposition callsites.
+- Mbed [#46226536771](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226536771): **3/3 PASS** — source contract 141233226128, ESP32 core 3.3.13 141233226209, core 4.0.0 141233225992.
+- Full [#46226536790](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226536790): **terminal FAIL** at QA-owned tests/controllers.sh, which requires config_revision in both candidate sketches. Candidate ESP8266/ESP32 blobs 4eac4226 / 0c698078 have zero occurrences; main blobs bfb94920 / 117c6e93 each have one. No decoy field or unsigned configuration consumption was added. Android and all 14/14 target/platform jobs passed; update, simulation, signing and publication stages were skipped.
+- Master refreshed ROLE_ASSIGNMENTS.md and INTEGRATION_MATRIX.md at PR #288 head 0c9035a8; both now pin #381 at docs head 2fe696f. PR #381 body and the #177/#172 UTC04 checkpoints were refreshed.
+
+This exact-head result remains **CI VERIFIED (partial)**, not hardware acceptance. Physical GPIO/coin/relay/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
