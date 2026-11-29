@@ -2,10 +2,13 @@
 
 import codecs
 import io
+import os
+import signal
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 COMPILE_TIMEOUT_SECONDS = 30
@@ -30,23 +33,44 @@ def _read_bounded_tail(stream):
     return tail
 
 
+def _kill_process_tree(process):
+    """Kill the isolated process group so descendants cannot keep pipes open."""
+    pid = getattr(process, "pid", None)
+    if os.name == "posix" and isinstance(pid, int):
+        try:
+            os.killpg(pid, signal.SIGKILL)
+            return
+        except ProcessLookupError:
+            return
+        except OSError:
+            pass
+    try:
+        process.kill()
+    except OSError:
+        pass
+
+
 def run_with_timeout(
     command,
     timeout_seconds: int,
     label: str,
     popen_factory=subprocess.Popen,
 ):
-    """Run a process with a hard timeout and bounded-memory stdout/stderr tails."""
+    """Bound process runtime and pipe-drain time, including inherited child pipes."""
     if timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be positive")
 
-    process = popen_factory(
-        command,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        bufsize=0,
-    )
+    popen_options = {
+        "stdin": subprocess.DEVNULL,
+        "stdout": subprocess.PIPE,
+        "stderr": subprocess.PIPE,
+        "bufsize": 0,
+    }
+    if os.name == "posix":
+        # Make the child a process-group leader so timeout cleanup includes
+        # descendants that inherit stdout/stderr and otherwise hold readers open.
+        popen_options["start_new_session"] = True
+    process = popen_factory(command, **popen_options)
     captured = {"stdout": "", "stderr": ""}
     capture_errors = {}
 
@@ -65,16 +89,42 @@ def run_with_timeout(
     for reader in readers:
         reader.start()
 
+    deadline = time.monotonic() + timeout_seconds
+    timeout_cause = None
+    returncode = None
     try:
         returncode = process.wait(timeout=timeout_seconds)
     except subprocess.TimeoutExpired as exc:
+        timeout_cause = exc
+
+    # A parent may exit successfully while a grandchild still owns an inherited
+    # pipe. Include reader completion in the same wall-clock timeout.
+    for reader in readers:
+        remaining = max(0.0, deadline - time.monotonic())
+        reader.join(timeout=remaining)
+
+    if timeout_cause is not None or any(reader.is_alive() for reader in readers):
+        _kill_process_tree(process)
         try:
-            process.kill()
-        except OSError:
-            pass
-        process.wait()
+            returncode = process.wait(timeout=1.0)
+        except subprocess.TimeoutExpired:
+            try:
+                process.kill()
+            except OSError:
+                pass
+            try:
+                returncode = process.wait(timeout=1.0)
+            except subprocess.TimeoutExpired as exc:
+                raise RuntimeError(
+                    f"{label}: process did not terminate after timeout cleanup"
+                ) from exc
+
         for reader in readers:
-            reader.join()
+            reader.join(timeout=1.0)
+        if any(reader.is_alive() for reader in readers):
+            raise RuntimeError(
+                f"{label}: stdout/stderr readers remained blocked after process-tree termination"
+            )
 
         details = []
         if captured["stdout"]:
@@ -82,12 +132,11 @@ def run_with_timeout(
         if captured["stderr"]:
             details.append("partial stderr:\n" + captured["stderr"])
         suffix = "\n".join(details) if details else "no partial output captured"
+        cause = timeout_cause or subprocess.TimeoutExpired(command, timeout_seconds)
         raise AssertionError(
             f"{label}: timed out after {timeout_seconds}s\n{suffix}"
-        ) from exc
+        ) from cause
 
-    for reader in readers:
-        reader.join()
     if capture_errors:
         name, error = next(iter(capture_errors.items()))
         raise RuntimeError(f"{label}: failed to capture {name}: {error}") from error
@@ -258,9 +307,6 @@ def verify_subprocess_timeout_regressions():
 
     # A successful parent can leave descendants holding inherited pipes open.
     # The overall timeout must include pipe draining, not only parent.wait().
-    import os
-    import time
-
     if os.name == "posix":
         descendant_script = (
             "import os,time; pid=os.fork(); "

@@ -175,6 +175,45 @@ if not any(
 ):
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: stdout/stderr must be drained concurrently")
 if not any(
+    isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Attribute)
+    and isinstance(node.func.value, ast.Name)
+    and node.func.value.id == "os"
+    and node.func.attr == "killpg"
+    for node in ast.walk(process_module)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: timeout must terminate the isolated process group")
+if not any(
+    isinstance(node, ast.Constant) and node.value == "start_new_session"
+    for node in ast.walk(process_module)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: POSIX Popen must isolate a new process session")
+if not any(
+    isinstance(node, ast.Attribute)
+    and isinstance(node.value, ast.Name)
+    and node.value.id == "signal"
+    and node.attr == "SIGKILL"
+    for node in ast.walk(process_module)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: process-group timeout termination must be forceful")
+if not any(
+    isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Attribute)
+    and isinstance(node.func.value, ast.Name)
+    and node.func.value.id == "time"
+    and node.func.attr == "monotonic"
+    for node in ast.walk(process_module)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: overall process/pipe deadline is missing")
+if not any(
+    isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Attribute)
+    and node.func.attr == "join"
+    and any(keyword.arg == "timeout" for keyword in node.keywords)
+    for node in ast.walk(process_module)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: output readers must use bounded joins")
+if not any(
     isinstance(node, ast.Name) and node.id == "MAX_PROCESS_OUTPUT_CHARS"
     for node in ast.walk(process_module)
 ):
@@ -201,5 +240,5 @@ if local_process_helpers:
         + ", ".join(sorted(local_process_helpers))
     )
 
-print("OUTPUT_PROCESS_BOUNDARY_PASS shared-helper streaming-bounded-tail poll+output compile=30s harness=5s callsites=5")
+print("OUTPUT_PROCESS_BOUNDARY_PASS shared-helper streaming-bounded-tail process-tree-timeout poll+output compile=30s harness=5s callsites=5")
 
