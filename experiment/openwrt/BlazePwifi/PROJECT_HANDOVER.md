@@ -3,7 +3,7 @@
 >
 > - Repository: `BlazeDevStudio/BlazingSystems-Experiments`; issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177); draft PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382).
 > - Branch: `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`, direct child of `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
-> - **Source/test SHA:** `0b7f5c6c6c6cc2346fa98b8c165d0b261b66eed7`.
+> - **Source/test SHA:** `619965a1df869741dc1bd5e43b8ca3cd277ee273`.
 > - Proven test gap: the poll-intake harness previously replaced the firmware's `writeLogical()` with a hand-written stub. The test therefore exercised the output predicate but did not compile the actual firmware's active-high/active-low GPIO mapping.
 > - Correction: extract and compile each board's real `writeLogical()` body; route its actual `digitalWrite()` calls into a host recorder; assert relay and LED ON/OFF levels for both polarities; inject an inverted polarity implementation and require rejection. Exactly one `digitalWrite()` call is required in the extracted writer.
 > - No production `.ino`, controller API, finance, pending journal, signer, witness, migration, QA-owned source or COE destination changed.
@@ -776,3 +776,14 @@ The prior poll-intake harness implemented a test-only `writeLogical()` stub. Tha
 The C++ harness now verifies both relay and LED ON/OFF output levels for active-high and active-low configurations. It also injects an inverted `on == activeHigh` mapping and requires the compiled test to fail. The source contract rejects a writer with anything other than one `digitalWrite()` call. This closes a test-coverage gap; it does not establish electrical polarity on a physical board.
 
 No production sketch or shared controller/finance contract changed. Coin/relay admission remains denied. The new exact-head Poll/PSA workflow is pending; previous #382 Poll/PSA and Native runs passed, while Full remained blocked at QA-owned controller protocol parity after target builds passed. Physical coin/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+
+## PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION — source/test runner correction
+
+**source/test SHA:** `619965a1df869741dc1bd5e43b8ca3cd277ee273`  
+**Previous source/test SHA:** `0b7f5c6c6c6cc2346fa98b8c165d0b261b66eed7`  
+**PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)
+
+The first exact-head Poll attempt at docs head `bc44b0c89c711ff8f78ad90617bca28efd108fc7` stopped at the new handover guard because an intermediate tree update did not retain the documentation tree. The next attempt at `27306457ce640be8388f06f3052c8cfa213d8d4f` confirmed all handover markers but exposed a test-runner call-signature mismatch after the harness was changed to accept the complete generated C++ source. The runner now writes the supplied harness source directly, and the remaining deny-state mutation now constructs its harness through the same source-backed writer path. These were harness/coordination failures, not firmware target failures. Exact-head CI after this correction is pending.
+
+The source-backed GPIO polarity test compiles the actual `writeLogical()` body and injects an inverted mapping. No production sketch changed. Physical GPIO voltage/polarity acceptance remains NOT TESTED.

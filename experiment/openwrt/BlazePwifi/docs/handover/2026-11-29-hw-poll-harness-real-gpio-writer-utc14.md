@@ -6,7 +6,7 @@
 - **PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) — OPEN / DRAFT / UNMERGED
 - **Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`
 - **Base:** `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`
-- **source/test SHA:** `0b7f5c6c6c6cc2346fa98b8c165d0b261b66eed7`
+- **source/test SHA:** `619965a1df869741dc1bd5e43b8ca3cd277ee273`
 - **Updated:** 2026-11-29T14:38:46Z
 
 ## Defect and correction
@@ -40,3 +40,14 @@ No production `.ino`, shared CORE API, accounting/receipt semantics, pending jou
 ## Next exact action
 
 PHX-QA independently reviews the source-backed polarity regression. PHX-CORE/QA resolve the authenticated controller response contract and the `config_revision` semantic mismatch. PHX-HARDWARE keeps the candidate deny-only until those reviews and the physical noncustomer acceptance gates are satisfied.
+
+
+## PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION — source/test runner correction
+
+**source/test SHA:** `619965a1df869741dc1bd5e43b8ca3cd277ee273`  
+**Previous source/test SHA:** `0b7f5c6c6c6cc2346fa98b8c165d0b261b66eed7`  
+**PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)
+
+The first exact-head Poll attempt at docs head `bc44b0c89c711ff8f78ad90617bca28efd108fc7` stopped at the new handover guard because an intermediate tree update did not retain the documentation tree. The next attempt at `27306457ce640be8388f06f3052c8cfa213d8d4f` confirmed all handover markers but exposed a test-runner call-signature mismatch after the harness was changed to accept the complete generated C++ source. The runner now writes the supplied harness source directly, and the remaining deny-state mutation now constructs its harness through the same source-backed writer path. These were harness/coordination failures, not firmware target failures. Exact-head CI after this correction is pending.
+
+The source-backed GPIO polarity test compiles the actual `writeLogical()` body and injects an inverted mapping. No production sketch changed. Physical GPIO voltage/polarity acceptance remains NOT TESTED.
