@@ -1,3 +1,18 @@
+## PHX-MASTER UTC21 routing addendum (2026-11-29T21:44:31.447Z)
+
+PHX-MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.
+
+HARDWARE #383 remains on its existing PHX-HARDWARE route as a child of #382@ `89660598`. Current docs head `47dd4c91`, source/test `a7e68b8`; exact Poll/Native pass and exact-head Full/Build fails controller parity. HARDWARE owns firmware/lab implementation and its stale #177/#172 pointers; CORE owns authenticated producer semantics; QA owns independent assertions. MASTER did not edit their source paths or issues.
+
+COE #26 remains FROZEN / NO STAGING. The 61-row runtime intake matches its source/destination blobs and modes, but the 47/14 summary is stale, the derived-test map omits voucher and has two stale hashes, and the manifest destination branch pin differs from the live PR branch. The separate Hardware provenance map is still required.
+
+CORE remains reserved by the user's explicit separate-worker instruction. The current automation inventory shows the enabled `Blaze Hourly Production Development` task is PHX-HARDWARE; the exact `Blaze Production Continuation` title did not surface. No CORE work or automation change occurred.
+
+The canonical private Drive registry v11 and newer corrections remain inaccessible. Branch metadata says protected=false and detailed protection readback returned 403; administrator verification is required. No older registry was substituted or published.
+
+---
+
+
 ## PHX-MASTER UTC20 routing addendum (2026-11-29T20:03:13Z)
 
 PHX-MASTER continues to own only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains `null`. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.

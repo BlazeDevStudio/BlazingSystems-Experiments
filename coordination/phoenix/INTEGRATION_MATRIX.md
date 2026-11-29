@@ -1,3 +1,19 @@
+## PHX-MASTER UTC21 — exact integration and provenance matrix (2026-11-29T21:44:31.447Z)
+
+- Master starting head `c01c7fd3ccdf8ec2100ff80e70c57b63cd142cae`; PR #288 OPEN / DRAFT / UNMERGED, historical base `f4e8a891`; live Experiments main `6be5d19b`. The starting 307 PR paths were all under `coordination/phoenix/`. No rebase, retarget or merge.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target null.
+- HARDWARE #383 current PR/docs head `47dd4c91a68a5184b9ba0daccb391a34965cd4dd`, source/test `a7e68b8bae32d5b8571abeaf39da16dc0744144e`, parent #382@`89660598`. Poll #46312937511 and Native #46312937482 PASS; exact-head Build/Full #46312937554 FAIL at `tests/controllers.sh`; 14/14 target/platform jobs PASS and 13 downstream jobs skip.
+- #383 shared helper blob `7a978584df918a73590907fb19c7c8b8f2b6eccd` defines 30s compile / 5s harness limits, 4,000-character partial-output cap, nonpositive-timeout rejection and deterministic timeout injection. Poll lab blob `d5eb661604ed0b5ed35d91eecb2d9d769782298f` and output lab blob `d059db1b4dd1f9dba43ca6585021e3329ce911c7` reuse it; both labs have zero direct `subprocess.run` call sites. This is host-lab tooling only.
+- Controller parity remains unresolved: `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `a5751ab8` / `97bc0678` contain zero; active-v0.6 base blobs `12c4bb82` / `29f1125d` contain one each. No dummy field, decoy response or weakened QA assertion.
+- Active-v0.6 P0 #177 remains OPEN: active ESP8266 `post("poll")` line 354 precedes first coin sample line 357; ESP32 line 314 precedes line 318. Candidate #383 retains poll-before-sample at ESP8266 377→382 and ESP32 336→341. Keep coin/relay admission denied.
+- #177 comment #7262878007 and #172 Hardware pointer #7262883950 still cite older docs head `970e59e`; current PR head is `47dd4c91`. HARDWARE owns refreshing its handover pointers; MASTER did not edit Hardware-owned issues.
+- COE #26 remains FROZEN / NO STAGING at `b382d233`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, while intake/map still pin `feature/pisowifi-cleanup-stabilization`. Source tree `9b0ec594` has 2,391 entries (not truncated); destination tree `8a7d4cf8` has 286 (not truncated). The source project subtree has 1,863 entries; destination `Pisowifi/` has 122.
+- COE #26 intake blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`: 61/61 runtime source/destination blob+mode identities match; actual classification 46 identical / 15 derived, not stale summary 47/14. Four original test identities are 4/4 exact. Fifteen locally derived tests exist in destination; map covers 14, with 12 recorded hashes exact, stale `run_focus.sh` and `member_txn_journal.sh` hashes, and missing `voucher_txn_journal.sh` row.
+- Four scoped legal artifacts are byte-identical: `Pisowifi/LICENSE` `1ee55b94`; QR LICENSE `150770c0`; TailAdmin LICENSE `cb92d417`; TailAdmin NOTICE `f0425bbb`. No project-root NOTICE exists in the pinned source tree, so no root NOTICE absence is claimed.
+- All five COE #26 candidate workflows remain CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609 and #43096752632. Intake explicitly says release_authorized=false, hardware_tested=false, full_ci_tested=false, source_admission_complete=false. No destination staging/copy/move/write.
+- Private registry v11/newer corrections remain unavailable; no older registry snapshot was substituted. PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC20 — exact integration/provenance matrix refresh (2026-11-29T20:03:13Z)
 
 - Master branch start `ba2585d5`; PR #288 OPEN/DRAFT/UNMERGED, base snapshot `f4e8a891`, live main `6be5d19b`. The current 306 changed paths are coordination-only; this update adds one new report, so the resulting PR file count is expected to increase by one. No rebase/retarget/merge.

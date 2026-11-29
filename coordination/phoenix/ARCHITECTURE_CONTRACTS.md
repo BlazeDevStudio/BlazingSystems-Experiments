@@ -3041,3 +3041,12 @@ HARDWARE #383 source/test `f568179d42baca7bd07b0041754e329cf02f8720` removes the
 At current #383 docs head `9e09035fad7aeba24871c4db03842ec768c19272`, Poll #46302802498 and Native #46302802488 pass; Full #46302802624 fails at Controller protocol parity in validate job `141471360845`. `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `a5751ab8` / `97bc0678` contain zero, while active-v0.6 base blobs `12c4bb82` / `29f1125d` contain one each. Do not add a decoy field or weaken QA. CORE owns producer semantics, HARDWARE the consumer, QA independent assertions, MASTER the cross-role contract.
 
 Active-v0.6 P0 #177 remains OPEN: synchronous poll precedes the first coin sample on ESP8266 354→357 and ESP32 314→318. This host-lab cleanup does not address pulse capture, electrical behavior or physical acceptance. PRODUCTION NO-GO.
+
+
+## 7.37 Bounded subprocess execution is a host-lab tooling contract only (UTC21 2026-11-29T21:44:31.447Z)
+
+HARDWARE #383 introduced shared `firmware_lab_process.py` (blob `7a978584df918a73590907fb19c7c8b8f2b6eccd`) for source-extracted firmware host labs. The helper exposes `run_with_timeout` and `compile_and_run`, applies a 30-second compile bound and a 5-second generated-harness bound, rejects nonpositive timeouts before invoking a runner, caps partial stdout/stderr diagnostics at 4,000 characters, and includes deterministic timeout-failure injection.
+
+The Poll lab (blob `d5eb661604ed0b5ed35d91eecb2d9d769782298f`) and output-enable lab (blob `d059db1b4dd1f9dba43ca6585021e3329ce911c7`) reuse the helper; neither contains direct `subprocess.run` call sites. The helper itself uses `subprocess.run` as the default injected runner. Exact-head Poll #46312937511 and Native #46312937482 PASS; exact-head Build/Full #46312937554 fails at the independent controller parity test.
+
+This is a host-lab execution-boundary contract, not a firmware runtime, controller API, financial, signer, witness, relay-admission or release contract. The production sketches were unchanged by the UTC21 helper task. Do not infer physical acceptance, pulse capture, controller parity or production readiness from this tooling improvement. CORE owns producer semantics, HARDWARE owns firmware consumers, QA owns independent assertions, and MASTER owns cross-role coordination only. PRODUCTION NO-GO.

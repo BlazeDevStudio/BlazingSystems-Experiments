@@ -1,3 +1,29 @@
+## PHX-MASTER UTC21 — exact live role/CI refresh (2026-11-29T21:44:31.447Z)
+
+**Starting Master HEAD:** `c01c7fd3ccdf8ec2100ff80e70c57b63cd142cae`. Reconciled against Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`, named development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`, active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`, COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`, and COE PR #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. There is no literal branch named `development`.
+
+| Role / PR | Current exact head | Exact-head CI / disposition |
+|---|---|---|
+| CORE #252 | `c82705f2` | Build #42698139210 PASS; CORE remains owner-reserved. |
+| RENTAL #289 | `68928774` | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL #328 | `10fc200b` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PISONET #255 | `d01fd164` | Windows Release #42462978704 PASS; native COM acceptance NOT TESTED. |
+| QA #290 | `5c29d159` | Windows synthetic #43633486963 PASS; not native acceptance. |
+| QA #292 | `75a3f66d` | No exact-head workflow run returned. |
+| RELEASE #291 | `bf339a76` | No exact-head workflow run returned; mergeable=false. |
+| HARDWARE #381 | docs `8ad96e67` / source-test `9d0f8a91` | Poll #46261961361 + Mbed #46261961368 PASS; Native #46261961398 PAY-0745 FAIL; Full #46261961393 controller parity FAIL. Separate #354 child. |
+| HARDWARE #382 | docs `89660598` / source-test `405c7a14` / firmware `3e198480` | Poll #46289526874 + Native #46289526844 PASS; Full #46289526928 controller parity FAIL; deny-only. |
+| HARDWARE #383 | docs/PR `47dd4c91` / source-test `a7e68b8` / parent #382@`89660598` | Poll #46312937511 PASS; Native #46312937482 PASS; exact-head Build/Full #46312937554 FAIL at `tests/controllers.sh`; 14/14 target/platform jobs PASS; 13 downstream jobs skipped. |
+| COE RELEASE #35 | `bc57ba8e` | Case #45897198239 PASS; sandbox #45897198204 and Hardware/Shared #45897198326 FAIL. |
+| COE CORE #45 | `9d76a134` | Overlay/Shell #44295049727 + Case #44295049903 PASS; not durable-finance acceptance. |
+| COE INTERCON #49 | `aeb8ff11` | Stage 5.1 #44646341873 + Case #44646341992 PASS; Hardware/Shared #44646341922 FAIL. |
+| COE HARDWARE #27 | `009f70cc` | Case #43079646393 + Hardware/Shared #43079646264 PASS; does not establish upstream provenance for #26. |
+
+HARDWARE #383 is a narrow host-lab child of deny-only #382. Its UTC21 change adds bounded subprocess execution to source-extracted labs only; production sketch blobs are unchanged by that task. The exact-head Build/Full failure is the controller parity check, not a successful firmware/production gate. The 14 target/platform jobs pass; this does not resolve the missing `config_revision` producer/consumer contract.
+
+CORE remains owner-reserved and untouched. The visible enabled `Blaze Hourly Production Development` automation is explicitly PHX-HARDWARE; the exact title `Blaze Production Continuation` did not appear in the current 17-automation inventory. This does not change the user's CORE ownership reservation.
+
+---
 ## PHX-MASTER UTC20 — exact live role/CI refresh (2026-11-29T20:03:13Z)
 
 **Starting Master HEAD:** `ba2585d5dc909cd5b8e5e020e379daf8bf1b488d`. Reconciled against Experiments main `6be5d19b`, named development `blazepwifi-v0.5.3-development@aad3aade`, active v0.6 `2fbd2475`, COE main `a6513ab4` and COE PR #26 `b382d233`. No literal development branch exists.
