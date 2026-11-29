@@ -1,3 +1,18 @@
+## PHX-HARDWARE UTC12 — startup deny guard regression (IN_PROGRESS)
+
+- **Work item:** GitHub issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177), P0 synchronous-poll coin-ingress risk; no separate Master task ID assigned.
+- **Branch/PR:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`, PR [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED; child of #354@\`fc842342596786e072630179acfbbc4feeb2ba02\`.
+- **Starting HEAD:** `348b63254e981f638895c1b2d74265cf2595610e`; source/test baseline `b79defd2694da5cf1e7c18cbdd63daf372008248`.
+- **Intent:** add a source-linked regression proving both candidate sketches call the local deny routine after runtime pin configuration and before portal/network startup. Inject missing, conditional and late startup-deny mutations.
+- **Affected source/test paths:** `poll_preflight_inhibit_lab_contract.py`, `poll_preflight_inhibit_lab_cases.py`, `poll_preflight_inhibit_lab_module_contract.py`.
+- **Hazards/constraints:** no production sketch, shared controller schema, financial/pending journal, signer, witness, QA-owned test or COE destination edit; coin/relay admission remains DENIED. This is source-contract CI, not physical output verification or a fix to active-v0.6 poll-before-first-sample.
+- **Success proof:** exact-head Poll CI passes on both ESP board fixtures and rejects all three injected startup-deny mutations; module-boundary contract includes the new source-contract function/import.
+- **Failure proof:** a mutation survives, module ownership/import check fails, or exact-head Poll CI fails. Do not claim success without returned job evidence.
+- **Rollback:** revert only the source/test commit on this isolated draft branch; no production state or device changes.
+- **Updated UTC:** 2026-11-29T12:10:13.916Z.
+
+---
+
 ## PHX-HARDWARE UTC11 — terminal poll runner timeout evidence
 
 - Source/test SHA `b79defd2694da5cf1e7c18cbdd63daf372008248`; PR #381 remains OPEN / DRAFT / UNMERGED.
