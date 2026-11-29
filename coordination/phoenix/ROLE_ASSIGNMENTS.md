@@ -1,3 +1,26 @@
+## PHX-MASTER UTC03 — 2026-11-29T03:35Z exact role heads and CI
+
+| Role / PR | Exact head | Exact-head CI / ownership |
+|---|---|---|
+| PHX-CORE #252 | `c82705f2` | Build #42698139210 PASS; CORE owner-only |
+| PHX-RENTAL #289 | `68928774` | Build #43653329229 + native-auth #43653329235 PASS |
+| PHX-RENTAL #328 | `10fc200b` | Build #45622918468 FAIL; API21/23, native-auth/recovery, APK identity PASS |
+| PHX-PISONET #255 | `d01fd164` | Windows Release #42462978704 PASS |
+| PHX-QA #290 | `5c29d159` | Windows synthetic #43633486963 PASS |
+| PHX-QA #292 | `75a3f66d` | No exact-head workflow |
+| PHX-RELEASE #291 | `bf339a76` | No exact-head workflow; mergeable=false |
+| PHX-HARDWARE #354 | `fc842342` | Poll/Mbed PASS; Native/Full FAIL |
+| PHX-HARDWARE #380 | `6189b047` | Poll/Mbed PASS; Full FAIL |
+| PHX-HARDWARE #381 | `642ddc21` | Source/test `fa5a6cd2`; Poll #46220342148 PASS; Mbed #46220342189 3/3 PASS; Native #46220342129 PAY-0745 FAIL; Full #46220342168 Controller parity FAIL |
+| COE RELEASE #35 | `bc57ba8e` | Case-collision PASS; sandbox and Hardware/Shared FAIL |
+| COE CORE #45 | `9d76a134` | Overlay/Shell and case-collision PASS |
+| COE INTERCON #49 | `aeb8ff11` | Stage 5.1/case-collision PASS; Hardware/Shared FAIL |
+| COE integration #26 | `b382d233` | Five exact-head workflows CANCELLED |
+
+#381 is a cleanup-only child of #354. #380 remains the separate combined DRAFT child of #377. The Hardware PR body and three canonical handovers need terminal 642ddc run evidence; HARDWARE owns those files. CORE remained read-only and no role ownership changed.
+
+---
+
 ## PHX-MASTER UTC02 — exact role heads and CI (2026-11-29T02:35Z)
 
 | Role / PR | Exact head | Exact-head evidence / ownership |
