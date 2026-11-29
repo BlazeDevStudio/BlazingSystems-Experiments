@@ -1,3 +1,13 @@
+## PHX-MASTER UTC23 — 2026-11-29 live exact-head checkpoint
+
+- Current [ROLE_ASSIGNMENTS.md](./ROLE_ASSIGNMENTS.md) and [INTEGRATION_MATRIX.md](./INTEGRATION_MATRIX.md) record exact UTC23 role heads/CI and the fresh COE #26 source/destination tree, runtime, test, board-sketch and licence audit.
+- Starting Master HEAD `d90686fd2aaee977d3aa65f4622e5905b0d94ddf`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891`, 309/309 changed paths under `coordination/phoenix/`.
+- HARDWARE #384 docs `65cbed2d` / source-test `6d83c7a`: Poll #46323141259 PASS 3/3; Full #46323141264 FAIL at controller parity, 14/14 target/platform PASS. P0 #177 remains OPEN / deny-only.
+- COE #26 remains FROZEN / NO STAGING at `b382d233`; source/destination trees 2,391 / 286; runtime 61/61; actual 46 identical / 15 derived; 15 derived tests / 14 map rows / 12 correct hashes; 4 scoped legal artifacts match. Board sketch blobs differ.
+- Cleanup #266 remains 0/7. Private registry v11/newer corrections unavailable; branch protection not verified; local Master suite NOT RUN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC22 — 2026-11-29 exact-head checkpoint
 
 - [UTC22 HARDWARE #384 / COE #26 exact-tree, role-CI and governance audit](./PHX_MASTER_UTC22_20261129_HW384_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md)

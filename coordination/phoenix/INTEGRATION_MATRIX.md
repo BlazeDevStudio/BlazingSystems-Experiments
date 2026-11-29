@@ -1,3 +1,36 @@
+## PHX-MASTER UTC23 — exact integration and migration provenance refresh (2026-11-29T23:35:38Z)
+
+- Experiments `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `d90686fd2aaee977d3aa65f4622e5905b0d94ddf`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`.
+- PR #288 remains OPEN / DRAFT / UNMERGED at `d90686fd`, base `main@f4e8a891`; all 309 changed paths are under `coordination/phoenix/`. No merge, retarget, rebase or force update.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes / `DRAFT_REVIEW_ONLY` / PHX-MASTER target null.
+
+### HARDWARE #384 current exact head
+- PR #384 docs/PR HEAD `65cbed2d4e500fc0e9cc385afaff303a50ce2a41`, source/test `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`, child of #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+- Poll #46323141259 PASS, exact-source + ESP32 PSA compatibility 3.3.13 and 4.0.0 (3/3). Full #46323141264: CI-0701/HND freshness PASS; validation job `141535739690` FAIL at QA-owned `tests/controllers.sh:21`; 14/14 target/platform jobs PASS; update bundle, simulations, signing and release skipped.
+- The 11 changed files are host-lab, workflow and handover paths; no production ESP8266/ESP32 sketch was changed by #384. The bounded process helper now includes descendant-held pipe drains in one monotonic deadline, kills the isolated POSIX process group on timeout and bounds reader cleanup. RED Poll #46322069485, current exact-head Poll green.
+- Controller parity remains unresolved: current candidate sketch blobs `a5751ab8c870027101af2626bfce539f5c5d99b2` (ESP8266) and `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` (ESP32) contain zero `config_revision`; active-v0.6 base blobs `12c4bb82b6fddafe813674a0b5f692c1d3634073` and `29f1125d52ff474a0d028ad41f7af201be1f0f9d` contain one each. QA's test requires the field. Do not add a decoy or weaken QA.
+- P0 #177 remains OPEN. Latest Hardware checkpoint [#7264490214](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7264490214) confirms synchronous poll-before-first-sample remains. Keep coin/relay admission denied; physical pulse/electrical acceptance NOT TESTED.
+
+### COE #26 exact pinned source/destination audit — FROZEN / NO STAGING
+- PR #26 remains OPEN / DRAFT at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`.
+- Pinned source Experiments commit `6d4c9b487af4d768c4d7627654d119417fcc6e00`, recursive tree `9b0ec594cb5d2bfe62d09d4a7fb9a254b9ffad3f` = 2,391 entries, not truncated. Destination recursive tree `8a7d4cf81d7227118b876c1138dd2da12345fefa` = 286 entries, not truncated.
+- Intake blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`; migration map blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9`. All 61 runtime rows match their recorded source and destination blob+mode. Actual classification is **46 byte-identical / 15 derived**, not the intake's stale 47/14 summary.
+- Original tests: 4/4 source/destination blobs and modes match the intake; 2 byte-identical, 2 derived. Source tree has 152 files under `tests/`; destination has 19.
+- Fifteen derived tests are present at destination with exact manifest blob+mode. Migration map contains only 14 derived rows; 12/14 hashes match. It omits `voucher_txn_journal.sh`; `run_focus.sh` map hash `fa1f4f2c...` is stale vs destination `2b7b861e...`; `member_txn_journal.sh` map hash `01dc9c65...` is stale vs destination `d04df3c6...`.
+- ESP8266 source sketch blob `12c4bb82b6fddafe813674a0b5f692c1d3634073` differs from destination `c8be98f72596681e36a3ad1f8939bf8046c96887`; ESP32 source `29f1125d52ff474a0d028ad41f7af201be1f0f9d` differs from destination `3cc7ec54b476943dc04a8d1af5e2df5fe054e422`.
+- Four scoped legal artifacts are byte+mode identical: PisoWiFi root LICENSE, QR LICENSE, TailAdmin LICENSE and TailAdmin NOTICE. This is not blanket legal clearance for all imported components.
+- Intake destination branch pin `feature/pisowifi-cleanup-stabilization` differs from the live PR branch `integration/ecosystem-nonproprietary-candidate-20261111`. Separate Hardware provenance remains required. All five #26 candidate workflows (#43096752563, #43096752800, #43096752557, #43096752609, #43096752632) are CANCELLED.
+- No destination staging, copy, move, cherry-pick, overwrite, branch update or file write occurred. Do not propose a move until intake/map corrections, source/test/licence/toolchain provenance and independent owner/QA review are complete.
+
+### Governance / execution
+- Cleanup #266 remains OPEN / 0-of-7.
+- Experiments main and named development branch objects report `protected=false`; rulesets endpoint returns `[]`; detailed main protection read returns 403. Effective organization-level protection remains NOT VERIFIED.
+- Canonical private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections were not found in the authorized Library surface; no Google Drive connector is exposed. Older v3–v7 snapshots were not substituted or disclosed.
+- Master commit `d90686fd` has zero PR-triggered workflow runs. Local `git ls-remote` failed because this runtime cannot resolve `github.com`; Master Python suite and verifiers were NOT RUN.
+- CORE remains owner-reserved. No subsystem source or COE destination paths changed. **PRODUCTION NO-GO.**
+
+---
+
 ## PHX-MASTER UTC22 — exact integration/provenance matrix (2026-11-29T22:38:56Z)
 
 - Master starting head e9877965a7f06feff6bf08129655703cc8cfe669; PR #288 OPEN / DRAFT / UNMERGED, historical base f4e8a891, live main 6be5d19b. Starting PR tree has 308 changed paths, all under coordination/phoenix/. No rebase, retarget or merge.

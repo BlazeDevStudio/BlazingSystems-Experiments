@@ -1,3 +1,18 @@
+## PHX-MASTER UTC23 — current audit summary (2026-11-29T23:35:38Z)
+
+**Master:** starting branch `phoenix/master-coordination@d90686fd2aaee977d3aa65f4622e5905b0d94ddf`; PR #288 OPEN / DRAFT / UNMERGED; 309/309 paths coordination-only. **COE #26:** FROZEN / NO STAGING. **Cleanup #266:** OPEN / 0-of-7. **P0 #177:** OPEN. **PRODUCTION NO-GO.**
+
+- Fresh exact-head HARDWARE #384: docs `65cbed2d`, source/test `6d83c7a`; Poll #46323141259 PASS 3/3; Full #46323141264 FAIL at QA-owned `tests/controllers.sh:21`, while 14/14 target/platform jobs pass. Candidate `config_revision` producer/consumer parity remains unresolved; poll-before-first-sample P0 remains open.
+- Fresh COE #26 pinned tree audit: source 2,391 entries / destination 286; 61/61 runtime blob+mode manifest matches; actual 46 identical / 15 derived vs stale 47/14 summary; 4/4 original tests match; 15 derived tests exist but only 14 map rows / 12 correct hashes, voucher row missing; both board sketches differ; four scoped legal artifacts match. Intake branch pin is stale. No staging.
+- Main/development branch metadata reports `protected=false`; rulesets are empty and detailed main protection read is 403. Effective protection is NOT VERIFIED.
+- Canonical private Drive registry v11/newer corrections remain unavailable through the exposed Library/connector surface. No older snapshot substituted.
+- Master PR head has zero PR-triggered workflow runs. Local Git remote access fails DNS resolution for github.com; Master Python suite, `verify_coordination.py` and `test_architecture_contracts.py` NOT RUN. API/tree/CI inspection is not a local test pass.
+- CORE remained reserved and untouched; no subsystem source, COE destination, firmware, signing or payment path changed.
+
+Next: CORE/QA/HARDWARE resolve the authenticated controller contract and QA parity; HARDWARE owns P0 poll/sample resolution with admission denied; COE owner repairs 46/15 summary, voucher row, two stale hashes, branch pin and Hardware provenance; registry custodian provides v11/newer corrections; repository administrator verifies effective protection; MASTER obtains network-enabled non-Codex checkout for actual tests.
+
+---
+
 ## PHX-MASTER UTC22 — current status and blockers (2026-11-29T22:38:56Z)
 
 **Current starting Master head:** e9877965a7f06feff6bf08129655703cc8cfe669 · **PR #288:** OPEN / DRAFT / UNMERGED · **COE #26:** FROZEN / NO STAGING · **cleanup #266:** OPEN / 0-of-7 · **P0 #177:** OPEN · **PRODUCTION NO-GO**.

@@ -1,3 +1,31 @@
+## PHX-MASTER UTC23 — live role/CI reconciliation (2026-11-29T23:35:38Z)
+
+**Starting Master HEAD:** `d90686fd2aaee977d3aa65f4622e5905b0d94ddf`. **PR #288:** OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; 309 changed paths, all under `coordination/phoenix/`. No rebase, retarget, merge or source-owner path change.
+
+**Live refs:** Experiments default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 audit foundation `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE default `main@a6513ab4412b4c014eee2863e45cbe32d06cb243). No literal branch named `development`.
+
+`OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target null. CORE remains owner-reserved and untouched.
+
+| Role / PR | Exact head | Exact-head CI / disposition |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; no Master implementation. |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; native COM acceptance NOT TESTED. |
+| HARDWARE #384 | docs/PR `65cbed2d4e500fc0e9cc385afaff303a50ce2a41`; source/test `6d83c7a69be4f08e53d47d2409094dcd51cac6e5` | Child of #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`. Poll #46323141259 PASS (exact-source + Mbed TLS 3.3.13/4.0.0, 3/3). Full #46323141264 FAIL at validation job `141535739690`, `tests/controllers.sh:21`; 14/14 target/platform jobs PASS; update/simulation/signing/release jobs SKIPPED. |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; not native acceptance. |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned. |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned; mergeable=false. |
+
+HARDWARE #384's 11 changed files are host-lab/workflow/handover paths; no production `.ino` sketch changed. The descendant-held-pipe timeout regression was reproduced RED at Poll #46322069485 and fixed in source/test commit `6d83c7a`; exact-head Poll is green. This is host-lab reliability, not firmware or payment acceptance. Candidate ESP8266/ESP32 sketches at #384 contain zero `config_revision`; active-v0.6 baseline contains one in each sketch; QA's source test requires the field. CORE owns producer semantics, HARDWARE firmware consumers, QA independent assertions. No decoy field or weakened assertion.
+
+P0 #177 remains OPEN. Latest Hardware checkpoint is [#7264490214](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7264490214); synchronous poll still precedes first coin sample. Keep coin/relay admission denied. Physical pulse/electrical acceptance remains NOT TESTED.
+
+Other current COE role heads/CI: #35@`bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3` Case #45897198239 PASS, Sandbox #45897198204 FAIL and Hardware/Shared #45897198326 FAIL; #45@`9d76a134c1f6512aa40c20ec4d247306a71a8cce` Overlay/Shell #44295049727 and Case #44295049903 PASS (not durable-finance acceptance); #49@`aeb8ff11b2f5db9a5f86280ab62ab988245f3919` Stage 5.1 #44646341873 and Case #44646341992 PASS, Hardware/Shared #44646341922 FAIL; #27@`009f70cc2c2775039a5fb072c9d4fdedee76cfc7` Case #43079646393 and Hardware/Shared #43079646264 PASS (not upstream provenance proof for #26).
+
+COE #26 remains FROZEN / NO STAGING; its exact source/destination audit is recorded in INTEGRATION_MATRIX.md. Five destination workflows are CANCELLED. Private registry v11/newer corrections remain unavailable; no older snapshot substituted. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC22 — exact live role/CI refresh (2026-11-29T22:38:56Z)
 
 **Starting Master HEAD:** e9877965a7f06feff6bf08129655703cc8cfe669. Reconciled against Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5, named development blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5, active v0.6 blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859, COE main a6513ab4412b4c014eee2863e45cbe32d06cb243, and COE PR #26 b382d233ff06c8791b1028bed3c617cc7b670d12. No literal branch named development.
