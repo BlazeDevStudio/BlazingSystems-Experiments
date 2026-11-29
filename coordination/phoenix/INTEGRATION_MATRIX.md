@@ -1,3 +1,11 @@
+## PHX-MASTER UTC04 final #381 CI update (2026-11-29T04:50:59Z)
+
+- #381@2fe696f7, source/test 71f64b73: Poll #46226536730 PASS; Native #46226536825 FAIL PAY-0745; Mbed #46226536771 PENDING; build #46226536790 remains IN_PROGRESS with validate FAIL at Controller parity, ESP32/Android still running and 12 other target/platform jobs succeeded.
+- No terminal overall build result at this snapshot. Previous-head results are not transferred.
+- HARDWARE owns PR body, #177 and handover freshness; CORE/QA own controller and PAY-0745 semantics.
+
+---
+
 ## PHX-MASTER UTC04 correction — #381 current docs head 2fe696f7 (2026-11-29T04:50:44Z)
 
 - Current #381 docs head `2fe696f70fae2c4263ec96513467ac5a874b86e5`; source/test remains `71f64b73cb293a3c7e25e39ba6e851cb9ea9ed75`.

@@ -1,3 +1,11 @@
+## PHX-MASTER UTC04 final CI update — #381@2fe696f7 (2026-11-29T04:50:59Z)
+
+- Current docs head 2fe696f7; source/test 71f64b73.
+- Poll PASS; Native PAY-0745 FAIL; Mbed PENDING; build validate FAIL at Controller parity while ESP32/Android remain in progress and 12 other target/platform jobs succeeded. Overall build not terminal.
+- HARDWARE owns PR/#177/handover refresh. No Hardware files changed by Master.
+
+---
+
 ## PHX-MASTER UTC04 correction — #381 moved after initial checkpoint (2026-11-29T04:50:44Z)
 
 - #381 docs head advanced from 71f64b73 to 2fe696f7; source/test remains 71f64b73. New head adds a Hardware handover document only.

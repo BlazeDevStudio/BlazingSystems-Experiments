@@ -1,3 +1,13 @@
+## PHX-MASTER UTC04 final exact-head update — HARDWARE #381 (2026-11-29T04:50:59Z)
+
+| Role / PR | Current head | Exact-head CI |
+|---|---|---|
+| PHX-HARDWARE #381 | `2fe696f70fae2c4263ec96513467ac5a874b86e5` (source/test `71f64b73`) | Poll PASS; Native PAY-0745 FAIL; Mbed PENDING; build validate FAIL at Controller parity while ESP32/Android remain in progress; overall build not terminal |
+
+HARDWARE owns the stale PR/#177/handover records. Master remains coordination-only.
+
+---
+
 ## PHX-MASTER UTC04 correction — current HARDWARE #381 head (2026-11-29T04:50:44Z)
 
 | Role / PR | Current exact head | Exact-head CI |

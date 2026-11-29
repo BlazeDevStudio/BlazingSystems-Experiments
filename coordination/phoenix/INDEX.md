@@ -1,3 +1,14 @@
+## PHX-MASTER UTC04 final CI update — #381@2fe696f7 (2026-11-29T04:50:59Z)
+
+[Exact-head CI correction](PHX_MASTER_UTC04_FINAL_CI_UPDATE_20261129_HW381_2FE696F7.md).
+
+- Current #381 docs head `2fe696f7`; source/test `71f64b73`.
+- Poll #46226536730 PASS; Native #46226536825 FAIL at PAY-0745; Mbed #46226536771 PENDING.
+- Build #46226536790 remains IN_PROGRESS: validate job FAIL at Controller protocol parity; ESP32 and Android jobs still running; 12 other target/platform jobs succeeded. No terminal overall result.
+- HARDWARE owns PR body/#177/canonical handover refresh. Do not transfer previous-head results.
+
+---
+
 ## PHX-MASTER UTC04 correction — #381 latest docs head 2fe696f7 (2026-11-29T04:50:44Z)
 
 [Same-hour correction report](PHX_MASTER_UTC04_CORRECTION_20261129_HW381_2FE696F7.md).
