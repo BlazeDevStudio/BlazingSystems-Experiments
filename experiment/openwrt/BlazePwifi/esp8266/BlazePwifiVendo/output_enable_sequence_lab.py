@@ -137,28 +137,62 @@ def verify_gpio_writer_macro_compile_guard_regressions(board: str, source: str) 
     """Test missing guards and included-header macro overrides for every writer primitive."""
     guards = assert_gpio_writer_macro_compile_guards(source)
 
-    # A legal continued include shortens the normalized preprocessor view.
-    # Guard extraction must still return the exact original source block.
-    continued_include = "#include \\\n<phx-continued-header.h>\n" + source
-    continued_guards = assert_gpio_writer_macro_compile_guards(continued_include)
-    for name, guard in continued_guards.items():
-        if not guard.rstrip().endswith("#endif"):
-            raise RuntimeError(
-                f"{board}: continued include shifted compile-guard source offsets: {name}"
+    # Exercise LF, CRLF and mixed multi-include continuations. The old normalized
+    # match loses the quoted diagnostic, while slicing with normalized offsets
+    # points at the wrong bytes in the original source.
+    continuation_fixtures = (
+        ("LF", "#include \\\n<phx-continued-header.h>\n"),
+        ("CRLF", "#include \\\r\n<phx-continued-header.h>\r\n"),
+        (
+            "mixed-multiple",
+            "#include \\\r\n<phx-first-header.h>\r\n"
+            "#include \\\n<phx-second-header.h>\n",
+        ),
+    )
+    for label, prefix in continuation_fixtures:
+        continued_source = prefix + source
+        continued_guards = assert_gpio_writer_macro_compile_guards(continued_source)
+        masked = mask_non_code(continued_source)
+        logical = re.sub(r"\\\r?\n", "", masked)
+        for name, guard in continued_guards.items():
+            pattern = re.compile(
+                rf"(?m)^[ \t]*#[ \t]*ifdef[ \t]+{re.escape(name)}[ \t]*\r?\n"
+                rf"[ \t]*#[ \t]*error[ \t]+[^\r\n]*\r?\n"
+                rf"[ \t]*#[ \t]*endif[ \t]*"
             )
-        mutated = continued_include.replace(guard, "", 1)
-        if mutated == continued_include:
-            raise RuntimeError(
-                f"{board}: continued include prevented exact {name} guard mutation"
-            )
-        try:
-            assert_gpio_writer_macro_compile_guards(mutated)
-        except RuntimeError:
-            pass
-        else:
-            raise RuntimeError(
-                f"{board}: continued include {name} guard mutation was not rejected"
-            )
+            match = pattern.search(logical)
+            if match is None or "GPIO writer macro override:" in match.group(0):
+                raise RuntimeError(
+                    f"{board}: {label} fixture no longer exercises masked diagnostic offsets: {name}"
+                )
+            original_start = continued_source.index(guard)
+            if original_start == match.start():
+                raise RuntimeError(
+                    f"{board}: {label} fixture did not shift normalized source offsets: {name}"
+                )
+            legacy_slice = continued_source[match.start():match.end()]
+            if legacy_slice == guard:
+                raise RuntimeError(
+                    f"{board}: {label} fixture did not expose normalized-offset slicing: {name}"
+                )
+            if continued_source.count(guard) != 1 or not guard.rstrip().endswith("#endif"):
+                raise RuntimeError(
+                    f"{board}: {label} guard extraction did not preserve the exact original block: {name}"
+                )
+            mutated = continued_source.replace(guard, "", 1)
+            if mutated == continued_source:
+                raise RuntimeError(
+                    f"{board}: {label} continuation prevented exact {name} guard mutation"
+                )
+            try:
+                assert_gpio_writer_macro_compile_guards(mutated)
+            except RuntimeError:
+                pass
+            else:
+                raise RuntimeError(
+                    f"{board}: {label} {name} guard mutation was not rejected"
+                )
+        print(f"{board}: {label} continuation offsets and missing-guard mutations verified")
 
     for name, guard in guards.items():
         mutated = source.replace(guard, "", 1)
