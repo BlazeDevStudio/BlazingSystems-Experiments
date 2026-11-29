@@ -1,5 +1,5 @@
 <!-- PHX-HARDWARE UTC19 SHARED CXX EXTRACTOR:START -->
-> **PHX-HARDWARE UTC19 — output-enable lab now reuses the shared lexical-safe C++ extractor; duplicate parser removed. Poll/Mbed 3/3 and Native CI VERIFIED; Full docs-sync rerun required.**
+> **PHX-HARDWARE UTC19 — output-enable lab now reuses the shared lexical-safe C++ extractor; duplicate parser removed. Poll/Mbed 3/3 and Native CI VERIFIED; synchronized Full #46302359722 HND/CI PASS, controller parity FAIL, 14/14 target/platform PASS.**
 >
 > - Repository: `BlazeDevStudio/BlazingSystems-Experiments`; DRAFT [PR #383](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/383), branch `phoenix/hw-active-v06-output-preload-20261129-utc17`, child of #382@`89660598ea4d375a4c4b249c87e9e0cae2814c4d`.
 > - Test-first RED commit [`e759456a6a8792880ddc4d0116835d0eaf44eac2`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/e759456a6a8792880ddc4d0116835d0eaf44eac2): Poll [#46301938200](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46301938200), job `141468582997`, failed as expected because the old `[^)]*` signature regex rejected a valid nested default argument: `missing production function: fixture`.
@@ -7,10 +7,11 @@
 > - Exact-source Poll [#46302047931](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46302047931), job `141468939016`: PASS; log reports `SOURCE_EXTRACTOR_LEXICAL_REGRESSION_PASS` including nested parameters, raw strings and malformed-input rejection; both boards retain 4/4 output-enable sequencing checks and existing mutation checks. Append-only ledger self-test 5/5 and exact parent prefix PASS.
 > - ESP32 Mbed TLS core 3.3.13 job `141468938736`: PASS; core 4.0.0 job `141468938953`: PASS. Native [#46302047936](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46302047936), job `141468938796`: PASS.
 > - Preliminary Full [#46302043315](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46302043315) at source-only head failed the mandatory HND-0700 freshness gate because this source change had not yet been recorded in the handovers; controller/target validation did not run on that attempt. A new Full run is required on the synchronized docs head.
+> - Synchronized docs-head Full [#46302359722](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46302359722) at `77778dcba6bcacf370def04ef595422d1c742b66`: HND-0700 and CI-0701 PASS; controller protocol parity fails at validation job `141470044870`; all 14/14 target/platform jobs PASS (ESP8266, ESP32, Android and 11 firmware targets). Update bundle, simulations, signing, candidate gate and publication remain SKIPPED.
 > - Scope is test tooling only: no production `.ino`, GPIO runtime, coin/relay admission, controller API, pending journal, finance, signer, witness, migration, QA-owned source or COE destination changed. Parent #382 remains deny-only; P0 #177 remains OPEN.
 > - Physical GPIO/relay/coin/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. Production NO-GO.
 >
-> **Next exact action:** rerun Full after this handover sync; request Master pin refresh; keep the PR DRAFT and default-deny.
+> **Next exact action:** CORE/QA reconcile controller protocol parity against an approved authenticated contract; Master refreshes exact #382/#383 pins; keep coin and relay admission denied.
 <!-- PHX-HARDWARE UTC19 SHARED CXX EXTRACTOR:END -->
 
 <!-- PHX-HARDWARE UTC19 GPIO INCLUDE MACRO GUARDS:START -->

@@ -43,3 +43,12 @@ This centralizes function extraction across Hardware host labs and avoids parser
 - Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains unavailable through the current Library/connector surface; no older snapshot was substituted.
 
 **Next exact action:** rerun Full on the synchronized docs head; keep coin and relay admission denied.
+
+
+## Synchronized Full integration evidence — docs head 77778dc
+
+- Full [#46302359722](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46302359722): mandatory HND-0700 and CI-0701 PASS; controller protocol parity fails in validation job `141470044870`.
+- All 14/14 target/platform jobs PASS: ESP8266, ESP32, Android and 11 firmware targets.
+- Update bundle, simulations, signing handoff, candidate gate and publication are SKIPPED after the controller parity failure.
+- Source comparison at this run: candidate ESP8266/ESP32 blobs each contain zero `config_revision`; main counterparts each contain one; QA-owned `tests/controllers.sh` requires the field. CORE owns the authenticated producer contract; QA owns semantic parity.
+- This does not change the Hardware cleanup result: the shared extractor refactor remains Poll/Mbed/Native CI VERIFIED. The next docs-only sync will re-run the same source and integration checks at its new exact HEAD.
