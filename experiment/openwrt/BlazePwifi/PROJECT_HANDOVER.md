@@ -1,3 +1,15 @@
+<!-- PHX-HARDWARE UTC18 OUTPUT-LAB LEXICAL EXTRACTION:START -->
+> **PHX-HARDWARE UTC18 — output-enable lab C++ extractor hardened; focused CI VERIFIED at source/test `cab022bf4da360ed3aedd0f40c55a15b25bc2052`.**
+>
+> - Repository: `BlazeDevStudio/BlazingSystems-Experiments`; issue #177; DRAFT [PR #383](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/383), branch `phoenix/hw-active-v06-output-preload-20261129-utc17`, parent #382 at `89660598ea4d375a4c4b249c87e9e0cae2814c4d`.
+> - **Test-first RED:** commit [`e788f346a223d7bf29fac70f501050ca4e7729ef`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/e788f346a223d7bf29fac70f501050ca4e7729ef); Poll [#46294212465](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46294212465), exact-source job `141444383904`, failed at the expected brace-decoy assertion after the preceding poll/GPIO checks passed.
+> - **GREEN:** Poll [#46294369594](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46294369594): exact-source job `141444875116` PASS; ESP32 core 3.3.13 job `141444874655` PASS; core 4.0.0 job `141444874946` PASS. Native [#46294369573](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46294369573), job `141444874760`: PASS.
+> - The source-extraction lab now ignores braces in line/block comments (including backslash-newline continuation), quoted strings, character literals and C++ raw strings; malformed block comments and unbalanced functions fail closed. Both board output-sequence fixtures still pass active-high and active-low ordering; the missing-preload mutation remains rejected on each board (4/4 sequence checks).
+> - Full [#46294369562](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46294369562) is **not a final integration result**: validation job `141445015691` failed the mandatory handover-freshness gate because this source change had not yet been recorded; target jobs were still running. A new exact-docs-head Full run is required after this checkpoint.
+> - Only `output_enable_sequence_lab.py` changed in this task. No production `.ino`, controller API, finance, pending journal, signer, witness or migration code changed. The output-latch fix in #383 remains a host/source-order correction, not physical acceptance.
+> - Physical GPIO/relay/coin acceptance, electrical pulse/recovery, 150 power cuts and 30-device/24-hour soak remain **NOT TESTED**. Active-v0.6 poll-before-first-sample P0 #177 remains OPEN; coin/relay admission remains denied. Production NO-GO.
+<!-- PHX-HARDWARE UTC18 OUTPUT-LAB LEXICAL EXTRACTION:END -->
+
 <!-- PHX-HARDWARE UTC17 PREPROCESSOR-CONDITIONAL DENY:START -->
 > **PHX-HARDWARE UTC17 terminal — active v0.6 output-latch ordering correction; #382 deny-only; #383 child DRAFT.**
 >
