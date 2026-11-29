@@ -1,3 +1,17 @@
+## PHX-MASTER UTC07 — current audit summary
+
+- Master input head `d2ccce602`; Experiments main `6be5d19b`, named development `aad3aade`, active v0.6 `2fbd2475`; COE main `a6513ab4`, PR #26 `b382d233`.
+- PR #288 OPEN/DRAFT/UNMERGED, 762 ahead / 1 behind, 293/293 paths under `coordination/phoenix/`; no rebase/merge. Master exact-head Actions returned no runs; local verifier/suite NOT RUN because GitHub DNS resolution failed.
+- #381 docs/source-test `f734bee8` / `82e5eadd`: Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full controller `config_revision` FAIL; HND-0700/CI-0701 PASS and 14/14 target/platform jobs PASS. No physical acceptance.
+- Other current blockers: RENTAL #328 ESP32 core 4.0.0 missing `mbedtls/sha256.h`; QA #292 has no exact-head workflow and stale Master base; RELEASE #291/#242 no exact-head workflow and non-mergeable.
+- COE #26 remains FROZEN: 61 runtime rows, actual 46/15 vs 47/14 summary; 19 intake test identities vs 18 map rows; voucher row omitted; two stale map hashes; destination branch pin mismatch; four scoped license blobs exact, source root NOTICE absent; five candidate workflows CANCELLED.
+- COE #35 live head/body pin mismatch; #35 sandbox and Hardware/Shared fail; #45 two scoped checks pass; #49 Hardware/Shared fail.
+- Ownership manifest unchanged: 11 routes / DRAFT_REVIEW_ONLY / Master target null. Private registry v11/newer corrections NOT RECOVERED; Library v7 not substituted; no Google Drive connector exposed.
+- CONTROL PLANE #172 OPEN; cleanup #266 OPEN / 0-of-7; P0 #177 OPEN. PRODUCTION NO-GO.
+
+[UTC07 full audit](PHX_MASTER_UTC07_20261129_HW381_F734BEE_COE26_MANIFEST_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC06 — current audit summary
 
 - Master input head `9856f555`; Experiments main `6be5d19b`, named development `aad3aade`, active v0.6 `2fbd2475`; COE main `a6513ab4`, #26 `b382d233`.
