@@ -1,3 +1,27 @@
+## PHX-MASTER UTC05 — exact role heads and CI (2026-11-29T05Z scheduled event)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| PHX-CORE #252 | `c82705f2` | Build #42698139210 PASS; owner-only |
+| PHX-RENTAL #289 | `68928774` | Build #43653329229 + native-auth #43653329235 PASS |
+| PHX-RENTAL #328 | `10fc200b` | Build #45622918468 FAIL; API21/23, native-auth/recovery and APK identity PASS |
+| PHX-PISONET #255 | `d01fd164` | Windows Release #42462978704 PASS |
+| PHX-QA #290 | `5c29d159` | Windows synthetic #43633486963 PASS |
+| PHX-QA #292 | `75a3f66d` | No exact-head workflow |
+| PHX-RELEASE #291 | `bf339a76` | No exact-head workflow; mergeable=false |
+| PHX-HARDWARE #354 | `fc842342` | Poll/Mbed PASS; Native/build FAIL |
+| PHX-HARDWARE #377 | `95ace123` | Poll/Mbed PASS; Native/build FAIL |
+| PHX-HARDWARE #380 | `6189b047` | Poll/Mbed PASS; build FAIL |
+| PHX-HARDWARE #381 | docs `0d84499`, source/test `94fbfdbd` | Poll PASS; Mbed 3/3 PASS; Native PAY-0745 FAIL; Full HND-0700 + x86 package retrieval FAIL |
+| PHX-HARDWARE #340 | `f70f6af7` | Six workflows PASS; legacy `PendingRecord` lineage, unselected |
+| COE RELEASE #35 | `bc57ba8e` | Case-collision PASS; sandbox + Hardware/Shared FAIL |
+| COE CORE #45 | `9d76a134` | Overlay/Shell + case-collision PASS |
+| COE INTERCON #49 | `aeb8ff11` | Stage 5.1 + case-collision PASS; Hardware/Shared FAIL |
+| COE integration #26 | `b382d233` | Five candidate workflows CANCELLED |
+
+CORE remained read-only. No cross-role source ownership changed. HARDWARE owns #381 and `CHANGE_LEDGER.md`; CORE/QA own the controller and PAY-0745 contract semantics.
+
+---
 ## PHX-MASTER UTC04 terminal role CI — HARDWARE #381 (2026-11-29T04:53:46Z)
 
 | Role / PR | Current head | Exact-head CI |
