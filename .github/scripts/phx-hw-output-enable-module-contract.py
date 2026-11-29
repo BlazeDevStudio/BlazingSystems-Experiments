@@ -120,8 +120,39 @@ process_module = ast.parse(PROCESS.read_text(encoding="utf-8"), filename=str(PRO
 process_functions = {
     node.name for node in process_module.body if isinstance(node, ast.FunctionDef)
 }
-if not {"run_with_timeout", "compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(process_functions):
+if not {"_read_bounded_tail", "run_with_timeout", "compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(process_functions):
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: shared helper API is incomplete")
+
+process_calls = [
+    node for node in ast.walk(process_module)
+    if isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Attribute)
+    and isinstance(node.func.value, ast.Name)
+    and node.func.value.id == "subprocess"
+]
+if not any(node.func.attr == "Popen" for node in process_calls):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: shared runner must use streaming subprocess.Popen")
+if any(node.func.attr in {"run", "communicate"} for node in process_calls):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: unbounded subprocess.run/communicate is forbidden")
+if any(
+    isinstance(node, ast.keyword) and node.arg == "capture_output"
+    for node in ast.walk(process_module)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: capture_output retains unbounded process output")
+if not any(
+    isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Attribute)
+    and isinstance(node.func.value, ast.Name)
+    and node.func.value.id == "threading"
+    and node.func.attr == "Thread"
+    for node in ast.walk(process_module)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: stdout/stderr must be drained concurrently")
+if not any(
+    isinstance(node, ast.Name) and node.id == "MAX_PROCESS_OUTPUT_CHARS"
+    for node in ast.walk(process_module)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: bounded diagnostic tail limit is missing")
 
 poll_runner = ast.parse(POLL_LAB.read_text(encoding="utf-8"), filename=str(POLL_LAB))
 poll_imports = {
@@ -144,5 +175,5 @@ if local_process_helpers:
         + ", ".join(sorted(local_process_helpers))
     )
 
-print("OUTPUT_PROCESS_BOUNDARY_PASS shared-helper poll+output compile=30s harness=5s callsites=5")
+print("OUTPUT_PROCESS_BOUNDARY_PASS shared-helper streaming-bounded-tail poll+output compile=30s harness=5s callsites=5")
 
