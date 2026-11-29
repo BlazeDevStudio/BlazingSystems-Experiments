@@ -1,3 +1,12 @@
+<!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:START -->
+> **PHX-HARDWARE UTC21 — bounded shared process runner added; exact-source Poll job PASS; downstream CI pending at checkpoint.**
+>
+> #383 head at source/test commit `a7e68b8bae32d5b8571abeaf39da16dc0744144e`; current handover commit is being synchronized on the same role branch. Shared helper sets 30s compile / 5s harness limits, preserves bounded partial timeout output, and tests injected compile/harness/nonpositive timeouts. Poll lab reuses the helper; output lab now has five bounded process call sites and zero direct `subprocess.run` calls.
+> Exact-source Poll [#46311236282](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311236282), job `141497865984`: PASS; `OUTPUT_PROCESS_BOUNDARY_PASS`, timeout failure injections, poll/startup deny, output sequence 4/4 and PSA failure-injection pass. Mbed/Native/Full still pending at this checkpoint.
+> No production firmware, GPIO runtime, coin/relay admission, controller/API, finance, journal, signer, witness, migration, QA source or COE destination changed. #382 remains deny-only; P0 #177 remains OPEN. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
+> [Detailed UTC21 handover](2026-11-29-hw-shared-bounded-process-helper-utc21.md).
+<!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:END -->
+
 <!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:START -->
 > **PHX-HARDWARE UTC20 — output-enable C++ fixture modularization VALIDATED by focused CI; Full integration remains BLOCKED.**
 >
