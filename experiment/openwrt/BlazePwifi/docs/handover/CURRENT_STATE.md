@@ -1,17 +1,19 @@
 <!-- PHX-HARDWARE UTC17 PREPROCESSOR-CONDITIONAL DENY:START -->
-> **PHX-HARDWARE UTC17 PREPROCESSOR-CONDITIONAL DENY — source CI VERIFIED; handover synchronized; final docs-head CI pending; deny-only; production NO-GO.**
+> **PHX-HARDWARE UTC17 PREPROCESSOR-CONDITIONAL DENY — terminal exact-docs-head CI: Poll/Mbed/Native PASS; Full controller parity FAIL; 14/14 target/platform jobs PASS; deny-only; production NO-GO.**
 >
-> - Repository: `BlazeDevStudio/BlazingSystems-Experiments`; [issue #177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177); [DRAFT PR #382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382).
-> - Branch: `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`; direct child of active v0.6 base `2fbd2475e9f54878c316fa7cea2f228386b0e859`.
-> - Source/test commit: `405c7a14a2928f5bd147d3370e2508e43fb52921`.
-> - Change: the host source contract now rejects `denyRemoteControl()` callsites enclosed by `#if`, `#ifdef`, or `#ifndef` in both `setup()` and `loop()`. Failure injections cover `#if 0`, undefined `#ifdef`, and a continued `#if`; comment/string decoys remain accepted. The compiled GPIO harness also disables the deny call with `#if 0` and must detect the unsafe energized state.
-> - Poll [run #46288737666](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46288737666), exact-source job `141427236646`: **PASS**. Both ESP8266 and ESP32 reject all three conditional mutations, ignore decoys, and reject the compiled preprocessor-disabled deny call. Existing GPIO polarity, poll-order, pending-send 6/6 and startup/config 7/7 checks pass. Append-only ledger self-test 5/5 and exact active-v0.6 base-prefix verification pass.
-> - Mbed TLS [run #46288737666](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46288737666): ESP32 core 3.3.13 job `141427236300` **PASS**; core 4.0.0 job `141427236628` **PASS**.
-> - Native Synthetic Journal [run #46288737651](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46288737651), job `141427236678`: **PASS**.
-> - Initial Full [run #46288737679](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46288737679), validate job `141427301763`: **FAIL at HND-0700** because the source commit preceded this handover update. The gate was not bypassed. This docs commit synchronizes the handover; a fresh docs-head Full run is required.
-> - No production `.ino`, controller API, pending journal, finance, signer, witness, migration, QA-owned source or COE destination changed. Coin and relay remain denied. Host behavior is SIMULATED; physical GPIO/coin/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+> - Repository: BlazeDevStudio/BlazingSystems-Experiments; issue #177; DRAFT PR #382.
+> - Branch: phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12; direct child of active v0.6 base 2fbd2475e9f54878c316fa7cea2f228386b0e859.
+> - Exact docs/ledger HEAD: 42fa9cb789c8d87adaed15041e33adcd83c65ee4; source/test commit: 405c7a14a2928f5bd147d3370e2508e43fb52921; firmware deny source: 3e19848071ce10874f18c25ace1106aac3e33e1c.
+> - Change: reject denyRemoteControl() callsites enclosed by #if/#ifdef/#ifndef in setup() and loop(); reject #if 0, undefined #ifdef, continued #if, and compiled harness removal; ignore comment/string decoys. No production sketch changed.
+> - Poll run #46288996791: exact-source job 141428056357 PASS; ESP32 Mbed TLS 3.3.13 job 141428056613 PASS; 4.0.0 job 141428056819 PASS. Both boards reject all conditional mutations, compiled disabled-deny harness mutation rejected, decoys ignored; GPIO/poll/pending guards pass; startup/config mutations 7/7 per board. Append-only ledger self-test 5/5 and exact base-prefix check PASS.
+> - Native run #46288996758, job 141428056580: PASS.
+> - Full run #46288996897: CI-0701 job 141428144342 PASS; HND-0700 PASS; controller validation job 141428215826 FAILS at tests/controllers.sh; ESP8266, ESP32, Android and all 11 firmware target jobs PASS (14/14 target/platform). Update bundle, simulations, signing and publication skipped.
+> - Controller parity is a CORE/QA contract blocker: candidate ESP8266 blob ce03d3d5572f5b8526f01137996c0e79b0d43924 and ESP32 blob a25c0d86795ea791f07a64af0cfee154abdd85b8 each contain 0 config_revision; active-base blobs 12c4bb82b6fddafe813674a0b5f692c1d3634073 and 29f1125d52ff474a0d028ad41f7af201be1f0f9d each contain 1; controller test blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires the field. Do not add a dummy field or weaken the assertion.
+> - The source-head Full run #46288737679 failed HND-0700 because code preceded this synchronization; the exact docs-head Full run above passes HND-0700. No gate was bypassed.
+> - Active v0.6 P0 #177 remains OPEN: ESP8266 synchronous poll precedes first coin sample (354→357); ESP32 (314→318). The candidate is deny-only and does not fix the active branch's pulse-loss defect.
+> - Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
 >
-> **Next exact action:** inspect the new docs-head Poll/Mbed/Native/Full results, then request MASTER/CORE/QA review; retain DRAFT and deny-only behavior.
+> **Next exact action:** MASTER refreshes #382 pins; CORE publishes the authenticated register/poll/receipt/disposition contract; QA reconciles semantic assertions; Hardware remains deny-only until reviewed integration and physical acceptance.
 <!-- PHX-HARDWARE UTC17 PREPROCESSOR-CONDITIONAL DENY:END -->
 
 <!-- PHX-HARDWARE UTC16 FULL TERMINAL:START -->

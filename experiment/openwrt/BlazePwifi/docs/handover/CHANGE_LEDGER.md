@@ -3485,3 +3485,5 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - 2026-11-29T16:42:30Z — PHX-HARDWARE #382 timeout-diagnostic correction; source/test e170fa32a4b7b62797568a5756b9a1a0ad723c43; preserve actual newline formatting in bounded timeout diagnostics; exact-head CI pending.
 
 - 2026-11-29T17:19:37.420Z — PHX-HARDWARE #382; source/test 405c7a14a2928f5bd147d3370e2508e43fb52921; reject preprocessor-conditional deny callsites in ESP8266/ESP32 setup/loop; #if 0, #ifdef, continued-directive, decoy and compiled-harness failure injections; Poll/Mbed/Native PASS; source-head Full correctly blocked by HND-0700 until this synchronization; no production firmware or shared API change.
+
+- 2026-11-29T17:25:20.651Z — PHX-HARDWARE #382 terminal docs-head evidence: docs 42fa9cb789c8d87adaed15041e33adcd83c65ee4; source/test 405c7a14a2928f5bd147d3370e2508e43fb52921. Poll/Mbed/Native PASS; Full HND-0700/CI-0701 PASS, controller parity FAIL at tests/controllers.sh; ESP8266/ESP32/Android + 11 firmware targets PASS 14/14; downstream release stages skipped; default-deny and all physical/financial gates remain closed.

@@ -39,3 +39,13 @@ The source guard rejected macro redefinition/undefinition of `denyRemoteControl`
 - Production: NO-GO.
 
 **Next exact action:** inspect exact docs-head Poll/Mbed/Native/Full results and request MASTER/CORE/QA review; keep this candidate DRAFT and deny-only.
+
+
+## Final exact-docs-head CI (2026-11-29T17:23Z)
+
+- Docs/ledger HEAD: 42fa9cb789c8d87adaed15041e33adcd83c65ee4; source/test: 405c7a14a2928f5bd147d3370e2508e43fb52921.
+- Poll #46288996791: exact-source, Mbed TLS 3.3.13 and 4.0.0 PASS.
+- Native #46288996758: PASS.
+- Full #46288996897: HND-0700 and CI-0701 PASS; controller validation fails at tests/controllers.sh; ESP8266, ESP32, Android and all 11 firmware target jobs PASS (14/14 target/platform). Update bundle, simulations, signing and publication skipped.
+- Candidate sketches each have zero config_revision; active-v0.6 base sketches each have one. CORE/QA own the producer/consumer contract. No dummy field or weakened assertion added.
+- Active v0.6 poll-before-first-sample P0 remains OPEN; candidate remains deny-only. Physical acceptance and all production release gates remain NOT TESTED / NOT ACCEPTED.
