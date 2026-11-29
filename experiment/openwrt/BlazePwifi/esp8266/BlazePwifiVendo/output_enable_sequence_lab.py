@@ -11,11 +11,11 @@ hardware is measured.
 """
 from pathlib import Path
 import re
-import subprocess
 import tempfile
 
 from firmware_source_extract import extract_function, mask_non_code
 from output_enable_sequence_lab_cpp import CPP
+from firmware_lab_process import COMPILE_TIMEOUT_SECONDS, HARNESS_TIMEOUT_SECONDS, run_with_timeout
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARDS = (
@@ -101,11 +101,11 @@ def compile_macro_header_override_and_expect_rejected(board: str, name: str, gua
         source_path = Path(tmp) / "header_macro.cpp"
         binary_path = Path(tmp) / "header_macro"
         source_path.write_text(code, encoding="utf-8")
-        result = subprocess.run(
+        result = run_with_timeout(
             ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
              str(source_path), "-o", str(binary_path)],
-            text=True,
-            capture_output=True,
+            timeout_seconds=COMPILE_TIMEOUT_SECONDS,
+            label=f"{board} included-header {name} macro compile",
         )
     if result.returncode == 0:
         raise RuntimeError(f"{board}: included-header {name} macro override was not rejected")
@@ -162,12 +162,22 @@ def build_and_run(board: str, write_logical: str, configure: str, expect_pass: b
         source_path = Path(tmp) / "sequence.cpp"
         binary_path = Path(tmp) / "sequence"
         source_path.write_text(code, encoding="utf-8")
-        subprocess.run(
+        compile_result = run_with_timeout(
             ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O2",
              str(source_path), "-o", str(binary_path)],
-            check=True,
+            timeout_seconds=COMPILE_TIMEOUT_SECONDS,
+            label=f"{board} output-sequence compile",
         )
-        result = subprocess.run([str(binary_path)], text=True, capture_output=True)
+        if compile_result.returncode != 0:
+            raise RuntimeError(
+                f"{board}: output-sequence harness compile failed: "
+                f"{compile_result.stdout}{compile_result.stderr}"
+            )
+        result = run_with_timeout(
+            [str(binary_path)],
+            timeout_seconds=HARNESS_TIMEOUT_SECONDS,
+            label=f"{board} output-sequence harness",
+        )
     if expect_pass and result.returncode != 0:
         raise SystemExit(
             f"{board}: production sequence failed ({result.returncode}): {result.stderr.strip()}"
@@ -243,12 +253,22 @@ def build_macro_override_and_expect_rejected(
         source_path = Path(tmp) / "macro.cpp"
         binary_path = Path(tmp) / "macro"
         source_path.write_text(code, encoding="utf-8")
-        subprocess.run(
+        compile_result = run_with_timeout(
             ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O2",
              str(source_path), "-o", str(binary_path)],
-            check=True,
+            timeout_seconds=COMPILE_TIMEOUT_SECONDS,
+            label=f"{board} {label} macro compile",
         )
-        result = subprocess.run([str(binary_path)], text=True, capture_output=True)
+        if compile_result.returncode != 0:
+            raise RuntimeError(
+                f"{board}: {label} macro harness compile failed: "
+                f"{compile_result.stdout}{compile_result.stderr}"
+            )
+        result = run_with_timeout(
+            [str(binary_path)],
+            timeout_seconds=HARNESS_TIMEOUT_SECONDS,
+            label=f"{board} {label} macro harness",
+        )
     if result.returncode == 0:
         raise SystemExit(f"{board}: {label} macro override escaped the compiled output-sequence harness")
     print(f"{board}: {label} macro override rejected by compiled harness (exit {result.returncode})")
