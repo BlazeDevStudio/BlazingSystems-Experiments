@@ -894,3 +894,24 @@ A source-contract gap was proven in the deny-only candidate: lexical `denyRemote
 No production ESP8266/ESP32 sketch, shared CORE API, finance, pending journal, signer, witness, migration, QA-owned source or COE destination changed. The PR remains OPEN / DRAFT / UNMERGED and deny-only. Host mutations are SIMULATED / CI VERIFIED only; physical coin/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Production remains NO-GO.
 
 **Next exact action:** re-run exact-docs-head Poll/Mbed/Native/Full after handover sync; keep admission denied until CORE publishes the authenticated/versioned controller contract and QA independently accepts the semantics.
+
+
+## PHX-HARDWARE UTC16 — bounded poll-lab subprocess execution
+
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-382-POLL-LAB-TIMEOUT-BOUNDS-20261129T16Z  
+**PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) · **Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`  
+**Base:** `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`  
+**source/test SHA:** `e2b37376281565e97c9d6627673ad0c217bd2a68`
+
+The poll-inhibit host lab previously invoked the C++ compiler and generated harness through unbounded `subprocess.run()` calls. The enclosing GitHub job has a five-minute ceiling, but a hung compiler or test binary could consume that entire job and provide no phase-specific timeout diagnostic.
+
+The runner now applies a 30-second compile timeout and a 5-second harness timeout. Timeout errors preserve bounded partial stdout/stderr in the failure message. The existing actual-source C++ harness and fail-closed firmware contract are unchanged.
+
+Three deterministic failure injections are executed by the Poll workflow: compile timeout, harness timeout, and nonpositive timeout. The first two assert the timeout stage, exact bound and partial-output diagnostics; the third proves the runner is not invoked.
+
+**Scope:** host-lab/test-runner only. No production sketch, GPIO, relay, coin admission, pending journal, controller API, finance, signer, witness, migration or QA-owned source changed. Coin/relay admission remains DENIED.
+
+**Classification:** failure-injection behavior is SIMULATED until exact-head GitHub Actions completes. Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, v1-to-v2 migration, durable accounting/replay, protected signer/witness and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Production NO-GO.
+
+**Next exact action:** inspect exact-head Poll/Mbed/Native/Full results; keep the PR DRAFT and preserve default-deny.
+
