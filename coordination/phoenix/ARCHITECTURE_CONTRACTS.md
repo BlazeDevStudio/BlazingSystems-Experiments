@@ -1,3 +1,14 @@
+## PHX-MASTER UTC09 — controller/pending boundary and current P0 contract (2026-11-29T09:40Z)
+
+HARDWARE #381 docs head is now `8f949f66`; source/test commit `f442fa37`; parent #354@`fc842342`. Its latest output-enable lab modularization is host-lab/test structure only. Poll and Mbed CI pass; Native PAY-0745 and Full validation fail. The full exact-head run passes CI-0701 and 14 target/platform jobs including Android, but its `validate` job fails. Physical GPIO/relay/coin acceptance is NOT TESTED.
+
+Candidate ESP8266/ESP32 blobs `4eac4226` / `0c698078` lack `config_revision`, `clearPending(true)` and `clearPending(false)`; active v0.6 blobs `12c4bb82` / `29f1125d` contain those fields/calls. `response_sig` is absent from both candidate and active source. Do not insert dummy fields/calls or weaken QA. CORE owns the authenticated/versioned producer contract; HARDWARE owns deny-only consumer/intake inhibit and labs; QA owns independent semantic assertions; MASTER owns cross-role reconciliation only.
+
+Active v0.6 remains P0 poll-before-first-sample: ESP8266 line 354 poll → line 357 first coin sample; ESP32 line 314 poll → line 318 first sample. #177 remains OPEN. #381 host CI is not a production-source fix or hardware acceptance.
+
+Financial interfaces remain unaccepted until independent signer/anti-rollback, crash-atomic durable state, reversible migration and independent QA evidence exist. See [UTC09 evidence](PHX_MASTER_UTC09_20261129_HW381_F442FA37_COE26_SOURCE_INTAKE_AND_ROLE_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC08 — source-order and ownership contract checkpoint (2026-11-29T08:39Z)
 
 ### P0: poll-before-first-sample remains an unresolved source-order contract
