@@ -1494,3 +1494,12 @@ QA owns the legacy positive `config_revision` assertion and PAY-0745 active-clea
 An initial fixture commit `e81469c8` used an over-escaped newline and was not counted as valid macro evidence. The fixture was corrected in `a9524a8f`, producing the valid RED at #46228178254; the implementation at `c35aa26a` then passed the corrected macro test. The invalid fixture attempt is retained in Git history and is not acceptance evidence.
 
 **Final classification:** source-contract and Mbed compatibility are CI VERIFIED; blocking-poll and macro-neutralized relay behavior are SIMULATED; physical coin/GPIO/relay/electrical recovery, LittleFS power loss, 150 power cuts and 30-device/24-hour soak are NOT TESTED. HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO. The active v0.6 baseline still samples the coin input after the synchronous poll; #354 remains a deny-only candidate, not a pulse-capture fix.
+
+
+## PHX-HARDWARE UTC05 — latest verified source/test change
+
+PR #381 / branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` / source-test SHA `94fbfdbd2a499dc914689824092d0bbd3352c5c0`.
+
+The Hardware host-lab contract now rejects preprocessor macro overrides of `applyOutputs`, which could otherwise neutralize the physical output OFF write called by `denyRemoteControl`. Test-first RED [#46230872191](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46230872191) job 141246139272 reproduced acceptance by the old contract. GREEN Poll [#46231118444](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46231118444) job 141246905948 PASS on both boards; Mbed [#46231118440](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46231118440) 3/3 PASS. Native #46231118511 remains failed at QA-owned PAY-0745; Full #46231118479 validation job 141247003505 failed at controller parity while target jobs were still running. This is test/CI evidence only; physical GPIO and coin acceptance are NOT TESTED. No production `.ino` behavior changed.
+
+The full narrow handover is `docs/handover/2026-11-29-hw-applyoutputs-macro-override-utc05.md`. CHANGE_LEDGER was not modified because the available file reader returned an empty oversized-blob response; its prior SHA was preserved. Private registry v11/Google Drive remains unavailable. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.

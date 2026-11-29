@@ -1459,3 +1459,16 @@ QA owns the legacy positive `config_revision` assertion and PAY-0745 active-clea
 An initial fixture commit `e81469c8` used an over-escaped newline and was not counted as valid macro evidence. The fixture was corrected in `a9524a8f`, producing the valid RED at #46228178254; the implementation at `c35aa26a` then passed the corrected macro test. The invalid fixture attempt is retained in Git history and is not acceptance evidence.
 
 **Final classification:** source-contract and Mbed compatibility are CI VERIFIED; blocking-poll and macro-neutralized relay behavior are SIMULATED; physical coin/GPIO/relay/electrical recovery, LittleFS power loss, 150 power cuts and 30-device/24-hour soak are NOT TESTED. HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO. The active v0.6 baseline still samples the coin input after the synchronous poll; #354 remains a deny-only candidate, not a pulse-capture fix.
+
+
+## PHX-HARDWARE UTC05 — applyOutputs preprocessor override guard (2026-11-29T05:58Z)
+
+- PR #381 remains OPEN / DRAFT / UNMERGED, cleanup-only child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- Source/test commit [94fbfdbd](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/94fbfdbd2a499dc914689824092d0bbd3352c5c0) closes a proven preprocessor bypass: `#define applyOutputs() ((void)0)` could neutralize the physical OFF write inside `denyRemoteControl()` while leaving direct deny callsites intact. The source contract now rejects macro define/undef of both `denyRemoteControl` and `applyOutputs`.
+- Test-first RED: Poll #46230872191 job 141246139272 failed because the old contract accepted the injected macro. GREEN: Poll #46231118444 job 141246905948 PASS; both boards reject the macro; compiled macro-neutralized deny mutation rejected at expected exit 19; 3,500 ms wait / 80 pulse ticks / zero samples and accepted ticks / four polarity combinations. GPIO writer mutations remain 66/66 rejected.
+- Mbed #46231118440 PASS 3/3: source-contract 141246906572; core 3.3.13 141246906362 (image SHA256 134ed208ed7930d4d622fdff4ed7f135fe4aec78de14bff39879ddceefb3b16a); core 4.0.0 141246906553 (image SHA256 318c68ab49aaa253162d713a880379124344f1e4b43bb2f8b6a5a76b716e44b3). Staged tree SHA256 af224e5ad5e1b19436298277c33b0a32b6ec6f242f134269b93f9eae162a4ad5; both clean A/B builds byte-identical per core.
+- Native #46231118511 job 141246906571 FAIL at QA-owned PAY-0745 clearPending(true/false) assertion. Full #46231118479 validation job 141247003505 FAIL at controller parity; workflow still IN_PROGRESS at last read with target jobs running. No terminal Full result claimed.
+- No production sketch changed; no coin/relay admission enabled. Physical acceptance remains NOT TESTED. CHANGE_LEDGER was deliberately left untouched because its oversized blob could not be read safely through the available GitHub file tools; exact prior blob SHA d0856109264419fb459831844f73b8d578b0475b preserved.
+- Private registry v11 and Google Drive access remain unavailable in this runtime; no older registry substituted. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+See [narrow UTC05 handover](docs/handover/2026-11-29-hw-applyoutputs-macro-override-utc05.md).
