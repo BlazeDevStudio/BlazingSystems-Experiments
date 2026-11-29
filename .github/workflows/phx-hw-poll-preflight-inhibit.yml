@@ -12,7 +12,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-pending-dispatch-deny-utc13.md'
-      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-esp32-psa256-compat-utc14.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-esp32-psa-sha256-compat-utc14.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-poll-harness-real-gpio-writer-utc14.md'
   workflow_dispatch:
 permissions:
