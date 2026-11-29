@@ -256,6 +256,41 @@ def verify_subprocess_timeout_regressions():
         raise AssertionError("real subprocess timeout failure injection was not rejected")
     print("FIRMWARE_LAB_REAL_TIMEOUT_PARTIAL_TAIL_PASS")
 
+    # A successful parent can leave descendants holding inherited pipes open.
+    # The overall timeout must include pipe draining, not only parent.wait().
+    import os
+    import time
+
+    if os.name == "posix":
+        descendant_script = (
+            "import os,time; pid=os.fork(); "
+            "(time.sleep(4),os._exit(0)) if pid == 0 else "
+            "(os.write(1,b'parent-exited\\\\n'),os._exit(0))"
+        )
+        started = time.monotonic()
+        try:
+            run_with_timeout(
+                [sys.executable, "-c", descendant_script],
+                timeout_seconds=0.3,
+                label="descendant-held-pipe-fixture",
+            )
+        except AssertionError as exc:
+            message = str(exc)
+            elapsed = time.monotonic() - started
+            if "timed out after 0.3s" not in message or "parent-exited" not in message:
+                raise AssertionError(
+                    f"descendant-held pipe timeout lost expected evidence: {message}"
+                ) from exc
+            if elapsed > 2.5:
+                raise AssertionError(
+                    f"descendant-held pipes exceeded the overall timeout: {elapsed:.2f}s"
+                ) from exc
+        else:
+            raise AssertionError(
+                "process returned success while a descendant still held stdout/stderr open"
+            )
+        print("FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED")
+
     def unexpected_factory(*args, **kwargs):
         raise AssertionError("nonpositive timeout reached subprocess factory")
 
