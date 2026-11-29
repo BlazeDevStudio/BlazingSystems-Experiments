@@ -4053,3 +4053,12 @@ An initial fixture commit `e81469c8` used an over-escaped newline and was not co
 - #266 0/7; #177/#34/#31/#32/#43 open. COE main a6513ab4 and PR #26 b382d233 remain frozen/no staging. Private v11 Drive registry unavailable; no older registry substituted.
 - Readiness: source-lab and Mbed CI VERIFIED; poll wait SIMULATED; Native and Full integration gates FAILED; physical acceptance NOT TESTED; protected signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 - Next: Master refreshes #381 pins; CORE/QA resolve authenticated controller and pending-disposition contract; Hardware remains deny-only.
+
+
+## PHX-HARDWARE UTC08 follow-on — Master pin and repository rename recheck (2026-11-29)
+
+- Master PR #288 advanced to head 775930fa4519104d5226b1328ad853656c9c5f48. Its UTC08 ROLE_ASSIGNMENTS/INTEGRATION_MATRIX still pin Hardware #381 to docs e620e55b / source 648a21cb; that report is timestamped 08:39Z, before Hardware source/test 743097db and docs 17048476. Refresh requested; no Master-owned file edited.
+- Canonical repository owner verified as BlazeDevStudio; old BlazingSystems/BlazingSystems-Experiments API path returns Moved Permanently. Root README.md still uses legacy BlazingSystems title/profile/projects/labs/archive links; Master/Repo-Admin metadata cleanup requested; Hardware did not edit root README.
+- COE main a6513ab4412b4c014eee2863e45cbe32d06cb243 and PR #26 b382d233ff06c8791b1028bed3c617cc7b670d12 remain unchanged; PR OPEN/DRAFT/FROZEN / NO STAGING.
+- Private v11 registry not available in Library; search surfaced v7 and older and a separate checkpoint that references the v11 Drive ID but is not the registry. No Google Drive connector exposed; no older registry substituted.
+- Hardware remains deny-only; no shared API or production firmware changes.

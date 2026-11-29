@@ -1,3 +1,19 @@
+## PHX-HARDWARE UTC08 follow-on — Master pin and repository rename recheck (2026-11-29)
+
+**Current Hardware docs head before this note:** `17048476e357c722e091a5f5a3330cf471ded43f`  
+**Source/test SHA:** `743097db48017a7dc08e0d4ab182a752e3ab61ff`  
+**Master PR #288 current head:** `775930fa4519104d5226b1328ad853656c9c5f48` (OPEN / DRAFT / UNMERGED).
+
+Master's UTC08 ROLE_ASSIGNMENTS/INTEGRATION_MATRIX at #288 head `775930fa` still records Hardware #381 at the earlier docs/source heads `e620e55b` / `648a21cb`. This is a timing race: the Master UTC08 report timestamp is 08:39Z, before the Hardware source/test commit `743097db` and docs head `17048476`. Hardware has requested a Master-owned pin refresh to docs `17048476` / source `743097db`; no Master-owned file was edited.
+
+Repository rename verification: GitHub resolves the canonical repository as `BlazeDevStudio/BlazingSystems-Experiments`; the legacy API path `BlazingSystems/BlazingSystems-Experiments` returns `Moved Permanently`. Root `README.md` still labels the portfolio “BlazingSystems — Experiments” and links the old `github.com/BlazingSystems` profile/projects/labs/archive URLs. This is a Master/Repo-Admin metadata cleanup request; Hardware did not edit the root README.
+
+COE remains unchanged: main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN/DRAFT/FROZEN / NO STAGING. The private v11 registry itself was not accessible; Library search surfaced v7 and older, plus a checkpoint that references the v11 Drive ID but is not the registry. No Google Drive connector is exposed and no older snapshot was substituted.
+
+**Next:** Master refreshes #381 pins and updates legacy README links if authorized; CORE/QA resolve the shared authenticated controller and pending-disposition contract. Hardware remains deny-only.
+
+---
+
 ## PHX-HARDWARE UTC08 — terminal remote-config deny-lab modularization CI (2026-11-29)
 
 **Role:** PHX-HARDWARE · **Task:** PHX-HW-381-REMOTE-CONFIG-DENY-LAB-MODULARIZATION-20261129T08Z  
