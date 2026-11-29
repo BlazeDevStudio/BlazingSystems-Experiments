@@ -3628,3 +3628,15 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Exact-source logs confirm LF, CRLF and mixed-multiple continued-include cases for both ESP8266 and ESP32; 18 missing-guard failure injections; output-enable 4/4; timeout and PSA failure injections; append-only ledger prefix verification.
 - The prior docs commit fba8567 temporarily truncated the large ledger after an empty fetch result. Commit 3aa6cf4 restored the exact prior blob and appended only the UTC22 record; the Poll append-only check passed. The intermediate commit remains unmerged.
 - No production sketch/runtime, controller API, coin/relay admission, pending journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
+
+## 2026-11-29 — PHX-HARDWARE bounded process-output capture (UTC22)
+
+- PR #384 remains OPEN / DRAFT / UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`, child of #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd. Master task ID remains null/unassigned.
+- Defect: the previous shared runner used `subprocess.run(capture_output=True)`; truncating the returned diagnostic string did not bound memory used while capturing noisy compiler/harness output.
+- Helper commit c8da420 replaces capture_output with Popen plus concurrent pipe-drain threads, incremental UTF-8 decoding and a 4,000-character tail per stream. Compile/harness timeouts remain 30s/5s. Contract commit d270b82 forbids run/communicate/capture_output and requires Popen plus concurrent readers.
+- Test-first commit 3e6a04f added a successful-output tail-cap regression. Full build run #46319516713 stopped at the mandatory handover-freshness gate before the source test; no CI RED is claimed.
+- Local behavioral reproduction using the implementation from c8da420 passed compile-timeout and harness-timeout injections, 256 KiB stdout/stderr tail cap, real timeout partial-tail cap, nonpositive-timeout rejection, and C++ compile/run smoke. Local evidence is not CI evidence.
+- Exact-head Poll/Mbed CI is pending the isolated branch push trigger. No production firmware, GPIO runtime, coin/relay admission, controller API, journal, finance, signer, witness, migration, QA source or COE destination changed.
+- Physical coin/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
+- Next: run exact-head Poll/Mbed, then synchronized Full; preserve deny-only admission.
