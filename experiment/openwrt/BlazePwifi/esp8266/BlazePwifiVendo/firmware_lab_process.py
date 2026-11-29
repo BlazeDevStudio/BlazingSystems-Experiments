@@ -337,6 +337,68 @@ def verify_subprocess_timeout_regressions():
             )
         print("FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED")
 
+    # A successful parent may leave a descendant running after it closes both
+    # inherited output pipes. Pipe-drain completion alone is not process-tree
+    # completion, so the isolated process group must also be empty.
+    if os.name == "posix":
+        with tempfile.TemporaryDirectory(prefix="phx-descendant-closed-pipes-") as tmp:
+            group_path = Path(tmp) / "process-group"
+            marker_path = Path(tmp) / "descendant-survived"
+            descendant_script = "\n".join((
+                "import os,time",
+                f"group_path = {str(group_path)!r}",
+                f"marker_path = {str(marker_path)!r}",
+                "pid = os.fork()",
+                "if pid == 0:",
+                "    devnull = os.open(os.devnull, os.O_WRONLY)",
+                "    os.dup2(devnull, 1)",
+                "    os.dup2(devnull, 2)",
+                "    with open(group_path, 'w', encoding='ascii') as handle:",
+                "        handle.write(str(os.getpgrp()))",
+                "    time.sleep(0.6)",
+                "    with open(marker_path, 'w', encoding='ascii') as handle:",
+                "        handle.write('survived')",
+                "    os._exit(0)",
+                "deadline = time.monotonic() + 1.0",
+                "while not os.path.exists(group_path) and time.monotonic() < deadline:",
+                "    time.sleep(0.005)",
+                "os._exit(0)",
+            ))
+            try:
+                run_with_timeout(
+                    [sys.executable, "-c", descendant_script],
+                    timeout_seconds=2.0,
+                    label="descendant-closed-pipe-fixture",
+                )
+            except AssertionError as exc:
+                if "descendants remained in its isolated process group" not in str(exc):
+                    raise
+                if marker_path.exists():
+                    raise AssertionError(
+                        "descendant survived after process-group cleanup"
+                    ) from exc
+            else:
+                deadline = time.monotonic() + 1.0
+                while not marker_path.exists() and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                if marker_path.exists():
+                    raise AssertionError(
+                        "process returned success while a descendant survived after closing inherited pipes"
+                    )
+                raise AssertionError(
+                    "process returned success without detecting residual process group"
+                )
+            finally:
+                if group_path.exists():
+                    try:
+                        os.killpg(
+                            int(group_path.read_text(encoding="ascii")),
+                            signal.SIGKILL,
+                        )
+                    except ProcessLookupError:
+                        pass
+        print("FIRMWARE_LAB_DESCENDANT_CLOSED_PIPE_FAILURE_INJECTION_REJECTED")
+
     def unexpected_factory(*args, **kwargs):
         raise AssertionError("nonpositive timeout reached subprocess factory")
 
