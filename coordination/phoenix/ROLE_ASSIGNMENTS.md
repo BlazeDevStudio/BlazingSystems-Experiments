@@ -1,3 +1,27 @@
+## PHX-MASTER UTC04 — exact role heads and CI (2026-11-29T04:45Z)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| PHX-CORE #252 | `c82705f2` | PR build PASS; CORE lab push PASS; same-SHA push build FAIL; owner-only |
+| PHX-PISONET #255 | `d01fd164` | Windows Release PR and source lab PASS |
+| PHX-RENTAL #289 | `68928774` | Build + native-auth PR PASS |
+| PHX-RENTAL #328 | `10fc200b` | Build FAIL; API21/23, auth/recovery and APK identity PASS |
+| PHX-QA #290 | `5c29d159` | Windows synthetic PASS |
+| PHX-QA #292 | `75a3f66d` | No exact-head workflow |
+| PHX-RELEASE #291 | `bf339a76` | No exact-head workflow; mergeable=false |
+| PHX-HARDWARE #354 | `fc842342` | Poll/Mbed PASS; Native/build FAIL |
+| PHX-HARDWARE #377 | `95ace123` | Poll/Mbed PASS; Native/build FAIL |
+| PHX-HARDWARE #380 | `6189b047` | Poll/Mbed PASS; build FAIL |
+| PHX-HARDWARE #381 | `71f64b73` | Poll #46226128639 PASS; Native #46226128620 FAIL PAY-0745; Mbed #46226128674 target builds in progress; build #46226124602 in progress and #46226128690 queued |
+| COE RELEASE #35 | `bc57ba8e` | Case-collision PASS; sandbox + Hardware/Shared FAIL |
+| COE CORE #45 | `9d76a134` | Overlay/Shell + case-collision PASS |
+| COE INTERCON #49 | `aeb8ff11` | Stage 5.1 + case-collision PASS; Hardware/Shared FAIL |
+| COE integration #26 | `b382d233` | Five candidate workflows CANCELLED |
+
+#381's latest commit is test-only and adds unauthenticated poll-response negative mutations; no production sketch change in that commit. Its PR body and #177 pointer need Hardware-owner refresh. CORE remained read-only.
+
+---
+
 ## PHX-MASTER UTC03 — 2026-11-29T03:35Z exact role heads and CI
 
 | Role / PR | Exact head | Exact-head CI / ownership |

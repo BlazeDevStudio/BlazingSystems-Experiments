@@ -1,3 +1,22 @@
+## PHX-MASTER UTC04 — current Hardware and COE integration gates (2026-11-29T04:45Z)
+
+### HARDWARE / P0 #177
+
+- #381 current head `71f64b73cb293a3c7e25e39ba6e851cb9ea9ed75`, child of #354@fc842342. Latest commit changes only the Hardware host-lab cases to reject poll-response capture, remote-config consumption and admission-condition use before authentication.
+- Exact-head Poll #46226128639 PASS; Native #46226128620 FAIL at QA-owned PAY-0745; Mbed #46226128674 source-contract PASS with both target builds in progress; build #46226124602 in progress and #46226128690 queued. No terminal Full result at 71f64b73.
+- The previous 0b8f656 build failure at Controller protocol parity after 14/14 targets is not a 71f64b73 result. Do not transfer it.
+- PR #381 body still pins 0b8f656 / fc9f1f5 and #177 still predates the latest head. Hardware owns these records. CORE owns authenticated producer contract; QA owns PAY-0745 semantics; Master owns coordination only.
+- Active v0.6 remains at 2fbd2475; poll-before-first-sample P0 remains OPEN and not physically tested.
+
+### COE #26 — FROZEN / NO STAGING
+
+- COE main a6513ab4; #26 b382d233, base main. Source intake remains historical Experiments@6d4c9b, not current main@6be5d19b.
+- Runtime 61 rows: exact 46 identical / 15 different vs manifest summary 47/14. Test identities 19/19 exact; map 18/19, voucher row missing, two stale hashes; destination branch pin mismatch.
+- Four in-scope legal artifacts exact; five candidate workflows CANCELLED; all release/hardware/full-CI/source-admission flags false.
+- No staging, copy, move, overwrite, cherry-pick or destination write. The five-module/95% readiness claim remains unsupported.
+
+---
+
 ## PHX-MASTER UTC03 — current Hardware and COE integration gates (2026-11-29T03:35Z)
 
 ### HARDWARE / P0 #177

@@ -1,3 +1,16 @@
+## PHX-MASTER UTC04 — exact-head audit and blockers (2026-11-29T04:45Z)
+
+- Master branch before update `b883d1dcda07ac0a7a003040bc4373e10652aa86`; main@6be5d19b; named development@aad3aade; active v0.6@2fbd2475; COE main@a6513ab4; #26@b382d233. PR #288 remains OPEN/DRAFT/UNMERGED on base main@f4e8a891; no rebase or merge.
+- #381 advanced to 71f64b73. Its latest commit is a test-only host-lab negative mutation; exact-head Poll PASS, Native PAY-0745 FAIL, Mbed target builds in progress, build in progress/queued. Previous-head Full results are not current-head evidence.
+- Other role PR heads/CI are recorded in ROLE_ASSIGNMENTS; CORE remains owner-only.
+- COE #26 remains frozen at unchanged refs; 61 runtime rows 46/15 vs 47/14 summary, 19/19 test identities but map 18/19, voucher missing, two stale hashes, branch pin mismatch, four in-scope legal blobs exact, five workflows cancelled.
+- OWNERSHIP_ROUTES remains 11 routes / DRAFT_REVIEW_ONLY / Master target null. Cleanup #266 0/7; P0 #177 OPEN.
+- Private registry v11/newer corrections not found in accessible Library search; no Google Drive connector. Root AGENTS read; linked cloud policy/handover not retrievable through available GitHub fetch surface.
+- Master suite and verify_coordination.py NOT RUN because container DNS cannot resolve github.com. No local checkout claimed. Remote GitHub Actions results are separately linked.
+- PRODUCTION NO-GO. No merge, release, signer, secret, flash, physical test, payment, migration or customer cutover.
+
+---
+
 ## PHX-MASTER UTC03 — 2026-11-29T03:35Z exact-head audit and blockers
 
 - Master branch before update: `phoenix/master-coordination@6cabc0b9`; main@6be5d19b; PR #288 was 743 ahead / 1 behind and all 286 paths were coordination-only. No rebase/merge.

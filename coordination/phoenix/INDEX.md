@@ -1,3 +1,15 @@
+## PHX-MASTER UTC04 — 2026-11-29T04:45Z: #381@71f64b73 exact-head CI and COE #26 frozen intake
+
+[UTC04 full report](PHX_MASTER_UTC04_20261129_HW381_71F64B_COE26_ROLE_CI_REVALIDATION.md).
+
+- Live refs: Experiments main `6be5d19b`, named development `aad3aade`, active v0.6 `2fbd2475`, Master `b883d1dc`; COE main `a6513ab4`, #26 `b382d233`.
+- #381 is now `71f64b73`, child of #354@fc842342. Latest commit is test-only; Poll PASS, Native PAY-0745 FAIL, Mbed and build still in progress/queued. Do not transfer prior-head Full results.
+- #381 PR body and #177 handover pointer remain stale; HARDWARE owns refresh. CORE/QA own controller/PAY-0745 semantics. No Master source edits.
+- COE #26 remains FROZEN: 61 runtime rows 46/15 vs 47/14 summary; 19 test identities exact but map 18/19; voucher row missing; two stale hashes; destination branch pin mismatch; 4/4 scoped legal blobs exact; five workflows CANCELLED. No staging.
+- Private v11/newer registry and linked cloud policy/handover remain inaccessible; no Drive connector. Master suite NOT RUN due GitHub DNS failure. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC03 — 2026-11-29T03:35Z: #381 terminal CI and COE #26 intake revalidation
 
 [UTC03 full report](PHX_MASTER_UTC03_20261129_HW381_642DDC_TERMINAL_CI_COE26_INTAKE_REGISTRY_AUDIT.md).
