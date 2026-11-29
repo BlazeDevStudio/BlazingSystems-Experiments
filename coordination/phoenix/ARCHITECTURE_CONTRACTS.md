@@ -1,3 +1,19 @@
+## PHX-MASTER UTC07 — controller producer/consumer and pending-disposition mismatch
+
+At HARDWARE #381 source/test `82e5eadd` and docs head `f734bee8`, two independent QA assertions fail:
+
+1. `tests/controllers.sh` requires `config_revision`. Candidate ESP8266 blob `4eac4226` and ESP32 blob `0c698078` contain zero occurrences; active v0.6 blobs `12c4bb82` and `29f1125d` contain one each.
+2. `tests/v060_vendo_sequence_contract.py` requires `clearPending(true)` and `clearPending(false)` callsites. Candidate sketches contain zero of both; active v0.6 sketches contain one of each per board.
+
+This is not authority for Master to choose the schema or to insert lexical decoys. CORE owns the authenticated/versioned register-poll-receipt-disposition producer contract and golden vectors; HARDWARE owns deny-only consumption, intake inhibit and firmware/lab source; QA owns independent semantic/source-linked assertions; MASTER owns cross-role reconciliation only.
+
+Keep admission DENIED. Do not add unsigned `config_revision`, meaningless pending-clear calls, positive coin/relay admission, or weakened QA assertions. Native PAY-0745 and Full controller parity remain failed at exact #381 docs head. Poll/Mbed CI is simulated/CI evidence only, not physical acceptance.
+
+The active v0.6 synchronous poll-before-first-coin-sample P0 remains unresolved. No physical pulse capture, relay/electrical behavior, LittleFS power-loss, 150 power cuts or 30-device/24-hour soak is accepted by these host-lab runs.
+
+[UTC07 exact-source and CI report](PHX_MASTER_UTC07_20261129_HW381_F734BEE_COE26_MANIFEST_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC05 — deny-only consumer and current QA boundary
 
 - #381 source/test `94fbfdbd` adds a host-lab preprocessor guard rejecting `#define` / `#undef` of `denyRemoteControl` and `applyOutputs`; this prevents a macro from turning the physical output-OFF call into a no-op. It does not change production `.ino` behavior or establish physical acceptance.
