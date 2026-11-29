@@ -1371,3 +1371,34 @@ The source/test work is at \`fbca257171c731c3774965f359e9f270e8c08be8\`. A subse
 The Full run [#46217762768](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217762768) failed the initial handover freshness gate because the then-current handover commit \`377c9c1341c74df0faad5876bc1aaf1b07b1d2d6\` preceded \`9a9b5df\`. This is an expected sequencing failure, not a QA/controller result. The current handover is now appended after the source commit; the next Full run must revalidate the gate. The failure remains recorded.
 
 Status: static GPIO writer contract CI VERIFIED at source/test SHA \`fbca257\`; poll/output-enable SIMULATED; physical GPIO/relay/coin/power-cut acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## PHX-HARDWARE UTC04 — poll response-consumption deny contract (2026-11-29)
+
+PR [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) remains OPEN / DRAFT / UNMERGED, a cleanup-only child of #354. Source/test commit: [71f64b73cb293a3c7e25e39ba6e851cb9ea9ed75](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/71f64b73cb293a3c7e25e39ba6e851cb9ea9ed75).
+
+### Hardware-owned test change
+
+The poll_preflight_inhibit_lab_cases.py test module now injects three additional response-consumption regressions for both ESP8266 and ESP32:
+
+- capture the poll response into a String;
+- pass the response to applyRemoteConfig();
+- use response content as an unauthenticated condition to set insertMode=true.
+
+All three are rejected by the existing source contract, which requires the response to remain explicitly discarded until CORE publishes the authenticated register/poll contract. No production .ino executable behavior changed.
+
+### Exact-head evidence at source/test SHA 71f64b7
+
+- Poll [#46226128639](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226128639), job 141231499168: **PASS**. New response-consumption mutations rejected 3/3 per board; existing poll, deny-order and GPIO writer suites pass. Blocking-wait model: 3,500 ms, 80 pulse ticks, zero samples during wait, zero accepted ticks, four polarity combinations. SIMULATED_ONLY=1.
+- Mbed [#46226128674](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226128674): **3/3 PASS** — source contract 141231499566, ESP32 core 3.3.13 141231499785, core 4.0.0 141231499786.
+- Native [#46226128620](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226128620), job 141231499403: **FAIL** at QA-owned tests/v060_vendo_sequence_contract.py:20, which still requires clearPending(true/false) callsites. The active candidate intentionally has no pending disposition callsites; Hardware did not alter QA tests or restore unsafe clearing.
+- Full push [#46226124602](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226124602): **FAIL** at the mandatory handover freshness gate because this source/test commit post-dates the canonical handover. Android and 14/14 target/platform jobs passed; simulation, update, signing and publication stages were skipped.
+- Full PR [#46226128690](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46226128690): validation likewise failed at handover freshness; target builds passed, Android was still running at the last check. This must be rerun after this handover synchronization. It has not yet reached the downstream controller-parity assertion on this head.
+
+### Ownership, limits and next action
+
+CORE owns the authenticated register/poll/receipt/disposition contract. QA owns PAY-0745 and controller semantic assertions. Master owns ROLE_ASSIGNMENTS.md and INTEGRATION_MATRIX.md; its latest matrix still pins #381 to the older 642ddc21 head. Hardware requests Master refresh the #381 pin after this documentation commit.
+
+Poll/relay behavior remains **SIMULATED**; physical GPIO, coin waveform, relay polarity/recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain **NOT TESTED**. Protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain **NOT ACCEPTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+No controller/API, finance, journal, migration, signer, witness, COE source, secret, live-money, hardware-flash, device-reset, release, merge, force-push or deployment operation occurred.
