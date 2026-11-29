@@ -1,3 +1,23 @@
+<!-- PHX-HARDWARE UTC22 BOUNDED PROCESS OUTPUT TAIL:START -->
+> **PHX-HARDWARE UTC22 — bounded-memory process output capture added to the shared firmware host-lab runner.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> Task ID: **null (MASTER has not assigned a task ID)** · branch `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · parent #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd · source/test HEAD `d270b820e49f5e2792dbc01a2b3862078e937974`.
+>
+> Defect: the previous shared helper used `subprocess.run(capture_output=True)` and truncated diagnostics only after the process completed or timed out. The displayed tail was bounded, but the captured stdout/stderr memory was not.
+>
+> Fix: helper commit [c8da420](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/c8da42039ed53c1042ff9a17f6e70c0ddbc6282c) replaces that path with `subprocess.Popen`, concurrent stdout/stderr drain threads, incremental UTF-8 decoding and a 4,000-character tail per stream. The 30-second compile and 5-second harness bounds remain. Contract commit [d270b82](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/d270b820e49f5e2792dbc01a2b3862078e937974) rejects `subprocess.run`, `communicate` and `capture_output`, and requires concurrent streaming.
+>
+> Test-first commit [3e6a04f](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3e6a04f80d7ffee3c0619e18b7a1ba1e1c5b4ab8) added the successful-output cap regression. Build run [#46319516713](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46319516713) failed at the mandatory handover-freshness gate before the source tests; this is **not** claimed as a RED test result.
+>
+> Local behavioral reproduction using the implementation from `c8da420` passed: compile-timeout injection, harness-timeout injection, 256 KiB stdout/stderr tail cap, real timeout partial-tail cap, nonpositive timeout rejection, and a C++ compile/run smoke test. These are local tests, not GitHub CI.
+>
+> Exact-head Poll workflow is being enabled for this isolated Hardware branch so the repository test script can run on the updated source. GitHub Poll result: **PENDING**. Full integration/controller parity remains a separate CORE/QA blocker.
+>
+> Scope is host-lab tooling only. No production sketch, GPIO runtime, coin/relay admission, controller API, journal, finance, signer, witness, migration, QA-owned source or COE destination changed. Physical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
+>
+> Next exact action: obtain exact-head Poll/Mbed results after the branch push trigger, then inspect the synchronized Full result; keep coin and relay admission denied.
+<!-- PHX-HARDWARE UTC22 BOUNDED PROCESS OUTPUT TAIL:END -->
+
 <!-- PHX-HARDWARE UTC22 GPIO GUARD LINE-ENDING REGRESSIONS:START -->
 > **PHX-HARDWARE UTC22 — continued-include guard regression expanded and exact-head CI VERIFIED.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >
