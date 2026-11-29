@@ -1,3 +1,16 @@
+## PHX-MASTER UTC03 — controller and pending-sequence contract boundary
+
+The exact #381 current docs-head run set exposes two distinct QA-owned assertions:
+
+1. `tests/controllers.sh` line 21 requires `config_revision`; candidate ESP8266/ESP32 sketch blobs 4eac4226 / 0c698078 contain zero occurrences, while active v0.6 blobs 12c4bb82 / 29f1125d contain one each.
+2. `tests/v060_vendo_sequence_contract.py` line 20 requires `clearPending(true)` and `clearPending(false)` callsites; candidate sketches contain the function definition but no calls, while active v0.6 contains both callsites.
+
+Ownership remains: CORE publishes the authenticated/versioned producer contract and golden vectors; HARDWARE owns deny-only consumption, intake inhibit and firmware/lab source; QA owns independent semantic/source-linked assertions; MASTER owns cross-role contract reconciliation and stack selection only.
+
+Do not add a decoy `config_revision`, meaningless pending-clear calls, positive coin/relay admission, or weaken QA assertions to make CI green. Admission remains DENIED. Active v0.6 poll-before-first-sample remains a P0 source finding; no physical acceptance is inferred from host CI.
+
+---
+
 ## PHX-MASTER UTC02 — controller parity and P0 contract boundary (2026-11-29T02:35Z)
 
 The #381 Full run on docs head 25aca8f1 fails in inherited tests/controllers.sh because the test requires config_revision, while the candidate #381 ESP8266/ESP32 sketch blobs b45eb2d0 / 3edbe38 contain zero occurrences. The active v0.6 sketch blobs 12c4bb82 / 29f1125d each contain the field and use BpPendingSequence. This is a cross-owner contract mismatch; Master does not decide whether a field is authoritative, add a decoy, or rewrite QA tests.
