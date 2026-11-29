@@ -1,3 +1,15 @@
+<!-- PHX-HARDWARE UTC22 GPIO GUARD LINE-ENDING REGRESSIONS:START -->
+> **PHX-HARDWARE UTC22 — continued-include guard offset regression coverage expanded; exact-source Poll PASS.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> Task ID: **unassigned by MASTER** (no new Hardware task ID is present in the current Master assignment index). Branch: \`phoenix/hw-active-v06-output-guard-offsets-20261129-utc21\`. Source/test SHA: \`cf24f4052c1a7a743033eb58b399b0f5992d23c8\`.
+>
+> The GPIO guard regression now exercises LF, CRLF, and mixed multiple continued \`#include\` directives on both ESP8266 and ESP32. Each case verifies original guard bytes and diagnostic preservation, confirms normalized offsets differ from original offsets, and injects removal of each of the three writer guards. Exact-source Poll job \`141514969101\` PASS in run [#46316652789](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46316652789). Both ESP32 Mbed TLS jobs were still running at this checkpoint; the pre-sync Full run failed the mandatory handover-freshness gate and is superseded by this documentation sync.
+>
+> Host-lab only: no production sketch, GPIO runtime, controller contract, coin/relay admission, pending journal, finance, signer, witness, migration, QA assertion or CoinOperatedEcosystem destination changed. Physical GPIO/relay/electrical acceptance remains NOT TESTED; production remains NO-GO.
+>
+> Detailed report: [UTC22 handover](docs/handover/2026-11-29-hw-guard-offset-line-ending-regressions-utc22.md).
+<!-- PHX-HARDWARE UTC22 GPIO GUARD LINE-ENDING REGRESSIONS:END -->
+
 <!-- PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS:START -->
 > **PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS — test-first defect fixed; exact-source Poll and both ESP32 core builds CI VERIFIED. Full integration needs a post-handover rerun.**
 >
