@@ -3949,3 +3949,16 @@ Added a Hardware-owned source contract check that rejects `#define`/`#undef deny
 The active v0.6 baseline remains poll-before-first-sample (ESP8266 line 354→357; ESP32 314→318). Parent #354 remains deny-only and does not prove pulse capture or physical relay-off behavior. Poll/GPIO host behavior is **SIMULATED**; source-contract CI is **CI VERIFIED**; physical coin, GPIO, relay, electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak are **NOT TESTED**. Protected signer/witness, v1→v2 migration, durable accounting/replay and independent QA/release signoff remain **NOT ACCEPTED**.
 
 No firmware runtime, CORE API, QA-owned tests, finance, witness, COE destination, secrets, devices, live money, flash, reset, migration, merge, release tag or deployment was changed/performed.
+
+
+
+### UTC05 docs-head CI revalidation — 2026-11-29T05:20Z
+
+- Docs-head: `89023a86c1dea876254188d9df8415e931f383d5`; source/test remains `c35aa26a1c36e3bd26c8cfa9bf4a2a03a175946e`.
+- Poll [#46228619346](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46228619346), job `141239171035`: PASS at the docs head; source/test mutation evidence remains at #46228229408.
+- Native [#46228619312](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46228619312), job `141239171265`: FAIL at QA-owned PAY-0745 `clearPending(true/false)` expectation; no Hardware disposition callsite was added.
+- Mbed [#46228619303](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46228619303): source-contract job `141239171448` PASS; Arduino core 3.3.13 and 4.0.0 builds still IN_PROGRESS at this read.
+- Full [#46228619414](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46228619414): CI-0701 job `141239171825` PASS; handover freshness tests PASS; QA-owned controller validation job `141239229978` FAIL at `tests/controllers.sh:21` requiring `config_revision` in both deny-only sketches. At this read 11/14 target/platform jobs had passed and ESP32, Android and optional Orange Pi PC+ were still in progress. Update bundle and browser simulation skipped.
+- The earlier source-head Full run #46228229455 failed only because the handover predated source/test SHA `c35aa26a`; the docs-head rerun above resolved that freshness failure and exposed the separate controller-parity blocker.
+
+QA owns the legacy positive `config_revision` assertion and PAY-0745 active-clear assertion. CORE owns the authenticated controller response/disposition contract. Hardware did not add unsigned configuration consumption, positive admission, or pending-clear behavior. All physical acceptance remains NOT TESTED.
