@@ -1,3 +1,15 @@
+## PHX-MASTER UTC07 — live #381 CI and COE #26 manifest/map revalidation
+
+[UTC07 full audit](PHX_MASTER_UTC07_20261129_HW381_F734BEE_COE26_MANIFEST_CI_REVALIDATION.md).
+
+- Master input head `d2ccce602`; Experiments main `6be5d19b`; named development `aad3aade`; active v0.6 `2fbd2475`; COE main `a6513ab4`; COE #26 `b382d233`.
+- PR #288 remains OPEN/DRAFT/UNMERGED, 762 ahead / 1 behind, 293/293 changed paths under `coordination/phoenix/`; no rebase or merge.
+- #381 docs/source-test heads `f734bee8` / `82e5eadd`: Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full controller `config_revision` FAIL; HND-0700/CI-0701 PASS and 14/14 target/platform jobs PASS.
+- Candidate #381 sketches contain zero `config_revision` and zero `clearPending(true/false)` callsites; active v0.6 sketches contain one of each per board. Do not add decoy fields/calls or weaken QA.
+- COE #26 remains FROZEN: 61 runtime rows, actual 46/15 vs summary 47/14; 19 intake test identities vs 18 map rows, voucher row omitted, two stale hashes and wrong destination branch pin; four scoped license blobs exact, source root NOTICE absent; five candidate workflows CANCELLED.
+- Ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. Private registry v11/newer corrections NOT RECOVERED. Cleanup #266 OPEN / 0-of-7. PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC06 — #381@f734bee exact-head CI and COE #26 tree provenance
 
 [UTC06 full audit](PHX_MASTER_UTC06_20261129_HW381_F734BEE_COE26_EXACT_TREE_ROLE_CI_AUDIT.md).
