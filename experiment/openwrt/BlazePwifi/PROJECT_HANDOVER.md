@@ -1,3 +1,13 @@
+<!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:START -->
+> **PHX-HARDWARE UTC21 — shared bounded subprocess execution for both Hardware host labs; exact-source Poll PASS, downstream runs pending at checkpoint.**
+>
+> Task `PHX-HW-383-SHARED-BOUNDED-PROCESS-HELPER-20261129T21Z` · PR #383 OPEN / DRAFT / UNMERGED · branch `phoenix/hw-active-v06-output-preload-20261129-utc17` · current source/test head `a7e68b8bae32d5b8571abeaf39da16dc0744144e` · parent #382@ `89660598ea4d375a4c4b249c87e9e0cae2814c4d`.
+> Added shared `firmware_lab_process.py` (30s compile / 5s harness timeout, bounded partial diagnostics and injected timeout tests); poll lab now reuses it; all five output-lab compiler/harness calls are bounded; structural guard and Poll path filter updated. No production firmware/runtime or shared API changed.
+> Exact-head Poll [#46311236282](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311236282), exact-source job `141497865984`: PASS. Timeout failure injections, shared process-boundary guard, poll/startup deny, 4/4 output sequencing and PSA SHA failure-injection checks pass. Mbed 3.3.13/4.0.0, Native and Full were still running/queued at this checkpoint.
+> P0 #177 remains OPEN; parent #382 deny-only. Physical GPIO/coin/electrical, 150 power cuts and 30-device/24-hour soak NOT TESTED. Signer/witness, v1→v2 migration, durable accounting/replay and independent release signoff NOT ACCEPTED. PRODUCTION NO-GO.
+> Full details: [UTC21 bounded process helper handover](docs/handover/2026-11-29-hw-shared-bounded-process-helper-utc21.md).
+<!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:END -->
+
 <!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:START -->
 > **PHX-HARDWARE UTC20 — output-enable C++ fixture modularization VALIDATED by focused CI; Full integration remains BLOCKED.**
 >
