@@ -3910,3 +3910,16 @@ CORE owns authenticated register/poll/receipt/disposition. QA owns PAY-0745 and 
 
 Master PR #288 is at `b883d1dcda07ac0a7a003040bc4373e10652aa86`; Master role/matrix blobs `dc14c6a4` / `8f6d3bc1` still pin #381 at `3a8b47a7`. Refresh requested. Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` is not in the accessible Library; no Google Drive connector is exposed.
 
+
+
+## 2026-11-29 UTC04 — PHX-HARDWARE poll response-consumption deny tests
+
+- PR #381 source/test SHA 71f64b73cb293a3c7e25e39ba6e851cb9ea9ed75; added three fail-closed mutations: poll response captured, passed to applyRemoteConfig, or used as an unauthenticated insertMode condition. All rejected on ESP8266 and ESP32.
+- Poll #46226128639 / job 141231499168 PASS; 3,500 ms wait model, 80 pulse ticks, zero samples/accepted ticks during wait; SIMULATED ONLY.
+- Mbed #46226128674 PASS 3/3: source contract, ESP32 core 3.3.13 and 4.0.0.
+- Native #46226128620 FAIL at QA-owned clearPending(true/false) presence assertion; deny-only firmware intentionally preserves pending evidence and has no disposition callsites.
+- Full push #46226124602 FAIL at handover freshness; Android and 14/14 target/platform jobs PASS, downstream simulation/update/signing/publication skipped. Full PR #46226128690 also failed handover freshness; post-sync rerun required.
+- Test-only source change; no production .ino executable behavior, shared API, finance, journal, migration, signer, witness or COE source changed.
+- Physical GPIO/coin/relay/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- CORE owns authenticated controller contract; QA owns PAY-0745/controller parity; Master owns role/matrix pin. Private registry v11 remains inaccessible through the current connector surface.
+
