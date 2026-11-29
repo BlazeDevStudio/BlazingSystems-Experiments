@@ -189,6 +189,88 @@ def unsafe_mutation(configure: str) -> str:
 
 GPIO_WRITER_MACROS = ("writeLogical", "digitalWrite", "pinMode")
 
+def assert_gpio_writer_macro_compile_guards(source: str) -> dict:
+    """Require compile-time guards after all sketch includes and before declarations.
+
+    The source-extracted host harness does not preprocess the sketch's included
+    Arduino/library headers. These guards make an included macro override fail
+    the real board compilation before any firmware function is compiled.
+    """
+    masked = mask_non_code(source)
+    logical = re.sub(r"\\\r?\n", "", masked)
+    includes = list(re.finditer(r"(?m)^[ \t]*#[ \t]*include\b[^\r\n]*", logical))
+    if not includes:
+        raise RuntimeError("GPIO writer macro guard contract requires an include block")
+    first_declaration = re.search(r"(?m)^[ \t]*(?:struct|class|enum)\s+", logical)
+    if not first_declaration:
+        raise RuntimeError("GPIO writer macro guard contract requires a declaration boundary")
+    guards = {}
+    for name in GPIO_WRITER_MACROS:
+        pattern = re.compile(
+            rf"(?m)^[ \t]*#[ \t]*ifdef[ \t]+{re.escape(name)}[ \t]*\r?\n"
+            rf"[ \t]*#[ \t]*error[ \t]+[^\r\n]*\r?\n"
+            rf"[ \t]*#[ \t]*endif[ \t]*"
+        )
+        matches = list(pattern.finditer(logical))
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"GPIO writer compile guard must appear exactly once: {name} (found {len(matches)})"
+            )
+        match = matches[0]
+        if match.start() <= includes[-1].end():
+            raise RuntimeError(f"GPIO writer compile guard must follow all includes: {name}")
+        if match.end() >= first_declaration.start():
+            raise RuntimeError(f"GPIO writer compile guard must precede declarations: {name}")
+        original = source[match.start():match.end()]
+        if "GPIO writer macro override:" not in original:
+            raise RuntimeError(f"GPIO writer compile guard has no diagnostic: {name}")
+        guards[name] = original
+    return guards
+
+
+def compile_macro_header_override_and_expect_rejected(board: str, name: str, guard: str) -> None:
+    """Compile a simulated included-header macro and require the sketch guard to stop it."""
+    code = (
+        f"#define {name}(...) ((void)0)\n"
+        + guard
+        + "\nint main() { return 0; }\n"
+    )
+    with tempfile.TemporaryDirectory(prefix="phx-gpio-header-macro-") as tmp:
+        source_path = Path(tmp) / "header_macro.cpp"
+        binary_path = Path(tmp) / "header_macro"
+        source_path.write_text(code, encoding="utf-8")
+        result = subprocess.run(
+            ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+             str(source_path), "-o", str(binary_path)],
+            text=True,
+            capture_output=True,
+        )
+    if result.returncode == 0:
+        raise RuntimeError(f"{board}: included-header {name} macro override was not rejected")
+    if "GPIO writer macro override:" not in result.stderr:
+        raise RuntimeError(
+            f"{board}: {name} compile guard failed for an unexpected reason: {result.stderr.strip()}"
+        )
+    print(f"{board}: included-header {name} macro override rejected by compile-time guard")
+
+
+def verify_gpio_writer_macro_compile_guard_regressions(board: str, source: str) -> None:
+    """Test missing guards and included-header macro overrides for every writer primitive."""
+    guards = assert_gpio_writer_macro_compile_guards(source)
+    for name, guard in guards.items():
+        mutated = source.replace(guard, "", 1)
+        if mutated == source:
+            raise RuntimeError(f"{board}: could not inject missing {name} compile-guard mutation")
+        try:
+            assert_gpio_writer_macro_compile_guards(mutated)
+        except RuntimeError:
+            pass
+        else:
+            raise RuntimeError(f"{board}: missing {name} compile-guard mutation was not rejected")
+        compile_macro_header_override_and_expect_rejected(board, name, guard)
+        print(f"{board}: missing {name} compile-guard mutation rejected")
+
+
 
 def assert_gpio_writer_macros_unmodified(source: str) -> None:
     """Reject local preprocessor overrides of the GPIO writer boundary.
@@ -340,6 +422,7 @@ def verify_gpio_writer_macro_regressions(
 
 for board, path in BOARDS:
     source = path.read_text(encoding="utf-8")
+    verify_gpio_writer_macro_compile_guard_regressions(board, source)
     assert_gpio_writer_macros_unmodified(source)
     write_logical = extract(source, "writeLogical")
     configure = extract(source, "configureRuntimePins")

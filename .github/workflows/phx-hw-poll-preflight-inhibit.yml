@@ -20,6 +20,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-poll-harness-timeout-bounds-utc16.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-preprocessor-conditional-deny-utc17.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-preload-active-v06-utc17.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-macro-include-guards-utc19.md'
   workflow_dispatch:
 permissions:
   contents: read
