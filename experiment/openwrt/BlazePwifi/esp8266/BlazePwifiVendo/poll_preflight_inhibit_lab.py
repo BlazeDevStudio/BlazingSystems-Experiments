@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Source-extracted regression for fail-closed coin-intake inhibition before blocking poll.
 
-This is a host simulation. It compiles the actual applyOutputs() and
-denyRemoteControl() bodies from both sketches against a tiny GPIO boundary,
+This is a host simulation. It compiles the actual writeLogical(), applyOutputs(), and
+denyRemoteControl() bodies from both sketches against a tiny digitalWrite boundary,
 checks both relay polarities, and rejects unsafe source-order/state mutations.
 It does not claim electrical or physical hardware acceptance.
 """
@@ -101,7 +101,7 @@ def poll_guard_locations(source: str):
         )
     return loop, first_pre_guard, poll_matches[0].start(), last_post_guard
 
-def make_harness(apply_fn: str, deny_fn: str, pending_guard: str) -> str:
+def make_harness(write_fn: str, apply_fn: str, deny_fn: str, pending_guard: str) -> str:
     return r"""
 #include <string>
 #include <iostream>
@@ -128,13 +128,16 @@ bool relayLevelHigh = false;
 bool ledLevelHigh = false;
 std::string activeTarget = "target-12345678";
 
-void writeLogical(int pin, bool on, bool activeHigh) {
-    const bool levelHigh = (on == activeHigh);
+constexpr int HIGH = 1;
+constexpr int LOW = 0;
+
+void digitalWrite(int pin, int level) {
+    const bool levelHigh = (level == HIGH);
     if (pin == runRelayPin) relayLevelHigh = levelHigh;
     if (pin == runLedPin) ledLevelHigh = levelHigh;
 }
 
-""" + apply_fn + "\n" + deny_fn + "\nvoid attemptPendingPost(){ if(" + pending_guard + ") ++pendingPostCalls; }\n" + r"""
+""" + write_fn + "\n" + apply_fn + "\n" + deny_fn + "\nvoid attemptPendingPost(){ if(" + pending_guard + ") ++pendingPostCalls; }\n" + r"""
 
 int main() {
     for (int polarity = 0; polarity < 2; ++polarity) {
@@ -150,13 +153,15 @@ int main() {
 
         applyOutputs();
         if (relayLevelHigh != runRelayActiveHigh) return 10;
+        if (ledLevelHigh != runLedActiveHigh) return 22;
 
         denyRemoteControl();
         if (controllerEnabled || coinEnabled || relayEnabled ||
             ledEnabled || insertMode || !activeTarget.empty()) return 11;
 
         // Hold the state through a simulated 3500 ms synchronous HTTP wait.
-        if (relayLevelHigh == runRelayActiveHigh) return 12;
+        if (relayLevelHigh == runRelayActiveHigh ||
+            ledLevelHigh == runLedActiveHigh) return 12;
 
         // Simulate 80 samples during the 3.5-second synchronous wait.
         // The acceptor relay is already de-energized, so no pulse is admitted.
@@ -247,10 +252,14 @@ def verify_board(name: str, path: Path):
     if not (pre_guard < poll_at < post_guard):
         raise AssertionError(f"{name}: invalid poll guard order")
 
+    write_fn = extract_function(source, "void writeLogical(")
     apply_fn = extract_function(source, "void applyOutputs()")
     deny_fn = extract_function(source, "void denyRemoteControl()")
+    write_code = mask_non_code(write_fn)
     deny_code = mask_non_code(deny_fn)
     apply_code = mask_non_code(apply_fn)
+    if len(re.findall(r"\bdigitalWrite\s*\(", write_code)) != 1:
+        raise AssertionError(f"{name}: writeLogical must own exactly one digitalWrite call")
     required = (
         "controllerEnabled=false;",
         "coinEnabled=false;",
@@ -291,7 +300,15 @@ def verify_board(name: str, path: Path):
     if "if(relayEnabled)" not in apply_code or "writeLogical(runRelayPin,false,runRelayActiveHigh)" not in apply_code:
         raise AssertionError(f"{name}: relay-off GPIO branch is not explicit")
 
-    compile_and_run(apply_fn, deny_fn, pending_guard, True, f"{name} safe pre-poll state")
+    safe = make_harness(write_fn, apply_fn, deny_fn, pending_guard)
+    compile_and_run(safe, True, f"{name} safe pre-poll state")
+    mutated_write = write_fn.replace("(on==activeHigh)", "(on!=activeHigh)", 1)
+    if mutated_write == write_fn:
+        raise AssertionError(f"{name}: cannot create GPIO writer polarity mutation")
+    mutated_writer = make_harness(mutated_write, apply_fn, deny_fn, pending_guard)
+    compile_and_run(mutated_writer, False, f"{name} inverted GPIO writer polarity mutation")
+    print(f"GPIO_WRITER_SOURCE_BODY_PASS {name}")
+    print(f"GPIO_WRITER_POLARITY_MUTATION_REJECTED {name}")
 
     # Failure injection: remove all four actuation-deny assignments. The
     # source-extracted GPIO model must detect that the relay stays energized.
@@ -584,6 +601,25 @@ def verify_startup_and_registration_mutations(name: str, source: str):
 
 
 
+def verify_gpio_writer_handover():
+    marker = "PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION"
+    required = (
+        BLAZEPWIFI / "PROJECT_HANDOVER.md",
+        BLAZEPWIFI / "docs/handover/CURRENT_STATE.md",
+        BLAZEPWIFI / "docs/handover/CHANGE_LEDGER.md",
+        BLAZEPWIFI / "docs/handover/2026-11-29-hw-poll-harness-real-gpio-writer-utc14.md",
+    )
+    for path in required:
+        content = path.read_text(encoding="utf-8")
+        if marker not in content:
+            raise AssertionError(f"missing GPIO writer source-body checkpoint: {path}")
+        if not re.search(r"source/test SHA:.*[0-9a-f]{40}", content, re.IGNORECASE):
+            raise AssertionError(f"GPIO writer handover lacks exact source/test SHA: {path}")
+        if "pull/382" not in content:
+            raise AssertionError(f"GPIO writer handover lacks PR #382 reference: {path}")
+    print("GPIO_WRITER_HANDOVER_SYNC_PASS PROJECT_HANDOVER CURRENT_STATE CHANGE_LEDGER")
+
+
 def verify_handover_record():
     marker = "PHX-HARDWARE UTC13 PENDING DISPATCH DENY"
     required = (
@@ -607,6 +643,7 @@ def verify_handover_record():
 def main():
     verify_source_extractor_decoy_regressions()
     verify_handover_record()
+    verify_gpio_writer_handover()
     for name, path in SKETCHES.items():
         if not path.is_file():
             raise SystemExit(f"missing sketch: {path}")
