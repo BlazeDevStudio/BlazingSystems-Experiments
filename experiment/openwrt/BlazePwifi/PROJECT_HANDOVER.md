@@ -1,3 +1,19 @@
+<!-- PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION:START -->
+> **PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION — DRAFT / deny-only / CI VERIFIED PARTIAL; production NO-GO.**
+>
+> - Repository: `BlazeDevStudio/BlazingSystems-Experiments`; issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177); draft PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382).
+> - Branch: `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`, direct child of `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+> - **Source/test SHA:** `0b7f5c6c6c6cc2346fa98b8c165d0b261b66eed7`.
+> - Proven test gap: the poll-intake harness previously replaced the firmware's `writeLogical()` with a hand-written stub. The test therefore exercised the output predicate but did not compile the actual firmware's active-high/active-low GPIO mapping.
+> - Correction: extract and compile each board's real `writeLogical()` body; route its actual `digitalWrite()` calls into a host recorder; assert relay and LED ON/OFF levels for both polarities; inject an inverted polarity implementation and require rejection. Exactly one `digitalWrite()` call is required in the extracted writer.
+> - No production `.ino`, controller API, finance, pending journal, signer, witness, migration, QA-owned source or COE destination changed.
+> - Previous exact-head #382 evidence: Poll/PSA [run 46272910810](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46272910810) PASS (source contract + ESP32 core 3.3.13/4.0.0); Native [run 46272910816](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46272910816) PASS. Full [run 46272910891](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46272910891) failed only at QA-owned `tests/controllers.sh` controller protocol parity; ESP8266, ESP32, Android and 14/14 target/platform jobs passed. The exact-head rerun for this new source/test change is pending.
+> - Host pulse evidence remains `SIMULATED_ONLY=1`; physical coin/relay/electrical acceptance and physical power-cut acceptance remain 0.
+> - No flash/reset, live money, production migration, secret provisioning, signing, deployment, merge or release occurred.
+>
+> **Next exact action:** obtain independent QA review of the now source-backed GPIO polarity test; CORE/QA reconcile controller `config_revision` semantics; keep coin/relay denied until the approved authenticated contract and physical acceptance gates exist.
+<!-- PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION:END -->
+
 <!-- PHX-HARDWARE UTC12 ACTIVE V0.6 POLL INTAKE INHIBIT:START -->
 > **PHX-HARDWARE UTC12 ACTIVE V0.6 POLL INTAKE INHIBIT — DRAFT / deny-only / CI VERIFIED PARTIAL; production NO-GO.**
 >
@@ -746,3 +762,17 @@ The ESP32 sketch now uses the public PSA Crypto API (`psa/crypto.h`, `psa_crypto
 **Classification:** PSA target compilation CI VERIFIED on both tested core versions at `7483768`; current-head host/Full reruns pending. Host vectors use a fixed PSA stub and do not certify cryptography. Physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, migration, signer/witness and release signoff remain NOT TESTED / NOT ACCEPTED.
 
 **Next exact action:** verify the exact-head Poll/PSA matrix and Full validation after this handover sync; keep coin/relay denied pending CORE/QA contract review.
+
+
+## PHX-HARDWARE UTC14 GPIO WRITER SOURCE-BODY REGRESSION — 2026-11-29 UTC14
+
+**source/test SHA:** `0b7f5c6c6c6cc2346fa98b8c165d0b261b66eed7`  
+**PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)  
+**Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`  
+**Base:** `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`
+
+The prior poll-intake harness implemented a test-only `writeLogical()` stub. That meant the active-high/active-low test did not execute the actual firmware GPIO writer. The updated harness now extracts the real `writeLogical()` definition from each board sketch, compiles it with the actual `applyOutputs()` and `denyRemoteControl()` bodies, and records the real `digitalWrite(pin, level)` calls at a narrow host boundary.
+
+The C++ harness now verifies both relay and LED ON/OFF output levels for active-high and active-low configurations. It also injects an inverted `on == activeHigh` mapping and requires the compiled test to fail. The source contract rejects a writer with anything other than one `digitalWrite()` call. This closes a test-coverage gap; it does not establish electrical polarity on a physical board.
+
+No production sketch or shared controller/finance contract changed. Coin/relay admission remains denied. The new exact-head Poll/PSA workflow is pending; previous #382 Poll/PSA and Native runs passed, while Full remained blocked at QA-owned controller protocol parity after target builds passed. Physical coin/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
