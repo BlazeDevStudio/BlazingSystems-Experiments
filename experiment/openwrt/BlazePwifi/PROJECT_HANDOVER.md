@@ -1,3 +1,22 @@
+<!-- PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS:START -->
+> **PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS — test-first defect fixed; exact-source Poll and both ESP32 core builds CI VERIFIED. Full integration needs a post-handover rerun.**
+>
+> Task: `PHX-HW-383-CPP-GUARD-OFFSET-20261129T21Z` · PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) OPEN / DRAFT / UNMERGED · branch `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · source/test SHA: `3ab47c2acf6649745ce71c739cdabe0a70686a93`.
+> Parent: PR [#383](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/383) at `47dd4c91a68a5184b9ba0daccb391a34965cd4dd`; upstream [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) remains deny-only.
+>
+> Defect: the GPIO compile-guard validator removes preprocessor backslash-newline continuations to build a logical source view, then used those shortened offsets to slice the original source. A continued include before the guard block returned a truncated guard and broke the missing-guard mutation. A first attempted fix using the normalized match alone also lost the diagnostic because `mask_non_code()` blanks literals. Final fix keeps an explicit normalized-to-original offset map and slices the original source through that map.
+>
+> RED: Poll [#46313818338](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46313818338), exact-source job `141506005050`, failed at the new continued-include offset assertion as expected.
+> Intermediate correction `01a237e0a6f111e955440540864049018e962bca` was correctly rejected by exact-source job `141506353209` because the normalized match omitted the masked diagnostic literal; this was not treated as green.
+> GREEN: Poll [#46314107587](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46314107587): exact-source `141506913191` PASS; ESP32 core 3.3.13 `141506912971` PASS; ESP32 core 4.0.0 `141506913187` PASS. Logs include continued-include mutation rejection for both ESP8266 and ESP32, output-sequence 4/4, process timeout injections, deny checks, PSA failure injection, and append-only ledger prefix verification.
+>
+> Full [#46314107585](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46314107585) validate job `141507053639` failed at the repository handover-freshness gate because the docs had not yet been synchronized to source SHA `3ab47c2acf6649745ce71c739cdabe0a70686a93`; this docs commit triggers the required exact-head rerun. No controller-parity conclusion is claimed from that run.
+>
+> Scope: Hardware-owned host-lab validator, regression fixture, workflow path filter and handovers only. No production sketch/runtime change in this child; no controller/API, coin/relay admission, pending journal, finance, signer, witness, migration, QA-owned source or COE destination change. Physical GPIO/relay/coin behavior and power-cut acceptance remain NOT TESTED.
+>
+> Detailed record: [UTC21 handover](docs/handover/2026-11-29-hw-output-guard-offset-regression-utc21.md).
+<!-- PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS:END -->
+
 <!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:START -->
 > **PHX-HARDWARE UTC21 — shared bounded process runner completed; Poll/Mbed/Native CI VERIFIED; Full integration remains BLOCKED by QA-owned controller parity.**
 >

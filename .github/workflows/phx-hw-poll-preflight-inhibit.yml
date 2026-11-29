@@ -27,6 +27,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-extractor-shared-contract-utc19.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-enable-lab-cpp-module-utc20.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-shared-bounded-process-helper-utc21.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-guard-offset-regression-utc21.md'
   workflow_dispatch:
 permissions:
   contents: read

@@ -3582,3 +3582,19 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Append-only provenance: base blob a2c8a859eefa3f4febde9efd0d7501423f1cd544 (1,089,880 bytes) is an exact prefix of the pre-append candidate blob ca643d64713ffca115ce7ae44e915d8d3cf8688d (1,107,387 bytes). This entry is appended only; no historical bytes were rewritten.
 - Safety: no production sketch/GPIO runtime, coin/relay admission, controller/API, pending journal, financial logic, signer, witness, migration, QA-owned source or COE destination changed. P0 #177 remains OPEN; #382 remains deny-only. Physical GPIO/coin/electrical, 150 power cuts and 30-device/24-hour soak NOT TESTED; protected signer/witness, v1→v2 migration, durable accounting/replay and independent release signoff NOT ACCEPTED. PRODUCTION NO-GO.
 - NEXT EXACT ACTION: inspect the post-ledger exact-head Full/Native/Poll runs; preserve controller parity and CORE/QA ownership; request Master refresh of #383 exact pins. No ISR/event-capture integration until the authenticated CORE event contract and QA review exist.
+
+
+## 2026-11-29 UTC21 — PHX-HARDWARE GPIO guard continuation offsets
+
+- Marker: PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS
+- Task: `PHX-HW-383-CPP-GUARD-OFFSET-20261129T21Z`
+- PR: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384 (OPEN / DRAFT / UNMERGED)
+- Branch: `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`
+- source/test SHA: `3ab47c2acf6649745ce71c739cdabe0a70686a93`
+- Parent PR #383: `47dd4c91a68a5184b9ba0daccb391a34965cd4dd`; parent PR #382 remains deny-only.
+- Test-first RED: Poll #46313818338, exact-source job 141506005050; continued-include offset assertion failed as expected.
+- Intermediate attempt `01a237e0a6f111e955440540864049018e962bca` was rejected because normalized match text lost the masked diagnostic literal.
+- Final correction: preserve a normalized-to-original offset map so guard extraction retains the original #error diagnostic string after comments/literals are masked.
+- GREEN: Poll #46314107587 exact-source 141506913191 PASS; ESP32 core 3.3.13 141506912971 PASS; ESP32 core 4.0.0 141506913187 PASS.
+- Full #46314107585 validate job 141507053639 stopped at handover freshness before this documentation sync; rerun on the synchronized docs head is required.
+- Host-lab-only; no production sketch, shared API, financial state, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
