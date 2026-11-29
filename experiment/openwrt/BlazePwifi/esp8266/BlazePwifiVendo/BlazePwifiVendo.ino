@@ -234,19 +234,11 @@ void configureRuntimePins(int coinPin,int relayPin,int ledPin){
   writeLogical(runRelayPin,false,runRelayActiveHigh); writeLogical(runLedPin,false,runLedActiveHigh);
 }
 
-void applyRemoteConfig(const String&r){
-  int rev=jsonInt(r,"config_revision",remoteRevision);
-  if(rev==remoteRevision && remoteRevision!=0)return;
-  controllerEnabled=jsonInt(r,"enabled",1)!=0; coinEnabled=jsonInt(r,"coin_enabled",1)!=0;
-  relayEnabled=jsonInt(r,"relay_enabled",1)!=0; ledEnabled=jsonInt(r,"led_enabled",1)!=0;
-  int cp=jsonInt(r,"coin_pin",-1),rp=jsonInt(r,"relay_pin",-1),lp=jsonInt(r,"led_pin",-1);
-  int nextCoin=(cp>=0&&cp<=16)?cp:cfg.coinPin, nextRelay=(rp>=0&&rp<=16)?rp:cfg.relayPin, nextLed=(lp>=0&&lp<=16)?lp:cfg.insertLedPin;
-  runCoinActiveLow=jsonInt(r,"coin_active_low",cfg.coinActiveLow?1:0)!=0;
-  runRelayActiveHigh=jsonInt(r,"relay_active_high",1)!=0; runLedActiveHigh=jsonInt(r,"led_active_high",1)!=0;
-  runDebounceMs=(uint16_t)constrain(jsonInt(r,"coin_debounce_ms",40),1,2000);
-  runPulseGroupMs=(uint16_t)constrain(jsonInt(r,"pulse_group_ms",400),10,10000);
-  maxWifiRetries=constrain(jsonInt(r,"max_wifi_retries",6),1,60);
-  configureRuntimePins(nextCoin,nextRelay,nextLed); remoteRevision=rev; applyOutputs();
+// Register/poll bodies are not an authenticated configuration envelope.
+// Preserve the compatibility entry point, but fail closed and never apply remote fields.
+void applyRemoteConfig(const String &response){
+  (void)response;
+  denyRemoteControl();
 }
 
 String signedBody(const String& action,const String& pulses,const String& target,const String& forcedNonce=""){
@@ -270,6 +262,18 @@ void applyOutputs(){
   bool accepting=controllerEnabled && coinEnabled && insertMode && fsReady && !pendingReady;
   if(ledEnabled) writeLogical(runLedPin,accepting,runLedActiveHigh); else writeLogical(runLedPin,false,runLedActiveHigh);
   if(relayEnabled) writeLogical(runRelayPin,accepting,runRelayActiveHigh); else writeLogical(runRelayPin,false,runRelayActiveHigh);
+}
+
+// PHX-HW-177: deny coin and relay actuation until an authenticated CORE contract is approved.
+// Pending journal fields are deliberately untouched for later reconciliation.
+void denyRemoteControl(){
+  controllerEnabled=false;
+  coinEnabled=false;
+  relayEnabled=false;
+  ledEnabled=false;
+  insertMode=false;
+  activeTarget="";
+  applyOutputs();
 }
 
 void startSetupAp(){
@@ -321,7 +325,8 @@ void connectSta(){
   WiFi.begin(cfg.ssid,cfg.pass);
   uint32_t t=millis();
   while(WiFi.status()!=WL_CONNECTED && millis()-t<12000){delay(250);yield();}
-  if(WiFi.status()==WL_CONNECTED){wifiFailures=0;String r=post("register");applyRemoteConfig(r);}
+  if(WiFi.status()==WL_CONNECTED){wifiFailures=0;(void)post("register");
+    denyRemoteControl();}
 }
 
 bool clearPending(bool committed){
@@ -339,7 +344,9 @@ bool clearPending(bool committed){
 void setup(){
   Serial.begin(115200); loadCfg(); initPendingStore();
   runCoinPin=cfg.coinPin;runLedPin=cfg.insertLedPin;runRelayPin=cfg.relayPin;runCoinActiveLow=cfg.coinActiveLow;
-  configureRuntimePins(runCoinPin,runRelayPin,runLedPin);setupPortal();connectSta();
+  configureRuntimePins(runCoinPin,runRelayPin,runLedPin);
+  denyRemoteControl();
+  setupPortal();connectSta();
 }
 
 void loop(){
@@ -351,7 +358,13 @@ void loop(){
   }
 
   if(WiFi.status()==WL_CONNECTED && millis()-lastPoll>1500){
-    wifiFailures=0;String r=post("poll");insertMode=jsonTrue(r,"insert");activeTarget=jsonString(r,"target_nonce");applyRemoteConfig(r);applyOutputs();lastPoll=millis();
+    wifiFailures=0;
+    // Stop physical coin admission before the 3.5-second synchronous HTTP wait.
+    // The unauthenticated poll body is discarded; no positive state is restored.
+    denyRemoteControl();
+    (void)post("poll");
+    denyRemoteControl();
+    lastPoll=millis();
   }
 
   bool raw=digitalRead(runCoinPin);
@@ -379,7 +392,9 @@ void loop(){
     applyOutputs();
   }
 
-  if(pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
+  // Preserved pending evidence is not authorization to submit or credit it.
+  // Keep it queued while the controller is in the deny-only state.
+  if(controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
     String r=post("coin",String(pendingPulses),pendingTarget,pendingNonce);
     lastSend=millis();
     if(r.indexOf("\"ok\":true")>=0){

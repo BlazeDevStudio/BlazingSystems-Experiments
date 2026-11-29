@@ -3,7 +3,7 @@
 #include <HTTPClient.h>
 #include <Preferences.h>
 #include <LittleFS.h>
-#include <mbedtls/sha256.h>
+#include <psa/crypto.h>
 #include <esp_system.h>
 #include <v060_pending_sequence.h>
 
@@ -38,13 +38,13 @@ String activeTarget, pendingTarget, pendingNonce, setupApName;
 
 String hexDigest(const String &s){
   unsigned char out[32]; char buf[65];
-  mbedtls_sha256_context c;
-  mbedtls_sha256_init(&c);
-  mbedtls_sha256_starts(&c,0);
-  mbedtls_sha256_update(&c,(const unsigned char*)s.c_str(),s.length());
-  mbedtls_sha256_finish(&c,out);
-  mbedtls_sha256_free(&c);
-  for(int i=0;i<32;i++) sprintf(buf+i*2,"%02x",out[i]);
+  size_t digestLength=0;
+  if(psa_crypto_init()!=PSA_SUCCESS) return "";
+  if(psa_hash_compute(PSA_ALG_SHA_256,
+       reinterpret_cast<const uint8_t *>(s.c_str()),s.length(),
+       out,sizeof(out),&digestLength)!=PSA_SUCCESS ||
+     digestLength!=sizeof(out)) return "";
+  for(size_t i=0;i<sizeof(out);i++) sprintf(buf+i*2,"%02x",out[i]);
   buf[64]=0; return String(buf);
 }
 
@@ -197,38 +197,30 @@ void configureRuntimePins(int coinPin,int relayPin,int ledPin){
   writeLogical(runRelayPin,false,runRelayActiveHigh); writeLogical(runLedPin,false,runLedActiveHigh);
 }
 
-void applyRemoteConfig(const String &r){
-  int rev=jsonInt(r,"config_revision",remoteRevision);
-  if(rev==remoteRevision && remoteRevision!=0) return;
-  controllerEnabled=jsonInt(r,"enabled",1)!=0;
-  coinEnabled=jsonInt(r,"coin_enabled",1)!=0;
-  relayEnabled=jsonInt(r,"relay_enabled",1)!=0;
-  ledEnabled=jsonInt(r,"led_enabled",1)!=0;
-  int cp=jsonInt(r,"coin_pin",-1), rp=jsonInt(r,"relay_pin",-1), lp=jsonInt(r,"led_pin",-1);
-  int nextCoin=(cp>=0&&cp<=39)?cp:cfg.coinPin;
-  int nextRelay=(rp>=0&&rp<=39)?rp:cfg.relayPin;
-  int nextLed=(lp>=0&&lp<=39)?lp:cfg.insertLedPin;
-  runCoinActiveLow=jsonInt(r,"coin_active_low",cfg.coinActiveLow?1:0)!=0;
-  runRelayActiveHigh=jsonInt(r,"relay_active_high",cfg.relayActiveHigh?1:0)!=0;
-  runLedActiveHigh=jsonInt(r,"led_active_high",cfg.ledActiveHigh?1:0)!=0;
-  int db=jsonInt(r,"coin_debounce_ms",cfg.coinDebounceMs), pg=jsonInt(r,"pulse_group_ms",cfg.pulseGroupMs), mr=jsonInt(r,"max_wifi_retries",6);
-  runDebounceMs=(uint16_t)constrain(db,1,2000); runPulseGroupMs=(uint16_t)constrain(pg,10,10000); maxWifiRetries=constrain(mr,1,60);
-  configureRuntimePins(nextCoin,nextRelay,nextLed); remoteRevision=rev; applyOutputs();
+// Register/poll bodies are not an authenticated configuration envelope.
+// Preserve the compatibility entry point, but fail closed and never apply remote fields.
+void applyRemoteConfig(const String &response){
+  (void)response;
+  denyRemoteControl();
 }
 
 String signedBody(const String &action,const String &pulses,const String &target,const String &forcedNonce=""){
   String n=forcedNonce.length()?forcedNonce:freshNonce();
   String base=cfg.key+"|"+action+"|"+cfg.id+"|"+n+"|"+pulses+"|"+target+"|"+cfg.key;
-  return "action="+action+"&id="+esc(cfg.id)+"&nonce="+n+"&pulses="+pulses+"&target="+esc(target)+"&sig="+hexDigest(base);
+  const String digest=hexDigest(base);
+  if(digest.isEmpty()) return "";
+  return "action="+action+"&id="+esc(cfg.id)+"&nonce="+n+"&pulses="+pulses+"&target="+esc(target)+"&sig="+digest;
 }
 
 String post(const String &action,const String &pulses="0",const String &target="",const String &forcedNonce=""){
   if(WiFi.status()!=WL_CONNECTED) return "";
+  const String body=signedBody(action,pulses,target,forcedNonce);
+  if(body.isEmpty()) return "";
   WiFiClient client; HTTPClient h;
   String url="http://"+cfg.server+":4455/cgi-bin/vendo";
   if(!h.begin(client,url)) return "";
   h.setTimeout(3500); h.addHeader("Content-Type","application/x-www-form-urlencoded");
-  int code=h.POST(signedBody(action,pulses,target,forcedNonce));
+  int code=h.POST(body);
   String r=code>0?h.getString():""; h.end(); return r;
 }
 
@@ -237,6 +229,18 @@ void applyOutputs(){
   bool accepting=controllerEnabled && coinEnabled && insertMode && fsReady && !pendingReady;
   if(ledEnabled) writeLogical(runLedPin,accepting,runLedActiveHigh); else writeLogical(runLedPin,false,runLedActiveHigh);
   if(relayEnabled) writeLogical(runRelayPin,accepting,runRelayActiveHigh); else writeLogical(runRelayPin,false,runRelayActiveHigh);
+}
+
+// PHX-HW-177: deny coin and relay actuation until an authenticated CORE contract is approved.
+// Pending journal fields are deliberately untouched for later reconciliation.
+void denyRemoteControl(){
+  controllerEnabled=false;
+  coinEnabled=false;
+  relayEnabled=false;
+  ledEnabled=false;
+  insertMode=false;
+  activeTarget="";
+  applyOutputs();
 }
 
 void startSetupAp(){
@@ -287,7 +291,8 @@ void connectSta(){
   WiFi.begin(cfg.ssid.c_str(),cfg.pass.c_str());
   uint32_t t=millis();
   while(WiFi.status()!=WL_CONNECTED && millis()-t<12000){ delay(250); }
-  if(WiFi.status()==WL_CONNECTED){ wifiFailures=0; String r=post("register"); applyRemoteConfig(r); }
+  if(WiFi.status()==WL_CONNECTED){ wifiFailures=0; (void)post("register");
+    denyRemoteControl(); }
 }
 
 void setup(){
@@ -301,6 +306,7 @@ void setup(){
   runCoinActiveLow=cfg.coinActiveLow; runRelayActiveHigh=cfg.relayActiveHigh; runLedActiveHigh=cfg.ledActiveHigh;
   runDebounceMs=cfg.coinDebounceMs; runPulseGroupMs=cfg.pulseGroupMs;
   configureRuntimePins(runCoinPin,runRelayPin,runLedPin);
+  denyRemoteControl();
   setupPortal(); connectSta();
 }
 
@@ -311,8 +317,13 @@ void loop(){
     if(wifiFailures>=maxWifiRetries) startSetupAp();
   }
   if(WiFi.status()==WL_CONNECTED && millis()-lastPoll>1500){
-    wifiFailures=0; String r=post("poll"); insertMode=jsonTrue(r,"insert"); activeTarget=jsonString(r,"target_nonce"); applyRemoteConfig(r);
-    applyOutputs(); lastPoll=millis();
+    wifiFailures=0;
+    // Stop physical coin admission before the 3.5-second synchronous HTTP wait.
+    // The unauthenticated poll body is discarded; no positive state is restored.
+    denyRemoteControl();
+    (void)post("poll");
+    denyRemoteControl();
+    lastPoll=millis();
   }
 
   bool raw=digitalRead(runCoinPin);
@@ -326,7 +337,9 @@ void loop(){
   }
   lastCoin=active;
   if(pendingPulses && !pendingReady && millis()-lastEdge>runPulseGroupMs){ pendingReady=true; lastSend=0; applyOutputs(); }
-  if(pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
+  // Preserved pending evidence is not authorization to submit or credit it.
+  // Keep it queued while the controller is in the deny-only state.
+  if(controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
     String r=post("coin",String(pendingPulses),pendingTarget,pendingNonce); lastSend=millis();
     if(r.indexOf("\"ok\":true")>=0){ clearPending(true); applyOutputs(); }
     else if(r.indexOf("coin window expired")>=0 || r.indexOf("coin target mismatch")>=0 ||
