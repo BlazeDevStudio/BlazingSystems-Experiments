@@ -32,6 +32,8 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/remote_config_deny_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_request_auth_guard_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-28-hw-active-v06-poll-lab-modularization-utc22.md'
       - '.github/workflows/phx-hw-active-v06-poll-intake-deny.yml'

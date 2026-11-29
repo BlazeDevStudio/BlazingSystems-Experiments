@@ -78,16 +78,16 @@ def gpio_write_authority_locations(source: str):
 
     write_function = extract_function(source, "void writeLogical")
     write_mask = mask_non_code(write_function)
+    digital_calls = list(re.finditer(r"\bdigitalWrite\s*\(", masked))
+    writer_digital_calls = list(re.finditer(r"\bdigitalWrite\s*\(", write_mask))
+    if len(digital_calls) != 1 or len(writer_digital_calls) != 1:
+        raise AssertionError("digitalWrite must be centralized in writeLogical")
     digital_symbols = list(re.finditer(r"\bdigitalWrite\b", masked))
     writer_digital_symbols = list(re.finditer(r"\bdigitalWrite\b", write_mask))
     if len(digital_symbols) != 1 or len(writer_digital_symbols) != 1:
         raise AssertionError(
             "digitalWrite may only be referenced once, inside writeLogical"
         )
-    digital_calls = list(re.finditer(r"\bdigitalWrite\s*\(", masked))
-    writer_digital_calls = list(re.finditer(r"\bdigitalWrite\s*\(", write_mask))
-    if len(digital_calls) != 1 or len(writer_digital_calls) != 1:
-        raise AssertionError("digitalWrite must be centralized in writeLogical")
 
     configure = extract_function(source, "void configureRuntimePins")
     apply = extract_function(source, "void applyOutputs()")
