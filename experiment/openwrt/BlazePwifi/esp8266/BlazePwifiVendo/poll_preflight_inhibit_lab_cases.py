@@ -108,7 +108,7 @@ def verify_board(name: str, path: Path):
     # digitalRead(runCoinPin) call remains present in loop().
     digital_read_macro_mutated_source = source.replace(
         "void loop()",
-        "#define digitalRead(pin) HIGH\\nvoid loop()",
+        "#define digitalRead(pin) HIGH\nvoid loop()",
         1,
     )
     if digital_read_macro_mutated_source == source:
