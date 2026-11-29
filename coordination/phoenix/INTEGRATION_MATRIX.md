@@ -1,3 +1,14 @@
+## PHX-MASTER UTC15 in-hour correction — #382 handover and controller parity (2026-11-29T15:58:39Z)
+
+| Boundary | Current exact refs | Current result |
+|---|---|---|
+| HARDWARE #382 | docs/PR b775705ac770960c19101c93acc134e80ccdf7e8; source/test f37013165b7b589aed0028705379d116810fc420; base 2fbd2475 | Poll #46281084433 PASS; Native #46281084509 PASS; Full #46281084416 CI-0701/HND-0700 PASS, Controller protocol parity FAIL at job 141403302432. ESP8266/ESP32/x86_64/firmware targets PASS; Android in progress at last read. |
+| #382 handovers | CURRENT_STATE blob 4590b0b8; PROJECT_HANDOVER blob 97fad70c; CHANGE_LEDGER blob df10fc57 at b775705a | Later f370 source/test entry exists, but leading terminal blocks still pin 3ddc/6c79 and issue #177 still pins 3ddc/ed041. PR body contains old source/test pin and new docs-head line. |
+| Controller contract | #382 candidate sketches vs active v0.6 base | Candidate has zero config_revision per board; base has one per board. Current Full reaches and fails controller parity after HND-0700 passes. No decoy field or weakened assertion. |
+
+The earlier f370 Full HND-0700 failure is superseded by the b775705a handover-synchronized run. Deny-macro Poll and Native evidence remains valid; no physical acceptance or positive coin/relay admission.
+---
+
 ## PHX-MASTER UTC15 — integration and migration matrix (2026-11-29T15:50:59Z)
 
 | Boundary | Exact refs | Result |
