@@ -3778,3 +3778,12 @@ No production sketches, CORE contract, QA tests, financial/COE/signer/witness/mi
 - Comment-only sketch documentation commit 9a9b5df15cbc645daf5267eb848bd01ede045d02 follows the GPIO writer test commit; no executable firmware token changed.
 - Full run #46217762768 failed the handover freshness gate because docs commit 377c9c preceded the later sketch-comment commit. Record as a sequencing failure; no QA/controller conclusion from this run.
 - Handover records are now updated after the source commit; rerun Full to verify freshness and continue downstream validation. Physical acceptance remains NOT TESTED.
+
+
+## 2026-11-29 UTC02 — final PHX-HARDWARE current-state reconciliation
+
+- PR #381 docs HEAD cf7b4579f292cb683f34dae98644661ed25f615a; source/test commit fbca257171c731c3774965f359e9f270e8c08be8; comment-only sketch docs commit 9a9b5df15cbc645daf5267eb848bd01ede045d02.
+- Poll #46217762750 / job 141205602779 PASS; 54/54 GPIO writer mutations rejected. Mbed #46217762738 3/3 PASS.
+- Native #46217762723 FAIL at QA-owned clearPending(true/false) source assertion. Full #46217992739 passes CI-0701 and handover freshness, but QA controller validation fails on config_revision; 12/14 target jobs passed and two were still in progress at last read. No Full PASS claimed.
+- Updated PR #381 title/body and current status blocks; preserved the entire historical CHANGE_LEDGER prefix from #354. Physical acceptance remains NOT TESTED; production NO-GO.
+- Process deviation: the pre-change IN_PROGRESS marker was not created before this test-only source addition; the next source-changing activation must create it first.

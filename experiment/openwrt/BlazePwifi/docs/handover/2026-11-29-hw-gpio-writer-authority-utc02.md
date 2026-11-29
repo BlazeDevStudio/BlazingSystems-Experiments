@@ -48,3 +48,15 @@ No merge, force-push, flash, reset, live-money operation, migration, signing, re
 - Comment-only sketch commit: \`9a9b5df15cbc645daf5267eb848bd01ede045d02\`.
 - The Full run [#46217762768](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217762768) correctly failed its first validation step because the preceding handover commit \`377c9c1\` predates the two sketch comment changes. No QA parity conclusion is drawn from that run.
 - This documentation commit is deliberately after the source commit. The next Full run must re-check the handover gate, then continue into independent QA validation; do not bypass or weaken the gate.
+
+
+## Final exact-head reconciliation — docs HEAD cf7b457 (2026-11-29 UTC02)
+
+- Focused Poll #46217762750 / job 141205602779: PASS at source commit 9a9b5df; 54/54 GPIO writer bypass mutations rejected.
+- Mbed #46217762738: 3/3 PASS at 9a9b5df (source contract, ESP32 core 3.3.13 and 4.0.0).
+- Native #46217762723 / job 141205602922: FAIL at QA-owned tests/v060_vendo_sequence_contract.py:20 because it expects clearPending(true/false) callsites absent from the active deny-only branch.
+- Full #46217992739 at docs HEAD cf7b457: CI-0701 and handover freshness PASS; QA controller validation FAIL at tests/controllers.sh / config_revision. Twelve of fourteen target/platform jobs passed; Android and Orange Pi PC remained in progress at last read. No Full PASS claimed.
+- The only firmware sketch edits are two explanatory comments above writeLogical(); no executable token changed. No production behavior, API or journal semantics changed.
+- The earlier Full #46217762768 freshness failure is preserved as history; the later Full run passed the freshness gate.
+- Master matrix still needs #381 pin refresh and a decision on sibling #355 versus #381/#380. CORE/QA blockers remain owner-specific.
+- Process deviation: no pre-change IN_PROGRESS marker was created before this test-only source addition; require it before the next source-changing activation.

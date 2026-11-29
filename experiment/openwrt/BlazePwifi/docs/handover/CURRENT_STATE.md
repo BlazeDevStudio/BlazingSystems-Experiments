@@ -1,10 +1,18 @@
-# CURRENT STATE — PHX-HARDWARE UTC00 — PR #381 evidence synchronized
+# CURRENT STATE — PHX-HARDWARE UTC02 — GPIO writer authority CI VERIFIED; Full remains QA-blocked
 
-- PR #381 OPEN / DRAFT / UNMERGED; cleanup-only child of #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
-- Pre-sync docs HEAD `913316bdc1aaeb76b670f0ad613340dd870e1026`; source/test SHA `8ed7b58e90393416190960ba5966f9ce47d0c508` unchanged.
-- Master #288@`ea2e9b2038d16626470afd60037810336bf38889`: #381 cleanup-only; #380 separate combined DRAFT; #340 unselected legacy-lineage reference.
-- Poll #46203760378 PASS; Mbed #46203760401 3/3 PASS; Full #46203760418 terminal FAIL at QA-owned controller parity after 14/14 target/platform jobs passed. See exact run links in PROJECT_HANDOVER and the narrow #381 handover.
-- No firmware/API/QA/finance/COE changes. P0 #177 remains open; physical acceptance NOT TESTED; production NO-GO.
+- PR #381 OPEN / DRAFT / UNMERGED; Hardware cleanup/test child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- Current docs HEAD: cf7b4579f292cb683f34dae98644661ed25f615a; source/test commit: fbca257171c731c3774965f359e9f270e8c08be8; comment-only sketch documentation commit: 9a9b5df15cbc645daf5267eb848bd01ede045d02.
+- Focused Poll #46217762750 / job 141205602779 PASS; 54/54 GPIO writer mutations rejected across both boards.
+- Mbed #46217762738 3/3 PASS (source contract + ESP32 core 3.3.13 + 4.0.0).
+- Native #46217762723 FAIL at QA-owned v060_vendo_sequence_contract.py:20 requiring clearPending(true/false) callsites absent from active deny-only source.
+- Full #46217992739: CI-0701 and handover freshness PASS; QA controller parity FAIL at tests/controllers.sh / config_revision; 12/14 target jobs passed and Android + Orange Pi PC were still in progress at last read. Downstream update/simulation/signing/publication skipped.
+- #177 P0 poll-before-first-sample remains open; deny-only mitigation is not physical acceptance. #239/#254/#283 remain protected drafts.
+- Master #288@6cabc0b9 still pins #381 to prior 25aca8f1; #355 sibling candidate is not in the matrix; Master owns stack reconciliation.
+- Private registry v11 unavailable in connected Library search; older v7 is not authoritative. No direct Drive connector is exposed.
+- Evidence: GPIO source contract CI VERIFIED; poll/polarity SIMULATED; physical coin/GPIO/relay/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- Next exact action: Master refresh/select stack; QA resolve its two failing assertions; CORE publish the authenticated response/receipt contract; Hardware remains deny-only.
+- Process correction: the required pre-change IN_PROGRESS marker was not created before this test-only source addition. Record this deviation and require the marker before the next source change.
+
 
 ---
 
