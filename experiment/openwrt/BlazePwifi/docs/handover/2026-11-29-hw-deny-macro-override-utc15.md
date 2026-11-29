@@ -26,7 +26,7 @@ Only the Hardware-owned host lab and its workflow changed. No production sketch 
 
 - Poll [#46280370075](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46280370075): exact-source job `141400935118` PASS; ESP32 core 3.3.13 `141400935378` PASS; core 4.0.0 `141400935626` PASS.
 - Native Synthetic Journal [#46280370077](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46280370077), job `141400935151`: PASS.
-- Initial Full [#46280370073](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46280370073), validate job `141400987434`: FAIL at HND-0700 because the source/workflow commit preceded handover synchronization. CI-0701 PASS; target matrix was still running. Do not treat that run as post-sync evidence.
+- Pre-sync Full [#46280370073](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46280370073) failed HND-0700 before the handover repair. Exact docs-head Full [#46281084416](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46281084416) completed: HND-0700 and CI-0701 PASS; validate job `141403302432` FAIL at QA-owned `tests/controllers.sh` / controller protocol parity; all 14/14 target/platform jobs PASS. Update bundle, simulations, signing and publication remain skipped.
 
 ## Boundaries and status
 
