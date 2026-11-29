@@ -1,3 +1,22 @@
+## PHX-HARDWARE UTC11 — poll-lab C++ template/runner split (2026-11-29T11:13:49.280Z)
+
+- **Task:** `PHX-HW-381-POLL-HARNESS-TEMPLATE-RUNNER-SPLIT-20261129T11Z`; **role:** PHX-HARDWARE.
+- **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; child of #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- **Source/test commit:** [`7db102109721b9a7a70041719b714a39b98378a9`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/7db102109721b9a7a70041719b714a39b98378a9).
+- **Cleanup:** the 330-line `poll_preflight_inhibit_lab_harness.py` was split into `poll_preflight_inhibit_lab_cpp.py` (source-extracted C++ templates) and `poll_preflight_inhibit_lab_runner.py` (compiler/subprocess lifecycle). The original harness path remains a thin compatibility façade, so existing case imports do not change. The AST boundary contract now checks exact function ownership, façade exports, import direction and explicit expected nonzero exit codes for negative mutations. Poll workflow path filters include both new modules and this narrow handover.
+- **Exact-source Poll:** [run #46256033903](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46256033903), job `141324722423`: **PASS**. Log confirms `POLL_LAB_MODULE_BOUNDARIES_PASS`, the 3,500 ms blocking-poll host model, 80 injected pulse ticks, zero sampled/accepted ticks during the wait, both board fixtures and existing deny/mutation checks. `PHYSICAL_GPIO_RELAY_ACCEPTANCE=0`; `PHYSICAL_POWER_CUT_ACCEPTANCE=0`.
+- **Mbed matrix:** [run #46256033796](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46256033796); source-contract job `141324722416` PASS; ESP32 core 3.3.13 job `141324722656` and core 4.0.0 job `141324722625` were still running when this checkpoint was written.
+- **Native:** [run #46256033931](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46256033931), job `141324722772`: **FAIL** at QA-owned PAY-0745 assertion requiring `clearPending(true/false)`; candidate remains intentionally deny-only. No dummy disposition callsites added.
+- **Full:** [run #46256033895](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46256033895), validate job `141324781281`: **FAIL** at HND-0700 because the source/workflow commit `7db10210` was newer than the then-current PROJECT_HANDOVER. This checkpoint updates PROJECT_HANDOVER/CURRENT_STATE/CHANGE_LEDGER; exact-docs-head rerun is required. Target jobs were still running; no target count is claimed.
+- **Boundaries:** no production `.ino`, controller API, pending journal/disposition, finance, signer, witness, migration, QA-owned source or CoinOperatedEcosystem destination changed. Coin/relay admission remains denied.
+- **Other live blockers:** #177 P0 poll-before-first-sample remains OPEN; #266 remains 0/7; #34/#31/#32/#43 remain OPEN. Protected #239@`d83b715b`, #254@`84c442a4`, #283@`4dd0b01b` remain OPEN / DRAFT / UNMERGED. Master PR #288@`5e4fa8e0` still pins stale Hardware #381 docs/source heads; Master-owned pin refresh requested.
+- **Registry:** private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` is not accessible in the connected Library and no Google Drive connector is available; no older snapshot was substituted. Root README still points to the former BlazingSystems organization; this is a Master/Repo-Admin cleanup request, not a Hardware edit.
+- **Disposition:** scoped Poll CI VERIFIED; Mbed/Full target status pending; Native/Full integration blocked; SIMULATED only for host pulse behavior; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO. No flash, reset, live money, migration, signer provisioning, merge, release tag or deployment.
+
+**Next exact action:** rerun Poll and Full after this handover/ledger commit; collect terminal Mbed results; ask MASTER to refresh #381 source/docs pins and CORE/QA to resolve controller/PAY-0745 semantics without adding decoys.
+
+---
+
 ## PHX-HARDWARE UTC10 — controller request-auth lab modularization (2026-11-29T10:54:34.181Z)
 
 - **Role / PR:** PHX-HARDWARE; [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
