@@ -1,3 +1,12 @@
+## PHX-MASTER UTC19 routing addendum (2026-11-29T19:09:21Z)
+
+PHX-MASTER continues to own only coordination/phoenix/, architecture/interface contracts, cross-repository provenance and integration matrices. OWNERSHIP_ROUTES.json remains 11 routes, DRAFT_REVIEW_ONLY; PHX-MASTER target remains null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.
+
+HARDWARE #383 remains on the existing PHX-HARDWARE route as a child of #382@89660598. Current docs head c54ec1af, source/test 132c409, firmware commit 33b7e8. Poll/Native exact-head PASS; Full fails Controller protocol parity. HARDWARE owns the stale PR description and issue #177 handover refresh. MASTER did not edit Hardware-owned files.
+
+COE #26 remains FROZEN / NO STAGING. The 61-row PisoWiFi intake does not cover the separate Hardware subtree; its two firmware blobs differ from the pinned source and require a separate Hardware-owned source/test provenance map. No target, copy permission or staging approval is granted.
+
+The canonical private Drive registry v11 and newer corrections remain NOT ACCESSIBLE through the current tool surface. No older snapshot was substituted and no private registry data was published. CORE remains owner-reserved; no parallel CORE work was started.
 ## PHX-MASTER UTC16 routing addendum (2026-11-29T16:03:05Z)
 
 PHX-MASTER continues to own only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.

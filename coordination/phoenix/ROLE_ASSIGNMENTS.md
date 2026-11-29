@@ -1,3 +1,28 @@
+## PHX-MASTER UTC19 — exact live role/CI refresh (2026-11-29T19:09:21Z)
+
+**Starting Master HEAD:** f820c9214ed725fcea9a7724b35a813168177c47. Reconciled against Experiments main 6be5d19b, named development blazepwifi-v0.5.3-development@aad3aade, active v0.6@2fbd2475, COE main a6513ab4 and COE PR #26@b382d233. No literal development branch exists.
+
+| Role / PR | Exact PR head | Exact-head CI / disposition |
+|---|---|---|
+| CORE #252 | c82705f2 | Build #42698139210 PASS; owner-only source scope unchanged. |
+| RENTAL #289 | 68928774 | Build #43653329229 + native-auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS. |
+| PISONET #255 | d01fd164 | Windows Release #42462978704 PASS. |
+| QA #290 | 5c29d159 | Windows synthetic #43633486963 PASS; not native COM acceptance. |
+| QA #292 | 75a3f66d | No exact-head workflow run returned. |
+| RELEASE #291 | bf339a76 | No exact-head workflow run returned; PR non-mergeable. |
+| HARDWARE #239 | d83b715b | Native #40815737375 + build #40815737447 PASS; Phase A deny-only. |
+| HARDWARE #254 | 84c442a4 | Focused header #44683629378 PASS; Full #44683629491 FAIL. |
+| HARDWARE #283 | 4dd0b01b | Quarantine #45057637178 PASS; Full #45057637196 FAIL. |
+| HARDWARE #354 | fc842342 | Poll #45864684458 + Mbed #45864684325 PASS; Native #45864684295 + Full #45864684497 FAIL. |
+| HARDWARE #381 | docs 8ad96e67 / source-test 9d0f8a91 | Poll #46261961361 + Mbed #46261961368 PASS; Native #46261961398 PAY-0745 FAIL; Full #46261961393 controller parity FAIL. |
+| HARDWARE #382 | docs 89660598 / source-test 405c7a14 | Poll #46289526874 + Native #46289526844 PASS; Full #46289526928 controller parity FAIL. |
+| HARDWARE #383 | docs c54ec1af / source-test 132c409 / firmware 33b7e8 | Poll #46299786975 + Native #46299786942 PASS; Full #46299787071 FAIL at Controller protocol parity; 14/14 target/platform pass. |
+| COE RELEASE #35 | bc57ba8e | Case #45897198239 PASS; sandbox #45897198204 FAIL; Hardware/Shared #45897198326 FAIL. PR body head e1ad4fad is stale vs live head bc57ba8e. |
+| COE CORE #45 | 9d76a134 | Overlay/Shell #44295049727 + Case #44295049903 PASS; not durable-finance acceptance. |
+| COE INTERCON #49 | aeb8ff11 | Stage 5.1 #44646341873 + Case #44646341992 PASS; Hardware/Shared #44646341922 FAIL. |
+
+HARDWARE #383 is the preferred review child for the narrow active-v0.6 output-preload correction: active foundation → #382 deny-only → #383. The older #320→#322→#323 lineage remains separate. #177 remains P0 OPEN. CORE stayed untouched. The visible enabled separate development task is PHX-HARDWARE; the CORE ownership reservation was respected.
 ## PHX-MASTER UTC17 — exact live role/CI refresh (2026-11-29T17:36:10Z)
 
 **Parent Master HEAD:** `36eee0f46381ccab65222bac3380d95013e5a0ef`. Reconciled against Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`, named development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`, active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`, COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`, and COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. No literal `development` branch exists.

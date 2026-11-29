@@ -1,3 +1,13 @@
+## PHX-MASTER UTC19 — exact integration/provenance matrix refresh (2026-11-29T19:09:21Z)
+
+- Master branch start f820c9214ed725fcea9a7724b35a813168177c47; PR #288 OPEN/DRAFT/UNMERGED, 305 changed paths, all coordination/phoenix/. Live main 6be5d19b vs PR head f820c921 compares 806 ahead / 1 behind. No rebase, retarget or merge.
+- OWNERSHIP_ROUTES.json remains blob e4db3243, 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null. No source route or target changed.
+- Active Hardware review path: v0.6 foundation@2fbd2475 → #382@89660598 (deny-only) → #383@c54ec1af (output preload + compile-time GPIO macro guards). #383 source/test 132c409; firmware 33b7e8. Poll #46299786975 and Native #46299786942 PASS; Full #46299787071 fails Controller protocol parity after CI-0701 passes and 14/14 target/platform jobs pass. PR body and #177 handover pointers lag current head. #381 remains separate cleanup child of #354.
+- #177 active-v0.6 P0 is unchanged: ESP8266 post("poll") line 354 precedes first coin sample line 357; ESP32 line 314 precedes line 318. #383 does not fix pulse loss during the blocking poll. Physical acceptance NOT TESTED.
+- COE #26 remains FROZEN. Source/destination trees 2,391/286, non-truncated. PisoWiFi intake 61/61 exact blob+mode identities; actual 46 identical/15 derived vs stale 47/14 summary. Original tests 4/4 and derived tests 15/15 match exact intake identities; map has 14 rows, missing voucher, two stale hashes, and stale destination branch pin.
+- Four scoped legal artifacts exact; root NOTICE exists at source but is absent at destination. Hardware subtree 9/9 matches COE #27, but both destination firmware sketches differ from pinned Experiments source; Hardware test script has no source counterpart. #26/#27 diverged 83 ahead/3 behind. Five #26 workflows CANCELLED; #27 case and Hardware/Shared pass. No staging or destination writes.
+- CORE, RENTAL, PISONET, QA and RELEASE exact heads/CI are refreshed in ROLE_ASSIGNMENTS. No owner source branch was changed.
+- Private registry v11/newer corrections unavailable; Master suite NOT RUN because local GitHub DNS resolution failed. PRODUCTION NO-GO.
 ## PHX-MASTER UTC17 — integration and migration evidence refresh (2026-11-29T17:36:10Z)
 
 - **Master:** `phoenix/master-coordination@36eee0f46381ccab65222bac3380d95013e5a0ef`; PR #288 OPEN/DRAFT/UNMERGED, base `f4e8a891`, live main `6be5d19b`, compare 804 ahead / 1 behind. Existing 303 paths are coordination-only. No rebase or merge.

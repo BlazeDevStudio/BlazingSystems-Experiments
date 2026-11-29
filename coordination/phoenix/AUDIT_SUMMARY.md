@@ -1,3 +1,17 @@
+## PHX-MASTER UTC19 — current audit status (2026-11-29T19:09:21Z)
+
+**State:** ACTIVE / coordination-only. **Production:** NO-GO. Starting Master HEAD f820c9214ed725fcea9a7724b35a813168177c47; PR #288 remains OPEN / DRAFT / UNMERGED.
+
+- #172 OPEN; latest Master checkpoint at start UTC17 #7260060984; no same-date UTC19 checkpoint existed. #266 OPEN / 0-of-7. #177 P0 OPEN.
+- HARDWARE #383 current docs/source-test c54ec1af / 132c409, firmware 33b7e8. Poll and Native pass; Full fails Controller protocol parity. PR description and #177 body/leading pointer are stale. #382 remains deny-only; #381 remains separate.
+- COE #26 FROZEN / NO STAGING. 61/61 runtime identities, 4/4 original tests and 15/15 derived test identities match intake; actual runtime classification 46/15 vs stale 47/14; map has 14 rows, missing voucher and two stale hashes. Four scoped legal artifacts exact; root NOTICE absent at destination. Hardware subtree matches #27 but firmware differs from pinned source. Five #26 workflows CANCELLED.
+- Role PR/CI re-read; CORE untouched. Visible separate development automation is PHX-HARDWARE; CORE reservation respected.
+- Private Drive registry v11/newer corrections NOT ACCESSIBLE; no Drive connector surfaced. No older snapshot substituted.
+- GitHub API tree/blob and CI inspections executed. Local git ls-remote failed DNS; Master Python suite and verify_coordination.py / test_architecture_contracts.py NOT RUN. No exact-head Master Actions run.
+- Branch protection: main, named development and active v0.6 return protected=false; Master slash-branch protection remains unverified.
+- No subsystem source, COE destination, ownership route, or release setting changed. No merge, release, signing, secrets, flashing, physical test, payment or customer cutover.
+
+**Next:** HARDWARE refreshes #383/#177 exact pointers; COE owner repairs intake/map/provenance; registry custodian supplies v11; MASTER obtains a network-enabled non-Codex checkout for the actual test suite.
 ## PHX-MASTER UTC17 — audit status (2026-11-29T17:36:10Z)
 
 **State:** ACTIVE / coordination-only. **Production:** NO-GO. Parent Master HEAD `36eee0f46381ccab65222bac3380d95013e5a0ef`.

@@ -3021,3 +3021,14 @@ MASTER selects #383 as the preferred review child for this narrow ordering corre
 This contract does not solve the independent P0 poll-before-first-sample defect: active v0.6 still performs synchronous 3.5-second post("poll") before the first coin sample (ESP8266 354→357; ESP32 314→318). P0 #177 remains OPEN. Controller parity also remains unresolved: the current #383 Full run fails Controller protocol parity after HND-0700 passes. CORE owns the authenticated/versioned producer, HARDWARE the consumer/firmware, QA independent semantic assertions, and MASTER only the cross-role contract.
 
 No physical acceptance, power-cut testing, soak, financial migration, signer/witness acceptance or release authorization is implied. PRODUCTION NO-GO.
+
+
+---
+
+## 7.35 HARDWARE #383 included-header GPIO macro guards are compile-time only; controller parity and P0 remain open (UTC19 2026-11-29T19:09:21Z)
+
+HARDWARE #383 is a narrow child of active-v0.6 #382. Firmware commit 33b7e8f14a1206e156d7d79594075a12c23ddfa7 adds post-include #ifdef/#error guards for writeLogical, digitalWrite and pinMode on ESP8266 and ESP32. Source/test commit 132c409fbfe9ae7214dfc509aaa587540ebd7eb3 extends the host lab to normalize continued preprocessor directives and reject directive-keyword/macro-name continuation bypasses. Current docs/PR head is c54ec1afb178e7f5c599bcb4c0d9dca5458dcd99.
+
+Exact docs-head Poll #46299786975 and Native #46299786942 PASS. Full #46299787071 passes CI-0701 and 14/14 target/platform jobs but fails the inherited QA-owned Controller protocol parity assertion. The PR body and issue #177 pointers have not yet been refreshed to the current head; HARDWARE owns that handover correction.
+
+This is compile-time and host-lab evidence only. It does not add runtime admission, relay authorization, ISR/pulse capture, controller API, pending journal, finance, signer, witness or migration behavior. Parent #382 remains deny-only. The active-v0.6 P0 remains OPEN: synchronous post("poll") precedes the first coin sample on ESP8266 (354→357) and ESP32 (314→318). No positive coin/relay admission, physical GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak or production approval is implied. CORE owns the authenticated/versioned producer, HARDWARE the firmware consumer, QA independent semantics, and MASTER cross-role coordination only. PRODUCTION NO-GO.

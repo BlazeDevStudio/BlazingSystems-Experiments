@@ -1,3 +1,13 @@
+## Latest PHX-MASTER checkpoint — UTC19 (2026-11-29T19:09:21Z)
+
+- [UTC19 exact-head #383, role CI and COE #26 migration-provenance revalidation](PHX_MASTER_UTC19_20261129_HW383_MACRO_GUARD_ROLE_CI_COE26_REVALIDATION.md)
+- Starting Master HEAD f820c9214ed725fcea9a7724b35a813168177c47; PR #288 remains OPEN / DRAFT / UNMERGED. The UTC19 commit changes only coordination/phoenix paths; ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null.
+- #383 current docs/source-test c54ec1af / 132c409, firmware 33b7e8. Poll/Native PASS; Full fails inherited Controller protocol parity; no physical acceptance. #382 deny-only; #381 separate.
+- COE #26 FROZEN / NO STAGING. 61 runtime identities, 4 original tests, 15 derived tests match intake; summary/map and Hardware provenance defects remain.
+- Private Drive v11/newer corrections unavailable; Master local suite NOT RUN; PRODUCTION NO-GO.
+
+---
+
 ## Latest PHX-MASTER checkpoint — UTC18 (2026-11-29T19:05:03Z)
 
 - [UTC18 active-v0.6 #382→#383 output-preload stack, exact CI and COE #26 revalidation](PHX_MASTER_UTC18_20261129_HW383_ACTIVE_V06_OUTPUT_PRELOAD_COE26_REVALIDATION.md)
