@@ -3481,3 +3481,5 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 **Next exact action:** inspect exact-head Poll/Mbed/Native/Full results; keep the PR DRAFT and preserve default-deny.
 
 - 2026-11-29T16:42:30Z — PHX-HARDWARE #382 poll-lab runner: source/test e2b37376281565e97c9d6627673ad0c217bd2a68; compile timeout 30s, harness timeout 5s, timeout/partial-output failure injections; host-lab only, no firmware actuation or financial semantics changed. Exact-head CI pending.
+
+- 2026-11-29T16:42:30Z — PHX-HARDWARE #382 timeout-diagnostic correction; source/test e170fa32a4b7b62797568a5756b9a1a0ad723c43; preserve actual newline formatting in bounded timeout diagnostics; exact-head CI pending.

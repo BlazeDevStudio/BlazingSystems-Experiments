@@ -915,3 +915,12 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 
 **Next exact action:** inspect exact-head Poll/Mbed/Native/Full results; keep the PR DRAFT and preserve default-deny.
 
+
+
+## PHX-HARDWARE UTC16 — timeout diagnostic newline correction
+
+**source/test SHA:** `e170fa32a4b7b62797568a5756b9a1a0ad723c43` · **PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)
+
+A source review caught that the new timeout diagnostics contained escaped backslash-n text instead of line breaks. The helper now emits actual line-separated partial stdout/stderr and timeout context. The 30-second compiler bound, 5-second harness bound, and three deterministic timeout failure injections are unchanged.
+
+Exact-head CI must be evaluated only at the final docs/ledger head after this correction. The candidate remains deny-only; no firmware actuation, controller API, pending journal, financial state, signer, witness or QA-owned source changed. Physical acceptance and all production release gates remain NOT TESTED / NOT ACCEPTED.

@@ -6,7 +6,7 @@
 - PR: [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) (OPEN / DRAFT / UNMERGED)
 - Branch: `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`
 - Base: `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`
-- source/test SHA: `e2b37376281565e97c9d6627673ad0c217bd2a68`
+- source/test SHA: `e170fa32a4b7b62797568a5756b9a1a0ad723c43`
 - Workflow: `.github/workflows/phx-hw-poll-preflight-inhibit.yml`
 
 ## Defect and change
@@ -38,3 +38,12 @@ No production `.ino`, GPIO/relay actuation, coin admission, pending journal, con
 Host-lab behavior is SIMULATED pending CI. Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, v1-to-v2 migration, durable accounting/replay, protected anti-rollback signer/witness and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Production NO-GO.
 
 **Next exact action:** review exact-head Poll/Mbed/Native/Full jobs, retain DRAFT status, and keep coin/relay admission denied.
+
+
+## PHX-HARDWARE UTC16 — timeout diagnostic newline correction
+
+**source/test SHA:** `e170fa32a4b7b62797568a5756b9a1a0ad723c43` · **PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)
+
+A source review caught that the new timeout diagnostics contained escaped backslash-n text instead of line breaks. The helper now emits actual line-separated partial stdout/stderr and timeout context. The 30-second compiler bound, 5-second harness bound, and three deterministic timeout failure injections are unchanged.
+
+Exact-head CI must be evaluated only at the final docs/ledger head after this correction. The candidate remains deny-only; no firmware actuation, controller API, pending journal, financial state, signer, witness or QA-owned source changed. Physical acceptance and all production release gates remain NOT TESTED / NOT ACCEPTED.
