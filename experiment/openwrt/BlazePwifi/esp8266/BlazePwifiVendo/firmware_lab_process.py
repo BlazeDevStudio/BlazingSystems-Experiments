@@ -50,6 +50,21 @@ def _kill_process_tree(process):
         pass
 
 
+def _process_group_has_members(process):
+    """Return whether the isolated POSIX process group still contains members."""
+    pid = getattr(process, "pid", None)
+    if os.name != "posix" or not isinstance(pid, int) or pid <= 0:
+        return False
+    try:
+        os.killpg(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        # We cannot prove the group is empty, so fail closed.
+        return True
+    return True
+
+
 def run_with_timeout(
     command,
     timeout_seconds: int,
@@ -136,6 +151,15 @@ def run_with_timeout(
         raise AssertionError(
             f"{label}: timed out after {timeout_seconds}s\n{suffix}"
         ) from cause
+
+    # The pipe readers can finish even when a descendant deliberately redirects
+    # stdout/stderr. A successful parent exit is not enough: the isolated group
+    # must be empty before a host-lab command is considered complete.
+    if _process_group_has_members(process):
+        _kill_process_tree(process)
+        raise AssertionError(
+            f"{label}: process exited successfully while descendants remained in its isolated process group"
+        )
 
     if capture_errors:
         name, error = next(iter(capture_errors.items()))

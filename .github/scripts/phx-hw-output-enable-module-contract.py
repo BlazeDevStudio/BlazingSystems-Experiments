@@ -120,7 +120,7 @@ process_module = ast.parse(PROCESS.read_text(encoding="utf-8"), filename=str(PRO
 process_functions = {
     node.name for node in process_module.body if isinstance(node, ast.FunctionDef)
 }
-if not {"_read_bounded_tail", "run_with_timeout", "compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(process_functions):
+if not {"_read_bounded_tail", "_process_group_has_members", "run_with_timeout", "compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(process_functions):
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: shared helper API is incomplete")
 
 run_with_timeout_fn = next(
@@ -130,6 +130,30 @@ run_with_timeout_fn = next(
 )
 if run_with_timeout_fn is None:
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: run_with_timeout is missing")
+group_probe_fn = next(
+    (node for node in process_module.body
+     if isinstance(node, ast.FunctionDef) and node.name == "_process_group_has_members"),
+    None,
+)
+if group_probe_fn is None or not any(
+    isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Attribute)
+    and isinstance(node.func.value, ast.Name)
+    and node.func.value.id == "os"
+    and node.func.attr == "killpg"
+    and len(node.args) >= 2
+    and isinstance(node.args[1], ast.Constant)
+    and node.args[1].value == 0
+    for node in ast.walk(group_probe_fn)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: successful parent exit must verify process-group emptiness")
+if not any(
+    isinstance(node, ast.Call)
+    and isinstance(node.func, ast.Name)
+    and node.func.id == "_process_group_has_members"
+    for node in ast.walk(run_with_timeout_fn)
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: run_with_timeout must reject residual process-group members")
 defaults_by_argument = dict(zip(
     run_with_timeout_fn.args.args[-len(run_with_timeout_fn.args.defaults):],
     run_with_timeout_fn.args.defaults,
@@ -240,5 +264,5 @@ if local_process_helpers:
         + ", ".join(sorted(local_process_helpers))
     )
 
-print("OUTPUT_PROCESS_BOUNDARY_PASS shared-helper streaming-bounded-tail process-tree-timeout poll+output compile=30s harness=5s callsites=5")
+print("OUTPUT_PROCESS_BOUNDARY_PASS shared-helper streaming-bounded-tail process-tree-timeout process-group-residue poll+output compile=30s harness=5s callsites=5")
 
