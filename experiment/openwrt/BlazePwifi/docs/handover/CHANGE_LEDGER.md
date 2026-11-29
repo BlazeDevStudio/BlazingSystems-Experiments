@@ -3542,3 +3542,16 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Failure meaning: the new contract correctly detects the existing inline C++ fixture. This is expected RED, not evidence of a runtime/firmware defect.
 - Safety/rollback: no .ino, GPIO, coin/relay admission, API, journal, finance, signer, witness, migration, QA source or COE destination changed. Revert only this branch's new test/module commits if needed; no force-push, flash, reset or production action.
 - NEXT EXACT ACTION: extract the exact CPP literal into adjacent output_enable_sequence_lab_cpp.py, import it in the runner, compare fixture bytes against parent #383, then rerun exact-head Poll/Mbed and synchronized Full.
+
+## PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-VALIDATED-20261129T20Z — 2026-11-30 05:00 Asia/Manila
+
+- ID/scope: PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z; P2; Hardware-owned host-lab fixture modularization only.
+- Status: validated (focused CI); overall Full integration remains blocked separately.
+- Repository/branch: BlazeDevStudio/BlazingSystems-Experiments; phoenix/hw-active-v06-output-preload-20261129-utc17; PR #383 OPEN / DRAFT / UNMERGED; parent #382@89660598ea4d375a4c4b249c87e9e0cae2814c4d.
+- Test-first RED commit: 7020141f18620339dde062f004c2fb8a55820f7d. Expected RED: Poll #46309039440 exact-source job 141490971129 failed because CPP was still inline; Mbed 3.3.13/4.0.0 jobs 141490971434/141490971389 PASS; Native #46309039462 job 141490971267 PASS.
+- Source commit: 8e42c4612b8a0743e5729dd2780dfff64cc4c01c. Moved the exact 2,480-byte CPP raw-literal block into adjacent output_enable_sequence_lab_cpp.py; output_enable_sequence_lab.py now imports CPP. The old parent block is byte-for-byte present in the new module; the runner no longer defines CPP inline.
+- Structural contract: .github/scripts/phx-hw-output-enable-module-contract.py; wired into .github/workflows/phx-hw-poll-preflight-inhibit.yml; checks one adjacent CPP import, one literal definition and exactly one occurrence of each of four substitution markers.
+- Exact focused CI: Poll #46309423220 SUCCESS at source SHA 8e42c461. Exact-source job 141492203885 PASS; Mbed TLS 3.3.13 job 141492203568 PASS; Mbed TLS 4.0.0 job 141492203844 PASS. Logs: OUTPUT_FIXTURE_MODULE_CONTRACT_PASS; both-board OUTPUT_SEQUENCE_PASS; 4/4 ordering checks; PSA SHA-256 failure injection; append-only ledger guard PASS.
+- Full source-only run #46309418078 validate job 141492238979 failed the mandatory handover freshness gate because the source commit was newer than the last checkpoint 0084bef83e84587d89fd31a5b28d9365da8595ad. This is an expected sequencing failure; the synchronized Full run is pending after this docs checkpoint.
+- Safety: no production sketch/GPIO, coin/relay admission, controller/API, pending journal, finance, signer, witness, migration, QA source or COE destination changed. No physical device, relay, pulse, power-cut or soak acceptance. P0 #177 remains OPEN. PRODUCTION NO-GO.
+- NEXT EXACT ACTION: inspect synchronized Full CI at the docs head; do not change controller response semantics or weaken QA parity.

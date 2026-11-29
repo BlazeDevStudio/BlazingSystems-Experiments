@@ -1,12 +1,14 @@
 <!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:START -->
-> **PHX-HARDWARE UTC20 — test-first RED captured; module extraction remains IN PROGRESS in DRAFT #383.**
+> **PHX-HARDWARE UTC20 — output-enable C++ harness split source committed; focused Poll/Mbed CI VERIFIED.**
 >
-> Task: PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z · branch phoenix/hw-active-v06-output-preload-20261129-utc17 · current head 7020141f18620339dde062f004c2fb8a55820f7d · base #382@89660598ea4d375a4c4b249c87e9e0cae2814c4d.
-> The new structural guard intentionally fails while CPP is still embedded in output_enable_sequence_lab.py: Poll #46309039440, exact-source job 141490971129, failed at the new module-boundary step with OUTPUT_FIXTURE_MODULE_BOUNDARY_FAIL: CPP is still defined inline in the runner. This is the expected RED proof, not a production failure.
-> Native #46309039462, job 141490971267, PASS. Mbed TLS core 3.3.13/4.0.0 and Full #46309039444 were still running at this checkpoint.
-> Hazards remain limited to host-test organization. No production sketch/GPIO, coin/relay admission, controller/API, pending journal, finance, signer/witness, migration, QA source or COE destination changed. Parent #382 stays deny-only.
-> **Next exact action:** move the exact C++ fixture literal into the adjacent module, import it from the runner, verify byte equality against parent #383, then rerun Poll/Mbed and synchronized Full.
+> Task: PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z · PR #383 remains OPEN / DRAFT / UNMERGED · branch phoenix/hw-active-v06-output-preload-20261129-utc17 · source commit 8e42c4612b8a0743e5729dd2780dfff64cc4c01c · parent #382@89660598ea4d375a4c4b249c87e9e0cae2814c4d.
+> Change: the exact 2,480-byte CPP raw-literal block moved from output_enable_sequence_lab.py to adjacent output_enable_sequence_lab_cpp.py; the runner now imports CPP. A structural guard prevents inline re-embedding and checks all four substitution markers. Parent source comparison confirms the fixture block is byte-for-byte preserved.
+> Test-first RED: Poll #46309039440 / exact-source job 141490971129 rejected the old inline layout as expected. GREEN: Poll #46309423220 overall SUCCESS; exact-source 141492203885 PASS; Mbed TLS 3.3.13 job 141492203568 PASS; 4.0.0 job 141492203844 PASS. Logs show OUTPUT_FIXTURE_MODULE_CONTRACT_PASS, both-board OUTPUT_SEQUENCE_PASS, 4/4 ordering checks, PSA failure-injection pass and append-only ledger guard pass.
+> Full source-only run #46309418078 / validate job 141492238979 failed the mandatory handover freshness gate because the source commit preceded this documentation checkpoint; this is the required source-before-docs sequence. A synchronized Full run must be evaluated after this checkpoint. The inherited controller protocol parity blocker is not changed by this test-fixture refactor.
+> Scope remains host-test organization only. No production .ino/GPIO, coin/relay admission, controller/API, pending journal, finance, signer/witness, migration, QA source or COE destination changed. P0 #177 remains OPEN; physical acceptance NOT TESTED; PRODUCTION NO-GO.
+> **Next exact action:** run and inspect the synchronized Full workflow at the final docs head; retain default-deny and do not add decoy controller fields.
 <!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:END -->
+
 
 
 <!-- PHX-HARDWARE UTC19 SHARED CXX EXTRACTOR:START -->
