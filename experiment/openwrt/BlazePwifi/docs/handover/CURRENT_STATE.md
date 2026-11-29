@@ -748,3 +748,29 @@ Physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soa
 
 Run the focused Poll regression and full validation again on the handover-synchronized PR head; inspect exact job results. Then obtain MASTER stack/base confirmation, CORE review of the authenticated-controller boundary, and QA review of pending-event disposition semantics. Keep coin/relay admission denied.
 
+
+## PHX-HARDWARE UTC14 — ESP32 PSA SHA-256 compatibility
+
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-177-ESP32-PSA-SHA256-COMPAT-20261129T14Z  
+**PR:** #382 (OPEN / DRAFT / UNMERGED) · **Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`  
+**Firmware source commit:** `3e19848071ce10874f18c25ace1106aac3e33e1c`  
+**Current source/test HEAD:** `5c2790ddbe7f612778c5306b602f77a11942078d`  
+**Base:** `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`
+
+### Proven failure and fix
+
+Full build `46270550203`, ESP32 job `141370397037`, failed because Arduino ESP32 core 4.0.0 no longer supplied `mbedtls/sha256.h`. The firmware's request digest helper directly used the legacy Mbed TLS SHA context API.
+
+The ESP32 sketch now uses the public PSA Crypto API (`psa/crypto.h`, `psa_crypto_init()`, `psa_hash_compute(PSA_ALG_SHA_256,...)`). It checks both operation status and the exact 32-byte result length. Any initialization/hash/length failure returns an empty digest; `signedBody()` and `post()` refuse to construct/transmit an unsigned request. This preserves the SHA-256 wire digest format while failing closed on crypto errors.
+
+### Evidence and limitations
+
+- ESP32 PSA compatibility matrix run [46272129371](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46272129371), on workflow head `7483768ee89c77e6062bfc85c2c2d29d92d87b0e`: core 3.3.13 job `141375168272` PASS; core 4.0.0 job `141375168714` PASS. The ESP32 firmware source blob was unchanged from the PSA source commit `3e19848`.
+- The first host contract run caught a missing negative assertion for PSA status failure; corrected in `bd7174a`.
+- The next host run exercised all five failure mutations but caught an overly strict test-stub constructor; corrected to match Arduino `String(const char*)` conversion in `5c2790d`. Exact-head host rerun is pending on the docs-synchronized head.
+- Full run [46272228715](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46272228715) at `5c2790d` correctly stopped at HND-0700 freshness because this source/test SHA had not yet been appended to the canonical handovers. A docs-synchronized Full run is required.
+- Controller protocol parity remains a separate CORE/QA blocker: do not invent `config_revision`, `response_sig`, or pending-disposition semantics. No shared API was changed.
+
+**Classification:** PSA target compilation CI VERIFIED on both tested core versions at `7483768`; current-head host/Full reruns pending. Host vectors use a fixed PSA stub and do not certify cryptography. Physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, migration, signer/witness and release signoff remain NOT TESTED / NOT ACCEPTED.
+
+**Next exact action:** verify the exact-head Poll/PSA matrix and Full validation after this handover sync; keep coin/relay denied pending CORE/QA contract review.

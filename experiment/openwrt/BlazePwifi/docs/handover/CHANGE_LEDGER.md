@@ -3442,3 +3442,19 @@ Physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soa
 
 Run the focused Poll regression and full validation again on the handover-synchronized PR head; inspect exact job results. Then obtain MASTER stack/base confirmation, CORE review of the authenticated-controller boundary, and QA review of pending-event disposition semantics. Keep coin/relay admission denied.
 
+
+## 2026-11-29 UTC14 — PHX-HARDWARE ESP32 PSA SHA-256 compatibility
+
+- Role/task: PHX-HARDWARE / PHX-HW-177-ESP32-PSA-SHA256-COMPAT-20261129T14Z.
+- Repository/PR: BlazeDevStudio/BlazingSystems-Experiments PR #382 OPEN / DRAFT / UNMERGED; branch phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12; base blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859.
+- Firmware source commit: 3e19848071ce10874f18c25ace1106aac3e33e1c. Current source/test head before documentation sync: 5c2790ddbe7f612778c5306b602f77a11942078d.
+- Proven regression: Full run 46270550203 / ESP32 job 141370397037 failed under Arduino ESP32 core 4.0.0 because mbedtls/sha256.h was absent. The prior helper directly used legacy mbedtls_sha256_* context APIs.
+- Fix: ESP32 hexDigest now uses psa/crypto.h, psa_crypto_init(), psa_hash_compute(PSA_ALG_SHA_256), checks PSA_SUCCESS and exact 32-byte output, and returns empty on any failure. signedBody/post stop before HTTP transmission when the digest is empty.
+- New source-contract lab: experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py. It checks known SHA-256 vectors, source/API ownership, fail-closed propagation and five negative mutations. Its C++ harness uses a fixed PSA provider stub; it is not a cryptographic certification.
+- Workflow adds exact-checkout ESP32 core matrix 3.3.13 / 4.0.0 and deterministic staged-file SHA256SUMS generation.
+- Compatibility evidence: run 46272129371 at workflow head 7483768ee89c77e6062bfc85c2c2d29d92d87b0e; core 3.3.13 job 141375168272 PASS and core 4.0.0 job 141375168714 PASS. Firmware source blob was unchanged from source commit 3e19848. Exact-current-head rerun remains pending.
+- Process corrections: source contract initially failed to assert the PSA operation status guard (fixed in bd7174ae); next host run caught the test stub's explicit constructor mismatch (fixed in 5c2790dd). These were test-harness failures, not target firmware compile failures.
+- Full run 46272228715 at 5c2790dd failed HND-0700 freshness because this new source/test SHA was not yet present in canonical handovers. This append is the corrective documentation sync; rerun Full on the resulting docs head.
+- Controller parity is still blocked on CORE/QA semantics. Do not add unapproved config_revision/response_sig or dummy pending-disposition callsites. Coin/relay admission remains denied.
+- No physical hardware, live money, flash/reset, migration, signing, deployment, merge or release occurred. 150 power cuts, 30-device/24-hour soak, electrical recovery, antirollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.
+- Next exact action: rerun exact-head Poll/PSA and Full after this sync; then obtain CORE/QA review of the controller contract.
