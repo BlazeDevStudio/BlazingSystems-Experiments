@@ -1,3 +1,20 @@
+## PHX-HARDWARE UTC10 — controller request-auth lab modularization (2026-11-29T10:54:34.181Z)
+
+- **Role / PR:** PHX-HARDWARE; [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+- **Source/test commit:** [23ffa48cb4dd72423e7def4baa58984aa2463d0a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/23ffa48cb4dd72423e7def4baa58984aa2463d0a). The 170-line controller request-auth guard lab is now split into a pure source contract, board-case orchestration and a thin CLI. Added an AST module-boundary guard and wired it into Poll CI. Existing nine negative mutations per board were preserved; 18/18 exact-source mutation checks passed. No production .ino, API, finance, pending journal, signer, witness, QA-owned source or COE destination changed.
+- **Poll:** [#46254106467](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46254106467), job `141318724854`: PASS. Module boundary PASS; ESP8266 and ESP32 request-auth source contracts PASS; 18/18 injected request-auth mutations rejected.
+- **Mbed:** [#46254106518](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46254106518): 3/3 PASS — source contract job `141318725453`, ESP32 core 3.3.13 job `141318725471`, core 4.0.0 job `141318725331`.
+- **Native:** [#46254106482](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46254106482), job `141318725231`: FAIL at QA-owned PAY-0745 assertion requiring `clearPending(true/false)`; no dummy disposition calls added.
+- **Full:** [#46254106478](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46254106478): CI-0701 job `141318725311` PASS; validate job `141318779823` FAIL at HND-0700 because this source/workflow commit preceded the handover update; 13/13 target/platform jobs PASS. Update bundle, simulations, signing handoff and publication skipped. Exact docs-head Full rerun required.
+- **P0 / safety:** Active v0.6@2fbd2475 still has synchronous poll before first coin sample on both ESP8266 and ESP32 (#177 OPEN). This task is lab/tooling cleanup only and does not resolve that P0. Candidate admission remains deny-only; no physical acceptance is claimed.
+- **Other live refs:** Master PR #288 head `5e4fa8e0cc846f8f70a6e20585826ae7b700cb0d`; Master role/matrix pins still need refresh from #381 source/test `f442fa37` to `23ffa48`. Protected #239@d83b715b, #254@84c442a4 and #283@4dd0b01b remain OPEN / DRAFT / UNMERGED. COE #26@b382d233 remains FROZEN / NO STAGING; COE main@a6513ab4 unchanged.
+- **Drive:** private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains unavailable in the accessible file library; no Google Drive connector is exposed. No older registry was substituted.
+- **Disposition:** CI VERIFIED for source contract, mutation lab and Mbed target builds; SIMULATED only for host-source checks; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO. No flash, reset, live money, migration, signing, merge, release tagging or deployment.
+
+**Next exact action:** rerun Poll and Full at the new docs head; Master refreshes #381 pins; CORE/QA reconcile authenticated controller and PAY-0745 semantics; Hardware keeps admission deny-only.
+
+---
+
 ## PHX-HARDWARE UTC09 — output-enable lab modularization (2026-11-29T09:33Z)
 
 - **Task:** PHX-HW-381-OUTPUT-ENABLE-LAB-MODULARIZATION-20261129T09Z; **PR:** #381 OPEN / DRAFT / UNMERGED; **branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.

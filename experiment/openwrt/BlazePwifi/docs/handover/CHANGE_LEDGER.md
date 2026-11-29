@@ -4075,3 +4075,12 @@ An initial fixture commit `e81469c8` used an over-escaped newline and was not co
 - **Disposition:** CI VERIFIED for the output-enable host lab and module boundary; SIMULATED only for relay/LED sequence; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO. No merge, flash, reset, live money, migration, signer provisioning, release tagging or deployment.
 
 **Next exact action:** wait for terminal Mbed matrix and docs-head Full rerun; Master refreshes #381 role/matrix pins; CORE/QA reconcile authenticated controller and PAY-0745 contracts; Hardware remains deny-only.
+
+
+## 2026-11-29 — PHX-HARDWARE UTC10 controller request-auth lab modularization
+
+Source/test commit: 23ffa48cb4dd72423e7def4baa58984aa2463d0a. PR #381 remains OPEN/DRAFT/UNMERGED on phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22, child of #354@fc842342596786e072630179acfbbc4feeb2ba02.
+
+Split controller_request_auth_guard_lab.py into pure source contract, board-case orchestration and thin CLI; added AST module-boundary guard and Poll workflow step. Existing nine negative mutations per board preserved; Poll #46254106467 job 141318724854 PASS, module-boundary PASS, 18/18 request-auth mutations rejected. Mbed #46254106518 3/3 PASS (source-contract 141318725453, core 3.3.13 141318725471, core 4.0.0 141318725331). Native #46254106482 job 141318725231 FAIL at QA-owned PAY-0745 clearPending(true/false) assertion; no dummy disposition calls added. Full #46254106478 CI-0701 PASS, HND-0700 failed before this docs update, 13/13 target/platform jobs PASS; downstream update/simulation/signing/publication skipped.
+
+No production sketches, shared API, financial state, pending journal, signer, witness, QA-owned source or COE destination changed. Active v0.6 poll-before-first-sample P0 remains OPEN. Physical acceptance, 150 power cuts, 30-device/24-hour soak, electrical recovery, signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED/NOT ACCEPTED. Private Drive registry v11 unavailable; no older registry substituted. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
