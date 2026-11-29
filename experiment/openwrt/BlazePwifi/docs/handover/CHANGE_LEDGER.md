@@ -3851,3 +3851,33 @@ CORE owns the authenticated register/poll/receipt/disposition contract. QA owns 
 
 Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains unavailable in accessible Library; no Google Drive connector is exposed in this runtime.
 
+
+
+---
+
+## PHX-HARDWARE UTC03 — terminal docs-head CI at d5af8af9f54f
+
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-381-WRITELOGICAL-ALIAS-GUARD-20261129T03Z  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
+**PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent:** #354@fc842342596786e072630179acfbbc4feeb2ba02  
+**Source/test:** [fc9f1f5ab4873c22939745f40ad0385bb6cb98b9](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/fc9f1f5ab4873c22939745f40ad0385bb6cb98b9)  
+**Tested docs head:** [d5af8af9f54f142b1b2e62915b8018f570951541](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/d5af8af9f54f142b1b2e62915b8018f570951541)
+
+### Actual change
+The Hardware-owned GPIO source contract now counts all executable `writeLogical` references, not just direct calls, and rejects function-pointer/macro aliases outside the approved definition and callsites. Two new alias mutations per board raised the total to 66. No production sketch or runtime behavior changed.
+
+### Terminal exact-head CI at docs head d5af8af
+- Poll [#46222106866](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46222106866), job `141218916259`: **PASS**, 66/66 GPIO-writer mutations rejected; comment/string decoys ignored; physical GPIO and power-cut markers remain 0.
+- Mbed [#46222106860](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46222106860): **3/3 PASS** — source contract `141218916778`, ESP32 core 3.3.13 `141218917018`, core 4.0.0 `141218917051`.
+- Native [#46222106954](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46222106954), job `141218916788`: **FAIL** at QA-owned `tests/v060_vendo_sequence_contract.py:20`, which requires `clearPending(true/false)` callsites absent from the active deny-only firmware. Hardware did not add unsafe callsites.
+- Full [#46222106865](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46222106865): **terminal FAIL**. CI-0701 job `141218974994` PASS; mandatory handover freshness PASS; QA controller validation job `141219014778` FAIL at `tests/controllers.sh`; **14/14 target/platform jobs PASS**, including Android `141219014720`, ESP32 `141219014728`, ESP8266 `141219014774`, and all Ruijie/Orange Pi/x86 targets. Update bundle, v0.4 simulations, signing handoff, candidate gate and publication skipped because validation failed.
+- Current candidate ESP8266/ESP32 sketch blobs `4eac4226690d5c79dda14c3f6e4061bea4623467` / `0c69807887a021c668c763d9c710ff97ff38222b` contain zero `config_revision`; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each contain one. Controller parity remains a QA-owned failure.
+
+### Status
+GPIO source contract and ESP32 Mbed TLS matrix: **CI VERIFIED**. Native PAY-0745: **FAILED**. Full controller parity: **FAILED** despite 14/14 target/platform builds passing. Poll wait model: **SIMULATED**. Physical coin/GPIO/relay/electrical recovery, LittleFS power-loss, 150 controlled power cuts and 30-device/24-hour soak: **NOT TESTED**. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+CORE owns the authenticated register/poll/receipt/disposition contract. QA owns PAY-0745 and controller parity. Master owns the #381 role/matrix pin. Hardware remains deny-only.
+
+Master PR #288 remains at `6cabc0b9c98f43fde95b4d5baa511f7f6b05e8d8`; its role/matrix pin still references the older #381 docs head `3a8b47a7`. Refresh requested. Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains unavailable in accessible Library; no direct Google Drive connector is exposed.
+
