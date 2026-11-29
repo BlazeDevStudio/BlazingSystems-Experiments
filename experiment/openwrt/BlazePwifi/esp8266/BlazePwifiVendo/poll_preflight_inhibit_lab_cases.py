@@ -56,6 +56,44 @@ def verify_board(name: str, path: Path):
 
     apply_fn = extract_function(source, "void applyOutputs()")
     deny_fn = extract_function(source, "void denyRemoteControl()")
+
+    # A function-like macro inserted after the deny function but before loop()
+    # rewrites both deny callsites to a no-op after preprocessing. The source
+    # contract must reject this even though the lexical call tokens remain.
+    macro_mutated_source = source.replace(
+        "void loop()",
+        "#define denyRemoteControl() ((void)0)\\nvoid loop()",
+        1,
+    )
+    if macro_mutated_source == source:
+        raise AssertionError(f"{name}: deny macro mutation anchor missing")
+    try:
+        poll_guard_locations(macro_mutated_source)
+    except AssertionError as exc:
+        if "denyRemoteControl must not be macro-defined or undefined" not in str(exc):
+            raise AssertionError(
+                f"{name}: deny macro mutation failed for an unexpected reason: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(
+            f"{name}: denyRemoteControl macro override mutation was not rejected"
+        )
+    print(f"POLL_GUARD_MACRO_OVERRIDE_MUTATION_REJECTED {name}")
+
+    # Independently prove that the same preprocessor override leaves the
+    # source-extracted relay/admission state unsafe during the blocking wait.
+    macro_mutated_poll_block = poll_block.replace(
+        "denyRemoteControl();",
+        "#define denyRemoteControl() ((void)0)\\n        denyRemoteControl();",
+        1,
+    )
+    if macro_mutated_poll_block == poll_block:
+        raise AssertionError(f"{name}: runtime deny macro mutation anchor missing")
+    compile_blocking_poll_and_run(
+        apply_fn, deny_fn, macro_mutated_poll_block, False,
+        f"{name} macro-neutralized deny during blocking wait",
+        expected_exit_code=19,
+    )
     deny_code = mask_non_code(deny_fn)
     apply_code = mask_non_code(apply_fn)
     required = (
