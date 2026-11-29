@@ -14,6 +14,8 @@ import re
 import subprocess
 import tempfile
 
+from firmware_source_extract import mask_non_code
+
 ROOT = Path(__file__).resolve().parents[2]
 BOARDS = (
     ("ESP8266", ROOT / "esp8266/BlazePwifiVendo/BlazePwifiVendo.ino"),
@@ -119,7 +121,9 @@ void coinEdgeISR() {}
 
 int runCoinPin=4, runRelayPin=5, runLedPin=14;
 bool runRelayActiveHigh=true, runLedActiveHigh=true, runCoinActiveLow=false;
+@@DIGITAL_WRITE_MACRO@@
 @@WRITE_LOGICAL@@
+@@CONFIGURE_MACRO@@
 @@CONFIGURE@@
 
 int firstEvent(int kind,int pin,int value,int after=-1){
@@ -182,8 +186,34 @@ def unsafe_mutation(configure: str) -> str:
     return mutated
 
 
+
+GPIO_WRITER_MACROS = ("writeLogical", "digitalWrite", "pinMode")
+
+
+def assert_gpio_writer_macros_unmodified(source: str) -> None:
+    """Reject local preprocessor overrides of the GPIO writer boundary.
+
+    This source-extracted harness compiles function bodies without the sketch's
+    surrounding preprocessor context. A macro can therefore neutralize a real
+    writeLogical(), digitalWrite(), or pinMode() call while the extracted
+    harness still sees the original call text. Fail closed before extraction.
+    """
+    masked = mask_non_code(source)
+    logical = re.sub(r"\\\\\\r?\\n", "", masked)
+    names = "|".join(re.escape(name) for name in GPIO_WRITER_MACROS)
+    match = re.search(
+        rf"(?m)^[ \\t]*#[ \\t]*(?:define|undef)[ \\t]+(?:{names})\\b",
+        logical,
+    )
+    if match:
+        directive = match.group(0).strip()
+        raise RuntimeError(
+            "GPIO writer primitive must not be macro-defined or undefined: " + directive
+        )
+
 def build_and_run(board: str, write_logical: str, configure: str, expect_pass: bool) -> None:
-    code = CPP.replace("@@WRITE_LOGICAL@@", write_logical).replace("@@CONFIGURE@@", configure)
+    code = CPP.replace("@@DIGITAL_WRITE_MACRO@@", "").replace("@@WRITE_LOGICAL@@", write_logical)
+    code = code.replace("@@CONFIGURE_MACRO@@", "").replace("@@CONFIGURE@@", configure)
     with tempfile.TemporaryDirectory(prefix="phx-output-sequence-") as tmp:
         source_path = Path(tmp) / "sequence.cpp"
         binary_path = Path(tmp) / "sequence"
@@ -240,10 +270,80 @@ void fixture() {
 
 verify_extractor_lexical_regressions()
 
+
+
+def build_macro_override_and_expect_rejected(
+    board: str,
+    write_logical: str,
+    configure: str,
+    label: str,
+    digital_write_macro: str = "",
+    configure_macro: str = "",
+) -> None:
+    """Compile a real macro-neutralized harness and require OFF sequencing to fail."""
+    code = CPP.replace("@@DIGITAL_WRITE_MACRO@@", digital_write_macro)
+    code = code.replace("@@WRITE_LOGICAL@@", write_logical)
+    code = code.replace("@@CONFIGURE_MACRO@@", configure_macro)
+    code = code.replace("@@CONFIGURE@@", configure)
+    with tempfile.TemporaryDirectory(prefix="phx-output-macro-") as tmp:
+        source_path = Path(tmp) / "macro.cpp"
+        binary_path = Path(tmp) / "macro"
+        source_path.write_text(code, encoding="utf-8")
+        subprocess.run(
+            ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O2",
+             str(source_path), "-o", str(binary_path)],
+            check=True,
+        )
+        result = subprocess.run([str(binary_path)], text=True, capture_output=True)
+    if result.returncode == 0:
+        raise SystemExit(f"{board}: {label} macro override escaped the compiled output-sequence harness")
+    print(f"{board}: {label} macro override rejected by compiled harness (exit {result.returncode})")
+
+
+def verify_gpio_writer_macro_regressions(
+    board: str, source: str, write_logical: str, configure: str
+) -> None:
+    """Prove local GPIO writer macros are rejected and decoys remain harmless."""
+    assert_gpio_writer_macros_unmodified(source)
+    mutations = (
+        ("writeLogical function-like", "#define writeLogical(...) ((void)0)\\n", "", "#define writeLogical(...) ((void)0)\\n"),
+        ("digitalWrite function-like", "#define digitalWrite(...) ((void)0)\\n", "#define digitalWrite(...) ((void)0)\\n", ""),
+        ("pinMode object-like", "#define pinMode noPinMode\\n", "", "#define pinMode noPinMode\\n"),
+        ("continued digitalWrite", "#define digitalWrite(...) \\\\n    ((void)0)\\n", "#define digitalWrite(...) \\\\n    ((void)0)\\n", ""),
+        ("undef pinMode", "#undef pinMode\\n", "", "#undef pinMode\\n"),
+    )
+    for label, directive, before_write, before_configure in mutations:
+        mutated = directive + source
+        try:
+            assert_gpio_writer_macros_unmodified(mutated)
+        except RuntimeError as exc:
+            if "GPIO writer primitive must not be macro-defined or undefined" not in str(exc):
+                raise
+        else:
+            raise RuntimeError(f"{board}: {label} macro mutation was not rejected")
+        if before_write or before_configure:
+            build_macro_override_and_expect_rejected(
+                board, write_logical, configure, label,
+                digital_write_macro=before_write,
+                configure_macro=before_configure,
+            )
+        print(f"{board}: {label} source mutation rejected")
+
+    decoy = (
+        'const char *macroDecoy = "#define digitalWrite(...) ((void)0)";\\n'
+        "// #undef pinMode\\n"
+        + source
+    )
+    assert_gpio_writer_macros_unmodified(decoy)
+    print(f"{board}: GPIO writer macro comment/string decoys ignored")
+
+
 for board, path in BOARDS:
     source = path.read_text(encoding="utf-8")
+    assert_gpio_writer_macros_unmodified(source)
     write_logical = extract(source, "writeLogical")
     configure = extract(source, "configureRuntimePins")
+    verify_gpio_writer_macro_regressions(board, source, write_logical, configure)
     build_and_run(board, write_logical, configure, expect_pass=True)
     build_and_run(board, write_logical, unsafe_mutation(configure), expect_pass=False)
 
