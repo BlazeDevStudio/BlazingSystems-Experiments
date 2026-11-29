@@ -1,3 +1,14 @@
+## PHX-MASTER UTC02 — 2026-11-29 02:35Z: #381 exact-head, controller parity and COE #26 tree audit
+
+[UTC02 full audit](PHX_MASTER_UTC02_20261129_HW381_25ACA8_COE26_ROLE_CI_RECONCILIATION.md).
+
+- #381 is OPEN/DRAFT at docs head 25aca8f1, source/test 6adbbf4f, child of #354@fc842342. Poll #46213439816 PASS; Mbed #46213439873 3/3 PASS; Full #46213439915 FAIL at QA-owned tests/controllers.sh config_revision parity after 14/14 target/platform jobs PASS. The PR body includes the current run set, but PROJECT_HANDOVER, CURRENT_STATE and the dedicated UTC01 handover do not yet record 25aca8f/462134. Hardware owns those files.
+- Active v0.6 still polls before first coin sample: ESP8266 354→357; ESP32 314→318. #381 is a host-lab guard, not a production sketch fix.
+- COE #26 exact tree audit: 61/61 runtime manifest blob/mode rows match; actual 46 identical / 15 derived vs stale 47/14 summary; 4 original +15 derived test blobs match, but map is 18/19 and omits voucher_txn_journal.sh; two hashes and destination branch pin stale; 4/4 in-scope licenses exact. Five workflows CANCELLED. No staging/write.
+- Private Drive v11/newer corrections NOT_RECOVERED. Master tests NOT RUN because container DNS could not resolve github.com. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC00 — 00:39Z exact-head evidence and COE #26 narrative revalidation (2026-11-29T00:39:12Z)
 
 [UTC00 full audit](PHX_MASTER_UTC00_20261129_HW381_EVIDENCE_SNAPSHOT_COE26_PR_BODY_AND_MASTER_BASE_AUDIT.md).

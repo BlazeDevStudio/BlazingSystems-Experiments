@@ -1,3 +1,14 @@
+## PHX-MASTER UTC02 — exact-head and migration status (2026-11-29T02:35Z)
+
+- Master coordination-only update; #288 remains OPEN/DRAFT/UNMERGED. PR head before update f740c53f, base main@f4e8a891; branch 742 ahead/1 behind, mergeable.
+- #381@25aca8f1 source/test 6adbbf4f: Poll/Mbed PASS; Full FAIL at QA controller parity; 14/14 target/platform jobs PASS. Canonical handovers behind; Hardware owner action.
+- COE #26 recursive tree audit confirms 61/61 runtime manifest rows and 19/19 test blobs match their intake manifest, but classification summary 47/14 is stale versus actual 46/15; map omits voucher test and has two stale hashes; branch pin mismatch; 4/4 in-scope legal artifacts exact; all five candidate workflows cancelled.
+- Cleanup #266 0/7; P0 #177 open; protected rulesets absent; private registry v11/newer corrections not recovered.
+- Master test suite and verify_coordination.py NOT RUN: git ls-remote failed DNS. Remote CI and source-tree inspection are reported separately.
+- PRODUCTION NO-GO; no merge, release, hardware, payment, secret, migration or customer action.
+
+---
+
 ## PHX-MASTER UTC00 — current-head audit (2026-11-29T00:10:24Z)
 
 **Result:** Master coordination-only update; PR #288 remains OPEN/DRAFT/UNMERGED; COE #26 FROZEN; cleanup #266 OPEN/0-of-7; P0 #177 OPEN; PRODUCTION NO-GO.

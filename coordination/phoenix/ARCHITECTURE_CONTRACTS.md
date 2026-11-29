@@ -1,3 +1,16 @@
+## PHX-MASTER UTC02 — controller parity and P0 contract boundary (2026-11-29T02:35Z)
+
+The #381 Full run on docs head 25aca8f1 fails in inherited tests/controllers.sh because the test requires config_revision, while the candidate #381 ESP8266/ESP32 sketch blobs b45eb2d0 / 3edbe38 contain zero occurrences. The active v0.6 sketch blobs 12c4bb82 / 29f1125d each contain the field and use BpPendingSequence. This is a cross-owner contract mismatch; Master does not decide whether a field is authoritative, add a decoy, or rewrite QA tests.
+
+- CORE owns the authenticated versioned register/poll/receipt/disposition producer contract and golden vectors.
+- HARDWARE owns deny-only consumption/intake inhibit and source-extracted lab implementation.
+- QA owns independent semantic/source-linked parity assertions.
+- MASTER owns only the cross-role contract and stack selection.
+- Keep admission DENIED; no unsigned poll field may enable coin/relay/LED or clear pending state.
+- Active v0.6 poll-before-first-sample remains ESP8266 354→357 and ESP32 314→318. #381 adjacency CI is simulated only; no physical acceptance.
+
+---
+
 ## PHX-MASTER UTC00 — P0 poll/contract lineage decision (2026-11-29T00:10:24Z)
 
 The current #340 evidence confirms a useful local deny-before/after-synchronous-poll pattern, but not a safe source transplant: #340 sketches use legacy PendingRecord blobs (ESP8266 c7b31b57 / ESP32 fc883d20), while active v0.6 uses BpPendingSequence blobs (ESP8266 12c4bb82 / ESP32 29f1125d) via v060_pending_sequence.h. #340 is based on #283, not active v0.6. Keep #340 unselected; port only the narrow local intake-inhibit behavior onto #354 after CORE/QA review, preserving the active sequence journal.

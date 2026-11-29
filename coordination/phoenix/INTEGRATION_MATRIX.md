@@ -1,3 +1,19 @@
+## PHX-MASTER UTC02 — current Hardware and COE integration gates (2026-11-29T02:35Z)
+
+### HARDWARE / P0 #177
+- #381@25aca8f1, source/test 6adbbf4f, child of #354@fc842342: Poll #46213439816 PASS; Mbed #46213439873 3/3 PASS; Full #46213439915 FAIL at inherited QA tests/controllers.sh config_revision assertion; 14/14 target/platform jobs PASS; downstream simulation/update/signing/publication skipped. Native Synthetic Journal not triggered.
+- #381 canonical PROJECT_HANDOVER/CURRENT_STATE/dedicated UTC01 handover do not yet include the 462134 docs-head run set. Hardware owns refresh; Master does not edit these files.
+- #354 and #377: Poll/Mbed PASS; Native/Full FAIL. #380: Poll/Mbed PASS; Full FAIL; Native not run. #340: six passes but legacy PendingRecord lineage; do not cherry-pick to active v0.6 BpPendingSequence.
+- Active v0.6 still has synchronous poll before first sample on both boards. The lab is simulated-only; no physical acceptance.
+
+### COE #26 — FROZEN / NO STAGING
+- Source snapshot 6d4c9b and destination PR #26 b382d233 tree compared recursively, both non-truncated. Runtime 61/61 manifest rows match; actual 46 identical/15 derived vs stale 47/14 summary.
+- Tests: 4 original +15 derived match manifest, but migration map omits voucher_txn_journal.sh and has stale run_focus/member_txn_journal hashes. Four in-scope license artifacts exact.
+- Intake branch pin feature/pisowifi-cleanup-stabilization disagrees with live PR branch integration/ecosystem-nonproprietary-candidate-20261111. Five candidate workflows CANCELLED; all release/hardware/full-CI/source-admission flags false.
+- No destination staging, copy, move, overwrite, cherry-pick or write.
+
+---
+
 ## PHX-MASTER UTC00 — integration decision and exact-head gates (2026-11-29T00:10:24Z)
 
 ### HARDWARE stack

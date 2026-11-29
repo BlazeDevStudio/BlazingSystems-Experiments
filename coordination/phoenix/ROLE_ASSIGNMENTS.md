@@ -1,3 +1,27 @@
+## PHX-MASTER UTC02 — exact role heads and CI (2026-11-29T02:35Z)
+
+| Role / PR | Exact head | Exact-head evidence / ownership |
+|---|---|---|
+| PHX-CORE #252 | c82705f2 | Build #42698139210 PASS; CORE owner-only |
+| PHX-RENTAL #289 | 68928774 | Build #43653329229 + native-auth #43653329235 PASS |
+| PHX-RENTAL #328 | 10fc200b | Build #45622918468 FAIL; API21/23, native-auth/recovery and APK identity PASS |
+| PHX-PISONET #255 | d01fd164 | Windows Release #42462978704 PASS |
+| PHX-QA #290 | 5c29d159 | Windows synthetic #43633486963 PASS |
+| PHX-QA #292 | 75a3f66d | No exact-head workflow |
+| PHX-RELEASE #291 | bf339a76 | No exact-head workflow; mergeable=false |
+| PHX-HARDWARE #354 | fc842342 | Poll/Mbed PASS; Native/Full FAIL |
+| PHX-HARDWARE #377 | 95ace123 | Poll/Mbed PASS; Native/Full FAIL |
+| PHX-HARDWARE #380 | 6189b047 | Poll/Mbed PASS; Full FAIL; Native not run by path filter |
+| PHX-HARDWARE #381 | 25aca8f1 | Source/test 6adbbf4f; Poll #46213439816 PASS; Mbed #46213439873 3/3 PASS; Full #46213439915 controller parity FAIL |
+| PHX-HARDWARE #340 | f70f6af7 | Six exact-head workflows PASS; legacy lineage, unselected |
+| COE RELEASE #35 | bc57ba8e | Case-collision PASS; sandbox and Hardware/Shared FAIL |
+| COE CORE #45 | 9d76a134 | Overlay/Shell and case-collision PASS |
+| COE INTERCON #49 | aeb8ff11 | Stage 5.1/case-collision PASS; Hardware/Shared FAIL |
+
+#381 PR description includes the current 25aca8f/462134 run set, but canonical Hardware handovers still need exact-head refresh. CORE remains owner-only; no subsystem source or branch was modified by Master.
+
+---
+
 ## PHX-MASTER UTC00 — exact role heads, CI and owner routing (2026-11-29T00:10:24Z)
 
 | Role / PR | Exact head | Current status |

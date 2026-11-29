@@ -1,3 +1,15 @@
+## PHX-MASTER UTC02 — exact refs and ownership routing (2026-11-29T02:35Z)
+
+- Experiments main 6be5d19b; development branch blazepwifi-v0.5.3-development aad3aade; active v0.6 2fbd2475; Master branch f740c53f; COE main a6513ab4; COE PR #26 b382d233.
+- PR #288 remains OPEN/DRAFT/UNMERGED, base main@f4e8a891, head f740c53f, 742 ahead / 1 behind, mergeable=true. No rebase/merge/force-push.
+- OWNERSHIP_ROUTES.json remains blob e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY; PHX-MASTER target null. No route changed.
+- #381 current docs head 25aca8f1 / source-test 6adbbf4f; exact Poll/Mbed pass and Full parity fail. Hardware canonical handovers lag current docs-head run IDs; Hardware owns refresh.
+- COE #26 remains FROZEN: source pin 6d4c9b, destination b382d233; intake destination branch pin does not match live PR branch. No staging or destination write.
+- Main/development/COE main report protected=false; both repository ruleset lists are empty. Repository administrator action required.
+- Private registry v11/newer corrections NOT_RECOVERED; no Drive connector/action. No historical substitute or private data published.
+
+---
+
 ## PHX-MASTER UTC00 — live refs and routing boundary (2026-11-29T00:10:24Z)
 
 - Experiments main 6be5d19b; development aad3aade; active v0.6 2fbd2475; Master input ae9bd53; COE main a6513ab4; COE #26 b382d233.
