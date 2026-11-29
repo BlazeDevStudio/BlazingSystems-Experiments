@@ -82,11 +82,15 @@ def poll_guard_locations(source: str):
     # response must be explicitly discarded and no remote config may be applied
     # anywhere in this loop. This closes a transient relay-enable window between
     # the pre-poll and post-poll deny calls.
+    poll_statement_starts = {}
     for match in poll_matches:
-        prefix = masked_poll_block[max(0, match.start() - 32):match.start()]
+        prefix_start = max(0, match.start() - 32)
+        prefix = masked_poll_block[prefix_start:match.start()]
         suffix = masked_poll_block[match.end():]
-        if not re.search(r"\(\s*void\s*\)\s*$", prefix):
+        cast_match = re.search(r"\(\s*void\s*\)\s*$", prefix)
+        if not cast_match:
             raise AssertionError("poll response must be explicitly discarded until authenticated contract approval")
+        poll_statement_starts[match.start()] = prefix_start + cast_match.start()
         if not re.match(r"\s*;", suffix):
             raise AssertionError("poll response must not be consumed before post-poll deny")
     if re.search(r"\bapplyRemoteConfig\s*\(", masked_loop):
@@ -113,7 +117,7 @@ def poll_guard_locations(source: str):
         )
         if pre_guard_end > match.start():
             raise AssertionError("pre-poll deny guard overlaps the blocking poll call")
-        if masked_poll_block[pre_guard_end:match.start()].strip():
+        if masked_poll_block[pre_guard_end:poll_statement_starts[match.start()]].strip():
             raise AssertionError(
                 "pre-poll: executable statement found between deny guard and blocking poll"
             )

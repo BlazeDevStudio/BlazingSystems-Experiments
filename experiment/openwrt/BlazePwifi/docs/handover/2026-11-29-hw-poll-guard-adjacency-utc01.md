@@ -30,3 +30,7 @@ The existing poll contract required unconditional deny calls around the blocking
 No `.ino`, CORE contract, QA-owned test, financial source, signer/witness, migration, COE destination, or release file changed. No branch rebase, force-push, merge, flash, device reset, real coin/payment, secret provisioning, production migration, signing, tag or deployment occurred.
 
 **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.**
+
+## PHX-HARDWARE UTC01 — poll adjacency harness correction
+
+The first implementation commit `45697982e3818902de5615e4d682c7387195dcaf` was re-read before treating CI as evidence. Two source-authoring issues were found: the adjacency span began at `post` rather than the required `(void)post` statement, and the newly added mutation regexes were over-escaped. The contract now anchors adjacency at the discarded cast expression, and the cases use single-escape raw Python regexes. The initial exact-head Mbed workflow #46212897883 was in progress during this correction; its result will be reported separately from the corrected-head runs. No production sketch or shared interface changed.

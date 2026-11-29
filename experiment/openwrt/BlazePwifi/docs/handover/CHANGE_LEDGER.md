@@ -3740,3 +3740,8 @@ PR #354 remains OPEN / DRAFT / UNMERGED. PRs #239/#254/#283 remain OPEN / DRAFT 
 - **Safety:** active-v0.6 production branch unchanged; #354 remains deny-only DRAFT; no positive coin/relay admission, finance, signer, witness, migration, COE, flash, reset or deployment change.
 - **Readiness:** CI pending; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 - **Updated UTC:** 2026-11-29T01:43:05Z
+
+
+## PHX-HARDWARE UTC01 — poll adjacency harness correction
+
+The first implementation commit `45697982e3818902de5615e4d682c7387195dcaf` was re-read before treating CI as evidence. Two source-authoring issues were found: the adjacency span began at `post` rather than the required `(void)post` statement, and the newly added mutation regexes were over-escaped. The contract now anchors adjacency at the discarded cast expression, and the cases use single-escape raw Python regexes. The initial exact-head Mbed workflow #46212897883 was in progress during this correction; its result will be reported separately from the corrected-head runs. No production sketch or shared interface changed.
