@@ -5,6 +5,10 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_cpp.py'
+      - '.github/scripts/phx-hw-output-enable-module-contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
       - 'experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py'
@@ -18,6 +22,11 @@ on:
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-deny-macro-override-utc15.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-poll-harness-timeout-bounds-utc16.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-preprocessor-conditional-deny-utc17.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-preload-active-v06-utc17.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-macro-include-guards-utc19.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-extractor-shared-contract-utc19.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-enable-lab-cpp-module-utc20.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-shared-bounded-process-helper-utc21.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,6 +53,10 @@ jobs:
           python3 experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py --base-sha "$BASE_SHA"
       - name: Compile source-extracted poll, startup-deny and actual GPIO writer polarity regression
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
+      - name: Enforce output-enable C++ fixture module boundary
+        run: python3 .github/scripts/phx-hw-output-enable-module-contract.py
+      - name: Verify relay and LED OFF latches are preloaded before output enable
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab.py
       - name: Verify ESP32 PSA SHA-256 source contract and failure injections
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py
 

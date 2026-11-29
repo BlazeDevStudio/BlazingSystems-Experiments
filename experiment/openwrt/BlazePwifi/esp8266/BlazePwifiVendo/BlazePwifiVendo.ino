@@ -5,6 +5,15 @@
 #include <LittleFS.h>
 #include <bearssl/bearssl_hash.h>
 #include <v060_pending_sequence.h>
+#ifdef writeLogical
+#error "GPIO writer macro override: writeLogical must remain a function"
+#endif
+#ifdef digitalWrite
+#error "GPIO writer macro override: digitalWrite must remain a function"
+#endif
+#ifdef pinMode
+#error "GPIO writer macro override: pinMode must remain a function"
+#endif
 
 struct ConfigV1 {
   uint32_t magic;
@@ -230,6 +239,9 @@ void configureRuntimePins(int coinPin,int relayPin,int ledPin){
   if(runLedPin!=ledPin) writeLogical(runLedPin,false,runLedActiveHigh);
   if(runRelayPin!=relayPin) writeLogical(runRelayPin,false,runRelayActiveHigh);
   runCoinPin=coinPin; runRelayPin=relayPin; runLedPin=ledPin;
+  // Preload logical OFF before enabling either output driver.
+  writeLogical(runRelayPin,false,runRelayActiveHigh);
+  writeLogical(runLedPin,false,runLedActiveHigh);
   pinMode(runCoinPin,INPUT_PULLUP); pinMode(runRelayPin,OUTPUT); pinMode(runLedPin,OUTPUT);
   writeLogical(runRelayPin,false,runRelayActiveHigh); writeLogical(runLedPin,false,runLedActiveHigh);
 }
