@@ -5,7 +5,8 @@
 **Issue:** [#177 — synchronous poll can miss coin pulse](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177)  
 **Parent:** [PR #382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) at `89660598ea4d375a4c4b249c87e9e0cae2814c4d`  
 **Child:** [PR #383](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/383) — OPEN / DRAFT / UNMERGED  
-**Branch:** `phoenix/hw-active-v06-output-preload-20261129-utc17`
+**Branch:** `phoenix/hw-active-v06-output-preload-20261129-utc17`  
+**Terminal docs parent:** `f09d0e8dc4e9c3783e615b63dbb08d9c40e908eb`
 
 ## Proven defect and test-first evidence
 
@@ -28,15 +29,13 @@ Source commit: `e3b09b0b0fae56d555d41c6082c4cf4fa1b41408`
 
 Both boards now write logical OFF to the newly selected relay and LED pins before enabling their output drivers. Existing old-pin OFF handling and post-enable OFF confirmation remain. No ISR, coin admission, relay authorization, controller API, pending journal, finance, signer, witness, migration or QA-owned source was changed.
 
-## Exact-source verification at source commit
+## Exact docs-head verification — `f09d0e8`
 
-- Poll [#46291787237](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46291787237), exact-source job `141436798192`: PASS. Active-high and active-low order passed on both boards; missing-preload mutation rejected on both; `4/4 output-enable sequence checks PASS`.
-- Native [#46291787157](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46291787157), job `141436797990`: PASS.
-- Mbed core 3.3.13 job `141436798195`: PASS.
-- Mbed core 4.0.0 job `141436798051`: pending at this checkpoint.
-- Full [#46291787225](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46291787225): CI-0701 PASS; target/platform, Android and validation jobs were still running at this checkpoint.
-
-Test-first RED is retained; the green exact-source run is on a different SHA and is not transferred to the later docs-only head. The final docs-head rerun is required.
+- Poll [#46292046038](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46292046038): exact-source job `141437600830` PASS; append-only self-test 5/5; exact base prefix preserved (1,091,352 bytes; 779 appended); handover sync PASS; active-high and active-low order passed on both boards; missing-preload mutations rejected; `4/4 output-enable sequence checks PASS`.
+- Mbed core 3.3.13 job `141437601061`: PASS.
+- Mbed core 4.0.0 job `141437601129`: PASS.
+- Native [#46292046035](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46292046035), job `141437601413`: PASS.
+- Full [#46292046153](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46292046153): HND-0700 and CI-0701 PASS; validation job `141437723219` fails at QA-owned Controller protocol parity; ESP8266, ESP32, Android and all 11 firmware targets pass (14/14 target/platform). Update bundle, simulations, signing, candidate gate and publication are skipped.
 
 ## Boundaries and remaining blockers
 
@@ -48,4 +47,4 @@ Protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/r
 
 ## Next exact action
 
-Complete exact-docs-head Poll/Mbed/Native/Full CI, then obtain Master and QA review. Do not merge, flash, enable admission or promote a release.
+Master records #383 in the role/matrix pins; CORE publishes the versioned authenticated controller contract; QA reviews semantic parity. Hardware keeps coin and relay admission denied until the P0 and physical acceptance gates are independently closed. Do not merge, flash, enable admission or promote a release.
