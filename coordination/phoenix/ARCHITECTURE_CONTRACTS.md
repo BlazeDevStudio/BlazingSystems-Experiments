@@ -3032,3 +3032,12 @@ HARDWARE #383 is a narrow child of active-v0.6 #382. Firmware commit 33b7e8f14a1
 Exact docs-head Poll #46299786975 and Native #46299786942 PASS. Full #46299787071 passes CI-0701 and 14/14 target/platform jobs but fails the inherited QA-owned Controller protocol parity assertion. The PR body and issue #177 pointers have not yet been refreshed to the current head; HARDWARE owns that handover correction.
 
 This is compile-time and host-lab evidence only. It does not add runtime admission, relay authorization, ISR/pulse capture, controller API, pending journal, finance, signer, witness or migration behavior. Parent #382 remains deny-only. The active-v0.6 P0 remains OPEN: synchronous post("poll") precedes the first coin sample on ESP8266 (354→357) and ESP32 (314→318). No positive coin/relay admission, physical GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak or production approval is implied. CORE owns the authenticated/versioned producer, HARDWARE the firmware consumer, QA independent semantics, and MASTER cross-role coordination only. PRODUCTION NO-GO.
+
+
+## 7.36 Shared lexical-safe extractor reuse is host-lab-only; controller parity remains blocked (UTC20 2026-11-29T20:03:13Z)
+
+HARDWARE #383 source/test `f568179d42baca7bd07b0041754e329cf02f8720` removes the duplicate C++ function scanner from `output_enable_sequence_lab.py` and delegates to `firmware_source_extract.extract_function()`. The nested default-argument and prefixed `u8R` raw-string regression is covered by the exact-source Poll run. This is a host-lab/test-tooling reuse only: no production `.ino`, shared controller API, financial schema, pending-journal behavior, signer, witness or positive coin/relay admission changed.
+
+At current #383 docs head `9e09035fad7aeba24871c4db03842ec768c19272`, Poll #46302802498 and Native #46302802488 pass; Full #46302802624 fails at Controller protocol parity in validate job `141471360845`. `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `a5751ab8` / `97bc0678` contain zero, while active-v0.6 base blobs `12c4bb82` / `29f1125d` contain one each. Do not add a decoy field or weaken QA. CORE owns producer semantics, HARDWARE the consumer, QA independent assertions, MASTER the cross-role contract.
+
+Active-v0.6 P0 #177 remains OPEN: synchronous poll precedes the first coin sample on ESP8266 354→357 and ESP32 314→318. This host-lab cleanup does not address pulse capture, electrical behavior or physical acceptance. PRODUCTION NO-GO.

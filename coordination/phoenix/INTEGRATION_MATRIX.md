@@ -1,3 +1,17 @@
+## PHX-MASTER UTC20 — exact integration/provenance matrix refresh (2026-11-29T20:03:13Z)
+
+- Master branch start `ba2585d5`; PR #288 OPEN/DRAFT/UNMERGED, base snapshot `f4e8a891`, live main `6be5d19b`. The current 306 changed paths are coordination-only; this update adds one new report, so the resulting PR file count is expected to increase by one. No rebase/retarget/merge.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db3243`, 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target null.
+- Active Hardware review path: v0.6 foundation@`2fbd2475` → #382@`89660598` (deny-only) → #383@`9e09035f`. #383 source/test `f568179d`, firmware `33b7e8f1`. Poll #46302802498 and Native #46302802488 PASS; Full #46302802624 fails controller parity at validate job `141471360845` after HND-0700/CI-0701 and 14/14 target/platform PASS. Host-lab extractor reuse is not a runtime API change.
+- #383 candidate sketches `a5751ab8` / `97bc0678` each have zero `config_revision`; active-v0.6 base blobs `12c4bb82` / `29f1125d` each have one. `tests/controllers.sh` blob `53a7af25` requires it. Do not add a decoy or weaken QA.
+- P0 #177 remains OPEN: active-v0.6 poll precedes first coin sample on ESP8266 354→357 and ESP32 314→318. No physical pulse/electrical acceptance.
+- #381 remains separate cleanup child of #354 with Native PAY-0745 and Full controller parity failures; #382 remains deny-only.
+- COE #26 remains FROZEN / NO STAGING at `b382d233`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base main `a6513ab4`. Source tree `9b0ec594` / 2,391 entries and destination tree `8a7d4cf8` / 286 entries are complete/non-truncated. 61/61 runtime source and destination blob+mode identities match intake; actual 46 identical / 15 derived vs stale 47 / 14 summary. Original tests 4/4 source+destination match; derived test destinations 15/15 match. Map omits voucher and has two stale hashes; its destination branch pin is stale. Five candidate workflows CANCELLED.
+- The separate Hardware subtree still requires its own upstream source/test provenance map. The previous four-artifact legal check is historical; no blanket legal clearance or new staging proposal is made.
+- Private registry v11/newer corrections unavailable; Master suite/verifier NOT RUN. No subsystem source or COE destination changed. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC19 — exact integration/provenance matrix refresh (2026-11-29T19:09:21Z)
 
 - Master branch start f820c9214ed725fcea9a7724b35a813168177c47; PR #288 OPEN/DRAFT/UNMERGED, 305 changed paths, all coordination/phoenix/. Live main 6be5d19b vs PR head f820c921 compares 806 ahead / 1 behind. No rebase, retarget or merge.

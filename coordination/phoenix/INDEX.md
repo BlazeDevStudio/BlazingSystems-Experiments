@@ -1,3 +1,15 @@
+## Latest PHX-MASTER checkpoint — UTC20 (2026-11-29T20:03:13Z)
+
+- [UTC20 exact-head role/CI, controller contract and COE #26 provenance report](PHX_MASTER_UTC20_20261129_HW383_SHARED_EXTRACTOR_ROLE_CI_COE26_REVALIDATION.md)
+- Starting Master HEAD `ba2585d5dc909cd5b8e5e020e379daf8bf1b488d`; PR #288 remains OPEN / DRAFT / UNMERGED. All changes remain under `coordination/phoenix/`; ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null.
+- HARDWARE #383 docs/source-test `9e09035f` / `f568179d`, firmware `33b7e8f1`. Poll/Native PASS; Full fails controller parity after 14/14 target/platform jobs pass. #382 deny-only; #381 separate.
+- COE #26 remains FROZEN / NO STAGING. Exact trees 2,391 / 286, runtime 61/61, original tests 4/4, derived destination tests 15/15. Summary/map and separate Hardware provenance defects remain.
+- Private Drive v11/newer corrections unavailable; Master local suite NOT RUN; PRODUCTION NO-GO.
+
+---
+
+---
+
 ## Latest PHX-MASTER checkpoint — UTC19 (2026-11-29T19:09:21Z)
 
 - [UTC19 exact-head #383, role CI and COE #26 migration-provenance revalidation](PHX_MASTER_UTC19_20261129_HW383_MACRO_GUARD_ROLE_CI_COE26_REVALIDATION.md)

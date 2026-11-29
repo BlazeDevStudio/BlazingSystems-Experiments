@@ -1,3 +1,15 @@
+## PHX-MASTER UTC20 routing addendum (2026-11-29T20:03:13Z)
+
+PHX-MASTER continues to own only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains `null`. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.
+
+HARDWARE #383 remains on the existing PHX-HARDWARE route as a child of #382@`89660598`. Current docs head `9e09035f`, source/test `f568179d`, firmware `33b7e8f1`. Poll/Native pass; Full fails controller parity. HARDWARE owns firmware and host-lab implementation; CORE owns authenticated producer semantics; QA owns independent assertions. MASTER did not edit those source paths.
+
+COE #26 remains FROZEN / NO STAGING. Current source/destination trees and 61-row intake identities were rechecked, but no target, copy permission or staging approval is granted. The map/summary/branch-pin defects and separate Hardware provenance map remain with the COE/Hardware owners.
+
+The canonical private Drive registry v11 and newer corrections remain NOT ACCESSIBLE through the current tool surface. No older snapshot was substituted and no private registry data was published. CORE remains owner-reserved; no parallel CORE work or automation change occurred.
+
+---
+
 ## PHX-MASTER UTC19 routing addendum (2026-11-29T19:09:21Z)
 
 PHX-MASTER continues to own only coordination/phoenix/, architecture/interface contracts, cross-repository provenance and integration matrices. OWNERSHIP_ROUTES.json remains 11 routes, DRAFT_REVIEW_ONLY; PHX-MASTER target remains null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.
