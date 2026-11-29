@@ -1,3 +1,20 @@
+## PHX-MASTER UTC17 — integration and migration evidence refresh (2026-11-29T17:36:10Z)
+
+- **Master:** `phoenix/master-coordination@36eee0f46381ccab65222bac3380d95013e5a0ef`; PR #288 OPEN/DRAFT/UNMERGED, base `f4e8a891`, live main `6be5d19b`, compare 804 ahead / 1 behind. Existing 303 paths are coordination-only. No rebase or merge.
+- **Routes:** `OWNERSHIP_ROUTES.json` remains 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target null. No ownership or target changed.
+- **HARDWARE #382:** docs `89660598`, source/test `405c7a14`, firmware source `3e198480`, base active v0.6 `2fbd2475`. Poll #46289526874 PASS; Native #46289526844 PASS; Full #46289526928 FAIL at `tests/controllers.sh`. The current test blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266 `ce03d3d5572f5b8526f01137996c0e79b0d43924` and ESP32 `a25c0d86795ea791f07a64af0cfee154abdd85b8` each contain zero. Each candidate retains one `clearPending(true)` and one `clearPending(false)`. Keep deny-only; no dummy field or weakened assertion.
+- **HARDWARE #381:** docs `8ad96e67`, source/test `9d0f8a91`; Poll/Mbed PASS, Native PAY-0745 FAIL, Full controller parity FAIL. Separate #354 child lineage.
+- **P0 #177:** OPEN. Active v0.6 source still polls before first coin sample: ESP8266 354→357; ESP32 314→318. #382 does not change the active base.
+- **COE #26:** OPEN/DRAFT/FROZEN at `b382d233`, base COE main `a6513ab4`; all five candidate workflows CANCELLED. No staging or destination write.
+- **PisoWiFi intake:** exact source pin `6d4c9b487af4d768c4d7627654d119417fcc6e00`; rootfs subtree `f4a923aa`, tests subtree `7e3b16f2`. All 61/61 runtime source/destination blob+mode identities match the manifest. Actual classification is 46 byte-identical / 15 derived, not the manifest's stale 47/14 summary. Four original test identities match (2 unchanged, 2 derived); 15/15 derived-test blobs match the manifest. `MIGRATION_MAP.md` has only 14 derived-test rows: `voucher_txn_journal.sh` is omitted despite being present. Its `run_focus.sh` and `member_txn_journal.sh` hashes are stale. `Pisowifi/LICENSE` matches source; the four scoped rootfs legal artifacts (root LICENSE, QR LICENSE, TailAdmin LICENSE and NOTICE) are exact.
+- **Destination pin:** intake and migration map still name `feature/pisowifi-cleanup-stabilization`, but PR #26 is actually `integration/ecosystem-nonproprietary-candidate-20261111`.
+- **Hardware migration lineage:** COE PR #27 head `009f70cc` and #26 head `b382d233` both target COE main `a6513ab4`; comparison is diverged (83 ahead / 3 behind), not a PR ancestry chain. #26 nevertheless contains exact #27 blobs for ESP32 sketch `3cc7ec54`, ESP8266 sketch `c8be98f7`, and Hardware test `f921c56c`. PR #27 exact-head Case-collision #43079646393 and Hardware/Shared #43079646264 PASS; #26's five candidate workflows remain CANCELLED. The #26 Hardware sketches do not match the PisoWiFi intake source commit, current Experiments main, or #382 firmware source `3e198480`; an exact upstream source commit/provenance record for the PR #27 firmware remains unverified.
+- **No transfer:** do not stage, copy, cherry-pick, or move anything until COE owner repairs the manifest summary, missing test row, stale hashes, destination branch pin and Hardware source provenance, then requests fresh destination CI.
+- **Registry:** canonical private Drive v11 and newer corrections NOT ACCESSIBLE; no Drive connector surfaced and no older derivative was substituted.
+
+
+---
+
 ## PHX-MASTER UTC16 in-hour integration correction — 2026-11-29T16:35:54Z
 
 | Boundary | Exact refs | Verified result | Gate |

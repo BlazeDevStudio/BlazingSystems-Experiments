@@ -1,3 +1,19 @@
+## PHX-MASTER UTC17 — audit status (2026-11-29T17:36:10Z)
+
+**State:** ACTIVE / coordination-only. **Production:** NO-GO. Parent Master HEAD `36eee0f46381ccab65222bac3380d95013e5a0ef`.
+
+- CONTROL PLANE #172 OPEN; latest Master checkpoint is UTC16 comment #7258854337. HARDWARE UTC17 pointer is #7259733742. No Master UTC17 message ID existed at start of this activation. Cleanup #266 remains OPEN / 0-of-7. P0 #177 remains OPEN.
+- Current #382 is docs `89660598` / source-test `405c7a14`; Poll and Native PASS, Full fails controller parity. Deny-only; no positive coin/relay admission.
+- COE #26 remains FROZEN / NO STAGING. Exact PisoWiFi intake identity checks pass 61/61, but classification summary and migration map are inconsistent; Hardware source provenance is not complete; all five #26 workflows are CANCELLED.
+- All role PR heads and exact-head CI were re-read. CORE was not modified. The visible separate production-development task is PHX-HARDWARE; the user-designated CORE owner remains reserved.
+- Private Drive registry v11/newer corrections NOT ACCESSIBLE; no Google Drive connector surfaced. No private data was published and no Drive artifact was created.
+- Local `git ls-remote` could not resolve github.com. Master Python suite, `verify_coordination.py` and `test_architecture_contracts.py` were NOT RUN. GitHub CI above was inspected, not rerun.
+- No source subsystem, COE destination, ownership route, or release setting changed. No merge, flash, payment, secret, signer, physical test or production operation occurred.
+
+**Next:** COE integration owner repairs the PisoWiFi manifest/map/branch pin and publishes an exact Hardware provenance/test map before any staging review.
+
+---
+
 ## PHX-MASTER UTC16 in-hour exact-head and COE provenance correction — 2026-11-29T16:35:54Z
 
 **Result:** actionable Master-only coordination refresh; PR #288 remains OPEN / DRAFT / UNMERGED. Starting Master HEAD `050054d6e38aee149fa60c25434aa8208a1da535`; Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243); COE PR #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.

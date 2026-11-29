@@ -1,3 +1,13 @@
+## Latest PHX-MASTER checkpoint — UTC17 (2026-11-29)
+
+- [UTC17 exact-head role/CI, HARDWARE #382 and COE #26/#27 lineage audit](PHX_MASTER_UTC17_20261129_HW382_89660598_COE26_PR27_LINEAGE_AUDIT.md)
+- Master parent: `36eee0f46381ccab65222bac3380d95013e5a0ef`; PR #288 remains OPEN / DRAFT / UNMERGED.
+- HARDWARE #382: docs `89660598`, source/test `405c7a14`; Poll/Native PASS, Full controller parity FAIL; deny-only.
+- COE #26: FROZEN / NO STAGING; 61/61 PisoWiFi runtime identities, actual 46/15 vs stale 47/14 summary, 15/15 derived tests, migration-map defects, and separate Hardware provenance gap.
+- Production remains NO-GO. Canonical private Drive registry unavailable; Master local suite not run.
+
+---
+
 ## PHX-MASTER UTC16 — in-hour exact-head correction (2026-11-29T16:35:54Z)
 
 - Starting Master HEAD `050054d6e38aee149fa60c25434aa8208a1da535`; PR #288 remains OPEN / DRAFT / UNMERGED, with 303 changed paths all under `coordination/phoenix/`. Historical PR base `f4e8a891` differs from live main `6be5d19b`; no rebase or retarget.
