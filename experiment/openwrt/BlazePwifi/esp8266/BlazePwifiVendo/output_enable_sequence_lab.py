@@ -59,7 +59,20 @@ def assert_gpio_writer_macro_compile_guards(source: str) -> dict:
     the real board compilation before any firmware function is compiled.
     """
     masked = mask_non_code(source)
-    logical = re.sub(r"\\\r?\n", "", masked)
+    logical_chars = []
+    original_offsets = []
+    index = 0
+    while index < len(masked):
+        if masked.startswith("\\\r\n", index):
+            index += 3
+            continue
+        if masked.startswith("\\\n", index):
+            index += 2
+            continue
+        logical_chars.append(masked[index])
+        original_offsets.append(index)
+        index += 1
+    logical = "".join(logical_chars)
     includes = list(re.finditer(r"(?m)^[ \t]*#[ \t]*include\b[^\r\n]*", logical))
     if not includes:
         raise RuntimeError("GPIO writer macro guard contract requires an include block")
@@ -83,10 +96,11 @@ def assert_gpio_writer_macro_compile_guards(source: str) -> dict:
             raise RuntimeError(f"GPIO writer compile guard must follow all includes: {name}")
         if match.end() >= first_declaration.start():
             raise RuntimeError(f"GPIO writer compile guard must precede declarations: {name}")
-        # Match offsets belong to the continuation-normalized view. The guard
-        # block itself contains no continuations, so keep the exact matched text
-        # instead of slicing the unnormalized source with shifted offsets.
-        original = match.group(0)
+        # Match offsets belong to the normalized view; map them back before
+        # reading the original source so masked diagnostic strings are preserved.
+        original_start = original_offsets[match.start()]
+        original_end = original_offsets[match.end() - 1] + 1
+        original = source[original_start:original_end]
         if "GPIO writer macro override:" not in original:
             raise RuntimeError(f"GPIO writer compile guard has no diagnostic: {name}")
         guards[name] = original
