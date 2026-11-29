@@ -130,19 +130,19 @@ run_with_timeout_fn = next(
 )
 if run_with_timeout_fn is None:
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: run_with_timeout is missing")
-popen_defaults = [
-    default
-    for arg, default in zip(
-        run_with_timeout_fn.args.args,
-        run_with_timeout_fn.args.defaults[-len(run_with_timeout_fn.args.args):],
-    )
-    if arg.arg == "popen_factory"
-]
-if len(popen_defaults) != 1 or not (
-    isinstance(popen_defaults[0], ast.Attribute)
-    and popen_defaults[0].attr == "Popen"
-    and isinstance(popen_defaults[0].value, ast.Name)
-    and popen_defaults[0].value.id == "subprocess"
+defaults_by_argument = dict(zip(
+    run_with_timeout_fn.args.args[-len(run_with_timeout_fn.args.defaults):],
+    run_with_timeout_fn.args.defaults,
+))
+popen_default = defaults_by_argument.get(next(
+    (arg for arg in run_with_timeout_fn.args.args if arg.arg == "popen_factory"),
+    None,
+))
+if not (
+    isinstance(popen_default, ast.Attribute)
+    and popen_default.attr == "Popen"
+    and isinstance(popen_default.value, ast.Name)
+    and popen_default.value.id == "subprocess"
 ):
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: popen_factory must default to subprocess.Popen")
 if not any(
