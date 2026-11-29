@@ -1,13 +1,15 @@
 <!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:START -->
-> **PHX-HARDWARE UTC20 — output-enable C++ harness split source committed; focused Poll/Mbed CI VERIFIED.**
+> **PHX-HARDWARE UTC20 — output-enable C++ fixture modularization VALIDATED by focused CI; Full integration remains BLOCKED.**
 >
-> Task: PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z · PR #383 remains OPEN / DRAFT / UNMERGED · branch phoenix/hw-active-v06-output-preload-20261129-utc17 · source commit 8e42c4612b8a0743e5729dd2780dfff64cc4c01c · parent #382@89660598ea4d375a4c4b249c87e9e0cae2814c4d.
-> Change: the exact 2,480-byte CPP raw-literal block moved from output_enable_sequence_lab.py to adjacent output_enable_sequence_lab_cpp.py; the runner now imports CPP. A structural guard prevents inline re-embedding and checks all four substitution markers. Parent source comparison confirms the fixture block is byte-for-byte preserved.
-> Test-first RED: Poll #46309039440 / exact-source job 141490971129 rejected the old inline layout as expected. GREEN: Poll #46309423220 overall SUCCESS; exact-source 141492203885 PASS; Mbed TLS 3.3.13 job 141492203568 PASS; 4.0.0 job 141492203844 PASS. Logs show OUTPUT_FIXTURE_MODULE_CONTRACT_PASS, both-board OUTPUT_SEQUENCE_PASS, 4/4 ordering checks, PSA failure-injection pass and append-only ledger guard pass.
-> Full source-only run #46309418078 / validate job 141492238979 failed the mandatory handover freshness gate because the source commit preceded this documentation checkpoint; this is the required source-before-docs sequence. A synchronized Full run must be evaluated after this checkpoint. The inherited controller protocol parity blocker is not changed by this test-fixture refactor.
-> Scope remains host-test organization only. No production .ino/GPIO, coin/relay admission, controller/API, pending journal, finance, signer/witness, migration, QA source or COE destination changed. P0 #177 remains OPEN; physical acceptance NOT TESTED; PRODUCTION NO-GO.
-> **Next exact action:** run and inspect the synchronized Full workflow at the final docs head; retain default-deny and do not add decoy controller fields.
+> Task: PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z · PR #383 OPEN / DRAFT / UNMERGED · branch phoenix/hw-active-v06-output-preload-20261129-utc17 · source commit 8e42c4612b8a0743e5729dd2780dfff64cc4c01c · parent #382@89660598ea4d375a4c4b249c87e9e0cae2814c4d.
+> Change: the exact 2,480-byte C++ raw-literal block moved into adjacent output_enable_sequence_lab_cpp.py; the runner imports CPP. Parent-source comparison confirms byte-for-byte preservation. A structural contract checks the adjacent import, single literal and four substitution markers.
+> RED: Poll #46309039440 job 141490971129 correctly rejected the old inline fixture. GREEN: final docs-head Poll #46309781061 SUCCESS (exact-source 141493316052, Mbed 3.3.13 141493315785, Mbed 4.0.0 141493316084 all PASS); Native #46309781007 job 141493315570 PASS. Logs show OUTPUT_FIXTURE_MODULE_CONTRACT_PASS, both-board OUTPUT_SEQUENCE_PASS, 4/4 ordering checks, PSA failure injection and append-only ledger guard PASS.
+> Full #46309781093: HND-0700 and CI-0701 PASS; validate job 141493425963 FAIL at inherited controller protocol parity. All 14/14 target/platform jobs PASS; update bundle, simulations, signing and publication SKIPPED. The earlier source-only HND failure was superseded by this synchronized docs-head run.
+> The parity mismatch is not owned by this task: candidate sketches have no config_revision while main has one and tests/controllers.sh requires it. CORE owns the producer contract; QA owns semantic parity. Do not add a decoy or weaken default-deny.
+> Scope remains host-test organization only. No new production sketch/GPIO, coin/relay admission, controller/API, pending journal, finance, signer/witness, migration, QA source or COE destination changes. P0 #177 remains OPEN; physical acceptance NOT TESTED; production NO-GO.
+> **Next exact action:** Master refreshes exact #383 pins; CORE publishes the approved versioned controller response/receipt contract; QA reconciles parity; Hardware keeps admission denied until the shared contract is approved.
 <!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:END -->
+
 
 
 

@@ -3555,3 +3555,18 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Full source-only run #46309418078 validate job 141492238979 failed the mandatory handover freshness gate because the source commit was newer than the last checkpoint 0084bef83e84587d89fd31a5b28d9365da8595ad. This is an expected sequencing failure; the synchronized Full run is pending after this docs checkpoint.
 - Safety: no production sketch/GPIO, coin/relay admission, controller/API, pending journal, finance, signer, witness, migration, QA source or COE destination changed. No physical device, relay, pulse, power-cut or soak acceptance. P0 #177 remains OPEN. PRODUCTION NO-GO.
 - NEXT EXACT ACTION: inspect synchronized Full CI at the docs head; do not change controller response semantics or weaken QA parity.
+
+## PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-FULL-VALIDATED-20261129T20Z — 2026-11-30 05:07 Asia/Manila
+
+- ID/scope: PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z; P2; Hardware-owned output-enable host-lab fixture modularization.
+- Status: validated (focused CI and exact docs-head Full gate classification); production integration remains blocked.
+- Repository/branch: BlazeDevStudio/BlazingSystems-Experiments; phoenix/hw-active-v06-output-preload-20261129-utc17; PR #383 OPEN / DRAFT / UNMERGED; base #382@89660598ea4d375a4c4b249c87e9e0cae2814c4d.
+- Test-first RED: commit 7020141f18620339dde062f004c2fb8a55820f7d; Poll #46309039440 job 141490971129 expected FAIL while CPP remained inline.
+- Source commit: 8e42c4612b8a0743e5729dd2780dfff64cc4c01c. Exact 2,480-byte CPP raw-literal block moved to adjacent output_enable_sequence_lab_cpp.py; runner imports CPP; parent comparison verifies exact block preservation. Structural contract checks one adjacent import, one non-empty literal and four markers.
+- Exact docs-head Poll: #46309781061 SUCCESS at source SHA 8e42c461. Exact-source job 141493316052 PASS; Mbed TLS 3.3.13 job 141493315785 PASS; Mbed TLS 4.0.0 job 141493316084 PASS. Logs: OUTPUT_FIXTURE_MODULE_CONTRACT_PASS; both-board OUTPUT_SEQUENCE_PASS; 4/4 ordering checks; PSA SHA-256 failure injection PASS; append-only ledger guard PASS (base 1,091,352 bytes; candidate 1,105,962 bytes; exact prefix preserved).
+- Exact docs-head Native: #46309781007 SUCCESS; synthetic-native job 141493315570 PASS (synthetic only).
+- Exact docs-head Full: #46309781093 overall FAILURE; HND-0700 and CI-0701 PASS; validate job 141493425963 FAIL at inherited controller protocol parity. All 14/14 target/platform jobs PASS. Update bundle, simulations, signing, publication and candidate gates SKIPPED.
+- The earlier source-only Full run #46309423283 failed HND freshness because the source commit preceded this docs synchronization; the final synchronized run above supersedes that temporary sequencing failure.
+- Integration blocker: candidate controller sketches have zero config_revision while main has one; tests/controllers.sh requires it. CORE owns the producer contract and QA owns semantic parity. No decoy field, positive signature, weakened assertion or controller API change was made.
+- Safety: no production .ino/GPIO, coin/relay admission, pending journal, finance, signer, witness, migration, QA source or COE destination changed. P0 #177 remains OPEN; physical pulse/GPIO/electrical, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff NOT ACCEPTED. PRODUCTION NO-GO.
+- NEXT EXACT ACTION: Master refreshes #383 pins; CORE publishes the approved versioned controller response/receipt contract and golden vectors; QA reconciles parity; Hardware retains deny-only behavior until that contract is approved.
