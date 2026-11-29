@@ -1,3 +1,13 @@
+## PHX-HARDWARE UTC12 — startup guard first RED (CORRECTION IN_PROGRESS)
+
+- Source/test commit: `c65475f2ea093aea495a8bf13bd2ddafdb986892`; PR #381 remains OPEN / DRAFT / UNMERGED.
+- Exact Poll run [#46260971346](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46260971346), job `141340332560`: module-boundary contract PASS; timeout failure-injection tests 3/3 PASS; startup deny-order and missing-deny mutation passed on ESP8266. The conditional-deny mutation was rejected by the adjacency check before the intended unconditional-statement check, so the case reported an unexpected diagnostic and stopped the board suite. This is a test-order/diagnostic defect, not evidence that the unsafe mutation passed.
+- Correction: evaluate the unconditional deny guard and required call ordering before the adjacency diagnostic, preserving fail-closed rejection and making each mutation fail for its intended reason. ESP32 and remaining suite steps were not reached in this failed run.
+- No production firmware, API, journal, finance, QA-owned source, device or COE destination changed. Rollback remains a revert of the isolated source/test commit only.
+- Updated UTC: 2026-11-29T12:12:33.378Z.
+
+---
+
 ## PHX-HARDWARE UTC12 — startup deny guard regression (IN_PROGRESS)
 
 - **Work item:** GitHub issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177), P0 synchronous-poll coin-ingress risk; no separate Master task ID assigned.
