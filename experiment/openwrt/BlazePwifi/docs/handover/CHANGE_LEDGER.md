@@ -3750,3 +3750,16 @@ The first implementation commit `45697982e3818902de5615e4d682c7387195dcaf` was r
 ## PHX-HARDWARE UTC01 — preserve specific control-transfer diagnostics
 
 Exact-head Poll run [#46213031556](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46213031556), job `141190767158`, failed in the new source-extracted poll lab after module-boundary and earlier GPIO/poll simulations passed. The injected early-return case was correctly rejected, but the new adjacency assertion ran before the existing control-transfer assertion, so the test's expected diagnostic did not match. This is a test-order/oracle issue, not a firmware failure. The contract now checks control-transfer bypasses first, then checks executable-statement adjacency; this preserves the existing precise early-return diagnostic while still rejecting state-reenable/applyOutputs injections. The corrected exact-head Poll run is required before this task is considered CI VERIFIED.
+
+
+## Terminal exact-source evidence — 2026-11-29 UTC01
+
+Source/test SHA `6adbbf4fca7a700e5838428bcbf53389fab6377c`:
+
+- Poll [#46213124425](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46213124425), job `141191060751`: PASS; 8/8 board/polarity scenarios, 14/14 injected regressions rejected, including both positive-state/applyOutputs gap mutations. SIMULATED_ONLY=1; physical markers 0.
+- Mbed [#46213124432](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46213124432): 3/3 PASS. Source-contract `141191085095`; core 3.3.13 `141191085083` binary `ce7c2a3f05341797375505eab7b9ee5016a9a7aaa1900a80fbf27a656a8f0cac`; core 4.0.0 `141191084959` binary `157fbccdf808f90bbe3501d1a778675eba189c964cb330c66dbb6591bda255ca`; clean A/B builds byte-identical within each core.
+- Full [#46213120164](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46213120164): terminal FAIL at QA-owned `tests/controllers.sh:21` requiring `config_revision`; 14/14 target/platform jobs PASS; downstream update/simulation/signing/publication skipped. Candidate sketches have zero occurrences; main sketches one each. No decoy field.
+- Native Synthetic Journal NOT RUN by path filter. A duplicate Full run #46213124451 on the same SHA remained in progress at last read; not counted as terminal evidence.
+- Earlier Poll attempts #46212897909 and #46213031556 failed on intermediate test-authoring defects and were corrected in final source/test SHA `6adbbf4`.
+
+No production sketches, CORE contract, QA tests, financial/COE/signer/witness/migration/release source changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
