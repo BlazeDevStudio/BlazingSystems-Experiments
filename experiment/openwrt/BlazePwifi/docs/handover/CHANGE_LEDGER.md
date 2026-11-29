@@ -3799,3 +3799,14 @@ No production sketches, CORE contract, QA tests, financial/COE/signer/witness/mi
 - Mbed #46219237417 was pending with no jobs allocated at last read; no pass claimed. Full #46219237413 validation job `141210171317` failed handover freshness before this sync; target matrix still running. Re-run after the handover commit.
 - Initial Poll test-authoring failure #46219101738/job `141209656017` is retained: new symbol check masked the expected legacy raw-write diagnostic. Final source/test ordering correction is covered by passing #46219237410.
 - No production sketch/runtime behavior, shared API, QA-owned tests, finance, journal, signer, witness or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+
+## 2026-11-29 UTC03 follow-up — terminal source-head Mbed and post-sync Full evidence
+
+- Evidence docs head: `3d6f2a2e4273d342d0511dd372336f221706f2a7`; source/test head remains `fa5a6cd2e2f90f8869f78cbfe94b54346d05d1ab`.
+- Poll docs-head [#46219525101](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219525101), job `141210924902`: PASS, 62/62 mutations rejected.
+- Mbed source-head [#46219237417](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219237417): 3/3 PASS (source contract, ESP32 core 3.3.13, ESP32 core 4.0.0); jobs `141210864492`, `141210864300`, `141210864486`.
+- Native docs-head [#46219525075](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219525075), job `141210925125`: FAIL at QA-owned `tests/v060_vendo_sequence_contract.py:20` for required `clearPending(true/false)` callsites absent from deny-only source.
+- Full docs-head [#46219525122](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46219525122): CI-0701 and handover freshness PASS; validate job `141210965027` FAIL at Controller protocol parity. Candidate sketches each contain zero `config_revision`; main sketches each contain one. 13/14 target jobs PASS and Android was still in progress at last read; downstream simulations/update/signing/publication skipped.
+- Docs-head Mbed #46219525117 remained queued with no jobs; source-head Mbed is terminal 3/3 PASS. The prior Full source-head #46219237413 handover-freshness failure is superseded by post-sync Full #46219525122.
+- No production sketch/runtime change, shared API, finance, journal, signer, witness or COE destination write. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
