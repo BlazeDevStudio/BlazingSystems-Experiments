@@ -1,3 +1,23 @@
+## PHX-MASTER UTC03 — current Hardware and COE integration gates (2026-11-29T03:35Z)
+
+### HARDWARE / P0 #177
+
+- #381@642ddc21, source/test fa5a6cd2, child of #354@fc842342: Poll #46220342148 PASS; Mbed #46220342189 3/3 PASS; Native #46220342129 FAIL at QA-owned PAY-0745; Full #46220342168 FAIL at Controller protocol parity; 14/14 target/platform jobs PASS; downstream simulations/update/signing/publication skipped.
+- The Native assertion requires `clearPending(true/false)` callsites; candidate sketches only define the function. The Full parity assertion checks `config_revision`; candidate sketches omit it while active v0.6 contains it. QA/CORE/HARDWARE must settle semantics; Master does not implement either source change.
+- #381 PROJECT_HANDOVER, CURRENT_STATE and dedicated handover still cite bfe474 / 462198 runs, not 642ddc / 462203. PR body labels completed Mbed/Full runs as in progress. Hardware owner refresh required.
+- Active v0.6 still polls before first coin sample (ESP8266 354→357; ESP32 314→318). No physical acceptance.
+- #380 remains separate combined DRAFT; no stack substitution.
+
+### COE #26 — FROZEN / NO STAGING
+
+- Live candidate #26@b382d233 is on `integration/ecosystem-nonproprietary-candidate-20261111`; intake pins `feature/pisowifi-cleanup-stabilization`.
+- Intake source is Experiments@6d4c9b, not current main@6be5d19b. Runtime manifest has 61 rows; 46 equal / 15 different by row blob IDs, contradicting summary 47/14.
+- All 19 candidate test blobs were revalidated against intake; map has 18 rows, omits voucher_txn_journal.sh and retains stale run_focus/member_txn_journal hashes.
+- Four source/destination legal blobs are exact. Five exact-head candidate workflows are CANCELLED. Intake release/hardware/full-CI/source-admission flags are false.
+- PR narrative/MIGRATION_PLAN five-module and 95% readiness claims are unsupported by the PisoWiFi-only intake. No staging, copy, move, overwrite, cherry-pick or destination write.
+
+---
+
 ## PHX-MASTER UTC02 — current Hardware and COE integration gates (2026-11-29T02:35Z)
 
 ### HARDWARE / P0 #177
