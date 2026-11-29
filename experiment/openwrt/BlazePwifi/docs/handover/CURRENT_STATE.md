@@ -1,3 +1,14 @@
+<!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:START -->
+> **PHX-HARDWARE UTC20 — IN PROGRESS; cleanup-only module extraction in existing DRAFT #383.**
+>
+> Task: `PHX-HW-383-OUTPUT-CPP-FIXTURE-MODULE-20261129T20Z` · branch `phoenix/hw-active-v06-output-preload-20261129-utc17` · base `9e09035fad7aeba24871c4db03842ec768c19272`.
+> Intent: move the inline C++ output-sequence harness into an adjacent fixture module; preserve every fixture byte and substitution marker; add a structural boundary regression and Poll workflow coverage.
+> Hazards: host-test tooling only. No production sketch/GPIO, coin or relay admission, controller/API, pending journal, finance, signer/witness, migration, QA source or COE destination changes. Parent #382 stays deny-only.
+> Success: test-first RED on the inline fixture, then exact-preserving extraction and final-head Poll/Mbed PASS. Full controller parity remains a separate gate.
+> Failure/rollback: leave #383 DRAFT; revert only this branch's new commits, without force-push. No physical hardware or customer state is involved.
+> **Next exact action:** add the module-boundary contract test and Poll workflow step, then verify its expected RED result.
+<!-- PHX-HARDWARE UTC20 OUTPUT FIXTURE MODULE:END -->
+
 <!-- PHX-HARDWARE UTC19 SHARED CXX EXTRACTOR:START -->
 > **PHX-HARDWARE UTC19 — output-enable lab now reuses the shared lexical-safe C++ extractor; duplicate parser removed. Poll/Mbed 3/3 and Native CI VERIFIED; synchronized Full #46302359722 HND/CI PASS, controller parity FAIL, 14/14 target/platform PASS.**
 >
