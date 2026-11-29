@@ -5,12 +5,14 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-pending-dispatch-deny-utc13.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-esp32-psa-sha256-compat-utc14.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,3 +28,30 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
       - name: Compile source-extracted poll, startup-deny and relay-polarity regression
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
+      - name: Verify ESP32 PSA SHA-256 source contract and failure injections
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py
+
+  esp32-psa-compat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        core_version: ['3.3.13', '4.0.0']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact checkout
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP32 core ${{ matrix.core_version }}
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install "esp32:esp32@${{ matrix.core_version }}"
+      - name: Compile staged BlazePwifi ESP32 Vendo with core ${{ matrix.core_version }}
+        run: |
+          python3 experiment/openwrt/BlazePwifi/tools/package-vendo-source.py esp32 experiment/openwrt/BlazePwifi/dist/esp32
+          (cd experiment/openwrt/BlazePwifi/dist/esp32 && sha256sum -c SHA256SUMS)

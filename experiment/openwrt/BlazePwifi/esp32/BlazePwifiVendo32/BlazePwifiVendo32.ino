@@ -3,7 +3,7 @@
 #include <HTTPClient.h>
 #include <Preferences.h>
 #include <LittleFS.h>
-#include <mbedtls/sha256.h>
+#include <psa/crypto.h>
 #include <esp_system.h>
 #include <v060_pending_sequence.h>
 
@@ -38,13 +38,13 @@ String activeTarget, pendingTarget, pendingNonce, setupApName;
 
 String hexDigest(const String &s){
   unsigned char out[32]; char buf[65];
-  mbedtls_sha256_context c;
-  mbedtls_sha256_init(&c);
-  mbedtls_sha256_starts(&c,0);
-  mbedtls_sha256_update(&c,(const unsigned char*)s.c_str(),s.length());
-  mbedtls_sha256_finish(&c,out);
-  mbedtls_sha256_free(&c);
-  for(int i=0;i<32;i++) sprintf(buf+i*2,"%02x",out[i]);
+  size_t digestLength=0;
+  if(psa_crypto_init()!=PSA_SUCCESS) return "";
+  if(psa_hash_compute(PSA_ALG_SHA_256,
+       reinterpret_cast<const uint8_t *>(s.c_str()),s.length(),
+       out,sizeof(out),&digestLength)!=PSA_SUCCESS ||
+     digestLength!=sizeof(out)) return "";
+  for(size_t i=0;i<sizeof(out);i++) sprintf(buf+i*2,"%02x",out[i]);
   buf[64]=0; return String(buf);
 }
 
@@ -207,16 +207,20 @@ void applyRemoteConfig(const String &response){
 String signedBody(const String &action,const String &pulses,const String &target,const String &forcedNonce=""){
   String n=forcedNonce.length()?forcedNonce:freshNonce();
   String base=cfg.key+"|"+action+"|"+cfg.id+"|"+n+"|"+pulses+"|"+target+"|"+cfg.key;
-  return "action="+action+"&id="+esc(cfg.id)+"&nonce="+n+"&pulses="+pulses+"&target="+esc(target)+"&sig="+hexDigest(base);
+  const String digest=hexDigest(base);
+  if(digest.isEmpty()) return "";
+  return "action="+action+"&id="+esc(cfg.id)+"&nonce="+n+"&pulses="+pulses+"&target="+esc(target)+"&sig="+digest;
 }
 
 String post(const String &action,const String &pulses="0",const String &target="",const String &forcedNonce=""){
   if(WiFi.status()!=WL_CONNECTED) return "";
+  const String body=signedBody(action,pulses,target,forcedNonce);
+  if(body.isEmpty()) return "";
   WiFiClient client; HTTPClient h;
   String url="http://"+cfg.server+":4455/cgi-bin/vendo";
   if(!h.begin(client,url)) return "";
   h.setTimeout(3500); h.addHeader("Content-Type","application/x-www-form-urlencoded");
-  int code=h.POST(signedBody(action,pulses,target,forcedNonce));
+  int code=h.POST(body);
   String r=code>0?h.getString():""; h.end(); return r;
 }
 
