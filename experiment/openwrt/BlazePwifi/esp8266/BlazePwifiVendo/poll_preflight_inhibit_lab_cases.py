@@ -235,6 +235,30 @@ def verify_board(name: str, path: Path):
     else:
         raise AssertionError(f"{name}: unguarded second-poll mutation was not rejected")
 
+    # Failure injection: poll response bytes must never be captured or consumed
+    # before CORE publishes the authenticated controller-response contract.
+    expect_poll_guard_mutation_rejected(
+        name, loop,
+        r'\(void\)post\("poll"\);',
+        'String pollResponse = post("poll");',
+        "poll response captured before authentication",
+        "poll response must be explicitly discarded",
+    )
+    expect_poll_guard_mutation_rejected(
+        name, loop,
+        r'\(void\)post\("poll"\);',
+        'applyRemoteConfig(post("poll"));',
+        "poll response passed to remote config before authentication",
+        "poll response must be explicitly discarded",
+    )
+    expect_poll_guard_mutation_rejected(
+        name, loop,
+        r'\(void\)post\("poll"\);',
+        'if (post("poll").length()) insertMode = true;',
+        "poll response used as an unauthenticated admission condition",
+        "poll response must be explicitly discarded",
+    )
+
     # Failure injection: reintroducing an automatic coin POST must be rejected.
     mutated_loop = loop.replace("delay(2);", 'post("coin");\n    delay(2);', 1)
     try:
