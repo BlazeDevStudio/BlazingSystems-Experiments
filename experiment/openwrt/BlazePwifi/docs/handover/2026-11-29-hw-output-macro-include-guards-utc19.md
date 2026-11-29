@@ -8,43 +8,31 @@
 **Firmware commit:** [`33b7e8f14a1206e156d7d79594075a12c23ddfa7`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/33b7e8f14a1206e156d7d79594075a12c23ddfa7)  
 **Final source/test commit:** [`132c409fbfe9ae7214dfc509aaa587540ebd7eb3`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/132c409fbfe9ae7214dfc509aaa587540ebd7eb3)
 
-## Proven gap
+## Defect and correction
 
-The output-enable host lab extracts `writeLogical()` and `configureRuntimePins()` bodies and compiles them without the sketch's actual include/preprocessor context. Its local-source scan cannot detect a GPIO writer macro introduced by an included Arduino/library header. Such a macro could rewrite a real call while the extracted harness still compiles the original function body.
+The output-enable host lab extracts function bodies without the sketch's include/preprocessor context. A macro introduced by an Arduino/library header could rewrite `writeLogical`, `digitalWrite` or `pinMode` while the extracted harness still compiles the original calls.
 
-## Source correction
+Both sketches now place `#ifdef` / `#error` guards immediately after the final include for all three GPIO writer primitives. These are compile-time-only checks and do not alter runtime behavior. If a header defines one of these names as a macro, the real target build fails closed.
 
-Both ESP8266 and ESP32 sketches now place three compile-time guards immediately after their final include:
-
-- `#ifdef writeLogical` / `#error`
-- `#ifdef digitalWrite` / `#error`
-- `#ifdef pinMode` / `#error`
-
-These guards do not change runtime behavior. If any included header defines one of these names as a macro, the actual board compile stops with an explicit diagnostic rather than silently altering the GPIO writer path.
-
-The output-enable lab now:
-
-- Requires each guard exactly once, after all includes and before the first declaration.
-- Compiles synthetic included-header macro overrides for all three names and requires the exact guard diagnostic.
-- Removes each guard in turn and requires the source contract to reject the missing guard.
-- Normalizes C/C++ preprocessor line splices before checking directives.
-- Rejects `#define` continuations where either the `define` keyword or macro name begins on the continued line.
-- Preserves comment/string decoys, active-high/active-low OFF-before-OUTPUT checks and unsafe-order rejection.
+The output-enable lab now requires exactly one guard per primitive after all includes and before declarations; compiles synthetic included-header macro overrides and requires the guard diagnostic; removes each guard in turn and requires rejection; normalizes C/C++ line splices; and rejects continued `#define` forms where the directive keyword or macro name starts on the continued line. Existing active-high/active-low OFF-before-OUTPUT checks and unsafe-order mutation remain.
 
 ## Exact-head CI
 
-- Poll [#46299473002](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46299473002): exact-source job `141460824338` PASS; ESP32 core 3.3.13 job `141460824612` PASS; core 4.0.0 job `141460824566` PASS.
-- Native Synthetic Journal [#46299473000](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46299473000), job `141460824364`: PASS.
-- Poll logs show each included-header override rejected for both boards, each missing-guard mutation rejected, continued macro-name/directive-keyword mutations rejected, and the existing output-sequence checks PASS.
-- Full [#46299473029](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46299473029): CI-0701 PASS; mandatory HND-0700 failed because the code change had not yet been recorded in the canonical handovers. This is expected pre-sync failure, not final integration evidence. A new Full run is required after this document commit.
+- Poll [#46299786975](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46299786975): exact-source job `141461824309` PASS; Mbed core 3.3.13 job `141461824500` PASS; core 4.0.0 job `141461824555` PASS.
+- Native Synthetic Journal [#46299786942](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46299786942), job `141461824730`: PASS.
+- Exact-source log: ledger self-test 5/5; exact base-prefix preservation PASS (base 1,091,352 bytes; candidate 1,096,611 bytes; 5,259 appended); all six included-header macro overrides rejected across both boards; missing-guard, continued-directive, local define/undef and unsafe output-order mutations rejected; active-high/active-low sequence 4/4 PASS.
+- Full [#46299787071](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46299787071): CI-0701 and HND-0700 PASS; controller protocol parity fails in validation job `141461957087`; 14/14 target/platform jobs PASS (ESP8266, ESP32, Android and 11 firmware targets). Update bundle, simulations, signing, candidate gate and publication skipped. Full is not green.
 
-## Safety and remaining blockers
+## Controller parity — inherited blocker
 
-- No coin admission, relay authorization, poll/receipt API, pending journal, financial state, signer, witness, migration, QA-owned test or CoinOperatedEcosystem destination changed.
-- Parent #382 remains deny-only. Active-v0.6 poll-before-first-sample P0 #177 remains OPEN.
-- Host/source and target builds are SIMULATED / CI VERIFIED only. Physical GPIO, relay contacts, coin pulse/recovery, electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+The current candidate ESP8266/ESP32 sketch blobs each contain zero `config_revision` occurrences. Current main's corresponding sketches each contain one. QA's `tests/controllers.sh` requires `config_revision`. CORE owns the authenticated producer contract; QA owns semantic parity. Hardware did not add a decoy field or weaken the assertion.
+
+## Safety / release boundary
+
+- No coin admission, relay authorization, poll/receipt API, pending journal, financial state, signer, witness, migration, QA-owned source or CoinOperatedEcosystem destination changed.
+- Master UTC18 matrix at `f820c921` selects #383 as the preferred active-v0.6 output-preload review child; Master `ROLE_ASSIGNMENTS.md` still omits #382/#383 and the matrix's exact #383 pin is stale at `f79161f3`. Hardware requested a Master-owned refresh.
+- Active v0.6 poll-before-first-sample P0 #177 remains OPEN; parent #382 remains deny-only. Physical GPIO/relay/coin/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
 - Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
-- Master still needs to register #382/#383 in the role and integration matrices and decide the canonical active-v0.6 child versus the older #320→#322→#323 lineage.
-- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not accessible through the available file/connector surface; no older snapshot was substituted.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not accessible through the available Library/connector surface; no older snapshot was substituted.
 
-**Next exact action:** rerun Full after this handover synchronization; request Master stack registration/selection and CORE/QA controller-contract review; keep coin and relay admission denied.
+**Next exact action:** CORE/QA reconcile the controller producer/consumer contract without a decoy field; Master refreshes exact #382/#383 pins; keep coin/relay admission denied.
