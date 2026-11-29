@@ -1,3 +1,19 @@
+<!-- PHX-HARDWARE UTC12 ACTIVE V0.6 POLL INTAKE INHIBIT:START -->
+> **PHX-HARDWARE UTC12 ACTIVE V0.6 POLL INTAKE INHIBIT — DRAFT / deny-only / CI VERIFIED PARTIAL; production NO-GO.**
+>
+> - Repository: `BlazeDevStudio/BlazingSystems-Experiments`; issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177); draft PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382).
+> - Branch: `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`, based on `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+> - Source/test commit: `885e5a5d7af79aab6c02594bad5bb12184a9aca6`. ESP8266 and ESP32 setup now deny outputs before portal/network startup; register/poll bodies are discarded; each synchronous poll has pre/post deny; remote-config compatibility entry point only denies.
+> - Pending journal fields/files are not cleared, abandoned, rewritten or promoted. Coin/relay admission remains intentionally disabled until CORE publishes an authenticated contract and QA independently accepts it.
+> - Focused Poll [run 46264103422](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46264103422), job `141350079002`: PASS on exact source SHA. Both boards, both relay polarities, 80 simulated wait ticks, 0 simulated accepted pulses; startup/register and remote-config checks pass; injected unsafe mutations rejected. `SIMULATED_ONLY=1`; physical acceptance markers remain 0.
+> - Native Synthetic Journal [run 46264103431](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46264103431), job `141350079019`: PASS (19 steps). This is host/native CI, not physical acceptance.
+> - Initial Full [run 46264103471](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46264103471): CI-0701 PASS; validate failed at HND-0700 because source/workflow changes were newer than this handover. This was not bypassed; the initial target matrix was still running at the checkpoint. The current synchronization records the work after the source commit so a fresh exact-head Full run can exercise the gate.
+> - **Process correction:** the first source commit preceded the CURRENT_STATE/CHANGE_LEDGER update. The Full handover gate correctly caught the ordering error. This checkpoint records it explicitly; no gate was bypassed.
+> - No physical coin/relay/electrical acceptance, power cuts, device soak, flashing, device reset, live money, migration, signer provisioning, deployment or release occurred. Hardware accepted=NO; production ready=NO-GO.
+>
+> **Next exact action:** rerun Poll and Full on the handover-synchronized PR head; report the terminal job inventory, then obtain MASTER/CORE/QA review of this separate active-v0.6 child before any integration.
+<!-- PHX-HARDWARE UTC12 ACTIVE V0.6 POLL INTAKE INHIBIT:END -->
+
 <!-- FULL-QR-TERMINAL-20261113:START -->
 > **Full offline QR merged-head CI / 2026-11-13 Asia/Manila / VALIDATED** — The Full push for the PR 278 merge, `d4c06e2c5ca223cc95ff04bd60a9f6cf0a69e1bb`, completed successfully on attempt 1 on `blazepwifi-v0.6.0-audit-foundation`. All 27 jobs that ran succeeded, including the required and optional firmware matrices. The complete 32-job REST inventory shows five expected skips for signed APK import, signing handoff, prerelease, release and lab-preview publication. [Full run 42475439223](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42475439223)
 >

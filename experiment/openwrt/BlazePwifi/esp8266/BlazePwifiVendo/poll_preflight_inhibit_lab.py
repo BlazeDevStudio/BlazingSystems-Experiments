@@ -464,8 +464,29 @@ def verify_startup_and_registration_mutations(name: str, source: str):
     print(f"STARTUP_AND_CONFIG_MUTATIONS_REJECTED {name} 5/5")
 
 
+
+def verify_handover_record():
+    marker = "PHX-HARDWARE UTC12 ACTIVE V0.6 POLL INTAKE INHIBIT"
+    required = (
+        BLAZEPWIFI / "PROJECT_HANDOVER.md",
+        BLAZEPWIFI / "docs/handover/CURRENT_STATE.md",
+        BLAZEPWIFI / "docs/handover/CHANGE_LEDGER.md",
+    )
+    for path in required:
+        content = path.read_text(encoding="utf-8")
+        if marker not in content:
+            raise AssertionError(f"missing post-source handover checkpoint: {path}")
+        if "885e5a5d7af79aab6c02594bad5bb12184a9aca6" not in content:
+            raise AssertionError(f"handover lacks exact source/test SHA: {path}")
+        if "pull/382" not in content:
+            raise AssertionError(f"handover lacks PR reference: {path}")
+    print("HANDOVER_SYNC_PASS PROJECT_HANDOVER CURRENT_STATE CHANGE_LEDGER")
+
+
+
 def main():
     verify_source_extractor_decoy_regressions()
+    verify_handover_record()
     for name, path in SKETCHES.items():
         if not path.is_file():
             raise SystemExit(f"missing sketch: {path}")
