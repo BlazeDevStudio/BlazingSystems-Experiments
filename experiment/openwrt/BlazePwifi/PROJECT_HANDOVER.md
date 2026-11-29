@@ -820,3 +820,19 @@ No production sketch or shared controller/finance contract changed. Coin/relay a
 The first exact-head Poll attempt at docs head `bc44b0c89c711ff8f78ad90617bca28efd108fc7` stopped at the new handover guard because an intermediate tree update did not retain the documentation tree. The next attempt at `27306457ce640be8388f06f3052c8cfa213d8d4f` confirmed all handover markers but exposed a test-runner call-signature mismatch after the harness was changed to accept the complete generated C++ source. The runner now writes the supplied harness source directly, and the remaining deny-state mutation now constructs its harness through the same source-backed writer path. These were harness/coordination failures, not firmware target failures. Exact-head CI after this correction is pending.
 
 The source-backed GPIO polarity test compiles the actual `writeLogical()` body and injects an inverted mapping. No production sketch changed. Physical GPIO voltage/polarity acceptance remains NOT TESTED.
+
+
+## PHX-HARDWARE UTC15 — preprocessor deny-macro override regression
+
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-177-DENY-MACRO-OVERRIDE-20261129T15Z  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments` · **PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) · **Branch:** `phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12`  
+**Base:** active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`  
+**Source/test commit:** [`f37013165b7b589aed0028705379d116810fc420`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/f37013165b7b589aed0028705379d116810fc420)
+
+A source-contract gap was proven in the deny-only candidate: lexical `denyRemoteControl();` checks do not detect a function-like preprocessor macro that rewrites those callsites to a no-op. The Hardware host lab now rejects direct and line-continued `#define denyRemoteControl` plus `#undef denyRemoteControl` directives before treating callsites as authoritative. Per-board failure injection covers all three forms, and a compiled C++ mutation defines the no-op macro after the real deny function but before its callsite; the harness rejects the still-energized/authorized state.
+
+**Exact-source CI:** Poll [#46280370075](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46280370075) — exact-source job `141400935118` PASS; ESP32 core 3.3.13 `141400935378` PASS; core 4.0.0 `141400935626` PASS. Native Synthetic Journal [#46280370077](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46280370077), job `141400935151`, PASS. The initial Full run [#46280370073](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46280370073) correctly failed HND-0700 in validate job `141400987434` because this source/workflow commit preceded handover synchronization; CI-0701 passed and target jobs were still running at checkpoint time. A fresh exact-docs-head Full run is required after this append.
+
+No production ESP8266/ESP32 sketch, shared CORE API, finance, pending journal, signer, witness, migration, QA-owned source or COE destination changed. The PR remains OPEN / DRAFT / UNMERGED and deny-only. Host mutations are SIMULATED / CI VERIFIED only; physical coin/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Production remains NO-GO.
+
+**Next exact action:** re-run exact-docs-head Poll/Mbed/Native/Full after handover sync; keep admission denied until CORE publishes the authenticated/versioned controller contract and QA independently accepts the semantics.
