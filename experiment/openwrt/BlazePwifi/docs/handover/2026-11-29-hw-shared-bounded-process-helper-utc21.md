@@ -1,7 +1,8 @@
 # PHX-HARDWARE UTC21 — shared bounded process helper
 
 **Role:** PHX-HARDWARE  
-**Task:** `PHX-HW-383-SHARED-BOUNDED-PROCESS-HELPER-20261129T21Z`  
+**Activity label:** shared bounded process helper for Hardware host labs  
+**Master-assigned task_id:** `null` (no Master-assigned ID was found in the live assignment index)  
 **Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
 **PR:** [#383](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/383) — OPEN / DRAFT / UNMERGED  
 **Branch:** `phoenix/hw-active-v06-output-preload-20261129-utc17`  
@@ -28,14 +29,12 @@ The output-enable host lab had five direct `subprocess.run` call sites with no h
 
 ## Exact-head evidence
 
-- Poll run [#46311236282](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311236282), exact-source job `141497865984`: **PASS** at the source/test head. The log reports:
-  - append-only ledger self-test 5/5 and exact parent prefix preserved (base 1,091,352 bytes; candidate 1,108,885 bytes; 17,533 appended);
-  - compile-timeout, harness-timeout and nonpositive-timeout failure injections rejected;
-  - `OUTPUT_PROCESS_BOUNDARY_PASS` with shared helper and 30s/5s bounds;
-  - both-board output-enable sequence checks 4/4;
-  - ESP8266/ESP32 poll-intake deny and startup-discard checks pass;
-  - PSA SHA-256 failure-injection checks pass.
-- At this handover creation, Poll Mbed core 3.3.13 and 4.0.0 jobs, Native Synthetic Journal, and Full integration were still running/queued. Their terminal results must be added only after re-reading the exact run/job IDs.
+- Poll [#46311668905](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311668905): exact-source job `141499221839` PASS; Mbed TLS 3.3.13 job `141499222024` PASS; Mbed TLS 4.0.0 job `141499221909` PASS.
+- Native [#46311668860](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311668860), job `141499222040`: PASS.
+- Full [#46311668837](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311668837): HND-0700 PASS and CI-0701 PASS; validate job `141499367462` FAILS at `tests/controllers.sh:21` because the candidate ESP8266/ESP32 sketches have zero `config_revision` tokens while current main has one in each. All 14 target/platform jobs: 13 PASS, Android job `141499367435` still in progress at last read; no target failures observed. Update/simulation/signing/publication stages are skipped after validation failure.
+- Exact-source logs include `FIRMWARE_LAB_COMPILE_TIMEOUT_FAILURE_INJECTION_REJECTED`, `FIRMWARE_LAB_HARNESS_TIMEOUT_FAILURE_INJECTION_REJECTED`, `FIRMWARE_LAB_NONPOSITIVE_TIMEOUT_REJECTED`, `OUTPUT_PROCESS_BOUNDARY_PASS`, poll/startup deny checks, 4/4 output sequencing, PSA SHA-256 failure injection and append-only ledger prefix preservation.
+- The earlier Full [#46311535512](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46311535512) failed at the handover freshness gate because CHANGE_LEDGER had not yet been appended. It is superseded by #46311668837, whose HND-0700 and CI-0701 gates pass.
+- Append-only ledger check: base 1,091,352 bytes; candidate 1,111,674 bytes; 20,322 appended; exact base prefix preserved.
 
 ## Scope and safety
 
