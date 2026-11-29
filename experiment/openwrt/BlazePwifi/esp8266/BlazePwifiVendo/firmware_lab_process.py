@@ -128,6 +128,29 @@ def verify_subprocess_timeout_regressions():
             )
         print(f"FIRMWARE_LAB_{stage.upper()}_TIMEOUT_FAILURE_INJECTION_REJECTED")
 
+    # Successful process output must be bounded too, not only timeout diagnostics.
+    import sys
+    payload_size = MAX_TIMEOUT_OUTPUT_CHARS + 257
+    output_script = (
+        "import sys; "
+        f"sys.stdout.write('O' * {payload_size}); "
+        f"sys.stderr.write('E' * {payload_size})"
+    )
+    output_result = run_with_timeout(
+        [sys.executable, "-c", output_script],
+        timeout_seconds=5,
+        label="bounded-output-fixture",
+    )
+    expected_stdout = "O" * MAX_TIMEOUT_OUTPUT_CHARS
+    expected_stderr = "E" * MAX_TIMEOUT_OUTPUT_CHARS
+    if output_result.stdout != expected_stdout or output_result.stderr != expected_stderr:
+        raise AssertionError(
+            "successful process diagnostics must retain only the final "
+            f"{MAX_TIMEOUT_OUTPUT_CHARS} characters per stream; "
+            f"got stdout={len(output_result.stdout)} stderr={len(output_result.stderr)}"
+        )
+    print("FIRMWARE_LAB_OUTPUT_TAIL_BOUND_PASS")
+
     def unexpected_runner(*args, **kwargs):
         raise AssertionError("nonpositive timeout reached subprocess runner")
 
