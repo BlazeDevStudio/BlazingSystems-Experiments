@@ -1,3 +1,13 @@
+## PHX-MASTER UTC05 — #381@0d84499 HND-0700 and COE #26 exact-tree revalidation
+
+[UTC05 audit report](PHX_MASTER_UTC05_20261129_HW381_0D84499_CHANGE_LEDGER_HND0700_COE26_REVALIDATION.md).
+
+- #381 current docs head `0d84499c`; source/test `94fbfdbd`; parent #354@`fc842342`. Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full FAIL at HND-0700 handover freshness plus x86 package download. The current Full run did not reach controller parity.
+- HND-0700 identifies source/workflow changes newer than `CHANGE_LEDGER.md` (last checkpoint `6264a6cd`); HARDWARE must retrieve and append the ledger safely. The x86_64 package error is `wget` exit 8 / unexpected EOF.
+- COE #26 remains FROZEN: 61/61 runtime blobs/modes match, actual 46/15 vs summary 47/14; 4/4 original tests exact, 15/15 derived tests exact in SOURCE_INTAKE, map 18/19 with two stale hashes and voucher row missing; 4/4 scoped legal artifacts exact; five candidate workflows CANCELLED.
+- Master scope remains `coordination/phoenix/`; ownership manifest unchanged at 11 routes / `DRAFT_REVIEW_ONLY` / Master target null. Production remains NO-GO.
+
+---
 ## PHX-MASTER UTC04 terminal CI update — #381@2fe696f7 (2026-11-29T04:53:46Z)
 
 [Exact-head terminal CI report](PHX_MASTER_UTC04_TERMINAL_CI_20261129_HW381_2FE696F7.md).
