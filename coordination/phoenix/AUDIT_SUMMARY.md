@@ -1,3 +1,16 @@
+## PHX-MASTER UTC09 — terminal live-state summary (2026-11-29T09:40Z)
+
+- Master input `775930fa`; PR #288 OPEN / DRAFT / UNMERGED; live main `6be5d19b` differs from PR base pointer `f4e8a891`; no rebase/retarget.
+- #381 docs/source-test `8f949f66` / `f442fa37`: Poll PASS; Mbed 3/3 PASS; Native PAY-0745 FAIL; Full validate FAIL at pending-sequence/controller parity. Fourteen target/platform jobs incl. Android pass; 13 downstream stages skipped.
+- Active v0.6 P0 poll-before-first-sample remains OPEN on ESP8266 and ESP32; no physical pulse/relay acceptance.
+- RENTAL #328 Build fails both HND-0700 freshness and ESP32 `mbedtls/sha256.h`; focused API21/23, native-auth and APK identity pass.
+- COE #26 intake/map re-read: 61 runtime rows actual 46/15 vs declared 47/14; 15 derived tests vs 14 map rows; voucher row omitted; two stale map hashes; destination branch pin mismatch; root LICENSE exact; five workflows CANCELLED.
+- Private registry v11/newer corrections NOT_ACCESSIBLE; no Google Drive connector. Cleanup #266 OPEN / 0-of-7.
+- Master Python suite and `verify_coordination.py` NOT RUN; no authenticated local checkout. API-backed manifest checks are not local test execution.
+
+PRODUCTION NO-GO. Full evidence and owner actions: [UTC09 audit](PHX_MASTER_UTC09_20261129_HW381_F442FA37_COE26_SOURCE_INTAKE_AND_ROLE_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC08 — terminal live-state summary (2026-11-29T08:39Z)
 
 - Master input `01a482c86689ae7c3e792fbf3baf86a356e2fef5`; PR #288 OPEN / DRAFT / UNMERGED. All 295 existing changed paths are coordination-only; live main@`6be5d19b` differs from the PR API base pointer `f4e8a891`; no rebase/retarget performed.
