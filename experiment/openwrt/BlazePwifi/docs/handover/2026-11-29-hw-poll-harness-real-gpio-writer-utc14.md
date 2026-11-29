@@ -51,3 +51,22 @@ PHX-QA independently reviews the source-backed polarity regression. PHX-CORE/QA 
 The first exact-head Poll attempt at docs head `bc44b0c89c711ff8f78ad90617bca28efd108fc7` stopped at the new handover guard because an intermediate tree update did not retain the documentation tree. The next attempt at `27306457ce640be8388f06f3052c8cfa213d8d4f` confirmed all handover markers but exposed a test-runner call-signature mismatch after the harness was changed to accept the complete generated C++ source. The runner now writes the supplied harness source directly, and the remaining deny-state mutation now constructs its harness through the same source-backed writer path. These were harness/coordination failures, not firmware target failures. Exact-head CI after this correction is pending.
 
 The source-backed GPIO polarity test compiles the actual `writeLogical()` body and injects an inverted mapping. No production sketch changed. Physical GPIO voltage/polarity acceptance remains NOT TESTED.
+
+
+## UTC15 — ESP32 PSA signed-request runtime failure boundary
+
+> **PHX-HARDWARE UTC15 ESP32 PSA signed-request failure boundary — DRAFT / deny-only / focused CI VERIFIED; Full integration BLOCKED; production NO-GO.**
+>
+> - Repository: \`BlazeDevStudio/BlazingSystems-Experiments\`; issue [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177); DRAFT PR [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382).
+> - Branch: \`phoenix/hw-active-v06-poll-intake-inhibit-20261129-utc12\`; direct child of active v0.6 base \`2fbd2475e9f54878c316fa7cea2f228386b0e859\`.
+> - Source/test commit: \`3ddc5e4921097f0057d9db9edc036966f89966d7\`.
+> - Proven test gap: the PSA lab compiled the actual \`hexDigest()\` body, but only source-checked the actual \`signedBody()\` and \`post()\` fail-closed guards. It did not execute those callers together.
+> - Correction: the lab now extracts and compiles the actual ESP32 \`hexDigest()\`, \`signedBody()\`, and \`post()\` bodies with fixed PSA/HTTP boundary stubs. It checks known SHA-256 vectors, a deterministic signed request body, and PSA init failure, hash failure, and short-output failure. Each failure must return an empty request before HTTP \`begin\`, \`POST\`, or \`end\`; the success path must submit the exact expected body once.
+> - Local C++ integration fixture using the extracted firmware function bodies: PASS. This is a local harness check, not cryptographic certification.
+> - Exact-source Poll run [#46277476007](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46277476007): PASS — exact-source job \`141391874483\`; ESP32 core 3.3.13 job \`141391874406\`; core 4.0.0 job \`141391874258\`.
+> - Native Synthetic Journal [#46277476009](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46277476009), job \`141391875658\`: PASS.
+> - Initial Full [#46277476068](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46277476068), validate job \`141391947615\`: FAIL at HND-0700 because \`PROJECT_HANDOVER.md\` predates source commit \`3ddc5e4\`. The guard was not bypassed. A fresh Full run is required after this documentation update.
+> - No production sketch or shared CORE API changed. Coin/relay admission remains denied; pending journal semantics remain untouched.
+> - Host tests are SIMULATED / CI VERIFIED only. Physical coin/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+>
+> **Next exact action:** rerun Full after this handover synchronization; CORE/QA own the remaining \`config_revision\` producer/consumer contract. Hardware keeps admission denied until that contract and independent acceptance are approved.
