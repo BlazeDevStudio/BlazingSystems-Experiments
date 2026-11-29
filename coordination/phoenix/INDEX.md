@@ -1,3 +1,14 @@
+## PHX-MASTER UTC23 — #381 exact head, #340 P0 lineage decision, COE #26 provenance (2026-11-29T00:05:26.972Z)
+
+[UTC23 full audit](PHX_MASTER_UTC23_20261128_HW381_913316_340_LINEAGE_COE26_PROVENANCE.md).
+
+- #381@913316bd (source/test 8ed7b58e): Poll PASS, Mbed 3/3 PASS, Full Controller protocol parity FAIL after 14/14 target/platform jobs PASS; PR body and handover are stale.
+- #340 remains an unselected reference: its own exact-head CI passes, but it is based on #283@4dd0b01 and uses legacy PendingRecord rather than active-v0.6 BpPendingSequence. Port only the narrow deny-before/after-poll pattern onto #354 after CORE/QA contract review.
+- #354 remains the active-v0.6 deny-only child; #381 is cleanup-only; #380 remains the separate combined DRAFT candidate.
+- COE #26 remains FROZEN: 61/61 runtime manifest blob/mode rows match; actual 46/15 vs stale 47/14 summary; 19/19 candidate test identities match but map has 18 rows, misses voucher_txn_journal.sh and has two stale hashes; 145 other source tests are outside intake; four in-scope legal artifacts match; all five workflows CANCELLED.
+- Private registry v11/newer corrections NOT RECOVERED; no Drive connector. Cleanup #266 OPEN / 0-of-7. Master tests/CI NOT RUN. PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC22 correction — #381 latest docs head
 
 - #381 current head `bc1e28f` (source/test `8ed7b58e`); new current-head Poll/Full runs in progress, Mbed pending. Prior same-source terminal evidence at f96: Poll/Mbed PASS, Full Controller parity FAIL after 14/14 target jobs PASS. PR body remains stale at `6431b636`.

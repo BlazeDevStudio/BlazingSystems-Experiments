@@ -1,3 +1,14 @@
+## PHX-MASTER UTC23 — audit summary (2026-11-29T00:05:26.972Z)
+
+**Result:** coordination audit committed; PR #288 remains OPEN/DRAFT/UNMERGED; COE #26 FROZEN; cleanup #266 OPEN/0-of-7; P0 #177 OPEN; PRODUCTION NO-GO.
+
+- #381 current head 913316bd / source-test 8ed7b58e: Poll PASS, Mbed 3/3 PASS, Full parity FAIL after 14/14 target jobs. PR body/handover stale.
+- #340 passes its own exact-head CI but is on #283 legacy lineage, not active v0.6. Master does not select it for direct integration; Hardware may port only the narrow deny-before/after-poll pattern onto #354 while preserving BpPendingSequence and waiting for CORE/QA contract review.
+- COE #26: 61/61 runtime manifest blob/mode rows match; actual 46/15 vs summary 47/14; 19/19 candidate tests match but migration map has 18 rows, missing voucher and two stale hashes; 145 other source tests are outside the intake; four in-scope legal artifacts exact; five workflows cancelled.
+- Branch protection is disabled on Experiments main/development/Master and COE main; repository rulesets empty. Registry v11/newer corrections not recovered; no Drive connector.
+- Master repository tests and Master CI NOT RUN; local git checkout attempt blocked by DNS. Exact tree comparisons and bounded in-memory assertions are structural audit only.
+
+---
 ## PHX-MASTER UTC22 correction — latest #381 docs head bc1e28f
 
 #381 current API head advanced to `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`; source/test remains `8ed7b58e`. Four post-f96 commits are handover-only. Current-head Poll #46199049900 is in progress, Mbed #46199049888 pending, and Full #46199049961 in progress. Prior terminal same-source evidence at f96: Poll/Mbed pass; Full fails Controller protocol parity after 14/14 target builds pass. The PR description still pins stale `6431b636`. This supersedes the earlier f96 current-head note.

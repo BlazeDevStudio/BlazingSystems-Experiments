@@ -1,3 +1,15 @@
+## PHX-MASTER UTC23 — live refs and routing decision (2026-11-29T00:05:26.972Z)
+
+- Experiments main 6be5d19b; development aad3aade; active v0.6 2fbd2475; Master parent 039afce; COE main a6513ab; COE #26 b382d233.
+- PR #288 remains OPEN/DRAFT/UNMERGED. Its 281 existing changed paths are all under coordination/phoenix/; no subsystem path is touched by this update.
+- OWNERSHIP_ROUTES.json remains blob e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY; PHX-MASTER source coordination/phoenix/, target null. No route or owner changed.
+- #381 is Hardware cleanup-only child of #354; #380 remains combined integration DRAFT. #340 is an unselected reference candidate based on #283, not active v0.6. Do not cherry-pick or create a competing branch.
+- COE #26 remains FROZEN; the candidate branch differs from the stale feature/pisowifi-cleanup-stabilization pin in SOURCE_INTAKE/MIGRATION_MAP. No destination staging or write.
+- Experiments main, development, Master and COE main report protected=false; rulesets list empty. Repository administrator must configure and verify protection.
+- Private registry v11/newer corrections not recovered; no Google Drive connector/action. No historical registry substitute.
+- CONTROL PLANE #172 body contains stale main/Master pins. No issue-body rewrite; this UTC23 checkpoint carries current refs.
+
+---
 ## PHX-MASTER UTC22 correction — #381 current head bc1e28f
 
 - #381 current API head `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`; source/test head remains `8ed7b58e`; four post-f96 commits are handover-only.

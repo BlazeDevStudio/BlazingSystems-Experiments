@@ -1,3 +1,26 @@
+## PHX-MASTER UTC23 — exact role heads and routing (2026-11-29T00:05:26.972Z)
+
+| Role / PR | Exact head | Exact-head evidence / routing |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build PASS; CORE owner-only. |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build + native auth PASS. |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build FAIL; API21/23, native auth/recovery and APK identity PASS. |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release PASS; synthetic only. |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic PASS. |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head workflow. |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow; mergeable=false. |
+| HARDWARE #354 | fc842342596786e072630179acfbbc4feeb2ba02 | Active-v0.6 child; Poll/Mbed PASS; Native/Full FAIL; PR body stale at 8d0c179f. |
+| HARDWARE #340 | f70f6af78c64ef86ba0f631faeb02b6cb6eb2725 | Poll/Quarantine/Mbed/ESP8266/ESP32/Full PASS; unselected reference only because base #283@4dd0b01 and legacy journal differ from active v0.6. |
+| HARDWARE #377 | 95ace1236c2b3e4816515c372edd4853ceeed064 | Poll/Mbed PASS; Native and Full FAIL. |
+| HARDWARE #380 | 6189b0471fa11e3aa96274754531dd2582056107 | Poll/Mbed PASS; Full parity FAIL after 14/14 target jobs; Native not run by path filter. |
+| HARDWARE #381 | 913316bdc1aaeb76b670f0ad613340dd870e1026 | Source/test 8ed7b58e; Poll PASS, Mbed 3/3 PASS, Full parity FAIL after 14/14 target jobs. |
+| COE RELEASE #35 | bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3 | Case collision PASS; sandbox and Hardware/Shared FAIL. |
+| COE CORE #45 | 9d76a134c1f6512aa40c20ec4d247306a71a8cce | Overlay/Shell and case collision PASS; durable financial authority blocked. |
+| COE INTERCON #49 | aeb8ff11b2f5db9a5f86280ab62ab988245f3919 | Stage 5.1 and case collision PASS; Hardware/Shared FAIL. |
+
+Master decision: #340 is a reference candidate, not selected for active v0.6. Hardware must port its narrow pre-poll deny pattern onto #354 while preserving BpPendingSequence, or explicitly supersede it. CORE owns the authenticated producer contract; QA owns semantic parity. #381 is cleanup-only; #380 remains the separate combined DRAFT. CORE source remains untouched.
+
+---
 ## PHX-MASTER UTC22 follow-up — #381 advanced to current docs head bc1e28f
 
 The Hardware branch advanced again after the f96 terminal evidence snapshot. This correction supersedes the prior #381 current-head line.

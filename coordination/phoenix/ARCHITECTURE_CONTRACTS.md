@@ -1,3 +1,14 @@
+## PHX-MASTER UTC23 decision — P0 pre-poll intake-inhibit lineage (2026-11-29T00:05:26.972Z)
+
+**Contract decision:** a blocking synchronous poll must not leave the coin acceptor/relay enabled while pulse sampling is suspended. Interim behavior is fail-closed local intake inhibit before the request and continued denial after it; no unsigned poll field may re-enable coin, relay, LED or pending disposition.
+
+PR #340 demonstrates a denyRemoteControl() before/after-poll pattern and passes its own exact-head host/compile CI, but is based on #283@4dd0b01 rather than active v0.6@2fbd. Its ESP sketches use a legacy PendingRecord journal, while active v0.6 uses BpPendingSequence via v060_pending_sequence.h. It is therefore an unselected reference candidate, not a safe direct cherry-pick.
+
+PHX-HARDWARE may port the narrow local inhibit pattern onto the active-v0.6/#354 lineage only, preserving the sequence journal and fail-closed behavior. PHX-CORE must publish the authenticated versioned register/poll/receipt/disposition contract and golden vectors. PHX-QA must independently verify source-linked deny-only semantic vectors at the same SHA. No positive admission or pending clear is authorized by Master.
+
+#381 remains a cleanup-only child of #354; #380 remains a separate combined DRAFT integration candidate. No subsystem source was modified by Master.
+
+---
 ## PHX-MASTER UTC22 correction — latest #381 docs head bc1e28f
 
 #381 current docs head is `bc1e28fbe66673d4e92f44c7acaf2c8e3270da48`, source/test remains `8ed7b58e`. New exact-head Poll/Full runs are in progress and Mbed pending. The prior same-source terminal Full run at f96 failed QA-owned Controller protocol parity after 14/14 target builds passed. No producer/consumer contract or production firmware changed; CORE/HARDWARE/QA ownership remains unchanged.

@@ -1,3 +1,21 @@
+## PHX-MASTER UTC23 — exact integration matrix correction (2026-11-29T00:05:26.972Z)
+
+### Active v0.6 / P0 stack
+
+- #354@fc842342 is the current deny-only child of active v0.6@2fbd2475. Poll PASS; Mbed 3/3 PASS; Native and Full FAIL. Its PR body still cites 8d0c179f.
+- #381@913316bd is a cleanup-only child of #354; source/test SHA 8ed7b58e unchanged. Compare 479970a5→913316bd is one commit/four handover files. Poll PASS; Mbed 3/3 PASS; Full parity FAIL after 14/14 target/platform jobs pass. PR body is stale at bc1e28fb; current handover still stops at 479970a5.
+- #340@f70f6af passes its own Poll/Quarantine/Mbed/ESP8266/ESP32/Full CI, but is based on #283@4dd0b01, not active v0.6@2fbd. Its sketch blobs differ and its PendingRecord journal is not BpPendingSequence. Keep unselected; port the local deny-before/after-poll pattern to #354 only after CORE/QA contract review.
+- #380@6189b047 remains the separate combined DRAFT child of #377: Poll/Mbed PASS, Full controller parity FAIL after 14/14 targets; Native not run by path filter.
+
+### COE #26 migration gate
+
+- COE main a6513ab remains a three-entry scaffold; #26 b382d233 remains OPEN/DRAFT/FROZEN.
+- Runtime: 61/61 exact manifest blob/mode rows; actual 46 identical / 15 derived vs declared 47/14; current main drift 33 unchanged / 20 changed / 8 absent.
+- Tests: 4 original +15 derived; 19/19 candidate tree identities exact; 145 other source tests outside intake; migration map 18 rows, missing voucher_txn_journal.sh, stale run_focus and member_txn_journal hashes.
+- Licensing: four in-scope artifacts exact; four other source legal artifacts outside selected candidate scope. The previous 7-of-11 missing statement is not supported by this scoped audit.
+- Destination branch pin mismatch; all five candidate workflows cancelled. No staging/copy/move/write.
+
+---
 ## PHX-MASTER UTC22 follow-up — #381 advanced to current docs head bc1e28f
 
 The Hardware branch advanced again after the f96 terminal evidence snapshot. This correction supersedes the prior #381 current-head line.
