@@ -3771,3 +3771,10 @@ No production sketches, CORE contract, QA tests, financial/COE/signer/witness/mi
 - Exact focused workflow #46217425586 / job 141204573669 SUCCESS; 54/54 injected writer-bypass mutations rejected across ESP8266 and ESP32; comment/string decoys ignored.
 - Existing poll and output-enable host checks passed in the same run. This is CI VERIFIED / SIMULATED source evidence only; physical GPIO, relay, coin, power-cut and electrical acceptance remain NOT TESTED.
 - PR #381 remains OPEN / DRAFT / UNMERGED. QA controller parity remains failed at the previous exact head; CORE response/receipt contract and Master stack selection remain blockers. No merge, flash, reset, live money, migration, signer, release tag or deployment.
+
+
+## 2026-11-29 UTC02 — post-source handover-gate correction
+
+- Comment-only sketch documentation commit 9a9b5df15cbc645daf5267eb848bd01ede045d02 follows the GPIO writer test commit; no executable firmware token changed.
+- Full run #46217762768 failed the handover freshness gate because docs commit 377c9c preceded the later sketch-comment commit. Record as a sequencing failure; no QA/controller conclusion from this run.
+- Handover records are now updated after the source commit; rerun Full to verify freshness and continue downstream validation. Physical acceptance remains NOT TESTED.

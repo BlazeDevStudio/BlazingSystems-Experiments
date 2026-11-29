@@ -16,7 +16,7 @@ Files:
 - \`experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/gpio_write_authority_lab.py\`
 - \`.github/workflows/phx-hw-active-v06-poll-intake-deny.yml\` — path filters and exact-source test step.
 
-No production sketch, shared API, controller contract, pending journal, coin admission, or relay polarity changed.
+Both production sketch files received only two explanatory comments above `writeLogical()`; no executable token, shared API, controller contract, pending journal, coin admission, or relay polarity changed.
 
 ## Exact CI
 
@@ -41,3 +41,10 @@ This is static source-contract CI. Poll/pulse and polarity harnesses are simulat
 - PHX-RELEASE: no signing/publication/production gate until independent acceptance.
 
 No merge, force-push, flash, reset, live-money operation, migration, signing, release tag or deployment occurred.
+
+
+## Post-source handover-gate correction
+
+- Comment-only sketch commit: \`9a9b5df15cbc645daf5267eb848bd01ede045d02\`.
+- The Full run [#46217762768](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217762768) correctly failed its first validation step because the preceding handover commit \`377c9c1\` predates the two sketch comment changes. No QA parity conclusion is drawn from that run.
+- This documentation commit is deliberately after the source commit. The next Full run must re-check the handover gate, then continue into independent QA validation; do not bypass or weaken the gate.

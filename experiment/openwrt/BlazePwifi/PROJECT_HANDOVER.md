@@ -1255,3 +1255,12 @@ The run is static source-contract CI, not electrical or runtime hardware accepta
 ### Coordination
 
 PHX-MASTER owns the canonical stack/matrix and must refresh its #381 pin after this commit. PHX-QA owns the controller/native assertion reconciliation. PHX-CORE owns the authenticated register/poll and receipt/disposition contract. Hardware keeps all admission deny-only.
+
+
+## PHX-HARDWARE UTC02 — post-source handover-gate correction (2026-11-29)
+
+The source/test work is at \`fbca257171c731c3774965f359e9f270e8c08be8\`. A subsequent comment-only documentation change in both firmware sketches was committed at \`9a9b5df15cbc645daf5267eb848bd01ede045d02\` to make the sole logical GPIO output writer explicit for maintainers. No executable token or runtime behavior changed.
+
+The Full run [#46217762768](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46217762768) failed the initial handover freshness gate because the then-current handover commit \`377c9c1341c74df0faad5876bc1aaf1b07b1d2d6\` preceded \`9a9b5df\`. This is an expected sequencing failure, not a QA/controller result. The current handover is now appended after the source commit; the next Full run must revalidate the gate. The failure remains recorded.
+
+Status: static GPIO writer contract CI VERIFIED at source/test SHA \`fbca257\`; poll/output-enable SIMULATED; physical GPIO/relay/coin/power-cut acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
