@@ -1,3 +1,10 @@
+## PHX-MASTER UTC15 — current in-hour correction (2026-11-29T15:58:39Z)
+
+- HARDWARE #382 current docs/PR head is b775705a; source/test remains f37013165. Poll #46281084433 and Native #46281084509 PASS. Full #46281084416 passes CI-0701/HND-0700 but fails Controller protocol parity at job 141403302432; Android was still running at last read.
+- Hardware handover files now contain the f370 source/test entry and CHANGE_LEDGER records it, but leading terminal blocks and issue #177 still show old 3ddc/ed041 pins. PR body has conflicting old and new docs-head lines.
+- This supersedes the initial f370 HND-0700 failure; current blocker is controller parity. Keep deny-only; no decoy config_revision.
+---
+
 ## PHX-MASTER UTC15 — current live report (2026-11-29T15:50:59Z)
 
 - [UTC15 exact-head, deny-macro regression and COE provenance audit](PHX_MASTER_UTC15_20261129_HW382_F37013165_COE26_PROVENANCE_ROLE_CI_AUDIT.md).
