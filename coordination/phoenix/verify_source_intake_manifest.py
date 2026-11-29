@@ -6,8 +6,10 @@ No network, Git writes, payment operations or release authorization.
 """
 import argparse
 from collections import Counter
-import json
+from pathlib import Path
 import sys
+
+from verify_coordination import load_json_strict
 
 IDENTICAL = "byte_identical"
 DERIVED = "derived_cleanup_review_required_real_router_test"
@@ -85,8 +87,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", help="pinned COE SOURCE_INTAKE.json path")
     args = parser.parse_args()
-    with open(args.manifest, encoding="utf-8") as handle:
-        data = json.load(handle)
+    try:
+        data = load_json_strict(Path(args.manifest).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"FAIL: cannot read intake manifest: {exc}", file=sys.stderr)
+        return 1
     errors = verify(data)
     for error in errors:
         print("FAIL:", error, file=sys.stderr)

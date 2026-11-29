@@ -117,6 +117,16 @@ class MigrationMapVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incomplete rootfs table row"):
             parse_rootfs_entries(text)
 
+    def test_ambiguous_summary_is_rejected(self) -> None:
+        document = manifest(1, 1, 0).replace(
+            '"recovered_rootfs_file_count": 1',
+            '"recovered_rootfs_file_count": 2, "recovered_rootfs_file_count": 1',
+        )
+        rows = [("a.sh", "Pisowifi/a.sh", SHA_A, SHA_A, "copied unchanged")]
+        counts, errors = verify_documents(document, migration_map(rows))
+        self.assertEqual(counts, {})
+        self.assertTrue(any("duplicate JSON object key" in error for error in errors))
+
     def test_manifest_json_error_is_reported(self) -> None:
         _, errors = verify_documents("{bad json", migration_map([]))
         self.assertTrue(any("invalid JSON" in error for error in errors))

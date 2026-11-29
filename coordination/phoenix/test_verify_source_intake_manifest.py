@@ -1,5 +1,10 @@
 """Offline synthetic tests; never require a live router or finance backend."""
 import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 from verify_source_intake_manifest import verify
 
@@ -28,6 +33,22 @@ BASE = {
 class ManifestGateTests(unittest.TestCase):
     def test_valid_synthetic(self):
         self.assertEqual(verify(copy.deepcopy(BASE)), [])
+
+    def test_cli_rejects_ambiguous_summary(self):
+        document = json.dumps(BASE).replace(
+            '"original_rootfs_file_count": 2',
+            '"original_rootfs_file_count": 99, "original_rootfs_file_count": 2',
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "SOURCE_INTAKE.json"
+            path.write_text(document, encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, Path(__file__).with_name("verify_source_intake_manifest.py"), path],
+                capture_output=True, text=True, check=False,
+            )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("duplicate JSON object key", result.stderr)
+        self.assertNotIn("PASS", result.stdout)
 
     def test_non_object_root(self):
         self.assertTrue(any("root must be an object" in e for e in verify([])))
