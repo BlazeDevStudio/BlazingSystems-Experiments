@@ -1,3 +1,15 @@
+## PHX-MASTER UTC03 — 2026-11-29T03:35Z: #381 terminal CI and COE #26 intake revalidation
+
+[UTC03 full report](PHX_MASTER_UTC03_20261129_HW381_642DDC_TERMINAL_CI_COE26_INTAKE_REGISTRY_AUDIT.md).
+
+- Master `phoenix/master-coordination@6cabc0b9`; Experiments main `6be5d19b`; named v0.5.3 development `aad3aade`; active v0.6 `2fbd2475`; COE main `a6513ab4`.
+- #381 current docs head `642ddc21`, source/test `fa5a6cd2`: Poll PASS, Mbed 3/3 PASS, Native PAY-0745 FAIL, Full Controller protocol parity FAIL; 14/14 target/platform jobs pass. Current handovers and PR-body terminal statuses are stale.
+- #381 candidate lacks `config_revision` and clearPending(true/false) callsites required by QA; active v0.6 contains both. Owner review required; no decoy field or weakened test.
+- COE #26 remains FROZEN: 61 runtime rows but actual 46/15 vs manifest summary 47/14; 19 test blobs match intake, map only 18/19; voucher row missing; two stale hashes; four legal blobs exact; five workflows CANCELLED. No staging.
+- Private Drive v11 and newer corrections NOT RECOVERED; Master tests NOT RUN due github.com DNS failure. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC02 — 2026-11-29 02:35Z: #381 exact-head, controller parity and COE #26 tree audit
 
 [UTC02 full audit](PHX_MASTER_UTC02_20261129_HW381_25ACA8_COE26_ROLE_CI_RECONCILIATION.md).
