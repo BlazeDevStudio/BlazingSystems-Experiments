@@ -46,3 +46,17 @@ Wait for exact-head Poll, Native and Full jobs at the new commit; inspect the gu
 - Full [#46282834755](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46282834755): CI-0701 job `141408755185` PASS; validation job `141408833124` **FAIL** at HND-0700 because this tool/workflow commit postdated the previous ledger checkpoint; 13/14 target/platform jobs PASS at checkpoint, Android still running. This run is not terminal acceptance; rerun after this ledger checkpoint.
 
 The current candidate remains deny-only. Controller protocol parity is still unapproved; do not add a decoy `config_revision` or positive response signature. Physical coin/relay/electrical acceptance, power-cut trials and device soak remain NOT TESTED. Production remains NO-GO.
+
+
+
+
+## Exact-docs-head Full terminal at b6658514
+
+**Docs/ledger HEAD:** `b6658514ff18c7d149c8e3e13ba7b91bf9b8c7e6`  
+**Guard/workflow source:** `737b95f19cabf638e9114923e158f34e8656ff29`  
+**Firmware candidate source:** `3e19848071ce10874f18c25ace1106aac3e33e1c`  
+**PR:** [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382)
+
+Full [#46283379338](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46283379338) terminal: CI-0701 job `141410397425` PASS; HND-0700 PASS; validation job `141410456034` FAIL at QA-owned `tests/controllers.sh` controller protocol parity. All 13 firmware/ESP target jobs and Android PASS. Dependent simulations, update bundle, signing and publication skipped.
+
+The exact-head failure is not a hardware acceptance result and does not authorize positive coin admission. Candidate sketches remain deny-only; the controller producer/consumer contract remains CORE/QA-owned. Physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, migration/replay, signer/witness and independent release acceptance remain NOT TESTED or NOT ACCEPTED. Production NO-GO.

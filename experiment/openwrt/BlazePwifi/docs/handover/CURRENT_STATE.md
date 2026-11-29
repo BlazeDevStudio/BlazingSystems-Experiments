@@ -1,3 +1,12 @@
+<!-- PHX-HARDWARE UTC16 FULL TERMINAL:START -->
+> **PHX-HARDWARE UTC16 final Full result — #382 remains deny-only / production NO-GO.**
+>
+> - Exact docs/ledger HEAD `b6658514ff18c7d149c8e3e13ba7b91bf9b8c7e6`; guard/source `737b95f19cabf638e9114923e158f34e8656ff29`; firmware source `3e19848071ce10874f18c25ace1106aac3e33e1c`.
+> - Full [#46283379338](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46283379338): CI-0701 PASS, HND-0700 PASS, controller parity validation FAIL at job `141410456034`; all 13 firmware/ESP target jobs and Android PASS; dependent release stages skipped.
+> - Poll append-only guard 5/5 and exact base-prefix check PASS; Mbed TLS 3.3.13/4.0.0 PASS; Native Synthetic Journal PASS.
+> - Physical acceptance NOT TESTED; signer/witness, migration/replay and independent QA/release NOT ACCEPTED.
+<!-- PHX-HARDWARE UTC16 FULL TERMINAL:END -->
+
 <!-- PHX-HARDWARE UTC16 LEDGER PRESERVATION:START -->
 > **PHX-HARDWARE UTC16 — append-only ledger history restored; guard CI verified; Full handover rerun pending.**
 >
