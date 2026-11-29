@@ -4096,3 +4096,11 @@ No production sketches, shared API, financial state, pending journal, signer, wi
 - Native #46256033931 job 141324722772 FAIL at QA-owned PAY-0745 clearPending(true/false) assertion; no unsafe calls added.
 - Full #46256033895 validate job 141324781281 FAIL at HND-0700 because handover was older than the code/workflow commit; docs and ledger are updated in the following commit and exact-docs-head rerun required. Target jobs were still running.
 - No production firmware, shared API, financial/pending journal, signer, witness, migration, QA source or COE destination changed. #177 P0, #266 0/7, #34/#31/#32/#43 remain open. PRODUCTION NO-GO.
+
+
+## 2026-11-29 UTC11 — PHX-HARDWARE terminal exact-docs-head CI reconciliation
+
+- Task: PHX-HW-381-POLL-HARNESS-TEMPLATE-RUNNER-SPLIT-20261129T11Z; PR #381 remains OPEN / DRAFT / UNMERGED; source/test SHA 7db102109721b9a7a70041719b714a39b98378a9; docs checkpoint d6fd6db1c0e138353c5106a7bcca068aa03e12bb.
+- Poll docs-head #46256225030 job 141325329158 PASS. Mbed docs-head #46256225116 3/3 PASS: source contract 141325464947, core 3.3.13 job 141325464659, core 4.0.0 job 141325464883.
+- Native docs-head #46256225073 job 141325329181 FAIL at QA-owned PAY-0745 clearPending(true/false) assertion. Full docs-head #46256225181: HND-0700 and CI-0701 PASS; controller protocol parity FAIL; 14/14 target/platform jobs PASS including ESP8266, ESP32 and Android. Update bundle/simulation/signing/publication skipped.
+- This is test-lab modularization only; no production sketch, API, finance, journal, signer, witness, migration, QA source or COE destination changed. Physical coin/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.

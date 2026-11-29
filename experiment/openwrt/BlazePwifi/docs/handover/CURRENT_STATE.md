@@ -1,3 +1,19 @@
+## PHX-HARDWARE UTC11 terminal CI reconciliation (2026-11-29T11:20:25.003Z)
+
+- **PR #381** remains OPEN / DRAFT / UNMERGED. Source/test commit: `7db102109721b9a7a70041719b714a39b98378a9`; docs head before this reconciliation: `d6fd6db1c0e138353c5106a7bcca068aa03e12bb`.
+- **Poll docs-head #46256225030**, job `141325329158`: PASS. The new template/runner split and AST boundary guard pass on exact docs head; both ESP8266 and ESP32 deny/poll host labs pass.
+- **Mbed docs-head #46256225116**: 3/3 PASS — source contract job `141325464947`, ESP32 core 3.3.13 job `141325464659`, core 4.0.0 job `141325464883`. The prior source-head matrix #46256033796 also completed 3/3 PASS.
+- **Native docs-head #46256225073**, job `141325329181`: FAIL at inherited QA-owned PAY-0745 assertion requiring `clearPending(true/false)`; deny-only candidate intentionally has no such callsites.
+- **Full docs-head #46256225181**: HND-0700 job `141325452426` PASS; CI-0701 PASS; controller protocol parity step FAIL. All 14/14 target/platform jobs completed PASS, including ESP8266, ESP32 and Android. Update bundle, simulations, signing handoff and publication remained SKIPPED.
+- The earlier source-head Full failure at HND-0700 was corrected by the preceding handover/ledger commit. The docs-head Full run now passes HND-0700; the remaining Full blocker is controller protocol parity.
+- **Status:** source contract and target build matrix CI VERIFIED; host pulse model SIMULATED only; Native/Full integration BLOCKED; physical GPIO/relay, coin, electrical recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+- No production sketch, controller API, pending journal/disposition, finance, signer, witness, migration, QA source or COE destination changed. No flash, reset, live money, merge, release tagging or deployment.
+- Master #288 role/matrix remains stale at docs `8f949f66` / source `f442fa37`; Master-owned refresh requested to the current source/docs heads.
+
+**Next exact action:** Master refreshes #381 role/matrix pins; CORE/QA resolve the authenticated controller and pending-disposition contract; Hardware revalidates exact-head CI before the next owned task.
+
+---
+
 ## PHX-HARDWARE UTC11 — poll-lab C++ template/runner split (2026-11-29T11:13:49.280Z)
 
 - **Task:** `PHX-HW-381-POLL-HARNESS-TEMPLATE-RUNNER-SPLIT-20261129T11Z`; **role:** PHX-HARDWARE.

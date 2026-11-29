@@ -37,3 +37,17 @@ No production `.ino`, shared controller API, pending journal, finance, signer, w
 - PRODUCTION READY: **NO-GO**.
 
 No flash, reset, live money, production migration, signer provisioning, merge, release tagging or deployment.
+
+
+---
+
+## Terminal exact-docs-head CI update (2026-11-29T11:20:25.003Z)
+
+The docs-head reruns are now terminal:
+
+- Poll #46256225030 job 141325329158: PASS; module boundary and both board deny/poll labs pass.
+- Mbed #46256225116: 3/3 PASS — source contract 141325464947, core 3.3.13 job 141325464659, core 4.0.0 job 141325464883.
+- Native #46256225073 job 141325329181: FAIL at QA-owned PAY-0745 clearPending(true/false) assertion.
+- Full #46256225181: HND-0700 and CI-0701 PASS; Controller protocol parity FAIL; 14/14 target/platform jobs PASS, including ESP8266, ESP32 and Android. Update bundle, simulations, signing and publication remain SKIPPED.
+
+This supersedes the interim "in progress" statements above. The remaining integration failures are not caused by the harness split: candidate controller parity still lacks the approved config_revision and pending-disposition semantics. No lexical decoys, unsafe callsites, production firmware changes, or release actions were introduced. Physical acceptance remains NOT TESTED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
