@@ -1,3 +1,16 @@
+## PHX-MASTER UTC00 — 00:39Z exact-head evidence and COE #26 narrative revalidation (2026-11-29T00:39:12Z)
+
+[UTC00 full audit](PHX_MASTER_UTC00_20261129_HW381_EVIDENCE_SNAPSHOT_COE26_PR_BODY_AND_MASTER_BASE_AUDIT.md).
+
+- #381 remains OPEN/DRAFT at docs head 913316bd, source/test 8ed7b58e. Exact Poll #46203760378 PASS; Mbed #46203760401 3/3 PASS; Full #46203760418 FAIL at QA-owned Controller protocol parity after 14/14 target/platform jobs PASS.
+- The PR body has four "LATEST" snapshots for the same docs head, including intermediate target counts; current GitHub job state is terminal. PROJECT_HANDOVER, CURRENT_STATE and the dedicated #381 handover still do not record 913316bd/current 462037 runs. Hardware owns these files.
+- COE #26 remains FROZEN at b382d233: all five exact-head candidate workflows are CANCELLED; its PR narrative still claims broad integration/95% readiness. No staging or destination write.
+- Master PR #288 is 1 commit behind current main, remains mergeable, and all 283 existing changed paths are coordination-only. No rebase/merge performed.
+- Branch metadata reports protected=false for Experiments main/development and COE main; both ruleset lists empty. Private Drive v11/newer corrections NOT_RECOVERED; no Drive connector. CORE remained read-only.
+- Cleanup #266 OPEN / 0-of-7; P0 #177 OPEN; Master tests/CI NOT RUN; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC00 — #381 handover freshness correction, #340 lineage and COE #26 hold (2026-11-29T00:10:24Z)
 
 [UTC00 full audit](PHX_MASTER_UTC00_20261129_HW381_HANDOVER_FRESHNESS_340_LINEAGE_COE26_ROLE_CI_AUDIT.md).
