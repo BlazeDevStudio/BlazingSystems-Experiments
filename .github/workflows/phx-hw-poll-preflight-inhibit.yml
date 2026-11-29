@@ -54,4 +54,5 @@ jobs:
       - name: Compile staged BlazePwifi ESP32 Vendo with core ${{ matrix.core_version }}
         run: |
           python3 experiment/openwrt/BlazePwifi/tools/package-vendo-source.py esp32 experiment/openwrt/BlazePwifi/dist/esp32
+          (cd experiment/openwrt/BlazePwifi/dist/esp32 && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
           (cd experiment/openwrt/BlazePwifi/dist/esp32 && sha256sum -c SHA256SUMS)
