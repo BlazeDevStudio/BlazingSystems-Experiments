@@ -71,11 +71,19 @@ if entry_imports != {"gpio_write_authority_lab_cases"} or top_level_functions(en
         "CLI entry point must only import the case runner and define no implementation"
     )
 
-allowed_entry_nodes = (ast.ImportFrom, ast.If)
-if any(not isinstance(node, allowed_entry_nodes) for node in entry.body):
+entry_nodes = list(entry.body)
+if (
+    entry_nodes
+    and isinstance(entry_nodes[0], ast.Expr)
+    and isinstance(entry_nodes[0].value, ast.Constant)
+    and isinstance(entry_nodes[0].value.value, str)
+):
+    entry_nodes = entry_nodes[1:]
+if any(not isinstance(node, (ast.ImportFrom, ast.If)) for node in entry_nodes):
     raise SystemExit("CLI entry point contains duplicated implementation or extra setup")
+
 main_guards = [
-    node for node in entry.body
+    node for node in entry_nodes
     if isinstance(node, ast.If)
     and isinstance(node.test, ast.Compare)
     and isinstance(node.test.left, ast.Name)
@@ -89,7 +97,12 @@ if len(main_guards) != 1 or len(main_guards[0].body) != 1:
 call = main_guards[0].body[0]
 if not isinstance(call, ast.Expr) or not isinstance(call.value, ast.Call):
     raise SystemExit("CLI main guard must contain a direct main() call")
-if not isinstance(call.value.func, ast.Name) or call.value.func.id != "main" or call.value.args or call.value.keywords:
+if (
+    not isinstance(call.value.func, ast.Name)
+    or call.value.func.id != "main"
+    or call.value.args
+    or call.value.keywords
+):
     raise SystemExit("CLI main guard must call imported main() without arguments")
 
 print("GPIO_WRITE_LAB_MODULE_BOUNDARIES_PASS contract -> cases -> thin CLI entry")
