@@ -3994,3 +3994,19 @@ An initial fixture commit `e81469c8` used an over-escaped newline and was not co
 - **Blockers/owners:** CORE owns authenticated register/poll/receipt/disposition; QA owns PAY-0745/controller semantic parity; MASTER owns role/matrix pins. Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` is not available in the Library and no Google Drive connector is exposed. COE #26 remains FROZEN; no staging/migration.
 - **Rollback/data integrity:** revert only the documentation checkpoint commit; no firmware, customer, coin, finance, relay, witness, migration or release state was changed.
 - **NEXT EXACT ACTION:** rerun Full on the synchronized docs checkpoint; verify freshness and HND-0700, then record any downstream failure separately. Keep coin/relay admission denied; do not add dummy PAY-0745 callsites.
+
+---
+## PHX-HARDWARE UTC07 — GPIO writer lab module split (2026-11-29)
+
+- **ID:** PHX-HW-381-GPIO-WRITER-LAB-MODULARIZATION-20261129T07Z
+- **Priority/status:** P2 cleanup; source committed, docs synchronized, exact-head CI partially verified.
+- **Repository/branch:** `BlazeDevStudio/BlazingSystems-Experiments` / `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- **Source commits:** `0a298c42eaa647a827f741270b6f2b43853d6f9b` (first module-guard attempt; Poll failed at entrypoint-docstring handling) and `648a21cb43eac14926acd85561bd4a5b4fe6330f` (corrected module guard).
+- **Paths:** `gpio_write_authority_lab.py`, new `gpio_write_authority_lab_cases.py`, new `gpio_write_authority_lab_module_contract.py`, `.github/workflows/phx-hw-active-v06-poll-intake-deny.yml`.
+- **Change:** split the GPIO mutation lab into a source contract, board cases/orchestrator and thin CLI; added AST ownership/import-boundary regression; added workflow path triggers and exact-source step. No production sketch or shared API changed.
+- **Exact source test:** Poll run [46239172264](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172264), job `141271856945`, PASS; module boundary check and GPIO writer suite (66/66 negative mutations) passed.
+- **Failure retained:** initial Poll [46239135821](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239135821), job `141271739754`, failed at module guard; corrected in `648a21c`. Native [46239172273](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172273), job `141271857105`, fails QA-owned PAY-0745. Mbed [46239172280](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172280) pending. Full [46239172263](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172263), validation job `141271958740`, failed pre-sync handover freshness; docs checkpoint now advanced.
+- **Readiness:** CI VERIFIED for the GPIO host-lab/module boundary only; SIMULATED poll model; physical hardware NOT TESTED; production NO-GO.
+- **Risk/rollback:** isolated role branch and test-only modules; rollback by reverting the source commit(s), no device state or customer data touched.
+- **NEXT ACTION:** revalidate exact docs-head Poll/Mbed/Full; preserve fail-closed admission; CORE/QA resolve authenticated producer and PAY-0745 semantics.
+

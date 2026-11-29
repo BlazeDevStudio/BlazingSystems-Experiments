@@ -1,3 +1,45 @@
+## PHX-HARDWARE UTC07 — GPIO writer lab module split (2026-11-29)
+
+**Role:** PHX-HARDWARE · **Task:** PHX-HW-381-GPIO-WRITER-LAB-MODULARIZATION-20261129T07Z  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments` · **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381) OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22` · **Parent stack:** #354@`fc842342596786e072630179acfbbc4feeb2ba02`  
+**Source/test commit:** [`648a21cb43eac14926acd85561bd4a5b4fe6330f`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/648a21cb43eac14926acd85561bd4a5b4fe6330f)  
+**Docs checkpoint:** this commit; exact docs HEAD is recorded in the PR body and #172/#177 BLAZE-COMMS/1 pointers.
+
+### Actual source cleanup
+
+The Hardware-owned GPIO writer mutation lab was split into reviewable responsibilities without changing firmware behavior:
+
+- `gpio_write_authority_lab_contract.py` remains the source-only rule/analysis module.
+- `gpio_write_authority_lab_cases.py` owns board fixtures, failure injections and suite orchestration.
+- `gpio_write_authority_lab.py` is now a thin stable CLI entry point.
+- `gpio_write_authority_lab_module_contract.py` rejects duplicated implementation, import cycles and boundary drift.
+- The Poll Intake workflow now includes the new case/module-contract paths and executes the module-boundary check before the GPIO mutation suite.
+
+The unused direct `firmware_source_extract.mask_non_code` import was removed from the case runner. No production `.ino`, controller API, finance, pending-journal, signer, witness, migration, QA-owned source or COE destination changed.
+
+### Exact-source CI at `648a21c`
+
+- Poll [#46239172264](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172264), job `141271856945`: **PASS**. Exact checkout passed the poll-lab module guard, poll/relay/pending-evidence host harness, remote-config deny lab, request-auth guard, output-enable lab, new GPIO module-boundary guard and 66/66 GPIO writer negative mutations. Host behavior remains SIMULATED; physical markers remain zero.
+- Initial Poll [#46239135821](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239135821), job `141271739754`: **FAIL** at the new GPIO module guard because the first implementation did not allow the documented entrypoint module docstring. Corrected by `648a21c`; final Poll at that SHA passes.
+- Native [#46239172273](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172273), job `141271857105`: **FAIL** at QA-owned PAY-0745 `clearPending(true/false)` semantic assertion. Hardware did not add disposition callsites.
+- Mbed [#46239172280](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172280): **PENDING** at this docs-sync snapshot.
+- Full [#46239172263](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46239172263), validate job `141271958740`: **FAIL** at mandatory handover freshness because this source commit preceded the current handover checkpoint. This is the expected pre-sync result; the docs checkpoint is being advanced now. It is not a Full success and downstream gates remain unverified.
+
+### Status and ownership
+
+GPIO lab module boundaries + 66 mutation cases: **CI VERIFIED** on source SHA `648a21c`.  
+Poll/pulse wait behavior: **SIMULATED** only.  
+Physical coin/GPIO/relay/electrical recovery, LittleFS power-loss, 150 controlled power cuts and 30-device/24-hour soak: **NOT TESTED**.  
+PAY-0745: **FAILED** under QA-owned assertion.  
+Authenticated register/poll/receipt/disposition contract: CORE-owned and not approved for positive admission.  
+Controller `config_revision` parity: QA/CORE contract blocker; do not add dummy fields.  
+Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff: **NOT ACCEPTED**.
+
+**Next exact action:** verify docs-head Poll/Mbed/Full workflows after this handover sync; preserve deny-only admission and route PAY-0745/controller contract decisions to CORE/QA/Master. No flash, merge, migration or release.
+
+---
+
 ## PHX-HARDWARE UTC06 — current exact-source and handover reconciliation
 
 **Role:** PHX-HARDWARE · **Repository:** `BlazeDevStudio/BlazingSystems-Experiments`
