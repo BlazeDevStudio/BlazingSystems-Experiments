@@ -103,6 +103,29 @@ def verify_board(name: str, path: Path):
         )
     print(f"POLL_GUARD_APPLY_OUTPUTS_MACRO_MUTATION_REJECTED {name}")
 
+    # RED fixture: a function-like digitalRead macro can turn every active-low
+    # coin sample into HIGH, silently hiding a physical pulse while the lexical
+    # digitalRead(runCoinPin) call remains present in loop().
+    digital_read_macro_mutated_source = source.replace(
+        "void loop()",
+        "#define digitalRead(pin) HIGH\\nvoid loop()",
+        1,
+    )
+    if digital_read_macro_mutated_source == source:
+        raise AssertionError(f"{name}: digitalRead macro mutation anchor missing")
+    try:
+        poll_guard_locations(digital_read_macro_mutated_source)
+    except AssertionError as exc:
+        if "digitalRead" not in str(exc):
+            raise AssertionError(
+                f"{name}: digitalRead macro mutation failed for an unexpected reason: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(
+            f"{name}: digitalRead macro override mutation was not rejected"
+        )
+    print(f"POLL_GUARD_DIGITALREAD_MACRO_OVERRIDE_MUTATION_REJECTED {name}")
+
     # Compile the extracted functions with applyOutputs neutralized only while
     # denyRemoteControl() is defined, then restore the real function for main().
     macro_neutralized_deny_fn = (
