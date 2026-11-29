@@ -1,3 +1,18 @@
+## PHX-HARDWARE UTC11 — poll runner timeout guard final source/test checkpoint (2026-11-29T11:47:30Z)
+
+- **Role/task:** PHX-HARDWARE · `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`
+- **PR:** [#381](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/381), OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- **Source change:** bounded compiler (30 s) and harness (5 s) subprocesses, labeled TimeoutExpired diagnostics with partial output, AST enforcement, and three failure-injection tests (compile timeout, harness timeout, nonpositive timeout rejected before subprocess start).
+- **Test-first RED:** Poll #46258394444 job 141332210696 failed as expected because compile/run TimeoutExpired escaped uncaught and no timeout kwarg was passed.
+- **GREEN source-head Poll:** #46258536596 job 141332656476 PASS; PR Poll #46258543636 job 141332677409 PASS. The first two timeout cases passed 2/2; existing poll/deny/relay/pending and 66 GPIO writer mutations passed. The third nonpositive-timeout guard test is added in this atomic source+handover checkpoint and will be verified by the new exact-head Poll run.
+- **Mbed source-head:** #46258543630 completed 3/3 PASS — source contract 141332926762, core 3.3.13 job 141332926561, core 4.0.0 job 141332926711.
+- **Native:** #46258543637 job 141332677658 FAIL at QA-owned PAY-0745 `clearPending(true/false)` assertion; no dummy/unsafe calls added.
+- **Full source-head:** #46258543634 validate job 141332806276 FAIL at HND-0700 because source SHA 6ee3bfd had not yet been included in canonical handovers; all 14/14 target/platform jobs completed PASS. This commit synchronizes source and handovers atomically; the resulting Full run must be checked at this head.
+- **Scope:** no production sketch, shared API, finance, pending journal, signer, witness, migration, QA-owned source or COE destination changed. Coin/relay admission remains denied.
+- **Readiness:** host-lab runner checks CI VERIFIED; pulse behavior SIMULATED; physical coin/GPIO/relay/electrical acceptance and 150 power cuts / 30-device 24-hour soak NOT TESTED; signer/witness, v1→v2 migration, durable accounting/replay and independent release signoff NOT ACCEPTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+---
+
 ## PHX-HARDWARE UTC11 — bounded poll-lab subprocess deadlines (2026-11-29T11:44:30Z)
 
 - **Role/task:** PHX-HARDWARE · `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`

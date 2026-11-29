@@ -4,7 +4,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from poll_preflight_inhibit_lab_runner import compile_and_run
+from poll_preflight_inhibit_lab_runner import _run_with_timeout, compile_and_run
 
 
 class PollRunnerTimeoutTests(unittest.TestCase):
@@ -20,6 +20,12 @@ class PollRunnerTimeoutTests(unittest.TestCase):
                 compile_and_run("", "", True, "compile-timeout")
             self.assertIn("partial compile output", str(raised.exception))
             self.assertEqual(run.call_args.kwargs.get("timeout"), 30)
+
+    def test_nonpositive_timeout_is_rejected_before_process_start(self):
+        with patch("poll_preflight_inhibit_lab_runner.subprocess.run") as run:
+            with self.assertRaisesRegex(ValueError, "timeout must be positive"):
+                _run_with_timeout(["must-not-run"], 0, "invalid-timeout")
+            run.assert_not_called()
 
     def test_harness_timeout_is_reported_after_successful_compile(self):
         compiled = subprocess.CompletedProcess(

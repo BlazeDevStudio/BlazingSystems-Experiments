@@ -1,3 +1,15 @@
+## PHX-HARDWARE UTC11 — poll runner timeout guard
+
+- Compiler and harness subprocesses now have 30 s / 5 s deadlines; TimeoutExpired diagnostics retain partial output.
+- Failure injection: RED #46258394444 job 141332210696; GREEN Poll #46258536596 job 141332656476 and PR Poll #46258543636 job 141332677409. Mbed #46258543630 completed 3/3 PASS.
+- Added a third test ensuring zero/negative timeout is rejected before starting a subprocess. This test is included with the handover update in the current source+docs checkpoint; exact-head Poll/Full revalidation pending.
+- Native #46258543637 still fails at QA-owned PAY-0745. Full #46258543634 failed HND-0700 freshness before this handover sync; all 14/14 target/platform jobs passed. Exact-head Full rerun required.
+- No production sketch or shared API changed. Coin/relay denied. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
+See [narrow UTC11 handover](2026-11-29-hw-poll-runner-timeout-utc11.md).
+
+---
+
 ## PHX-HARDWARE UTC11 — poll-lab subprocess timeout guard
 
 - Source/test SHA: `6ee3bfd7f90454a9b43c5e4c22db2e2c676e7850`; PR #381 remains OPEN / DRAFT / UNMERGED.

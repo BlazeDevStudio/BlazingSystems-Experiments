@@ -4116,3 +4116,15 @@ No production sketches, shared API, financial state, pending journal, signer, wi
 - No production sketch, controller API, financial state, pending journal, signer, witness, migration, QA source or COE destination changed. Coin/relay admission remains denied.
 - Runner and host-lab checks CI VERIFIED; pulse behavior SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
 
+
+
+## 2026-11-29 UTC11 — PHX-HARDWARE poll runner timeout guard and invalid-timeout test
+
+- Task `PHX-HW-381-POLL-RUNNER-TIMEOUT-20261129T11Z`; PR #381 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-poll-lab-modularize-20261128-utc22`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02`.
+- Bounded poll-lab C++ compile to 30 seconds and generated harness execution to 5 seconds. TimeoutExpired now becomes a labeled assertion with captured partial stdout/stderr. Both runner entry points use the helper; AST contract enforces positive finite constants and timeout forwarding.
+- Test-first RED: Poll #46258394444 job 141332210696 failed as expected for uncaught compile/harness TimeoutExpired. GREEN source-head Poll #46258536596 job 141332656476 and PR Poll #46258543636 job 141332677409 PASS; first two timeout tests 2/2 PASS. Mbed #46258543630 3/3 PASS.
+- Added a third negative test to ensure nonpositive timeout values fail before any subprocess starts. This source/test update is committed atomically with the canonical handover and ledger update; exact-head Poll/Full revalidation pending.
+- Native #46258543637 job 141332677658 FAIL at QA-owned PAY-0745; no dummy disposition calls. Full #46258543634 validate job 141332806276 FAIL at HND-0700 freshness before this handover sync; all 14/14 target/platform jobs PASS.
+- No production sketches, shared API, financial state, pending journal, signer, witness, migration, QA source or COE destination changed. Coin/relay admission remains denied.
+- Host-lab runner CI VERIFIED; pulse behavior SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+
