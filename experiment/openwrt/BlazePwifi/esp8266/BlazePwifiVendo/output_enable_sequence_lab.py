@@ -119,6 +119,30 @@ def compile_macro_header_override_and_expect_rejected(board: str, name: str, gua
 def verify_gpio_writer_macro_compile_guard_regressions(board: str, source: str) -> None:
     """Test missing guards and included-header macro overrides for every writer primitive."""
     guards = assert_gpio_writer_macro_compile_guards(source)
+
+    # A legal continued include shortens the normalized preprocessor view.
+    # Guard extraction must still return the exact original source block.
+    continued_include = "#include \\\n<phx-continued-header.h>\n" + source
+    continued_guards = assert_gpio_writer_macro_compile_guards(continued_include)
+    for name, guard in continued_guards.items():
+        if not guard.rstrip().endswith("#endif"):
+            raise RuntimeError(
+                f"{board}: continued include shifted compile-guard source offsets: {name}"
+            )
+        mutated = continued_include.replace(guard, "", 1)
+        if mutated == continued_include:
+            raise RuntimeError(
+                f"{board}: continued include prevented exact {name} guard mutation"
+            )
+        try:
+            assert_gpio_writer_macro_compile_guards(mutated)
+        except RuntimeError:
+            pass
+        else:
+            raise RuntimeError(
+                f"{board}: continued include {name} guard mutation was not rejected"
+            )
+
     for name, guard in guards.items():
         mutated = source.replace(guard, "", 1)
         if mutated == source:
