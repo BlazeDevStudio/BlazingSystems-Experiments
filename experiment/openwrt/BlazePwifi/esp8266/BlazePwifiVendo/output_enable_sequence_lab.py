@@ -347,7 +347,17 @@ void fixture() {
             continue
         raise RuntimeError(f"source extractor accepted {label}")
 
-    print("SOURCE_EXTRACTOR_LEXICAL_REGRESSION_PASS comments strings chars raw-strings malformed-input")
+    nested_fixture = r'''
+void fixture(int value = choose(1, 2)) {
+    const char *prefixed = u8R"tag(prefixed braces { } and quotes " )tag";
+    if (value) { actual_poll(); }
+}
+'''
+    nested = extract(nested_fixture, "fixture")
+    if "actual_poll();" not in nested or "prefixed braces" not in nested:
+        raise RuntimeError("source extractor failed nested-parameter/prefixed-raw-string fixture")
+
+    print("SOURCE_EXTRACTOR_LEXICAL_REGRESSION_PASS comments strings chars raw-strings nested-parameters malformed-input")
 
 
 verify_extractor_lexical_regressions()
