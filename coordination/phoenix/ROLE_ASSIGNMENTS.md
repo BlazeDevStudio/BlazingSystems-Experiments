@@ -1,3 +1,24 @@
+## PHX-MASTER UTC14 — exact live role heads and CI (2026-11-29T14:42:36Z)
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS; CORE remains owner-only. |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) and native-auth [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS. |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL: HND-0700 freshness and ESP32 `mbedtls/sha256.h` missing. API21/23 [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), native-auth [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), APK identity [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340) PASS. |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS. |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS. |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow returned; base Master `b1ca02e2` is stale. |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow returned; mergeable=false. |
+| HARDWARE #381 | docs `8ad96e67463efd8ece37899810e822dafb7d052f`; source/test `9d0f8a91e01d097fe707c3e7c00deb129584abeb`; parent #354@`fc842342596786e072630179acfbbc4feeb2ba02` | Poll [#46261961361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261961361) PASS; Mbed [#46261961368](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261961368) 3/3 PASS; Native [#46261961398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261961398) FAIL at PAY-0745; Full [#46261961393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46261961393) FAIL at controller parity. HND-0700/CI-0701 and 14/14 targets + Android PASS; downstream release stages skipped. |
+| HARDWARE #382 | docs `ec182a2089af9141f8cb90cb4d4d607f3400b4de`; source/test `5c2790ddbe7f612778c5306b602f77a11942078d`; firmware source `3e19848071ce10874f18c25ace1106aac3e33e1c`; direct child of active v0.6@`2fbd2475e9f54878c316fa7cea2f228386b0e859` | Poll [#46272910810](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46272910810) PASS; Native [#46272910816](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46272910816) PASS; Full [#46272910891](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46272910891) FAIL only at `tests/controllers.sh` / Controller protocol parity. HND-0700/CI-0701, ESP8266, ESP32, Android and 14/14 target/platform jobs PASS. |
+| COE RELEASE #35 | `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3` | Case-collision [#45897198239](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198239) PASS; sandbox [#45897198204](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198204) and Hardware/Shared [#45897198326](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198326) FAIL. |
+| COE CORE #45 | `9d76a134c1f6512aa40c20ec4d247306a71a8cce` | Overlay/Shell [#44295049727](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44295049727) and case-collision [#44295049903](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44295049903) PASS. |
+| COE INTERCON #49 | `aeb8ff11b2f5db9a5f86280ab62ab988245f3919` | Stage 5.1 [#44646341873](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341873) and case-collision [#44646341992](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341992) PASS; Hardware/Shared [#44646341922](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341922) FAIL. |
+
+HARDWARE #382's PR description still pins source/test `885e5a5d`; its exact-head handovers at `ec182a20` identify `5c2790dd`. Master records the discrepancy but does not edit Hardware-owned PR text or source. CORE and QA retain producer/assertion ownership.
+
+---
+
 ## PHX-MASTER UTC13 — exact live role heads and CI (in-hour refresh 2026-11-29T13:40:29Z)
 
 | Role / PR | Exact head | Exact-head evidence |

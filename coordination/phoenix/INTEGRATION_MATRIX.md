@@ -1,3 +1,19 @@
+## PHX-MASTER UTC14 — integration and migration matrix (2026-11-29T14:42:36Z)
+
+| Boundary | Exact refs | Result |
+|---|---|---|
+| Active v0.6 P0 #177 | branch `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; ESP8266 blob `12c4bb82b6fddafe813674a0b5f692c1d3634073`; ESP32 blob `29f1125d52ff474a0d028ad41f7af201be1f0f9d` | OPEN: ESP8266 synchronous poll line 354 precedes first sample line 357; ESP32 poll line 314 precedes first sample line 318. Issue #177 body still pins `9df0a7e7`, 78 commits behind the current branch. Source inspection only; no physical acceptance. |
+| HARDWARE #381 | docs `8ad96e67`; source/test `9d0f8a91`; parent #354@`fc842342` | Poll/Mbed PASS; Native PAY-0745 FAIL because this candidate lacks `clearPending(true/false)`; Full controller parity FAIL because `config_revision` is absent. |
+| HARDWARE #382 | docs `ec182a20`; source/test `5c2790dd`; firmware source `3e198480`; base active v0.6@`2fbd2475` | Separate deny-only direct child of active v0.6, not stacked on #381/#354. Both board candidates retain `clearPending(true)` and `clearPending(false)`; neither contains `config_revision`, which `tests/controllers.sh` requires. Poll and Native PASS; Full fails only at controller parity. PSA SHA-256 change removes the old `mbedtls/sha256.h` compile failure; current Full ESP32 job passes. No positive admission or physical acceptance. |
+| COE #26 source/destination trees | source Experiments@`6d4c9b487af4d768c4d7627654d119417fcc6e00`; destination PR #26@`b382d233ff06c8791b1028bed3c617cc7b670d12` | Non-truncated trees: 2,391 source entries / 286 destination entries; COE main has 3 entries. All 61 runtime source/destination blob+mode records match intake; actual 46 identical / 15 derived vs stale summary 47/14. |
+| COE #26 tests | same exact trees; intake blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`; map blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9` | Four original test paths all exist and match their declared source/destination blobs: 2 byte-identical, 2 intentionally derived. All 15 derived tests exist and match declared blob/mode. Map has 18 rows (4 original +14 derived), omits `voucher_txn_journal.sh`, and has stale `run_focus.sh` (`fa1f4f2c` vs actual `2b7b861e`) and `member_txn_journal.sh` (`01dc9c65` vs actual `d04df3c6`) hashes. |
+| COE #26 legal scope | same exact source/destination trees | 4/4 exact blob+mode identities: PisoWiFi root LICENSE, QR vendor LICENSE, TailAdmin LICENSE and TailAdmin NOTICE.md. This is scoped artifact identity, not a blanket legal clearance. |
+| COE #26 branch / CI | manifest destination branch `feature/pisowifi-cleanup-stabilization`; live PR #26 branch `integration/ecosystem-nonproprietary-candidate-20261111` | Branch pin mismatch; five candidate workflows CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632. FROZEN / NO STAGING. |
+
+The #26 PR narrative claims all five modules are unified and the licensing/privacy conflict is resolved; current exact evidence only supports the scoped PisoWiFi intake above. No broad five-module integration or blanket license clearance is accepted. No COE staging, copy, move, overwrite, cherry-pick or destination write occurred.
+
+---
+
 ## PHX-MASTER UTC13 — integration and migration matrix (in-hour refresh 2026-11-29T13:40:29Z)
 
 | Boundary | Exact refs | Result |

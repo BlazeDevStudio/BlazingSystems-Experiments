@@ -1,3 +1,18 @@
+## 7.31 HARDWARE #381 / #382 — distinct deny-only and controller-parity boundaries (2026-11-29T14:42:36Z)
+
+Do not collapse the two Hardware tracks into one result:
+
+- **#381** is a cleanup/host-lab child of #354. Its current candidate lacks both `clearPending(true)` and `clearPending(false)`, so Native PAY-0745 fails; it also lacks `config_revision`, so Full controller parity fails.
+- **#382** is a separate direct child of active v0.6. It preserves both pending-disposition callsites on ESP8266 and ESP32 and therefore does not inherit #381's PAY-0745 failure. It still lacks `config_revision`, which `tests/controllers.sh` requires, so its current Full run fails at Controller protocol parity.
+- #382's ESP32 digest helper now uses public PSA Crypto APIs and fails closed on PSA init/hash/length errors. The previous `mbedtls/sha256.h` compile failure is resolved: the current Full run's ESP32 job passes, and the dedicated core 3.3.13 / 4.0.0 PSA matrix passed at commit `7483768ee89c77e6062bfc85c2c2d29d92d87b0e`. Host vectors use a fixed PSA stub and are not cryptographic certification.
+- Both tracks remain deny-only. Do not insert a lexical `config_revision` decoy, dummy pending calls, invented producer semantics, or weakened QA assertions to obtain a green workflow.
+- CORE owns the authenticated/versioned register-poll-receipt-disposition producer contract and golden vectors; HARDWARE owns firmware consumer/intake and host labs; QA owns independent source-linked semantics; MASTER owns cross-role architecture and integration only.
+- Active v0.6 remains P0 #177: poll-before-first-sample on both boards. #382 is a candidate, not a fix to the active branch. Physical coin/relay/electrical acceptance remains NOT TESTED.
+
+Positive coin/relay admission stays blocked until CORE's approved producer contract, QA's independent assertions, target builds, durable-state and anti-rollback evidence, and physical acceptance are independently verified.
+
+---
+
 ## PHX-MASTER UTC13 — controller, pending-disposition and startup-deny boundary (2026-11-29T13:28:46Z)
 
 HARDWARE #381 docs head 8ad96e67; source/test 9d0f8a91; parent #354@fc842342. Poll and Mbed pass; Native PAY-0745 fails because the deny-only candidate lacks clearPending(true/false); Full controller parity fails because candidate sketches lack config_revision required by tests/controllers.sh. No dummy fields/calls or QA weakening.

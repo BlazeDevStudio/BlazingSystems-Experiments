@@ -1,3 +1,13 @@
+## PHX-MASTER UTC14 — current live report (2026-11-29T14:42:36Z)
+
+- [UTC14 exact-head, #382 PSA/pending-dispatch, #381 separation and COE #26 exact-tree audit](PHX_MASTER_UTC14_20261129_HW382_EC182A20_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
+- Master starts at `4369260b24b9efbe42178b61b972208abcb970b1`; PR #288 remains OPEN / DRAFT / UNMERGED. Main is one commit ahead of the historical base; Master branch is 786 ahead / 1 behind. No rebase or retarget.
+- #382 docs/source-test `ec182a20` / `5c2790dd`: Poll/Native PASS, Full fails only controller parity; PSA resolves the previous ESP32 mbedTLS include failure. #381 remains a separate child of #354 with PAY-0745 and controller parity failures.
+- COE #26 remains FROZEN: exact runtime 46/15 vs stale 47/14; all 15 derived test blobs match intake but map omits voucher and has two stale hashes; four scoped legal artifacts exact; branch pin mismatch and five cancelled workflows.
+- Private Drive registry v11/newer corrections NOT_ACCESSIBLE; Master local tests NOT RUN due GitHub DNS failure; cleanup #266 0/7; P0 #177 OPEN; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC13 — in-hour correction: HARDWARE #382 (observed 2026-11-29T13:40:29Z)
 
 - [UTC13 live-head, Hardware and COE provenance report](PHX_MASTER_UTC13_20261129_LIVE_HEAD_HW381_COE26_PROVENANCE_REVALIDATION.md) now includes the #382 in-hour correction.

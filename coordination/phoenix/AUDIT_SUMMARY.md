@@ -1,3 +1,20 @@
+## PHX-MASTER UTC14 — exact-head and provenance audit (2026-11-29T14:42:36Z)
+
+Master-only coordination update. New report: [PHX-MASTER UTC14 #382 / COE #26 exact-tree revalidation](PHX_MASTER_UTC14_20261129_HW382_EC182A20_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
+
+- Master starting HEAD `4369260b24b9efbe42178b61b972208abcb970b1`; PR #288 OPEN / DRAFT / UNMERGED. Live main `6be5d19b`; historical PR base `f4e8a891`. Compare shows main is 1 commit ahead of the merge base (one 943-line `promp CallerID` file) and Master is 786 commits ahead / 1 behind. No rebase, retarget or merge.
+- #382 current docs/source-test heads `ec182a20` / `5c2790dd`, firmware source `3e198480`. Poll #46272910810 PASS; Native #46272910816 PASS; Full #46272910891 fails only at Controller protocol parity (`config_revision` absent). ESP8266/ESP32/Android and 14/14 target/platform jobs pass. Old ESP32 mbedTLS include failure is fixed by PSA; Hardware PR body still pins stale source/test `885e5a5d`.
+- #381 remains separate at docs/source-test `8ad96e67` / `9d0f8a91`, child of #354; Native PAY-0745 and Full controller parity fail.
+- Active v0.6 P0 #177 remains OPEN; its issue body source pin `9df0a7e7` is 78 commits behind active branch `2fbd2475`. Poll-before-first-sample remains at ESP8266 354→357 and ESP32 314→318.
+- COE #26 remains FROZEN / NO STAGING. Exact tree recount: 2,391 source / 286 destination / 3 COE main entries; runtime 61/61 manifest blob+mode matches, actual 46/15 vs stale 47/14; four original test mappings (2 identical, 2 derived), 15/15 derived tests match intake, map missing voucher and two hashes stale; four scoped legal artifacts exact; five candidate workflows cancelled; destination branch pin mismatch.
+- OWNERSHIP_ROUTES remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. No source ownership or migration route changed.
+- Private Drive v11 and newer corrections NOT ACCESSIBLE; no Google Drive connector/action surfaced. No older snapshot substituted or private registry content published.
+- The other enabled Phoenix development automation surfaced in the live inventory is PHX-HARDWARE; no enabled task with the exact title “Blaze Production Continuation” surfaced. It was left untouched; CORE remains owner-only and no parallel CORE work was started.
+- Master local suite, `verify_coordination.py` and `test_architecture_contracts.py` NOT RUN: local `git ls-remote` failed because this environment cannot resolve github.com. API-backed source/tree and exact-head CI inspections were executed. Physical tests NOT TESTED.
+
+**PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified. No merge, release, signing, flashing, secret provisioning, payment operation or financial migration occurred.
+
+---
 ## PHX-MASTER UTC13 — in-hour audit summary (2026-11-29T13:40:29Z)
 
 Master-only correction on the existing draft PR #288. HARDWARE #382 was present in the live open-PR inventory but absent from the 13:28Z Master snapshot; it is now registered without changing ownership. #382 docs/source-test 902de9b5 / 885e5a5d, direct child of active v0.6@2fbd2475: Poll #46264627713 PASS, Native #46264627719 PASS, Full #46264627759 FAIL at ESP32 mbedtls/sha256.h and `tests/controllers.sh` config_revision parity. Deny-only; pending journal preserved; no physical acceptance. #381 remains a separate child of #354 with its own PAY-0745 and controller-parity failures.
