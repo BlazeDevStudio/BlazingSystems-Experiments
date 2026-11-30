@@ -2728,3 +2728,16 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - HARDWARE #386 docs head 677660263a41, source/test b028296, firmware source 964e704; Poll/Native PASS, Full fails controller parity after 14/14 target/platform builds. ESP32 staged NVS writes are sequential, not crash-atomic.
 - COE #26 exact recursive trees 2,391 / 286 entries; 61/61 runtime identities; actual 46 identical / 15 derived; 15/15 derived tests present but only 14 mapped; branch pin, two hashes, voucher row and legal omissions remain unresolved. NO STAGING.
 - Cleanup #266 0/7; private registry v11/newer corrections unavailable; Master local suite not run; PRODUCTION NO-GO.
+
+
+---
+
+## PHX-MASTER UTC10 — timing-form executable-read guard, current role CI and COE #26 recursive provenance (2026-11-30T10:41Z)
+
+[UTC10 full evidence report](./PHX_MASTER_UTC10_20261130_HW386_TIMING_FORM_GUARD_COE26_RECURSIVE_PROVENANCE_REVALIDATION.md).
+
+- Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`, development `aad3aade72c1156eecba1fed30907c6d0283b2c5`, active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`, Master start `b028b16f33ef32d233410ddf45a8457029dfb7eb`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`, #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- HARDWARE #386 is now docs HEAD `a778e12f82371e8fe064f7fb3bb6fc419e7e1517`, source/test `e0136ff9248dfeb550bf2a35d0370a40c15619ae`, firmware ESP32 blob `297186200427ca41e58affd295ef32d7e1f37e96`. Poll #46402104131 3/3 PASS; Native #46402104117 PASS; Build #46402103951 fails at QA-owned controller parity after 14/14 target/platform jobs pass. The UTC10 source/test change hardens the host validator against comment-decoy `web.arg("db")` / `web.arg("pg")` reads; it does not change production firmware.
+- Candidate ESP8266/ESP32 sketches on #386 each contain zero `config_revision`; current main contains one per board. CORE owns authenticated producer semantics, HARDWARE consumers, QA independent assertions. P0 #177 poll-before-first-sample remains OPEN; coin/relay denied.
+- COE #26 remains FROZEN / NO STAGING. Recursive source/destination trees are 2,391 / 286 entries, not truncated; 61/61 runtime blob/mode rows match actual trees, classified 46 identical / 15 derived. Intake still says 47/14; 15 derived tests are present but only 14 mapped (voucher row missing); two hashes and destination branch pin are stale. Four scoped legal artifacts match; three other source notices/licences are absent from the candidate. Hardware subtree requires separate provenance and has source-confirmed fail-open/destructive paths.
+- Cleanup #266 remains OPEN / 0-of-7. Canonical private registry v11/newer corrections NOT RECOVERED; no older snapshot substituted. Master local suite NOT RUN because no checkout and GitHub DNS resolution fails. PRODUCTION NO-GO.

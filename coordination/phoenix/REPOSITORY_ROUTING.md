@@ -2926,3 +2926,14 @@ The live OWNERSHIP_ROUTES.json blob is e4db324315a1b3543fec17a148fbf960170fcb29:
 - The canonical private Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer corrections were not available through the exposed Library/connector surface. No older v3-v7 snapshot or November 9 checkpoint was substituted; no private registry content or identifiers were copied into this public repository.
 
 PRODUCTION NO-GO. No route changes, destination writes, rebase, merge, release, secret, signer, flash, hardware operation or payment action.
+
+
+## PHX-MASTER UTC10 routing addendum (2026-11-30T10:41Z)
+
+PHX-MASTER remains limited to `coordination/phoenix/`, architecture/interface contracts, cross-repository migration provenance and integration matrices. `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains 11 routes / `DRAFT_REVIEW_ONLY`; Master target remains `null`. No subsystem route, owner or destination changed.
+
+- HARDWARE owns #386 at docs head `a778e12f82371e8fe064f7fb3bb6fc419e7e1517`, source/test `e0136ff9248dfeb550bf2a35d0370a40c15619ae`. Its UTC10 source/test change is host-lab validator hardening only. The PR body still carries older UTC05 pins; issue #177 body still carries an older #384 checkpoint, while Hardware's UTC10 comment [#7275888198](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7275888198) has the latest pointer. HARDWARE must refresh its own PR description and issue body. MASTER did not edit Hardware source, PR or issue.
+- CORE owns authenticated/versioned controller producer semantics and golden vectors; HARDWARE owns firmware consumers and P0 poll ordering; QA owns independent assertions. MASTER owns cross-role contract reconciliation only. No `config_revision` decoy, invented response signature or positive coin/relay admission.
+- COE integration owner retains PR #26 and all destination-side intake/map/license/Hardware provenance corrections and staging authority. The 61-row PisoWiFi intake does not attest the separate Hardware subtree. PR #26 remains FROZEN / NO STAGING; no destination write.
+- CORE remained reserved to its separate owner. No CORE source, issue, branch or automation was modified by MASTER.
+- Canonical private Drive registry v11 and newer corrections remain NOT_RECOVERED through the current tool surface. No older snapshot was substituted and no private data/IDs were published. PRODUCTION NO-GO.

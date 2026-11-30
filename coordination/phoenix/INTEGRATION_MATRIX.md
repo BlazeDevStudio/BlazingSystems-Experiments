@@ -7925,3 +7925,40 @@ Exact-head COE candidate CI:
 - #49@aeb8ff11: Case and Stage 5.1 PASS; Hardware/Shared FAIL.
 
 Separate candidate PRs do not establish combined integration. No copy, move, cherry-pick, rebase, overwrite, staging, destination write, merge or release is authorized. COE integration owner must correct intake/map/legal provenance and rerun all five #26 workflows on a new exact candidate head before any staging review.
+
+
+## PHX-MASTER UTC10 — exact recursive COE #26 migration/provenance and safety revalidation (2026-11-30T10:41Z)
+
+**Destination remains FROZEN / NO STAGING.** COE main is `a6513ab4412b4c014eee2863e45cbe32d06cb243`; integration PR #26 is OPEN / DRAFT at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`. The intake still incorrectly pins `feature/pisowifi-cleanup-stabilization`. No destination write, copy, move, cherry-pick or overwrite occurred.
+
+### Recursive tree and runtime identities
+
+- Pinned source: Experiments@`6d4c9b487af4d768c4d7627654d119417fcc6e00`, tree `9b0ec594cb5d2bfe62d09d4a7fb9a254b9ffad3f`, 2,391 entries, not truncated.
+- Destination: COE@`b382d233ff06c8791b1028bed3c617cc7b670d12`, tree `8a7d4cf81d7227118b876c1138dd2da12345fefa`, 286 entries, not truncated.
+- `Pisowifi/SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`; `Pisowifi/MIGRATION_MAP.md` blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9`.
+- All 61 runtime rows match the actual source and destination Git blob and mode identities. Actual classification is 46 byte-identical / 15 derived; intake summary remains wrong at 47 / 14.
+
+### Test identities and map defects
+
+- Four original test paths are present and their recorded source/destination identities match the recursive trees; two are byte-identical and two are derived.
+- All 15 derived test files exist at the destination. The map has 18 `Pisowifi/tests/` rows (four original plus only 14 derived), so `voucher_txn_journal.sh` is present at blob `4277a56af800b930135745bb942d62b6d580cb99` but absent from the map.
+- `run_focus.sh` actual destination blob is `2b7b861ec63cf811d18d0e63b11a65efd1bec0e9`, while map records `fa1f4f2c6393504499d50659d8bf980caf7ff85b`.
+- `member_txn_journal.sh` actual blob is `d04df3c6f3ada60b9fda8c8c04230dd31e37019a`, while map records `01dc9c65ae9d74eaafb403d47aebcd20edd14390`.
+
+### Licensing and import completeness
+
+Four scoped artifacts are exact byte/mode matches: PisoWiFi LICENSE, QRCode LICENSE, TailAdmin LICENSE and TailAdmin NOTICE. Source artifacts absent from the destination tree include repository-root NOTICE.md, `android/BlazeRentalLauncher/LICENSE`, and `ui/vendor/tabler/LICENSE`; legal owner must decide whether/how each applies to the imported modules. The 61-row PisoWiFi runtime intake does not cover the separate Hardware subtree.
+
+### Separate Hardware subtree — source-confirmed P0s
+
+- COE #26 ESP32 blob `3cc7ec54b476943dc04a8d1af5e2df5fe054e422`; ESP8266 blob `c8be98f72596681e36a3ad1f8939bf8046c96887`. These differ from pinned source ESP32 `29f1125d52ff474a0d028ad41f7af201be1f0f9d` / ESP8266 `12c4bb82b6fddafe813674a0b5f692c1d3634073`, and from current #386 ESP32 `297186200427ca41e58affd295ef32d7e1f37e96` / ESP8266 `a5751ab8c870027101af2626bfce539f5c5d99b2`. Separate Hardware provenance is mandatory; the PisoWiFi intake cannot attest these blobs.
+- Both candidate sketches initialize `sigOk=true` and verify `response_sig` only when the local controller key is nonempty; an empty key skips verification. Both call `applyRemoteConfig` from register/poll success paths.
+- ESP32 uses `LittleFS.begin(true)`; ESP8266 explicitly calls `LittleFS.format()` after mount failure. Both `quarantinePending()` implementations clear pending state even when the append/open/write/flush outcome is not proven; both expose POST `/quarantine/clear` without an authentication guard.
+- ESP32 still includes legacy `mbedtls/sha256.h` with unchecked API calls; current Hardware source supports checked Mbed TLS 3.x / PSA 4.x. These are source-level findings, not claims of an observed physical/customer incident.
+
+### Exact candidate CI
+
+- PR #26 five workflows are all CANCELLED at the current head: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632).
+- Candidate #27 Case/Hardware-Shared PASS; #35 Case PASS but Sandbox and Hardware/Shared FAIL; #45 Overlay/Shell and Case PASS; #49 Stage 5.1 and Case PASS but Hardware/Shared FAIL. These are separate PR-head CI, not #26 acceptance.
+
+**Disposition:** do not stage. COE integration owner must repair the intake/map/counts/branch pin, obtain legal review, produce a separate Hardware source/test map, resolve keyless admission, destructive format, quarantine-loss/deletion and unauthenticated config paths, then rerun candidate CI and obtain independent QA. Master did not edit COE files.

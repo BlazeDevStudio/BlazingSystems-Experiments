@@ -3080,3 +3080,21 @@ Evidence boundaries:
 **Still NOT TESTED:** real NVS interruption/recovery, multi-key rollback after power loss, physical ESP32 setup behavior, coin pulse capture, GPIO/relay electrical behavior, 150 controlled power cuts, and 30-device/24-hour soak. This interface note does not change any shared controller schema or financial state contract. Before any crash-atomic claim, HARDWARE/CORE must provide an explicit durable versioned record/commit protocol, recovery/readback rules, fault-injection evidence and independent QA; MASTER does not prescribe a firmware implementation.
 
 Controller parity remains separately unresolved: candidate ESP8266/ESP32 each have zero config_revision occurrences while current main has one; the unchanged QA test requires it. CORE owns authenticated production semantics; QA owns independent assertions; HARDWARE owns consumers. No dummy field, weakened assertion, or positive admission.
+
+
+---
+
+## 7.39 ESP32 timing-form validator must verify executable field reads, not comment decoys (UTC10 2026-11-30)
+
+HARDWARE #386 source/test SHA `e0136ff9248dfeb550bf2a35d0370a40c15619ae` changes only the host-side `esp32_timing_bounds_lab.py` validator. The current PR/docs head is `a778e12f82371e8fe064f7fb3bb6fc419e7e1517`; ESP32 firmware blob remains `297186200427ca41e58affd295ef32d7e1f37e96`.
+
+The validator now extracts the executable setup POST handler with `mask_non_code`, enumerates `web.arg` calls against original source spans, requires exactly one executable `web.arg("db")` and one `web.arg("pg")` read before their respective bounded-parser calls, rejects immediate permissive `.toInt()` conversions, and checks candidate timing assignments in masked executable code. This closes a test-oracle gap where comments could impersonate removed field reads. The Hardware handover reports three targeted local cases (baseline, comment-decoy and `.toInt()`) PASS; MASTER did not independently execute that local script.
+
+Exact current docs-head CI:
+- Poll [#46402104131](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104131): exact-source and ESP32 PSA 3.3.13 / 4.0.0 jobs 3/3 PASS.
+- Native [#46402104117](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104117): synthetic-native PASS.
+- Build [#46402103951](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402103951): validation fails at QA-owned `tests/controllers.sh` step 14; all 14/14 target/platform jobs PASS; update, simulation, signing and release stages skipped.
+
+The candidate ESP8266 blob `a5751ab8c870027101af2626bfce539f5c5d99b2` and ESP32 blob `297186200427ca41e58affd295ef32d7e1f37e96` each contain zero `config_revision` occurrences; main ESP8266 `bfb94920eb0a189ca01d52e5443954fa133f5423` and ESP32 `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each contain one. CORE owns the authenticated producer/schema and golden vectors; HARDWARE owns firmware consumers; QA owns independent semantic assertions; MASTER owns cross-role contract coordination only. No decoy field, flat/nested guessing, invented `response_sig` semantics or weakened QA test is permitted.
+
+This UTC10 change is a host-lab test-oracle correction, not a production firmware change, controller contract approval, physical GPIO/relay acceptance or release evidence. Existing §7.33 remains authoritative: sequential Preferences writes may leave mixed persisted keys and are not crash-atomic. P0 #177 remains OPEN; coin/relay admission DENIED.
