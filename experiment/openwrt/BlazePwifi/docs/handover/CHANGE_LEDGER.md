@@ -3816,3 +3816,47 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Marker: `ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS 13 NVS write failure points`; active-config immutability asserted for all 13 injected failures.
 - Pre-documentation Full #46372586250 validate `141692833765` failed the handover-freshness gate; documentation synchronization is committed separately. New docs-head Full remains required.
 - Physical NVS/electrical acceptance, P0 #177, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1→v2 migration, durable accounting/replay and independent release acceptance remain NOT TESTED / NOT ACCEPTED. Coin/relay remain DENIED.
+
+
+## 2026-11-30 UTC10 — PHX-HARDWARE executable timing-form field-read guard
+
+**Role:** PHX-HARDWARE  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
+**PR:** #386 OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical`  
+**Starting HEAD:** `dcd6a1fff0b22c907f5ca29f8b211169e7b97bf7`  
+**Base:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`  
+**Source/test SHA:** `e0136ff9248dfeb550bf2a35d0370a40c15619ae`  
+**Master task ID:** null  
+**State:** validated (focused CI); docs-head Full integration pending
+
+### Finding and correction
+
+The Hardware-owned `esp32_timing_bounds_lab.py` validator used masked executable code for the setup POST handler and parser-call locations, but raw-source substring checks for `web.arg("db")` and `web.arg("pg")`. Removing both executable field reads and inserting comment decoys caused the old validator to accept the mutation.
+
+The final validator enumerates `web.arg` calls in `mask_non_code(save_handler)`, checks the exact `"db"` / `"pg"` key against each original source span, requires exactly one executable call per field before its parser call, rejects immediate `.toInt()`, and checks candidate timing assignments in masked code.
+
+Only `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py` changed. No production ESP8266/ESP32 sketch, controller API, finance, pending journal, signer, witness, migration, QA-owned source or CoinOperatedEcosystem file changed. Coin and relay admission remain DENIED.
+
+### Regression and correction history
+
+- `c8c9564d792f5970214c748e44c7e39129fd92d0`: initial mutation insertion; newline anchors were over-escaped.
+- `acde959be36c084ba447eb4ba5440c046dd6eddb`: corrected newline anchors. Local Python reproduction with the actual validator and ESP32 parser/setupPortal source showed baseline PASS and the old validator accepting the comment-decoy mutation (expected RED).
+- `d332e7bcdaff22ef2874175e7569990b4adf65c3`: first fix draft; regex escaping was over-escaped.
+- `e0136ff9248dfeb550bf2a35d0370a40c15619ae`: corrected regexes and executable-call checks. Local targeted cases (baseline, comment-decoy, `.toInt()`) passed 3/3.
+
+These were test-authoring corrections, not production firmware defects.
+
+### Exact focused CI
+
+- Poll [#46401271307](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271307): exact-source job `141788071601` PASS; ESP32 PSA 3.3.13 job `141788072177` PASS; PSA 4.0.0 job `141788072040` PASS.
+- Native [#46401271494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271494): job `141788091058` PASS.
+- Exact-source log records `ESP32_TIMING_BOUNDS_FORM_FIELD_COMMENT_DECOY_MUTATION_REJECTED`, 12 timing boundary/overflow cases, 13 NVS write-failure injection points and 3 boot fail-closed mutations.
+
+### Full integration and physical acceptance
+
+- Source-head Full [#46401271411](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271411), validation job `141788205965`, failed the mandatory handover-freshness gate because the source/test commit postdated the previous handover checkpoint.
+- Docs-head Full [#46401825744](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401825744), validation job `141790144263`, failed the mandatory handover-freshness gate because the canonical `CHANGE_LEDGER.md` had not yet been appended after source/test `e0136ff`. The canonical ledger is appended in this commit; a new docs-head Full run is required.
+- Physical coin pulse capture, GPIO/relay behavior, NVS power-loss recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+- Protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- P0 #177 synchronous poll-before-first-sample remains OPEN. Production remains NO-GO.
