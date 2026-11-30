@@ -29,3 +29,14 @@
 - **blockers:** Master role matrix does not select #254; prior #254 comment says stack selection pending. CORE producer contract and QA parity remain separate cross-role work.
 - **NEXT ACTION:** Master explicitly selects #254 child placement or directs moving this compatibility fix to #239; then run Full at the synchronized docs head and obtain QA review. Production remains NO-GO.
 
+
+
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — DOCS-HEAD FULL PROGRESS
+
+- **docs head:** `f7ca7214911842af0222726168a0c8e5eb214698`; source/test SHA `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`.
+- **Focused:** SHA256 #46525325513 job 142224681344 PASS; ControllerAuth #46525325734 job 142224679969 PASS; Native #46525325702 job 142224680358 PASS.
+- **Full:** #46525316031 still IN PROGRESS. CI-0701, handover freshness, fail-closed regression, and Full validation job 142224787623 PASS; Android job 142224787381 PASS; update bundle 142226485337 PASS; 13/14 target/platform jobs PASS. ESP32 job 142224787491 failed before compile at ESP32 core dependency download (HTTP 618). v0.4 x86 simulation and Android emulator still running; v0.4 ESP simulation and release/signing/publication skipped.
+- **Retry blocked:** single-job rerun request for 142224787491 received HTTP 403 because workflow run 46525316031 is still running. Retry only after run is terminal.
+- **Earlier source exactness:** Full #46524437815 at source SHA 20d28b5 had 14/14 target/platform jobs PASS, including ESP32 compile.
+- **Disposition:** source/test is CI VERIFIED; current docs-head Full is nonterminal; PR #254 remains OPEN/DRAFT/UNMERGED and pending Master stack selection. Physical acceptance NOT TESTED; production NO-GO.
+

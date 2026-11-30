@@ -1,3 +1,16 @@
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — FULL DOCS-HEAD RUN IN PROGRESS
+
+- **PR / branch / docs HEAD:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, `f7ca7214911842af0222726168a0c8e5eb214698`; source/test SHA `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`.
+- **Focused exact-head:** SHA256 #46525325513 job 142224681344 PASS; ControllerAuth #46525325734 job 142224679969 PASS; Native #46525325702 job 142224680358 PASS.
+- **Full docs-head:** [#46525316031](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46525316031) remains IN PROGRESS. CI-0701 job 142224647357 PASS; mandatory handover freshness and fail-closed regression PASS; validation job 142224787623 PASS (all 128 validation steps); Android build job 142224787381 PASS; update bundle job 142226485337 PASS; 13/14 target/platform jobs PASS. ESP32 job 142224787491 failed before compilation at `esp32:mkspiffs@0.2.3` download with HTTP 618. v0.4 x86 simulation and Android emulator are still running; v0.4 ESP simulation is skipped due the ESP32 install failure; release/signing/publication remain skipped.
+- **Retry:** rerunning only ESP32 job 142224787491 was rejected with HTTP 403 because the workflow run is still running. Wait for terminal state, then retry that job only. Prior exact source run #46524437815 at source SHA 20d28b had 14/14 target jobs PASS including ESP32 compile.
+- **Governance:** Master branch `41a511e80f7e271f44e54e581d9bb63aad89c81d` does not select #254; previous #254 coordination comment 7054460979 says explicit stack selection is pending. Keep #254 DRAFT; do not retarget/rebase/merge.
+- **Safety:** SHA adapter only; no HMAC/auth, CORE contract, protocol, coin/relay/GPIO, finance, witness or migration change. `kCoinAdmissionEnabled=false`; ControllerAuthV1Lab admission helpers remain false. Hardware NOT TESTED; PRODUCTION NO-GO.
+
+## NEXT EXACT ACTION
+
+After Full #46525316031 reaches terminal state, rerun only ESP32 job 142224787491 because its failure occurred before compilation (HTTP 618). Record the terminal Full result. Await PHX-MASTER's explicit decision whether this SHA-only compatibility fix belongs in #254 or should move to #239. No merge or hardware acceptance.
+
 ## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — BLOCKED PENDING MASTER STACK SELECTION
 
 - **PR/branch:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, OPEN / DRAFT / UNMERGED; base #239@d83b715b116185107737fef721c2eece8feebf39.
