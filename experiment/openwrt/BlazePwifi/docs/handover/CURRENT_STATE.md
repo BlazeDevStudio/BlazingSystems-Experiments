@@ -1,14 +1,17 @@
-<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:START -->
-> **PHX-HARDWARE UTC00 — process-group permission-denied fail-closed behavior is source-tested and exact-head CI verified.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
->
-> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `01e89e332cb32775a23829c77f4f7abe7d0fad95` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
->
-> **Poll:** [#46328173706](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46328173706) PASS 3/3 — exact-source `141551662315`, ESP32 PSA 3.3.13 `141551662543`, and 4.0.0 `141551662597`. Exact-source logs include `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
->
-> **Full:** [#46328173715](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46328173715) terminal FAILURE. Mandatory handover freshness, HND-0700 and CI-0701 pass. QA-owned Controller protocol parity fails in validate job `141551720681` (step 14; `tests/controllers.sh:21` requires `config_revision`). Candidate ESP8266/ESP32 blobs contain 0 occurrences; current main blobs contain 1 each. **14/14 target/platform jobs PASS**; update/simulation/signing/release stages are SKIPPED.
->
-> The failure-injection addition is host-lab only. No production sketch/runtime, GPIO, coin/relay admission, controller API, pending journal, finance, signer, witness or migration changed. Keep admission DENIED. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
-<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:END -->
+<!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
+## PHX-HARDWARE current task — ESP32 persisted timing bounds
+
+**PR #385:** OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`; latest source/docs HEAD `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`; functional fix `78414f7e31818cdab7690d3bb51b701f25f16a21`; parent #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
+
+- Focused Poll #46332076331 PASS 3/3: exact-source `141563974279`, Mbed 3.3.13 `141563973986`, Mbed 4.0.0 `141563974372`. Twelve timing boundary/overflow cases; direct-narrowing and upper/lower clamp mutations rejected.
+- Native synthetic #46332076377 PASS; not hardware.
+- Full #46332076338: HND-0700 and CI-0701 PASS; validate job `141564233805` FAIL at `tests/controllers.sh:21` (`config_revision`). Candidate ESP8266/ESP32 have zero occurrences; main has one each. At latest check 11/14 target jobs PASS; ESP32, Android and optional Orange Pi Zero IN_PROGRESS.
+- Physical Preferences/pulse/GPIO/relay acceptance NOT TESTED. 150 power cuts, 30-device/24-hour soak and electrical recovery NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- MASTER has not registered #385 in latest #288@9f25ab1. Older #299 remains duplicate OPEN/DRAFT; #239/#254/#283 unchanged. Private Drive v11 registry unavailable through current connector.
+
+## NEXT EXACT ACTION
+MASTER registers #385 and reconciles #299; CORE publishes config_revision producer semantics; QA reviews deny-only assertion. Re-read Full target terminal status next activation. Keep coin/relay fail-closed.
+<!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
 ## PHX-HARDWARE UTC23 — residual process-group descendants after pipe closure
