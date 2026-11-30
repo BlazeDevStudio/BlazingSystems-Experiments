@@ -21,3 +21,11 @@ These are source-level and CI/host-lab checks only. They do not prove physical P
 ## Preferences save failure behavior
 
 The setup save path checks every Preferences write result. The ESP32 Preferences API returns zero when putString/putInt/putUInt cannot store a value and false when putBool fails. Firmware stops at the first failed write; the setup POST returns HTTP 500 and does not reboot. The error warns that earlier keys may already have been written. This is deliberately not described as an atomic multi-key transaction; actual NVS corruption and power-loss recovery remain NOT TESTED. Controller, coin and relay admission remain deny-only.
+
+## Candidate configuration activation on NVS failure
+
+The setup POST now stages submitted values in a local `Config candidate`. `saveConfig(const Config &candidate)` writes only that candidate. The active in-memory `cfg` is assigned only after all 13 Preferences writes report success.
+
+If any write fails, the firmware reasserts `denyRemoteControl()`, disconnects the candidate Wi-Fi session, reconnects the previously active `cfg.ssid/cfg.pass`, restarts the setup AP, returns HTTP 500 and does not reboot. The error explicitly warns that persisted NVS keys may already be partially updated.
+
+This protects the running session from using uncommitted settings; it does **not** make the 13-key Preferences update atomic. A power cut or later NVS failure can still leave mixed persisted keys. NVS transactionality and physical recovery remain NOT TESTED. Coin and relay admission remain deny-only.

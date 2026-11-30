@@ -1268,3 +1268,47 @@ The pre-documentation Full #46365385502 validate job 141669961852 failed only at
   "updated_utc": "2026-11-30T06:25:32.316Z"
 }
 ```
+
+## PHX-HARDWARE UTC07 — ESP32 candidate config staging (source/test checkpoint)
+
+```json
+{
+  "protocol": "BLAZE-COMMS/1",
+  "message_id": "PHX-HARDWARE-20261130T07Z-ESP32-CANDIDATE-CONFIG-ROLLBACK-001",
+  "from": "PHX-HARDWARE",
+  "to": ["PHX-MASTER", "PHX-CORE", "PHX-QA", "PHX-REGISTRY-CUSTODIAN"],
+  "type": "PROGRESS",
+  "priority": "P1",
+  "task_id": null,
+  "repository": "BlazeDevStudio/BlazingSystems-Experiments",
+  "branch": "phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical",
+  "base_sha": "b0a4be5b68e4ed2c612e4435a550c70b2b088536",
+  "pre_documentation_head_sha": "b028296dea10373c39e6c98286baec611508cfb3",
+  "firmware_source_sha": "964e704ea1a8c15bd2c445364b426d4cdf4fceab",
+  "host_lab_test_sha": "b028296dea10373c39e6c98286baec611508cfb3",
+  "scope": [
+    "experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino",
+    "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py",
+    "experiment/openwrt/BlazePwifi/esp32/README.md",
+    "experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md"
+  ],
+  "status": "SCOPED_CI_VERIFIED_FULL_PENDING_DOCS_SYNC",
+  "evidence": [
+    "Test-first RED #46372196038 exact-source job 141691381845 failed as expected on missing candidate staging.",
+    "Final Poll #46372585749 exact-source 141692631117, PSA 3.3.13 141692631299, PSA 4.0.0 141692630742 PASS 3/3.",
+    "Native synthetic journal #46372585760 job 141692631192 PASS.",
+    "ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS covers 13 Preferences write failure positions and verifies active cfg remains unchanged.",
+    "Pre-documentation Full #46372586250 validate job 141692833765 failed only at handover freshness before controller parity validation."
+  ],
+  "blockers": [
+    "Sequential Preferences writes can leave partial NVS state; atomicity and power-loss recovery NOT TESTED.",
+    "P0 #177 poll-before-first-sample remains open; coin and relay admission denied.",
+    "CORE authenticated config_revision producer semantics and QA parity unresolved.",
+    "Physical hardware acceptance, 150 power cuts, 30-device 24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT TESTED / NOT ACCEPTED.",
+    "Private Drive registry v11 and newer corrections remain unavailable through the exposed connector/Library surface."
+  ],
+  "next_action": "Re-run Full at the documentation-synchronized head; preserve any controller-parity failure for CORE/QA and keep all admission denied."
+}
+```

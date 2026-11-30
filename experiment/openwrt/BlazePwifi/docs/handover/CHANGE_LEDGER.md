@@ -3805,3 +3805,14 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Failure injection: `ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS 13 NVS write failure points`.
 - Pre-documentation Full #46365385502 validate job `141669961852` failed HND freshness because source/lab commits were newer than the handovers; the next docs-synchronized Full must verify the gate and then expose the independent controller-parity result.
 - Partial multi-key NVS writes remain possible; no atomicity or physical durability claim. NVS/electrical/GPIO acceptance, 150 power cuts, 30-device/24-hour soak, signer/witness, v1→v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Coin/relay remain DENIED.
+
+## 2026-11-30 — PHX-HARDWARE ESP32 candidate configuration staging (UTC07)
+
+- PR #386 remains OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical`; parent #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`.
+- Firmware commit `964e704ea1a8c15bd2c445364b426d4cdf4fceab`: `saveConfig(const Config &candidate)` writes a staged local config; active `cfg` is assigned only after all 13 Preferences writes succeed.
+- Failed save reasserts deny, restores the previously active Wi-Fi configuration and setup AP, returns HTTP 500 and suppresses reboot. NVS may still be partially updated; no atomicity claim.
+- Test-first RED #46372196038 exact-source `141691381845` reproduced missing candidate staging.
+- Final Poll #46372585749: exact-source `141692631117`, PSA 3.3.13 `141692631299`, PSA 4.0.0 `141692630742` PASS 3/3. Native #46372585760 job `141692631192` PASS.
+- Marker: `ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS 13 NVS write failure points`; active-config immutability asserted for all 13 injected failures.
+- Pre-documentation Full #46372586250 validate `141692833765` failed the handover-freshness gate; documentation synchronization is committed separately. New docs-head Full remains required.
+- Physical NVS/electrical acceptance, P0 #177, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1→v2 migration, durable accounting/replay and independent release acceptance remain NOT TESTED / NOT ACCEPTED. Coin/relay remain DENIED.

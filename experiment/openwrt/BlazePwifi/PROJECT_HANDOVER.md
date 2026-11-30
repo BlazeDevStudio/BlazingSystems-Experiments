@@ -1156,3 +1156,38 @@ Pre-documentation Full #46365385502 validate job 141669961852 failed the handove
 - Hardware DRAFT PR #386: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386
 - P0 hardware issue #177: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177
 - Control plane #172: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172
+
+## PHX-HARDWARE UTC07 — ESP32 setup candidate configuration staging
+
+PR [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) remains OPEN / DRAFT / UNMERGED. This is a Hardware-owned child of #384; no base retarget, rebase, merge, force-push, flashing or device operation occurred.
+
+- Branch: `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical`
+- Parent: #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`
+- Firmware source commit: `964e704ea1a8c15bd2c445364b426d4cdf4fceab`
+- Final host-lab test commit: `b028296dea10373c39e6c98286baec611508cfb3`
+- Test-first RED commit: `56b883ce1d19874a4069c9d7641a1d2858e87983`
+
+### Change
+
+The ESP32 setup POST now builds a local `Config candidate` after strict timing parsing and Wi-Fi verification. `saveConfig(const Config &candidate)` persists only candidate fields. Global `cfg` is assigned only after all 13 Preferences writes succeed.
+
+On any write failure, the code reasserts deny, disconnects the candidate network, reconnects the previously active SSID/password, restarts the setup AP, returns HTTP 500 and does not reboot. The response warns that NVS may contain partially updated keys. This is a running-session rollback only; it is **not** a transactional NVS or power-loss recovery guarantee.
+
+### Test-first and exact-head evidence
+
+- RED commit `56b883ce1d19874a4069c9d7641a1d2858e87983`: Poll [#46372196038](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46372196038), exact-source job `141691381845`, failed as expected because candidate staging/activation ordering was absent.
+- Firmware fix commit `964e704ea1a8c15bd2c445364b426d4cdf4fceab`: intermediate Poll [#46372375820](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46372375820), exact-source job `141691946152`, exposed a test-text mismatch (`partially persisted` vs documented `partially updated`); this was a harness assertion mismatch, not a firmware compile failure.
+- Final Poll [#46372585749](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46372585749): exact-source job `141692631117`, ESP32 PSA 3.3.13 job `141692631299`, and PSA 4.0.0 job `141692630742` — **3/3 PASS**.
+- Native synthetic journal [#46372585760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46372585760), job `141692631192`: PASS.
+- Exact-source marker: `ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS 13 NVS write failure points`. The harness also asserts all active `cfg` fields remain unchanged for each injected write failure and after the persistence helper returns success; setup source-order checks require activation only after successful save.
+
+### Full integration / remaining boundaries
+
+Pre-documentation Full [#46372586250](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46372586250) validate job `141692833765` failed the handover-freshness gate because source/lab commits were newer than this handover. This documentation update is intended to clear that gate; a new docs-head Full must still establish controller parity and target results.
+
+- NVS writes remain sequential and can partially persist; atomic NVS/power-loss recovery: NOT TESTED.
+- P0 #177 poll-before-first-sample remains unresolved; coin/relay admission DENIED.
+- CORE authenticated `config_revision` producer contract and QA parity remain unresolved.
+- Physical Preferences/NVS recovery, coin pulse timing, GPIO/relay electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1→v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
+- No ESP8266 sketch, shared controller API, QA-owned source, financial journal, signer/witness, migration or CoinOperatedEcosystem destination was changed.
+
