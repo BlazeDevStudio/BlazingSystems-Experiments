@@ -1,21 +1,23 @@
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
-> **PHX-HARDWARE UTC00 — ESP32 persisted timing clamp completed; focused Poll 3/3 PASS.** PR [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) OPEN / DRAFT / UNMERGED, child of #384.
+> **PHX-HARDWARE UTC01 — persisted ESP32 timing policy is now enforced at the real Preferences call sites by the host-lab regression.** PR [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) remains OPEN / DRAFT / UNMERGED, stacked on #384.
 >
-> Branch `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`; functional fix `78414f7e31818cdab7690d3bb51b701f25f16a21`; latest source/docs HEAD `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`; parent #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds` · **Source/test HEAD:** `d11fb40e4ff61ef1f267b18b618f2614e4e046fa` · **Functional firmware fix inherited from prior commit:** `78414f7e31818cdab7690d3bb51b701f25f16a21` · **Parent pin:** #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
 >
-> **Fix:** `boundedTimingMs()` clamps ESP32 Preferences uint32 values before uint16 narrowing: debounce 1..2000 ms, pulse grouping 10..10000 ms. No controller/finance schema changed.
+> **Proven test gap:** the prior validator proved that `boundedTimingMs(prefs.getUInt(...))` was called, but did not assert the actual key, default, minimum or maximum arguments. Test-first RED commit [aed5bcc](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/aed5bcc901a7321ffa4f84848b4943f159b0553d) made a debounce-minimum mutation to `0`; exact-source job `141578063510` in [Poll #46336538333](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46336538333) failed because that unsafe policy mutation was not rejected.
 >
-> **RED:** Poll [#46331085278](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331085278), exact-source `141560803249`, expected missing-helper failure.
+> **Correction:** source validation now checks exactly one call site per field, exact Preferences keys, defaults (40 ms / 400 ms), and policy ranges (debounce 1..2000 ms; pulse grouping 10..10000 ms). It uses offset-preserving masked source for code structure and the corresponding raw source slice for the string key. Six additional failure injections reject lower/upper/default mutations for both settings. Existing direct-narrowing and helper clamp mutations remain.
 >
-> **GREEN:** Poll [#46332076331](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46332076331) at `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`: exact-source `141563974279`, Mbed 3.3.13 `141563973986`, Mbed 4.0.0 `141563974372` all PASS; 12 boundary/overflow cases and three failure mutations rejected. Native synthetic [#46332076377](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46332076377) PASS, not hardware.
+> **Exact-head Poll:** [#46336814737](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46336814737) at source/test `d11fb40e4ff61ef1f267b18b618f2614e4e046fa`: exact-source `141578925420`, ESP32 PSA 3.3.13 `141578925076`, and ESP32 PSA 4.0.0 `141578925363` — **3/3 PASS**. Exact-source log confirms all six new call-site mutations, direct narrowing, upper/lower helper mutations and 12 C++ boundary/overflow cases.
 >
-> **Full:** [#46332076338](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46332076338) at `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`: HND-0700/CI-0701 PASS; validate job `141564233805` FAIL at QA-owned `tests/controllers.sh:21` requiring `config_revision`. Candidate ESP8266/ESP32 each have zero occurrences; main each has one. At last check 11/14 target jobs PASS; ESP32, Android and Orange Pi Zero still IN_PROGRESS. Downstream update/simulation/signing/release skipped.
+> **Full:** [#46336814743](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46336814743) at the same source SHA reached validation job `141579103101` but failed the handover-freshness gate because this documentation update had not yet been committed. This is not a controller-parity result and no target-build pass is claimed from that run. A new docs-head Full must be read after this synchronization.
 >
-> **Duplicate:** older #299 remains OPEN/DRAFT/UNMERGED with equivalent earlier fix on a stale stack; MASTER must reconcile.
+> **Coordination:** latest Master PR #288 is `9f25ab1cf5f1da6d023b59872123d6455f8b0d54`; its ROLE_ASSIGNMENTS and INTEGRATION_MATRIX still do not register #385. #385 also duplicates older OPEN/DRAFT #299 and its base pin remains #384@`f47d95e` while #384 currently points at `2f727246b78292efe6ec88c8457c5cf549de3095`. MASTER must choose the canonical timing stack and reconcile the base/pins; Hardware will not rebase or retarget it independently.
 >
-> **NO-GO:** P0 #177 poll-before-first-sample, physical coin/GPIO/relay, 150 cuts, 30-device/24-hour soak, electrical recovery, signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release remain NOT TESTED/NOT ACCEPTED. Keep coin/relay denied.
+> **Safety:** no ESP32/ESP8266 `.ino`, controller/event/receipt schema, financial state, GPIO/relay behavior, signer, witness or migration code changed in this follow-up. Coin/relay remain denied. Physical Preferences corruption/recovery, coin pulse, GPIO/relay/electrical behavior, 150 power cuts, 30-device/24-hour soak and electrical recovery remain NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
 >
-> **NEXT:** MASTER registers #385 and reconciles #299; CORE defines config_revision semantics; QA reviews deny-only parity. No dummy field or weakened assertion.
+> **Ledger limitation:** the GitHub file read for the canonical `CHANGE_LEDGER.md` returned an empty body for its oversized blob. It was not overwritten or reconstructed. This dated handover records the current event; canonical ledger append remains blocked until full original bytes can be read safely.
+>
+> **Next exact action:** inspect the post-documentation exact-head Poll and Full; ask MASTER to register #385 or select #299 as canonical; keep coin/relay fail-closed.
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
