@@ -1,3 +1,16 @@
+## 7.35 Blocking poll deferral is only an active-window mitigation; startup first-pulse gap remains (2026-12-01 UTC17)
+
+HARDWARE #389 docs head `065625d431162faae03e96f1615680e338fc0c3e`, source/test `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`, runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`, parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+
+Both ESP8266 and ESP32 defer synchronous `post("poll")` while `insertMode` is active, `pendingPulses != 0`, or `pendingReady` is true. This preserves an already-active sampling window or pending journal evidence; deny-before/after remains and the unauthenticated poll response is discarded.
+
+Limit: before the first coin sample, idle state can satisfy the poll guard. Both sketches still execute synchronous poll before first `digitalRead(runCoinPin)` and have no GPIO interrupt capture. Host schedule model: poll due 1502 ms, 3500 ms block, synthetic pulse at 2000 ms; idle 0 samples/1 poll; nonblocking reference 20/20; active window 20/20. SIMULATED, not physical.
+
+Contract: #389 is partial mitigation only. P0 #177 remains OPEN. CORE/HARDWARE/QA must decide nonblocking poll vs approved interrupt capture and independently test first-pulse idle startup. Do not add a dummy controller field, weaken QA or enable coin/relay admission.
+
+CORE owns authenticated `config_revision` producer semantics; HARDWARE owns firmware consumers/scheduling; QA owns independent parity assertions; MASTER owns cross-role coordination only. Current Push/PR Poll and Native pass; Build fails parity with 14/14 target jobs pass. Physical acceptance NOT TESTED.
+
+---
 ## 7.34 HARDWARE #388 — exact-head NVS parser/module boundary and controller contract (2026-12-01)
 
 At current #388 docs HEAD `490c71e67c75a9c33b430759459d87689c7c244e`, source/test SHA `4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa`, the owner split the source-linked NVS lab into `esp32_nvs_partial_commit_contract.py` and its runner, then added a module-boundary guard requiring 8 contract functions and 5 runner imports. The parser false-positive was reproduced at Poll [#46451143529](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451143529): `prefs.getString(configKey,"ssid")` could cause the default value to be mistaken for the first-argument key. The corrected parser requires a non-empty literal first argument; current Poll [#46454260498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260498) passes 3/3.

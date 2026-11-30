@@ -1,3 +1,29 @@
+## PHX-MASTER UTC17 — 2026-12-01 exact role heads and #389 CI
+
+Master starts at `phoenix/master-coordination@2b346e8f`; PR #288 OPEN/DRAFT/UNMERGED, base main@f4e8a891. Experiments main/development 6be5d19b/aad3aade; COE main a6513ab4. Manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.
+
+| Role/PR | Exact head | Exact-head CI |
+|---|---|---|
+| CORE #252 | `c82705f2` | Build #42698139210 PASS; CORE owner-reserved. |
+| RENTAL #289 | `68928774` | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL #328 | `10fc200b` | Build #45622918468 FAIL; focused API/auth/APK checks PASS. |
+| PISONET #255 | `d01fd164` | Windows Release #42462978704 PASS; native COM NOT TESTED. |
+| HARDWARE #386 | `a778e12f` | Poll/Native PASS; Build #46402103951 FAIL parity. |
+| HARDWARE #388 | `490c71e6` | Poll #46454260498 PASS; Build #46454260483 FAIL parity; 14/14 targets PASS. |
+| HARDWARE #389 | `065625d4` (source/test `85f25ceb`, runtime `95ca6c7`) | Push/PR Poll #46478200508/#46478209113 PASS 3/3; Native #46478209260 PASS; Build #46478209213 FAIL parity; 14/14 targets PASS. |
+| QA #290 | `5c29d159` | Windows synthetic #43633486963 PASS; not native. |
+| QA #292 | `75a3f66d` | No exact-head workflow. |
+| RELEASE #291 | `bf339a76` | No exact-head workflow. |
+
+#389 is a Hardware-owned child of #388. The active/pending-window guard is partial: idle synchronous poll still precedes first coin sample, no GPIO interrupt capture exists, and the host model reproduces 0 samples/1 poll for an idle first pulse. P0 remains OPEN; no physical acceptance.
+
+P0 #177 pins current 065625d4 but says 13/14 and Android in progress; exact jobs show 14/14. The latest #172 Hardware pointer still references 33195eb5. Hardware must refresh both.
+
+CORE owns authenticated `config_revision` producer semantics; HARDWARE owns consumers/scheduling; QA owns independent assertions; MASTER owns cross-role contracts only.
+
+PR #387 remains OPEN/DRAFT at `e4bee033`, based on Master@`abb998b1`, seven Master paths, body labels it a “Codex review submission”, no exact-head CI. Unaccepted; no code adopted or merged.
+
+---
 ## PHX-MASTER UTC16 — 2026-12-01 exact live role heads, CI and Master-path quarantine
 
 Starting Master: `phoenix/master-coordination@a2eb70e2725ff4a2269c7b4242e1dc402ec7f2ae`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Experiments main/development: `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` / `aad3aade72c1156eecba1fed30907c6d0283b2c5`; COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`. Ownership manifest remains 11 routes / `DRAFT_REVIEW_ONLY` / PHX-MASTER target `null`.

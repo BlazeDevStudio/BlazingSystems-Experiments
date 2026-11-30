@@ -1,3 +1,18 @@
+## PHX-MASTER UTC17 — 2026-12-01 current blockers
+
+Master starts at 2b346e8f; PR #288 OPEN/DRAFT/UNMERGED, base main@f4e8a891. Main/development 6be5d19b/aad3aade; COE main/#26 a6513ab4/b382d233. Manifest 11 routes / DRAFT_REVIEW_ONLY / Master target null.
+
+- HARDWARE #389@065625d4: Push/PR Poll #46478200508/#46478209113 and Native #46478209260 PASS; Build #46478209213 FAIL Controller protocol parity; 14/14 target/platform jobs PASS. Idle first-pulse gap remains P0 OPEN.
+- P0 #177 pins current head but says 13/14; exact jobs show 14/14. Latest #172 Hardware pointer still points to 33195eb5.
+- PR #387 unaccepted Codex-labelled candidate; no exact-head CI; no code adopted.
+- COE #26 FROZEN/NO STAGING; previous exact provenance/legal audit remains applicable at unchanged pins.
+- Cleanup #266 OPEN/0-of-7. Private Drive registry v11/newer corrections NOT RECOVERED; no Drive connector; no older snapshot substituted.
+- Experiments main/development and COE main protected=false; rulesets empty; classic protection detail 403; Master protection UNKNOWN.
+- `git ls-remote` failed DNS for github.com; no checkout. Master verifier/architecture/full suite NOT RUN.
+
+PRODUCTION NO-GO: independent protected signing/anti-rollback witness, crash-atomic financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized gates remain unverified.
+
+---
 ## PHX-MASTER UTC16 — 2026-12-01 current blockers and execution limits
 
 Master starts at `a2eb70e2725ff4a2269c7b4242e1dc402ec7f2ae`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Experiments main/development are `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` / `aad3aade72c1156eecba1fed30907c6d0283b2c5`; COE main/#26 are `a6513ab4412b4c014eee2863e45cbe32d06cb243` / `b382d233ff06c8791b1028bed3c617cc7b670d12`. Manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.

@@ -1,6 +1,15 @@
+## PHX-MASTER UTC17 — 2026-12-01 #389 P0 gap, current role CI and documentation integrity
+
+- [UTC17 full audit report](./PHX_MASTER_UTC17_20261201_HW389_CURRENT_HEAD_POLL_GAP_INDEX_LINK_COE26_ROLE_CI_AUDIT.md).
+- Master starts at 2b346e8f; PR #288 remains OPEN/DRAFT/UNMERGED, base main@f4e8a891; Experiments main/development 6be5d19b/aad3aade; COE main/#26 a6513ab4/b382d233.
+- HARDWARE #389 current docs head 065625d4, source/test 85f25ceb, runtime guard 95ca6c7. Push/PR Poll and Native PASS; Build fails Controller protocol parity with 14/14 target/platform jobs PASS.
+- Active-window poll deferral is partial; idle first-pulse gap remains. P0 #177 OPEN; coin/relay DENIED. P0 body still says 13/14, latest exact jobs show 14/14; #172 Hardware pointer still references 33195eb5.
+- Cleanup #266 OPEN/0-of-7; COE #26 FROZEN/NO STAGING; private Drive registry v11/newer corrections unavailable; Master local suite NOT RUN; PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC16 — 2026-12-01 exact-head, CI and ownership-boundary refresh
 
-- [UTC16 full audit report](./PHX_MASTER_UTC16_20261201_HW388_CURRENT_HEAD_PR387_CODEX_BOUNDARY_COE26_REVALIDATION.md).
+- [UTC16 full audit report](./PHX_MASTER_UTC16_20261201_HW388_CURRENT_HEAD_ROLE_CI_COE26_AND_PARALLEL_MASTER_PR_AUDIT.md).
 - Starting Master `phoenix/master-coordination@a2eb70e2725ff4a2269c7b4242e1dc402ec7f2ae`; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891; 319 changed paths before this update, all coordination-only.
 - Experiments main/development: 6be5d19b / aad3aade; COE main/#26: a6513ab4 / b382d233. Ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null.
 - HARDWARE #388 current docs/source-test heads 490c71e / 4ca7ed0: Poll 3/3 PASS; Build fails QA-owned Controller protocol parity at step 14; 14/14 target builds PASS. The host-only 13-write model still reproduces 12 mixed old/new reboot states; not NVS or physical power-cut proof.

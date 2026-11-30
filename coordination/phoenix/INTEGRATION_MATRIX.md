@@ -1,3 +1,16 @@
+## PHX-MASTER UTC17 — #389 scheduling candidate and COE #26 hold
+
+HARDWARE PR #389 current docs head `065625d431162faae03e96f1615680e338fc0c3e`; source/test `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`. Latest commit is docs-only; no COE route changed.
+
+The guard defers blocking poll only when an insertion window is already active or pending evidence exists. Idle first-pulse path still performs synchronous poll before first sample; host model 0 samples/1 poll vs 20/20 nonblocking reference. SIMULATED/CI VERIFIED only, not physical or P0 closure.
+
+Current CI: Push/PR Poll #46478200508/#46478209113 PASS 3/3; Native #46478209260 PASS; Build #46478209213 FAIL at Controller protocol parity; 14/14 target/platform jobs PASS. P0 #177 says 13/14 and Android in progress; exact job readback is 14/14. Latest #172 Hardware pointer still references prior docs head 33195eb5.
+
+COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN/DRAFT/FROZEN. Prior full tree/blob/test/license audit remains applicable at unchanged pins, not repeated in full. Findings: trees 2,391/286; runtime 61/61; actual 46 identical/15 derived vs 47/14; 15 derived tests vs 14 map rows; missing voucher row; two stale hashes; wrong destination branch; five missing source legal paths; incomplete Hardware provenance. Candidate overlaps #27 21, #35 4, #45 3, #49 0; all five #26 workflows CANCELLED.
+
+FROZEN / NO STAGING. No destination writes or blanket legal clearance.
+
+---
 ## PHX-MASTER UTC16 — 2026-12-01 COE #26 exact-pin and candidate-overlap revalidation
 
 COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243` (the previously verified 3-entry structure-only tree). PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, 205 changed paths. The current intake/map blobs remain `SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and `MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`; both were fetched at the exact PR branch this activation.

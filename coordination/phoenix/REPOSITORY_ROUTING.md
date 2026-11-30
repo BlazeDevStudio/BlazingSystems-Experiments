@@ -1,3 +1,16 @@
+## PHX-MASTER UTC17 routing addendum — 2026-12-01
+
+PHX-MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repo migration provenance and integration matrices. Manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.
+
+- HARDWARE owns #389@065625d4; source/test 85f25ceb; runtime 95ca6c7; parent #388@490c71e6. Active-window guard is partial; idle first-pulse gap OPEN. Poll/Native pass; Build fails parity with 14/14 target jobs pass. P0 #177 count is stale at 13/14; #172 Hardware pointer is stale at 33195eb5.
+- CORE owns authenticated producer semantics; HARDWARE owns consumers/scheduling; QA owns independent parity assertions. MASTER does not modify firmware or weaken QA.
+- CORE remains owner-reserved; separate `Blaze Hourly Production Development` automation active; no CORE source/automation touched.
+- PR #387 remains unaccepted Codex-labelled candidate; no code adopted.
+- COE integration owner retains #26/#27/#35/#45/#49 overlap, intake/map, legal applicability and staging authority. #26 FROZEN.
+- Experiments main/development and COE main protected=false; rulesets empty; classic protection reads 403; Master protection UNKNOWN.
+- Registry custodian must provide authorized private v11/newer corrections; no private contents/IDs or older Library substitute published.
+
+---
 ## PHX-MASTER UTC16 routing addendum — 2026-12-01
 
 PHX-MASTER continues to own only `coordination/phoenix/`, architecture/interface contracts, cross-repository migration provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains unchanged: 11 routes, `DRAFT_REVIEW_ONLY`, Master target `null`, source ref `f4e8a891`, COE candidate #26@b382d233. No source owner, destination path or route changed.
