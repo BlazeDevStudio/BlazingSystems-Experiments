@@ -1,3 +1,17 @@
+<!-- PHX-HARDWARE UTC03 PROCESS-RUNNER REGRESSION MODULE SEPARATION:START -->
+> **PHX-HARDWARE UTC03 — shared process runner and its failure-injection suite are now separate modules.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> **Source/test HEAD:** `db5038ba4b752b2e29103c5f7be67b55952eedfd` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd` · **Task ID:** null (not assigned by Master).
+>
+> The regression suite moved to `firmware_lab_process_regressions.py`; the shared runner no longer contains test-only imports or the failure-injection function. Poll lab imports both modules explicitly, workflow path filters include the new module, and the structural contract enforces the boundary.
+>
+> **Exact push Poll** [#46350135397](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46350135397): exact-source `141621516915`, PSA 3.3.13 `141621517146`, PSA 4.0.0 `141621517149` — all PASS. **Exact PR Poll** [#46350142253](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46350142253): exact-source `141621538896`, PSA 3.3.13 `141621539152`, PSA 4.0.0 `141621539183` — all PASS.
+>
+> The first refactor commit exposed a stale structural assertion at [#46349968961](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46349968961); the contract was corrected in [`db5038b`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/db5038ba4b752b2e29103c5f7be67b55952eedfd). Full run [#46350142263](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46350142263) was pending at handover preparation. Prior Full #46333993882 fails QA-owned controller `config_revision` parity; this host-lab refactor does not change that contract.
+>
+> No production sketch or runtime/API/finance/witness path changed. P0 #177 and physical acceptance remain open; coin/relay admission remains DENIED. See [UTC03 report](docs/handover/2026-11-30-hw-process-runner-regression-module-separation-utc03.md).
+<!-- PHX-HARDWARE UTC03 PROCESS-RUNNER REGRESSION MODULE SEPARATION:END -->
+
 <!-- PHX-HARDWARE UTC01 POSIX PROCESS-TREE PLATFORM GUARD:START -->
 > **PHX-HARDWARE UTC01 — host-lab process-tree execution now fails closed on non-POSIX hosts.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >

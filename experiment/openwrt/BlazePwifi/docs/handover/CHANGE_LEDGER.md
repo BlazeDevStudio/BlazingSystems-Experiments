@@ -3720,3 +3720,12 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - PR Poll #46333528544: exact-source 141568546086, PSA 3.3.13 141568546006, PSA 4.0.0 141568545619 — all PASS.
 - Full at ff4ed20 (#46333430851) failed mandatory handover freshness because source preceded this documentation update; final docs-head Full remains required.
 - No production sketch, controller API, coin/relay admission, finance, signer, witness, migration or COE destination changed. Physical acceptance remains NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+## 2026-11-30 UTC03 — PHX-HARDWARE process-runner regression module separation
+
+- Source/test HEAD: `db5038ba4b752b2e29103c5f7be67b55952eedfd`; parent #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`; PR #384 remains OPEN / DRAFT / UNMERGED.
+- Moved `verify_subprocess_timeout_regressions()` and test-only imports from `firmware_lab_process.py` into adjacent `firmware_lab_process_regressions.py`; updated Poll import, workflow path filter and structural module contract.
+- Initial split commit `23c93530e5b2f20969f2f67e9303e3a8518a1ca1` exposed a stale structural assertion (Poll #46349968961 / exact-source job 141620998231 FAIL); corrected in `db5038ba4b752b2e29103c5f7be67b55952eedfd`.
+- Exact push Poll #46350135397: jobs 141621516915, 141621517146, 141621517149 — 3/3 PASS. Exact PR Poll #46350142253: jobs 141621538896, 141621539152, 141621539183 — 3/3 PASS.
+- New-head Full #46350142263 was PENDING at this record. Prior Full #46333993882 fails QA-owned `tests/controllers.sh:21` controller parity; no firmware sketch/API change in this task.
+- Scope is host-lab structure only. No production sketch, coin/relay admission, finance, signer, witness, migration, physical hardware, or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
