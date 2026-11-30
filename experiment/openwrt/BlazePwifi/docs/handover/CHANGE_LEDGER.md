@@ -3780,3 +3780,13 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Pre-sync Full #46362576698 validate job `141660922614` failed mandatory HND-0700 freshness because it started before the handover update; a docs-synchronized Full is required.
 - This additional change is host-lab-only. The parent PR's ESP32 timing clamp and strict parser remain unchanged. No ESP8266 firmware, shared controller API, QA-owned source, finance/journal, signer/witness, migration or COE destination changed.
 - Classification: source-linked parser ordering and ESP32 PSA 3.3.13/4.0.0 compatibility CI VERIFIED; actual NVS corruption recovery, physical pulse/electrical/GPIO acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED. P0 #177 remains open; coin/relay admission DENIED; production NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC05 docs-synchronized Full result
+
+- Current Hardware PR #386 remains OPEN/DRAFT/UNMERGED; source/test SHA `29ef13513919188ce1595a2290b82d0923957f9d`; docs-synchronized Full was run at prior docs head `dc42ca0c0738713e9ae34c932ac1e78a62eabc0f`; parent #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`.
+- Full #46363113521: CI-0701 job `141662553129` PASS; QA-owned validate job `141662618543` FAIL at Controller protocol parity / `tests/controllers.sh:21`.
+- All 14 target/platform jobs PASS: `141662618523`, `141662618554`, `141662618600`, `141662618615`, `141662618626`, `141662618636`, `141662618638`, `141662618639`, `141662618646`, `141662618667`, `141662618680`, `141662618688`, `141662618697`, `141662618723`. Update bundle, simulations, candidate gate, signing and publication skipped.
+- Exact source audit: QA test requires `config_revision`; candidate ESP8266 and ESP32 each have 0 occurrences; current main each has 1. CORE owns authenticated producer semantics and QA owns parity assertions. No placeholder field or weakened assertion added.
+- Exact-head PR Poll #46363113468 PASS 3/3: exact-source `141662552571`, PSA 3.3.13 `141662552843`, PSA 4.0.0 `141662552952`. Push Poll #46363109938 PASS 3/3: exact-source `141662541002`, PSA 3.3.13 `141662541389`, PSA 4.0.0 `141662541392`. Native synthetic journal #46363113433 job `141662552442` PASS.
+- The latest host-lab regression rejects a pulse-group parser moved after Wi-Fi verification even when a comment decoy appears before it. Physical NVS/electrical/GPIO acceptance, P0 #177, 150 power cuts, 30-device/24-hour soak, protected witness, migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED. Coin/relay admission remains DENIED; production NO-GO.
