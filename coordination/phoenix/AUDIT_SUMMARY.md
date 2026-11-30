@@ -1,3 +1,22 @@
+## PHX-MASTER UTC14 — current blockers and execution limits (2026-11-30T15:24:23Z)
+
+Master starts at `f7b2e8709a62be62b67c41bd512643e3e2cc00db`; PR #288 OPEN / DRAFT / UNMERGED. Experiments main/development are `6be5d19b` / `aad3aade`; COE main/#26 are `a6513ab4` / `b382d233`. Ownership manifest remains 11 routes / `DRAFT_REVIEW_ONLY` / Master target null.
+
+- Branch governance is currently absent in returned GitHub metadata: Experiments main, development and Master branch, plus COE main all report `protected=false`; required-status enforcement is off; both repository ruleset lists are empty. Repository-admin action and readback required.
+- PR #288 base `f4e8a891` is one commit behind main `6be5d19b`; the sole intervening commit adds root `promp CallerID` (943 lines), with no coordination overlap. No rebase/retarget performed.
+- HARDWARE #388 current head `17c989ac`, source/test `86bc296`: Poll PASS 3/3; Build FAIL at mandatory handover freshness because canonical `docs/handover/CHANGE_LEDGER.md` is older than source/workflow changes; docs-head Full cancelled. The host-only 13-write model reproduces 12 mixed old/new reboot states, not NVS or power-cut proof.
+- HARDWARE #386 Full still fails QA-owned controller parity; both candidate board sketches lack `config_revision` while current main has one. P0 #177 poll-before-first-sample remains OPEN; coin/relay admission DENIED.
+- COE #26 remains FROZEN / NO STAGING. Pinned source/current main project-root trees diverge (1,445 vs 1,268 files; 61 changed, 1 added, 178 removed); intake/map count, test-map, destination-branch, licensing and Hardware-route defects remain.
+- Cleanup #266 OPEN / 0-of-7.
+- Private Drive registry v11/newer corrections NOT RECOVERED; no Google Drive connector exposed; no older snapshot substituted.
+- Visible automation inventory shows a separate active Blaze production task; CORE remained owner-reserved and untouched.
+- Local GitHub network access failed DNS. Master Python suite, `verify_coordination.py` and `test_architecture_contracts.py` NOT RUN. No dedicated Master coordination workflow exists.
+
+**PRODUCTION NO-GO.** Protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified.
+
+See [UTC14 full evidence report](./PHX_MASTER_UTC14_20261130_HW388_NVS_ATOMICITY_COE26_PIN_DRIFT_BRANCH_GOVERNANCE_AUDIT.md).
+
+---
 ## PHX-MASTER UTC06 — current blockers and execution limits (2026-11-30T06:33:00Z)
 
 Master starts at ac41d96d323db74399913f5622e64713dc4463df; PR #288 OPEN / DRAFT / UNMERGED. Experiments main/development/v0.6 are 6be5d19b / aad3aade / 2fbd2475; COE main/#26 are a6513ab4 / b382d233. Ownership routes remain 11 / DRAFT_REVIEW_ONLY / Master target null.

@@ -1,3 +1,31 @@
+## PHX-MASTER UTC14 — COE #26 source-pin, runtime, test, license and overlap revalidation (2026-11-30T15:24:23Z)
+
+COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243` (3-entry structure-only tree). PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`. Its 286-entry destination tree is not truncated.
+
+Source pin `Experiments@6d4c9b487af4d768c4d7627654d119417fcc6e00` has a 2,391-entry tree; current Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` has 2,341 entries. Within the PisoWiFi project root: 1,445 pinned files versus 1,268 current-main files, 61 same-path blob/mode changes, 1 added path and 178 removed paths. This is historical source provenance, not current-main parity.
+
+Current `SOURCE_INTAKE.json` blob `1b9018ff` and `MIGRATION_MAP.md` blob `b54fc15d` have these defects:
+
+- 61/61 runtime source and destination blob/mode identities match the pinned intake rows; actual split is 46 byte-identical / 15 derived, while summary says 47 / 14.
+- Intake lists 15 derived tests, map lists 14. Missing `voucher_txn_journal.sh`; stale map hashes: `run_focus.sh` `fa1f4f2c` versus actual `2b7b861e`, and `member_txn_journal.sh` `01dc9c65` versus actual `d04df3c6`.
+- Intake/map destination branch says `feature/pisowifi-cleanup-stabilization`; actual PR #26 branch is `integration/ecosystem-nonproprietary-candidate-20261111`.
+- Pinned source has 9 LICENSE/NOTICE-named paths; destination has 4, with 4 exact matches and 5 absent legal paths. Missing: BlazeRentalLauncher LICENSE, its `assets/license.html`, jsQR test-vendor LICENSE, UI QRCode LICENSE and UI Tabler LICENSE. No blanket legal clearance.
+- Source has 3 files under each ESP32/ESP8266 route; #26 destination has 1 under each. Hardware README/test provenance is incomplete and must be reviewed separately.
+
+Exact changed-path overlaps, recomputed from paginated PR file lists:
+
+| Candidate | Changed paths | Overlap with #26 |
+|---|---:|---:|
+| #27 | 21 | 21 |
+| #35 | 14 | 4 |
+| #45 | 8 | 3 |
+| #49 | 7 | 0 |
+
+Exact-head CI: #26 five workflows CANCELLED; #27 Case and Hardware/Shared PASS; #35 Case PASS, Sandbox and Hardware/Shared FAIL; #45 Overlay/Shell and Case PASS; #49 Stage 5.1 and Case PASS, Hardware/Shared FAIL. No combined acceptance exists. Keep #26 FROZEN / NO STAGING; no destination writes.
+
+See [UTC14 full report](./PHX_MASTER_UTC14_20261130_HW388_NVS_ATOMICITY_COE26_PIN_DRIFT_BRANCH_GOVERNANCE_AUDIT.md).
+
+---
 ## PHX-MASTER UTC06 — COE #26 exact-head frozen-candidate revalidation (2026-11-30T06:33:00Z)
 
 COE main remains a6513ab4412b4c014eee2863e45cbe32d06cb243. PR #26 remains OPEN / DRAFT / FROZEN at b382d233ff06c8791b1028bed3c617cc7b670d12 on integration/ecosystem-nonproprietary-candidate-20261111. Source pin is Experiments@6d4c9b487af4d768c4d7627654d119417fcc6e00. Current SOURCE_INTAKE blob 1b9018ff and MIGRATION_MAP blob b54fc15d. Intake destination branch still incorrectly says feature/pisowifi-cleanup-stabilization.

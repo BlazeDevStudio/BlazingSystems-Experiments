@@ -1,3 +1,26 @@
+## PHX-MASTER UTC14 — exact live role heads and CI (2026-11-30T15:24:23Z)
+
+Starting Master `phoenix/master-coordination@f7b2e8709a62be62b67c41bd512643e3e2cc00db`; PR #288 OPEN / DRAFT / UNMERGED. Experiments main/development are `6be5d19b` / `aad3aade`; COE main is `a6513ab4`. Ownership manifest remains 11 routes / `DRAFT_REVIEW_ONLY` / Master target null.
+
+| Role / PR | Exact head | Exact-head CI / disposition |
+|---|---|---|
+| CORE #252 | `c82705f2` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS; CORE owner-reserved, untouched. |
+| RENTAL #289 | `68928774` | Build [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) and native-auth [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS. |
+| RENTAL #328 | `10fc200b` | Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21/23, native-auth and APK identity focused runs PASS. |
+| PISONET #255 | `d01fd164` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS; native COM acceptance NOT TESTED. |
+| HARDWARE #386 | `a778e12f` | Poll [#46402104131](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104131) and Native [#46402104117](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104117) PASS; Full [#46402103951](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402103951) FAIL at QA-owned Controller protocol parity, step 14; 14/14 target/platform jobs PASS. |
+| HARDWARE #388 | `17c989ac` | Source/test `86bc296`; parent #386@`a778e12f`. Poll [#46422215348](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46422215348) PASS 3/3; Build [#46422224004](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46422224004) FAIL at mandatory handover freshness; docs-head Full cancelled. Host-only NVS model reproduces 12 mixed reboot states; no firmware/schema change. |
+| QA #290 | `5c29d159` | Windows synthetic [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS; not native acceptance. |
+| QA #292 | `75a3f66d` | No exact-head workflow run returned. |
+| RELEASE #291 | `bf339a76` | No exact-head workflow run returned. |
+
+HARDWARE #388 confirms the 13-key sequential Preferences write can expose 12 mixed old/new reboot states in a host-only model. It does not emulate NVS or prove crash atomicity. CORE owns authenticated `config_revision` producer semantics; HARDWARE owns firmware consumer/persistence implementation and canonical handover freshness; QA owns independent parity/fault assertions; MASTER owns contract coordination only. Both candidate board sketches still have zero `config_revision` occurrences while current main has one each. P0 #177 poll-before-first-sample remains OPEN; coin/relay admission DENIED.
+
+Older Hardware PRs #381–#385 remain distinct owner-managed lineages; do not transfer their CI results to #386/#388. CORE remains reserved to its separate active owner; MASTER made no CORE source changes.
+
+See [UTC14 full report](./PHX_MASTER_UTC14_20261130_HW388_NVS_ATOMICITY_COE26_PIN_DRIFT_BRANCH_GOVERNANCE_AUDIT.md).
+
+---
 ## PHX-MASTER UTC06 — current exact-head role and CI refresh (2026-11-30T06:33:00Z)
 
 Starting Master HEAD ac41d96d323db74399913f5622e64713dc4463df; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891; current main/development/v0.6 refs are 6be5d19b / aad3aade / 2fbd2475. Ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.

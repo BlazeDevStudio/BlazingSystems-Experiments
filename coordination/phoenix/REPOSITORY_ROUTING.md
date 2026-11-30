@@ -1,3 +1,17 @@
+## PHX-MASTER UTC14 routing addendum (2026-11-30T15:24:23Z)
+
+PHX-MASTER remains limited to `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains `null`. No source owner or destination route changed.
+
+- CORE retains authenticated controller producer semantics and its own source branches; MASTER did not modify CORE.
+- HARDWARE owns #386/#388 firmware candidates, canonical handover freshness, NVS persistence implementation and P0 #177. #388 is a host-only persistence model; it does not fix the mixed-write risk or controller parity.
+- QA owns independent `config_revision` and recovery assertions. Do not add decoy fields or weaken tests.
+- COE integration owner retains #26 and candidate conflict resolution. #26 remains FROZEN / NO STAGING; #27 overlaps all 21 of its changed paths, #35 overlaps 4, #45 overlaps 3. No destination writes.
+- Repository administrator must establish and read back branch protections for Experiments main/development/Master and COE main; all four currently report `protected=false`, required checks off, with empty repository ruleset lists.
+- Registry custodian must provide authorized private v11/newer corrections. No private registry contents are published.
+
+See [UTC14 full report](./PHX_MASTER_UTC14_20261130_HW388_NVS_ATOMICITY_COE26_PIN_DRIFT_BRANCH_GOVERNANCE_AUDIT.md).
+
+---
 ## PHX-MASTER UTC06 routing addendum (2026-11-30T06:33:00Z)
 
 PHX-MASTER remains limited to coordination/phoenix/, architecture/interface contracts, cross-repository provenance and integration matrices. OWNERSHIP_ROUTES.json remains 11 routes / DRAFT_REVIEW_ONLY / Master target null. No subsystem route or owner changed.

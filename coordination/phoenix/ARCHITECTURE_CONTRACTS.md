@@ -1,3 +1,14 @@
+## 7.33 ESP32 multi-key Preferences persistence must be crash-atomic (2026-11-30T15:24:23Z)
+
+HARDWARE #388 adds a source-linked host model of the current ESP32 `saveConfig()` / `loadConfig()` implementation. The candidate performs 13 sequential Preferences writes. The lab verifies 13 write/read key/type pairs and reproduces 12 mixed old/new reboot states when interrupted between individually durable writes. This is a model of the source sequence, not ESP-IDF NVS emulation or physical acceptance.
+
+**Contract:** running-session rollback after a failed write is not durable rollback. Any future multi-key configuration persistence change must define a versioned, crash-atomic commit boundary (dual-slot, journal, or another platform-supported equivalent). Boot must select only one complete, integrity-checked committed generation; it must never combine keys from different generations; the previous valid generation must remain recoverable until the new generation is fully committed; and migration must be reversible. Fault injection must cover every durable boundary, and independent platform/hardware evidence must validate the actual NVS semantics before acceptance.
+
+CORE owns authenticated/versioned controller producer semantics; HARDWARE owns firmware consumer and persistence implementation; QA owns independent source-linked assertions and recovery vectors; MASTER owns only this cross-role contract and integration gate. Do not add a lexical `config_revision` decoy, invent producer semantics, weaken QA, or enable coin/relay admission. P0 #177 poll-before-first-sample remains OPEN.
+
+See [HARDWARE #388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) and [UTC14 evidence](./PHX_MASTER_UTC14_20261130_HW388_NVS_ATOMICITY_COE26_PIN_DRIFT_BRANCH_GOVERNANCE_AUDIT.md).
+
+---
 ## 7.32 Deny-callsite preprocessor integrity and exact-head handover gate (2026-11-29T15:50:59Z)
 
 A visible source call to the deny primitive is not sufficient evidence if preprocessing can replace or undefine it before compilation. HARDWARE #382's Poll harness at source/test HEAD f37013165 now masks non-code, folds continued preprocessor directives, rejects function-like #define, continued #define and #undef overrides of denyRemoteControl, and compiles a macro-neutralized harness that must fail. Exact Poll #46280370075 logged all three mutation classes rejected on ESP8266 and ESP32; Native #46280370077 also passed. This is host/source-extracted CI evidence, not physical GPIO/electrical acceptance.
