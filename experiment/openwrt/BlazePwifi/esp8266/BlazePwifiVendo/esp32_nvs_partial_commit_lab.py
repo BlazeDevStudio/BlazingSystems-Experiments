@@ -193,12 +193,13 @@ def main() -> None:
     if validate_source(decoy_source) != writes:
         reject("comment-only Preferences decoy changed the parsed write set")
 
-    missing_write = save_config.replace(
-        '  if(prefs.putString("id",candidate.id)==0) return false;\n',
+    missing_write, removed_count = re.subn(
+        r'(?m)^[ \\t]*if\\(prefs\\.putString\\("id",candidate\\.id\\)==0\\) return false;\\r?\\n',
         "",
-        1,
+        save_config,
+        count=1,
     )
-    if missing_write == save_config:
+    if removed_count != 1:
         reject("missing-write mutation anchor was not found")
     missing_source = source.replace(save_config, missing_write, 1)
     expect_rejected(lambda: validate_source(missing_source), "MISSING_WRITE")
