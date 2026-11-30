@@ -1,4 +1,4 @@
-"""Bounded subprocess execution shared by source-extracted firmware host labs."""
+"""Bounded POSIX subprocess execution shared by source-extracted firmware host labs."""
 
 import codecs
 import io
@@ -72,9 +72,14 @@ def run_with_timeout(
     label: str,
     popen_factory=subprocess.Popen,
 ):
-    """Bound process runtime and pipe-drain time, including inherited child pipes."""
+    """Bound POSIX process runtime and pipe-drain time, including inherited child pipes."""
     if timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be positive")
+
+    if os.name != "posix" or not hasattr(os, "killpg") or not hasattr(signal, "SIGKILL"):
+        raise RuntimeError(
+            f"{label}: process-tree execution requires POSIX process-group containment"
+        )
 
     popen_options = {
         "stdin": subprocess.DEVNULL,
