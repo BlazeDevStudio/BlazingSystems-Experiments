@@ -61,6 +61,7 @@ for marker in markers:
 OUTPUT_LAB = LAB
 POLL_LAB = LAB.with_name("poll_preflight_inhibit_lab.py")
 PROCESS = LAB.with_name("firmware_lab_process.py")
+PROCESS_REGRESSIONS = LAB.with_name("firmware_lab_process_regressions.py")
 
 output_runner = ast.parse(OUTPUT_LAB.read_text(encoding="utf-8"), filename=str(OUTPUT_LAB))
 direct_subprocess_runs = [
@@ -120,8 +121,35 @@ process_module = ast.parse(PROCESS.read_text(encoding="utf-8"), filename=str(PRO
 process_functions = {
     node.name for node in process_module.body if isinstance(node, ast.FunctionDef)
 }
-if not {"_read_bounded_tail", "_process_group_has_members", "run_with_timeout", "compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(process_functions):
-    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: shared helper API is incomplete")
+if not {"_read_bounded_tail", "_process_group_has_members", "run_with_timeout", "compile_and_run"}.issubset(process_functions):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: shared process runner API is incomplete")
+if not PROCESS_REGRESSIONS.is_file():
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: missing process regression module")
+regression_module = ast.parse(
+    PROCESS_REGRESSIONS.read_text(encoding="utf-8"),
+    filename=str(PROCESS_REGRESSIONS),
+)
+regression_functions = {
+    node.name for node in regression_module.body if isinstance(node, ast.FunctionDef)
+}
+if "verify_subprocess_timeout_regressions" not in regression_functions:
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: process failure-injection suite is missing")
+regression_imports = {
+    alias.name
+    for node in regression_module.body
+    if isinstance(node, ast.ImportFrom)
+    and node.module == "firmware_lab_process"
+    for alias in node.names
+}
+if not {"COMPILE_TIMEOUT_SECONDS", "HARNESS_TIMEOUT_SECONDS", "MAX_PROCESS_OUTPUT_CHARS", "compile_and_run", "run_with_timeout"}.issubset(regression_imports):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: regression module does not use the shared runner API")
+test_only_imports = {"io", "sys"}
+if any(
+    isinstance(node, ast.Import) and any(alias.name in test_only_imports for alias in node.names)
+    or isinstance(node, ast.ImportFrom) and node.module == "unittest.mock"
+    for node in process_module.body
+):
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: test-only imports remain in the shared process runner")
 
 run_with_timeout_fn = next(
     (node for node in process_module.body
@@ -251,8 +279,17 @@ poll_imports = {
     and node.module == "firmware_lab_process"
     for alias in node.names
 }
-if not {"compile_and_run", "verify_subprocess_timeout_regressions"}.issubset(poll_imports):
-    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: poll lab does not import shared process helpers")
+if "compile_and_run" not in poll_imports:
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: poll lab does not import the shared process runner")
+poll_regression_imports = {
+    alias.name
+    for node in poll_runner.body
+    if isinstance(node, ast.ImportFrom)
+    and node.module == "firmware_lab_process_regressions"
+    for alias in node.names
+}
+if "verify_subprocess_timeout_regressions" not in poll_regression_imports:
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: poll lab does not import the dedicated process regression suite")
 local_process_helpers = {
     node.name for node in poll_runner.body
     if isinstance(node, ast.FunctionDef)
