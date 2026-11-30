@@ -326,15 +326,15 @@ def main() -> None:
 
     # Prove form-field reads cannot be satisfied by comment-only decoys.
     missing_field_reads = source.replace(
-        '    const String debounceText=web.arg("db");\\n    const String pulseGroupText=web.arg("pg");',
-        '    const String debounceText="40";\\n    const String pulseGroupText="400";',
+        '    const String debounceText=web.arg("db");\n    const String pulseGroupText=web.arg("pg");',
+        '    const String debounceText="40";\n    const String pulseGroupText="400";',
         1,
     )
     if missing_field_reads == source:
         raise AssertionError("ESP32_TIMING_FORM_FAIL: form-field mutation anchor missing")
     missing_field_reads = missing_field_reads.replace(
         "    if(!verifyWifi(newSsid,newPass)){",
-        '    // web.arg("db"); web.arg("pg");\\n    if(!verifyWifi(newSsid,newPass)){',
+        '    // web.arg("db"); web.arg("pg");\n    if(!verifyWifi(newSsid,newPass)){',
         1,
     )
     expect_rejected(
