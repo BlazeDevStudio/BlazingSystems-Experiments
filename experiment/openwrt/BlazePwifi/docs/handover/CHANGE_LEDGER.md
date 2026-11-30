@@ -3729,3 +3729,13 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - **Rollback:** revert the isolated #385 commits or close the draft after MASTER review; no merge, force-push or production cutover.
 - **Blockers:** older #299 remains a duplicate OPEN/DRAFT stack; MASTER must reconcile. P0 #177 poll-before-first-sample, CORE/QA controller parity, physical coin/GPIO/relay behavior, electrical pulse/recovery, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain unresolved. Private Drive v11 registry remains inaccessible through the current tool surface.
 - **NEXT ACTION:** rerun docs-head Poll/Full after this sync; route controller parity to CORE/QA if reached; MASTER registers #385 and decides #299 supersession.
+
+
+## 2026-11-30 UTC00 — PHX-HARDWARE timing-bound handover freshness co-commit
+
+- **ID:** `PHX-HW-ESP32-TIMING-BOUNDS-SYNC-20261130T00Z` (task_id null; no MASTER assignment yet).
+- **Status:** `in_progress` for exact-head Full revalidation; functional timing correction remains CI VERIFIED at source commit `78414f7e31818cdab7690d3bb51b701f25f16a21`.
+- **Branch / PR:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`, PR #385 OPEN / DRAFT / UNMERGED, child of #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
+- **Reason:** docs-only sync commit `3ffc6ccb0d6e330d505cd8a607bbd540a5c4c2f0` triggered the focused Poll but not the Full workflow because the Full path filter excludes docs-only changes. A source comment clarifying the uint32-before-uint16 clamp is being co-committed with the current handover/ledger update so Full is triggered on a head where code and handover checkpoints are synchronized.
+- **Prior docs-only Poll:** #46331891100 at `3ffc6ccb0d6e330d505cd8a607bbd540a5c4c2f0`; exact-source job `141563392422` PASS; Mbed jobs were running when this record was prepared.
+- **Next exact action:** inspect the new source+docs Poll and Full run IDs; confirm HND-0700 passes and record the downstream controller parity result without changing CORE/QA-owned semantics.

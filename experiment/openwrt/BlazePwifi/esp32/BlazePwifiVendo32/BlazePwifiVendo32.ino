@@ -154,6 +154,8 @@ bool clearPending(bool committed){
   return true;
 }
 
+/* Preferences returns uint32_t; clamp before narrowing so corrupt NVS
+ * values cannot wrap into zero/short pulse timing. */
 uint16_t boundedTimingMs(uint32_t raw,uint16_t minimum,uint16_t maximum){
   if(raw<minimum) return minimum;
   if(raw>maximum) return maximum;

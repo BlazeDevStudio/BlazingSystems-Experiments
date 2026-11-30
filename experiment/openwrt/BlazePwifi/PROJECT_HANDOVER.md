@@ -1,23 +1,25 @@
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
 > **PHX-HARDWARE UTC00 — ESP32 persisted pulse timings are clamped before uint16 narrowing; exact-head focused Poll is 3/3 PASS.** PR [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) remains OPEN / DRAFT / UNMERGED, stacked on [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384).
 >
-> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds` · **Source/test SHA:** `78414f7e31818cdab7690d3bb51b701f25f16a21` · **Docs checkpoint:** this post-source synchronization commit · **Parent:** #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds` · **Functional fix SHA:** `78414f7e31818cdab7690d3bb51b701f25f16a21` · **Current source/docs checkpoint:** this co-commit · **Parent:** #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
 >
-> **Defect:** ESP32 Preferences returns uint32 values, but `loadConfig()` previously narrowed `debounce` and `groupms` directly to uint16. Oversized persisted values could wrap before validation. Added `boundedTimingMs()`; debounce clamps to 1..2000 ms and pulse grouping to 10..10000 ms before narrowing. Both active v0.6 base and #384 candidate contained the defect.
+> **Defect/fix:** ESP32 Preferences returns uint32 values, but `loadConfig()` previously narrowed `debounce` and `groupms` directly to uint16. Added `boundedTimingMs()`; debounce clamps to 1..2000 ms and pulse grouping to 10..10000 ms before narrowing. A source comment now explains why the clamp precedes narrowing. Both active v0.6 base and #384 candidate contained the defect.
 >
-> **Test-first RED:** [Poll #46331085278](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331085278), exact-source job `141560803249`, failed as expected on the missing `boundedTimingMs` source contract.
+> **Test-first RED:** [Poll #46331085278](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331085278), exact-source job `141560803249`, failed as expected on the missing helper.
 >
-> **Green focused Poll:** [#46331192930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192930) at source SHA `78414f7e31818cdab7690d3bb51b701f25f16a21`: exact-source `141561157675` PASS; ESP32 core 3.3.13 `141561157316` PASS; core 4.0.0 `141561157653` PASS. Logs confirm 12 boundary/overflow cases and rejection of direct-narrowing, upper-overflow and lower-underflow mutations.
+> **Green focused Poll:** [#46331192930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192930) at functional source SHA `78414f7e31818cdab7690d3bb51b701f25f16a21`: exact-source `141561157675` PASS; ESP32 core 3.3.13 `141561157316` PASS; core 4.0.0 `141561157653` PASS. Twelve boundary/overflow cases passed; direct-narrowing, upper-overflow and lower-underflow mutations were rejected.
 >
-> **Full source-head run:** [#46331192941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192941) terminal FAILURE at the mandatory handover freshness gate because source changes were newer than these records. CI-0701 passed; all 14/14 target/platform build jobs passed; update/simulation/signing/release stages were skipped. This synchronization commit records the source evidence; a docs-head Full rerun is required to reach downstream QA gates.
+> **Docs-only Poll:** [#46331891100](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331891100) at prior docs head `3ffc6ccb0d6e330d505cd8a607bbd540a5c4c2f0`: exact-source `141563392422` PASS; Mbed jobs were still running at this checkpoint. The current source+docs co-commit triggers a fresh exact-head Poll and Full run.
 >
-> **Parallel native synthetic journal:** [#46331192923](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192923) PASS; this is separate native synthetic evidence, not physical hardware acceptance.
+> **Prior Full source-head run:** [#46331192941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192941) terminal FAILURE at mandatory handover freshness because source changes predated the first docs sync. CI-0701 passed; all 14/14 target/platform jobs passed; update/simulation/signing/release stages were skipped. This source+docs co-commit is intended to let the next Full run pass HND and reach the remaining QA gates.
 >
-> **Older duplicate stack:** [#299](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/299) remains OPEN / DRAFT / UNMERGED with an earlier equivalent timing-bounds implementation on a stale base. This PR carries the fix onto the active v0.6 review stack; MASTER must reconcile the duplicate rather than merge both blindly.
+> **Parallel native synthetic journal:** [#46331192923](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192923) PASS; not physical hardware acceptance.
+>
+> **Older duplicate stack:** [#299](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/299) remains OPEN / DRAFT / UNMERGED with an earlier equivalent implementation on a stale base. MASTER must reconcile the duplicate rather than merge both blindly.
 >
 > **Safety:** no controller/event/receipt schema, pending journal, finance, signer, witness, migration, GPIO polarity, relay admission or production release behavior changed. Keep coin/relay denied. Physical ESP32 Preferences corruption/recovery and electrical pulse timing remain NOT TESTED; 150 power cuts, 30-device/24-hour soak and electrical recovery remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
 >
-> **NEXT EXACT ACTION:** rerun docs-head Full after this sync, then route any controller parity failure to CORE/QA; MASTER must register #385 and reconcile #299.
+> **NEXT EXACT ACTION:** inspect docs-head Poll and Full after this source+docs co-commit; route any controller parity failure to CORE/QA; MASTER registers #385 and reconciles #299.
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->

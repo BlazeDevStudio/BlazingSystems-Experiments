@@ -84,3 +84,8 @@ Coin/relay admission remains fail-closed. No secrets, live money, physical flash
 ## 6. Next exact action
 
 Run docs-head Poll and Full against the post-source synchronization HEAD. If Full reaches controller parity and fails, coordinate with PHX-CORE and PHX-QA; do not insert a dummy `config_revision` field or weaken the assertion. MASTER registers #385 and decides how to retire/reconcile #299. Physical acceptance remains a separate noncustomer lab gate.
+
+
+## Source+docs freshness co-commit
+
+The post-source documentation sync is co-committed with a comment-only source clarification above the ESP32 persisted timing helper so the Full workflow is triggered on a head where source and handover checkpoints share the same commit. The functional fix remains source commit `78414f7e31818cdab7690d3bb51b701f25f16a21`. Exact-head Full result must be re-read before this record is promoted beyond IN_PROGRESS.

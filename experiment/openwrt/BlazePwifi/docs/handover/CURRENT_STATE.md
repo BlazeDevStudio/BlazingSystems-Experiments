@@ -1,29 +1,31 @@
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
 ## Current PHX-HARDWARE task — ESP32 persisted timing bounds
 
-**Status:** source correction committed; focused exact-head Poll CI VERIFIED 3/3; source-head Full terminal failure at handover freshness; docs are now being synchronized for a docs-head rerun. PR [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) is OPEN / DRAFT / UNMERGED, child of #384.
+**Status:** functional correction committed and focused Poll CI VERIFIED 3/3; first source-head Full failed only at stale handover freshness; docs are synchronized and a source+docs co-commit is being made to trigger a fresh exact-head Full. PR [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) remains OPEN / DRAFT / UNMERGED, child of #384.
 
 - **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`
 - **Parent base SHA:** `f47d95e3855586a0350b1e7b4ef8c8755719c92d`
-- **Source/test commit:** `78414f7e31818cdab7690d3bb51b701f25f16a21`
-- **Changed source:** `experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino`
-- **New source-linked lab:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py`
+- **Functional source/test commit:** `78414f7e31818cdab7690d3bb51b701f25f16a21`
+- **Source+docs co-commit:** this current synchronization commit
+- **Changed firmware:** `experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino`
+- **New lab:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py`
 - **CI integration:** `.github/workflows/phx-hw-poll-preflight-inhibit.yml`
 
 ### Proven defect and correction
 
-ESP32 Preferences returns uint32, while the stored Config fields are uint16. The old `loadConfig()` directly cast both persisted timing values before applying bounds. The new `boundedTimingMs()` clamps debounce to 1..2000 ms and pulse grouping to 10..10000 ms before narrowing. No controller or financial contract changed.
+ESP32 Preferences returns uint32, while the stored Config fields are uint16. The old `loadConfig()` directly cast both persisted timing values before applying bounds. The new `boundedTimingMs()` clamps debounce to 1..2000 ms and pulse grouping to 10..10000 ms before narrowing. A source comment documents the ordering. No controller or financial contract changed.
 
 ### Exact evidence
 
-- RED: [Poll #46331085278](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331085278), exact-source job `141560803249`: expected missing-helper failure before the implementation.
-- GREEN: [Poll #46331192930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192930): exact-source `141561157675`, ESP32 core 3.3.13 `141561157316`, and core 4.0.0 `141561157653` all PASS. Source log: `ESP32_TIMING_BOUNDS_PASS 12 boundary/overflow cases`; direct narrowing and both clamp mutations rejected.
-- Full: [#46331192941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192941) at source SHA `78414f7e31818cdab7690d3bb51b701f25f16a21` terminal FAILURE at `handover_gate.sh` because source changes were newer than PROJECT_HANDOVER/CURRENT_STATE/CHANGE_LEDGER. CI-0701 passed and 14/14 target/platform jobs passed; downstream release/signing stages skipped. The present synchronization commit is intended to clear that freshness blocker.
+- RED: [Poll #46331085278](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331085278), exact-source `141560803249`: expected missing-helper failure before implementation.
+- GREEN: [Poll #46331192930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192930): exact-source `141561157675`, ESP32 core 3.3.13 `141561157316`, core 4.0.0 `141561157653` all PASS. Twelve boundary/overflow cases passed; direct narrowing and upper/lower clamp mutations rejected.
+- Docs-only Poll: [#46331891100](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331891100) at prior docs head `3ffc6ccb0d6e330d505cd8a607bbd540a5c4c2f0`: exact-source PASS; Mbed jobs still in progress at this checkpoint.
+- Full: [#46331192941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192941) at functional source SHA `78414f7e31818cdab7690d3bb51b701f25f16a21` terminal FAILURE at `handover_gate.sh` because source changes were newer than the docs. CI-0701 passed; 14/14 target/platform build jobs passed; downstream release/signing stages skipped. The present source+docs co-commit triggers a fresh Full attempt.
 - Parallel native synthetic journal: [#46331192923](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192923) PASS; not hardware acceptance.
 
 ### Ownership and blockers
 
-- MASTER owns role assignment and integration matrix. #288 still needs exact #385 registration and an explicit #299 duplicate-stack decision.
+- MASTER owns role assignment and integration matrix. #288 needs exact #385 registration and a #299 duplicate-stack decision.
 - #299 remains a separate OPEN/DRAFT/UNMERGED Hardware PR with an equivalent earlier implementation; no changes were made to it.
 - #239 Phase A deny, #254 ControllerAuthV1Lab and #283 parallel sketch PRs remain separate protected drafts and were not modified.
 - P0 #177 poll-before-first-sample remains unresolved. CORE owns controller/event/receipt semantics; QA owns controller parity. No ISR, event schema or finance change was made.
@@ -32,10 +34,10 @@ ESP32 Preferences returns uint32, while the stored Config fields are uint16. The
 
 ## NEXT EXACT ACTION
 
-1. Inspect the docs-head Poll and Full runs after this synchronization commit.
-2. If Full reaches controller parity and fails, send CORE/QA the exact source and test evidence; do not add a dummy field or weaken QA.
+1. Inspect the new exact-head Poll and Full runs after the source+docs co-commit.
+2. If Full reaches controller parity and fails, send CORE/QA exact evidence; do not add a dummy `config_revision` or weaken QA.
 3. MASTER registers #385 and decides whether #299 is superseded.
-4. Keep all coin/relay admission fail-closed; no flashing, production migration, signer provisioning, merge, release or deployment.
+4. Keep coin/relay admission fail-closed; no flashing, migration, signer provisioning, merge, release or deployment.
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
