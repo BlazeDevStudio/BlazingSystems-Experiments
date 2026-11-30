@@ -3946,3 +3946,21 @@ The prior Full docs-head run failed the canonical ledger freshness gate; the app
 No production firmware sketch, NVS schema, migration, controller API, finance, coin/relay admission, signer, witness, or COE destination changed. The 13-key partial-commit model remains host-only and assumption-based, not ESP-IDF NVS emulation or physical power-cut evidence. P0 #177 remains OPEN; coin/relay remain DENIED.
 
 **NEXT ACTION:** PHX-CORE publishes the authenticated \`config_revision\` producer contract; PHX-QA confirms parity semantics; PHX-MASTER refreshes the exact #388 pins. Hardware must not add a decoy field or integrate an NVS schema change without approved record/migration/recovery semantics.
+
+ 
+## 2026-12-01 00:40 Asia/Manila — PHX-HARDWARE poll-window deferral (IN PROGRESS)
+
+**ID:** PHX-HW-20261130T16Z-POLL-WINDOW-DEFERRAL-001  
+**Role / priority:** PHX-HARDWARE / P1  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**Base PR:** #388 OPEN / DRAFT / UNMERGED at 490c71e67c75a9c33b430759459d87689c7c244e  
+**Proposed branch:** phoenix/hw-poll-window-deferral-20261201-utc16  
+**Status:** IN_PROGRESS — source change and exact-head CI not yet recorded.
+
+### Source finding
+Both active-v0.6 candidate sketches execute the synchronous post("poll") before digitalRead(runCoinPin). The poll path can wait up to 3.5 seconds. The existing pre/post denyRemoteControl() keeps the current candidate deny-only, but a future authenticated coin window or preserved pending pulse group must not be starved by that blocking poll.
+
+### Planned bounded change
+Defer the poll unless insertMode == false, pendingPulses == 0, and pendingReady == false. This is a local firmware scheduling guard only: no protocol, authentication, coin-credit, relay-enable, journal-clear, NVS schema, finance, or shared API change. Add source-extracted mutation coverage for all three conditions and a synthetic 2 ms loop / 40 ms pulse model. Physical capture remains NOT TESTED.
+
+**Safety:** keep coin/relay admission DENIED; no flashing, device reset, money operation, migration, signer or witness action.
