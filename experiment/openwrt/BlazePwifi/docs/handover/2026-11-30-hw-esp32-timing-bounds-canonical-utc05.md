@@ -55,3 +55,37 @@ A documentation-synchronized Full run is required next. The existing controller 
 ## Next exact action
 
 Run and inspect the docs-synchronized Full on PR #386. MASTER must refresh ROLE_ASSIGNMENTS/INTEGRATION_MATRIX to #386 and mark #385/#299 as historical alternatives; CORE/QA must still resolve the authenticated controller contract and config_revision semantics. Keep coin/relay admission denied.
+
+## UTC05 host-lab ordering regression — additional Hardware work
+
+**Current source/test SHA:** `29ef13513919188ce1595a2290b82d0923957f9d`
+
+The first timing-form validator located only the first `parseBoundedTimingMs` occurrence. A valid source mutation could remove pulse-group validation from the pre-Wi-Fi condition, add a comment containing the expected call before `verifyWifi`, and move the actual pulse-group parser after Wi-Fi verification. The validator accepted this mutation.
+
+### Test-first evidence
+
+- RED commit: `2c3c9eb5cb5405ba1c3942ebcf25263184187f63`.
+- PR Poll [#46362332905](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46362332905), exact-source job `141660059740`: **expected FAILURE** — `PULSE_GROUP_VALIDATION_AFTER_WIFI mutation was not rejected`.
+- Initial lexical-mask implementation commit `d8842561c7d044afb72519a4e33b15cea80ac0d6` had an over-escaped raw-regex pattern; exact-source job `141660642833` failed with Python `re.error: missing ), unterminated subpattern`. This was corrected in the final source/test commit below.
+
+### Final correction
+
+The validator now:
+- locates exactly one setup POST handler in `mask_non_code(setup_portal)`;
+- locates each exact debounce and pulse-group parser call in masked executable code, exactly once;
+- requires both calls to precede `verifyWifi`, and requires verification before configuration mutation and persistence;
+- checks the invalid-input HTTP 400/return path before verification.
+
+The regression includes a comment decoy before `verifyWifi` and the actual pulse-group parser after it. The corrected validator rejects it.
+
+### Exact-head evidence
+
+- Final source/test commit: `29ef13513919188ce1595a2290b82d0923957f9d`.
+- PR Poll [#46362576616](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46362576616): exact-source `141660838719`, PSA 3.3.13 `141660839018`, PSA 4.0.0 `141660839000` — **3/3 PASS**.
+- Push Poll [#46362571576](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46362571576): exact-source `141660822781`, PSA 3.3.13 `141660823008`, PSA 4.0.0 `141660823091` — **3/3 PASS**.
+- Native synthetic journal [#46362576547](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46362576547), job `141660891396`: PASS.
+- Full [#46362576698](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46362576698), validate job `141660922614`: HND-0700 freshness failure because the run started before this documentation update. No controller-parity conclusion is drawn from that run.
+
+This additional activation changed only the host-lab validator and its regression. The ESP32 firmware timing clamp/parser remains the earlier #386 implementation. No ESP8266 source, shared controller API, QA-owned file, financial journal, signer/witness, migration or COE destination changed.
+
+**Status:** host-lab parser ordering and both ESP32 PSA compatibility builds CI VERIFIED; physical NVS and electrical acceptance NOT TESTED; coin/relay admission DENIED; production NO-GO.
