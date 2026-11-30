@@ -2937,3 +2937,16 @@ PHX-MASTER remains limited to `coordination/phoenix/`, architecture/interface co
 - COE integration owner retains PR #26 and all destination-side intake/map/license/Hardware provenance corrections and staging authority. The 61-row PisoWiFi intake does not attest the separate Hardware subtree. PR #26 remains FROZEN / NO STAGING; no destination write.
 - CORE remained reserved to its separate owner. No CORE source, issue, branch or automation was modified by MASTER.
 - Canonical private Drive registry v11 and newer corrections remain NOT_RECOVERED through the current tool surface. No older snapshot was substituted and no private data/IDs were published. PRODUCTION NO-GO.
+
+
+---
+
+## PHX-MASTER UTC11 — 2026-11-30 routing addendum
+
+PHX-MASTER remains limited to `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; Master target remains `null`. No owner, route or destination changed.
+
+HARDWARE owns #386, #384, #385 and the board firmware routes. HARDWARE refreshed #386 and P0 #177 exact pins at UTC11; MASTER only records the current docs/source heads and CI. CORE owns authenticated config_revision producer semantics; QA owns parity assertions. #385 still references an old #384 parent and has no exact-head workflow; Hardware owns lineage correction.
+
+COE integration owner retains #26 and all destination-side corrections/staging authority. The manifest's broad Hardware routes are not copy-safe proof: at the pinned source/destination trees the two sketches differ and the source route has three files per board versus one destination file. The PisoWiFi 61-row intake does not cover Hardware. No destination writes.
+
+CORE remains owner-reserved; no CORE source or automation was changed. Private Drive v11/newer corrections remain inaccessible; no older snapshot was substituted. PRODUCTION NO-GO.

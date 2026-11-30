@@ -6784,3 +6784,28 @@ Starting Master HEAD: `b028b16f33ef32d233410ddf45a8457029dfb7eb`; PR #288 remain
 HARDWARE #386's UTC10 source/test change strengthens only the host validator: executable `web.arg("db")` / `web.arg("pg")` reads must each occur exactly once before parsing; comment decoys and permissive `.toInt()` are rejected. Latest docs commit `a778e12` only appends the canonical change ledger. The PR body still advertises older UTC05 pins; P0 #177 issue body is also stale, while the latest Hardware UTC10 pointer is comment [#7275888198](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7275888198). HARDWARE owns both handover refreshes. Controller parity remains failed: candidate ESP8266/ESP32 blobs contain zero `config_revision`, main has one each. CORE/QA/HARDWARE retain producer/assertion/consumer ownership. P0 #177 remains OPEN; coin/relay denied.
 
 CORE remained owner-reserved; no CORE source branch, issue, automation or implementation was changed by MASTER.
+
+
+---
+
+## PHX-MASTER UTC11 — exact role heads and CI refresh (2026-11-30)
+
+Starting Master HEAD `ac61799fafd45c1a159db75788e3b579f2d5bd80`; PR #288 OPEN / DRAFT / UNMERGED, recorded base main@f4e8a891; live main@6be5d19b is one commit ahead / zero behind. Ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.
+
+| Role / PR | Exact head | Exact-head CI / disposition |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS; CORE owner-reserved, untouched. |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; native COM hardware acceptance NOT TESTED. |
+| HARDWARE #381 | 8ad96e67463efd8ece37899810e822dafb7d052f | Poll/Mbed PASS; Native #46261961398 and Build #46261961393 FAIL. |
+| HARDWARE #382 | 89660598ea4d375a4c4b249c87e9e0cae2814c4d | Poll #46289526874 and Native #46289526844 PASS; Build #46289526928 FAIL. |
+| HARDWARE #383 | 47dd4c91a68a5184b9ba0daccb391a34965cd4dd | Poll #46312937511 and Native #46312937482 PASS; Build #46312937554 FAIL. |
+| HARDWARE #384 | b0a4be5b68e4ed2c612e4435a550c70b2b088536 | Poll #46356235037 PASS; Build #46356235066 FAIL. |
+| HARDWARE #385 | 30b4684c003b2329539af6731a0bc9a3154f7a0b | No exact-head workflow; base points to old #384@f47d95e3. |
+| HARDWARE #386 | a778e12f82371e8fe064f7fb3bb6fc419e7e1517 | Poll #46402104131 PASS 3/3; Native #46402104117 PASS; Full #46402103951 FAIL at QA-owned Controller protocol parity; 14/14 target/platform builds PASS. Owner refreshed PR/#177 exact pins at comment 7277351201. |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic #43633486963 PASS; not hardware acceptance. |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head workflow returned. |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow returned. |
+
+#386 candidate ESP8266/ESP32 still omit config_revision while current main has one each; CORE owns authenticated producer semantics, QA independent parity, HARDWARE consumers. Sequential 13-key NVS writes are not crash-atomic. P0 #177 remains OPEN; coin/relay admission DENIED. See [UTC11 report](./PHX_MASTER_UTC11_20261130_HW386_REFRESH_COE26_HARDWARE_ROUTE_AND_MAIN_BASE_DRIFT_AUDIT.md).

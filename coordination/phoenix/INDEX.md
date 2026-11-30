@@ -2741,3 +2741,15 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - Candidate ESP8266/ESP32 sketches on #386 each contain zero `config_revision`; current main contains one per board. CORE owns authenticated producer semantics, HARDWARE consumers, QA independent assertions. P0 #177 poll-before-first-sample remains OPEN; coin/relay denied.
 - COE #26 remains FROZEN / NO STAGING. Recursive source/destination trees are 2,391 / 286 entries, not truncated; 61/61 runtime blob/mode rows match actual trees, classified 46 identical / 15 derived. Intake still says 47/14; 15 derived tests are present but only 14 mapped (voucher row missing); two hashes and destination branch pin are stale. Four scoped legal artifacts match; three other source notices/licences are absent from the candidate. Hardware subtree requires separate provenance and has source-confirmed fail-open/destructive paths.
 - Cleanup #266 remains OPEN / 0-of-7. Canonical private registry v11/newer corrections NOT RECOVERED; no older snapshot substituted. Master local suite NOT RUN because no checkout and GitHub DNS resolution fails. PRODUCTION NO-GO.
+
+
+---
+
+## PHX-MASTER UTC11 — 2026-11-30 exact role/CI, COE #26 and Hardware-route refresh
+
+- [UTC11 full report](./PHX_MASTER_UTC11_20261130_HW386_REFRESH_COE26_HARDWARE_ROUTE_AND_MAIN_BASE_DRIFT_AUDIT.md).
+- Master starts at `ac61799fafd45c1a159db75788e3b579f2d5bd80`; PR #288 OPEN / DRAFT / UNMERGED, recorded base `main@f4e8a891`; live main `6be5d19b` is one commit ahead (one non-overlapping root file). No rebase/retarget.
+- Experiments development `aad3aade`; active v0.6 foundation `2fbd2475`; COE main `a6513ab4`; #26 `b382d233`.
+- HARDWARE #386 UTC11 owner refresh: docs `a778e12f`, source/test `e0136ff9`; Poll/Native PASS; Full fails QA-owned controller parity after 14/14 target builds PASS. PR #386 and issue #177 pins refreshed by HARDWARE.
+- COE #26 exact recursive trees 2,391 / 286, non-truncated. PisoWiFi runtime 61/61 blob+mode identities; actual 46 identical / 15 derived vs stale 47 / 14; derived tests 15 vs 14 map rows; voucher unmapped, two stale hashes, destination branch pin wrong. Hardware route sketches differ and have no complete import map; legal review remains incomplete. #26 stays FROZEN / NO STAGING.
+- Cleanup #266 remains 0/7; private registry v11/newer corrections inaccessible; Master local suite NOT RUN. PRODUCTION NO-GO.

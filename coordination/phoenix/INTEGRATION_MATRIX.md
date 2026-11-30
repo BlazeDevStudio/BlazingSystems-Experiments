@@ -7962,3 +7962,18 @@ Four scoped artifacts are exact byte/mode matches: PisoWiFi LICENSE, QRCode LICE
 - Candidate #27 Case/Hardware-Shared PASS; #35 Case PASS but Sandbox and Hardware/Shared FAIL; #45 Overlay/Shell and Case PASS; #49 Stage 5.1 and Case PASS but Hardware/Shared FAIL. These are separate PR-head CI, not #26 acceptance.
 
 **Disposition:** do not stage. COE integration owner must repair the intake/map/counts/branch pin, obtain legal review, produce a separate Hardware source/test map, resolve keyless admission, destructive format, quarantine-loss/deletion and unauthenticated config paths, then rerun candidate CI and obtain independent QA. Master did not edit COE files.
+
+
+---
+
+## PHX-MASTER UTC11 — COE #26 recursive exact-tree and Hardware-route revalidation (2026-11-30)
+
+COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`. Source tree `9b0ec594cb5d2bfe62d09d4a7fb9a254b9ffad3f` has 2,391 entries; destination tree `8a7d4cf81d7227118b876c1138dd2da12345fefa` has 286; neither is truncated.
+
+- PisoWiFi runtime: 61/61 source/destination blob+mode matches; actual 46 identical / 15 derived vs SOURCE_INTAKE 47 / 14.
+- Original tests: 4/4 paths and recorded blobs/modes match. Derived destination tests: 15; map rows: 14. Voucher journal missing from map; run_focus and member_txn_journal hashes stale. Intake branch pin differs from actual PR branch.
+- Hardware route: source has 3 files per board; destination has 1 per board. ESP32 sketch source/destination blobs 29f1125d / 3cc7ec54; ESP8266 12c4bb82 / c8be98f7. No complete Hardware source/test import map.
+- Legal: destination has four exact mapped artifacts; six source license/notice-named paths are absent. Some are UI/test paths outside the 61-file intake; legal owner must determine applicability. No blanket legal clearance.
+- Five #26 workflows CANCELLED. Separate candidate CI does not establish #26 acceptance.
+
+**Disposition: FROZEN / NO STAGING.** No destination write or source migration. Require owner corrections, separate Hardware provenance and legal review, then rerun exact-head CI before staging review. See UTC11 report.

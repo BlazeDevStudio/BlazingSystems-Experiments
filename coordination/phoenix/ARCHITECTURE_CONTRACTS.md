@@ -3098,3 +3098,12 @@ Exact current docs-head CI:
 The candidate ESP8266 blob `a5751ab8c870027101af2626bfce539f5c5d99b2` and ESP32 blob `297186200427ca41e58affd295ef32d7e1f37e96` each contain zero `config_revision` occurrences; main ESP8266 `bfb94920eb0a189ca01d52e5443954fa133f5423` and ESP32 `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each contain one. CORE owns the authenticated producer/schema and golden vectors; HARDWARE owns firmware consumers; QA owns independent semantic assertions; MASTER owns cross-role contract coordination only. No decoy field, flat/nested guessing, invented `response_sig` semantics or weakened QA test is permitted.
 
 This UTC10 change is a host-lab test-oracle correction, not a production firmware change, controller contract approval, physical GPIO/relay acceptance or release evidence. Existing §7.33 remains authoritative: sequential Preferences writes may leave mixed persisted keys and are not crash-atomic. P0 #177 remains OPEN; coin/relay admission DENIED.
+
+
+---
+
+## PHX-MASTER UTC11 — 2026-11-30 controller parity and durable NVS boundary
+
+HARDWARE #386 exact head `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` has Poll 3/3 and Native PASS; Full fails at QA-owned Controller protocol parity after 14/14 target/platform builds pass. Candidate ESP8266/ESP32 sketches each contain zero `config_revision`; current main contains one in each. CORE must define authenticated producer semantics and golden vectors; HARDWARE owns consumers; QA owns independent semantic assertions. MASTER does not invent a placeholder or weaken QA.
+
+The ESP32 setup candidate checks 13 sequential Preferences/NVS writes before activating the staged configuration in RAM. This provides a running-session failure path only; it is not a multi-key crash-atomic persistence guarantee. Partial persisted keys remain possible after interruption. P0 #177 poll-before-first-sample remains unresolved; coin/relay admission remains DENIED.
