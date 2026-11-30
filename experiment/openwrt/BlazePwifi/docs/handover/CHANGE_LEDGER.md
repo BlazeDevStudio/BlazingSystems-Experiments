@@ -3709,3 +3709,14 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - QA-owned `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `a5751ab8c870027101af2626bfce539f5c5d99b2` / `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` have 0 occurrences; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` have 1 each. No decoy field or weakened assertion added.
 - The POSIX PermissionError failure injection logs `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`; no production firmware or runtime behavior changed.
 - Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED. HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE POSIX process-tree containment boundary
+
+- Source/test SHA: `ff4ed20b3267cc8a8f048741a82c30c25336bd70`; PR #384 remains OPEN/DRAFT/UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`, child of #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd.
+- Test-first RED commit c10e996; exact-source Poll #46333436680 / job 141568255831 failed because the non-POSIX simulated host reached the process factory without a containment guarantee.
+- Fix commit ff4ed20 rejects non-POSIX hosts and missing POSIX process-group capabilities before Popen; local README documents the POSIX-only boundary.
+- Push Poll #46333521540: exact-source 141568522151, PSA 3.3.13 141568522221, PSA 4.0.0 141568521989 — all PASS.
+- PR Poll #46333528544: exact-source 141568546086, PSA 3.3.13 141568546006, PSA 4.0.0 141568545619 — all PASS.
+- Full at ff4ed20 (#46333430851) failed mandatory handover freshness because source preceded this documentation update; final docs-head Full remains required.
+- No production sketch, controller API, coin/relay admission, finance, signer, witness, migration or COE destination changed. Physical acceptance remains NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.

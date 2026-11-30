@@ -1,3 +1,23 @@
+<!-- PHX-HARDWARE UTC01 POSIX PROCESS-TREE PLATFORM GUARD:START -->
+> **PHX-HARDWARE UTC01 — host-lab process-tree execution now fails closed on non-POSIX hosts.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `ff4ed20b3267cc8a8f048741a82c30c25336bd70` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+>
+> **Test-first RED:** commit [c10e996](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/c10e996051f6046c2bec7d7186168feb24dc405f) added a simulated non-POSIX-host regression. Poll #46333436680 exact-source job `141568255831` failed at the injected Popen factory because the prior runner silently proceeded without POSIX process-group containment.
+>
+> **Fix:** [ff4ed20](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/ff4ed20b3267cc8a8f048741a82c30c25336bd70) rejects non-POSIX execution (or missing `os.killpg`/`SIGKILL`) before invoking Popen. The new regression verifies the process factory is never reached; the module and local README now state the POSIX-only host-lab requirement. No Windows Job Object backend is claimed.
+>
+> **Exact-head Poll:** push [#46333521540](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46333521540) PASS 3/3 — exact-source `141568522151`, ESP32 PSA 3.3.13 `141568522221`, PSA 4.0.0 `141568521989`. PR [#46333528544](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46333528544) PASS 3/3 — exact-source `141568546086`, PSA 3.3.13 `141568546006`, PSA 4.0.0 `141568545619`. Exact-source log includes `FIRMWARE_LAB_NON_POSIX_PROCESS_TREE_FAIL_CLOSED` and all prior process timeout, bounded-output, descendant, deny, GPIO-sequence and PSA regressions.
+>
+> **Full at fix SHA:** [#46333430851](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46333430851) failed at the mandatory handover freshness gate because source commit `ff4ed20` preceded this documentation update; validation and downstream stages were cancelled. This docs commit is intended to restore freshness; no final docs-head Full result is claimed here.
+>
+> **Scope:** host-lab process helper and its local maintainer README only. No production ESP sketch, controller API, coin/relay admission, journal, finance, signer, witness, migration, QA-owned source or CoinOperatedEcosystem destination changed. Admission remains DENIED.
+>
+> **Blockers:** P0 #177 poll-before-first-sample and physical pulse capture remain unresolved; CORE/QA controller `config_revision` producer-consumer parity remains blocked. Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED.
+>
+> **Next:** verify synchronized docs-head Full, then keep Hardware deny-only pending the approved CORE contract and QA review. 
+<!-- PHX-HARDWARE UTC01 POSIX PROCESS-TREE PLATFORM GUARD:END -->
+
 <!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:START -->
 > **PHX-HARDWARE UTC00 — process-group permission-denied fail-closed behavior is source-tested and exact-head CI verified.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >
