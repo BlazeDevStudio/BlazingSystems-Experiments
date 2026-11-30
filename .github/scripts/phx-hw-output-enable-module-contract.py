@@ -134,6 +134,42 @@ regression_functions = {
 }
 if "verify_subprocess_timeout_regressions" not in regression_functions:
     raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: process failure-injection suite is missing")
+
+required_regression_scenarios = {
+    "_verify_injected_phase_timeouts",
+    "_verify_bounded_output_tail",
+    "_verify_real_timeout_partial_tail",
+    "_verify_descendant_held_pipe_timeout",
+    "_verify_descendant_closed_pipe_containment",
+    "_verify_process_group_permission_fail_closed",
+    "_verify_non_posix_rejection",
+    "_verify_nonpositive_timeout_rejection",
+}
+if not required_regression_scenarios.issubset(regression_functions):
+    missing = sorted(required_regression_scenarios - regression_functions)
+    raise SystemExit(
+        "OUTPUT_PROCESS_BOUNDARY_FAIL: named process regression scenarios are missing: "
+        + ", ".join(missing)
+    )
+regression_orchestrator = next(
+    (node for node in regression_module.body
+     if isinstance(node, ast.FunctionDef) and node.name == "verify_subprocess_timeout_regressions"),
+    None,
+)
+if regression_orchestrator is None:
+    raise SystemExit("OUTPUT_PROCESS_BOUNDARY_FAIL: process regression orchestrator is missing")
+orchestrated_scenarios = [
+    node.value.func.id
+    for node in regression_orchestrator.body
+    if isinstance(node, ast.Expr)
+    and isinstance(node.value, ast.Call)
+    and isinstance(node.value.func, ast.Name)
+]
+if len(orchestrated_scenarios) != len(required_regression_scenarios) or set(orchestrated_scenarios) != required_regression_scenarios:
+    raise SystemExit(
+        "OUTPUT_PROCESS_BOUNDARY_FAIL: orchestrator must call each named scenario exactly once"
+    )
+
 regression_imports = {
     alias.name
     for node in regression_module.body
