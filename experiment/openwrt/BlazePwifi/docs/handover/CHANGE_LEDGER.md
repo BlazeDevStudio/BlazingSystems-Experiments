@@ -3709,3 +3709,23 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - QA-owned `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `a5751ab8c870027101af2626bfce539f5c5d99b2` / `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` have 0 occurrences; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` have 1 each. No decoy field or weakened assertion added.
 - The POSIX PermissionError failure injection logs `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`; no production firmware or runtime behavior changed.
 - Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED. HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+
+## 2026-11-30 UTC00 — PHX-HARDWARE ESP32 persisted timing bounds
+
+- **ID:** `PHX-HW-ESP32-TIMING-BOUNDS-20261130T00Z` (task_id remains null; MASTER has not assigned one).
+- **Local date/time:** 2026-11-30, Asia/Manila; UTC hour 00.
+- **Scope / priority:** PHX-HARDWARE, P1 timing-safety correction on the active v0.6 ESP32 candidate.
+- **Status:** `validated` for source-linked focused CI; full integration was `blocked` at the handover freshness gate pending this synchronization.
+- **Branch / ancestry:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`, child of #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`; PR #385 OPEN / DRAFT / UNMERGED.
+- **Why:** ESP32 Preferences returns uint32 values, but `loadConfig()` previously narrowed debounce/group timing directly to uint16. Oversized values could wrap before policy validation.
+- **Exact source commit:** `78414f7e31818cdab7690d3bb51b701f25f16a21`.
+- **Files:** ESP32 `BlazePwifiVendo32.ino`; new `esp32_timing_bounds_lab.py`; `.github/workflows/phx-hw-poll-preflight-inhibit.yml`.
+- **Correction:** `boundedTimingMs()` clamps debounce to 1..2000 ms and pulse grouping to 10..10000 ms before narrowing.
+- **RED:** Poll #46331085278, exact-source job `141560803249`, expected failure because the helper was absent before the implementation.
+- **GREEN:** Poll #46331192930 at source SHA `78414f7e31818cdab7690d3bb51b701f25f16a21`: exact-source `141561157675` PASS; Mbed 3.3.13 `141561157316` PASS; Mbed 4.0.0 `141561157653` PASS. Twelve boundary/overflow cases passed; direct narrowing and upper/lower clamp mutations rejected.
+- **Full attempt:** #46331192941 at the same source SHA terminal FAILURE at mandatory handover freshness; CI-0701 PASS; 14/14 target/platform build jobs PASS; update/simulation/signing/release stages skipped. Failure was caused by source changes newer than this ledger/handover checkpoint and is being reconciled by this append-only docs commit.
+- **Parallel evidence:** native synthetic journal #46331192923 PASS; not physical hardware acceptance.
+- **Rollback:** revert the isolated #385 commits or close the draft after MASTER review; no merge, force-push or production cutover.
+- **Blockers:** older #299 remains a duplicate OPEN/DRAFT stack; MASTER must reconcile. P0 #177 poll-before-first-sample, CORE/QA controller parity, physical coin/GPIO/relay behavior, electrical pulse/recovery, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain unresolved. Private Drive v11 registry remains inaccessible through the current tool surface.
+- **NEXT ACTION:** rerun docs-head Poll/Full after this sync; route controller parity to CORE/QA if reached; MASTER registers #385 and decides #299 supersession.

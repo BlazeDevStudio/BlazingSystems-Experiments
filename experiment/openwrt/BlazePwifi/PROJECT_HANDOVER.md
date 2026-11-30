@@ -1,14 +1,24 @@
-<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:START -->
-> **PHX-HARDWARE UTC00 — process-group permission-denied fail-closed behavior is source-tested and exact-head CI verified.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+<!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
+> **PHX-HARDWARE UTC00 — ESP32 persisted pulse timings are clamped before uint16 narrowing; exact-head focused Poll is 3/3 PASS.** PR [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) remains OPEN / DRAFT / UNMERGED, stacked on [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384).
 >
-> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `01e89e332cb32775a23829c77f4f7abe7d0fad95` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds` · **Source/test SHA:** `78414f7e31818cdab7690d3bb51b701f25f16a21` · **Docs checkpoint:** this post-source synchronization commit · **Parent:** #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
 >
-> **Poll:** [#46328173706](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46328173706) PASS 3/3 — exact-source `141551662315`, ESP32 PSA 3.3.13 `141551662543`, and 4.0.0 `141551662597`. Exact-source logs include `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
+> **Defect:** ESP32 Preferences returns uint32 values, but `loadConfig()` previously narrowed `debounce` and `groupms` directly to uint16. Oversized persisted values could wrap before validation. Added `boundedTimingMs()`; debounce clamps to 1..2000 ms and pulse grouping to 10..10000 ms before narrowing. Both active v0.6 base and #384 candidate contained the defect.
 >
-> **Full:** [#46328173715](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46328173715) terminal FAILURE. Mandatory handover freshness, HND-0700 and CI-0701 pass. QA-owned Controller protocol parity fails in validate job `141551720681` (step 14; `tests/controllers.sh:21` requires `config_revision`). Candidate ESP8266/ESP32 blobs contain 0 occurrences; current main blobs contain 1 each. **14/14 target/platform jobs PASS**; update/simulation/signing/release stages are SKIPPED.
+> **Test-first RED:** [Poll #46331085278](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331085278), exact-source job `141560803249`, failed as expected on the missing `boundedTimingMs` source contract.
 >
-> The failure-injection addition is host-lab only. No production sketch/runtime, GPIO, coin/relay admission, controller API, pending journal, finance, signer, witness or migration changed. Keep admission DENIED. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
-<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:END -->
+> **Green focused Poll:** [#46331192930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192930) at source SHA `78414f7e31818cdab7690d3bb51b701f25f16a21`: exact-source `141561157675` PASS; ESP32 core 3.3.13 `141561157316` PASS; core 4.0.0 `141561157653` PASS. Logs confirm 12 boundary/overflow cases and rejection of direct-narrowing, upper-overflow and lower-underflow mutations.
+>
+> **Full source-head run:** [#46331192941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192941) terminal FAILURE at the mandatory handover freshness gate because source changes were newer than these records. CI-0701 passed; all 14/14 target/platform build jobs passed; update/simulation/signing/release stages were skipped. This synchronization commit records the source evidence; a docs-head Full rerun is required to reach downstream QA gates.
+>
+> **Parallel native synthetic journal:** [#46331192923](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192923) PASS; this is separate native synthetic evidence, not physical hardware acceptance.
+>
+> **Older duplicate stack:** [#299](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/299) remains OPEN / DRAFT / UNMERGED with an earlier equivalent timing-bounds implementation on a stale base. This PR carries the fix onto the active v0.6 review stack; MASTER must reconcile the duplicate rather than merge both blindly.
+>
+> **Safety:** no controller/event/receipt schema, pending journal, finance, signer, witness, migration, GPIO polarity, relay admission or production release behavior changed. Keep coin/relay denied. Physical ESP32 Preferences corruption/recovery and electrical pulse timing remain NOT TESTED; 150 power cuts, 30-device/24-hour soak and electrical recovery remain NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+>
+> **NEXT EXACT ACTION:** rerun docs-head Full after this sync, then route any controller parity failure to CORE/QA; MASTER must register #385 and reconcile #299.
+<!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
 > **PHX-HARDWARE UTC23 — process-group residue after output-pipe closure is RED/GREEN verified; docs-head Full is terminal but controller parity remains blocked.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.

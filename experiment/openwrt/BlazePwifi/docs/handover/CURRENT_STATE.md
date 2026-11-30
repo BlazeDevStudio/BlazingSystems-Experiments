@@ -1,14 +1,42 @@
-<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:START -->
-> **PHX-HARDWARE UTC00 — process-group permission-denied fail-closed behavior is source-tested and exact-head CI verified.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
->
-> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `01e89e332cb32775a23829c77f4f7abe7d0fad95` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
->
-> **Poll:** [#46328173706](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46328173706) PASS 3/3 — exact-source `141551662315`, ESP32 PSA 3.3.13 `141551662543`, and 4.0.0 `141551662597`. Exact-source logs include `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
->
-> **Full:** [#46328173715](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46328173715) terminal FAILURE. Mandatory handover freshness, HND-0700 and CI-0701 pass. QA-owned Controller protocol parity fails in validate job `141551720681` (step 14; `tests/controllers.sh:21` requires `config_revision`). Candidate ESP8266/ESP32 blobs contain 0 occurrences; current main blobs contain 1 each. **14/14 target/platform jobs PASS**; update/simulation/signing/release stages are SKIPPED.
->
-> The failure-injection addition is host-lab only. No production sketch/runtime, GPIO, coin/relay admission, controller API, pending journal, finance, signer, witness or migration changed. Keep admission DENIED. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
-<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:END -->
+<!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
+## Current PHX-HARDWARE task — ESP32 persisted timing bounds
+
+**Status:** source correction committed; focused exact-head Poll CI VERIFIED 3/3; source-head Full terminal failure at handover freshness; docs are now being synchronized for a docs-head rerun. PR [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) is OPEN / DRAFT / UNMERGED, child of #384.
+
+- **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`
+- **Parent base SHA:** `f47d95e3855586a0350b1e7b4ef8c8755719c92d`
+- **Source/test commit:** `78414f7e31818cdab7690d3bb51b701f25f16a21`
+- **Changed source:** `experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino`
+- **New source-linked lab:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py`
+- **CI integration:** `.github/workflows/phx-hw-poll-preflight-inhibit.yml`
+
+### Proven defect and correction
+
+ESP32 Preferences returns uint32, while the stored Config fields are uint16. The old `loadConfig()` directly cast both persisted timing values before applying bounds. The new `boundedTimingMs()` clamps debounce to 1..2000 ms and pulse grouping to 10..10000 ms before narrowing. No controller or financial contract changed.
+
+### Exact evidence
+
+- RED: [Poll #46331085278](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331085278), exact-source job `141560803249`: expected missing-helper failure before the implementation.
+- GREEN: [Poll #46331192930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192930): exact-source `141561157675`, ESP32 core 3.3.13 `141561157316`, and core 4.0.0 `141561157653` all PASS. Source log: `ESP32_TIMING_BOUNDS_PASS 12 boundary/overflow cases`; direct narrowing and both clamp mutations rejected.
+- Full: [#46331192941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192941) at source SHA `78414f7e31818cdab7690d3bb51b701f25f16a21` terminal FAILURE at `handover_gate.sh` because source changes were newer than PROJECT_HANDOVER/CURRENT_STATE/CHANGE_LEDGER. CI-0701 passed and 14/14 target/platform jobs passed; downstream release/signing stages skipped. The present synchronization commit is intended to clear that freshness blocker.
+- Parallel native synthetic journal: [#46331192923](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192923) PASS; not hardware acceptance.
+
+### Ownership and blockers
+
+- MASTER owns role assignment and integration matrix. #288 still needs exact #385 registration and an explicit #299 duplicate-stack decision.
+- #299 remains a separate OPEN/DRAFT/UNMERGED Hardware PR with an equivalent earlier implementation; no changes were made to it.
+- #239 Phase A deny, #254 ControllerAuthV1Lab and #283 parallel sketch PRs remain separate protected drafts and were not modified.
+- P0 #177 poll-before-first-sample remains unresolved. CORE owns controller/event/receipt semantics; QA owns controller parity. No ISR, event schema or finance change was made.
+- Physical Preferences corruption/recovery, GPIO/relay/coin behavior, electrical pulse/recovery, 150 power cuts and 30-device/24-hour soak are NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- Private Drive registry v11 was not available through the current connected tool surface; no older snapshot was substituted.
+
+## NEXT EXACT ACTION
+
+1. Inspect the docs-head Poll and Full runs after this synchronization commit.
+2. If Full reaches controller parity and fails, send CORE/QA the exact source and test evidence; do not add a dummy field or weaken QA.
+3. MASTER registers #385 and decides whether #299 is superseded.
+4. Keep all coin/relay admission fail-closed; no flashing, production migration, signer provisioning, merge, release or deployment.
+<!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
 ## PHX-HARDWARE UTC23 — residual process-group descendants after pipe closure
