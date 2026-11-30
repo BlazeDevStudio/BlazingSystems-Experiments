@@ -1,3 +1,23 @@
+<!-- PHX-HARDWARE UTC15 NVS READ-KEY VALIDATOR + MODULE SPLIT:START -->
+> **PHX-HARDWARE UTC15 — source-contract false-positive closed; NVS lab separated into contract and runner modules.** [PR #388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) remains OPEN / DRAFT / UNMERGED, stacked on [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386).
+>
+> **Branch:** \`phoenix/hw-esp32-nvs-partial-commit-model-20261130-utc12\` · **Source/test HEAD:** \`4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa\` · **Parent #386:** \`a778e12f82371e8fe064f7fb3bb6fc419e7e1517\` · **Master task ID:** null (self-directed Hardware-owned host-lab hardening).
+>
+> **Proven validator defect:** the original \`parse_load_reads()\` searched from each Preferences getter to the end of the function for the first quoted string. A mutation changing \`prefs.getString("ssid","")\` to \`prefs.getString(configKey,"ssid")\` was incorrectly accepted because the default string was mistaken for the key. Test-first RED: commit \`197c397ecabe0a7a483d29d91aa12a349c660252\`, Poll [#46451143529](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451143529), exact-source job \`141961710130\`: **FAIL as expected**, \`NONLITERAL_READ_KEY mutation was accepted\`.
+>
+> **Correction and modularization:** \`esp32_nvs_partial_commit_contract.py\` now owns source parsing, literal-key validation, and the deterministic reboot model; \`esp32_nvs_partial_commit_lab.py\` is the runner; \`.github/scripts/phx-hw-nvs-module-contract.py\` checks the boundary with inline-contract, missing-import and missing-function mutations. The getter parser now captures the original first-argument span without letting masked-string whitespace consume it, and requires a non-empty literal key. The workflow runs the module-boundary guard.
+>
+> **Exact source/test CI at \`4ca7ed0c\`:** Poll [#46451753353](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451753353): exact-source job \`141963858091\` PASS; ESP32 PSA core 3.3.13 job \`141963857401\` PASS; core 4.0.0 job \`141963857960\` PASS. Logs include \`ESP32_NVS_NONLITERAL_READ_KEY_MUTATION_REJECTED\`, \`ESP32_NVS_PARTIAL_COMMIT_MODEL_REPRODUCED writes=13 failure_points=13 mixed_reboots=12\`, and \`ESP32_NVS_MODULE_BOUNDARY_PASS contract_functions=8 runner_imports=5\`.
+>
+> **Full source-head run:** [#46451752742](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451752742), validation job \`141964248735\`, failed the mandatory handover-freshness check because the previous PROJECT_HANDOVER checkpoint was \`17c989ac0a48cc9c308d02d37dee85b37651e1fa\`. CI-0701 job \`141964054974\` passed; target jobs were still running at this checkpoint. This documentation sync follows the source/test commit; a docs-head Full rerun is required. No Full pass is claimed here.
+>
+> **Scope / safety:** host test tooling and workflow only. No production ESP8266/ESP32 sketch, NVS schema, migration, controller API, financial journal, coin/relay admission, signer, witness, or COE destination changed. The 13-key model remains an assumption-based host model, not ESP-IDF NVS emulation or physical power-cut evidence. Coin/relay remain DENIED.
+>
+> **Classification:** source contract and module-boundary failure injections **CI VERIFIED**; mixed reboot states **SIMULATED**; physical NVS recovery, electrical pulse/relay, 150 power cuts and 30-device/24-hour soak **NOT TESTED**; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+>
+> **Next exact action:** PHX-MASTER / PHX-QA review the NVS evidence and publish the approved record-versioning, legacy-key migration, recovery and rollback requirements before Hardware integrates any storage-schema change. PHX-CORE retains authenticated controller/credit semantics.
+<!-- PHX-HARDWARE UTC15 NVS READ-KEY VALIDATOR + MODULE SPLIT:END -->
+
 <!-- PHX-HARDWARE UTC12 ESP32 NVS PARTIAL-COMMIT MODEL:START -->
 > **PHX-HARDWARE UTC12 — source-linked ESP32 Preferences partial-commit reboot model.** [PR #388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) is OPEN / DRAFT / UNMERGED, stacked on [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386).
 >

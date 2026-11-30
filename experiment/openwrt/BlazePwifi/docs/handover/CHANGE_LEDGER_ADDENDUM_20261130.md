@@ -61,3 +61,17 @@ The connected GitHub file reader returned an empty content body (0 bytes) for th
 ## Canonical ledger access limitation
 
 The connected GitHub reader returns a 0-byte body for the canonical large `CHANGE_LEDGER.md` blob. It remains untouched; this supplemental addendum is not a replacement.
+
+## PHX-HARDWARE UTC15 — NVS read-key validator hardening and module boundary
+
+**Source/test SHA:** \`4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa\`  
+**PR:** [#388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) OPEN / DRAFT / UNMERGED  
+**Branch:** \`phoenix/hw-esp32-nvs-partial-commit-model-20261130-utc12\`
+
+- Reproduced a false-positive: a dynamic Preferences read key could be hidden by a later default string. RED Poll #46451143529, exact-source job 141961710130, failed because the mutation was accepted.
+- Fixed the parser to capture the first argument's original source span and require a non-empty literal key.
+- Split the source contract/reboot model from the runner and added an AST module-boundary guard with three mutation checks.
+- Exact Poll #46451753353: exact-source 141963858091 PASS; ESP32 PSA 3.3.13 141963857401 PASS; ESP32 PSA 4.0.0 141963857960 PASS.
+- Host-only model: 13 sequential writes, 13 interruption points, 12 mixed old/new modeled reboot states. This is not ESP-IDF NVS emulation or physical power-cut acceptance.
+- No production sketch, schema, migration, controller API, financial code, coin/relay admission, signer, witness, or COE destination changed. Canonical CHANGE_LEDGER.md was not reconstructed or overwritten; this addendum is supplemental.
+- Full source-head #46451752742 validation job 141964248735 failed the expected stale-handover freshness gate; docs-head Full rerun is required.
