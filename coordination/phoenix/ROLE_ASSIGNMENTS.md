@@ -6547,3 +6547,25 @@ Live refs: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; named deve
 | COE INTERCON #49 | aeb8ff11 | Stage 5.1 #44646341873 and case-collision #44646341992 PASS; Hardware/Shared #44646341922 FAIL. |
 
 PR #383 is a narrow active-v0.6 child of #382. It preloads logical OFF into newly selected relay/LED latches before OUTPUT mode on both ESP boards. It imports no ISR, pulse-capture, event, coin-admission, controller, finance, pending-journal or signer behavior. Its latest test-harness head is 2a1e5672; latest docs/PR head is f79161f35e647255f17283d1337d2f740ea0adc0. CORE remained read-only. The ownership manifest remains 11 routes, DRAFT_REVIEW_ONLY, with PHX-MASTER target null.
+
+
+---
+
+## PHX-MASTER UTC00 — live exact-head role and CI revalidation (2026-11-30T00:40:01Z)
+
+Master task `PHX-MASTER-20261130T00Z-HW384-F47D95-COE26-EXACT-TREE-ROLE-CI`; starting branch head `62458e068a5c5a2188ceb23d213d3a3374fdc595`. CONTROL PLANE #172 remains OPEN; cleanup #266 OPEN / 0-of-7; P0 #177 OPEN. This is a coordination-only refresh; all subsystem source owners remain unchanged.
+
+| Role / PR | Exact head | Exact-head evidence / disposition |
+|---|---|---|
+| PHX-CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS; CORE owner-only. |
+| PHX-RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS. |
+| PHX-RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PHX-PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows synthetic #42462978704 PASS; not hardware acceptance. |
+| PHX-QA #290 / #292 | 5c29d15994cee1279058f1eca12f2a3180704292 / 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | #290 Windows #43633486963 PASS; #292 no exact-head workflow. |
+| PHX-RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow returned. |
+| PHX-HARDWARE #381 | 8ad96e67463efd8ece37899810e822dafb7d052f | Poll #46261961361 PASS; Mbed #46261961368 PASS; Native #46261961398 and Build #46261961393 FAIL. |
+| PHX-HARDWARE #382 | 89660598ea4d375a4c4b249c87e9e0cae2814c4d | Poll #46289526874 and Native #46289526844 PASS; Build #46289526928 FAIL. |
+| PHX-HARDWARE #383 | 47dd4c91a68a5184b9ba0daccb391a34965cd4dd | Poll #46312937511 and Native #46312937482 PASS; Build #46312937554 FAIL. Parent of #384. |
+| PHX-HARDWARE #384 | docs f47d95e3855586a0350b1e7b4ef8c8755719c92d; source/test 01e89e332cb32775a23829c77f4f7abe7d0fad95 | Poll #46328656842 PASS 3/3; Build #46328656889 FAIL at controller parity. 14/14 target/platform jobs PASS; downstream publication/signing/release skipped. |
+
+#384 remains Hardware-owned. Its PermissionError process-group probe regression is host-lab-only. Candidate ESP8266/ESP32 have zero `config_revision`; active-v0.6 baselines have one each. Do not add a decoy or weaken QA. P0 #177 poll-before-first-sample remains unresolved; coin/relay admission denied.

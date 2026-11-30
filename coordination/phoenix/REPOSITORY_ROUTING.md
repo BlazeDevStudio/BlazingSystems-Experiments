@@ -2849,3 +2849,13 @@ Branch API metadata reports protected=false and required-check enforcement off f
 - Master branch input b9da9248; Experiments main 6be5d19b, development aad3aade, active v0.6 2fbd2475; COE main a6513ab4 and candidate #26 b382d233.
 - COE #26 destination branch pin remains inconsistent with the live PR head branch. No migration staging, copy, move, overwrite, cherry-pick or destination write is permitted until the COE owner repairs the map and completes exact source/test/license/CI review.
 - CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source branches remain owner-only. Master performs cross-role routing and evidence coordination only.
+
+---
+
+## PHX-MASTER UTC00 — live route and migration disposition (2026-11-30T00:40:01Z)
+
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`: 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER owns only `coordination/phoenix/` and has destination target `null`. No owner/route/target edit.
+- Experiments main `6be5d19b`, named development `aad3aade`, active v0.6 `2fbd2475`, Master input `62458e068a5c5a2188ceb23d213d3a3374fdc595`; COE main `a6513ab4`, PR #26 `b382d233`.
+- COE #26 PR branch is `integration/ecosystem-nonproprietary-candidate-20261111`, while its SOURCE_INTAKE destination branch field still says `feature/pisowifi-cleanup-stabilization`. Runtime classification is 46/15, not 47/14; voucher test row absent; run_focus/member_txn hashes stale. Do not retarget, copy or stage. COE owner must correct map and supply Hardware provenance.
+- Private registry v11/newer corrections are not accessible through the current Library/Drive connector surface. Older artifact/sync records were read but not substituted. No private identifiers or records published.
+- Branch metadata reports `protected=false` and rulesets list is empty; administrator must verify effective protection. CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source branches remain owner-only.

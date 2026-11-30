@@ -7792,3 +7792,14 @@ COE PR #27 remains a separate candidate at 009f70cc2c2775039a5fb072c9d4fdedee76c
 4. COE owner repairs intake summary, voucher row, stale hashes, branch pin and Hardware provenance map before staging review.
 5. Registry custodian supplies authorized v11/newer corrections through private Drive.
 6. Repository administrator verifies branch protection; MASTER obtains network-enabled non-Codex checkout and runs actual coordination suite.
+
+
+---
+
+## PHX-MASTER UTC00 — exact COE #26 provenance and current role gates (2026-11-30T00:40:01Z)
+
+- Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master input `62458e068a5c5a2188ceb23d213d3a3374fdc595`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- COE main remains a three-entry scaffold tree. #26 stays OPEN/DRAFT/NO-GO; five candidate workflows are CANCELLED. Pinned source tree 2,391 entries, destination tree 286, both complete. Runtime manifest 61/61 blob/mode identities match exact trees; actual classification 46 identical / 15 derived vs stale 47/14 summary.
+- Source test tree has 152 files; destination has 19. Four original test identities are present; 15 derived tests are recorded but only 14 are mapped. Voucher journal row is missing; run_focus and member_txn map hashes are stale. Intake branch pin differs from actual PR branch. Four scoped license/notice artifacts are byte/mode identical; this is not blanket legal clearance. No staging or destination write.
+- Exact role CI: CORE #252 build PASS; RENTAL #289 build/native-auth PASS; RENTAL #328 build FAIL with API21/23/native-auth/APK identity focused checks PASS; PISONET #255 Windows synthetic PASS; QA #290 Windows synthetic PASS; QA #292 and RELEASE #291 have no exact-head workflows; HARDWARE #384 Poll PASS / Full validation FAIL at controller parity.
+- Ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. Cleanup #266 remains 0/7; P0 #177 remains OPEN. Registry v11/newer corrections unavailable; branch protection not verified; local Master suite NOT RUN. PRODUCTION NO-GO.

@@ -2655,3 +2655,14 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - Active v0.6 still polls before first coin sample on both boards; P0 #177 OPEN. No physical pulse/relay acceptance.
 - COE #26 remains FROZEN: 61 runtime rows actual 46/15 vs summary 47/14; 19 candidate tests vs 18 map rows; voucher mapping absent; two stale hashes; destination branch pin mismatch; four in-scope legal artifacts exact; five workflows CANCELLED. No staging.
 - Private Drive v11/newer corrections NOT RECOVERED; no Drive connector. Cleanup #266 OPEN / 0-of-7. Master repository tests/CI NOT RUN. PRODUCTION NO-GO.
+
+---
+
+## PHX-MASTER UTC00 — 2026-11-30
+
+[Exact owner/CI and COE provenance revalidation](PHX_MASTER_UTC00_20261130_HW384_F47D95_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
+
+- Master starting HEAD `62458e068a5c5a2188ceb23d213d3a3374fdc595`; PR #288 remains OPEN/DRAFT/UNMERGED.
+- HARDWARE #384 docs `f47d95e3`, source/test `01e89e33`: Poll PASS; Full controller parity FAIL; coin/relay denied.
+- COE #26 remains frozen; exact tree/runtime/test/license discrepancies recorded; no staging.
+- Cleanup #266 0/7; private registry v11 and branch protection remain blocked; PRODUCTION NO-GO.
