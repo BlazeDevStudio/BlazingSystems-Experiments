@@ -16,3 +16,8 @@ The host-lab validator is `../esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py
 ## Evidence boundary
 
 These are source-level and CI/host-lab checks only. They do not prove physical Preferences/NVS corruption recovery, coin-acceptor pulse timing, GPIO/relay electrical behavior, power-cut recovery or sustained device operation. Those remain NOT TESTED until witnessed on noncustomer hardware. Coin and relay admission remain fail-closed; a successful compile or host test is not hardware acceptance.
+
+
+## Preferences save failure behavior
+
+The setup save path checks every Preferences write result. The ESP32 Preferences API returns zero when putString/putInt/putUInt cannot store a value and false when putBool fails. Firmware stops at the first failed write; the setup POST returns HTTP 500 and does not reboot. The error warns that earlier keys may already have been written. This is deliberately not described as an atomic multi-key transaction; actual NVS corruption and power-loss recovery remain NOT TESTED. Controller, coin and relay admission remain deny-only.

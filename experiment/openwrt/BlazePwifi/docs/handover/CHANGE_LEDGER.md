@@ -3790,3 +3790,18 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Exact source audit: QA test requires `config_revision`; candidate ESP8266 and ESP32 each have 0 occurrences; current main each has 1. CORE owns authenticated producer semantics and QA owns parity assertions. No placeholder field or weakened assertion added.
 - Exact-head PR Poll #46363113468 PASS 3/3: exact-source `141662552571`, PSA 3.3.13 `141662552843`, PSA 4.0.0 `141662552952`. Push Poll #46363109938 PASS 3/3: exact-source `141662541002`, PSA 3.3.13 `141662541389`, PSA 4.0.0 `141662541392`. Native synthetic journal #46363113433 job `141662552442` PASS.
 - The latest host-lab regression rejects a pulse-group parser moved after Wi-Fi verification even when a comment decoy appears before it. Physical NVS/electrical/GPIO acceptance, P0 #177, 150 power cuts, 30-device/24-hour soak, protected witness, migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED. Coin/relay admission remains DENIED; production NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE ESP32 Preferences write failure handling (UTC06)
+
+- PR: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386 (OPEN / DRAFT / UNMERGED).
+- Branch: `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical`; source/test SHA: `86de1921ecfcb80d04d78498b025b385b392e6d9`.
+- Test-first RED: `1aaa1981b8bded19966e7a319e846b7ad986d6a8`; exact-source job `141668490469` failed as expected because `bool saveConfig()` was absent.
+- Firmware fix: `2ef3fa1fa53bca9c1f7e875cc3d268ba9bd01657`; all 13 Preferences writes now fail closed and setup save does not send HTTP 200/reboot after a write error.
+- Test harness correction: `86de1921ecfcb80d04d78498b025b385b392e6d9`.
+- PR Poll #46365385480: exact-source `141669777301`, PSA 3.3.13 `141669777668`, PSA 4.0.0 `141669777626` PASS 3/3.
+- Push Poll #46365380115: exact-source `141669759763`, PSA 3.3.13 `141669760180`, PSA 4.0.0 `141669760171` PASS 3/3.
+- Native synthetic journal #46365385495 job `141669777843` PASS.
+- Failure injection: `ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS 13 NVS write failure points`.
+- Pre-documentation Full #46365385502 validate job `141669961852` failed HND freshness because source/lab commits were newer than the handovers; the next docs-synchronized Full must verify the gate and then expose the independent controller-parity result.
+- Partial multi-key NVS writes remain possible; no atomicity or physical durability claim. NVS/electrical/GPIO acceptance, 150 power cuts, 30-device/24-hour soak, signer/witness, v1→v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Coin/relay remain DENIED.

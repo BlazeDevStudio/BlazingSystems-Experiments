@@ -1140,3 +1140,19 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 A source review caught that the new timeout diagnostics contained escaped backslash-n text instead of line breaks. The helper now emits actual line-separated partial stdout/stderr and timeout context. The 30-second compiler bound, 5-second harness bound, and three deterministic timeout failure injections are unchanged.
 
 Exact-head CI must be evaluated only at the final docs/ledger head after this correction. The candidate remains deny-only; no firmware actuation, controller API, pending journal, financial state, signer, witness or QA-owned source changed. Physical acceptance and all production release gates remain NOT TESTED / NOT ACCEPTED.
+
+
+## PHX-HARDWARE UTC06 — ESP32 NVS configuration write fail-closed
+
+PR [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) remains OPEN / DRAFT / UNMERGED. Source/test SHA `86de1921ecfcb80d04d78498b025b385b392e6d9`; firmware fix `2ef3fa1fa53bca9c1f7e875cc3d268ba9bd01657`; test-first RED `1aaa1981b8bded19966e7a319e846b7ad986d6a8`.
+
+The ESP32 setup save path now checks every one of its 13 Preferences writes, returns false on the first zero/false result, and returns HTTP 500 without rebooting when persistence fails. The response warns that earlier keys may have been partially persisted; no transactional NVS claim is made. Controller admission remains denied.
+
+Exact-head PR Poll #46365385480: exact-source 141669777301, PSA 3.3.13 141669777668, PSA 4.0.0 141669777626 — 3/3 PASS. Push Poll #46365380115: exact-source 141669759763, PSA 3.3.13 141669760180, PSA 4.0.0 141669760171 — 3/3 PASS. Native synthetic journal #46365385495 job 141669777843 PASS. Test marker: ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS (13 failure points).
+
+Pre-documentation Full #46365385502 validate job 141669961852 failed the handover freshness gate; the current commit synchronizes the handovers and append-only ledger. A new Full run must establish the next validation result. P0 #177, CORE/QA controller parity, physical acceptance, financial durability, witness, migration and independent release gates remain open.
+
+## AUTHORITATIVE LIVE LINKS
+- Hardware DRAFT PR #386: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386
+- P0 hardware issue #177: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177
+- Control plane #172: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172

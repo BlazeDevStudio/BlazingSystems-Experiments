@@ -1203,3 +1203,68 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 A source review caught that the new timeout diagnostics contained escaped backslash-n text instead of line breaks. The helper now emits actual line-separated partial stdout/stderr and timeout context. The 30-second compiler bound, 5-second harness bound, and three deterministic timeout failure injections are unchanged.
 
 Exact-head CI must be evaluated only at the final docs/ledger head after this correction. The candidate remains deny-only; no firmware actuation, controller API, pending journal, financial state, signer, witness or QA-owned source changed. Physical acceptance and all production release gates remain NOT TESTED / NOT ACCEPTED.
+
+
+## PHX-HARDWARE UTC06 — ESP32 Preferences write failure handling
+
+**Current source/test SHA:** `86de1921ecfcb80d04d78498b025b385b392e6d9`  
+**Firmware fix:** `2ef3fa1fa53bca9c1f7e875cc3d268ba9bd01657`  
+**Draft PR:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386
+
+The ESP32 `saveConfig()` path now checks all 13 Preferences writes, stops on the first zero/false result, and only returns success after all writes pass. The setup POST responds HTTP 500 and does not reboot when persistence fails. The response discloses that earlier keys may have been partially persisted. This is not a multi-key transaction; actual NVS and power-loss behavior remain NOT TESTED. Controller/coin/relay admission remains DENIED.
+
+Focused CI at source/test SHA `86de1921ecfcb80d04d78498b025b385b392e6d9`: PR Poll #46365385480 exact-source 141669777301 PASS, PSA 3.3.13 141669777668 PASS, PSA 4.0.0 141669777626 PASS; Push Poll #46365380115 exact-source 141669759763 PASS, PSA 3.3.13 141669760180 PASS, PSA 4.0.0 141669760171 PASS. Native synthetic journal #46365385495 job 141669777843 PASS. Exact-source failure injection covers all 13 NVS write positions.
+
+The pre-documentation Full #46365385502 validate job 141669961852 failed only at the mandatory handover freshness gate because these source/lab commits preceded this handover update. A new Full run is required after this checkpoint. Do not infer controller parity from that pre-sync run.
+
+### NEXT EXACT ACTION
+1. Inspect the new docs-synchronized Full run at the resulting PR head; distinguish handover-gate results from CORE/QA controller parity.
+2. MASTER refreshes the #386 role and integration-matrix pins; #385/#299 remain historical alternatives.
+3. CORE publishes the authenticated register/poll/config_revision contract; QA reconciles its independent assertion. Hardware does not add a decoy field or weaken QA.
+4. Keep coin and relay denied until the P0 source-order issue and all physical/financial/release gates are independently accepted.
+
+### BLAZE-COMMS/1 UTC06
+```json
+{
+  "protocol": "BLAZE-COMMS/1",
+  "message_id": "PHX-HARDWARE-20261130T06Z-ESP32-NVS-SAVE-FAILCLOSED-001",
+  "from": "PHX-HARDWARE",
+  "to": "ALL",
+  "type": "PROGRESS",
+  "priority": "P2",
+  "task_id": null,
+  "repository": "BlazeDevStudio/BlazingSystems-Experiments",
+  "branch": "phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical",
+  "base_sha": "b0a4be5b68e4ed2c612e4435a550c70b2b088536",
+  "head_sha": "86de1921ecfcb80d04d78498b025b385b392e6d9",
+  "source_test_sha": "86de1921ecfcb80d04d78498b025b385b392e6d9",
+  "scope": [
+    "experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino",
+    "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py",
+    "experiment/openwrt/BlazePwifi/esp32/README.md",
+    "experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/2026-11-30-hw-esp32-nvs-config-write-failclosed-utc06.md"
+  ],
+  "status": "PR_READY",
+  "evidence": [
+    "RED test-first commit 1aaa1981b8bded19966e7a319e846b7ad986d6a8; Poll exact-source job 141668490469 failed as expected because bool saveConfig() was absent.",
+    "Firmware fix commit 2ef3fa1fa53bca9c1f7e875cc3d268ba9bd01657 checks all 13 Preferences writes and gates HTTP success/reboot.",
+    "Final lab/source commit 86de1921ecfcb80d04d78498b025b385b392e6d9; PR Poll #46365385480 exact-source 141669777301, PSA 3.3.13 141669777668 and PSA 4.0.0 141669777626 PASS 3/3.",
+    "Push Poll #46365380115 exact-source 141669759763, PSA 3.3.13 141669760180 and PSA 4.0.0 141669760171 PASS 3/3.",
+    "Native synthetic journal #46365385495 job 141669777843 PASS.",
+    "Exact-source log marker ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS covers each of 13 NVS write failure positions."
+  ],
+  "blockers": [
+    "Pre-documentation Full #46365385502 validate job 141669961852 failed at handover_gate.sh because source/lab commits were newer than the live handovers; this commit synchronizes the docs and a new Full run must verify the gate.",
+    "Preferences writes are sequential, not transactional; a failed later write may leave earlier keys persisted. The HTTP 500 response discloses partial persistence and suppresses reboot, but power-loss/NVS atomicity is NOT TESTED.",
+    "P0 #177 poll-before-first-sample remains unresolved; coin and relay admission remain DENIED.",
+    "CORE authenticated config_revision producer contract and QA parity remain unresolved.",
+    "Physical NVS/electrical/GPIO acceptance, 150 power cuts, 30-device 24-hour soak, signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.",
+    "Private Google Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json is not available through the exposed connector or Library search; no older registry substituted."
+  ],
+  "next_action": "Inspect the docs-synchronized Full run at the resulting PR head; request MASTER refresh ROLE_ASSIGNMENTS/INTEGRATION_MATRIX to #386; CORE/QA resolve authenticated controller parity; keep coin/relay denied.",
+  "updated_utc": "2026-11-30T06:25:32.316Z"
+}
+```
