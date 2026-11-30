@@ -1,17 +1,21 @@
 <!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:START -->
-> **IN PROGRESS — 2026-11-30 UTC10.** Hardware-owned host-lab correction on PR #386. Starting branch HEAD `dcd6a1fff0b22c907f5ca29f8b211169e7b97bf7`; base #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`. Master task ID: null.
+> **CI VERIFIED — source/test SHA:** `e0136ff9248dfeb550bf2a35d0370a40c15619ae`. **Current handover checkpoint:** this docs sync follows the source/test commit; docs-head Full is pending.
 >
-> **Finding:** `validate_form_contract()` uses masked source for the POST handler and parser calls but raw-source substring checks for `web.arg("db")` and `web.arg("pg")`. Comment decoys can satisfy those checks. This is a host-test false-negative risk, not a demonstrated production firmware defect.
+> **Role / PR:** PHX-HARDWARE · [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) OPEN / DRAFT / UNMERGED. **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical`. **Base:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`. **Master task ID:** null.
 >
-> **Intent:** add a negative mutation removing both executable field reads and inserting comments with the same text; then require exact executable `web.arg` calls for each key, before parser use, with permissive `.toInt()` rejected.
+> **Finding:** the ESP32 timing-form validator could accept comments as proof of executable `web.arg("db")` / `web.arg("pg")` reads. A local exact-source mutation removed both real reads and inserted comment decoys; the old validator accepted it (expected RED).
 >
-> **Affected path:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py` plus this handover and a dated evidence report. No sketch or shared contract changes.
+> **Fix:** `validate_form_contract()` now enumerates `web.arg` calls in masked executable code, validates exact field keys against original source spans, requires one read per field before the parser call, rejects immediate `.toInt()`, and checks candidate assignments in masked code. Only the host lab changed; production sketches remain byte-identical.
 >
-> **Acceptance:** expected RED against the current validator; corrected source contract rejects the mutation; exact-source Poll and both ESP32 PSA builds pass; Native synthetic journal pass. Full integration is a separate gate and may remain blocked by QA controller parity.
+> **Evidence:** Poll [#46401271307](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271307): exact source `141788071601` PASS; PSA 3.3.13 `141788072177` PASS; PSA 4.0.0 `141788072040` PASS. Native [#46401271494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271494), `141788091058`, PASS. Exact-source log records the comment-decoy rejection, 12 timing boundary/overflow cases, 13 NVS write failure points and 3 boot fail-closed mutations.
 >
-> **Rollback:** revert the single lab/test source commit. Product firmware remains byte-identical.
+> **Full source-head:** [#46401271411](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271411), validate `141788205965`, FAILED only because source/test `e0136ff` postdated the then-current PROJECT_HANDOVER checkpoint `b0319d9`. The handover was synchronized in commit `7418ea1bb4ca877041925d6f053cc6d4d29c4b70`; the docs-head Full rerun must now be inspected.
 >
-> **Current status:** IN_PROGRESS; no source diff yet. Physical coin pulse, relay, NVS power-loss recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+> **Status:** focused host source contract **CI VERIFIED**; physical coin pulse, relay/GPIO, NVS power-loss recovery, 150 power cuts, 30-device/24-hour soak **NOT TESTED**. #177 remains open. Coin/relay admission remains DENIED. Production NO-GO.
+>
+> **Ledger:** canonical `CHANGE_LEDGER.md` left untouched because the connected GitHub reader returned 0-byte content for its large blob. Supplemental addendum records this activation; it is not a canonical-ledger replacement.
+>
+> **NEXT EXACT ACTION:** inspect the docs-head Full run after this checkpoint; reconcile QA's controller-parity assertion with CORE/Master only through coordinated requests. Do not add a placeholder `config_revision` or weaken the QA assertion.
 <!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:END -->
 
 <!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:START -->
