@@ -20,7 +20,7 @@ on:
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
       - 'experiment/openwrt/BlazePwifi/esp/libraries/BlazeCoinPulseCapture/**'
       - 'experiment/openwrt/BlazePwifi/tests/coin_pulse_capture_lab.py'
-      - 'experiment/openwrt/BlazePwifi/tests/coin_pulse_capture_lab_cpp.py'
+      - 'experiment/openwrt/BlazePwifi/tests/coin_pulse_capture_lab.cpp'
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md'

@@ -10,7 +10,7 @@ BLAZE = Path(__file__).resolve().parents[1]
 ESP8266 = BLAZE / "esp8266" / "BlazePwifiVendo"
 ESP32 = BLAZE / "esp32" / "BlazePwifiVendo32"
 HEADER = BLAZE / "esp" / "libraries" / "BlazeCoinPulseCapture" / "src" / "BlazeCoinPulseCapture.h"
-CPP_FIXTURE = Path(__file__).with_name("coin_pulse_capture_lab_cpp.py")
+CPP_FIXTURE = Path(__file__).with_name("coin_pulse_capture_lab.cpp")
 
 sys.path.insert(0, str(ESP8266))
 from firmware_source_extract import extract_function, mask_non_code
@@ -109,11 +109,8 @@ def verify_board(name, sketch_path):
 def main():
     require(HEADER.is_file(), "COIN_PULSE_CAPTURE_HEADER_MISSING")
     require(CPP_FIXTURE.is_file(), "COIN_PULSE_CAPTURE_CPP_FIXTURE_MISSING")
-    fixture_namespace = {}
-    exec(CPP_FIXTURE.read_text(encoding="utf-8"), fixture_namespace)
-    cpp = fixture_namespace.get("CPP")
-    require(isinstance(cpp, str) and cpp.strip(),
-            "COIN_PULSE_CAPTURE_CPP_FIXTURE_EMPTY")
+    cpp = CPP_FIXTURE.read_text(encoding="utf-8")
+    require(cpp.strip(), "COIN_PULSE_CAPTURE_CPP_FIXTURE_EMPTY")
     for name, sketch in (("ESP8266", ESP8266 / "BlazePwifiVendo.ino"),
                          ("ESP32", ESP32 / "BlazePwifiVendo32.ino")):
         verify_board(name, sketch)

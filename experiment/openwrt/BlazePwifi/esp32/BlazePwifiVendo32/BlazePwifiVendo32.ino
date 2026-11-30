@@ -6,6 +6,7 @@
 #include <psa/crypto.h>
 #include <esp_system.h>
 #include <v060_pending_sequence.h>
+#include <BlazeCoinPulseCapture.h>
 #ifdef writeLogical
 #error "GPIO writer macro override: writeLogical must remain a function"
 #endif
@@ -33,10 +34,15 @@ struct LegacyPendingRecord {
 
 static const uint32_t LEGACY_PENDING_MAGIC=0x42504332;
 BpPendingSequence pendingSequenceState;
+BlazeCoinPulseCapture coinPulseCapture;
+bool coinPulseCaptureReady=false;
+bool coinPulseOverflowReported=false;
+bool rejectedCoinPulseReported=false;
+uint32_t rejectedCoinPulseCount=0;
 Config cfg;
 Preferences prefs;
 WebServer web(80);
-bool insertMode=false, lastCoin=false, pendingReady=false, fsReady=false;
+bool insertMode=false, pendingReady=false, fsReady=false;
 bool controllerEnabled=true, coinEnabled=true, relayEnabled=true, ledEnabled=true, setupApOn=false;
 bool runCoinActiveLow=true, runRelayActiveHigh=true, runLedActiveHigh=true;
 uint32_t lastPoll=0, lastEdge=0, lastSend=0, configuredApSince=0;
@@ -241,6 +247,24 @@ void configureRuntimePins(int coinPin,int relayPin,int ledPin){
   writeLogical(runRelayPin,false,runRelayActiveHigh); writeLogical(runLedPin,false,runLedActiveHigh);
 }
 
+#if defined(ESP8266)
+void ICACHE_RAM_ATTR coinPulseISR() {
+#else
+void IRAM_ATTR coinPulseISR() {
+#endif
+  (void)coinPulseCapture.pushFromISR(micros(), (uint32_t)runDebounceMs * 1000UL);
+}
+
+bool attachCoinPulseInterrupt() {
+  const int interruptPin = (int)digitalPinToInterrupt(runCoinPin);
+  if (interruptPin < 0 || interruptPin == 0xFF) return false;
+#if defined(ESP8266)
+  if (runCoinPin == 16) return false;
+#endif
+  attachInterrupt(interruptPin, coinPulseISR, runCoinActiveLow ? FALLING : RISING);
+  return true;
+}
+
 // Register/poll bodies are not an authenticated configuration envelope.
 // Preserve the compatibility entry point, but fail closed and never apply remote fields.
 void applyRemoteConfig(const String &response){
@@ -270,7 +294,7 @@ String post(const String &action,const String &pulses="0",const String &target="
 
 void writeLogical(int pin,bool on,bool activeHigh){ digitalWrite(pin,(on==activeHigh)?HIGH:LOW); }
 void applyOutputs(){
-  bool accepting=controllerEnabled && coinEnabled && insertMode && fsReady && !pendingReady;
+  bool accepting=controllerEnabled && coinEnabled && insertMode && fsReady && !pendingReady && coinPulseCaptureReady;
   if(ledEnabled) writeLogical(runLedPin,accepting,runLedActiveHigh); else writeLogical(runLedPin,false,runLedActiveHigh);
   if(relayEnabled) writeLogical(runRelayPin,accepting,runRelayActiveHigh); else writeLogical(runRelayPin,false,runRelayActiveHigh);
 }
@@ -285,6 +309,56 @@ void denyRemoteControl(){
   insertMode=false;
   activeTarget="";
   applyOutputs();
+}
+
+void processCapturedCoinPulses() {
+  if (coinPulseCapture.overflowed()) {
+    if (!coinPulseOverflowReported) {
+      denyRemoteControl();
+      Serial.println("CRITICAL: coin pulse capture queue overflow; admission remains disabled.");
+      coinPulseOverflowReported = true;
+    }
+    return;
+  }
+
+  uint32_t pulseAtUs = 0;
+  while (coinPulseCapture.pop(&pulseAtUs)) {
+    if (!controllerEnabled || !coinEnabled || !insertMode || !fsReady ||
+        !activeTarget.length() || pendingReady) {
+      rejectedCoinPulseCount++;
+      continue;
+    }
+    if (pendingPulses >= 20) {
+      denyRemoteControl();
+      Serial.println("CRITICAL: coin pulse group exceeded 20 captured edges; admission disabled.");
+      return;
+    }
+    if (pendingPulses == 0) {
+      pendingNonce = freshNonce();
+      pendingTarget = activeTarget;
+    }
+    if (pendingTarget != activeTarget) {
+      denyRemoteControl();
+      Serial.println("CRITICAL: captured coin target changed; admission disabled.");
+      return;
+    }
+
+    pendingPulses++;
+    const uint32_t ageMs = (uint32_t)(micros() - pulseAtUs) / 1000UL;
+    lastEdge = millis() - ageMs;
+    if (!savePending()) {
+      fsReady = false;
+      pendingReady = true;
+      denyRemoteControl();
+      Serial.println("CRITICAL: failed to persist captured coin pulse; relay disabled.");
+      return;
+    }
+  }
+
+  if (rejectedCoinPulseCount && !rejectedCoinPulseReported) {
+    Serial.println("NOTICE: coin pulse observed while admission was denied; no credit applied.");
+    rejectedCoinPulseReported = true;
+  }
 }
 
 void startSetupAp(){
@@ -363,11 +437,17 @@ void setup(){
   runDebounceMs=cfg.coinDebounceMs; runPulseGroupMs=cfg.pulseGroupMs;
   configureRuntimePins(runCoinPin,runRelayPin,runLedPin);
   denyRemoteControl();
+  coinPulseCaptureReady=attachCoinPulseInterrupt();
+  if(!coinPulseCaptureReady){
+    Serial.println("CRITICAL: coin pulse interrupt unavailable; coin/relay remain disabled.");
+    denyRemoteControl();
+  }
   setupPortal(); connectSta();
 }
 
 void loop(){
   web.handleClient();
+  processCapturedCoinPulses();
   if(WiFi.status()!=WL_CONNECTED && !cfg.ssid.isEmpty() && millis()-lastPoll>8000){
     WiFi.disconnect(); WiFi.begin(cfg.ssid.c_str(),cfg.pass.c_str()); wifiFailures++; lastPoll=millis();
     if(wifiFailures>=maxWifiRetries) startSetupAp();
@@ -382,16 +462,7 @@ void loop(){
     lastPoll=millis();
   }
 
-  bool raw=digitalRead(runCoinPin);
-  bool active=runCoinActiveLow?!raw:raw;
-  if(insertMode && fsReady && activeTarget.length() && !pendingReady && active && !lastCoin && millis()-lastEdge>runDebounceMs){
-    if(pendingPulses==0){ pendingNonce=freshNonce(); pendingTarget=activeTarget; }
-    if(pendingTarget==activeTarget && pendingPulses<20){
-      pendingPulses++; lastEdge=millis();
-      if(!savePending()){ fsReady=false; pendingReady=true; Serial.println("CRITICAL: pending journal write failed; relay disabled."); }
-    }
-  }
-  lastCoin=active;
+  processCapturedCoinPulses();
   if(pendingPulses && !pendingReady && millis()-lastEdge>runPulseGroupMs){ pendingReady=true; lastSend=0; applyOutputs(); }
   // Preserved pending evidence is not authorization to submit or credit it.
   // Keep it queued while the controller is in the deny-only state.

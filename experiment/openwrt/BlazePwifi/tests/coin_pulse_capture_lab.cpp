@@ -1,6 +1,3 @@
-"""C++ fixture for the fixed-capacity ISR pulse-capture queue."""
-
-CPP = r'''
 #include <stdint.h>
 #include <iostream>
 #include "BlazeCoinPulseCapture.h"
@@ -71,4 +68,3 @@ int main() {
   std::cout << "COIN_PULSE_CAPTURE_OVERFLOW_FAIL_CLOSED\n";
   return 0;
 }
-'''
