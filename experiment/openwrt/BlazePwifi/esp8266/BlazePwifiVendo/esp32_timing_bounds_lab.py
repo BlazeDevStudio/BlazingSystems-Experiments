@@ -564,7 +564,7 @@ def validate_save_config_contract(source: str) -> str:
             "ESP32_CONFIG_SAVE_FAIL: failed NVS save must return HTTP 500 before success or reboot"
         )
     failure_branch = save_handler[guard_start:error_return + len("return;")]
-    if "NVS write failed" not in failure_branch or "partially persisted" not in failure_branch:
+    if "NVS write failed" not in failure_branch or "partially updated" not in failure_branch:
         raise AssertionError(
             "ESP32_CONFIG_SAVE_FAIL: error response must disclose possible partial NVS writes"
         )
