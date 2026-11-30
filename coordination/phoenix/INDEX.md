@@ -2753,3 +2753,14 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - HARDWARE #386 UTC11 owner refresh: docs `a778e12f`, source/test `e0136ff9`; Poll/Native PASS; Full fails QA-owned controller parity after 14/14 target builds PASS. PR #386 and issue #177 pins refreshed by HARDWARE.
 - COE #26 exact recursive trees 2,391 / 286, non-truncated. PisoWiFi runtime 61/61 blob+mode identities; actual 46 identical / 15 derived vs stale 47 / 14; derived tests 15 vs 14 map rows; voucher unmapped, two stale hashes, destination branch pin wrong. Hardware route sketches differ and have no complete import map; legal review remains incomplete. #26 stays FROZEN / NO STAGING.
 - Cleanup #266 remains 0/7; private registry v11/newer corrections inaccessible; Master local suite NOT RUN. PRODUCTION NO-GO.
+
+
+## PHX-MASTER UTC12 — 2026-11-30 governance, exact-head CI and COE provenance
+
+- [UTC12 full evidence report](./PHX_MASTER_UTC12_20261130_GOVERNANCE_BRANCH_PROTECTION_COE26_EXACT_TREE_ROLE_CI_AUDIT.md).
+- Master starting HEAD `abb998b13e210b0829bcb1e12c329abc90cc84c5`; PR #288 OPEN / DRAFT / UNMERGED; 317/317 changed paths under `coordination/phoenix/`.
+- Experiments main/development `6be5d19b` / `aad3aade`; PR #288 base `f4e8a891` is one commit behind main (`promp CallerID`, 943 additions). No rebase/retarget.
+- Experiments main/development and COE main report `protected=false`; both repository ruleset lists are empty. Master branch protection remains UNKNOWN.
+- Current role CI: CORE #252 Build PASS; RENTAL #289 Build/native-auth PASS; RENTAL #328 Build FAIL with API21/23, auth and APK identity PASS; PISONET #255 Windows PASS; HARDWARE #386 Poll/Native PASS and Full controller parity FAIL; QA #290 Windows PASS; QA #292 and RELEASE #291 have no exact-head runs.
+- COE #26 remains FROZEN: source/destination trees 2,391/286 non-truncated; 61 runtime paths 46 identical/15 derived; intake says 47/14; test map misses voucher row and has two stale hashes; Hardware sketches and legal provenance remain incomplete; all five candidate workflows CANCELLED.
+- Cleanup #266 remains 0/7. Private registry v11/newer corrections unavailable. Local Master suite NOT RUN because github.com DNS resolution failed. **PRODUCTION NO-GO.**
