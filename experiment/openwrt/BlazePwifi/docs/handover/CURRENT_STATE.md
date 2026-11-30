@@ -1,3 +1,20 @@
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — FULL CI TERMINAL SUCCESS
+
+- **PR / branch:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, OPEN / DRAFT / UNMERGED; base #239@`d83b715b116185107737fef721c2eece8feebf39`.
+- **Current docs HEAD before this terminal record:** `4584b248af4ee1ec09f231eb2b15ab9df161fd4b`; source/test SHA `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`.
+- **Implementation:** ESP32 sketch `hexDigest()` delegates to `Sha256Compat.h`; Mbed TLS 2/3 uses `mbedtls_sha256_*_ret`; Mbed TLS 4 uses PSA `psa_crypto_init` + `psa_hash_compute`. Error returns fail closed. This is not HMAC or ControllerAuthV1Lab support.
+- **Focused:** SHA256 #46525325513 job 142224681344 PASS; ControllerAuth #46525325734 job 142224679969 PASS; Native synthetic journal #46525325702 job 142224680358 PASS.
+- **Full docs-head:** [#46525316031](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46525316031) terminal SUCCESS. CI-0701 job 142224647357 PASS; mandatory handover freshness / validation job 142224787623 PASS; Android build 142228674675 PASS; update bundle 142228596999 PASS; 13 firmware targets plus Android 14/14 PASS; all v0.4 browser, ESP8266, ESP32, Orange Pi, Ruijie, x86 and Android emulator simulations PASS.
+- **ESP32 transient recovery:** first install job 142224787491 failed before compile with HTTP 618; retry job 142228592108 PASS, installed core, compiled the sketch and uploaded artifact ID 15429892273. Compile reports 1,007,957 bytes flash (76%) and 50,552 bytes RAM (15%).
+- **Production stages:** import signed APK, production signing handoff, candidate gate, release publish and prerelease publish remain SKIPPED. This is CI verification, not a release.
+- **Tested docs head:** Full run used `f7ca7214911842af0222726168a0c8e5eb214698`; current docs-only successor `4584b248af4ee1ec09f231eb2b15ab9df161fd4b` contains progress-only handover updates. Source/test SHA unchanged.
+- **Governance blocker:** current Master role matrix at `41a511e80f7e271f44e54e581d9bb63aad89c81d` omits #254; prior coordination comment 7054460979 records explicit stack selection pending. Do not retarget, rebase or merge until Master selects #254 child placement versus moving this SHA-only fix to #239.
+- **Safety:** no HMAC/response-auth, shared API, CORE producer contract, coin/relay/GPIO, finance, witness, migration, flash, reset, real payment or deployment changes. Coin admission remains DENIED. Hardware acceptance NOT TESTED; production NO-GO.
+
+## NEXT EXACT ACTION
+
+Await PHX-MASTER's explicit stack-selection decision for #254 versus #239 and PHX-QA review of the focused failure-injection tests. Keep all drafts unmerged and all coin/relay admission denied. The next hardware acceptance work still requires noncustomer physical testing and the independent release gates.
+
 ## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — FULL DOCS-HEAD RUN IN PROGRESS
 
 - **PR / branch / docs HEAD:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, `f7ca7214911842af0222726168a0c8e5eb214698`; source/test SHA `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`.

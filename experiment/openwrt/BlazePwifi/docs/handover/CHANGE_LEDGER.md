@@ -40,3 +40,15 @@
 - **Earlier source exactness:** Full #46524437815 at source SHA 20d28b5 had 14/14 target/platform jobs PASS, including ESP32 compile.
 - **Disposition:** source/test is CI VERIFIED; current docs-head Full is nonterminal; PR #254 remains OPEN/DRAFT/UNMERGED and pending Master stack selection. Physical acceptance NOT TESTED; production NO-GO.
 
+
+
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — FULL TERMINAL
+
+- **current branch docs head before this record:** `4584b248af4ee1ec09f231eb2b15ab9df161fd4b`; **tested Full docs head:** `f7ca7214911842af0222726168a0c8e5eb214698`; **source/test SHA:** `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`.
+- **Full:** #46525316031 terminal SUCCESS after single-job ESP32 retry. CI-0701 142224647357 PASS; validation 142224787623 PASS; Android 142228674675 PASS; update bundle 142228596999 PASS; 13 firmware targets + Android 14/14 PASS; all v0.4 simulations and emulator PASS.
+- **ESP32:** initial install job 142224787491 failed before compile (HTTP 618); retry 142228592108 PASS, core installed, sketch compiled, artifact 15429892273 uploaded; 76% flash / 15% RAM.
+- **Focused:** SHA256 #46525325513 job 142224681344 PASS; ControllerAuth #46525325734 job 142224679969 PASS; Native #46525325702 job 142224680358 PASS.
+- **Skipped by policy:** production import signed APK, production signing handoff, candidate gate, release and prerelease publication. No release or production approval.
+- **Disposition:** CI VERIFIED for the bounded SHA provider compatibility source and target build. PR #254 remains OPEN/DRAFT/UNMERGED and pending Master stack selection. Hardware NOT TESTED; PRODUCTION NO-GO.
+- **Next:** Master selects #254 child placement versus move to #239; QA reviews failure-injection coverage; no retarget/rebase/merge until selection.
+
