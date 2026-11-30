@@ -1,3 +1,16 @@
+## PHX-MASTER UTC17 follow-on — #389 final docs head and terminal Full result
+
+HARDWARE PR #389 advanced to `f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`.
+
+- Current-head Poll [#46483285385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285385) PASS 3/3.
+- Current-head Native [#46483285361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285361) is PENDING at readback.
+- Current-head Full [#46483285454](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285454) completed FAILURE at QA-owned Controller protocol parity (step 14). Mandatory handover freshness, HND-0700, CI-0701 and static/compatibility checks PASS; all 14/14 target/platform jobs PASS. Downstream update/simulation/signing/release/candidate/publication stages skipped.
+- The source-linked host model binds idle-poll schedule to deny-only candidate state and rejects eight fail-open plus fourteen poll-window mutations. A 40 ms pulse during a nominal 3500 ms synchronous poll still produces zero raw loop samples in the SIMULATED schedule. It is explicitly `COIN_ADMISSION=DENIED`; not a credited coin-loss or physical GPIO test.
+- P0 #177 now carries #389@f7c8 and source/test@66c16, but its body still says the final Full run is queued. The #172 Hardware pointer [#7287653934](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172#issuecomment-7287653934) likewise needs terminal Full status. HARDWARE owns refreshing its PR/issue/pointer; MASTER does not edit Hardware source or owner-managed handovers.
+- CORE owns authenticated `config_revision` producer semantics; HARDWARE owns firmware consumers and poll scheduling; QA owns independent assertions; MASTER owns cross-role coordination only. No dummy field, weakened assertion or positive coin/relay admission.
+
+---
+
 ## PHX-MASTER UTC17 in-hour correction — exact #389 docs head and Full gate
 
 The current HARDWARE child PR #389 advanced after the first UTC17 checkpoint. Current docs/PR HEAD is `f3b42483f751a966e49fbc354617080eb8ba12d8`; the only commit after `065625d4` is a documentation append to `CHANGE_LEDGER_ADDENDUM_20261130.md`. Source/test remains `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`; runtime guard remains `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 remains `490c71e67c75a9c33b430759459d87689c7c244e`.

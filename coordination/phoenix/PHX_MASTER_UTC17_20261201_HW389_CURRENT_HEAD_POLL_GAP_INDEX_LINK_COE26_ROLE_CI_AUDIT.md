@@ -136,3 +136,19 @@ Experiments main/development and COE main report `protected=false`, required-sta
 **Next:** HARDWARE refresh canonical ledger/PR/#177 and rerun Full; CORE/HARDWARE/QA resolve first-pulse design and config_revision contract; COE owner correct intake/map/legal/Hardware provenance and rerun all five #26 workflows; repository admin verify protection; registry custodian provide authorized v11/newer corrections; Master owner provide network-enabled checkout.
 
 **PRODUCTION NO-GO.** No merge, release, signer, secrets, firmware flash, physical test, real payment, financial migration or customer cutover.
+
+
+---
+
+## UTC17 follow-on — HARDWARE #389 final docs head and terminal Full CI
+
+Current PR/docs HEAD `f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`.
+
+- Current-head Poll [#46483285385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285385) SUCCESS; Native [#46483285361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285361) PENDING at readback.
+- Full [#46483285454](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285454) completed FAILURE. Mandatory handover freshness, HND-0700, CI-0701 and static/compatibility checks PASS; QA-owned Controller protocol parity fails at step 14; all 14/14 target/platform jobs PASS. Downstream update, simulation, signing, release, candidate and publication jobs skipped.
+- This supersedes the prior f3b42483 Full freshness-gate failure. Canonical handover freshness is now cleared; controller parity remains unresolved.
+- P0 #177 is OPEN and now pins #389@f7c8 / source-test@66c16, but its body still says Full #46483285454 is queued. The #172 Hardware pointer [#7287653934](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172#issuecomment-7287653934) also needs terminal Full status. HARDWARE owns refreshing its PR/issue/pointer.
+- Host model: 40 ms pulse during nominal 3500 ms synchronous poll gives zero raw loop samples in SIMULATED idle schedule, explicitly COIN_ADMISSION=DENIED. It is not a physical GPIO test or a credited coin-loss finding. The model checks denyRemoteControl around poll, all admission flags false, logical relay OFF, and rejects 8 fail-open plus 14 poll-window mutations. Physical polarity/contact state NOT TESTED.
+- CORE producer / HARDWARE consumer / QA assertion ownership unchanged. No dummy config_revision, weakened assertion or positive admission.
+
+**PRODUCTION NO-GO.** No merge, release, signer, secrets, firmware flash, physical test, real payment, financial migration or customer cutover.

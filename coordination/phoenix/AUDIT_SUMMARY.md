@@ -1,3 +1,16 @@
+## PHX-MASTER UTC17 follow-on — latest HARDWARE #389 exact head
+
+Master starting head `91a4f77420f7fe5e513750ecb286a0f5511df05d`; HARDWARE #389 current head `f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9`, source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`.
+
+- Poll #46483285385 PASS; Native #46483285361 PENDING; Full #46483285454 completed FAIL at Controller protocol parity after handover freshness/HND-0700/CI-0701 PASS and 14/14 target/platform jobs PASS. Downstream update/simulation/signing/release stages skipped.
+- P0 #177 now carries current #389/source-test pins and 14/14, but still says Full is queued; #172 Hardware pointer also needs terminal Full status. HARDWARE owns that refresh.
+- First-pulse host schedule remains SIMULATED and deny-only: 40 ms pulse during 3500 ms synchronous poll yields zero raw loop samples; not physical or paid-coin loss evidence. Coin/relay remain DENIED.
+- COE #26 remains FROZEN / NO STAGING at exact audited pins. Cleanup #266 0/7; main/development/COE main protection disabled, Master UNKNOWN; private registry v11/newer corrections unavailable; Master suite NOT RUN.
+
+**PRODUCTION NO-GO.**
+
+---
+
 ## PHX-MASTER UTC17 in-hour correction — current blockers
 
 Master starting head `fc57dc401a0ff8d685e21064ec8bfc52acda5c23`; PR #288 OPEN / DRAFT / UNMERGED. Experiments main/development `6be5d19b` / `aad3aade`; COE main/#26 `a6513ab4` / `b382d233`.

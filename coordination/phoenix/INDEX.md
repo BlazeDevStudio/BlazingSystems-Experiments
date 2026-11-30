@@ -1,3 +1,12 @@
+## PHX-MASTER UTC17 follow-on — current #389 head and terminal Full
+
+- [Updated UTC17 report](./PHX_MASTER_UTC17_20261201_HW389_CURRENT_HEAD_POLL_GAP_INDEX_LINK_COE26_ROLE_CI_AUDIT.md); Master starting head for this correction `91a4f77420f7fe5e513750ecb286a0f5511df05d`.
+- HARDWARE #389 current head `f7c8f47b`, source/test `66c16bc`: Poll PASS; Native pending; Full completed FAIL at Controller protocol parity after freshness/HND-0700/CI-0701 passed and 14/14 target jobs passed. P0 #177 and #172 Hardware pointer still need terminal Full status refresh.
+- Role matrix is current in `ROLE_ASSIGNMENTS.md`; no subsystem ownership changed.
+- COE #26 remains FROZEN / NO STAGING at unchanged exact pins. Cleanup #266 0/7; registry v11/newer corrections unavailable; Master local suite NOT RUN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC17 in-hour correction — 2026-12-01
 
 - [Updated UTC17 audit](./PHX_MASTER_UTC17_20261201_HW389_CURRENT_HEAD_POLL_GAP_INDEX_LINK_COE26_ROLE_CI_AUDIT.md); Master coordination head before this correction `fc57dc401a0ff8d685e21064ec8bfc52acda5c23`.

@@ -21,6 +21,17 @@ Current PR/docs HEAD is `f3b42483f751a966e49fbc354617080eb8ba12d8`; source/test 
 
 CORE owns authenticated producer semantics; HARDWARE owns consumers/scheduling; QA owns independent assertions; MASTER coordinates only. No decoy controller field, weakened assertion, positive coin/relay admission or hardware acceptance is allowed.
 
+### UTC17 follow-on — HARDWARE #389 final docs head
+
+Current #389 docs/PR HEAD `f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`.
+
+- Poll [#46483285385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285385) PASS; Native [#46483285361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285361) PENDING.
+- Full [#46483285454](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285454) completed FAIL at QA-owned Controller protocol parity, step 14. Handover freshness, HND-0700, CI-0701 and static/compatibility checks PASS; target/platform matrix 14/14 PASS; downstream update/simulation/signing/release stages skipped.
+- This supersedes the earlier f3b42483 Full handover-freshness failure. Handover freshness is now clear; controller parity remains unresolved.
+- P0 #177 now pins #389@f7c8 / source-test@66c16 and records 14/14, but still says final Full #46483285454 is queued. The #172 Hardware pointer [#7287653934](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172#issuecomment-7287653934) also needs terminal Full status. HARDWARE owns its PR/issue/pointer refresh.
+- Host model: 40 ms pulse during a nominal 3500 ms synchronous poll yields zero raw loop samples in the SIMULATED idle schedule; explicitly `COIN_ADMISSION=DENIED`, not physical or paid-coin-loss evidence. The source-linked model checks denyRemoteControl before/after poll, all controller/coin/relay/insert flags false, logical relay OFF, and rejects 8 fail-open plus 14 poll-window mutations. Physical polarity/contact remains NOT TESTED.
+- CORE owns authenticated `config_revision` producer semantics; HARDWARE owns consumers/scheduling; QA owns independent assertions; MASTER coordinates only. No dummy field, weakened assertion or positive coin/relay admission.
+
 ---
 ## 7.34 HARDWARE #388 — exact-head NVS parser/module boundary and controller contract (2026-12-01)
 
