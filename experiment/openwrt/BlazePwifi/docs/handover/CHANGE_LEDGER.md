@@ -3700,3 +3700,12 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Previous exact Poll evidence: push #46327624254 and PR #46327629637, all three jobs PASS on source/test SHA 5064dc9.
 - Full #46327624266 / #46327629642 at 5064dc9 failed mandatory handover freshness because the previous Project_Handover commit was older; downstream validation skipped. This co-commit is intended to remove that stale-handover condition; no Full result is claimed until Actions completes.
 - No production sketch, controller contract, coin/relay actuation, finance, signer, witness, migration or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+## 2026-11-30 — PHX-HARDWARE process-group PermissionError regression terminal evidence
+
+- Source/test SHA: `01e89e332cb32775a23829c77f4f7abe7d0fad95`; PR #384 remains OPEN/DRAFT/UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`, child of #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+- Push Poll #46328173706: exact-source `141551662315`, Mbed TLS 3.3.13 `141551662543`, and 4.0.0 `141551662597` all PASS.
+- Full #46328173715: CI-0701 `141551662537` PASS; mandatory handover freshness/HND-0700 pass; validate `141551720681` fails at Controller protocol parity step 14; all 14/14 target/platform jobs PASS (including Android job `141551720637`). Update/simulation/signing/release jobs SKIPPED.
+- QA-owned `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `a5751ab8c870027101af2626bfce539f5c5d99b2` / `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` have 0 occurrences; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` have 1 each. No decoy field or weakened assertion added.
+- The POSIX PermissionError failure injection logs `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`; no production firmware or runtime behavior changed.
+- Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED. HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
