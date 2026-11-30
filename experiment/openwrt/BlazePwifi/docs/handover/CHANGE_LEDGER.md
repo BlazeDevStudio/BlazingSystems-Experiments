@@ -3794,3 +3794,12 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Full #46341614053 at source/test SHA failed HND freshness job 141594518455 because the handover was older than the code. CI-0701 passed; 14/14 target/platform builds passed; downstream update/simulation/signing/publication skipped. Revalidate a new docs-head Full after this synchronization.
 - No production .ino, API, coin/relay, finance, signer, witness or migration code changed in this activation. P0 #177 remains OPEN; coin/relay admission denied.
 - HARDWARE ACCEPTED: NO. Physical pulse/electrical, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+
+## 2026-11-30T02:41Z — PHX-HARDWARE docs-head CI reconciliation
+
+- Docs-head Poll #46342140543 at `04facfcaf3971435c0d6f1934f98b91fa1420114`: SUCCESS 3/3 — exact-source 141596025061, ESP32 PSA 3.3.13 141596025455, PSA 4.0.0 141596025467.
+- Exact-source logs include CHANGE_LEDGER append-only self-test 5/5; process timeout, descendant pipe, closed-pipe and process-group permission injections; ESP32 persisted timing call-site/default/min/max/clamp checks; `10:` decimal-only mutation; uint32 overflow; null-text/null-result guard mutations; 12 boundary/overflow cases; output sequence 4/4; PSA SHA-256 failure injections.
+- Docs-head Full #46342140567 at `04facfcaf3971435c0d6f1934f98b91fa1420114`: FAILURE at validate job 141596085126, step “Controller protocol parity”. HND freshness and CI-0701 pass. QA-owned `tests/controllers.sh:21` requires `config_revision`; candidate ESP8266/ESP32 have 0 occurrences, main has 1 each. No placeholder field or QA/CORE source edit made by Hardware.
+- All 14/14 target/platform jobs pass; update bundle, simulations, signing and release/publication skipped. Full integration remains blocked at the shared CORE/QA contract.
+- Master #288 at 9f25ab1 does not register #385; duplicate #299 remains OPEN/DRAFT; #385 base #384@f47d95e is behind current #384 head 2f727246. Master canonical-stack decision required.
+- P0 #177, physical/electrical acceptance, 150 power cuts, 30-device/24-hour soak, signer/witness, migration, durable accounting/replay and independent release signoff remain open/unaccepted. PRODUCTION NO-GO.

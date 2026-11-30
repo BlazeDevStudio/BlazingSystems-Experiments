@@ -39,7 +39,10 @@ The exact-source log includes:
 
 ## Full integration
 
-[Full #46341614053](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614053) at the source/test commit completed FAILURE at validate job `141594518455` because the live handover checkpoint was older than the source change. CI-0701 passed and all 14/14 target/platform build jobs passed. Update bundle, simulations, signing and publication were skipped. This was a freshness failure; it is not a controller parity result. A new Full run must be checked after the documentation commit below.
+[Source/test Full #46341614053](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614053) at `f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a` failed the handover freshness gate because the source/test commit preceded the documentation checkpoint. CI-0701 passed and 14/14 target/platform builds passed.
+
+[Docs-head Full #46342140567](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46342140567) at `04facfcaf3971435c0d6f1934f98b91fa1420114` passed HND freshness and CI-0701, then failed the QA-owned Controller protocol parity step in validate job `141596085126`. The assertion at `experiment/openwrt/BlazePwifi/tests/controllers.sh:21` requires `config_revision`. The candidate ESP8266 and ESP32 sketches each contain zero occurrences; current main has one in each. This is a CORE/QA contract mismatch, not a reason to add an unauthenticated placeholder. All **14/14 target/platform build jobs passed**. Update bundle, simulations, signing and release/publication stages were skipped.
+
 
 ## Ownership and safety
 

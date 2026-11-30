@@ -15,12 +15,19 @@
 
 ### Full integration and boundaries
 
-- Full [#46341614053](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614053) at source/test HEAD `f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a` completed **FAILURE** at validation job `141594518455`: the handover freshness gate correctly rejected source newer than this checkpoint. CI-0701 job `141594448964` passed; **14/14 target/platform build jobs passed** (ESP8266, ESP32, Android and supported/optional firmware targets). Update bundle, simulations, signing and publication stages were skipped. A new docs-head Full must be read back after this synchronization; no Full success is claimed.
+- Full [#46341614053](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614053) at source/test HEAD `f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a` completed **FAILURE** at validation job `141594518455`: the handover freshness gate correctly rejected source newer than this checkpoint. CI-0701 job `141594448964` passed; **14/14 target/platform build jobs passed** (ESP8266, ESP32, Android and supported/optional firmware targets). Update bundle, simulations, signing and publication stages were skipped. Docs-head Poll #46342140543 passes 3/3. Docs-head Full #46342140567 reaches and fails QA-owned Controller protocol parity at validate job 141596085126; HND freshness and CI-0701 pass, all 14/14 target/platform builds pass, downstream signing/release stages are skipped. See the validation section below.
 - The inherited firmware fix [`78414f7`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/78414f7e31818cdab7690d3bb51b701f25f16a21) clamps ESP32 persisted `uint32_t` Preferences values before narrowing and validates portal timing inputs. This UTC02 activation changed the host-lab regression only; no production `.ino`, API, coin, relay, finance, signer, witness or migration code changed.
 - P0 #177 poll-before-first-sample remains OPEN; coin/relay admission stays denied. Physical Preferences corruption/recovery, coin pulse, GPIO/relay electrical behavior, 150 power cuts, 30-device/24-hour soak and electrical recovery remain NOT TESTED.
 - Master PR #288 is at `9f25ab1cf5f1da6d023b59872123d6455f8b0d54`; its assignment/matrix do not register #385. Older PR #299 is also OPEN/DRAFT for the same timing concern. MASTER must select the canonical stack and refresh exact pins. No rebase or retarget was attempted.
 - Protected #239@`d83b715b`, #254@`84c442a4`, and #283@`4dd0b01b` remain OPEN/DRAFT/UNMERGED and untouched. #266 remains 0/7 accepted.
 - The private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not accessible through the connected tool surface; older Library registry snapshots were not substituted. Effective main branch protection remains NOT VERIFIED.
+
+### Docs-head validation (2026-11-30T02:41:35Z)
+
+- Docs-head Poll [#46342140543](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46342140543): **SUCCESS 3/3** — exact-source `141596025061`, ESP32 PSA 3.3.13 `141596025455`, ESP32 PSA 4.0.0 `141596025467`. Exact-source logs include append-only ledger self-test 5/5, process timeout/pipe/permission failure injections, timing policy/default/min/max mutations, decimal-only `10:` mutation, uint32 overflow, null-text/null-result mutations, parser boundary tests (12), output-sequence checks (4/4) and PSA SHA-256 failure injections.
+- Docs-head Full [#46342140567](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46342140567): **FAILURE** at validate job `141596085126`, step 14 “Controller protocol parity”. HND freshness and CI-0701 passed. The validator requires `config_revision` at `experiment/openwrt/BlazePwifi/tests/controllers.sh:21`; current candidate ESP8266/ESP32 each have 0 occurrences, while current main has 1 each. This is the already-known CORE/QA shared contract mismatch; no decoy field was added and Hardware did not edit QA/CORE files.
+- All **14/14 target/platform jobs PASS** (ESP8266, ESP32, Android, Ruijie, Orange Pi and x86 variants). Update bundle, simulations, signing handoff and release/publication remain skipped because validation failed.
+- Exact validation job log: `141596085126`; target jobs are all successful at Full run #46342140567. **Full integration remains BLOCKED; this is not hardware acceptance.**
 
 ### BLAZE-COMMS/1 checkpoint
 
@@ -34,7 +41,7 @@
     "PHX-CORE",
     "PHX-QA"
   ],
-  "type": "PROGRESS",
+  "type": "BLOCKER",
   "priority": "P1",
   "task_id": null,
   "branch": "phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds",
@@ -43,27 +50,28 @@
     "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py",
     "experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md",
     "experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md",
-    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md",
-    "experiment/openwrt/BlazePwifi/esp32/README.md"
+    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md"
   ],
-  "status": "VERIFIED",
+  "status": "BLOCKED",
   "evidence": [
     "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a",
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/04facfcaf3971435c0d6f1934f98b91fa1420114",
     "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614035",
-    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614053"
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46342140543",
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46342140567"
   ],
   "blockers": [
-    "Full run 46341614053 failed the handover freshness gate at job 141594518455 because this checkpoint had not yet been committed; all 14 target/platform jobs passed and downstream stages were skipped.",
-    "Master has not registered #385 or selected between duplicate OPEN/DRAFT #299 and #385; #385 base pin #384@f47d95e is behind current #384 head 2f727246.",
-    "P0 #177 poll-before-first-sample remains unresolved; coin and relay admission remain denied.",
-    "Physical acceptance, protected signer/witness, migration, durable accounting/replay and independent QA/release signoff remain unaccepted.",
+    "QA-owned tests/controllers.sh:21 requires config_revision; candidate ESP8266/ESP32 each have zero occurrences while current main has one. CORE must publish the authenticated producer semantics; QA must reconcile the assertion without weakening fail-closed behavior.",
+    "Master PR #288 at 9f25ab1 does not register #385 in ROLE_ASSIGNMENTS or INTEGRATION_MATRIX. Duplicate OPEN/DRAFT #299 remains; #385 base #384@f47d95e is behind current #384 head 2f727246. Master must select canonical stack; no rebase/retarget performed.",
+    "P0 #177 poll-before-first-sample remains unresolved; coin/relay admission denied.",
+    "Physical power-cut/soak/electrical acceptance, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain unaccepted.",
     "Private Google Drive registry v11 is not exposed by the available connected tool surface."
   ],
-  "next_action": "MASTER selects the canonical timing stack and refreshes role/matrix pins; HARDWARE revalidates a new docs-head Full run without rebasing or retargeting independently.",
-  "updated_utc": "2026-11-30T02:35:01Z"
+  "next_action": "CORE publishes the controller config_revision producer contract; QA reconciles tests/controllers.sh:21; MASTER selects #299 or #385 and refreshes role/matrix pins. HARDWARE then revalidates the canonical stack without changing shared APIs unilaterally.",
+  "updated_utc": "2026-11-30T02:41:35Z"
 }
 ```
-<!-- PHX-HARDWARE UTC02 ESP32 TIMING PARSER NULL GUARDS:END -->
+
 
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
 ## PHX-HARDWARE UTC01 — ESP32 persisted timing call-site policy guard
