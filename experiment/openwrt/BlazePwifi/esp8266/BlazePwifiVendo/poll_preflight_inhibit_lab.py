@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Source-extracted regression for fail-closed coin-intake inhibition before blocking poll.
+"""Source-extracted regression for fail-closed coin-intake inhibition and ISR capture before blocking poll.
 
 This is a host simulation. It compiles the actual writeLogical(), applyOutputs(), and
 denyRemoteControl() bodies from both sketches against a tiny digitalWrite boundary,
@@ -146,10 +146,11 @@ def poll_guard_locations(source: str):
         last_post_guard = post_guard
 
     global_last_poll = brace + poll_matches[-1].start()
-    sample = masked_loop.find("digitalRead(runCoinPin)")
-    if sample < 0 or sample <= global_last_poll:
+    global_last_post_guard = brace + last_post_guard
+    post_poll_drain = masked_loop.find("processCapturedCoinPulses();", global_last_poll)
+    if post_poll_drain < 0 or post_poll_drain <= global_last_post_guard:
         raise AssertionError(
-            "coin input sampling moved before/inside the blocking poll sequence"
+            "captured coin pulses are not drained after the blocking poll deny guard"
         )
     return loop, first_pre_guard, poll_matches[0].start(), last_post_guard
 
@@ -165,6 +166,7 @@ bool ledEnabled = true;
 bool insertMode = true;
 bool fsReady = true;
 bool pendingReady = false;
+bool coinPulseCaptureReady = true;
 int pendingPulses = 1;
 int WL_CONNECTED = 3;
 int wifiStatus = WL_CONNECTED;
@@ -402,7 +404,7 @@ def verify_board(name: str, path: Path):
     mutated_pending_deny = deny_fn.replace("applyOutputs();", "pendingPulses=0; applyOutputs();", 1)
     expect_rejected(lambda: assert_deny_preserves_pending(mutated_pending_deny),
                     f"{name} pending journal mutation")
-    if "bool accepting=controllerEnabled && coinEnabled && insertMode && fsReady && !pendingReady;" not in apply_code:
+    if "bool accepting=controllerEnabled && coinEnabled && insertMode && fsReady && !pendingReady && coinPulseCaptureReady;" not in apply_code:
         raise AssertionError(f"{name}: relay acceptance predicate changed unexpectedly")
     if "if(relayEnabled)" not in apply_code or "writeLogical(runRelayPin,false,runRelayActiveHigh)" not in apply_code:
         raise AssertionError(f"{name}: relay-off GPIO branch is not explicit")
@@ -488,10 +490,10 @@ def verify_board(name: str, path: Path):
     # must be rejected, not hidden by the first guarded site.
     poll_matches = _poll_call_matches(loop)
     poll_at = poll_matches[0].start() if poll_matches else -1
-    sample_at = mask_non_code(loop).find("digitalRead(runCoinPin)", poll_at)
-    if poll_at < 0 or sample_at < 0:
+    drain_at = mask_non_code(loop).find("processCapturedCoinPulses();", poll_at)
+    if poll_at < 0 or drain_at < 0:
         raise AssertionError(f"{name}: cannot place unguarded second-poll mutation")
-    mutated_loop = loop[:sample_at] + '    post("poll");\n    ' + loop[sample_at:]
+    mutated_loop = loop[:drain_at] + '    post("poll");\n    ' + loop[drain_at:]
     try:
         poll_guard_locations(mutated_loop)
     except AssertionError:
