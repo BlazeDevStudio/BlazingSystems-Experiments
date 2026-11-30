@@ -1353,3 +1353,8 @@ The append-only canonical `docs/handover/CHANGE_LEDGER.md` now records source/te
 ## PHX-HARDWARE UTC18 terminal pointer
 
 Canonical ledger terminal evidence appended in commit `59791579d2f799c0bc64af7f2917cd8ca5ed567c`. Exact docs-head Poll #46482115712 PASS 3/3; Native #46482119121 PASS; Full #46482115957 has HND/CI-0701 PASS, QA-owned controller parity failure, and all 14/14 target/platform builds PASS. Coin/relay remain denied; no physical acceptance.
+
+
+## PHX-HARDWARE UTC20 — exact-head terminal Full reconciliation
+
+See [UTC20 exact-head handover](docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc20.md). Tested docs head `e46b06c9781e738efe85a0dda24e0f8a55a241be`; Push Poll #46499232936 PASS 3/3; PR Poll #46499250779 PASS 3/3; Native #46499250682 PASS; Full #46499250764 terminal FAIL at QA-owned Controller protocol parity step 14, with Android PASS and 14/14 firmware/platform target jobs PASS. Candidate sketches lack the `config_revision` string required by `tests/controllers.sh`; CORE owns producer semantics and QA owns parity. No dummy field or assertion weakening. Coin/relay remain DENIED; first-pulse model SIMULATED only; physical acceptance NOT TESTED; PRODUCTION NO-GO.

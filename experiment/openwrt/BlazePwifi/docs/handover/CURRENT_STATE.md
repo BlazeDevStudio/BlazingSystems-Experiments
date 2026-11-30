@@ -1479,3 +1479,18 @@ The pre-documentation Full #46365385502 validate job 141669961852 failed only at
 - No firmware runtime, controller API, credit path, journal/NVS schema, finance, signer, witness, migration, physical flash, device reset or COE destination changed. Physical GPIO/relay/pulse/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
 
 **Classification:** source/host and target builds CI VERIFIED; schedule model SIMULATED; HARDWARE ACCEPTED NO; PRODUCTION READY NO. Keep coin/relay denied.
+
+
+---
+
+## PHX-HARDWARE UTC20 — exact-head Full terminal result (2026-11-30T20:42:32Z)
+
+PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) remains OPEN / DRAFT / UNMERGED on `phoenix/hw-poll-window-deferral-20261201-utc16`. Exact tested docs HEAD: `e46b06c9781e738efe85a0dda24e0f8a55a241be`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Push Poll #46499232936 PASS 3/3; PR Poll #46499250779 PASS 3/3; Native #46499250682 PASS.
+- Full #46499250764 terminal FAIL: CI-0701 PASS; validation job 142132546116 fails step 14 Controller protocol parity; Android 142132546234 PASS; all 14/14 firmware/platform target jobs PASS (exact job IDs in the UTC20 handover file). Downstream update/simulation/signing/release/candidate/publication stages skipped.
+- Exact parity cause: candidate `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision` at line 21. This is the only missing common string in candidate ESP8266 blob `b21e903e701f31f73b65caa132117273694cd992` and ESP32 blob `4b80f2b9695f7170d3eebb8707fa2109f30d2f31`; current main sketches contain one each. CORE owns authenticated producer semantics; QA owns parity. No placeholder or weakened test.
+- Current-head Android succeeded; the earlier SDK archive failure was observed only on the prior 8d6125e Full run and is not the failure on e46b06c.
+- No firmware/runtime/API/finance/NVS/signer/witness/migration/COE destination change. Coin/relay DENIED. Idle first-pulse gap SIMULATED only; physical acceptance NOT TESTED.
+
+**Classification:** Poll/Native + 14/14 target builds CI VERIFIED; Full integration FAIL; HARDWARE ACCEPTED NO; PRODUCTION READY NO. Next: CORE contract/golden vectors, QA parity, MASTER architecture decision, then Hardware implementation after review.
