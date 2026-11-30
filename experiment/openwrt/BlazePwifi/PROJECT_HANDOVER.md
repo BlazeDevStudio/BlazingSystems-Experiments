@@ -1,22 +1,26 @@
 <!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:START -->
-> **PHX-HARDWARE UTC10 — IN PROGRESS: harden the ESP32 setup timing-form source contract against comment decoys.**
+> **PHX-HARDWARE UTC10 — executable timing-field read guard corrected; focused Poll + ESP32 PSA + Native CI VERIFIED. Full integration on the source commit is BLOCKED only by the mandatory handover-freshness gate; docs-head Full rerun is next.**
 >
-> **PR:** [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) remains OPEN / DRAFT / UNMERGED.
-> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical` · **Starting HEAD:** `dcd6a1fff0b22c907f5ca29f8b211169e7b97bf7` · **Base:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536` · **Master task ID:** null.
+> **PR:** [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) OPEN / DRAFT / UNMERGED.
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical` · **Source/test SHA:** `e0136ff9248dfeb550bf2a35d0370a40c15619ae` · **Base:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536` · **Master task ID:** null.
 >
-> **Observed defect:** `validate_form_contract()` locates the POST handler and parser calls in masked executable code, but its final `web.arg("db")` / `web.arg("pg")` checks search raw source. A comment can therefore impersonate a form-field read while the executable read is absent.
+> **Defect reproduced:** `validate_form_contract()` used masked code for POST/parser locations but raw source substring checks for `web.arg("db")` and `web.arg("pg")`. A comment could satisfy the checks while both executable reads were removed. The actual setup-portal sketch was unchanged.
 >
-> **Planned bounded work:** add a failure-injection mutation that removes both executable timing-field reads and inserts comment decoys; require rejection. Then make the validator identify exactly one executable `web.arg` call per key from masked offsets and verify the original matched span contains the exact key. Preserve parser-before-Wi-Fi and no-`toInt()` checks.
+> **Test-first evidence:** local Python reproduction against the actual validator/source snippets showed baseline PASS and the missing-field/comment-decoy mutation ACCEPTED by the old validator (expected RED). A first mutation-authoring commit had over-escaped newline anchors; corrected in `acde959be36c084ba447eb4ba5440c046dd6eddb`. A first fix commit had over-escaped regexes; corrected in `e0136ff9248dfeb550bf2a35d0370a40c15619ae`. These were test-authoring corrections, not firmware defects.
 >
-> **Scope:** host-only ESP32 timing contract lab and its handover. No production sketch, controller API, finance, pending journal, signer, witness, migration, QA-owned source or COE destination changes.
+> **Correction:** the validator enumerates `web.arg` calls in `mask_non_code(save_handler)`, checks the exact `"db"` / `"pg"` key against each original source span, requires exactly one executable call per field before its parser call, rejects immediate `.toInt()`, and checks candidate assignments in masked code.
 >
-> **Hazards / fail-closed:** this is test-harness validation only; coin and relay admission remain DENIED. No flash, reset, physical test, live payment, migration, merge, release or deployment.
+> **Exact source-head CI:** Poll [#46401271307](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271307): exact-source job `141788071601` PASS; ESP32 PSA 3.3.13 job `141788072177` PASS; PSA 4.0.0 job `141788072040` PASS. The exact-source log contains `ESP32_TIMING_BOUNDS_FORM_FIELD_COMMENT_DECOY_MUTATION_REJECTED`, 12 timing boundary/overflow cases, 13 NVS write-failure injection points and 3 boot fail-closed mutations. Native [#46401271494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271494), job `141788091058`, PASS.
 >
-> **Success proof:** exact-head Poll source test plus ESP32 PSA 3.3.13/4.0.0 builds and Native synthetic journal; Full integration classified separately. **Failure proof:** the new comment-decoy mutation must fail against the old validator and be rejected by the corrected validator.
+> **Full source-head run:** [#46401271411](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271411), validation job `141788205965`, FAIL at `handover_gate.sh`: source/test commit `e0136ff9248dfeb550bf2a35d0370a40c15619ae` postdates the prior PROJECT_HANDOVER checkpoint `b0319d9f9b542c9b9c47ab7f55106c0d62d303b9`. This is a required freshness failure, not a firmware or controller-parity assertion. Target jobs were still running when this checkpoint was written; no Full pass is claimed.
 >
-> **Rollback:** revert only the Hardware-owned lab/test commit; the product firmware blobs remain unchanged.
+> **Scope:** only `esp32_timing_bounds_lab.py` changed. No production ESP8266/ESP32 sketch, controller API, finance, journal, signer, witness, migration, QA-owned source or COE file changed. Coin/relay admission remains DENIED.
 >
-> **Status:** IN_PROGRESS; no source change in this checkpoint. Next action: commit the regression mutation, observe the expected RED, then correct the validator.
+> **Classification:** host source-contract mutation **CI VERIFIED**; physical pulse, GPIO/relay, NVS power-loss recovery, 150 power cuts and 30-device/24-hour soak **NOT TESTED**. #177 P0 remains open. Production remains NO-GO.
+>
+> **Ledger limitation:** connected GitHub file reads return an empty body for the large canonical `CHANGE_LEDGER.md` blob `8fab1f209c09874972bfcfa282796dfc007d1ebb`; it was not overwritten. The supplemental `CHANGE_LEDGER_ADDENDUM_20261130.md` records this run and explicitly does not replace the canonical ledger.
+>
+> **Next exact action:** finish the docs sync on this source SHA, then inspect the docs-head Full validation and target matrix; ask MASTER to refresh the stale #386 assignment pins.
 <!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:END -->
 
 <!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:START -->
