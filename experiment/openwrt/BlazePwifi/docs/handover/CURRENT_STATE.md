@@ -1,3 +1,17 @@
+<!-- PHX-HW-20261130T23Z-EXACT-HEAD-FULL-TERMINAL:START -->
+> **PHX-HARDWARE UTC23 — terminal exact-head Full result (2026-11-30T23:36:01Z).** PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED at docs HEAD `79bca6b05e479a13aa8a24262b20fea8bcec3bae`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+>
+> - Poll [#46530693076](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693076) PASS 3/3; Native [#46530693183](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693183) PASS.
+> - Full [#46530693113](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693113) terminal FAIL at validation job `142243606435`, step 14 Controller protocol parity; CI-0701 PASS; Android and 14/14 firmware/platform targets PASS. Update/simulation/signing/release/publication skipped.
+> - Candidate ESP8266/ESP32 lack `config_revision`; main has one each; QA fixture requires it. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity. No dummy field or weakened assertion.
+> - #239 remains Phase-A deny; #254 current-head Full PASS; #283 quarantine readback PASS but Full FAIL. All remain OPEN / DRAFT / UNMERGED.
+> - First-pulse SIMULATED only; coin/relay DENIED. Physical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+>
+> **Classification:** Poll/Native and 14/14 target builds CI VERIFIED; Full integration FAIL; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+>
+> No firmware/runtime/API/finance/COE destination or production state changed in this documentation reconciliation.
+<!-- PHX-HW-20261130T23Z-EXACT-HEAD-FULL-TERMINAL:END -->
+
 <!-- PHX-HW-20261130T22Z-EXACT-HEAD-FULL-TERMINAL:START -->
 > **PHX-HARDWARE UTC22 — terminal exact-head Full result.** Observed 2026-11-30T22:46Z. PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) remains OPEN / DRAFT / UNMERGED. Terminally tested docs HEAD `620662022bea887f825980aeea98e472921c6281`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
 >

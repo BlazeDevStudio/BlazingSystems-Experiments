@@ -4183,3 +4183,14 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - First-pulse remains SIMULATED only; coin/relay DENIED; physical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
 - #254 exact-head Full #46527107807 PASS with stack selection pending; #283 remains guarded-but-dormant and unapproved for positive response admission; #239 remains Phase-A deny.
 - No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed; no merge, flash, payment, release or deployment.
+
+## 2026-11-30 UTC23 — #389 terminal Full result at docs head 79bca6b
+
+- Poll #46530693076 PASS 3/3; Native #46530693183 job 142243494942 PASS.
+- Full #46530693113 terminal FAIL at mandatory Controller protocol parity step 14 (validation job 142243606435); CI-0701 PASS; Android and all 14/14 target/platform builds PASS. Downstream update bundle, simulations, signing, release and publication skipped.
+- Candidate ESP8266/ESP32 lack config_revision while current main and QA fixture contain/require it. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity. No placeholder or weakened assertion.
+- #239 Phase-A deny remains; #254 exact-head Full PASS; #283 quarantine readback PASS but Full FAIL. No protected stack retarget or merge.
+- First-pulse SIMULATED only; coin/relay DENIED; physical pulse/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- Private Drive registry v11 not recovered; no Google Drive connector exposed; no older snapshot substituted.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed; no merge, force-push, flash, payment, release or deployment.
+- Narrow handover: docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc23.md.
