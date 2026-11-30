@@ -1,3 +1,27 @@
+## PHX-MASTER UTC16 — 2026-12-01 exact live role heads, CI and Master-path quarantine
+
+Starting Master: `phoenix/master-coordination@a2eb70e2725ff4a2269c7b4242e1dc402ec7f2ae`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Experiments main/development: `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` / `aad3aade72c1156eecba1fed30907c6d0283b2c5`; COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`. Ownership manifest remains 11 routes / `DRAFT_REVIEW_ONLY` / PHX-MASTER target `null`.
+
+| Role / PR | Exact current head | Exact-head CI / disposition |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS. CORE remains owner-reserved; Master made no CORE edits. |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) and native-auth [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS. |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21/23 [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), native-auth [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), APK identity [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340) PASS. |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS; native COM acceptance NOT TESTED. |
+| HARDWARE #386 | `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll [#46402104131](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104131) and Native [#46402104117](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104117) PASS; Build [#46402103951](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402103951) FAIL at QA-owned Controller protocol parity. |
+| HARDWARE #388 | `490c71e67c75a9c33b430759459d87689c7c244e` (source/test `4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa`) | Poll [#46454260498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260498) PASS 3/3; Build [#46454260483](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260483) FAIL at validation step 14 / QA-owned Controller protocol parity; all 14/14 target/platform build jobs PASS, downstream simulation/update/signing/release jobs SKIPPED. Parent #386@a778e12f. |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS; not native acceptance. |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned. |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned. |
+
+### Master-path candidate #387 — NOT ACCEPTED / DO NOT MERGE
+
+PR [#387](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/387) is OPEN / DRAFT at `e4bee033e4018392f16547a0d0cdc70b027030be`, based on `phoenix/master-coordination@abb998b13e210b0829bcb1e12c329abc90cc84c5`, two commits behind current Master. Its seven changed paths are all in Master-owned `coordination/phoenix/` (four validators/tests plus three verifier modules). The PR body explicitly calls it a **“Codex review submission”**. No exact-head workflow runs or commit statuses were returned. It is not a role assignment or accepted source; no code was reused, merged, rebased or cherry-picked. Keep it unaccepted pending owner/admin decision under the strict NO CODEX directive.
+
+CORE remains reserved to its separate owner instruction. The visible active production-development automation is PHX-HARDWARE; the exact title `Blaze Production Continuation` was not present in the visible automation inventory. No CORE source or automation was changed.
+
+---
+
 ## PHX-MASTER UTC14 — exact live role heads and CI (2026-11-30T15:24:23Z)
 
 Starting Master `phoenix/master-coordination@f7b2e8709a62be62b67c41bd512643e3e2cc00db`; PR #288 OPEN / DRAFT / UNMERGED. Experiments main/development are `6be5d19b` / `aad3aade`; COE main is `a6513ab4`. Ownership manifest remains 11 routes / `DRAFT_REVIEW_ONLY` / Master target null.

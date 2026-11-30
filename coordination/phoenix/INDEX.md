@@ -1,3 +1,15 @@
+## PHX-MASTER UTC16 — 2026-12-01 exact-head, CI and ownership-boundary refresh
+
+- [UTC16 full audit report](./PHX_MASTER_UTC16_20261201_HW388_CURRENT_HEAD_PR387_CODEX_BOUNDARY_COE26_REVALIDATION.md).
+- Starting Master `phoenix/master-coordination@a2eb70e2725ff4a2269c7b4242e1dc402ec7f2ae`; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891; 319 changed paths before this update, all coordination-only.
+- Experiments main/development: 6be5d19b / aad3aade; COE main/#26: a6513ab4 / b382d233. Ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null.
+- HARDWARE #388 current docs/source-test heads 490c71e / 4ca7ed0: Poll 3/3 PASS; Build fails QA-owned Controller protocol parity at step 14; 14/14 target builds PASS. The host-only 13-write model still reproduces 12 mixed old/new reboot states; not NVS or physical power-cut proof.
+- PR #387 is an unaccepted Codex review submission on seven Master-owned paths, based two commits behind current Master, with no exact-head CI. No code was adopted.
+- COE #26 remains FROZEN / NO STAGING; all five workflows CANCELLED. Existing exact-tree audit remains applicable at unchanged pins; runtime/test-map/licensing/Hardware provenance defects remain.
+- Cleanup #266 0/7; P0 #177 OPEN with stale #386 issue-body pins; branch protections are not established/readable; private registry v11/newer corrections unavailable; local Master tests NOT RUN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC14 — 2026-11-30 NVS, COE source-pin and branch-governance checkpoint
 
 - [UTC14 full audit report](./PHX_MASTER_UTC14_20261130_HW388_NVS_ATOMICITY_COE26_PIN_DRIFT_BRANCH_GOVERNANCE_AUDIT.md).

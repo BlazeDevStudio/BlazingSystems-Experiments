@@ -1,3 +1,19 @@
+## PHX-MASTER UTC16 routing addendum — 2026-12-01
+
+PHX-MASTER continues to own only `coordination/phoenix/`, architecture/interface contracts, cross-repository migration provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains unchanged: 11 routes, `DRAFT_REVIEW_ONLY`, Master target `null`, source ref `f4e8a891`, COE candidate #26@b382d233. No source owner, destination path or route changed.
+
+- CORE retains authenticated controller producer semantics and all CORE source branches. The user-designated CORE continuation remains reserved; no CORE source or automation was modified. The visible separate active production-development task is PHX-HARDWARE; the exact title `Blaze Production Continuation` was not present in the visible automation inventory.
+- HARDWARE owns #386/#388 source branches, NVS persistence implementation, canonical handover and P0 #177. #388 current docs/source-test are 490c71e / 4ca7ed0; Poll passes, Build fails at QA-owned controller parity. HARDWARE must refresh P0 #177 from stale #386 issue-body pins to current #388 evidence.
+- CORE owns authenticated `config_revision` producer semantics; QA owns independent parity assertions; HARDWARE owns consumers. MASTER does not add a placeholder or weaken the assertion.
+- PR #387 is a separate OPEN/DRAFT Master-path candidate at e4bee033, based on Master@abb998b1 (two commits behind the pre-update Master head). Its seven changed paths all overlap Master-owned coordination/phoenix; its own description labels it a “Codex review submission”; no exact-head CI exists. It is not adopted, assigned or merged. Strict NO CODEX remains in force.
+- COE integration owner retains #26/#27/#35/#45/#49 candidate conflict resolution, intake/map correction and staging authority. #26 remains FROZEN / NO STAGING; no destination writes.
+- Repository administrator must establish/read back effective protections and required checks; main/development/COE main metadata report protected=false, ruleset lists empty, and classic protection detail endpoints return 403. Master protection remains UNKNOWN.
+- Registry custodian must provide the owner-authorized private v11 and newer corrections. No private registry contents or identifiers are published; no older Library snapshot was substituted.
+
+See [UTC16 full audit](./PHX_MASTER_UTC16_20261201_HW388_CURRENT_HEAD_ROLE_CI_COE26_AND_PARALLEL_MASTER_PR_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC14 routing addendum (2026-11-30T15:24:23Z)
 
 PHX-MASTER remains limited to `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains `null`. No source owner or destination route changed.

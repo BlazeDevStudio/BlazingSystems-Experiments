@@ -1,3 +1,17 @@
+## 7.34 HARDWARE #388 — exact-head NVS parser/module boundary and controller contract (2026-12-01)
+
+At current #388 docs HEAD `490c71e67c75a9c33b430759459d87689c7c244e`, source/test SHA `4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa`, the owner split the source-linked NVS lab into `esp32_nvs_partial_commit_contract.py` and its runner, then added a module-boundary guard requiring 8 contract functions and 5 runner imports. The parser false-positive was reproduced at Poll [#46451143529](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451143529): `prefs.getString(configKey,"ssid")` could cause the default value to be mistaken for the first-argument key. The corrected parser requires a non-empty literal first argument; current Poll [#46454260498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260498) passes 3/3.
+
+Exact source blobs at #388 HEAD: ESP8266 sketch `a5751ab8c870027101af2626bfce539f5c5d99b2` has zero `config_revision` occurrences; ESP32 sketch `297186200427ca41e58affd295ef32d7e1f37e96` has zero. Current main sketches `bfb94920eb0a189ca01d52e5443954fa133f5423` and `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each have one; QA `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires the field. Build [#46454260483](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260483) therefore fails validation step 14 / Controller protocol parity; all 14/14 target/platform build jobs pass, while downstream simulations, update, signing and publication are skipped.
+
+The 13-key Preferences model still reproduces 12 mixed old/new reboot states under its individually-durable-write assumption. It is a host/source model, not ESP-IDF NVS emulation, flash atomicity proof or physical power-cut evidence. Preserve the existing contract: a future multi-key persistence implementation must use a versioned crash-atomic commit boundary, boot must select one complete integrity-checked generation, retain the previous valid generation until commit, and support reversible migration with fault injection at every durable boundary.
+
+CORE owns authenticated/versioned producer semantics; HARDWARE owns firmware consumers and persistence; QA owns independent semantic assertions; MASTER owns only this cross-role contract. Do not insert a lexical decoy, invent producer semantics, weaken QA, or enable coin/relay admission. P0 #177 remains OPEN and its issue body still carries the older #386 refs; HARDWARE must refresh it.
+
+See [HARDWARE #388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) and [UTC16 audit](./PHX_MASTER_UTC16_20261201_HW388_CURRENT_HEAD_ROLE_CI_COE26_AND_PARALLEL_MASTER_PR_AUDIT.md).
+
+---
+
 ## 7.33 ESP32 multi-key Preferences persistence must be crash-atomic (2026-11-30T15:24:23Z)
 
 HARDWARE #388 adds a source-linked host model of the current ESP32 `saveConfig()` / `loadConfig()` implementation. The candidate performs 13 sequential Preferences writes. The lab verifies 13 write/read key/type pairs and reproduces 12 mixed old/new reboot states when interrupted between individually durable writes. This is a model of the source sequence, not ESP-IDF NVS emulation or physical acceptance.

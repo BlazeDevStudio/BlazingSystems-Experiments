@@ -1,3 +1,21 @@
+## PHX-MASTER UTC16 — 2026-12-01 current blockers and execution limits
+
+Master starts at `a2eb70e2725ff4a2269c7b4242e1dc402ec7f2ae`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Experiments main/development are `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` / `aad3aade72c1156eecba1fed30907c6d0283b2c5`; COE main/#26 are `a6513ab4412b4c014eee2863e45cbe32d06cb243` / `b382d233ff06c8791b1028bed3c617cc7b670d12`. Manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.
+
+- HARDWARE #388 current docs head `490c71e67c75a9c33b430759459d87689c7c244e`, source/test `4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa`. Poll #46454260498 PASS 3/3; Build #46454260483 FAIL at validation step 14, QA-owned Controller protocol parity because both candidate sketches lack `config_revision` while QA requires it. All 14/14 target/platform build jobs PASS; downstream release/simulation jobs skipped. Host-only model: 13 sequential Preferences writes, 12 mixed old/new reboot states; not ESP-IDF NVS emulation or physical evidence.
+- #388's latest parser correction rejects a nonliteral read key; module split/guard verifies 8 contract functions and 5 runner imports. It does not resolve crash-atomic storage or controller semantics. CORE owns authenticated producer contract, HARDWARE owns consumer/persistence, QA owns independent assertions.
+- P0 #177 remains OPEN and its issue body still pins #386 docs/source `a778e12f/e0136ff9`, not current #388. HARDWARE owner must refresh #177; coin/relay remain DENIED.
+- New Master-path PR #387 is OPEN / DRAFT at `e4bee033`, based on Master `abb998b1` (two commits behind current `a2eb70e`), touching seven Master-owned coordination paths. Its body calls it a “Codex review submission”; no exact-head Actions/statuses returned. No code was reused or merged; human/admin disposition required.
+- Role CI: CORE #252 Build PASS; RENTAL #289 Build/native-auth PASS; RENTAL #328 Build FAIL while API21/23, native-auth and APK identity checks PASS; PISONET #255 Windows PASS; HARDWARE #386 Full controller parity FAIL; QA #290 Windows synthetic PASS; QA #292 and RELEASE #291 no exact-head runs. CORE remains owner-reserved and untouched.
+- COE #26 remains FROZEN / NO STAGING at `b382d233`; all five workflows CANCELLED. Its source pin/destination pins are unchanged, so the prior exact-tree audit remains applicable: 61/61 runtime identities; actual 46 identical / 15 derived vs 47/14 summary; derived tests 15 vs map 14; missing voucher row, two stale hashes, wrong destination branch; 5 missing legal paths; incomplete Hardware firmware/test provenance. No blanket legal clearance.
+- Experiments main/development and COE main report `protected=false`; ruleset lists are empty; branch-protection detail reads return 403. Effective Master protection is UNKNOWN. No governance setting changed.
+- Cleanup #266 remains OPEN / 0-of-7. Canonical private Drive v11/newer corrections NOT RECOVERED; Library search only surfaced older v3-v7 snapshots and no Google Drive connector was exposed. No older snapshot substituted; no private data/IDs published.
+- Ordinary local `git ls-remote` failed DNS resolution for github.com; no checkout exists in this runtime. Master `verify_coordination.py`, architecture tests and full suite NOT RUN. PR #288 exact-head Actions/statuses returned none; no dedicated Master workflow is available.
+
+**PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified.
+
+---
+
 ## PHX-MASTER UTC14 — current blockers and execution limits (2026-11-30T15:24:23Z)
 
 Master starts at `f7b2e8709a62be62b67c41bd512643e3e2cc00db`; PR #288 OPEN / DRAFT / UNMERGED. Experiments main/development are `6be5d19b` / `aad3aade`; COE main/#26 are `a6513ab4` / `b382d233`. Ownership manifest remains 11 routes / `DRAFT_REVIEW_ONLY` / Master target null.

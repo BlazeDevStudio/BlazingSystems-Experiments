@@ -1,3 +1,28 @@
+## PHX-MASTER UTC16 — 2026-12-01 COE #26 exact-pin and candidate-overlap revalidation
+
+COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243` (the previously verified 3-entry structure-only tree). PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, 205 changed paths. The current intake/map blobs remain `SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and `MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`; both were fetched at the exact PR branch this activation.
+
+The pinned source remains Experiments@`6d4c9b487af4d768c4d7627654d119417fcc6e00`. Its current-main and destination pins have not advanced since the prior complete recursive tree/blob/mode/license audit, so that audit remains applicable; it was not repeated in full this activation. Prior exact findings: source/destination trees 2,391 / 286 entries, both non-truncated; PisoWiFi root 1,445 pinned-source files versus 1,268 current-main files (61 same-path changes, 1 added, 178 removed); 61/61 mapped runtime blob/mode identities; actual 46 identical / 15 derived versus intake 47 / 14; 15 derived tests versus 14 map rows; missing `voucher_txn_journal.sh`; stale `run_focus.sh` and `member_txn_journal.sh` hashes; and the intake's wrong destination branch `feature/pisowifi-cleanup-stabilization` instead of the actual PR #26 branch.
+
+### Fresh exact-head candidate overlap and CI
+
+| Candidate | Exact head | Overlap with #26 | Exact-head CI |
+|---|---|---:|---|
+| #27 | `009f70cc2c2775039a5fb072c9d4fdedee76cfc7` | 21 / 21 changed paths | Case [#43079646393](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43079646393) PASS; Hardware/Shared [#43079646264](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43079646264) PASS. |
+| #35 | `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3` | 4 | Case [#45897198239](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198239) PASS; Sandbox [#45897198204](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198204) FAIL; Hardware/Shared [#45897198326](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198326) FAIL. |
+| #45 | `9d76a134c1f6512aa40c20ec4d247306a71a8cce` | 3 | Overlay/Shell [#44295049727](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44295049727) PASS; Case [#44295049903](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44295049903) PASS. |
+| #49 | `aeb8ff11b2f5db9a5f86280ab62ab988245f3919` | 0 | Stage 5.1 [#44646341873](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341873) PASS; Case [#44646341992](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341992) PASS; Hardware/Shared [#44646341922](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341922) FAIL. |
+
+All five PR #26 workflows remain CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632. Candidate passes do not establish combined #26 acceptance.
+
+### Provenance, tests and legal scope
+
+The previous exact audit found five source LICENSE/NOTICE-named paths absent from the destination (four exact legal blob matches, five absent). The Hardware route remains separate: three source files per ESP32/ESP8266 route versus one destination file per board, with divergent sketch blobs and incomplete README/test provenance. No blanket legal clearance is supported. The intake/map defects remain at unchanged blobs; no destination copy, move, staging, cherry-pick or overwrite occurred.
+
+**Disposition: FROZEN / NO STAGING.** COE integration owner must correct intake/map/test identities, resolve the four candidate overlaps, complete separate Hardware provenance and obtain legal applicability review, then rerun all five #26 workflows before Master considers any staging proposal.
+
+---
+
 ## PHX-MASTER UTC14 — COE #26 source-pin, runtime, test, license and overlap revalidation (2026-11-30T15:24:23Z)
 
 COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243` (3-entry structure-only tree). PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`. Its 286-entry destination tree is not truncated.
