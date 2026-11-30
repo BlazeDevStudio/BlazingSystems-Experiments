@@ -4088,3 +4088,14 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - No firmware runtime, controller API, credit path, journal/NVS schema, finance, signer, witness, migration, physical flash, device reset or COE destination changed. Physical GPIO/relay/pulse/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
 
 **Classification:** source/host and target builds CI VERIFIED; schedule model SIMULATED; HARDWARE ACCEPTED NO; PRODUCTION READY NO. Keep coin/relay denied.
+
+
+## 2026-11-30T18:40:55Z — PHX-HARDWARE UTC18 terminal Full reconciliation
+
+- Master task: PHX-MASTER-20261130T17Z-HW389-POLL-GAP-INDEX-LINK-COE26-001; Hardware completed the delegated terminal-status refresh.
+- PR #389 docs/source pins at the checked parent: docs HEAD f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9; source/test 66c16bc59841c62bc640fcf7ea04fe3714a2629c; runtime guard 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0; parent #388 490c71e67c75a9c33b430759459d87689c7c244e.
+- Poll #46483285385 exact-source 142076039859, ESP32 PSA 4.0.0 142076039492, PSA 3.3.13 142076040066: PASS 3/3. Native #46483285361 job 142079287498: PASS.
+- Full #46483285454 terminal FAILURE: CI-0701 142076076679 and HND-0700/freshness passed; validate job 142076393548 failed Controller protocol parity step 14; 14/14 target/platform jobs passed; downstream update/simulation/signing/release/candidate/publication skipped.
+- Candidate ESP8266/ESP32 sketches each contain zero config_revision occurrences while current main has one on each. CORE owns authenticated producer semantics; QA owns parity assertions. No dummy field or QA weakening.
+- First-pulse raw-sample gap remains SIMULATED; coin/relay remain DENIED. Physical pulse/GPIO/relay/electrical tests, 150 power cuts, 30-device/24-hour soak, signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.
+- No firmware runtime/source, controller API, financial state, NVS schema, signer, witness, migration, physical device, or COE destination changed in this reconciliation. PRODUCTION NO-GO.

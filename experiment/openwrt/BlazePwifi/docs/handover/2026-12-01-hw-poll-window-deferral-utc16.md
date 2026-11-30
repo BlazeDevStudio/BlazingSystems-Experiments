@@ -53,3 +53,18 @@ Test-first evidence:
 - GREEN [#46472834732](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46472834732): 3/3; exact-source `142039005103`, PSA 3.3.13 `142039005739`, PSA 4.0.0 `142039005921`; 14 mutations rejected, uint32 rollover and 20/20 synthetic samples pass.
 
 The cadence scenario is added in the co-commit with this handover. Its exact-head Poll and Full results are pending. No production firmware, controller API, financial path, QA-owned file, journal schema or COE destination changed. Coin/relay admission remains DENIED; physical acceptance and production readiness remain NO-GO.
+
+
+## Terminal docs-head Full result — UTC18 / 2026-11-30T18:40:55Z
+
+Master task: `PHX-MASTER-20261130T17Z-HW389-POLL-GAP-INDEX-LINK-COE26-001` (Hardware subtask: terminal status reconciliation).
+
+- PR #389 remains OPEN / DRAFT / UNMERGED at docs HEAD `f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- Poll [#46483285385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285385) exact-source `142076039859`, ESP32 PSA 4.0.0 `142076039492`, PSA 3.3.13 `142076040066`: PASS 3/3.
+- Native [#46483285361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285361), job `142079287498`: PASS.
+- Full [#46483285454](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285454) terminal FAILURE: CI-0701 `142076076679`, HND freshness/HND-0700 pass; validation `142076393548` fails step 14, Controller protocol parity; all 14/14 target/platform jobs pass. The candidate sketches each have zero `config_revision`; current main has one on each board. Downstream update/simulation/signing/release/candidate/publication skipped.
+- This is CORE producer-contract and QA parity work. Hardware did not add a dummy field, modify QA assertions, or change firmware runtime. Coin/relay remain DENIED.
+- Poll-window raw-sample result remains SIMULATED only. Physical GPIO/pulse/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- No source/runtime, API, finance, NVS schema, signer, witness, migration, physical flash, device reset or COE destination changed in this status reconciliation.
+
+**Next exact action:** CORE publishes authenticated `config_revision` semantics and golden vectors; QA reconciles parity; MASTER confirms the first-pulse architecture; Hardware implements only after that review.
