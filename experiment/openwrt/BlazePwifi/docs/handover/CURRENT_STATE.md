@@ -1384,3 +1384,17 @@ The pre-documentation Full #46365385502 validate job 141669961852 failed only at
   "next_action": "Re-run Full at the documentation-synchronized head; preserve any controller-parity failure for CORE/QA and keep all admission denied."
 }
 ```
+
+
+## PHX-HARDWARE UTC18 — deny-only poll assumption bound to source (2026-11-30)
+
+- PR #389 remains OPEN / DRAFT / UNMERGED, stacked on #388.
+- Source/test commit: `ace9525facbad880ca04fee2b077ddda335c776d`.
+- The poll-window host lab now checks that `denyRemoteControl()` immediately brackets the synchronous poll, clears controller/coin/relay/insert admission, applies outputs, and that the relay-disabled `applyOutputs()` branch writes logical OFF.
+- Four failure-injection mutations per board reject removal of the pre-poll deny, relay re-enable, skipped output application, and logical relay-ON substitution (8 expected rejections across ESP8266/ESP32).
+- The idle 40 ms / 3500 ms schedule still models zero raw loop samples during the blocking poll. It is now explicitly labelled raw-sample-only with `COIN_ADMISSION=DENIED`; it is not evidence of a credited coin loss.
+- Logical relay-OFF is source/host evidence only. Physical polarity/contact state and pulse capture remain NOT TESTED.
+- No production sketch, controller API, credit path, journal schema, finance, signer, witness, migration or COE destination changed.
+- Focused CI for this new source/test commit: PENDING at handover preparation. Full integration remains subject to CORE/QA controller parity.
+
+**Disposition:** coin/relay admission DENIED; SIMULATED / CI pending; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
