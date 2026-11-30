@@ -425,6 +425,29 @@ def main() -> None:
         "DEBOUNCE_FORM_MINIMUM",
     )
 
+    # Regress a late pulse-group parser hidden by a comment decoy before Wi-Fi verification.
+    late_pulse_source = source.replace(
+        " ||\n        !parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)",
+        "",
+        1,
+    )
+    if late_pulse_source == source:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: late pulse parser mutation anchor missing")
+    late_pulse_source = late_pulse_source.replace(
+        "if(!verifyWifi(newSsid,newPass)){",
+        "// parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)\n    if(!verifyWifi(newSsid,newPass)){",
+        1,
+    )
+    late_pulse_source = late_pulse_source.replace(
+        "    cfg.ssid=newSsid;",
+        "    if (!parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)) { web.send(400,\"text/plain\",\"invalid\"); return; }\n    cfg.ssid=newSsid;",
+        1,
+    )
+    expect_rejected(
+        lambda: validate_form_contract(late_pulse_source),
+        "PULSE_GROUP_VALIDATION_AFTER_WIFI",
+    )
+    print("ESP32_TIMING_FORM_PULSE_VALIDATION_ORDER_MUTATION_REJECTED")
     compile_and_run(make_parser_harness(parser), True, "ESP32 timing form parser")
     print("ESP32_TIMING_FORM_PARSER_PASS strict decimal, range and overflow cases")
     print("ESP32_TIMING_BOUNDS_PASS 12 boundary/overflow cases")
