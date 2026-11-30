@@ -1,3 +1,24 @@
+## PHX-MASTER UTC06 — current blockers and execution limits (2026-11-30T06:33:00Z)
+
+Master starts at ac41d96d323db74399913f5622e64713dc4463df; PR #288 OPEN / DRAFT / UNMERGED. Experiments main/development/v0.6 are 6be5d19b / aad3aade / 2fbd2475; COE main/#26 are a6513ab4 / b382d233. Ownership routes remain 11 / DRAFT_REVIEW_ONLY / Master target null.
+
+- HARDWARE #386 current head e57c2078, source/test 86de1921: Poll #46366269192 and Native #46366269208 PASS; Full #46366269410 fails QA-owned config_revision parity. 14/14 target/platform builds pass; downstream update/simulation/signing/release stages skipped.
+- #386 adds 13-point mocked Preferences failure injection and HTTP 500/no-reboot behavior, but sequential NVS writes can partially persist. Real NVS failure/power-loss recovery is NOT TESTED; no crash-atomic claim.
+- #386 PR body and latest P0 #177 pointer still cite older ee2f/29ef pins. HARDWARE must refresh them. #385 remains based on stale #384@f47d95e3; #386 is the current #384-based continuation.
+- Candidate ESP8266/ESP32 sketches have zero config_revision while current main has one each; QA parity gate remains failing. P0 #177 poll-before-first-sample remains OPEN; coin/relay admission DENIED.
+- COE #26 remains FROZEN / NO STAGING at unchanged b382d233. Prior exact-tree audit remains valid; intake/map defects and candidate overlaps remain unresolved.
+- Cleanup #266 OPEN / 0-of-7.
+- Private Drive registry v11 and newer corrections NOT RECOVERED; no Google Drive connector exposed; older v3-v7 snapshots not substituted.
+- Experiments main/development and COE main metadata report protected=false; rulesets empty; classic protection reads return 403; effective organization-level protection NOT VERIFIED.
+- Visible automation inventory contains active PHX-HARDWARE and PHX-MASTER tasks; exact title Blaze Production Continuation did not appear. CORE remains reserved and untouched.
+- Local git ls-remote failed because github.com DNS resolution is unavailable. Master Python suite, verify_coordination.py and test_architecture_contracts.py NOT RUN. GitHub source/CI inspection is not local test execution.
+
+**PRODUCTION NO-GO.** Protected signing/independent anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory and unverified.
+
+See [UTC06 full evidence report](./PHX_MASTER_UTC06_20261130_HW386_NVS_SAVE_FAIL_CI_PARITY_COE26_EXACT_HEAD_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC04 — current status and blockers (2026-11-30T04:33:00Z)
 
 **Master starting HEAD:** `e7d993e451976ba79dbad0451b72753373452727`; PR #288 OPEN / DRAFT / UNMERGED. Live Experiments main/development/v0.6 are `6be5d19b` / `aad3aade` / `2fbd2475`; COE main/#26 are `a6513ab4` / `b382d233`. Ownership routes remain 11 / `DRAFT_REVIEW_ONLY` / Master target null.

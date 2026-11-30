@@ -1,3 +1,21 @@
+## PHX-MASTER UTC06 — COE #26 exact-head frozen-candidate revalidation (2026-11-30T06:33:00Z)
+
+COE main remains a6513ab4412b4c014eee2863e45cbe32d06cb243. PR #26 remains OPEN / DRAFT / FROZEN at b382d233ff06c8791b1028bed3c617cc7b670d12 on integration/ecosystem-nonproprietary-candidate-20261111. Source pin is Experiments@6d4c9b487af4d768c4d7627654d119417fcc6e00. Current SOURCE_INTAKE blob 1b9018ff and MIGRATION_MAP blob b54fc15d. Intake destination branch still incorrectly says feature/pisowifi-cleanup-stabilization.
+
+Five PR #26 candidate workflows remain CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632.
+
+Other candidate heads and scoped CI:
+- #27@009f70cc: Case #43079646393 and Hardware/Shared #43079646264 PASS.
+- #35@bc57ba8e: Case #45897198239 PASS; Sandbox #45897198204 and Hardware/Shared #45897198326 FAIL.
+- #45@9d76a134: Overlay/Shell #44295049727 and Case #44295049903 PASS.
+- #49@aeb8ff11: Stage 5.1 #44646341873 and Case #44646341992 PASS; Hardware/Shared #44646341922 FAIL.
+
+The last full recursive-tree/blob/mode/test/license audit remains valid because source and destination pins are unchanged; it was not repeated this activation. It recorded source/destination trees 2,391/286; runtime map 61/61 exact identities; actual 46 byte-identical / 15 derived versus intake 47/14; 15 derived tests versus 14 map rows; missing voucher_txn_journal.sh row; stale run_focus.sh and member_txn_journal.sh hashes; wrong destination branch pin; four scoped legal artifacts byte/mode identical. Direct candidate overlaps remain #26/#27 20 paths, #26/#35 4, #26/#45 3, #27/#35 1. #26 remains FROZEN / NO STAGING. No destination writes.
+
+See [UTC06 full evidence report](./PHX_MASTER_UTC06_20261130_HW386_NVS_SAVE_FAIL_CI_PARITY_COE26_EXACT_HEAD_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC04 — COE #26 frozen-candidate and current destination CI revalidation (2026-11-30T04:33:00Z)
 
 COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`. Integration PR [#26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26) remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base `main`. All five current-head candidate workflows are terminal CANCELLED: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632). No destination file was changed.

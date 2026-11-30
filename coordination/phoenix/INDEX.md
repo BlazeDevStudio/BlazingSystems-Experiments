@@ -1,3 +1,13 @@
+## PHX-MASTER UTC06 — current #386, controller parity and COE #26 checkpoint
+
+- [UTC06 full evidence report](./PHX_MASTER_UTC06_20261130_HW386_NVS_SAVE_FAIL_CI_PARITY_COE26_EXACT_HEAD_REVALIDATION.md).
+- Master starts at ac41d96d323db74399913f5622e64713dc4463df; PR #288 OPEN / DRAFT / UNMERGED; current main/development/v0.6 refs 6be5d19b / aad3aade / 2fbd2475; COE main/#26 a6513ab4 / b382d233.
+- HARDWARE #386@e57c2078, source/test 86de1921: Poll and Native PASS; docs-synchronized Full FAIL at controller parity; 14/14 target/platform builds PASS. Its 13-point mock NVS failure guard is CI verified, not crash-atomic or physical NVS proof.
+- #386 PR body and P0 #177 pointer are stale at ee2f/29ef; HARDWARE owner refresh required. #385 parent is stale; #386 is current #384-based continuation.
+- COE #26 remains FROZEN / NO STAGING; prior exact tree audit still current at unchanged pins. Cleanup #266 0/7; P0 #177 OPEN; private registry v11 unavailable; effective branch protection NOT VERIFIED; Master local suite NOT RUN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC04 — 2026-11-30 current exact-head and lineage checkpoint
 
 - [UTC04 #385 parent-drift, #384 controller parity, role CI and COE #26 revalidation](./PHX_MASTER_UTC04_20261130_HW385_PARENT_DRIFT_COE26_ROLE_CI_REVALIDATION.md).

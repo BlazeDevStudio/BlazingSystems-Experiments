@@ -1,3 +1,33 @@
+## PHX-MASTER UTC06 — current exact-head role and CI refresh (2026-11-30T06:33:00Z)
+
+Starting Master HEAD ac41d96d323db74399913f5622e64713dc4463df; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891; current main/development/v0.6 refs are 6be5d19b / aad3aade / 2fbd2475. Ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.
+
+| Role / PR | Exact head | Exact-head CI / disposition |
+|---|---|---|
+| CORE #252 | c82705f2 | Build #42698139210 PASS; CORE owner-reserved, untouched. |
+| RENTAL #289 | 68928774 | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PISONET #255 | d01fd164 | Windows Release #42462978704 PASS; native COM acceptance NOT TESTED. |
+| HARDWARE #381 | 8ad96e67 | Poll/Mbed PASS; Native #46261961398 and Build #46261961393 FAIL. |
+| HARDWARE #382 | 89660598 | Poll #46289526874 and Native #46289526844 PASS; Build #46289526928 FAIL. |
+| HARDWARE #383 | 47dd4c91 | Poll #46312937511 and Native #46312937482 PASS; Build #46312937554 FAIL. |
+| HARDWARE #384 | b0a4be5b | Poll #46356235037 PASS; Full #46356235066 FAIL at controller parity; 14/14 target/platform PASS. |
+| HARDWARE #385 | 30b4684c | Poll #46342688847 PASS 3/3; no exact-head Full. Parent #384@f47d95e3 stale. |
+| HARDWARE #386 | e57c2078 | Poll #46366269192 and Native #46366269208 PASS; Full #46366269410 FAIL at controller parity; 14/14 target/platform PASS. |
+| QA #290 | 5c29d159 | Windows synthetic #43633486963 PASS; not native acceptance. |
+| QA #292 | 75a3f66d | No exact-head workflow run returned. |
+| RELEASE #291 | bf339a76 | No exact-head workflow run returned. |
+
+### HARDWARE #386 source/contract findings
+
+#386 is current head e57c2078, source/test 86de1921, child of #384@b0a4be5. Its bounded saveConfig change checks 13 Preferences writes, returns HTTP 500 before success/reboot on failure, and has 13-point mock failure injection. Poll/Native pass; docs-synchronized Full fails QA-owned config_revision parity. The code warns of partial persistence; this is not atomic NVS or power-loss proof. Candidate ESP8266/ESP32 sketches each have zero config_revision while main has one each. HARDWARE's PR body and #177 pointer still advertise old ee2f/29ef pins and must be refreshed by HARDWARE.
+
+The current #386 ESP32 sketch blob is 8d973505; #385 is d6da80ba; #299 is c9a3a7f0. Divergent timing-bounds source lineages remain owner-managed. No firmware selection, rebase or merge by MASTER.
+
+See [UTC06 full evidence report](./PHX_MASTER_UTC06_20261130_HW386_NVS_SAVE_FAIL_CI_PARITY_COE26_EXACT_HEAD_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC04 — #385 timing-bounds lineage and current exact-head role CI (2026-11-30T04:33:00Z)
 
 **Starting Master:** `phoenix/master-coordination@e7d993e451976ba79dbad0451b72753373452727`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Live Experiments main is `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 audit foundation `2fbd2475e9f54878c316fa7cea2f228386b0e859`. COE main is `a6513ab4412b4c014eee2863e45cbe32d06cb243`.

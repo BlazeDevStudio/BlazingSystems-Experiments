@@ -1,3 +1,17 @@
+## PHX-MASTER UTC06 routing addendum (2026-11-30T06:33:00Z)
+
+PHX-MASTER remains limited to coordination/phoenix/, architecture/interface contracts, cross-repository provenance and integration matrices. OWNERSHIP_ROUTES.json remains 11 routes / DRAFT_REVIEW_ONLY / Master target null. No subsystem route or owner changed.
+
+HARDWARE owns #386, #384, #385 and #299 source branches. Current #386 is a child of #384's live b0a4be5 head; #385 still points at old #384@f47d95e3. HARDWARE must refresh #386 PR body and P0 #177/#172 pointers to current e57c2078 / source-test 86de1921. CORE owns authenticated config_revision producer semantics; QA owns independent parity assertions; HARDWARE owns firmware consumers and P0 poll ordering. MASTER did not edit hardware source, role issues or owner-managed handover files.
+
+COE integration owner retains #26 and candidate PR conflict resolution, intake/map correction and staging authority. #26 remains FROZEN / NO STAGING; no destination writes. Registry v11/newer corrections remain inaccessible; no older snapshot substituted.
+
+CORE remains reserved by the user's instruction even though the visible automation inventory did not contain the exact title Blaze Production Continuation. No CORE source or automation changed. PRODUCTION NO-GO.
+
+See [UTC06 full evidence report](./PHX_MASTER_UTC06_20261130_HW386_NVS_SAVE_FAIL_CI_PARITY_COE26_EXACT_HEAD_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC04 routing addendum (2026-11-30T04:33:00Z)
 
 PHX-MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains null. No source route, owner or destination changed.
