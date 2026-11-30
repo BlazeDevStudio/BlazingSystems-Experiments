@@ -89,3 +89,17 @@ The regression includes a comment decoy before `verifyWifi` and the actual pulse
 This additional activation changed only the host-lab validator and its regression. The ESP32 firmware timing clamp/parser remains the earlier #386 implementation. No ESP8266 source, shared controller API, QA-owned file, financial journal, signer/witness, migration or COE destination changed.
 
 **Status:** host-lab parser ordering and both ESP32 PSA compatibility builds CI VERIFIED; physical NVS and electrical acceptance NOT TESTED; coin/relay admission DENIED; production NO-GO.
+
+
+## Docs-synchronized Full result
+
+At the pre-evidence-refresh docs head `dc42ca0c0738713e9ae34c932ac1e78a62eabc0f`, Full [#46363113521](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46363113521) completed:
+
+- CI-0701 / docs sync job `141662553129`: PASS.
+- Validate job `141662618543`: FAIL at QA-owned Controller protocol parity, after `tests/controllers.sh:21`.
+- All 14/14 target/platform jobs PASS: ESP8266 `141662618523`; Android `141662618554`; ESP32 `141662618600`; Orange Pi PC `141662618615`; Zero `141662618626`; PC Plus `141662618636`; One Plus `141662618638`; Ruijie `141662618639`; One `141662618646`; Zero 3 `141662618667`; PC2 `141662618680`; x86_64 `141662618688`; Zero 2W `141662618697`; Zero 2 `141662618723`.
+- Update-bundle, browser/ESP/x86/Orange Pi/Ruijie simulations, candidate gate, signing handoff and release/pre-release publication were skipped after validation failed.
+
+The parity failure is independently reproducible from the exact source: QA's `tests/controllers.sh:21` requires `config_revision`; candidate ESP8266 and ESP32 sketches contain zero occurrences, while current main has one in each. CORE must define the authenticated producer/consumer semantics; QA owns the independent assertion. Hardware did not add a placeholder field or alter QA-owned tests.
+
+The docs-synchronized Full confirms target compilation, not controller-contract integration or production readiness.
