@@ -152,3 +152,10 @@ Current PR/docs HEAD `f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9`; source/test `66
 - CORE producer / HARDWARE consumer / QA assertion ownership unchanged. No dummy config_revision, weakened assertion or positive admission.
 
 **PRODUCTION NO-GO.** No merge, release, signer, secrets, firmware flash, physical test, real payment, financial migration or customer cutover.
+
+
+---
+
+## UTC17 final CI readback — Native completed
+
+A later exact-head refresh confirms Native [#46483285361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285361) completed SUCCESS after the earlier report recorded it as pending. Current HARDWARE #389@f7c8f47b is Poll PASS / Native PASS / Full #46483285454 FAILURE at Controller protocol parity; handover freshness, HND-0700, CI-0701 and all 14/14 target/platform jobs PASS. P0 #177 and #172 Hardware pointer still need HARDWARE-owned terminal Full status refresh from queued to failure. No production or physical acceptance is implied.

@@ -1,3 +1,9 @@
+## PHX-MASTER UTC17 final readback — HARDWARE Native gate completed
+
+After the UTC17 follow-on report was written, current-head Native [#46483285361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285361) completed SUCCESS. Current #389@f7c8f47b status is Poll PASS / Native PASS / Full FAIL at Controller protocol parity, with handover freshness/HND-0700/CI-0701 PASS and 14/14 target/platform jobs PASS. P0 #177 and the #172 Hardware pointer still describe Full #46483285454 as queued and need HARDWARE-owned terminal-status refresh.
+
+---
+
 ## PHX-MASTER UTC17 follow-on — current #389 head and terminal Full
 
 - [Updated UTC17 report](./PHX_MASTER_UTC17_20261201_HW389_CURRENT_HEAD_POLL_GAP_INDEX_LINK_COE26_ROLE_CI_AUDIT.md); Master starting head for this correction `91a4f77420f7fe5e513750ecb286a0f5511df05d`.
