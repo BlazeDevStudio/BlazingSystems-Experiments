@@ -538,12 +538,13 @@ def verify_source_extractor_decoy_regressions():
 void loop() {
     // post("poll"); denyRemoteControl();
     const char *note = "post(\"poll\");";
+    processCapturedCoinPulses();
     if (WiFi.status() == WL_CONNECTED && millis() - lastPoll > 1500) {
         denyRemoteControl();
         (void)post("poll");
         denyRemoteControl();
     }
-    digitalRead(runCoinPin);
+    processCapturedCoinPulses();
 }
 '''
     poll_guard_locations(poll_source)
