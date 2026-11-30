@@ -23,43 +23,44 @@ from firmware_lab_process import (
 )
 
 
-def verify_subprocess_timeout_regressions():
-    """Inject phase timeouts and prove successful/failed output remains bounded."""
-    class InjectedTimeoutProcess:
-        def __init__(self, command, should_timeout):
-            self.command = command
-            self.stdout = io.BytesIO(b"partial stdout from timeout")
-            self.stderr = io.BytesIO(b"partial stderr from timeout")
-            self.should_timeout = should_timeout
-            self.killed = False
-            self.returncode = None
 
-        def wait(self, timeout=None):
-            if self.should_timeout and not self.killed:
-                raise subprocess.TimeoutExpired(self.command, timeout)
-            self.returncode = 0
-            return self.returncode
+class _InjectedTimeoutProcess:
+    def __init__(self, command, should_timeout):
+        self.command = command
+        self.stdout = io.BytesIO(b"partial stdout from timeout")
+        self.stderr = io.BytesIO(b"partial stderr from timeout")
+        self.should_timeout = should_timeout
+        self.killed = False
+        self.returncode = None
 
-        def kill(self):
-            self.killed = True
+    def wait(self, timeout=None):
+        if self.should_timeout and not self.killed:
+            raise subprocess.TimeoutExpired(self.command, timeout)
+        self.returncode = 0
+        return self.returncode
 
-    class InjectedTimeoutPopen:
-        def __init__(self, timeout_on_call):
-            self.timeout_on_call = timeout_on_call
-            self.calls = 0
+    def kill(self):
+        self.killed = True
 
-        def __call__(self, command, **kwargs):
-            self.calls += 1
-            return InjectedTimeoutProcess(
-                command,
-                should_timeout=self.calls == self.timeout_on_call,
-            )
+class _InjectedTimeoutPopen:
+    def __init__(self, timeout_on_call):
+        self.timeout_on_call = timeout_on_call
+        self.calls = 0
 
+    def __call__(self, command, **kwargs):
+        self.calls += 1
+        return _InjectedTimeoutProcess(
+            command,
+            should_timeout=self.calls == self.timeout_on_call,
+        )
+
+def _verify_injected_phase_timeouts():
+    """Exercise compile and harness timeout paths with injected child processes."""
     for timeout_on_call, stage, expected_timeout in (
         (1, "compile", COMPILE_TIMEOUT_SECONDS),
         (2, "harness", HARNESS_TIMEOUT_SECONDS),
     ):
-        runner = InjectedTimeoutPopen(timeout_on_call)
+        runner = _InjectedTimeoutPopen(timeout_on_call)
         try:
             compile_and_run(
                 "int main() { return 0; }",
@@ -87,6 +88,8 @@ def verify_subprocess_timeout_regressions():
             )
         print(f"FIRMWARE_LAB_{stage.upper()}_TIMEOUT_FAILURE_INJECTION_REJECTED")
 
+def _verify_bounded_output_tail():
+    """Prove successful stdout and stderr capture retains only the configured diagnostic tail."""
     payload_size = 256 * 1024
     output_script = (
         "import sys; "
@@ -108,6 +111,8 @@ def verify_subprocess_timeout_regressions():
         )
     print("FIRMWARE_LAB_OUTPUT_TAIL_BOUND_PASS")
 
+def _verify_real_timeout_partial_tail():
+    """Prove a real timeout preserves bounded partial stdout and stderr diagnostics."""
     timeout_script = (
         "import sys,time; "
         f"sys.stdout.write('S' * {payload_size}); sys.stdout.flush(); "
@@ -136,6 +141,8 @@ def verify_subprocess_timeout_regressions():
         raise AssertionError("real subprocess timeout failure injection was not rejected")
     print("FIRMWARE_LAB_REAL_TIMEOUT_PARTIAL_TAIL_PASS")
 
+def _verify_descendant_held_pipe_timeout():
+    """Reject a child that exits while a descendant keeps inherited pipes open."""
     # A successful parent can leave descendants holding inherited pipes open.
     # The overall timeout must include pipe draining, not only parent.wait().
     if os.name == "posix":
@@ -168,6 +175,8 @@ def verify_subprocess_timeout_regressions():
             )
         print("FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED")
 
+def _verify_descendant_closed_pipe_containment():
+    """Reject a surviving process-group member even after inherited pipes are closed."""
     # A successful parent may leave a descendant running after it closes both
     # inherited output pipes. Pipe-drain completion alone is not process-tree
     # completion, so the isolated process group must also be empty.
@@ -230,6 +239,8 @@ def verify_subprocess_timeout_regressions():
                         pass
         print("FIRMWARE_LAB_DESCENDANT_CLOSED_PIPE_FAILURE_INJECTION_REJECTED")
 
+def _verify_process_group_permission_fail_closed():
+    """Fail closed when process-group emptiness cannot be inspected."""
     # If the OS denies process-group inspection, the runner cannot prove that
     # descendants are gone. A successful direct child must therefore fail closed.
     if os.name == "posix":
@@ -258,6 +269,8 @@ def verify_subprocess_timeout_regressions():
                 )
         print("FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED")
 
+def _verify_non_posix_rejection():
+    """Reject unsupported non-POSIX process-tree execution before process creation."""
     # This helper promises process-tree containment, which the current
     # implementation can only prove with POSIX sessions and process groups.
     # Simulate a non-POSIX host and require rejection before process creation.
@@ -283,6 +296,8 @@ def verify_subprocess_timeout_regressions():
             )
     print("FIRMWARE_LAB_NON_POSIX_PROCESS_TREE_FAIL_CLOSED")
 
+def _verify_nonpositive_timeout_rejection():
+    """Reject zero or negative timeout values before process creation."""
     def unexpected_factory(*args, **kwargs):
         raise AssertionError("nonpositive timeout reached subprocess factory")
 
@@ -298,3 +313,14 @@ def verify_subprocess_timeout_regressions():
     else:
         raise AssertionError("nonpositive subprocess timeout was not rejected")
     print("FIRMWARE_LAB_NONPOSITIVE_TIMEOUT_REJECTED")
+
+def verify_subprocess_timeout_regressions():
+    """Run each process-boundary failure injection as an independently readable scenario."""
+    _verify_injected_phase_timeouts()
+    _verify_bounded_output_tail()
+    _verify_real_timeout_partial_tail()
+    _verify_descendant_held_pipe_timeout()
+    _verify_descendant_closed_pipe_containment()
+    _verify_process_group_permission_fail_closed()
+    _verify_non_posix_rejection()
+    _verify_nonpositive_timeout_rejection()
