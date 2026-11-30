@@ -1,0 +1,434 @@
+#!/usr/bin/env python3
+"""Source-linked regression for ESP32 persisted pulse-timing preferences.
+
+Preferences returns uint32_t, while Config stores uint16_t. Validate the
+persisted values before narrowing so corrupt/oversized values cannot wrap into
+unsafe debounce or pulse-group intervals. This is a host lab, not device proof.
+"""
+from pathlib import Path
+import re
+
+from firmware_source_extract import extract_function, mask_non_code
+from firmware_lab_process import compile_and_run
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SKETCH = ROOT / "esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino"
+
+
+def validate_source(source: str) -> str:
+    try:
+        helper = extract_function(source, "uint16_t boundedTimingMs(")
+        load_config = extract_function(source, "void loadConfig()")
+    except AssertionError as exc:
+        raise AssertionError(f"ESP32_TIMING_BOUNDS_FAIL: {exc}") from exc
+
+    code = mask_non_code(load_config)
+    # mask_non_code() blanks literals but preserves offsets. Use the matched
+    # span to verify the Preferences key against the original extracted source.
+    expected_call_sites = (
+        (
+            "persisted debounce",
+            r'\bcfg\.coinDebounceMs\s*=\s*boundedTimingMs\s*'
+            r'\(\s*prefs\.getUInt\s*\(\s*[^,()]*\s*,\s*40\s*\)'
+            r'\s*,\s*1\s*,\s*2000\s*\)\s*;',
+            '"debounce"',
+        ),
+        (
+            "persisted pulse grouping",
+            r'\bcfg\.pulseGroupMs\s*=\s*boundedTimingMs\s*'
+            r'\(\s*prefs\.getUInt\s*\(\s*[^,()]*\s*,\s*400\s*\)'
+            r'\s*,\s*10\s*,\s*10000\s*\)\s*;',
+            '"groupms"',
+        ),
+    )
+    for label, pattern, expected_key in expected_call_sites:
+        matches = list(re.finditer(pattern, code))
+        if len(matches) != 1:
+            raise AssertionError(
+                f"ESP32_TIMING_BOUNDS_FAIL: {label} must use its approved default and exact clamp bounds before narrowing"
+            )
+        call_site = load_config[matches[0].start():matches[0].end()]
+        if expected_key not in call_site:
+            raise AssertionError(
+                f"ESP32_TIMING_BOUNDS_FAIL: {label} must read the expected Preferences key"
+            )
+    if re.search(r"\(\s*uint16_t\s*\)\s*prefs\.getUInt", code):
+        raise AssertionError(
+            "ESP32_TIMING_BOUNDS_FAIL: direct uint32-to-uint16 preference cast remains"
+        )
+
+    helper_code = mask_non_code(helper)
+    required = (
+        r"if\s*\(\s*raw\s*<\s*minimum\s*\)\s*return\s+minimum\s*;",
+        r"if\s*\(\s*raw\s*>\s*maximum\s*\)\s*return\s+maximum\s*;",
+        r"return\s*\(\s*uint16_t\s*\)\s*raw\s*;",
+    )
+    for pattern in required:
+        if not re.search(pattern, helper_code):
+            raise AssertionError(
+                "ESP32_TIMING_BOUNDS_FAIL: helper must clamp both bounds before narrowing"
+            )
+    return helper
+
+
+def expect_rejected(callback, label: str) -> None:
+    try:
+        callback()
+    except AssertionError:
+        print(f"ESP32_TIMING_BOUNDS_{label}_MUTATION_REJECTED")
+        return
+    raise AssertionError(
+        f"ESP32_TIMING_BOUNDS_FAIL: {label} mutation was not rejected"
+    )
+
+
+def make_harness(helper: str) -> str:
+    return r"""
+#include <cassert>
+#include <cstdint>
+#include <limits>
+""" + helper + r"""
+
+int main() {
+    const uint32_t max = std::numeric_limits<uint32_t>::max();
+
+    assert(boundedTimingMs(0, 1, 2000) == 1);
+    assert(boundedTimingMs(1, 1, 2000) == 1);
+    assert(boundedTimingMs(40, 1, 2000) == 40);
+    assert(boundedTimingMs(2000, 1, 2000) == 2000);
+    assert(boundedTimingMs(2001, 1, 2000) == 2000);
+    assert(boundedTimingMs(max, 1, 2000) == 2000);
+
+    assert(boundedTimingMs(0, 10, 10000) == 10);
+    assert(boundedTimingMs(10, 10, 10000) == 10);
+    assert(boundedTimingMs(400, 10, 10000) == 400);
+    assert(boundedTimingMs(10000, 10, 10000) == 10000);
+    assert(boundedTimingMs(10001, 10, 10000) == 10000);
+    assert(boundedTimingMs(max, 10, 10000) == 10000);
+    return 0;
+}
+"""
+
+
+
+def validate_form_contract(source: str) -> str:
+    try:
+        parser = extract_function(source, "bool parseBoundedTimingMs(")
+        setup_portal = extract_function(source, "void setupPortal()")
+    except AssertionError as exc:
+        raise AssertionError(f"ESP32_TIMING_FORM_FAIL: {exc}") from exc
+
+    required_parser_fragments = (
+        "if (text == nullptr || result == nullptr || minimum > maximum || *text == '\\0') return false;",
+        "for (const char *cursor = text; *cursor != '\\0'; ++cursor) {",
+        "if (*cursor < '0' || *cursor > '9') return false;",
+        "const uint32_t digit = static_cast<uint32_t>(*cursor - '0');",
+        "if (value > (0xFFFFFFFFUL - digit) / 10UL) return false;",
+        "value = value * 10UL + digit;",
+        "if (value < minimum || value > maximum) return false;",
+        "*result = static_cast<uint16_t>(value);",
+        "return true;",
+    )
+    for fragment in required_parser_fragments:
+        if fragment not in parser:
+            raise AssertionError(
+                "ESP32_TIMING_FORM_FAIL: strict decimal parser is missing "
+                f"required guard: {fragment}"
+            )
+
+    range_check = parser.find("if (value < minimum || value > maximum) return false;")
+    assignment = parser.find("*result = static_cast<uint16_t>(value);")
+    if range_check < 0 or assignment < 0 or assignment < range_check:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: output must be assigned only after range validation"
+        )
+
+    save_start = setup_portal.find('web.on("/save",HTTP_POST')
+    if save_start < 0:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: save handler not found")
+    save_handler = setup_portal[save_start:]
+    parse_position = save_handler.find("parseBoundedTimingMs(")
+    verify_position = save_handler.find("verifyWifi(newSsid,newPass)")
+    mutate_position = save_handler.find("cfg.ssid=newSsid")
+    persist_position = save_handler.find("saveConfig()")
+    if not (0 <= parse_position < verify_position < mutate_position < persist_position):
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: timing validation must precede Wi-Fi verification, "
+            "configuration mutation and persistence"
+        )
+
+    if 'web.arg("db")' not in save_handler or 'web.arg("pg")' not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: both timing form fields must be read explicitly"
+        )
+    if "parseBoundedTimingMs(debounceText.c_str(), 1, 2000, &newDebounceMs)" not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: debounce form must use the 1..2000 ms policy"
+        )
+    if "parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)" not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: pulse-group form must use the 10..10000 ms policy"
+        )
+    if 'web.arg("db").toInt()' in save_handler or 'web.arg("pg").toInt()' in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: permissive String.toInt timing conversion remains"
+        )
+
+    failure_path = save_handler[parse_position:verify_position]
+    if "web.send(400" not in failure_path or "return;" not in failure_path:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: invalid timing input must return HTTP 400 before side effects"
+        )
+    if "cfg.coinDebounceMs=newDebounceMs;" not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: validated debounce value is not assigned"
+        )
+    if "cfg.pulseGroupMs=newPulseGroupMs;" not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: validated pulse-group value is not assigned"
+        )
+    return parser
+
+
+def make_parser_harness(parser: str) -> str:
+    return r"""
+#include <cassert>
+#include <cstdint>
+""" + parser + r"""
+
+int main() {
+    uint16_t value = 777;
+
+    assert(parseBoundedTimingMs("1", 1, 2000, &value) && value == 1);
+    assert(parseBoundedTimingMs("40", 1, 2000, &value) && value == 40);
+    assert(parseBoundedTimingMs("2000", 1, 2000, &value) && value == 2000);
+    assert(parseBoundedTimingMs("00040", 1, 2000, &value) && value == 40);
+    assert(parseBoundedTimingMs("10", 10, 10000, &value) && value == 10);
+    assert(parseBoundedTimingMs("400", 10, 10000, &value) && value == 400);
+    assert(parseBoundedTimingMs("10000", 10, 10000, &value) && value == 10000);
+
+    value = 777;
+    assert(!parseBoundedTimingMs("", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("0", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("2001", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("9", 10, 10000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("10001", 10, 10000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("-1", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("+1", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs(" 40", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("40 ", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("40ms", 1, 2000, &value) && value == 777);
+    // Colon maps to digit 10 if the decimal-only guard is removed; this makes the mutation observable.
+    assert(!parseBoundedTimingMs("10:", 10, 10000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("40.0", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("4294967295", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("4294967296", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("4294967297", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("999999999999999999999999999999", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs(nullptr, 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("40", 1, 2000, nullptr));
+    assert(!parseBoundedTimingMs("40", 2000, 1, &value) && value == 777);
+    return 0;
+}
+"""
+
+
+
+def main() -> None:
+    source = SKETCH.read_text(encoding="utf-8")
+    helper = validate_source(source)
+    parser = validate_form_contract(source)
+
+    required_debounce = (
+        'cfg.coinDebounceMs=boundedTimingMs(prefs.getUInt("debounce",40),1,2000);'
+    )
+    load_config = extract_function(source, "void loadConfig()")
+    direct_cast_mutation = load_config.replace(
+        required_debounce,
+        'cfg.coinDebounceMs=(uint16_t)prefs.getUInt("debounce",40);',
+        1,
+    )
+    if direct_cast_mutation == load_config:
+        raise AssertionError(
+            "ESP32_TIMING_BOUNDS_FAIL: direct-cast mutation anchor missing"
+        )
+    mutated_source = source.replace(load_config, direct_cast_mutation, 1)
+    expect_rejected(
+        lambda: validate_source(mutated_source),
+        "DIRECT_NARROWING",
+    )
+
+    required_group = (
+        'cfg.pulseGroupMs=boundedTimingMs(prefs.getUInt("groupms",400),10,10000);'
+    )
+    callsite_mutations = (
+        (
+            "DEBOUNCE_MIN_POLICY",
+            required_debounce,
+            required_debounce.replace(",1,2000)", ",0,2000)"),
+        ),
+        (
+            "DEBOUNCE_MAX_POLICY",
+            required_debounce,
+            required_debounce.replace(",1,2000)", ",1,65535)"),
+        ),
+        (
+            "GROUP_MIN_POLICY",
+            required_group,
+            required_group.replace(",10,10000)", ",0,10000)"),
+        ),
+        (
+            "GROUP_MAX_POLICY",
+            required_group,
+            required_group.replace(",10,10000)", ",10,65535)"),
+        ),
+        (
+            "DEBOUNCE_DEFAULT_POLICY",
+            required_debounce,
+            required_debounce.replace('"debounce",40', '"debounce",0'),
+        ),
+        (
+            "GROUP_DEFAULT_POLICY",
+            required_group,
+            required_group.replace('"groupms",400', '"groupms",0'),
+        ),
+    )
+    for label, original, mutated_call in callsite_mutations:
+        if original not in load_config or mutated_call == original:
+            raise AssertionError(
+                f"ESP32_TIMING_BOUNDS_FAIL: {label} mutation anchor missing"
+            )
+        mutated_load_config = load_config.replace(original, mutated_call, 1)
+        mutated_source = source.replace(load_config, mutated_load_config, 1)
+        expect_rejected(
+            lambda candidate=mutated_source: validate_source(candidate),
+            label,
+        )
+
+    compile_and_run(
+        make_harness(helper),
+        True,
+        "ESP32 persisted timing bounds",
+    )
+
+    upper_mutation = helper.replace(
+        "if(raw>maximum) return maximum;",
+        "if(raw>maximum) return (uint16_t)raw;",
+        1,
+    )
+    if upper_mutation == helper:
+        raise AssertionError(
+            "ESP32_TIMING_BOUNDS_FAIL: upper-clamp mutation anchor missing"
+        )
+    compile_and_run(
+        make_harness(upper_mutation),
+        False,
+        "ESP32 upper-overflow clamp mutation",
+    )
+    print("ESP32_TIMING_BOUNDS_UPPER_OVERFLOW_MUTATION_REJECTED")
+
+    lower_mutation = helper.replace(
+        "if(raw<minimum) return minimum;",
+        "if(raw<minimum) return (uint16_t)raw;",
+        1,
+    )
+    if lower_mutation == helper:
+        raise AssertionError(
+            "ESP32_TIMING_BOUNDS_FAIL: lower-clamp mutation anchor missing"
+        )
+    compile_and_run(
+        make_harness(lower_mutation),
+        False,
+        "ESP32 lower-underflow clamp mutation",
+    )
+    print("ESP32_TIMING_BOUNDS_LOWER_UNDERFLOW_MUTATION_REJECTED")
+
+    digit_guard = "if (*cursor < '0' || *cursor > '9') return false;"
+    digit_mutation = parser.replace(digit_guard, "/* missing decimal-only guard */", 1)
+    if digit_mutation == parser:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: digit-guard mutation anchor missing")
+    digit_source = source.replace(parser, digit_mutation, 1)
+    expect_rejected(
+        lambda: validate_form_contract(digit_source),
+        "NON_DECIMAL_INPUT",
+    )
+    compile_and_run(
+        make_parser_harness(digit_mutation),
+        False,
+        "ESP32 timing parser non-decimal mutation",
+    )
+    print("ESP32_TIMING_FORM_NON_DECIMAL_MUTATION_REJECTED")
+
+    overflow_guard = "if (value > (0xFFFFFFFFUL - digit) / 10UL) return false;"
+    overflow_mutation = parser.replace(overflow_guard, "/* missing uint32 overflow guard */", 1)
+    if overflow_mutation == parser:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: overflow-guard mutation anchor missing")
+    overflow_source = source.replace(parser, overflow_mutation, 1)
+    expect_rejected(
+        lambda: validate_form_contract(overflow_source),
+        "UINT32_OVERFLOW",
+    )
+    compile_and_run(
+        make_parser_harness(overflow_mutation),
+        False,
+        "ESP32 timing parser uint32 overflow mutation",
+    )
+    print("ESP32_TIMING_FORM_UINT32_OVERFLOW_MUTATION_REJECTED")
+
+    null_guard = "if (text == nullptr || result == nullptr || minimum > maximum || *text == '\\0') return false;"
+    missing_text_guard = parser.replace(
+        null_guard,
+        "if (result == nullptr || minimum > maximum || *text == '\\0') return false;",
+        1,
+    )
+    if missing_text_guard == parser:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: null-text guard mutation anchor missing")
+    missing_text_source = source.replace(parser, missing_text_guard, 1)
+    expect_rejected(
+        lambda: validate_form_contract(missing_text_source),
+        "NULL_TEXT_GUARD",
+    )
+    compile_and_run(
+        make_parser_harness(missing_text_guard),
+        False,
+        "ESP32 timing parser null-text guard mutation",
+    )
+    print("ESP32_TIMING_FORM_NULL_TEXT_GUARD_MUTATION_REJECTED")
+
+    missing_result_guard = parser.replace(
+        null_guard,
+        "if (text == nullptr || minimum > maximum || *text == '\\0') return false;",
+        1,
+    )
+    if missing_result_guard == parser:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: null-result guard mutation anchor missing")
+    missing_result_source = source.replace(parser, missing_result_guard, 1)
+    expect_rejected(
+        lambda: validate_form_contract(missing_result_source),
+        "NULL_RESULT_GUARD",
+    )
+    compile_and_run(
+        make_parser_harness(missing_result_guard),
+        False,
+        "ESP32 timing parser null-result guard mutation",
+    )
+    print("ESP32_TIMING_FORM_NULL_RESULT_GUARD_MUTATION_REJECTED")
+
+    unsafe_minimum = source.replace(
+        "parseBoundedTimingMs(debounceText.c_str(), 1, 2000, &newDebounceMs)",
+        "parseBoundedTimingMs(debounceText.c_str(), 0, 2000, &newDebounceMs)",
+        1,
+    )
+    expect_rejected(
+        lambda: validate_form_contract(unsafe_minimum),
+        "DEBOUNCE_FORM_MINIMUM",
+    )
+
+    compile_and_run(make_parser_harness(parser), True, "ESP32 timing form parser")
+    print("ESP32_TIMING_FORM_PARSER_PASS strict decimal, range and overflow cases")
+    print("ESP32_TIMING_BOUNDS_PASS 12 boundary/overflow cases")
+
+
+if __name__ == "__main__":
+    main()

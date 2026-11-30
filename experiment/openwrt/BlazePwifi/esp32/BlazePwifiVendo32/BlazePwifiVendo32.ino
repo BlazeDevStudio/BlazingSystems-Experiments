@@ -154,6 +154,28 @@ bool clearPending(bool committed){
   return true;
 }
 
+/* Preferences returns uint32_t; clamp before narrowing so corrupt NVS
+ * values cannot wrap into zero/short pulse timing. */
+uint16_t boundedTimingMs(uint32_t raw,uint16_t minimum,uint16_t maximum){
+  if(raw<minimum) return minimum;
+  if(raw>maximum) return maximum;
+  return (uint16_t)raw;
+}
+
+bool parseBoundedTimingMs(const char *text,uint16_t minimum,uint16_t maximum,uint16_t *result){
+  if (text == nullptr || result == nullptr || minimum > maximum || *text == '\0') return false;
+  uint32_t value = 0;
+  for (const char *cursor = text; *cursor != '\0'; ++cursor) {
+    if (*cursor < '0' || *cursor > '9') return false;
+    const uint32_t digit = static_cast<uint32_t>(*cursor - '0');
+    if (value > (0xFFFFFFFFUL - digit) / 10UL) return false;
+    value = value * 10UL + digit;
+  }
+  if (value < minimum || value > maximum) return false;
+  *result = static_cast<uint16_t>(value);
+  return true;
+}
+
 void loadConfig(){
   prefs.begin("blazevendo",false);
   cfg.ssid=prefs.getString("ssid","");
@@ -168,8 +190,8 @@ void loadConfig(){
   cfg.coinActiveLow=prefs.getBool("coinlow",true);
   cfg.relayActiveHigh=prefs.getBool("relayhi",true);
   cfg.ledActiveHigh=prefs.getBool("ledhi",true);
-  cfg.coinDebounceMs=(uint16_t)prefs.getUInt("debounce",40);
-  cfg.pulseGroupMs=(uint16_t)prefs.getUInt("groupms",400);
+  cfg.coinDebounceMs=boundedTimingMs(prefs.getUInt("debounce",40),1,2000);
+  cfg.pulseGroupMs=boundedTimingMs(prefs.getUInt("groupms",400),10,10000);
   if(cfg.apPass.length()<8){
     char b[17]; snprintf(b,sizeof(b),"%08lX%08lX",(unsigned long)esp_random(),(unsigned long)esp_random());
     cfg.apPass=String(b); prefs.putString("appass",cfg.apPass);
@@ -284,6 +306,14 @@ void setupPortal(){
   });
   web.on("/save",HTTP_POST,[](){
     String newSsid=web.arg("s"), newPass=web.arg("p").length()?web.arg("p"):cfg.pass;
+    const String debounceText=web.arg("db");
+    const String pulseGroupText=web.arg("pg");
+    uint16_t newDebounceMs=0, newPulseGroupMs=0;
+    if (!parseBoundedTimingMs(debounceText.c_str(), 1, 2000, &newDebounceMs) ||
+        !parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)) {
+      web.send(400,"text/plain","Timing values must be whole decimal milliseconds (debounce 1..2000; pulse group 10..10000). Settings were NOT saved.");
+      return;
+    }
     if(!verifyWifi(newSsid,newPass)){
       web.send(400,"text/plain","Wi-Fi verification failed. Settings were NOT saved. Setup mode remains active.");
       if(!cfg.ssid.isEmpty()) WiFi.begin(cfg.ssid.c_str(),cfg.pass.c_str());
@@ -291,8 +321,8 @@ void setupPortal(){
     }
     cfg.ssid=newSsid; cfg.pass=newPass; cfg.server=web.arg("server"); if(web.arg("k").length()) cfg.key=web.arg("k"); cfg.id=web.arg("id");
     cfg.coinPin=web.arg("coin").toInt(); cfg.insertLedPin=web.arg("led").toInt(); cfg.relayPin=web.arg("relay").toInt();
-    long db=web.arg("db").toInt(), pg=web.arg("pg").toInt(); if(db<1)db=1;if(db>2000)db=2000;if(pg<10)pg=10;if(pg>10000)pg=10000;
-    cfg.coinDebounceMs=(uint16_t)db; cfg.pulseGroupMs=(uint16_t)pg; cfg.coinActiveLow=web.arg("cl")!="0"; cfg.relayActiveHigh=web.arg("rh")!="0"; cfg.ledActiveHigh=web.arg("lh")!="0";
+    cfg.coinDebounceMs=newDebounceMs; cfg.pulseGroupMs=newPulseGroupMs;
+    cfg.coinActiveLow=web.arg("cl")!="0"; cfg.relayActiveHigh=web.arg("rh")!="0"; cfg.ledActiveHigh=web.arg("lh")!="0";
     saveConfig(); web.send(200,"text/plain","Wi-Fi verified and settings saved. Rebooting..."); delay(700); ESP.restart();
   });
   web.begin(); configuredApSince=millis();
