@@ -1,3 +1,15 @@
+## PHX-MASTER UTC20 live checkpoint — 2026-11-30T20:37Z
+
+Current exact-head evidence is recorded in the updated existing files:
+- [ROLE_ASSIGNMENTS.md](./ROLE_ASSIGNMENTS.md) — current role PR heads and exact-head CI, including #389 terminal Full failure.
+- [INTEGRATION_MATRIX.md](./INTEGRATION_MATRIX.md) — exact COE #26 source/destination blobs, test-map completeness, legal paths, Hardware import and candidate CI.
+- [ARCHITECTURE_CONTRACTS.md](./ARCHITECTURE_CONTRACTS.md) — controller protocol parity and persistence/first-pulse safety boundaries.
+- [AUDIT_SUMMARY.md](./AUDIT_SUMMARY.md) — governance, private registry, network and local-test limits.
+- [REPOSITORY_ROUTING.md](./REPOSITORY_ROUTING.md) — unchanged role ownership and escalation boundaries.
+
+Starting Master HEAD was `51aee1855642b36fe880a1842769cb9d5ae763c6`; PR #288 remains OPEN / DRAFT / UNMERGED. No subsystem or COE destination path was changed. COE #26 remains FROZEN / NO STAGING; cleanup #266 remains OPEN / 0-of-7; private registry v11/newer corrections are NOT_RECOVERED; local Master tests remain NOT RUN; PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC19 live checkpoint — 2026-11-30T19:03:28Z
 
 Current evidence is recorded in the updated existing files:

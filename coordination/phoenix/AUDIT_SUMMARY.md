@@ -1,3 +1,19 @@
+## PHX-MASTER UTC20 — current governance, source audit and execution limits (2026-11-30T20:37Z)
+
+Master branch `phoenix/master-coordination` starts at `51aee1855642b36fe880a1842769cb9d5ae763c6`; PR #288 remains OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths all under `coordination/phoenix/`. Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`. No Master exact-head Actions run or combined status returned.
+
+- HARDWARE #389 current docs head `e46b06c9`: Poll #46499250779 PASS 3/3, Native #46499250682 PASS, Full #46499250764 terminal FAIL at Controller protocol parity step 14; 14/14 target builds and Android pass, downstream stages skipped. #177/#172 Hardware pointer stale at IN_PROGRESS; HARDWARE owns correction.
+- COE #26 remains FROZEN / NO STAGING: 2,391 source / 286 destination tree entries; 61/61 runtime rows match recorded source/destination blobs and modes, actual 46 identical / 15 derived vs intake 47 / 14; 149 source tests vs 19 destination tests; map misses voucher journal and has two stale hashes; 10 source legal paths vs 4 destination, six absent; Hardware import 3 files per board vs 1; source refs diverged; all five #26 workflows cancelled.
+- Cleanup #266 remains OPEN / 0-of-7. Its broad duplicate/dead-code cleanup inventory is incomplete; no mass move/deletion was proposed.
+- Branch metadata reports Experiments main/development and COE main `protected=false`; ruleset lists are empty; detailed protection endpoints return HTTP 403; Master protection remains UNKNOWN.
+- Private registry v11 and newer corrections were not found after a complete Library listing; no Google Drive connector is exposed. Older v3-v7 registry snapshots were not substituted. Artifact-manifest/sync-ledger records are private and were not published. AGENTS.md's linked Cloud Artifact Policy and Storage Handover could not be read through the GitHub fetch or web surface.
+- No local checkout exists. `git ls-remote` failed because this runtime could not resolve `github.com`; `verify_coordination.py`, `test_architecture_contracts.py` and the full Master suite remain NOT RUN. GitHub Actions and recursive-tree inspection are not local test execution.
+- The automation inventory showed a separate enabled production-development task; it was left untouched. The user-designated CORE owner reservation is honored: no CORE branch, source, issue or automation was modified.
+
+**PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified. No merge, release, signing, secret provisioning, hardware flash, physical test, payment operation, financial migration or customer cutover occurred.
+
+---
+
 ## PHX-MASTER UTC19 — current live state and execution limits (2026-11-30T19:03:28Z)
 
 Master branch `phoenix/master-coordination` starts at `d06f12fff927f9a57e7fb1b297e877a58cf988ac`; PR #288 is OPEN / DRAFT / UNMERGED, head d06f, base main@`f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Experiments main is `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development branch `blazepwifi-v0.5.3-development` is `aad3aade72c1156eecba1fed30907c6d0283b2c5`. Main is one commit ahead of the PR base, only root `promp CallerID` (943 lines); no coordination overlap. No rebase/retarget. PR #288 has 322 changed paths, all under `coordination/phoenix/`; no exact-head Actions run returned.

@@ -1,3 +1,18 @@
+## 7.40 HARDWARE #389 exact-head Full failure, controller parity and durable-state boundary (2026-11-30T20:37Z)
+
+HARDWARE PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) is OPEN / DRAFT / UNMERGED at docs head `e46b06c9781e738efe85a0dda24e0f8a55a241be`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Current-head Poll [#46499250779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46499250779) PASS 3/3; Native [#46499250682](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46499250682) PASS; Full [#46499250764](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46499250764) is terminal FAILURE at validation job `142132546116`, step 14, Controller protocol parity.
+- Exact Full job readback: all 14/14 target/platform firmware jobs PASS; Android PASS; downstream update, browser/x86/Orange Pi/Ruijie/ESP simulations, signing, release and publication stages SKIPPED. `tests/controllers.sh` exits 1.
+- Source-exact controller check: candidate ESP32 sketch blob `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` and ESP8266 sketch blob `b21e903e701f31f73b65caa132117273694cd992` contain zero `config_revision` occurrences; current main ESP32 blob `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` and ESP8266 blob `bfb94920eb0a189ca01d52e5443954fa133f5423` each contain one. QA-owned `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires the field at line 21. Do not add a lexical decoy or weaken QA.
+- Ownership is unchanged: CORE defines authenticated/versioned producer semantics and golden vectors; HARDWARE owns firmware consumers and poll scheduling; QA owns independent semantic assertions; MASTER coordinates only. The PR #389 description and P0 [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) / #172 Hardware pointer still describe the current Full run as in progress at last read; HARDWARE owns refreshing its own PR/issue/pointer in place.
+- Active-window poll deferral does not close the idle first-pulse path before the first sample. That evidence remains host-simulated only, not GPIO/electrical/paid-coin-loss acceptance. Coin and relay remain DENIED.
+- Parent #388's 13 sequential ESP32 Preferences writes and host-only model that reproduces 12 mixed old/new reboot states are not ESP-IDF NVS emulation, crash-atomic persistence or physical power-cut evidence. A future implementation still requires a versioned durable commit boundary, one complete integrity-checked generation at boot, retention of the prior valid generation until commit, reversible migration and fault injection at every durable boundary.
+
+P0 #177 remains OPEN. No physical acceptance, 150 real power cuts or 30-device/24-hour soak has been evidenced. HARDWARE ACCEPTED: NO. PRODUCTION: NO-GO.
+
+---
+
 ## 7.36 HARDWARE #389 — terminal Full status at exact docs head; controller and first-pulse gates remain open (2026-11-30T19:03:28Z)
 
 HARDWARE PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) is OPEN / DRAFT / UNMERGED at docs HEAD `ce2d847842a3b30daef91eb834fab66429e4fb7b`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
