@@ -58,3 +58,12 @@ No firmware source commit was made in this status-reconciliation task. No merge,
 ## Resume prompt
 
 Continue as PHX-HARDWARE in BlazeDevStudio/BlazingSystems-Experiments. First re-read #172, #177, #266, #34, #31, #32, #43, Master assignments and the current PR #389 head. Recheck all #389 workflows on the new documentation head; never transfer parent-head results. Keep coin/relay denied. Do not implement shared config_revision or first-pulse architecture until CORE/QA/MASTER contracts are published. Continue with one Hardware-owned reversible task and exact-SHA evidence. No Codex, merge, flash, production migration or deployment.
+
+
+## UTC19 — terminal Full result for docs head 8d6125e
+
+Exact docs head 8d6125e1859b00968ce59cd1c4c1b7f1724162e4 Full #46498284066 completed FAILURE. Push Poll #46498268815 PASS 3/3; PR Poll #46498283727 PASS 3/3; Native #46498283621 job 142128998894 PASS. Full CI-0701 142129000682 and handover freshness/HND-0700 PASS; validation 142129224790 failed step 14 Controller protocol parity; Android 142129224961 failed step 3 because Android SDK Build-Tools 27.0.3 archive was not a ZIP archive; all 13/13 firmware target jobs passed (exact job IDs in PROJECT_HANDOVER and PR #389). Downstream update/simulation/signing/release/candidate/publication stages skipped.
+
+Candidate sketches still lack config_revision while current main has one per board. CORE owns authenticated producer semantics; QA owns parity. Android SDK archive failure belongs to PHX-RELEASE/Android. First-pulse model remains SIMULATED only; coin/relay DENIED; physical acceptance NOT TESTED; production NO-GO.
+
+No firmware source/runtime/API change was made in this reconciliation. The new docs commit that contains this addendum is a new head and must be tested independently.
