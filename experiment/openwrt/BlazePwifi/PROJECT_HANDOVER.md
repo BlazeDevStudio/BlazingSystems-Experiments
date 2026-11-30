@@ -1289,3 +1289,8 @@ Pre-documentation Full [#46372586250](https://github.com/BlazeDevStudio/BlazingS
 - Full Build [#46481244393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481244393): CI-0701 job `142068868114` PASS; target matrix and QA validation still in progress. This run is on the source commit with pre-correction handover pins and is not the final docs-head acceptance run.
 - Logical relay OFF is source/host evidence only; physical GPIO polarity, relay contact state and electrical recovery remain NOT TESTED. The raw 40 ms pulse model is not proof of a credited coin loss in the current deny-only candidate.
 - No production sketch, controller contract, coin credit, financial state, journal schema, signer, witness, migration or COE destination changed.
+
+
+## PHX-HARDWARE UTC18 — canonical ledger checkpoint pointer
+
+The append-only canonical `docs/handover/CHANGE_LEDGER.md` now records source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`, focused Poll/Native evidence, and the prior Full handover-freshness failure. Ledger update commit: `171cf15efbdf3a2009c740e0e44149c02c54c096`. The ledger entry does not claim the new Full result; a fresh docs-head Full is still required. Keep coin/relay denied and do not infer physical relay polarity from logical OFF source checks.
