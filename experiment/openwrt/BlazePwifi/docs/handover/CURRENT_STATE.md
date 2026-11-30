@@ -1,3 +1,12 @@
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT (IN PROGRESS)
+
+- **Owner:** PHX-HARDWARE. **Branch:** `phoenix/hardware-core252-deny-consumer-20261030`. **PR:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), stacked on deny-only [#239](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/239).
+- **Proven trigger:** exact-head Full [#44683629491](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44683629491), ESP32 job `136114495267`, failed at `BlazePwifiVendo32.ino:6` because Arduino ESP32 core 4.0.0 no longer ships `mbedtls/sha256.h`. The same Full run's validation job `136114495289` failed because CHANGE_LEDGER lacked the required dated `## 2026-` entry.
+- **Intent:** isolate the existing SHA-256-to-hex primitive behind a small ESP32 compatibility header. Use legacy Mbed TLS SHA-256 for Mbed TLS 2/3 and PSA Crypto for Mbed TLS 4; do not change digest bytes, request fields, protocol semantics, GPIO, pending journal, coin/relay admission, or CORE's producer contract.
+- **Tests planned:** actual host Mbed TLS SHA-256 known vectors; PSA-4 compile/test-double failure injection for init failure, hash failure and wrong output length; exact-source focused workflow; exact-head Full Arduino target matrix and mandatory handover gate.
+- **Safety invariant:** `kCoinAdmissionEnabled=false` and the ControllerAuthV1Lab admission helpers remain deny-only. No HMAC/ControllerAuthV1Lab Mbed TLS-4 adapter is introduced by this task.
+- **Rollback:** revert only the new compatibility header, sketch include/call-site and its focused tests/workflow; keep PR #254 and parent #239 open and unmerged. No flash, device reset, signing, migration, live coin or relay operation.
+
 <!-- PHX-HW-20261120-MBEDTLS4-RESULT:START -->
 > **PHX-HARDWARE UTC04 terminal Full result — PR #254 docs head `82e436dd77c5c62e838fd5dc2bbb789458f60201`; PRODUCTION NO-GO.**
 > Exact Full [#44673076995](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44673076995) completed **FAILURE**. Validation job `136078545528` PASS, including mandatory handover freshness, controller protocol parity and the full source/host validation suite. ESP8266 job `136078545345` PASS. ESP32 job `136078545445` FAIL: Arduino core `esp32:esp32@4.0.0` cannot find `mbedtls/sha256.h` included at line 6 of the inherited `BlazePwifiVendo32.ino`. Other platform builds and v0.4 simulations completed PASS; ESP32 simulation, signing and publishing remained skipped. This is not a Full pass.
