@@ -206,14 +206,11 @@ def main() -> None:
 
     # A dynamic read key must not be inferred from a later default string.
     load_config = extract_function(source, "void loadConfig()")
-    nonliteral_load, replaced = re.subn(
-        r'(?m)^(\\s*cfg\\.ssid\\s*=\\s*)prefs\\.getString\\("ssid",""\\);',
-        r'\\1prefs.getString(configKey,"ssid");',
-        load_config,
-        count=1,
-    )
-    if replaced != 1:
+    old_read = 'cfg.ssid=prefs.getString("ssid","");'
+    new_read = 'cfg.ssid=prefs.getString(configKey,"ssid");'
+    if old_read not in load_config:
         reject("nonliteral-read-key mutation anchor was not found")
+    nonliteral_load = load_config.replace(old_read, new_read, 1)
     nonliteral_source = source.replace(load_config, nonliteral_load, 1)
     expect_rejected(lambda: validate_source(nonliteral_source), "NONLITERAL_READ_KEY")
 
