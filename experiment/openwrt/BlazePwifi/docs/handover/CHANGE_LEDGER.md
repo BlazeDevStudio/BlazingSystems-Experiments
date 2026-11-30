@@ -4159,3 +4159,16 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - This record is documentation-only; no firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination source changed. No merge, force-push, flash, reset, payment, release or deployment.
 - Narrow handover: `docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc21.md`.
 
+
+
+## 2026-11-30 UTC22 — PR #389 exact-head Full terminal reconciliation at 948f451
+
+- Observed 2026-11-30T22:31:48Z; PHX-HARDWARE; PR #389 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-poll-window-deferral-20261201-utc16`; inspected docs HEAD `948f451e0b82cf13d9ef8652936102cc2618b5e6`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+- PR Poll #46522253380 PASS 3/3 (exact-source `142213860367`, PSA 3.3.13 `142213859649`, PSA 4.0.0 `142213860211`); Native #46522253415 job `142213860830` PASS.
+- Full #46522253401 terminal FAIL: CI-0701 `142213860870` PASS; validation `142213996216` fails Controller protocol parity step 14; ESP8266 `142213996148` failed before compile on upstream HTTP 618 downloading `esp8266:python3@3.7.2-post1`; ESP32 `142213996146` and Android `142213996254` PASS; 13/14 target/platform jobs PASS; downstream update/simulation/signing/release/publication skipped.
+- Candidate ESP8266/ESP32 blobs `b21e903e701f31f73b65caa132117273694cd992` / `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` have zero `config_revision`; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` have one each; QA fixture `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires it. CORE owns authenticated producer semantics; QA owns parity.
+- #254 current head `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94`: Full #46527107807 SUCCESS, focused #46527107698/#46527107779 and Native #46527107695 PASS; 14/14 target/platform, simulations and update bundle pass; production signing/release stages skipped; Master stack selection pending.
+- #283 current head `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30`: append failure returns before pending clear, but quarantinePending and applyRemoteConfig remain definition-only; response_sig remains comments-only and register/poll replies are ignored/denied. #239 remains deny-only at `d83b715b116185107737fef721c2eece8feebf39`.
+- First-pulse gap remains SIMULATED only; coin/relay DENIED. Physical pulse/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed. No merge, force-push, flash, reset, payment, release, or deployment.
+- Narrow handover: `docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc22.md`.
