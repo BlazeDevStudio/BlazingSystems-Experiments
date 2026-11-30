@@ -255,6 +255,70 @@ int main() {
 
 
 
+def validate_boot_fail_closed_contract(source: str) -> str:
+    """Keep partial-NVS boot fail-closed before portal or network activity."""
+    try:
+        setup = extract_function(source, "void setup()")
+        deny = extract_function(source, "void denyRemoteControl()")
+    except AssertionError as exc:
+        raise AssertionError(f"ESP32_BOOT_DENY_FAIL: {exc}") from exc
+
+    setup_code = mask_non_code(setup)
+    deny_code = mask_non_code(deny)
+    ordered_calls = (
+        ("loadConfig", r"\\bloadConfig\\s*\\(\\s*\\)\\s*;"),
+        (
+            "configureRuntimePins",
+            r"\\bconfigureRuntimePins\\s*\\(\\s*runCoinPin\\s*,\\s*runRelayPin\\s*,\\s*runLedPin\\s*\\)\\s*;",
+        ),
+        ("denyRemoteControl", r"\\bdenyRemoteControl\\s*\\(\\s*\\)\\s*;"),
+        ("setupPortal", r"\\bsetupPortal\\s*\\(\\s*\\)\\s*;"),
+        ("connectSta", r"\\bconnectSta\\s*\\(\\s*\\)\\s*;"),
+    )
+    positions = []
+    for label, pattern in ordered_calls:
+        matches = list(re.finditer(pattern, setup_code))
+        if len(matches) != 1:
+            raise AssertionError(
+                f"ESP32_BOOT_DENY_FAIL: setup must call {label} exactly once"
+            )
+        positions.append(matches[0].start())
+    if positions != sorted(positions):
+        raise AssertionError(
+            "ESP32_BOOT_DENY_FAIL: deny must follow safe pin configuration and precede portal/network work"
+        )
+
+    deny_requirements = (
+        (r"\\bcontrollerEnabled\\s*=\\s*false\\s*;", "controller"),
+        (r"\\bcoinEnabled\\s*=\\s*false\\s*;", "coin"),
+        (r"\\brelayEnabled\\s*=\\s*false\\s*;", "relay"),
+        (r"\\bledEnabled\\s*=\\s*false\\s*;", "LED"),
+        (r"\\binsertMode\\s*=\\s*false\\s*;", "insert mode"),
+        (r"\\bactiveTarget\\s*=\\s*;", "active target"),
+        (r"\\bapplyOutputs\\s*\\(\\s*\\)\\s*;", "physical outputs"),
+    )
+    for pattern, label in deny_requirements:
+        if not re.search(pattern, deny_code):
+            raise AssertionError(
+                f"ESP32_BOOT_DENY_FAIL: denyRemoteControl must clear {label}"
+            )
+
+    deny_position = positions[2]
+    before_deny = setup_code[:deny_position]
+    if re.search(
+        r"\\b(?:controllerEnabled|coinEnabled|relayEnabled|ledEnabled|insertMode)\\s*=\\s*true\\b",
+        before_deny,
+    ):
+        raise AssertionError(
+            "ESP32_BOOT_DENY_FAIL: setup enables a controller/output flag before deny"
+        )
+    if re.search(r"\\bpost\\s*\\(", before_deny):
+        raise AssertionError(
+            "ESP32_BOOT_DENY_FAIL: network request occurs before startup deny"
+        )
+    return setup
+
+
 def main() -> None:
     source = SKETCH.read_text(encoding="utf-8")
     helper = validate_source(source)
@@ -479,6 +543,40 @@ def main() -> None:
         "ESP32 Preferences save failure handling",
     )
     print("ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS 13 NVS write failure points")
+
+    validate_boot_fail_closed_contract(source)
+    setup = extract_function(source, "void setup()")
+    removed_deny = setup.replace(
+        "  denyRemoteControl();\\n  setupPortal(); connectSta();",
+        "  setupPortal(); connectSta();",
+        1,
+    )
+    if removed_deny == setup:
+        raise AssertionError("ESP32_BOOT_DENY_FAIL: removal mutation anchor missing")
+    expect_rejected(
+        lambda: validate_boot_fail_closed_contract(source.replace(setup, removed_deny, 1)),
+        "BOOT_DENY_REMOVED",
+    )
+    late_deny = setup.replace(
+        "  denyRemoteControl();\\n  setupPortal(); connectSta();",
+        "  setupPortal(); connectSta();\\n  denyRemoteControl();",
+        1,
+    )
+    if late_deny == setup:
+        raise AssertionError("ESP32_BOOT_DENY_FAIL: late-deny mutation anchor missing")
+    expect_rejected(
+        lambda: validate_boot_fail_closed_contract(source.replace(setup, late_deny, 1)),
+        "BOOT_DENY_AFTER_NETWORK",
+    )
+    deny = extract_function(source, "void denyRemoteControl()")
+    unsafe_deny = deny.replace("  coinEnabled=false;", "  coinEnabled=true;", 1)
+    if unsafe_deny == deny:
+        raise AssertionError("ESP32_BOOT_DENY_FAIL: coin-enable mutation anchor missing")
+    expect_rejected(
+        lambda: validate_boot_fail_closed_contract(source.replace(deny, unsafe_deny, 1)),
+        "BOOT_COIN_REENABLE",
+    )
+    print("ESP32_BOOT_FAIL_CLOSED_PARTIAL_NVS_MUTATIONS_REJECTED 3/3")
 
 
 def validate_save_config_contract(source: str) -> str:
