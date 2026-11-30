@@ -1,3 +1,19 @@
+<!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:START -->
+> **IN PROGRESS — 2026-11-30 UTC10.** Hardware-owned host-lab correction on PR #386. Starting branch HEAD `dcd6a1fff0b22c907f5ca29f8b211169e7b97bf7`; base #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`. Master task ID: null.
+>
+> **Finding:** `validate_form_contract()` uses masked source for the POST handler and parser calls but raw-source substring checks for `web.arg("db")` and `web.arg("pg")`. Comment decoys can satisfy those checks. This is a host-test false-negative risk, not a demonstrated production firmware defect.
+>
+> **Intent:** add a negative mutation removing both executable field reads and inserting comments with the same text; then require exact executable `web.arg` calls for each key, before parser use, with permissive `.toInt()` rejected.
+>
+> **Affected path:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py` plus this handover and a dated evidence report. No sketch or shared contract changes.
+>
+> **Acceptance:** expected RED against the current validator; corrected source contract rejects the mutation; exact-source Poll and both ESP32 PSA builds pass; Native synthetic journal pass. Full integration is a separate gate and may remain blocked by QA controller parity.
+>
+> **Rollback:** revert the single lab/test source commit. Product firmware remains byte-identical.
+>
+> **Current status:** IN_PROGRESS; no source diff yet. Physical coin pulse, relay, NVS power-loss recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+<!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:END -->
+
 <!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:START -->
 > **PHX-HARDWARE UTC05 — canonical ESP32 timing-bounds child plus lexical-safe portal validation ordering.** [PR #386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) remains OPEN / DRAFT / UNMERGED.
 >
