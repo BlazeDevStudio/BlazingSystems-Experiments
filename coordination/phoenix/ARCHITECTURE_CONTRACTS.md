@@ -3050,3 +3050,14 @@ HARDWARE #383 introduced shared `firmware_lab_process.py` (blob `7a978584df918a7
 The Poll lab (blob `d5eb661604ed0b5ed35d91eecb2d9d769782298f`) and output-enable lab (blob `d059db1b4dd1f9dba43ca6585021e3329ce911c7`) reuse the helper; neither contains direct `subprocess.run` call sites. The helper itself uses `subprocess.run` as the default injected runner. Exact-head Poll #46312937511 and Native #46312937482 PASS; exact-head Build/Full #46312937554 fails at the independent controller parity test.
 
 This is a host-lab execution-boundary contract, not a firmware runtime, controller API, financial, signer, witness, relay-admission or release contract. The production sketches were unchanged by the UTC21 helper task. Do not infer physical acceptance, pulse capture, controller parity or production readiness from this tooling improvement. CORE owns producer semantics, HARDWARE owns firmware consumers, QA owns independent assertions, and MASTER owns cross-role coordination only. PRODUCTION NO-GO.
+
+
+## 7.38 ESP32 Preferences save failure is fail-closed but not crash-atomic; controller parity remains unresolved (UTC07 2026-11-30T07:01:20Z)
+
+HARDWARE #386 source/test SHA 86de1921ecfcb80d04d78498b025b385b392e6d9 changes ESP32 saveConfig() to return success only after all 13 Preferences writes return nonzero. The setup /save handler returns HTTP 500 and does not reboot on the first failed write; its response explicitly warns that earlier keys may already be partially persisted. This is an honest fail-closed error surface, not a multi-key transaction or crash-atomic NVS guarantee. Actual NVS corruption recovery, interruption between writes and power-cut recovery remain NOT TESTED.
+
+The same candidate clamps persisted debounce to 1–2000 ms and pulse grouping to 10–10000 ms before narrowing to uint16, and strictly parses whole decimal form values before Wi-Fi verification. Exact-head Poll #46366269192 passes 3/3 (source + ESP32 PSA 3.3.13/4.0.0); Native synthetic journal #46366269208 passes. These are CI/host-lab results only.
+
+The Full run #46366269410 fails at experiment/openwrt/BlazePwifi/tests/controllers.sh. Test blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 is identical on main and #386 and requires config_revision. Candidate ESP8266 blob a5751ab8c870027101af2626bfce539f5c5d99b2 and ESP32 blob 8d973505790eeb353bbe659c82623bff58ef10fb each contain zero occurrences; main ESP8266 bfb94920eb0a189ca01d52e5443954fa133f5423 and ESP32 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 each contain one. Do not add a decoy field or weaken QA. CORE owns authenticated producer semantics; HARDWARE owns firmware consumers; QA owns independent assertions; MASTER owns coordination only. The contract remains UNRESOLVED until owners define and independently verify it.
+
+P0 #177 still tracks poll-before-first-sample; it remains OPEN. Coin/relay admission remains DENIED. No physical NVS, pulse, GPIO or relay acceptance is inferred from CI.

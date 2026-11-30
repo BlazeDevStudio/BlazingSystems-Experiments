@@ -6708,3 +6708,27 @@ Master task `PHX-MASTER-20261130T00Z-HW384-F47D95-COE26-EXACT-TREE-ROLE-CI`; sta
 | PHX-HARDWARE #384 | docs f47d95e3855586a0350b1e7b4ef8c8755719c92d; source/test 01e89e332cb32775a23829c77f4f7abe7d0fad95 | Poll #46328656842 PASS 3/3; Build #46328656889 FAIL at controller parity. 14/14 target/platform jobs PASS; downstream publication/signing/release skipped. |
 
 #384 remains Hardware-owned. Its PermissionError process-group probe regression is host-lab-only. Candidate ESP8266/ESP32 have zero `config_revision`; active-v0.6 baselines have one each. Do not add a decoy or weaken QA. P0 #177 poll-before-first-sample remains unresolved; coin/relay admission denied.
+
+
+## PHX-MASTER UTC07 — live owner heads and exact-head CI (2026-11-30T07:01:20Z)
+
+- Experiments: main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 comparison blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859.
+- PHX-MASTER: phoenix/master-coordination@2cee9e508db486227e0a08d373e24eaf6fed638c (parent ac41d96d323db74399913f5622e64713dc4463df); PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b, 313 changed paths all under coordination/phoenix/.
+- COE: main@a6513ab4412b4c014eee2863e45cbe32d06cb243; #26 OPEN / DRAFT / FROZEN at b382d233ff06c8791b1028bed3c617cc7b670d12.
+
+| Owner PR | Exact head | Exact-head CI disposition |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS; CORE remains owner-only. |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows synthetic #42462978704 PASS; not hardware acceptance. |
+| HARDWARE #381 | 8ad96e67463efd8ece37899810e822dafb7d052f | Poll #46261961361 and Mbed #46261961368 PASS; Native #46261961398 and Full #46261961393 FAIL. |
+| HARDWARE #382 | 89660598ea4d375a4c4b249c87e9e0cae2814c4d | Poll #46289526874 and Native #46289526844 PASS; Full #46289526928 FAIL. |
+| HARDWARE #383 | 47dd4c91a68a5184b9ba0daccb391a34965cd4dd | Poll #46312937511 and Native #46312937482 PASS; Full #46312937554 FAIL. |
+| HARDWARE #384 | b0a4be5b68e4ed2c612e4435a550c70b2b088536 | Poll #46356235037 PASS; Full #46356235066 FAIL. |
+| HARDWARE #385 | 30b4684c003b2329539af6731a0bc9a3154f7a0b | No exact-head workflow returned. Its base #384@f47d95e3 is stale; #386 is the current canonical timing branch. |
+| HARDWARE #386 | e57c20780fe6340e421caa364c0568d92e689754 | Poll #46366269192 PASS 3/3; Native #46366269208 PASS; Full #46366269410 FAIL at QA-owned controller parity. |
+| QA #290 / #292 | 5c29d15994cee1279058f1eca12f2a3180704292 / 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | #290 Windows synthetic #43633486963 PASS; #292 no exact-head workflow. |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow returned. |
+
+HARDWARE #386 is based on current #384@b0a4be5b; it carries the canonical timing bounds and ESP32 Preferences save-failure guard. The PR body and P0 #177 handover pointer still need HARDWARE to refresh from their older UTC05 snapshot. P0 #177 remains OPEN; coin/relay admission stays DENIED. CORE remained untouched.

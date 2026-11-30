@@ -2708,3 +2708,13 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - HARDWARE #384 docs `f47d95e3`, source/test `01e89e33`: Poll PASS; Full controller parity FAIL; coin/relay denied.
 - COE #26 remains frozen; exact tree/runtime/test/license discrepancies recorded; no staging.
 - Cleanup #266 0/7; private registry v11 and branch protection remain blocked; PRODUCTION NO-GO.
+
+
+## PHX-MASTER UTC07 — 2026-11-30
+
+[Exact-head HARDWARE #386 NVS save-failure, controller parity, all-role CI and COE #26 intake/map revalidation](PHX_MASTER_UTC07_20261130_HW386_NVS_FAILCLOSED_CONTROLLER_PARITY_COE26_ROLE_CI_REVALIDATION.md).
+
+- Master input HEAD 2cee9e508db486227e0a08d373e24eaf6fed638c; PR #288 remains OPEN/DRAFT/UNMERGED and coordination-only.
+- HARDWARE #386 Poll/Native PASS; Full fails QA-owned config_revision parity after 14/14 target/platform jobs pass. NVS write failure is surfaced but multi-key atomicity and physical recovery remain NOT TESTED.
+- COE #26 remains FROZEN: current intake branch pin and 47/14 summary remain inconsistent with live PR branch and the prior exact-tree 46/15 audit; no staging.
+- Private registry v11/newer corrections unavailable; cleanup #266 0/7; PRODUCTION NO-GO.
