@@ -452,6 +452,31 @@ def verify_subprocess_timeout_regressions():
                 )
         print("FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED")
 
+    # This helper promises process-tree containment, which the current
+    # implementation can only prove with POSIX sessions and process groups.
+    # Simulate a non-POSIX host and require rejection before process creation.
+    def unexpected_non_posix_factory(*args, **kwargs):
+        raise AssertionError("non-POSIX containment check reached process creation")
+
+    with patch.object(os, "name", "nt"):
+        try:
+            run_with_timeout(
+                ["unused"],
+                1,
+                "non-posix-process-tree-fixture",
+                popen_factory=unexpected_non_posix_factory,
+            )
+        except RuntimeError as exc:
+            if "requires POSIX process-group containment" not in str(exc):
+                raise AssertionError(
+                    f"non-POSIX rejection was not explicit: {exc}"
+                ) from exc
+        else:
+            raise AssertionError(
+                "non-POSIX process-tree execution was not rejected before subprocess creation"
+            )
+    print("FIRMWARE_LAB_NON_POSIX_PROCESS_TREE_FAIL_CLOSED")
+
     def unexpected_factory(*args, **kwargs):
         raise AssertionError("nonpositive timeout reached subprocess factory")
 
