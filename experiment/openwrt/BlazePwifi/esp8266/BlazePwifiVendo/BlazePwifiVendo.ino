@@ -370,13 +370,16 @@ void loop(){
   }
 
   if(WiFi.status()==WL_CONNECTED && millis()-lastPoll>1500){
-    wifiFailures=0;
-    // Stop physical coin admission before the 3.5-second synchronous HTTP wait.
-    // The unauthenticated poll body is discarded; no positive state is restored.
-    denyRemoteControl();
-    (void)post("poll");
-    denyRemoteControl();
-    lastPoll=millis();
+    // Do not block the coin sampler while a window or durable pending evidence exists.
+    if(!insertMode && pendingPulses==0 && !pendingReady){
+      wifiFailures=0;
+      // Stop physical coin admission before the 3.5-second synchronous HTTP wait.
+      // The unauthenticated poll body is discarded; no positive state is restored.
+      denyRemoteControl();
+      (void)post("poll");
+      denyRemoteControl();
+      lastPoll=millis();
+    }
   }
 
   bool raw=digitalRead(runCoinPin);
