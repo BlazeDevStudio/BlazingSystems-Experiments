@@ -3682,3 +3682,13 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Candidate ESP8266/ESP32 sketch blobs contain zero config_revision; current main blobs contain one each. CORE owns producer semantics; QA owns parity assertions. No decoy field or weakened assertion was added.
 - This Full result does not change the Hardware source task: process-group residue correction remains CI VERIFIED at source/test SHA 5a469e50121ef820eee0fbafced60109a9195468. P0 #177 remains unresolved; coin/relay admission remains denied. Physical acceptance, power cuts, soak, signer/witness, migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED.
 
+
+## 2026-11-30 — PHX-HARDWARE process-group permission-denied fail-closed regression
+
+- Role: PHX-HARDWARE; task ID unassigned by MASTER; PR #384 OPEN/DRAFT/UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`.
+- Source/test SHA: `5064dc9623597fcd9ff9d45c3b0f21a032e99a02`; parent #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+- Added POSIX failure injection for `os.killpg` PermissionError. A successful direct child is rejected when process-group emptiness cannot be verified; the probe and cleanup calls are both asserted.
+- Push Poll #46327624254: exact-source `141549958591`, Mbed 3.3.13 `141549958194`, Mbed 4.0.0 `141549958438` all PASS.
+- PR Poll #46327629637: exact-source `141549975314`, Mbed 3.3.13 `141549975067`, Mbed 4.0.0 `141549975319` all PASS. Exact-source marker: `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
+- Full push #46327624266 and Full PR #46327629642 failed the mandatory handover freshness gate because the code commit was newer than `PROJECT_HANDOVER.md`; downstream validation was skipped. The live handover and this ledger entry are synchronized in the following documentation commit; exact-head Full must be rerun.
+- No production sketch, controller contract, coin/relay actuation, financial state, signer, witness, migration or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.

@@ -1,3 +1,15 @@
+<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:START -->
+> **PHX-HARDWARE UTC00 — process-group permission-denied path is now covered by exact-head failure injection.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `5064dc9623597fcd9ff9d45c3b0f21a032e99a02` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`
+>
+> **Scoped Poll:** push [#46327624254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327624254) and PR [#46327629637](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327629637) both PASS 3/3: exact-source plus ESP32 PSA 3.3.13 and 4.0.0. Exact-source log includes `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
+>
+> **Full:** first push [#46327624266](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327624266) and PR [#46327629642](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327629642) hit the mandatory handover freshness gate because this source commit postdated the prior handover. This commit refreshes the live handover and append-only ledger; rerun exact-head Full before claiming integration status.
+>
+> Host-lab only; no production sketch/runtime, GPIO, coin/relay admission, financial state, signer, witness or migration changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:END -->
+
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
 ## PHX-HARDWARE UTC23 — residual process-group descendants after pipe closure
 
