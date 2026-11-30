@@ -1,145 +1,27 @@
 #!/usr/bin/env python3
-"""Source-linked model of ESP32 Preferences multi-key partial commits.
+"""Source-linked host model of ESP32 Preferences partial commits.
 
-This is deliberately a host-only hazard model. It reads the actual saveConfig()
-and loadConfig() bodies, then models each successful Preferences key write as
-individually durable before the next call. It does NOT emulate ESP-IDF NVS flash
-internals, prove torn-write behavior, or claim hardware power-cut acceptance.
+This runner owns board-source discovery, deterministic scenarios, mutation
+injection, and concise reporting. Parsing and model rules live in the adjacent
+contract module so maintainers can debug each concern independently.
 
-The purpose is to make the current 13-key, sequential configuration save
-semantics explicit before any storage-schema change is proposed or integrated.
+Host-only: not ESP-IDF NVS emulation and not physical power-cut evidence.
 """
-
 from pathlib import Path
 import re
 
-from firmware_source_extract import extract_function, mask_non_code
+from firmware_source_extract import extract_function
+from esp32_nvs_partial_commit_contract import (
+    classify,
+    expect_rejected,
+    reject,
+    simulate_reboot_after,
+    validate_source,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
 SKETCH = ROOT / "esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino"
-
-SAVE_WRITE = re.compile(
-    r"\bif\s*\(\s*prefs\.(?P<method>putString|putInt|putBool|putUInt)"
-    r"\s*\(\s*[^,]*,\s*candidate\.(?P<field>[A-Za-z_]\w*)\s*\)"
-    r"\s*==\s*0\s*\)\s*return\s+false\s*;"
-)
-ALL_PUTS = re.compile(r"\bprefs\.put(?:String|Int|Bool|UInt)\s*\(")
-LOAD_READ = re.compile(
-    r"\bprefs\.(?P<method>getString|getInt|getBool|getUInt)\s*"
-    r"\(\s*[^,]*,"
-)
-GET_FOR_PUT = {
-    "putString": "getString",
-    "putInt": "getInt",
-    "putBool": "getBool",
-    "putUInt": "getUInt",
-}
-
-
-def reject(message: str) -> None:
-    raise AssertionError(f"ESP32_NVS_PARTIAL_COMMIT_FAIL: {message}")
-
-
-def parse_save_writes(save_config: str):
-    masked = mask_non_code(save_config)
-    matches = list(SAVE_WRITE.finditer(masked))
-    all_puts = list(ALL_PUTS.finditer(masked))
-    if len(matches) != 13 or len(all_puts) != 13:
-        reject(
-            "expected exactly 13 independently checked Preferences writes; "
-            f"guarded={len(matches)} all_puts={len(all_puts)}"
-        )
-
-    writes = []
-    for match in matches:
-        original_span = save_config[match.start():match.end()]
-        key_match = re.search(r'"([^"]+)"', original_span)
-        if not key_match:
-            reject("a Preferences write key could not be recovered from its source span")
-        writes.append(
-            {
-                "method": match.group("method"),
-                "key": key_match.group(1),
-                "field": match.group("field"),
-            }
-        )
-
-    keys = [write["key"] for write in writes]
-    fields = [write["field"] for write in writes]
-    if len(set(keys)) != len(keys):
-        reject("saveConfig writes a key more than once")
-    if len(set(fields)) != len(fields):
-        reject("saveConfig writes a candidate field more than once")
-    return writes
-
-
-def parse_load_reads(load_config: str):
-    masked = mask_non_code(load_config)
-    reads = {}
-    for match in LOAD_READ.finditer(masked):
-        original_span = load_config[match.start():]
-        key_match = re.search(r'"([^"]+)"', original_span)
-        if not key_match:
-            reject("a Preferences read key could not be recovered from its source span")
-        key = key_match.group(1)
-        if key in reads:
-            reject(f"loadConfig reads key {key!r} more than once")
-        reads[key] = match.group("method")
-    return reads
-
-
-def validate_source(source: str):
-    try:
-        save_config = extract_function(
-            source, "bool saveConfig(const Config &candidate)"
-        )
-        load_config = extract_function(source, "void loadConfig()")
-    except AssertionError as exc:
-        reject(str(exc))
-
-    writes = parse_save_writes(save_config)
-    reads = parse_load_reads(load_config)
-    for write in writes:
-        expected_getter = GET_FOR_PUT[write["method"]]
-        actual_getter = reads.get(write["key"])
-        if actual_getter != expected_getter:
-            reject(
-                f"key {write['key']!r} must be read by {expected_getter}; "
-                f"found {actual_getter!r}"
-            )
-    return writes
-
-
-def classify(values, old_values, new_values):
-    old_count = sum(values[key] == old_values[key] for key in old_values)
-    new_count = sum(values[key] == new_values[key] for key in new_values)
-    if old_count == len(values):
-        return "old"
-    if new_count == len(values):
-        return "new"
-    if old_count and new_count:
-        return "mixed"
-    return "unexpected"
-
-
-def simulate_reboot_after(writes, completed_writes, old_values, new_values):
-    """Model a reboot after N individually durable key writes."""
-    persisted = dict(old_values)
-    for write in writes[:completed_writes]:
-        key = write["key"]
-        persisted[key] = new_values[key]
-    # loadConfig reads the persisted key set after reboot.
-    return {write["key"]: persisted[write["key"]] for write in writes}
-
-
-def expect_rejected(callback, label: str) -> None:
-    try:
-        callback()
-    except AssertionError:
-        print(f"ESP32_NVS_{label}_MUTATION_REJECTED")
-        return
-    reject(f"{label} mutation was accepted")
 
 
 def main() -> None:
@@ -204,7 +86,8 @@ def main() -> None:
     missing_source = source.replace(save_config, missing_write, 1)
     expect_rejected(lambda: validate_source(missing_source), "MISSING_WRITE")
 
-    # A dynamic read key must not be inferred from a later default string.
+    # A nonliteral first argument must not be inferred from a later default
+    # string. The old parser incorrectly treated the default "ssid" as the key.
     load_config = extract_function(source, "void loadConfig()")
     old_read = 'cfg.ssid=prefs.getString("ssid","");'
     new_read = 'cfg.ssid=prefs.getString(configKey,"ssid");'
@@ -212,7 +95,10 @@ def main() -> None:
         reject("nonliteral-read-key mutation anchor was not found")
     nonliteral_load = load_config.replace(old_read, new_read, 1)
     nonliteral_source = source.replace(load_config, nonliteral_load, 1)
-    expect_rejected(lambda: validate_source(nonliteral_source), "NONLITERAL_READ_KEY")
+    expect_rejected(
+        lambda: validate_source(nonliteral_source),
+        "NONLITERAL_READ_KEY",
+    )
 
     print(f"ESP32_NVS_CONFIG_SOURCE_CONTRACT_PASS keys={len(keys)}")
     print(

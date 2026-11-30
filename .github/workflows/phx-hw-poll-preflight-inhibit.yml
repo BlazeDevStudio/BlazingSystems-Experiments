@@ -12,6 +12,8 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_contract.py'
+      - '.github/scripts/phx-hw-nvs-module-contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process_regressions.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_cpp.py'
@@ -68,6 +70,8 @@ jobs:
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
       - name: Model ESP32 Preferences partial-commit reboot states (host only)
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_lab.py
+      - name: Verify ESP32 NVS contract/runner module boundary
+        run: python3 .github/scripts/phx-hw-nvs-module-contract.py
       - name: Verify ESP32 persisted pulse timing bounds before narrowing
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py
       - name: Enforce output-enable C++ fixture module boundary
