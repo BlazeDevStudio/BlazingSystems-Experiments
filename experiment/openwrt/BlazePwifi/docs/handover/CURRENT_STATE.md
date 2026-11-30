@@ -1,19 +1,21 @@
 <!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:START -->
-> **PHX-HARDWARE UTC05 — canonical ESP32 timing-bounds lineage refreshed as a child of current #384.** [PR #386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) is OPEN / DRAFT / UNMERGED.
+> **PHX-HARDWARE UTC05 — canonical ESP32 timing-bounds child plus lexical-safe portal validation ordering.** [PR #386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) remains OPEN / DRAFT / UNMERGED.
 >
-> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical` · **Source/test SHA:** `7209443a35783e5a573a2e457e5181885a6ca545` · **Parent:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536` · **Master task ID:** null.
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical` · **Source/test SHA:** `29ef13513919188ce1595a2290b82d0923957f9d` · **Parent:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536` · **Master task ID:** null.
 >
-> Selected #385's complete persisted-clamp plus strict portal-parser implementation over the narrower #299 NVS-only variant. The code/test were ported onto the current #384 head in a new child branch; no stale branch was force-pushed. #385 and #299 remain OPEN/DRAFT/UNMERGED and unchanged.
+> Selected #385's complete persisted Preferences clamp plus strict decimal setup-portal parser over the narrower #299 NVS-only variant, ported onto the current #384 head without rewriting either historical branch. ESP32 debounce clamps to 1–2000 ms and pulse grouping to 10–10000 ms before uint16 narrowing.
 >
-> ESP32 Preferences values are clamped before uint16 narrowing (debounce 1..2000 ms; pulse group 10..10000 ms). Setup timing fields reject empty/non-decimal/overflow/out-of-range/null input before Wi-Fi verification, config mutation or persistence. A source-linked host lab covers 12 persisted boundary/overflow cases plus parser and mutation failures.
+> **Additional test-harness defect reproduced and fixed:** the prior source validator checked only the first timing parser call before `verifyWifi`; a pulse-group parser moved later could be hidden by a comment decoy. Test-first RED commit `2c3c9eb5cb5405ba1c3942ebcf25263184187f63`, PR Poll #46362332905 exact-source job `141660059740`, failed as expected because the mutation was not rejected. The final validator uses `mask_non_code` to locate the sole POST handler and both parser calls in executable code, requires both exactly once before Wi-Fi verification, then checks configuration mutation and persistence order.
 >
-> **Exact PR Poll #46358779491:** exact-source `141648942133`, PSA 3.3.13 `141648941173`, PSA 4.0.0 `141648941392` — **3/3 PASS**. **Push Poll #46358719038:** exact-source `141648752613`, PSA 3.3.13 `141648752526`, PSA 4.0.0 `141648752262` — **3/3 PASS**. Native synthetic journal #46358779509 job `141648941510` PASS.
+> Intermediate correction `d8842561c7d044afb72519a4e33b15cea80ac0d6` exposed an over-escaped Python regex (job `141660642833`, run #46362514365); corrected by exact source/test SHA `29ef13513919188ce1595a2290b82d0923957f9d`.
 >
-> Pre-sync Full #46358779486 stopped at HND-0700 freshness (validate `141649031010`); it did not reach controller parity. All 14 target/platform builds passed; downstream update/simulation/signing/publication stages were skipped. A docs-synchronized Full is required.
+> **Exact PR Poll #46362576616:** exact-source `141660838719`, PSA 3.3.13 `141660839018`, PSA 4.0.0 `141660839000` — **3/3 PASS**. **Push Poll #46362571576:** exact-source `141660822781`, PSA 3.3.13 `141660823008`, PSA 4.0.0 `141660823091` — **3/3 PASS**. Native synthetic journal #46362576547 job `141660891396` PASS. Exact-source log includes `ESP32_TIMING_FORM_PULSE_VALIDATION_ORDER_MUTATION_REJECTED` and append-only ledger verification.
 >
-> Timing parser/bounds: **CI VERIFIED**. Actual NVS corruption recovery and physical coin pulse timing: **NOT TESTED**. Poll-before-first-sample P0 #177 remains unresolved; coin/relay admission remains **DENIED**. Physical acceptance, 150 power cuts, 30-device/24-hour soak, signer/witness, migration, durable accounting/replay and independent QA/release approval remain NOT TESTED / NOT ACCEPTED.
+> Full #46362576698 validate job `141660922614` stopped at HND-0700 freshness because it started before this handover synchronization. A new docs-synchronized Full is required.
 >
-> Detailed record: [UTC05 canonical timing handover](docs/handover/2026-11-30-hw-esp32-timing-bounds-canonical-utc05.md).
+> **Classification:** parser/order harness and ESP32 target compile checks **CI VERIFIED**; physical NVS corruption recovery, coin pulse/electrical behavior and GPIO/relay behavior **NOT TESTED**. Poll-before-first-sample P0 #177 remains unresolved; coin/relay admission remains **DENIED**. The 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1→v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.
+>
+> Detailed report: [UTC05 timing-bounds and parser-order handover](docs/handover/2026-11-30-hw-esp32-timing-bounds-canonical-utc05.md).
 <!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:END -->
 
 <!-- PHX-HARDWARE UTC04 PROCESS-REGRESSION SCENARIO SEPARATION:START -->
