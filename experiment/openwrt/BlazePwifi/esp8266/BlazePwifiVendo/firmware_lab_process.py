@@ -10,6 +10,7 @@ import tempfile
 import threading
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 COMPILE_TIMEOUT_SECONDS = 30
 HARNESS_TIMEOUT_SECONDS = 5
@@ -422,6 +423,34 @@ def verify_subprocess_timeout_regressions():
                     except ProcessLookupError:
                         pass
         print("FIRMWARE_LAB_DESCENDANT_CLOSED_PIPE_FAILURE_INJECTION_REJECTED")
+
+    # If the OS denies process-group inspection, the runner cannot prove that
+    # descendants are gone. A successful direct child must therefore fail closed.
+    if os.name == "posix":
+        with patch(
+            "os.killpg",
+            side_effect=PermissionError("injected process-group probe denial"),
+        ) as killpg:
+            try:
+                run_with_timeout(
+                    [sys.executable, "-c", "pass"],
+                    timeout_seconds=2.0,
+                    label="process-group-probe-permission-fixture",
+                )
+            except AssertionError as exc:
+                if "descendants remained in its isolated process group" not in str(exc):
+                    raise AssertionError(
+                        "permission-denied process-group probe did not fail closed"
+                    ) from exc
+            else:
+                raise AssertionError(
+                    "process returned success when process-group emptiness could not be verified"
+                )
+            if killpg.call_count != 2:
+                raise AssertionError(
+                    f"expected probe and cleanup attempts, got {killpg.call_count}"
+                )
+        print("FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED")
 
     def unexpected_factory(*args, **kwargs):
         raise AssertionError("nonpositive timeout reached subprocess factory")
