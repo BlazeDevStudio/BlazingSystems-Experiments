@@ -4056,3 +4056,20 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - The candidate sketches remain missing the authenticated config_revision producer value required by QA. CORE owns producer semantics; QA owns independent parity assertions. No dummy field or weakened test.
 - This terminal result does not resolve the first-pulse idle-poll gap: the 40 ms/3500 ms scenario is SIMULATED only. No physical GPIO/coin capture, electrical recovery, power-cut, soak or production acceptance occurred.
 - Coin/relay admission remains DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC18 deny-only poll model binding
+
+- PR #389 remains OPEN / DRAFT / UNMERGED, stacked on #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- Source/test commit: `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; final docs head before this ledger append: `f3b42483f751a966e49fbc354617080eb8ba12d8`.
+- `poll_window_deferral_lab.py` now binds the synthetic idle raw-sample gap to the current deny-only source: pre/post `denyRemoteControl()`, controller/coin/relay/insert flags cleared, output application, and logical relay-OFF branch.
+- Four negative mutations per board are rejected (8 total): missing pre-poll deny, relay re-enabled in deny path, skipped output application, and logical relay-ON substitution. Existing poll-window mutation set rejects 14 cases.
+- Test-first RED: initial new mutation helper commit `ace9525facbad880ca04fee2b077ddda335c776d` failed because it called the existing poll-guard helper with the wrong signature. Corrected in `66c16bc59841c62bc640fcf7ea04fe3714a2629c`.
+- Exact-source Push Poll [#46481244185](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481244185): exact-source job `142068831151`, ESP32 PSA 4.0.0 job `142068831457`, and ESP32 PSA 3.3.13 job `142068831664` — **3/3 PASS**.
+- Native Synthetic Journal [#46481244171](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481244171), job `142068838774` — PASS.
+- Final-docs-head Poll [#46481500104](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500104): exact-source job `142069738240` PASS; Native final-docs-head [#46481499982](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481499982), job `142069746216` PASS; ESP32 PSA jobs were still running at ledger preparation.
+- Full [#46481500123](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500123) CI-0701 job `142069876940` PASS, but validation job `142070646987` failed mandatory handover freshness because this canonical ledger's last checkpoint was `065625d431162faae03e96f1615680e338fc0c3e`. This append-only ledger entry records the exact source/test evidence; a new docs-head Full is required.
+- The raw 40 ms / 3500 ms idle schedule remains SIMULATED only and is explicitly labelled `COIN_ADMISSION=DENIED`; it is not a credited coin-loss claim. Logical relay-OFF is source/host evidence only; physical polarity/contact state is NOT TESTED.
+- No production firmware runtime, authenticated controller API, coin credit, financial state, journal schema, signer, witness, migration, physical device, or COE destination changed.
+
+**Classification:** host model SIMULATED; exact-source and ESP32 PSA 3.3.13/4.0.0 CI VERIFIED at the exact run above; physical coin/relay/pulse/power-cut acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO. Coin/relay remain DENIED.
