@@ -12,7 +12,10 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from verify_coordination import load_json_strict
+if __package__:
+    from .verify_source_intake_manifest import load_json_strict
+else:
+    from verify_source_intake_manifest import load_json_strict
 
 _SHA1 = re.compile(r"^[0-9a-f]{40}$")
 _ROOTFS_SECTION = "## Migrated OpenWrt overlay files"

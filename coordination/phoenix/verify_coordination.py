@@ -6,11 +6,15 @@ No network access, dependencies, production writes or live device operations.
 """
 from __future__ import annotations
 
-import json
 import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+if __package__:
+    from .verify_source_intake_manifest import load_json_strict
+else:
+    from verify_source_intake_manifest import load_json_strict
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
@@ -31,22 +35,6 @@ REQUIRED_KEYS = frozenset({
 })
 TYPES = frozenset({"ASSIGN", "ACK", "PROGRESS", "BLOCKER", "REQUEST_REVIEW", "DONE", "DECISION"})
 STATUSES = frozenset({"QUEUED", "IN_PROGRESS", "BLOCKED", "PR_READY", "VERIFIED", "MERGED"})
-
-def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    """Build JSON objects without silently accepting duplicate decoded keys."""
-    result: dict[str, object] = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"duplicate JSON object key: {key!r}")
-        result[key] = value
-    return result
-
-
-def load_json_strict(text: str) -> object:
-    """Parse JSON and reject duplicate keys at every object depth."""
-    return json.loads(text, object_pairs_hook=_unique_object)
-
-
 
 def safe_repo_path(value: object) -> bool:
     """Reject traversal, absolute paths and ambiguous Windows separators."""
