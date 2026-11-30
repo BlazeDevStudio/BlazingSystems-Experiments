@@ -131,14 +131,23 @@ def verify_schedule_model() -> tuple[int, int]:
         raise AssertionError("not-yet-due poll must remain deferred")
 
     period_ms = 2
-    pulse_start_ms = 1000
+    pulse_start_ms = 2000
     pulse_width_ms = 40
     duration_ms = 3500
-    sample_times = range(0, duration_ms, period_ms)
-    observed = sum(
-        1 for tick in sample_times
-        if pulse_start_ms <= tick < pulse_start_ms + pulse_width_ms
+    observed, polls = simulate_loop_schedule(
+        should_poll,
+        connected=True,
+        insert_mode=True,
+        pending_pulses=0,
+        pending_ready=False,
+        pulse_start_ms=pulse_start_ms,
+        pulse_width_ms=pulse_width_ms,
+        duration_ms=duration_ms,
+        period_ms=period_ms,
+        poll_block_ms=3500,
     )
+    if polls != 0:
+        raise AssertionError(f"active coin window must defer poll: polls={polls}")
     if observed != pulse_width_ms // period_ms:
         raise AssertionError(f"synthetic pulse sampling mismatch: observed={observed}")
     return observed, duration_ms // period_ms
