@@ -4109,3 +4109,16 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - Candidate ESP8266/ESP32 each contain zero config_revision; current main has one per board. CORE owns authenticated producer semantics; QA owns parity assertions. Hardware did not add a dummy field or weaken QA.
 - First-pulse raw-sample gap remains SIMULATED; coin/relay DENIED. Physical pulse/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
 - No firmware runtime, controller API, finance, NVS schema, signer, witness, migration, physical device, or COE destination changed. PRODUCTION NO-GO.
+
+
+## 2026-12-01 03:41 Asia/Manila / 2026-11-30T19:41Z — PHX-HARDWARE UTC19 terminal Full reconciliation
+
+- **ID / task:** PHX-MASTER-20261130T17Z-HW389-POLL-GAP-INDEX-LINK-COE26-001; PHX-HARDWARE subtask exact-head status reconciliation.
+- **Priority / status:** P0 evidence reconciliation; validated. No firmware source commit in this activation (source_commit: not committed; task was terminal CI/PR/issue/handover reconciliation only).
+- **Branch / scope:** phoenix/hw-poll-window-deferral-20261201-utc16; tested parent head ce2d847842a3b30daef91eb834fab66429e4fb7b. Updated PR #389 description and issue #177 body; this checkpoint appends the current terminal result to PROJECT_HANDOVER.md, CURRENT_STATE.md and this append-only ledger, plus a dated handover.
+- **Exact CI:** Push Poll #46488543332 PASS 3/3; PR Poll #46488553120 PASS 3/3; Native #46488553201 job 142094588974 PASS. Full #46488553174 at ce2d847842a3b30daef91eb834fab66429e4fb7b terminal FAILURE: CI-0701 142094588874 PASS; handover freshness/HND-0700 PASS; validation 142094751480 FAIL at step 14 Controller protocol parity; all 14/14 target/platform jobs PASS (exact job IDs in the handover block and PR #389). Downstream update/simulation/signing/release/candidate/publication skipped.
+- **Confirmed blocker:** candidate ESP8266/ESP32 each have zero config_revision; current main has one per board. CORE owns authenticated producer semantics; QA owns independent parity. No dummy field or assertion weakening.
+- **P0 finding:** active/pending poll deferral remains a mitigation only. Idle first-pulse raw-sample gap is SIMULATED, not physical pulse-loss or paid-credit evidence; candidate remains deny-only.
+- **Safety / rollback:** no firmware runtime, shared API, finance, NVS schema, signer, witness, migration, physical flash, device reset, COE destination, release or deployment changed. PR #389 remains OPEN/DRAFT/UNMERGED; #177 remains OPEN.
+- **Next exact action:** CORE publishes authenticated config_revision contract/golden vectors; QA reconciles parity; MASTER decides nonblocking-poll vs approved interrupt-capture architecture; Hardware implements only after review. Physical acceptance, 150 power cuts, 30-device/24-hour soak, signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED.
+- **Documentation commit:** this entry is included in the current docs checkpoint; exact commit SHA is the resulting GitHub commit in PR #389. The source-code commit is explicitly not committed for this status-only task.
