@@ -11,7 +11,8 @@ import re
 import tempfile
 
 from firmware_source_extract import extract_braced, extract_function, has_empty_string_assignment, mask_non_code
-from firmware_lab_process import compile_and_run, verify_subprocess_timeout_regressions
+from firmware_lab_process import compile_and_run
+from firmware_lab_process_regressions import verify_subprocess_timeout_regressions
 
 
 BLAZEPWIFI = Path(__file__).resolve().parents[2]
