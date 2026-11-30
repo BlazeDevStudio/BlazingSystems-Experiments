@@ -1,3 +1,41 @@
+## PHX-MASTER UTC22 — live role/CI refresh and three-way HARDWARE stack decision (2026-11-30T22:54:38Z)
+
+**Starting Master HEAD:** 41a511e80f7e271f44e54e581d9bb63aad89c81d. Subsystem PRs and branches remain owner-controlled.
+
+| Role | PR / exact head | Exact-head CI evidence | Current disposition |
+|---|---|---|---|
+| CORE | #252 / c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build PASS | CORE producer semantics/golden vectors remain owner work |
+| HARDWARE | #254 / 4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94 | ControllerAuth #46527107698 PASS; SHA256 #46527107779 PASS; Native #46527107695 PASS; Full #46527107807 PASS | Lab-only; no PR reviews; no response-auth/coin/relay authority |
+| HARDWARE | #283 / 4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30 | Quarantine #45057637178 PASS; Full #45057637196 FAIL at ESP32 job 137316373087: mbedtls/sha256.h missing | Separate deny-only candidate; no PR reviews; QA review required for tests/controllers.sh invocation change |
+| HARDWARE | #386 / a778e12f82371e8fe064f7fb3bb6fc419e7e1517 | Poll #46402104131 PASS; Native #46402104117 PASS; Full #46402103951 FAIL | Earlier v0.6 ancestor |
+| HARDWARE | #388 / 490c71e67c75a9c33b430759459d87689c7c244e | Poll #46454260498 PASS; Full #46454260483 FAIL | Parent of #389 |
+| HARDWARE | #389 / 79bca6b05e479a13aa8a24262b20fea8bcec3bae | Poll #46530693076 PASS; Native #46530693183 PASS; Full #46530693113 terminal FAIL at validation job 142243606435; all 14/14 target/platform jobs PASS | Current docs head; PR/#177/#172 status text stale at IN PROGRESS |
+| RENTAL | #289 / 68928774d0d7cf65adb26bc6b54199a3159d066c | Build and native-auth PASS | Owner-controlled |
+| RENTAL | #328 / 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full build FAIL; API21, API23 and native-auth focused checks PASS | Owner-controlled |
+| PISONET | #255 / d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release PASS | Owner-controlled |
+| QA | #290 / 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic PASS | Owner-controlled |
+| QA | #292 / 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head workflow returned | No pass claimed |
+| RELEASE | #291 / bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow returned | No pass claimed |
+| MASTER | #288 / 41a511e80f7e271f44e54e581d9bb63aad89c81d before this update | No exact-head Master workflow returned | Existing draft reused |
+| MASTER candidate | #387 / e4bee033e4018392f16547a0d0cdc70b027030be | No exact-head CI returned | Unaccepted candidate; no implementation adopted |
+| COE integration | #26 / b382d233ff06c8791b1028bed3c617cc7b670d12 | Five workflows CANCELLED | FROZEN / NO STAGING |
+
+### HARDWARE stack ancestry and overlap
+
+| Pair | Git comparison | Merge base |
+|---|---|---|
+| #254 vs #283 | DIVERGED; #283 is 70 ahead / 2,047 behind | 8af769249d894851f21efc9fae5eb48e75e9fe5e |
+| #283 vs #389 | DIVERGED; #389 is 2,107 ahead / 70 behind | 8af769249d894851f21efc9fae5eb48e75e9fe5e |
+| #254 vs #389 | DIVERGED; #389 is 309 ahead / 249 behind | 9df0a7e7cae31fc06d098d5a0ea7ae27f56a75ed |
+
+All three change the ESP32 Vendo sketch with distinct blobs: #254 d4ae37e873a5612b84daf302af88cf20251484f3; #283 e8dc5c4bfe659326c74bab1aeac367fb5f404afe; #389 4b80f2b9695f7170d3eebb8707fa2109f30d2f31. #283 and #389 also change the ESP8266 sketch: 70b524485e960665e078856fed8434bc55cb4942 vs b21e903e701f31f73b65caa132117273694cd992. #254 and #389 independently change PROJECT_HANDOVER.md, CHANGE_LEDGER.md and CURRENT_STATE.md with different blobs.
+
+#283 changes QA-owned tests/controllers.sh (blob 0f73e9024b98cfe5c6cc131f70a58cf50375d0fe) only to invoke v05_firmware_hardening_test.sh. It does not remove an assertion, but no QA review exists.
+
+### Master disposition
+
+No canonical HARDWARE stack is selected. Keep #254, #283 and #389 separate. CORE must publish authenticated config_revision producer semantics/golden vectors; QA must review independent parity assertions and the #283 test-file ownership change; HARDWARE owns firmware and poll changes. MASTER owns the cross-stack decision only after those reviews. No source changes, rebases, cherry-picks, retargets or merges by MASTER.
+
 ## PHX-MASTER UTC21 exact-head role/CI refresh — 2026-11-30T21:39:43Z
 
 Starting Master HEAD: 0ffd52e660ae4f94285266ff14206811c2dafdeb (parent 51aee1855642b36fe880a1842769cb9d5ae763c6), branch phoenix/master-coordination. PR #288 is OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. No exact-head Master workflow run or combined status returned.

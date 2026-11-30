@@ -1,3 +1,27 @@
+## 7.42 HARDWARE crypto-provider boundary, controller authentication and stack isolation (2026-11-30T22:54:38Z)
+
+### #254 SHA-256 provider adapter is not controller-response authentication
+
+- Exact #254 head 4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94; source/test 20d28b5b039ff9ad6486e0bb6c120831c23f3d72.
+- Sha256Compat.h blob 1bab7279be60bc11542f192c0fae401e1947ada5 preserves SHA-256 bytes and lowercase hex. Mbed TLS 2.x/3.x uses legacy mbedtls_sha256_*_ret; Mbed TLS 4 uses psa_crypto_init and psa_hash_compute(PSA_ALG_SHA_256). It is SHA-256 only, not HMAC or controller-response authentication.
+- ControllerAuthV1Lab.h blob 1d19069480ced4095c8e95628eed0227f23dd255 explicitly rejects Mbed TLS 4 and remains a separate Mbed TLS 2.x/3.x lab helper. Its HMAC helper is not integrated into application coin admission.
+- PSA4 test blob 3b5bf9075fdacc72e5e43e4cc3aeae8fabf6d78c is a host test double with injected init/hash/output-length failures, not physical or target-runtime acceptance. Full #46527107807 verifies exact #254 head and 14/14 target/platform builds, simulations and update bundle; production import/signing/release skipped.
+- Source inspection confirms kCoinAdmissionEnabled is constexpr false; applyRemoteConfig(r) remains behind that guard. Do not enable it or infer an authenticated poll-response contract from the SHA-256 adapter.
+
+### #283 and #389 are different deny-only candidates, not drop-ins
+
+- #283 uses legacy mbedtls/sha256.h; Full #45057637196 fails ESP32 job 137316373087 because the header is absent on the current ESP32 core/toolchain. Quarantine append/readback #45057637178 passes, but quarantinePending() is definition-only/no active callsite. Current main CGI register/ping and poll responses still do not emit approved response_sig.
+- #283 changes QA-owned tests/controllers.sh to invoke v05_firmware_hardening_test.sh. The patch adds a conditional invocation, not assertion removal, but no QA review exists.
+- #389 exact head 79bca6: Poll #46530693076 PASS; Native #46530693183 PASS; Full #46530693113 terminal FAIL at validation job 142243606435, where tests/controllers.sh exits 1. All 14/14 target/platform jobs PASS; update bundle, simulations, signing and release skipped.
+- #389 source/test remains 66c16bc59841c62bc640fcf7ea04fe3714a2629c; runtime guard 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0. Candidate ESP32/ESP8266 sketches have zero config_revision occurrences; QA assertion requires it. CORE owns authenticated producer semantics/golden vectors; QA owns independent assertions; HARDWARE owns consumers and poll scheduling.
+- The active-window poll guard does not solve idle first-pulse. Host model SIMULATED only; physical pulse-loss, GPIO, relay and paid-credit acceptance NOT TESTED.
+
+### Master stack decision and ownership
+
+The #254/#283/#389 branches are pairwise DIVERGED, share the ESP32 sketch with different blobs, and #283/#389 also share the ESP8266 sketch. No canonical stack is selected. Keep all three drafts separate until HARDWARE, CORE and QA complete source-level review. MASTER owns the stack decision and coordination only; it must not edit firmware, QA tests, CORE producer code or release source. No merge, rebase, cherry-pick or retarget authorized by this note.
+
+---
+
 ## 7.41 HARDWARE #389 current-head parity, handover freshness and durable-state boundary (2026-11-30T21:39:43Z)
 
 HARDWARE PR #389 is OPEN / DRAFT / UNMERGED at docs head 99c4a6b9500538cb3122deb0c57bac75a904ad56; source/test 66c16bc59841c62bc640fcf7ea04fe3714a2629c; runtime poll-window guard 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0; parent #388@490c71e67c75a9c33b430759459d87689c7c244e.

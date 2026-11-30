@@ -1,3 +1,31 @@
+## PHX-MASTER UTC22 — exact evidence, current blockers and execution limits (2026-11-30T22:54:38Z)
+
+### Current repository state
+
+- Experiments default main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5.
+- Active v0.6 development blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859.
+- Legacy development blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5.
+- Master coordination pre-update head 41a511e80f7e271f44e54e581d9bb63aad89c81d; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b.
+- COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; PR #26 b382d233ff06c8791b1028bed3c617cc7b670d12, OPEN / DRAFT / FROZEN.
+
+### Current blockers
+
+1. HARDWARE stack selection pending across three divergent drafts. #254 exact-head Full PASS but lab-only and unreviewed; #283 Full FAIL at ESP32 compile and modifies a QA-owned test file without review; #389 Full #46530693113 terminal FAIL at controller parity after 14/14 target/platform jobs PASS. No canonical stack selected.
+2. CORE authenticated config_revision producer semantics/golden vectors and QA independent parity assertions remain unresolved. No dummy field or weakened assertion introduced.
+3. COE #26 remains FROZEN: source pin ancestry, stale 47/14 summary, one missing migration-map row, two stale test hashes, 145 unrepresented source tests with empty exclusion list, five absent legal paths, explicit firmware-scope disposition unresolved. All five workflows CANCELLED.
+4. Cleanup #266 remains OPEN, 0/7.
+5. Private Google Drive registry v11 and newer corrections NOT RECOVERED; no Google Drive connector surfaced.
+6. Local Master suite NOT RUN because no local Git checkout exists. A read-only custom source-tree audit verified all 61 runtime source/destination blob and mode identities; this is not the official project test suite.
+7. Master exact-head GitHub Actions returned no runs. Branch metadata shows main/dev unprotected; rulesets empty; detailed protection reads HTTP 403; Master protection UNKNOWN.
+
+### Safety
+
+No source branch, firmware, QA test, COE destination, registry, secret, signer, real payment system, hardware or production state changed. No merge, release, flash, provisioning, physical test, migration or customer cutover occurred.
+
+**PRODUCTION NO-GO** until independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates are independently evidenced.
+
+---
+
 ## PHX-MASTER UTC21 — live governance and execution limits (2026-11-30T21:39:43Z)
 
 Master branch phoenix/master-coordination is 0ffd52e660ae4f94285266ff14206811c2dafdeb; PR #288 remains OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b, 322 changed paths all under coordination/phoenix/. No exact-head Master Actions run or combined status returned. Experiments main/development are 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5 / aad3aade72c1156eecba1fed30907c6d0283b2c5; COE main/#26 are a6513ab4412b4c014eee2863e45cbe32d06cb243 / b382d233ff06c8791b1028bed3c617cc7b670d12.

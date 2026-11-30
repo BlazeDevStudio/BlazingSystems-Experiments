@@ -1,3 +1,31 @@
+## PHX-MASTER UTC22 — exact COE #26 import/provenance revalidation and HARDWARE stack matrix (2026-11-30T22:54:38Z)
+
+### COE #26 exact refs
+
+- COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; PR #26 b382d233ff06c8791b1028bed3c617cc7b670d12, OPEN / DRAFT.
+- Experiments source pin 6d4c9b487af4d768c4d7627654d119417fcc6e00; ownership-manifest source ref f4e8a891aed8af86d5fd315d28750a0ac3a7372b. They are DIVERGED: 1,854 ahead / 22 behind, merge base 8af769249d894851f21efc9fae5eb48e75e9fe5e.
+
+### Exact recursive-tree and blob audit
+
+- Source tree 2,391 entries; destination tree 286; neither truncated.
+- All 61 runtime manifest rows match exact source blob, destination blob and Git mode. Actual split 46 byte-identical / 15 derived; intake summary remains stale at 47 / 14.
+- Source test tree 149 files; destination 19. Intake declares 4 original + 15 derived test records; MIGRATION_MAP.md has 18 rows total (4 original + 14 derived).
+- Pisowifi/tests/voucher_txn_journal.sh exists at blob 4277a56af800b930135745bb942d62b6d580cb99 but has no map row.
+- Map run_focus.sh hash fa1f4f2c6393504499d50659d8bf980caf7ff85b; actual destination blob 2b7b861ec63cf811d18d0e63b11a65efd1bec0e9.
+- Map member_txn_journal.sh hash 01dc9c65ae9d74eaafb403d47aebcd20edd14390; actual destination blob d04df3c6f3ada60b9fda8c8c04230dd31e37019a.
+- SOURCE_INTAKE.json exclusion list is empty although 145 source test files are not represented by the 4 original + 15 derived destination test records.
+- Source project tree has four ESP .ino sketches (Vendo ESP32/ESP8266 and standalone-rental ESP32/ESP8266); COE Pisowifi destination has zero .ino and no esp32/esp8266/firmware/hardware path. Intake scope is rootfs-only; firmware must be explicitly excluded if intentional.
+- License/NOTICE inventory: source 9, destination 4. Five source paths absent. If outside rootfs scope, document explicit exclusions; do not claim project-wide legal clearance.
+- All five PR #26 workflows CANCELLED. No staging, copy, cherry-pick, overwrite or migration.
+
+### HARDWARE stack interaction
+
+#254, #283 and #389 are divergent and share the ESP32 Vendo sketch; #283 and #389 also share the ESP8266 sketch. Exact blob IDs and pairwise ancestry are in ROLE_ASSIGNMENTS.md and ARCHITECTURE_CONTRACTS.md. No candidate source is staged into COE.
+
+**Disposition:** COE #26 remains FROZEN / NO STAGING until the integration owner reconciles source pin, aggregate summary, test map/hashes/exclusions, licensing scope and explicit firmware scope, then reruns required workflows at the exact proposed destination SHA.
+
+---
+
 ## PHX-MASTER UTC21 — COE #26 exact-tree, test, legal and candidate revalidation (2026-11-30T21:39:43Z)
 
 COE main remains at a6513ab4412b4c014eee2863e45cbe32d06cb243. PR #26 remains OPEN / DRAFT / NO-GO / FROZEN at b382d233ff06c8791b1028bed3c617cc7b670d12, branch integration/ecosystem-nonproprietary-candidate-20261111, base main@a6513ab4, 205 changed files. Exact metadata blobs: SOURCE_INTAKE.json 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f; MIGRATION_MAP.md b54fc15d83bc2269de03db8aadd0e76259fd13d9.

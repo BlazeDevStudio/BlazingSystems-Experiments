@@ -1,3 +1,20 @@
+## PHX-MASTER UTC22 — three-way HARDWARE stack reconciliation and COE exact-tree revalidation (2026-11-30T22:54:38Z)
+
+**Pre-update Master HEAD:** 41a511e80f7e271f44e54e581d9bb63aad89c81d. PR #288 remains OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Coordination-only update; no firmware stack selected.
+
+- Live refs: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; active v0.6 development 2fbd2475e9f54878c316fa7cea2f228386b0e859; legacy v0.5.3 development aad3aade72c1156eecba1fed30907c6d0283b2c5; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12.
+- #172 latest Hardware pointer is comment 7293727299; it still says #389 Full IN PROGRESS. Cleanup #266 remains OPEN, 0/7. No Master UTC22 checkpoint existed at start.
+- #254 exact head 4bc1011: ControllerAuth, SHA256 compatibility and Native focused runs PASS; Full #46527107807 PASS, including 14/14 target/platform builds, simulations and update bundle. Production import/signing/release skipped. Lab-only; SHA256 compatibility is not HMAC or response authentication.
+- #283 exact head 4dd0b01: Quarantine #45057637178 PASS; Full #45057637196 FAIL because ESP32 cannot find mbedtls/sha256.h. It changes QA-owned tests/controllers.sh to invoke a Hardware test script; no review returned.
+- #389 exact head 79bca6: Poll #46530693076 PASS; Native #46530693183 PASS; Full #46530693113 terminal FAIL at controller validation job 142243606435, where tests/controllers.sh exits 1. All 14/14 target/platform jobs PASS; downstream update/simulation/signing/release jobs skipped. PR #389 body, issue #177 and #172 Hardware pointer still say IN PROGRESS; HARDWARE must refresh them.
+- #254, #283 and #389 are pairwise diverged and overlap the ESP32 sketch; #283 and #389 also overlap ESP8266. No canonical stack selected. No rebase, cherry-pick, retarget, source copy or merge.
+- COE #26 exact intake/tree audit: 61/61 runtime blob/mode rows match; actual 46 identical / 15 derived versus intake summary 47/14; test, legal and firmware-scope discrepancies remain; all five workflows CANCELLED. FROZEN / NO STAGING.
+- Read-only source-tree audit verified all 61 runtime source/destination blob and mode identities. No local Git checkout exists, so the official Master test suite was NOT RUN. No Google Drive connector or private v11 registry was available; no older registry was substituted and no private data was disclosed.
+
+No subsystem source, QA test, firmware, COE destination, private registry, payment system or hardware was modified. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC21 live checkpoint — 2026-11-30T21:39:43Z
 
 Master starts at 0ffd52e660ae4f94285266ff14206811c2dafdeb (parent 51aee1855642b36fe880a1842769cb9d5ae763c6) on phoenix/master-coordination; PR #288 remains OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Branch API confirms the same Master head. Experiments main/development are 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5 / aad3aade72c1156eecba1fed30907c6d0283b2c5; COE main/#26 are a6513ab4412b4c014eee2863e45cbe32d06cb243 / b382d233ff06c8791b1028bed3c617cc7b670d12. Main is one non-overlapping commit ahead of the PR base (only root promp CallerID, 943 additions); no rebase/retarget.
