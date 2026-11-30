@@ -61,7 +61,7 @@ def _process_group_has_members(process):
     except ProcessLookupError:
         return False
     except PermissionError:
-        # We cannot prove the group is empty, so fail closed.
+        # An uninspectable group is not proven empty; never accept success here.
         return True
     return True
 

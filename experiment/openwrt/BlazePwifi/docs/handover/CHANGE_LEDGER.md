@@ -3692,3 +3692,11 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - PR Poll #46327629637: exact-source `141549975314`, Mbed 3.3.13 `141549975067`, Mbed 4.0.0 `141549975319` all PASS. Exact-source marker: `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
 - Full push #46327624266 and Full PR #46327629642 failed the mandatory handover freshness gate because the code commit was newer than `PROJECT_HANDOVER.md`; downstream validation was skipped. The live handover and this ledger entry are synchronized in the following documentation commit; exact-head Full must be rerun.
 - No production sketch, controller contract, coin/relay actuation, financial state, signer, witness, migration or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+## 2026-11-30 — PHX-HARDWARE process-group PermissionError clarification and co-committed handover
+
+- Added an explicit source comment explaining why `_process_group_has_members()` treats PermissionError as non-empty, alongside the already CI-verified POSIX failure injection at source/test SHA `5064dc9623597fcd9ff9d45c3b0f21a032e99a02`.
+- This co-commit changes no runtime logic; it refreshes `PROJECT_HANDOVER.md`, `CURRENT_STATE.md` and this append-only ledger in the same commit as the source comment so the Full workflow's mandatory freshness gate can evaluate a synchronized tree. Exact co-commit SHA will be recorded in the follow-up docs pin.
+- Previous exact Poll evidence: push #46327624254 and PR #46327629637, all three jobs PASS on source/test SHA 5064dc9.
+- Full #46327624266 / #46327629642 at 5064dc9 failed mandatory handover freshness because the previous Project_Handover commit was older; downstream validation skipped. This co-commit is intended to remove that stale-handover condition; no Full result is claimed until Actions completes.
+- No production sketch, controller contract, coin/relay actuation, finance, signer, witness, migration or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.

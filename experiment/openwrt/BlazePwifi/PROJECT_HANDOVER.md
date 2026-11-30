@@ -1,11 +1,11 @@
 <!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:START -->
-> **PHX-HARDWARE UTC00 — process-group permission-denied path is now covered by exact-head failure injection.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+> **PHX-HARDWARE UTC00 — fail-closed process-group probe behavior is regression-tested and documented.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >
-> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `5064dc9623597fcd9ff9d45c3b0f21a032e99a02` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test change:** process-group PermissionError regression plus explicit fail-closed code comment (exact commit SHA will be pinned in the immediate follow-up docs checkpoint).
 >
-> **Scoped Poll:** push [#46327624254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327624254) and PR [#46327629637](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327629637) both PASS 3/3: exact-source plus ESP32 PSA 3.3.13 and 4.0.0. Exact-source log includes `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
+> **Focused Poll at test SHA `5064dc9623597fcd9ff9d45c3b0f21a032e99a02`:** push [#46327624254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327624254) and PR [#46327629637](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327629637) both PASS 3/3 (exact-source, Mbed TLS 3.3.13, Mbed TLS 4.0.0). Exact-source logs include `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
 >
-> **Full:** first push [#46327624266](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327624266) and PR [#46327629642](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46327629642) hit the mandatory handover freshness gate because this source commit postdated the prior handover. This commit refreshes the live handover and append-only ledger; rerun exact-head Full before claiming integration status.
+> The earlier Full run at `5064dc9` failed only because the handover was older than the source commit. This co-commit refreshes the handover and append-only ledger with the source comment; exact-head Full now rechecks freshness and downstream integration.
 >
 > Host-lab only; no production sketch/runtime, GPIO, coin/relay admission, financial state, signer, witness or migration changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
 <!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:END -->
