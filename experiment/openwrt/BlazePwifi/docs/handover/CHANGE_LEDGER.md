@@ -4031,3 +4031,17 @@ Test-first REDs: run #46471347207 exact-source job `142033704515` (missing helpe
 A preceding Full run #46472834755 failed the mandatory handover freshness gate because source changes were newer than the previous `27a956935d35fd54113cf329a1d8beb18e45c30e` checkpoint; the handover gate is updated in this co-commit and a new exact-head Full is required. Controller parity still requires CORE's authenticated `config_revision` producer contract and QA reconciliation; do not add a placeholder or weaken default-deny.
 
 **Classification:** host model SIMULATED; source/host tests CI VERIFIED at the exact runs above; physical GPIO/coin capture, electrical pulse/recovery, 150 power cuts, 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance NOT ACCEPTED. Coin/relay DENIED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC17 first-pulse idle-poll gap characterization
+
+- PR #389 remains OPEN / DRAFT / UNMERGED, stacked on #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- Source/test commit: `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`; branch `phoenix/hw-poll-window-deferral-20261201-utc16`.
+- Added a source-linked gap check to `poll_window_deferral_lab.py`: both sketches place synchronous `post("poll")` before the first `digitalRead(runCoinPin)` and have no coin GPIO ISR/interrupt capture path.
+- Synthetic idle schedule: poll due at 1502 ms, nominal 3500 ms blocking call, 40 ms pulse at 2000 ms => 0 samples / 1 poll. Nonblocking reference => 20/20 samples. Active-window deferral model remains 20/20 samples. MODEL ONLY; not physical pulse evidence.
+- Test-first RED: #46476212160 / exact-source job 142050961547 failed due over-escaped test regex; corrected with literal masked-source markers in 85f25ceb.
+- Push Poll #46476359782: exact-source 142051478248, ESP32 PSA 4.0.0 142051478762, PSA 3.3.13 142051478772 PASS 3/3.
+- PR Poll #46476370216: exact-source 142051514898, ESP32 PSA 4.0.0 142051514115, PSA 3.3.13 142051514474 PASS 3/3. Native #46476370160 job 142051673148 PASS.
+- Source-head Full #46476370152 validation job 142051888346 failed mandatory handover freshness because the docs had not yet been synchronized to source/test 85f25ceb; no controller-parity result claimed from that run.
+- No firmware runtime, controller API, coin/relay state, financial code, signer, witness or COE destination changed. Current candidate remains deny-only.
+- CORE/QA/MASTER must review nonblocking poll vs interrupt-capture design before positive coin admission. Physical pulse/electrical acceptance, 150 power cuts, 30-device/24-hour soak remain NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.

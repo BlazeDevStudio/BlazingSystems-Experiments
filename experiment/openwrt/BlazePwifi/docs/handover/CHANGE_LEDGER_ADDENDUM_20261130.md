@@ -93,3 +93,17 @@ PR #389 (child of #388@490c71e) changes both ESP8266 and ESP32 loops so the sync
 ## UTC16 terminal Full result — poll-window deferral PR #389
 
 Full #46467239008 on docs head cda5f8199e55020af5228afca2d13706800a8fc8 completed FAILURE after CI-0701 and mandatory handover freshness passed. QA validation job 142019486260 failed at tests/controllers.sh because candidate ESP8266/ESP32 sketches have zero config_revision occurrences while main has one each. All 14/14 target/platform builds passed (including Android); update bundle, V04 simulations, signing, release, candidate and publication jobs were skipped. Focused Poll #46467239034 passed 3/3 and Native #46467239066 passed. No dummy field or QA assertion change. Physical acceptance remains NOT TESTED; production NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC17 first-pulse idle-poll gap characterization
+
+- PR #389 remains OPEN / DRAFT / UNMERGED, stacked on #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- Source/test commit: `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`; branch `phoenix/hw-poll-window-deferral-20261201-utc16`.
+- Added a source-linked gap check to `poll_window_deferral_lab.py`: both sketches place synchronous `post("poll")` before the first `digitalRead(runCoinPin)` and have no coin GPIO ISR/interrupt capture path.
+- Synthetic idle schedule: poll due at 1502 ms, nominal 3500 ms blocking call, 40 ms pulse at 2000 ms => 0 samples / 1 poll. Nonblocking reference => 20/20 samples. Active-window deferral model remains 20/20 samples. MODEL ONLY; not physical pulse evidence.
+- Test-first RED: #46476212160 / exact-source job 142050961547 failed due over-escaped test regex; corrected with literal masked-source markers in 85f25ceb.
+- Push Poll #46476359782: exact-source 142051478248, ESP32 PSA 4.0.0 142051478762, PSA 3.3.13 142051478772 PASS 3/3.
+- PR Poll #46476370216: exact-source 142051514898, ESP32 PSA 4.0.0 142051514115, PSA 3.3.13 142051514474 PASS 3/3. Native #46476370160 job 142051673148 PASS.
+- Source-head Full #46476370152 validation job 142051888346 failed mandatory handover freshness because the docs had not yet been synchronized to source/test 85f25ceb; no controller-parity result claimed from that run.
+- No firmware runtime, controller API, coin/relay state, financial code, signer, witness or COE destination changed. Current candidate remains deny-only.
+- CORE/QA/MASTER must review nonblocking poll vs interrupt-capture design before positive coin admission. Physical pulse/electrical acceptance, 150 power cuts, 30-device/24-hour soak remain NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
