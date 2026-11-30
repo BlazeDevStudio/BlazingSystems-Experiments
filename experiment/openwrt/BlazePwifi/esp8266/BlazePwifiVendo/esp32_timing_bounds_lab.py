@@ -183,13 +183,13 @@ def validate_form_contract(source: str) -> str:
         ("pulse-group", '"pg"'),
     )
     form_field_positions = {}
-    executable_arg_calls = list(re.finditer(r"\\bweb\\.arg\\s*\\([^)]*\\)", save_code))
+    executable_arg_calls = list(re.finditer(r"\bweb\.arg\s*\([^)]*\)", save_code))
     for label, expected_key in expected_fields:
         matches = []
         for match in executable_arg_calls:
             original_call = save_handler[match.start():match.end()]
             if re.search(
-                r"\\bweb\\.arg\\s*\\(\\s*" + re.escape(expected_key) + r"\\s*\\)",
+                r"\bweb\.arg\s*\(\s*" + re.escape(expected_key) + r"\s*\)",
                 original_call,
             ):
                 matches.append(match)
@@ -198,7 +198,7 @@ def validate_form_contract(source: str) -> str:
                 f"ESP32_TIMING_FORM_FAIL: {label} field must be read exactly once in executable code"
             )
         field_call = matches[0]
-        if re.match(r"\\s*\\.toInt\\s*\\(", save_code[field_call.end():]):
+        if re.match(r"\s*\.toInt\s*\(", save_code[field_call.end():]):
             raise AssertionError(
                 f"ESP32_TIMING_FORM_FAIL: {label} field must not use permissive String.toInt conversion"
             )
