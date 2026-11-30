@@ -15,6 +15,8 @@
 ## NEXT EXACT ACTION
 
 Inspect the docs-head Poll and Full after this handover sync; request Master reconciliation of #385/#299 and the #384 base pin; preserve deny-only coin/relay behavior.
+
+> **Source/docs sync:** this head co-commits a comment clarifying offset-preserving literal masking with the current handover; the functional validator remains at d11fb40. The co-commit triggers an exact-head Full run without changing firmware behavior.
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->

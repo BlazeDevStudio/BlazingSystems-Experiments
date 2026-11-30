@@ -18,6 +18,8 @@
 > **Ledger limitation:** the GitHub file read for the canonical `CHANGE_LEDGER.md` returned an empty body for its oversized blob. It was not overwritten or reconstructed. This dated handover records the current event; canonical ledger append remains blocked until full original bytes can be read safely.
 >
 > **Next exact action:** inspect the post-documentation exact-head Poll and Full; ask MASTER to register #385 or select #299 as canonical; keep coin/relay fail-closed.
+
+> **Source/docs sync:** this head co-commits a comment clarifying offset-preserving literal masking with the current handover; the functional validator remains at d11fb40. The co-commit triggers an exact-head Full run without changing firmware behavior.
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->

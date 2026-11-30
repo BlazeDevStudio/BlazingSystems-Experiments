@@ -24,6 +24,8 @@ def validate_source(source: str) -> str:
         raise AssertionError(f"ESP32_TIMING_BOUNDS_FAIL: {exc}") from exc
 
     code = mask_non_code(load_config)
+    # mask_non_code() blanks literals but preserves offsets. Use the matched
+    # span to verify the Preferences key against the original extracted source.
     expected_call_sites = (
         (
             "persisted debounce",

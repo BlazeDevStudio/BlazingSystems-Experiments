@@ -62,3 +62,8 @@ This follow-up changes only the Hardware-owned host-lab validator. No production
 **Classification:** timing policy validator and Poll jobs CI VERIFIED; physical timing/Preferences corruption acceptance NOT TESTED; HARDWARE ACCEPTED: NO; PRODUCTION READY: NO-GO.
 
 **Next exact action:** inspect the docs-head Poll and Full; request Master registration/canonical-stack decision for #385 versus #299 and reconciliation of the #384 base pin; keep coin/relay fail-closed.
+
+
+## Source/docs synchronization
+
+The docs-head commit co-commits a comment-only clarification in `esp32_timing_bounds_lab.py`: `mask_non_code()` blanks literals while preserving offsets, so the validator checks the matched raw source slice for the Preferences key. The functional validator and six new mutation tests remain those tested at `d11fb40e4ff61ef1f267b18b618f2614e4e046fa`. This co-commit is intended to trigger a Full run on a source-and-handover-synchronized exact SHA; no production firmware behavior changes.
