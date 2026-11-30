@@ -4147,3 +4147,15 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - **Scope:** documentation-only reconciliation. No firmware/runtime/API/finance/NVS/signer/witness/migration/COE destination change. Coin/relay DENIED. First-pulse model SIMULATED only; physical GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
 - **Classification:** Poll/Native and 14/14 target builds CI VERIFIED; Full integration FAIL; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
 - **Next exact action:** CORE publishes authenticated config_revision contract/golden vectors; QA reconciles parity; MASTER decides nonblocking poll vs approved interrupt capture; Hardware implements only after review and re-runs exact-SHA Full.
+
+
+## 2026-11-30 UTC21 — PR #389 exact-head terminal Full reconciliation at 99c4a6b
+
+- Observed 2026-11-30T21:41:21Z; PHX-HARDWARE; PR #389 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-poll-window-deferral-20261201-utc16`; exact tested docs HEAD `99c4a6b9500538cb3122deb0c57bac75a904ad56`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+- Push Poll #46509856922 PASS 3/3; PR Poll #46509871313 PASS 3/3 after targeted retry of transient ESP32 PSA 3.3.13 HTTP 618; Native #46509871247 job 142169971951 PASS.
+- Full #46509871309 terminal FAIL at exact head 99c4a6b: CI-0701 job 142169973799 PASS; validation job 142170157509 FAIL at step 14 Controller protocol parity; Android job 142170157496 PASS; 14/14 firmware/platform targets PASS; update/simulation/signing/release/candidate/publication skipped.
+- Candidate `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `b21e903e701f31f73b65caa132117273694cd992` / `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` each have zero occurrences; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each have one. CORE owns authenticated semantics/golden vectors; QA owns parity. No placeholder or assertion weakening.
+- Idle first-pulse gap remains SIMULATED only; 0/1 sample/poll model versus 20/0 nonblocking reference. Coin/relay DENIED; physical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- This record is documentation-only; no firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination source changed. No merge, force-push, flash, reset, payment, release or deployment.
+- Narrow handover: `docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc21.md`.
+

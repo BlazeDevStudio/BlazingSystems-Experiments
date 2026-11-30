@@ -1,3 +1,13 @@
+<!-- PHX-HW-20261130T21Z-EXACT-HEAD-FULL:START -->
+> **PHX-HARDWARE UTC21 — terminal Full reconciliation.** PR #389 remains OPEN / DRAFT / UNMERGED. Last terminally tested docs HEAD `99c4a6b9500538cb3122deb0c57bac75a904ad56`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+>
+> Exact CI: Push Poll [#46509856922](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46509856922) PASS 3/3; PR Poll [#46509871313](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46509871313) PASS 3/3 after a targeted HTTP 618 retry; Native [#46509871247](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46509871247) PASS; Full [#46509871309](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46509871309) terminal FAIL at validation step 14 (Controller protocol parity), with Android and 14/14 firmware/platform targets PASS.
+>
+> Candidate sketches lack the `config_revision` string required by the QA-owned parity fixture. CORE owns authenticated producer semantics/golden vectors; QA owns assertions; MASTER owns idle first-pulse architecture. No dummy field or weakened assertion. Coin/relay DENIED. First-pulse model SIMULATED only; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+>
+> [UTC21 exact-head handover](docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc21.md). Next: CORE contract, QA parity, MASTER architecture decision, then Hardware implementation.
+<!-- PHX-HW-20261130T21Z-EXACT-HEAD-FULL:END -->
+
 <!-- PHX-HARDWARE UTC19 DOCS-HEAD FULL TERMINAL:START -->
 > **PHX-HARDWARE UTC19 — terminal Full result at docs head 8d6125e (2026-11-30T19:47Z).** PR #389 remains OPEN / DRAFT / UNMERGED on `phoenix/hw-poll-window-deferral-20261201-utc16`. Exact tested head `8d6125e1859b00968ce59cd1c4c1b7f1724162e4`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
 >
