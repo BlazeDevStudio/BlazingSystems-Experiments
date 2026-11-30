@@ -10,13 +10,13 @@ from firmware_source_extract import extract_function, mask_non_code
 
 SAVE_WRITE = re.compile(
     r"\bif\s*\(\s*prefs\.(?P<method>putString|putInt|putBool|putUInt)"
-    r"\s*\(\s*(?P<key_expr>[^,]*),\s*candidate\.(?P<field>[A-Za-z_]\w*)\s*\)"
+    r"\s*\((?P<key_expr>[^,]*),\s*candidate\.(?P<field>[A-Za-z_]\w*)\s*\)"
     r"\s*==\s*0\s*\)\s*return\s+false\s*;"
 )
 ALL_PUTS = re.compile(r"\bprefs\.put(?:String|Int|Bool|UInt)\s*\(")
 LOAD_READ = re.compile(
     r"\bprefs\.(?P<method>getString|getInt|getBool|getUInt)\s*"
-    r"\(\s*(?P<key_expr>[^,]*),"
+    r"\((?P<key_expr>[^,]*),"
 )
 GET_FOR_PUT = {
     "putString": "getString",
