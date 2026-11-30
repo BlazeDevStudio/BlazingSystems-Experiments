@@ -1,3 +1,17 @@
+## PHX-MASTER UTC23 — exact-head refresh, HARDWARE #389 live CI and COE intake audit (2026-11-30T23:38:25Z)
+
+- Starting Master HEAD: `4abccc17a1d525448e7d5ed9fccd7c22b5703c61`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. This checkpoint updates existing coordination documents only.
+- Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; active v0.6 branch `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- HARDWARE #389 advanced to docs HEAD `136516ee349b43a471c1c1471ac3b4b8aba4936d`, source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`, runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`, parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`. Exact-head Poll #46538854708: exact-source PASS; ESP32 PSA 3.3.13 and 4.0.0 install steps FAIL, compile steps skipped. Native #46538854721 synthetic job steps PASS but run remained in progress at readback. Full #46538854760: CI-0701 PASS; validation fails at Controller protocol parity step 14; 14 target/platform jobs were still in progress at readback; update bundle skipped. The tested parent #46530693113 is terminal FAIL at the same parity step after 14/14 targets PASS.
+- COE #26 remains FROZEN / NO STAGING. Exact trees: pinned source 2,391 entries; destination 286, neither truncated. Intake/map blobs `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` / `b54fc15d83bc2269de03db8aadd0e76259fd13d9`. All 61 runtime blob+mode rows match actual trees, but detailed status is 46 identical / 15 derived vs aggregate 47 / 14. Source/destination project test counts 149 / 19; intake 4 original + 15 derived; map 4 original + 14 derived; `voucher_txn_journal.sh` is missing from the map and exclusions remain empty. Five legal paths are absent. All five #26 workflows are CANCELLED.
+- Cleanup #266 remains OPEN / 0-of-7. Experiments main, legacy development and COE main branch metadata report `protected=false`; Master protection remains UNKNOWN. Private Drive registry v11/newer corrections are NOT RECOVERED; no Drive connector is exposed.
+- GitHub tree audit executed in this run: 61/61 runtime manifest rows matched actual source/destination blobs and modes. Master local Python test suite and Master exact-head CI: NOT RUN.
+- **PRODUCTION NO-GO.** No subsystem source, COE destination, ownership route, merge, release, signer, hardware or payment operation changed.
+
+See [PR #288](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/288), [HARDWARE #389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389), [P0 #177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177), [COE #26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26), and [control plane #172](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172).
+
+---
+
 ## PHX-MASTER UTC23 checkpoint — exact-head controller parity and COE intake revalidation (2026-11-30T23:01:41Z)
 
 - Master branch before update: `phoenix/master-coordination@a0b7862def331869529809a0065dbf85dc1d59fa`; PR #288 remains OPEN / DRAFT / UNMERGED against `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`.

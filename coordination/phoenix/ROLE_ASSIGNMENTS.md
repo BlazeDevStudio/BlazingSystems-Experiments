@@ -1,3 +1,32 @@
+## PHX-MASTER UTC23 — live exact-head role and CI reconciliation (2026-11-30T23:38:25Z)
+
+**Starting Master HEAD:** `4abccc17a1d525448e7d5ed9fccd7c22b5703c61`. PR #288 remains OPEN / DRAFT / UNMERGED. Subsystem branches remain owner-controlled.
+
+| Role | PR / exact head | Exact-head CI observed | Disposition |
+|---|---|---|---|
+| CORE | #252 / `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS | CORE owns authenticated `config_revision` producer semantics and golden vectors; no CORE source touched. |
+| RENTAL | #289 / `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 PASS; native-auth #43653329235 PASS | Owner-controlled. |
+| RENTAL | #328 / `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS | Focused passes do not replace Full Build failure. |
+| PISONET | #255 / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS | Owner-controlled. |
+| HARDWARE | #254 / `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Controller header #46527107698 PASS; SHA256 #46527107779 PASS; Native #46527107695 PASS; Full #46527107807 PASS | Lab-only; no independent PR review or physical acceptance. |
+| HARDWARE | #283 / `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Quarantine #45057637178 PASS; Full #45057637196 FAIL (ESP32 `mbedtls/sha256.h` missing) | Separate deny-only candidate; QA-owned test invocation change lacks QA review. |
+| HARDWARE | #386 / `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll #46402104131 PASS; Native #46402104117 PASS; Full #46402103951 FAIL | Earlier v0.6 ancestor. |
+| HARDWARE | #388 / `490c71e67c75a9c33b430759459d87689c7c244e` | Poll #46454260498 PASS; Full #46454260483 FAIL | Parent of #389. |
+| HARDWARE | #389 / `136516ee349b43a471c1c1471ac3b4b8aba4936d` | Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708): exact-source PASS; both ESP32 PSA install steps FAIL and compile skipped. Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721): synthetic job steps PASS, run still in progress at readback. Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760): CI-0701 PASS; validation FAIL at controller parity step 14; target jobs still in progress at readback; update bundle skipped. | Current docs-only successor. Tested parent #79bca6b Full #46530693113 terminal FAIL at parity after 14/14 targets PASS. CORE producer / HARDWARE consumer / QA assertion ownership unchanged. |
+| QA | #290 / `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS | QA-owned. |
+| QA | #292 / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow returned | No pass claimed. |
+| RELEASE | #291 / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow returned | No pass claimed. |
+| MASTER candidate | #387 / `e4bee033e4018392f16547a0d0cdc70b027030be` | No exact-head CI returned | Unaccepted Codex-labelled candidate; no implementation adopted. |
+| COE integration | #26 / `b382d233ff06c8791b1028bed3c617cc7b670d12` | Five destination workflows CANCELLED | FROZEN / NO STAGING. |
+
+### Current controller parity contract
+
+At source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`, both candidate sketches still lack `config_revision`; QA `tests/controllers.sh:21` requires it. The exact current Full run fails that validation step. Do not add a placeholder or weaken the independent assertion. CORE defines authenticated producer semantics/golden vectors; HARDWARE owns firmware consumers and scheduling; QA owns independent assertions; MASTER coordinates only.
+
+No role PR was merged, rebased, retargeted or source-edited by MASTER.
+
+---
+
 ## PHX-MASTER UTC23 — exact-head role/CI and controller-parity handoff (2026-11-30T23:01:41Z)
 
 **Starting Master HEAD:** `a0b7862def331869529809a0065dbf85dc1d59fa`. PR #288 is OPEN / DRAFT / UNMERGED on `phoenix/master-coordination`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Subsystem PRs and branches remain owner-controlled.

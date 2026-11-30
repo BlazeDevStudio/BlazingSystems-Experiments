@@ -1,3 +1,32 @@
+## 7.44 — HARDWARE #389 current docs-head CI state and controller parity ownership (2026-11-30T23:38:25Z)
+
+### Exact candidate and parent
+
+- HARDWARE PR #389 is OPEN / DRAFT / UNMERGED at docs HEAD `136516ee349b43a471c1c1471ac3b4b8aba4936d`.
+- Source/test SHA: `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard SHA: `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent PR #388: `490c71e67c75a9c33b430759459d87689c7c244e`.
+- Tested parent docs HEAD `79bca6b05e479a13aa8a24262b20fea8bcec3bae` has terminal Full [#46530693113](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693113) FAILURE at Controller protocol parity, validation job `142243606435`, step 14; Android and 14/14 target/platform builds PASS. This is parent-head evidence, not a pass for current docs head.
+
+### Current docs-head workflow state at readback
+
+- Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708): exact-source job `142271938737` PASS; ESP32 PSA 4.0.0 job `142271939104` failed during core installation; ESP32 PSA 3.3.13 job `142271939199` failed during core installation. Both compile steps were skipped. This is not a successful compile matrix.
+- Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721): synthetic-native job `142271939758` completed its test steps successfully; post-checkout cleanup was still in progress at readback, so the workflow run itself was not yet terminal.
+- Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760): CI-0701 job `142271940046` PASS; validation job `142272032034` FAIL at Controller protocol parity step 14; the 14 target/platform jobs were still in progress at readback; update bundle and browser simulation were skipped. Do not classify this current docs-head Full run as terminal.
+
+### Contract and ownership
+
+At source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`, candidate ESP32 and ESP8266 sketches still lack `config_revision`; QA `tests/controllers.sh:21` requires it. No placeholder field, lexical decoy or weakened assertion is acceptable.
+
+- CORE owns authenticated/versioned `config_revision` producer semantics and golden vectors.
+- HARDWARE owns firmware consumers and poll scheduling.
+- QA owns independent semantic assertions and test changes.
+- MASTER owns cross-role coordination and stack selection only.
+
+The active-window poll deferral does not prove the idle first-pulse path. The first-pulse model remains SIMULATED; GPIO/electrical/paid-credit acceptance is NOT TESTED. The parent #388 13-key Preferences write sequence and 12 mixed old/new host-model reboot states are not ESP-IDF NVS emulation or crash-atomic proof. Coin and relay admission remain DENIED; P0 #177 remains OPEN.
+
+Protected signer/anti-rollback witness, reversible financial migration, durable accounting/replay, independent QA, native acceptance, 150 real power cuts and 30-device/24-hour soak remain NOT ACCEPTED / NOT TESTED.
+
+---
+
 ## 7.43 #389 controller-parity failure, trust boundary and stack-selection gate (2026-11-30T23:01:41Z)
 
 ### Exact failing contract

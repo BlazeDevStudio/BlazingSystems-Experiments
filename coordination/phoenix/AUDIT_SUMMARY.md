@@ -1,3 +1,31 @@
+## PHX-MASTER UTC23 — live refs, CI, governance and execution limits (2026-11-30T23:38:25Z)
+
+### Exact branch and integration refs
+
+- Experiments default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`.
+- Active v0.6 development `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- Legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; literal `development` is not the named branch.
+- COE default `main@a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE integration #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN / DRAFT / FROZEN.
+- Master PR #288 before this update: `4abccc17a1d525448e7d5ed9fccd7c22b5703c61`, OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; 322 changed paths remain coordination-only.
+
+### Current blockers
+
+1. HARDWARE #389 docs head `136516ee`: current Full #46538854760 has validation failure at Controller protocol parity; target jobs still running at readback. Current Poll #46538854708 has exact-source PASS but both ESP32 PSA core-install jobs failed and compile skipped. Native synthetic steps passed but run cleanup was still in progress. Parent Full #46530693113 terminally failed at parity after 14/14 targets PASS.
+2. CORE authenticated `config_revision` producer semantics/golden vectors and QA independent parity assertions remain unresolved. No placeholder or weakened assertion.
+3. COE #26 remains FROZEN: divergent source refs, 47/14 aggregate vs 46/15 detailed runtime rows, missing voucher test-map row, two stale hashes, empty exclusion list despite 145 unrepresented source tests, five missing legal paths, and separate Hardware provenance. All five workflows CANCELLED.
+4. Cleanup #266 remains OPEN / 0-of-7; MASTER cleanup inventory is intentionally incomplete.
+5. Private Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections remain NOT RECOVERED. Library search/listing did not surface the requested v11 file; no Google Drive connector was exposed. Older v3-v7 snapshots and the Nov 9 checkpoint are not substitutes.
+6. Experiments main, legacy development and COE main branch metadata report `protected=false`. Detailed branch-protection API read returned HTTP 403; Master protection is UNKNOWN. No required-check enforcement is claimed.
+7. Master local Python suite and exact-head Master Actions are NOT RUN / NOT RETURNED. The source-tree inventory script in this run verified 61/61 runtime manifest blob+mode rows against the exact source/destination trees; that is an audit, not a subsystem test or Master test-suite pass.
+
+### Test truth and release state
+
+GitHub Actions results are recorded only at the exact SHAs listed in ROLE_ASSIGNMENTS.md. CI run-level state, individual job results and skipped downstream jobs are kept distinct. No physical test, hardware acceptance or production payment evidence is inferred from CI or host models.
+
+**PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory. No merge, release, signing, secret provisioning, flash, physical test, real payment operation, financial migration or customer cutover occurred.
+
+---
+
 ## PHX-MASTER UTC23 — live repository refs, exact CI and execution limits (2026-11-30T23:01:41Z)
 
 ### Current refs

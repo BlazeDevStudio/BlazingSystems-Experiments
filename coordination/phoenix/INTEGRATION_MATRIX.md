@@ -1,3 +1,46 @@
+## PHX-MASTER UTC23 — COE #26 exact-tree, test and legal inventory revalidation (2026-11-30T23:38:25Z)
+
+### Exact references and complete trees
+
+- Experiments source pin in intake: `6d4c9b487af4d768c4d7627654d119417fcc6e00`, project root `experiment/openwrt/BlazePwifi/`.
+- Ownership manifest `source_ref`: `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. These refs remain DIVERGED (intake pin 1,854 commits ahead / 22 behind; merge base `8af769249d894851f21efc9fae5eb48e75e9fe5e`). Neither is silently substituted.
+- COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR #26: `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN / DRAFT / FROZEN, base main@a6513ab4, 205 changed files.
+- Intake blob: `Pisowifi/SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`; map blob: `Pisowifi/MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`.
+- Recursive trees are complete/non-truncated: source 2,391 entries; destination 286.
+
+### Runtime provenance
+
+The intake contains 61 runtime rows. A fresh tree-backed comparison of source/destination blob IDs and Git modes confirms **61/61 rows match**. The detailed status count is **46 byte-identical / 15 derived**, while the intake aggregate still says **47 / 14**. The aggregate must be corrected by the integration owner; exact row evidence was not changed.
+
+### Test inventory and map identity
+
+- Exact project test subtree counts: source 149 files; destination 19.
+- Intake declares 4 original test records + 15 derived records; exclusion list is empty.
+- Migration map contains 4 original rows + 14 derived rows. `tests/voucher_txn_journal.sh` is present in the intake-derived inventory (blob `4277a56af800b930135745bb942d62b6d580cb99`) but absent from the map.
+- Two map hashes disagree with the intake-derived source identities:
+  - `run_focus.sh`: intake `2b7b861ec63cf811d18d0e63b11a65efd1bec0e9`; map `fa1f4f2c6393504499d50659d8bf980caf7ff85b`.
+  - `member_txn_journal.sh`: intake `d04df3c6f3ada60b9fda8c8c04230dd31e37019a`; map `01dc9c65ae9d74eaafb403d47aebcd20edd14390`.
+- The intake has no exclusions despite 145 source test files not represented by the 4 + 15 destination records. Complete source test-tree import is NOT established. CI status for derived tests is not a substitute for exact identity/import completeness.
+
+### Legal and firmware provenance
+
+- Source has 9 LICENSE/NOTICE/license.html paths; destination has 4. Five expected mapped paths are absent:
+  - `android/BlazeRentalLauncher/LICENSE`
+  - `android/BlazeRentalLauncher/assets/license.html`
+  - `tests/vendor/jsqr-1.4.0/LICENSE`
+  - `ui/vendor/qrcode/LICENSE`
+  - `ui/vendor/tabler/LICENSE`
+- This is an inventory finding, not legal clearance. The source root LICENSE maps to `Pisowifi/LICENSE`; vendor qrcode/tailadmin notices present in the destination do not replace the five missing path records.
+- Intake declares rootfs-only scope. Firmware provenance remains separate: the ownership manifest routes ESP32/ESP8266 to Hardware; no firmware source was admitted or copied by this Master audit. Board-level source/destination identity and owner review remain required before any Hardware migration proposal.
+
+### CI and disposition
+
+All five exact #26 destination workflows remain CANCELLED: Rental #43096752563, Hardware/Shared #43096752800, OpenWrt Overlay #43096752557, Case collision #43096752609, and Pisonet #43096752632. No exact destination CI pass is claimed.
+
+**Disposition: FROZEN / NO STAGING.** Integration owner must reconcile ancestry, 47/14 vs 46/15 summary, test-map row/hashes/exclusions, five legal paths, and separate Hardware provenance, then rerun all five workflows at the exact proposed destination SHA. No copy, move, cherry-pick, overwrite, legal admission or destination write occurred.
+
+---
+
 ## PHX-MASTER UTC23 — COE #26 exact intake/map re-read and staging hold (2026-11-30T23:01:41Z)
 
 ### Exact refs and candidate state
