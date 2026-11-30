@@ -4172,3 +4172,14 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - First-pulse gap remains SIMULATED only; coin/relay DENIED. Physical pulse/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
 - No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed. No merge, force-push, flash, reset, payment, release, or deployment.
 - Narrow handover: `docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc22.md`.
+
+
+## 2026-11-30 UTC22 — #389 terminal Full result at docs head 6206620
+
+- Poll #46529855493 PASS 3/3; Native #46529855396 job 142240595209 PASS.
+- Full #46529855594 terminal FAIL only at mandatory controller parity validation step 14; CI-0701 PASS; all 14/14 target/platform jobs PASS. Update bundle, V04 simulations/emulator, signing, release and publication skipped.
+- ESP8266 target job 142240778894 PASS on 6206620; the HTTP 618 package-fetch failure seen on parent 948f451 did not reproduce.
+- Candidate ESP8266/ESP32 lack config_revision while current main and QA fixture each contain/require it. CORE owns authenticated producer semantics; QA owns independent parity. No placeholder or weakened assertion.
+- First-pulse remains SIMULATED only; coin/relay DENIED; physical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- #254 exact-head Full #46527107807 PASS with stack selection pending; #283 remains guarded-but-dormant and unapproved for positive response admission; #239 remains Phase-A deny.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed; no merge, flash, payment, release or deployment.

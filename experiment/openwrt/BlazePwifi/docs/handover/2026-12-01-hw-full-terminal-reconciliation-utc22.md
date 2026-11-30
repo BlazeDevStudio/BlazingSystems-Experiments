@@ -76,3 +76,15 @@ The host model remains **SIMULATED**: a 40 ms pulse during a nominal 3.5-second 
 CORE publishes authenticated/versioned `config_revision` producer semantics and golden vectors; QA independently reconciles the parity assertion; MASTER decides the idle first-pulse architecture and selects the canonical #239/#254 stack. Hardware then implements only the reviewed contract/design and adds failure-injection coverage. Re-run exact-head Full after that work.
 
 No firmware runtime, shared API, NVS schema, finance, signer, witness, migration, COE destination, physical device, release, or production state was changed in this activation. No merge, force-push, flash, reset, real payment, production migration, signing, release tag, deployment or cutover occurred.
+
+
+## Terminal exact-head result — PR #389 docs HEAD 6206620 (UTC22)
+
+- Observed 2026-11-30T22:46Z; PHX-HARDWARE; PR #389 OPEN / DRAFT / UNMERGED; terminal docs HEAD `620662022bea887f825980aeea98e472921c6281`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+- Poll #46529855493 PASS 3/3 (exact-source `142240595699`, PSA 3.3.13 `142240595149`, PSA 4.0.0 `142240595671`); Native #46529855396 job `142240595209` PASS.
+- Full #46529855594 terminal FAIL: CI-0701 `142240596233` PASS; validation `142240778953` FAIL at Controller protocol parity step 14; 14/14 target/platform jobs PASS (ESP8266 `142240778894`, ESP32 `142240779007`, Android `142240779024`, remaining Orange Pi/Ruijie/x86 jobs `142240779005`, `142240779046`, `142240779059`, `142240779089`, `142240779110`, `142240779115`, `142240779125`, `142240779127`, `142240779130`, `142240779140`, `142240779251`). Update bundle, simulations/emulator, signing, release and publication skipped.
+- Parent docs head 948f451 Full #46522253401 also failed parity and had an ESP8266 HTTP 618 dependency-fetch error. ESP8266 succeeded on 6206620; transient setup failure did not reproduce.
+- Candidate sketches still have zero `config_revision`; current main has one per sketch; QA fixture requires it. CORE owns producer semantics; QA owns parity. No dummy field or assertion weakening.
+- #254 current head `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` Full #46527107807 PASS; Master stack selection pending. #283 current head `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` retains guarded-but-dormant quarantine and unapproved register/poll response handling. #239 remains Phase-A deny.
+- First-pulse model SIMULATED only; coin/relay DENIED. Physical acceptance, 150 power cuts, 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed. No merge, force-push, flash, reset, payment, release or deployment.
