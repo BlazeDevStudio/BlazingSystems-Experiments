@@ -79,3 +79,7 @@ The connected GitHub reader returns a 0-byte body for the canonical large `CHANG
 ## UTC15 canonical CHANGE_LEDGER reconciliation
 
 The canonical append-only `docs/handover/CHANGE_LEDGER.md` now contains `PHX-HW-20261130T15Z-NVS-READKEY-MODULE-001` with source/test SHA `4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa`, RED/GREEN Poll evidence, the HND freshness failure and process-order reconciliation. The new docs checkpoint co-commits PROJECT_HANDOVER, CURRENT_STATE, the ledger and this supplemental addendum. A new docs-head Full run is required; no Full pass is claimed.
+
+## UTC15 terminal docs-head Full result
+
+Full #46453407619 completed FAILURE after handover freshness passed; validation job 141969891604 failed at QA-owned `tests/controllers.sh` because candidate ESP8266/ESP32 sketches lack `config_revision`. All 14/14 target/platform jobs passed; all downstream update/simulation/signing/release jobs skipped. Docs-head Push Poll #46453393536 and PR Poll #46453407313 both passed 3/3. No production firmware or schema change.

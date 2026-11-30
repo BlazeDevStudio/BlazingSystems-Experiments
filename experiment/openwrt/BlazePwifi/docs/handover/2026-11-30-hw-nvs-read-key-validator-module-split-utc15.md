@@ -53,3 +53,7 @@ PHX-MASTER / PHX-QA review the 13-key evidence and specify record versioning, le
 ## Canonical ledger reconciliation
 
 The required append-only entry `PHX-HW-20261130T15Z-NVS-READKEY-MODULE-001` is now appended to `docs/handover/CHANGE_LEDGER.md` in the same checkpoint commit as PROJECT_HANDOVER and CURRENT_STATE. The prior docs-head Full run #46452271200 failed job 141967471743 because the canonical ledger was stale. Re-run Full on this new docs head; do not claim acceptance until HND passes.
+
+## Terminal docs-head Full result
+
+Full #46453407619 completed FAILURE: CI-0701 141969741716 PASS; mandatory handover freshness gate PASS; QA validation 141969891604 FAIL at `tests/controllers.sh` because candidate ESP8266/ESP32 sketches contain zero `config_revision`, while QA requires it on both. All 14/14 target/platform jobs passed; update bundle, V04 simulations, Android emulator, signing, prerelease, release, candidate and preview publication skipped. Docs-head Push Poll #46453393536 and PR Poll #46453407313 both PASS 3/3. No dummy field added; CORE owns producer semantics, QA owns parity semantics.

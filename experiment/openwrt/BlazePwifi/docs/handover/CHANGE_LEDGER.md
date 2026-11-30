@@ -3912,3 +3912,37 @@ The 13-key reboot model assumes each successful Preferences write is individuall
 Blockers: Master/QA/CORE must approve NVS record versioning, legacy-key migration, crash recovery and rollback semantics before any firmware schema change; controller \`config_revision\` producer/consumer parity remains CORE/QA-owned; P0 #177 poll-before-first-sample remains open; private registry v11 provenance and all physical acceptance gates remain outstanding.
 
 **NEXT ACTION:** run the exact docs-head Full workflow after this canonical ledger/live-state checkpoint; verify HND passes, then record the independent QA controller-parity result without adding a dummy field or weakening tests. Keep coin/relay DENIED.
+
+
+## 2026-11-30 23:46 Asia/Manila — PHX-HARDWARE NVS validator docs-head Full terminal result
+
+**ID:** PHX-HW-20261130T15Z-NVS-READKEY-FULL-TERMINAL-001  
+**Scope / priority:** Hardware host-lab validator and module-boundary checkpoint; P1  
+**Status:** focused Poll CI VERIFIED; Full validation BLOCKED by QA-owned controller parity; target/platform builds PASS  
+**Repository / PR:** \`BlazeDevStudio/BlazingSystems-Experiments\`, PR #388 OPEN / DRAFT / UNMERGED  
+**Branch:** \`phoenix/hw-esp32-nvs-partial-commit-model-20261130-utc12\`  
+**Source/test SHA:** \`4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa\`  
+**Prior docs checkpoint:** \`20580335b31c526775a12525d6698d21df98ed23\`
+
+### Terminal exact-head CI
+
+- Final docs-head Push Poll [#46453393536](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453393536): exact-source \`141969688240\` PASS; ESP32 PSA 3.3.13 \`141969688803\` PASS; PSA 4.0.0 \`141969688734\` PASS.
+- Final docs-head PR Poll [#46453407313](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453407313): exact-source \`141969738843\` PASS; ESP32 PSA 3.3.13 \`141969739759\` PASS; PSA 4.0.0 \`141969739624\` PASS.
+- Docs-head Full [#46453407619](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453407619) COMPLETED FAILURE:
+  - CI-0701 job \`141969741716\` PASS.
+  - Mandatory continuous handover freshness gate PASS.
+  - Validation job \`141969891604\` FAIL at QA-owned \`tests/controllers.sh\`.
+  - All 14/14 target/platform jobs PASS: ESP8266 \`141969891556\`, ESP32 \`141969891594\`, Android \`141969891682\`, Ruijie \`141969891799\`, Orange Pi One \`141969891823\`, Orange Pi PC \`141969891860\`, Orange Pi Zero \`141969891877\`, Orange Pi PC Plus \`141969891906\`, x86_64 \`141969891912\`, Orange Pi Zero2 \`141969891963\`, Orange Pi Zero3 \`141969892010\`, Orange Pi PC2 \`141969892117\`, Orange Pi One Plus \`141969892287\`, Orange Pi Zero2W \`141969892418\`.
+  - Update bundle, V04 simulations, Android emulator, production signing, prerelease, release, candidate gate and preview publication all SKIPPED after validation failure.
+
+### Exact controller parity finding
+
+Candidate ESP8266 sketch blob \`a5751ab8c870027101af2626bfce539f5c5d99b2\` and ESP32 sketch blob \`297186200427ca41e58affd295ef32d7e1f37e96\` each contain zero \`config_revision\` occurrences. QA test blob \`53a7af25fdee9a650e10e870c4204e0fb43239c6\` requires \`config_revision\` on both sketches. This is not a Hardware-owned producer-contract decision. CORE owns authenticated producer semantics; QA owns assertion semantics. No dummy field or weakened test was added.
+
+### Handover / safety disposition
+
+The prior Full docs-head run failed the canonical ledger freshness gate; the append-only ledger was synchronized in commit \`20580335b31c526775a12525d6698d21df98ed23\`, with the previous 1,149,738-character prefix preserved. The new Full run confirms the mandatory handover freshness gate passes. This entry records the terminal target matrix and controller-parity result.
+
+No production firmware sketch, NVS schema, migration, controller API, finance, coin/relay admission, signer, witness, or COE destination changed. The 13-key partial-commit model remains host-only and assumption-based, not ESP-IDF NVS emulation or physical power-cut evidence. P0 #177 remains OPEN; coin/relay remain DENIED.
+
+**NEXT ACTION:** PHX-CORE publishes the authenticated \`config_revision\` producer contract; PHX-QA confirms parity semantics; PHX-MASTER refreshes the exact #388 pins. Hardware must not add a decoy field or integrate an NVS schema change without approved record/migration/recovery semantics.
