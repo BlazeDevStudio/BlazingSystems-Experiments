@@ -374,6 +374,45 @@ def main() -> None:
     )
     print("ESP32_TIMING_FORM_UINT32_OVERFLOW_MUTATION_REJECTED")
 
+    null_guard = "if (text == nullptr || result == nullptr || minimum > maximum || *text == '\\0') return false;"
+    missing_text_guard = parser.replace(
+        null_guard,
+        "if (result == nullptr || minimum > maximum || *text == '\\0') return false;",
+        1,
+    )
+    if missing_text_guard == parser:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: null-text guard mutation anchor missing")
+    missing_text_source = source.replace(parser, missing_text_guard, 1)
+    expect_rejected(
+        lambda: validate_form_contract(missing_text_source),
+        "NULL_TEXT_GUARD",
+    )
+    compile_and_run(
+        make_parser_harness(missing_text_guard),
+        False,
+        "ESP32 timing parser null-text guard mutation",
+    )
+    print("ESP32_TIMING_FORM_NULL_TEXT_GUARD_MUTATION_REJECTED")
+
+    missing_result_guard = parser.replace(
+        null_guard,
+        "if (text == nullptr || minimum > maximum || *text == '\\0') return false;",
+        1,
+    )
+    if missing_result_guard == parser:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: null-result guard mutation anchor missing")
+    missing_result_source = source.replace(parser, missing_result_guard, 1)
+    expect_rejected(
+        lambda: validate_form_contract(missing_result_source),
+        "NULL_RESULT_GUARD",
+    )
+    compile_and_run(
+        make_parser_harness(missing_result_guard),
+        False,
+        "ESP32 timing parser null-result guard mutation",
+    )
+    print("ESP32_TIMING_FORM_NULL_RESULT_GUARD_MUTATION_REJECTED")
+
     unsafe_minimum = source.replace(
         "parseBoundedTimingMs(debounceText.c_str(), 1, 2000, &newDebounceMs)",
         "parseBoundedTimingMs(debounceText.c_str(), 0, 2000, &newDebounceMs)",
