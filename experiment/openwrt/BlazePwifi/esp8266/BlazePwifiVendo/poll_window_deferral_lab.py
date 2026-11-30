@@ -90,12 +90,13 @@ def expect_rejected(label: str, mutant: str, board: str) -> None:
 
 
 def verify_mutations(source: str, board: str) -> int:
+    guard = "if(!insertMode && pendingPulses==0 && !pendingReady){"
     mutations = (
-        ("missing-insertMode-guard", source.replace("!insertMode && pendingPulses==0 && !pendingReady", "pendingPulses==0 && !pendingReady", 1)),
-        ("missing-pendingPulses-guard", source.replace("pendingPulses==0", "pendingPulses>=0", 1)),
-        ("missing-pendingReady-guard", source.replace("!pendingReady", "pendingReady", 1)),
+        ("missing-insertMode-guard", source.replace(guard, "if(pendingPulses==0 && !pendingReady){", 1)),
+        ("missing-pendingPulses-guard", source.replace(guard, "if(!insertMode && pendingPulses>=0 && !pendingReady){", 1)),
+        ("missing-pendingReady-guard", source.replace(guard, "if(!insertMode && pendingPulses==0 && pendingReady){", 1)),
         ("comment-decoy-guard", source.replace(
-            "if(!insertMode && pendingPulses==0 && !pendingReady){",
+            guard,
             "if(true){\n      // !insertMode && pendingPulses==0 && !pendingReady",
             1,
         )),
