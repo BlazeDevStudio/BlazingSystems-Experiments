@@ -100,6 +100,12 @@ def verify_mutations(source: str, board: str) -> int:
             "if(true){\n      // !insertMode && pendingPulses==0 && !pendingReady",
             1,
         )),
+        ("inclusive-poll-due-boundary", source.replace(
+            "millis()-lastPoll>1500", "millis()-lastPoll>=1500", 1
+        )),
+        ("shifted-poll-due-boundary", source.replace(
+            "millis()-lastPoll>1500", "millis()-lastPoll>1501", 1
+        )),
     )
     for label, mutant in mutations:
         if mutant == source:
