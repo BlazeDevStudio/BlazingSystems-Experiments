@@ -118,3 +118,17 @@ Full #46467239008 on docs head cda5f8199e55020af5228afca2d13706800a8fc8 complete
 - The candidate sketches remain missing the authenticated config_revision producer value required by QA. CORE owns producer semantics; QA owns independent parity assertions. No dummy field or weakened test.
 - This terminal result does not resolve the first-pulse idle-poll gap: the 40 ms/3500 ms scenario is SIMULATED only. No physical GPIO/coin capture, electrical recovery, power-cut, soak or production acceptance occurred.
 - Coin/relay admission remains DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## PHX-HARDWARE UTC18 — deny-only poll assumption bound to source (2026-11-30)
+
+- PR #389 remains OPEN / DRAFT / UNMERGED, stacked on #388.
+- Source/test commit: `ace9525facbad880ca04fee2b077ddda335c776d`.
+- The poll-window host lab now checks that `denyRemoteControl()` immediately brackets the synchronous poll, clears controller/coin/relay/insert admission, applies outputs, and that the relay-disabled `applyOutputs()` branch writes logical OFF.
+- Four failure-injection mutations per board reject removal of the pre-poll deny, relay re-enable, skipped output application, and logical relay-ON substitution (8 expected rejections across ESP8266/ESP32).
+- The idle 40 ms / 3500 ms schedule still models zero raw loop samples during the blocking poll. It is now explicitly labelled raw-sample-only with `COIN_ADMISSION=DENIED`; it is not evidence of a credited coin loss.
+- Logical relay-OFF is source/host evidence only. Physical polarity/contact state and pulse capture remain NOT TESTED.
+- No production sketch, controller API, credit path, journal schema, finance, signer, witness, migration or COE destination changed.
+- Focused CI for this new source/test commit: PENDING at handover preparation. Full integration remains subject to CORE/QA controller parity.
+
+**Disposition:** coin/relay admission DENIED; SIMULATED / CI pending; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
