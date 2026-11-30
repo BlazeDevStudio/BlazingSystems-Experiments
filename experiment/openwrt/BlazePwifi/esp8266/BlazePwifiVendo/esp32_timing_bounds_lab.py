@@ -144,17 +144,37 @@ def validate_form_contract(source: str) -> str:
             "ESP32_TIMING_FORM_FAIL: output must be assigned only after range validation"
         )
 
-    save_start = setup_portal.find('web.on("/save",HTTP_POST')
-    if save_start < 0:
-        raise AssertionError("ESP32_TIMING_FORM_FAIL: save handler not found")
-    save_handler = setup_portal[save_start:]
-    parse_position = save_handler.find("parseBoundedTimingMs(")
-    verify_position = save_handler.find("verifyWifi(newSsid,newPass)")
-    mutate_position = save_handler.find("cfg.ssid=newSsid")
-    persist_position = save_handler.find("saveConfig()")
-    if not (0 <= parse_position < verify_position < mutate_position < persist_position):
+    # Locate the sole POST handler in masked code so comments cannot impersonate it.
+    portal_code = mask_non_code(setup_portal)
+    post_handlers = list(re.finditer(r"\\bweb\\.on\\s*\\(\\s*[^,]*,\\s*HTTP_POST\\b", portal_code))
+    if len(post_handlers) != 1:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: expected exactly one setup POST handler")
+    save_handler = setup_portal[post_handlers[0].start():]
+    save_code = mask_non_code(save_handler)
+
+    expected_calls = (
+        ("debounce", "parseBoundedTimingMs(debounceText.c_str(), 1, 2000, &newDebounceMs)"),
+        ("pulse-group", "parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)"),
+    )
+    call_positions = {}
+    for label, call in expected_calls:
+        position = save_code.find(call)
+        if position < 0 or save_code.find(call, position + len(call)) >= 0:
+            raise AssertionError(
+                f"ESP32_TIMING_FORM_FAIL: {label} parser call must occur exactly once in executable code"
+            )
+        call_positions[label] = position
+
+    verify_position = save_code.find("verifyWifi(newSsid,newPass)")
+    mutate_position = save_code.find("cfg.ssid=newSsid")
+    persist_position = save_code.find("saveConfig()")
+    if not (
+        0 <= call_positions["debounce"] < verify_position
+        and 0 <= call_positions["pulse-group"] < verify_position
+        and verify_position < mutate_position < persist_position
+    ):
         raise AssertionError(
-            "ESP32_TIMING_FORM_FAIL: timing validation must precede Wi-Fi verification, "
+            "ESP32_TIMING_FORM_FAIL: both timing parsers must precede Wi-Fi verification, "
             "configuration mutation and persistence"
         )
 
@@ -175,7 +195,7 @@ def validate_form_contract(source: str) -> str:
             "ESP32_TIMING_FORM_FAIL: permissive String.toInt timing conversion remains"
         )
 
-    failure_path = save_handler[parse_position:verify_position]
+    failure_path = save_code[min(call_positions.values()):verify_position]
     if "web.send(400" not in failure_path or "return;" not in failure_path:
         raise AssertionError(
             "ESP32_TIMING_FORM_FAIL: invalid timing input must return HTTP 400 before side effects"
