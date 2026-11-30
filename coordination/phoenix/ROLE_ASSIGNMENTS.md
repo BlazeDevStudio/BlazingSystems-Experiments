@@ -61,3 +61,11 @@ COE [PR #26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26) is
 Master-path PR #387 remains OPEN / DRAFT / unaccepted at `e4bee033e4018392f16547a0d0cdc70b027030be`, based on `abb998b13e210b0829bcb1e12c329abc90cc84c5`; its description labels it a Codex review submission and no exact-head CI was returned. No code was adopted or cherry-picked.
 
 CORE remains reserved to its separate owner. MASTER did not edit CORE, RENTAL, PISONET, HARDWARE, QA or RELEASE source branches.
+
+### PHX-MASTER UTC18 in-hour correction — HARDWARE #389 ce2d terminal exact-head CI (2026-11-30T18:53Z)
+
+- Current docs/PR HEAD: `ce2d847842a3b30daef91eb834fab66429e4fb7b`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- Push Poll [#46488543332](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488543332), PR Poll [#46488553120](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553120), Native [#46488553201](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553201) PASS.
+- Full [#46488553174](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553174) is terminal FAILURE at Controller protocol parity step 14; exact job readback shows 14/14 target/platform builds PASS, downstream stages skipped. This supersedes the earlier 12/14 in-progress status.
+- The current PR #389 description and issue #177 body still report Full IN_PROGRESS / 12-of-14; HARDWARE owns refreshing its PR/issue records in place. Master does not edit Hardware-owned records.
+- P0 first-pulse remains SIMULATED / unresolved; coin/relay DENIED. No hardware acceptance.

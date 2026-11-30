@@ -87,3 +87,13 @@ This activation's proposed commit is limited to `coordination/phoenix/`: INDEX, 
 6. Master runs its local coordination suite when a network-enabled ordinary checkout is available.
 
 **PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory. No merge, release, signer operation, secret provisioning, firmware flash, physical test, real payment operation, financial migration or customer cutover occurred.
+
+---
+
+## UTC18 in-hour correction — HARDWARE #389 advanced to ce2d and Full became terminal (2026-11-30T18:53:36Z)
+
+After the first UTC18 Master commit, HARDWARE advanced PR #389 from f1d4ed50 to docs-only HEAD `ce2d847842a3b30daef91eb834fab66429e4fb7b`. Current exact-head Push Poll [#46488543332](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488543332), PR Poll [#46488553120](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553120) and Native [#46488553201](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553201) PASS. Full [#46488553174](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553174) is now terminal FAILURE; validation job `142094751480` failed Controller protocol parity step 14, and all 14/14 target/platform build jobs completed PASS. Downstream update/simulation/signing/release/publication stages were skipped.
+
+This supersedes the earlier in-progress / 12-of-14 read. The current PR #389 description and #177 body still report Full in progress / 12-of-14; HARDWARE owns refreshing its own records in place. The #172 Hardware pointer [#7287653934](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172#issuecomment-7287653934) is also a Hardware-owned pointer and should be kept consistent by its owner.
+
+No Master source scope changed: the correction is coordination documentation only. P0 first-pulse remains SIMULATED / unresolved; coin/relay remain DENIED; no physical acceptance is claimed.

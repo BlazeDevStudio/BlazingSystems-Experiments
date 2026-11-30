@@ -5223,3 +5223,11 @@ PRODUCTION NO-GO. No merge, release, signer provisioning, secrets, hardware flas
 - CORE remains reserved to its separate owner; no CORE source, branch, issue or automation was changed. The dedicated PHX-MASTER continuation remains enabled; no same-UTC18 Master checkpoint existed before this run.
 
 **PRODUCTION NO-GO.** No merge, release, signer operation, secret provisioning, firmware flash, physical test, real payment operation, financial migration or customer cutover.
+
+---
+
+## PHX-MASTER UTC18 in-hour Hardware head correction (2026-11-30T18:53Z)
+
+HARDWARE PR #389 has advanced to docs-only HEAD `ce2d847842a3b30daef91eb834fab66429e4fb7b`. Exact current-head Push Poll #46488543332, PR Poll #46488553120 and Native #46488553201 PASS. Full #46488553174 is now terminal FAILURE at Controller protocol parity step 14; exact job readback confirms 14/14 target/platform builds PASS and downstream update/simulation/signing/release/publication stages skipped. The PR #389 description and issue #177 body still report Full in progress / 12-of-14; HARDWARE owns refreshing its own records. Do not transfer results from a prior docs head.
+
+PR #288 remains OPEN / DRAFT / UNMERGED. COE #26 remains FROZEN / NO STAGING; cleanup #266 0/7; private registry v11/newer corrections unavailable; Master local suite NOT RUN. CORE remains owner-reserved and untouched. PRODUCTION NO-GO.

@@ -2831,3 +2831,9 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - HARDWARE #389 docs head advanced to `f1d4ed50` (docs-only); Poll #46487758921 and Native #46487758740 pass; Build #46487758878 is IN_PROGRESS; no Full run has been observed for this docs head. The last fully tested head `f7c8f47b` Full #46483285454 failed Controller protocol parity after 14/14 target jobs passed.
 - COE #26 remains FROZEN / NO STAGING. Exact trees 2,391 / 286, non-truncated; 61/61 runtime source/destination blob+mode records match; actual 46 identical / 15 derived versus intake 47 / 14; 15 derived tests versus 14 map rows; voucher row missing; two stale test hashes; destination branch pin wrong; legal inventory and Hardware route gaps are recorded in the full report.
 - Cleanup #266 remains OPEN / 0-of-7. Private Drive registry v11/newer corrections remain unavailable through the exposed tools. Master local suite NOT RUN because github.com DNS resolution failed. **PRODUCTION NO-GO.**
+
+### PHX-MASTER UTC18 in-hour correction — HARDWARE #389 ce2d terminal Full (2026-11-30T18:53Z)
+
+[Updated UTC18 evidence report](./PHX_MASTER_UTC18_20261130_HW389_DOCS_HEAD_CI_COE26_TREE_LEGAL_RECOUNT.md).
+
+HARDWARE #389 current docs head is `ce2d847842a3b30daef91eb834fab66429e4fb7b`. Push Poll #46488543332, PR Poll #46488553120 and Native #46488553201 PASS. Full #46488553174 is now terminal FAILURE at QA-owned Controller protocol parity step 14; exact job readback shows all 14/14 target/platform builds PASS and downstream update/simulation/signing/release/publication jobs skipped. This supersedes the earlier in-run 12/14 status. The PR #389 description and #177 body still say Full is in progress / 12 of 14; HARDWARE owns refreshing its own records in place. Coin/relay remain DENIED; P0 #177 remains OPEN.

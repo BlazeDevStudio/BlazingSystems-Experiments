@@ -3181,3 +3181,16 @@ HARDWARE PR #389 remains OPEN / DRAFT / UNMERGED. Current PR/docs HEAD is `f1d4e
 - CORE owns authenticated `config_revision` producer semantics; HARDWARE owns firmware consumers/scheduling; QA owns independent parity assertions. The 13 sequential Preferences writes and host-only 12 mixed-state model do not establish crash-atomic NVS or physical power-cut recovery.
 
 MASTER made no firmware, controller API, journal, finance, signer, migration, hardware or COE destination change.
+
+---
+
+## 7.37 HARDWARE #389 ce2d exact-head terminal Full correction (2026-11-30 UTC18)
+
+Current #389 docs/PR HEAD `ce2d847842a3b30daef91eb834fab66429e4fb7b`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Push Poll [#46488543332](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488543332), PR Poll [#46488553120](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553120), Native [#46488553201](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553201) PASS.
+- Full [#46488553174](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553174) is terminal FAILURE. Exact validation job `142094751480` failed Controller protocol parity step 14; all 14/14 target/platform build jobs completed PASS; downstream update/simulation/signing/release/publication jobs were skipped.
+- The PR #389 description and #177 body still say Full is IN_PROGRESS / 12-of-14, which is stale relative to the terminal Actions readback. HARDWARE owns updating those records in place.
+- P0 first-pulse remains SIMULATED only and unresolved; coin/relay remain DENIED. This is not physical GPIO/electrical acceptance.
+
+CORE owns authenticated `config_revision` producer semantics; HARDWARE owns consumers/scheduling; QA owns independent parity assertions. No dummy field or weakened assertion.
