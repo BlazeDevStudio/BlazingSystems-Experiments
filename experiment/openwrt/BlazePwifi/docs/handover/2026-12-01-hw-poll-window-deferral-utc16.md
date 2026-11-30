@@ -37,3 +37,19 @@ Finish exact-head Full validation on the docs-synchronized PR head. Preserve the
 ## Terminal Full result — 2026-11-30 UTC16 / 2026-12-01 Asia-Manila
 
 Full #46467239008 completed FAILURE on docs head cda5f8199e55020af5228afca2d13706800a8fc8. HND freshness and CI-0701 passed; QA validation job 142019486260 failed at tests/controllers.sh due the unresolved config_revision producer/parity contract (candidate ESP8266/ESP32 each zero; current main each one). All 14/14 target/platform builds passed; all downstream update/simulation/signing/release/candidate/publication stages skipped. Focused Poll #46467239034 and Native #46467239066 passed. This terminal record is docs-only; run Full again on the new docs head. No physical acceptance or production readiness claim.
+
+
+## UTC17 — source-linked poll deadline, uint32 rollover and cadence model
+
+The prior schedule fixture counted a 40 ms pulse at 1000 ms, before the 1500 ms poll-due threshold; that did not demonstrate that the guard prevented a 3.5 s blocking poll from swallowing a pulse. The revised fixture places the pulse at 2000 ms and drives the simulated loop through the same `should_poll` predicate checked against both production loop bodies.
+
+The final model also verifies the exact `millis()-lastPoll>1500` source expression, `uint32_t lastPoll` declaration, the 1500/1502 ms boundary, uint32 rollover, pending-pulse and pending-ready deferral, idle poll blocking, and the next poll deadline after a 3.5 s call. An always-poll mutation demonstrates zero samples where the guarded active-window schedule preserves all 20 synthetic samples. This remains a host model, not GPIO timing or hardware acceptance.
+
+Test-first evidence:
+- RED [#46471347207](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46471347207), exact-source `142033704515`: missing schedule helper, expected failure before helper implementation.
+- RED [#46472365714](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46472365714), exact-source `142037342402`: inclusive `>=1500` boundary mutation was accepted before the source contract was added.
+- GREEN [#46471888229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46471888229): 3/3 exact-source and ESP32 PSA builds.
+- GREEN [#46472468903](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46472468903): 3/3 exact-source and ESP32 PSA builds; 12 guard/interval mutations rejected.
+- GREEN [#46472834732](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46472834732): 3/3; exact-source `142039005103`, PSA 3.3.13 `142039005739`, PSA 4.0.0 `142039005921`; 14 mutations rejected, uint32 rollover and 20/20 synthetic samples pass.
+
+The cadence scenario is added in the co-commit with this handover. Its exact-head Poll and Full results are pending. No production firmware, controller API, financial path, QA-owned file, journal schema or COE destination changed. Coin/relay admission remains DENIED; physical acceptance and production readiness remain NO-GO.

@@ -4018,3 +4018,16 @@ Both candidate sketches defer the synchronous poll unless insertMode is false, p
 CORE owns authenticated config_revision producer semantics; QA owns independent parity/fault assertions. Do not add a dummy field or weaken tests. P0 #177 remains OPEN. Physical coin/electrical acceptance, 150 power cuts, 30-device 24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Coin/relay DENIED; PRODUCTION NO-GO.
 
 **NEXT ACTION:** PHX-MASTER registers #389 in ROLE_ASSIGNMENTS / INTEGRATION_MATRIX; PHX-CORE and PHX-QA resolve config_revision semantics; Hardware preserves deny-only behavior and does not claim P0 acceptance without physical evidence. Re-run Full on the terminal docs checkpoint.
+
+
+## 2026-12-01 — PHX-HARDWARE source-linked poll timing model and uint32 rollover
+
+**Role:** PHX-HARDWARE. **Scope:** existing DRAFT PR #389, stacked on #388; test-lab and bounded handover only. Runtime sketch change remains the earlier poll-window guard at firmware source commit `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; no controller API, finance, QA-owned source, journal schema, or COE destination changed.
+
+The lab was corrected so the synthetic pulse occurs at 2000 ms, after the 1500 ms poll deadline, and the simulation actually calls the modeled guard before entering the 3500 ms synchronous block. It now checks the exact source interval `millis()-lastPoll>1500`, `uint32_t lastPoll`, 32-bit wraparound, pending-pulse and pending-ready deferral, idle poll behavior, and the post-block repoll cadence. The always-poll mutation reproduces zero samples; the guarded active-window model preserves 20/20 samples at a nominal 2 ms period for a 40 ms synthetic pulse.
+
+Test-first REDs: run #46471347207 exact-source job `142033704515` (missing helper) and run #46472365714 exact-source job `142037342402` (inclusive-boundary mutation accepted). GREEN exact-head Polls: #46471888229, #46472468903, and #46472834732. The latest pre-cadence run #46472834732 passed exact-source job `142039005103`, ESP32 PSA 3.3.13 job `142039005739`, and PSA 4.0.0 job `142039005921`; the log records 14 mutation rejections, 1500/1502 ms boundary, uint32 rollover, 20 synthetic samples, and pending/idle cases. The cadence scenario is added in the co-commit and must be re-run.
+
+A preceding Full run #46472834755 failed the mandatory handover freshness gate because source changes were newer than the previous `27a956935d35fd54113cf329a1d8beb18e45c30e` checkpoint; the handover gate is updated in this co-commit and a new exact-head Full is required. Controller parity still requires CORE's authenticated `config_revision` producer contract and QA reconciliation; do not add a placeholder or weaken default-deny.
+
+**Classification:** host model SIMULATED; source/host tests CI VERIFIED at the exact runs above; physical GPIO/coin capture, electrical pulse/recovery, 150 power cuts, 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance NOT ACCEPTED. Coin/relay DENIED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.

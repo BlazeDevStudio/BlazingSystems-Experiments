@@ -262,8 +262,24 @@ def verify_schedule_model() -> tuple[int, int]:
     if idle_polls != 1 or idle_samples != 0:
         raise AssertionError("idle poll must retain the modeled synchronous block")
 
+    cadence_samples, cadence_polls = simulate_loop_schedule(
+        should_poll,
+        connected=True,
+        insert_mode=False,
+        pending_pulses=0,
+        pending_ready=False,
+        pulse_start_ms=0,
+        pulse_width_ms=0,
+        duration_ms=7000,
+        period_ms=period_ms,
+        poll_block_ms=poll_block_ms,
+    )
+    if cadence_polls != 2 or cadence_samples != 0:
+        raise AssertionError("poll deadline must restart after each synchronous poll")
+
     print("POLL_WINDOW_DUE_BOUNDARY_PASS at_1500=not_due at_1502=due")
     print("POLL_WINDOW_UINT32_ROLLOVER_PASS at_1500=not_due at_1502=due")
+    print("POLL_WINDOW_POST_BLOCK_REPOLL_CADENCE_PASS polls=2 samples=0")
     print("POLL_WINDOW_ALWAYS_POLL_MUTATION_REJECTED samples=0 polls=1")
     print("POLL_WINDOW_PENDING_EVIDENCE_DEFER_MODEL_PASS cases=2")
     print("POLL_WINDOW_IDLE_POLL_BLOCK_MODEL_PASS polls=1 samples=0")
