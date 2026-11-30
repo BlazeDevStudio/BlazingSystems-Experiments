@@ -204,6 +204,19 @@ def main() -> None:
     missing_source = source.replace(save_config, missing_write, 1)
     expect_rejected(lambda: validate_source(missing_source), "MISSING_WRITE")
 
+    # A dynamic read key must not be inferred from a later default string.
+    load_config = extract_function(source, "void loadConfig()")
+    nonliteral_load, replaced = re.subn(
+        r'(?m)^(\\s*cfg\\.ssid\\s*=\\s*)prefs\\.getString\\("ssid",""\\);',
+        r'\\1prefs.getString(configKey,"ssid");',
+        load_config,
+        count=1,
+    )
+    if replaced != 1:
+        reject("nonliteral-read-key mutation anchor was not found")
+    nonliteral_source = source.replace(load_config, nonliteral_load, 1)
+    expect_rejected(lambda: validate_source(nonliteral_source), "NONLITERAL_READ_KEY")
+
     print(f"ESP32_NVS_CONFIG_SOURCE_CONTRACT_PASS keys={len(keys)}")
     print(
         "ESP32_NVS_PARTIAL_COMMIT_MODEL_REPRODUCED "
