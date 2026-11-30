@@ -116,6 +116,33 @@ def should_poll(connected: bool, due: bool, insert_mode: bool,
     )
 
 
+def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
+                            pending_pulses: int, pending_ready: bool,
+                            pulse_start_ms: int, pulse_width_ms: int,
+                            duration_ms: int, period_ms: int,
+                            poll_block_ms: int) -> tuple[int, int]:
+    """Model the 2 ms loop and the 3.5 s synchronous poll as one schedule.
+
+    The pulse is deliberately placed after the poll becomes due. A guard
+    bypass therefore blocks the loop before the pulse can be sampled.
+    """
+    now_ms = 0
+    last_poll_ms = 0
+    observed_samples = 0
+    poll_count = 0
+    while now_ms < duration_ms:
+        due = now_ms - last_poll_ms > 1500
+        if poll_guard(connected, due, insert_mode, pending_pulses, pending_ready):
+            poll_count += 1
+            now_ms += poll_block_ms
+            last_poll_ms = now_ms
+            continue
+        if pulse_start_ms <= now_ms < pulse_start_ms + pulse_width_ms:
+            observed_samples += 1
+        now_ms += period_ms
+    return observed_samples, poll_count
+
+
 def verify_schedule_model() -> tuple[int, int]:
     if not should_poll(True, True, False, 0, False):
         raise AssertionError("idle connected device should be allowed to poll")
@@ -131,11 +158,34 @@ def verify_schedule_model() -> tuple[int, int]:
         raise AssertionError("not-yet-due poll must remain deferred")
 
     period_ms = 2
-    pulse_start_ms = 2000
+    pulse_start_ms = 2000  # after the 1500 ms poll-due threshold
     pulse_width_ms = 40
     duration_ms = 3500
-    observed, polls = simulate_loop_schedule(
-        should_poll,
+    poll_block_ms = 3500
+
+    def active_window_is_safe(poll_guard) -> bool:
+        observed, polls = simulate_loop_schedule(
+            poll_guard,
+            connected=True,
+            insert_mode=True,
+            pending_pulses=0,
+            pending_ready=False,
+            pulse_start_ms=pulse_start_ms,
+            pulse_width_ms=pulse_width_ms,
+            duration_ms=duration_ms,
+            period_ms=period_ms,
+            poll_block_ms=poll_block_ms,
+        )
+        return polls == 0 and observed == pulse_width_ms // period_ms
+
+    if not active_window_is_safe(should_poll):
+        raise AssertionError("active-window guard did not preserve all pulse samples")
+
+    def always_poll(connected: bool, due: bool, *_state) -> bool:
+        return connected and due
+
+    unsafe_samples, unsafe_polls = simulate_loop_schedule(
+        always_poll,
         connected=True,
         insert_mode=True,
         pending_pulses=0,
@@ -144,14 +194,47 @@ def verify_schedule_model() -> tuple[int, int]:
         pulse_width_ms=pulse_width_ms,
         duration_ms=duration_ms,
         period_ms=period_ms,
-        poll_block_ms=3500,
+        poll_block_ms=poll_block_ms,
     )
-    if polls != 0:
-        raise AssertionError(f"active coin window must defer poll: polls={polls}")
-    if observed != pulse_width_ms // period_ms:
-        raise AssertionError(f"synthetic pulse sampling mismatch: observed={observed}")
-    return observed, duration_ms // period_ms
+    if unsafe_polls != 1 or unsafe_samples != 0 or active_window_is_safe(always_poll):
+        raise AssertionError("always-poll mutation was not rejected by the schedule model")
 
+    pending_cases = ((False, 1, False), (False, 0, True))
+    for insert_mode, pending_pulses, pending_ready in pending_cases:
+        _, polls = simulate_loop_schedule(
+            should_poll,
+            connected=True,
+            insert_mode=insert_mode,
+            pending_pulses=pending_pulses,
+            pending_ready=pending_ready,
+            pulse_start_ms=0,
+            pulse_width_ms=0,
+            duration_ms=duration_ms,
+            period_ms=period_ms,
+            poll_block_ms=poll_block_ms,
+        )
+        if polls != 0:
+            raise AssertionError("poll must defer while durable pending evidence exists")
+
+    idle_samples, idle_polls = simulate_loop_schedule(
+        should_poll,
+        connected=True,
+        insert_mode=False,
+        pending_pulses=0,
+        pending_ready=False,
+        pulse_start_ms=pulse_start_ms,
+        pulse_width_ms=pulse_width_ms,
+        duration_ms=duration_ms,
+        period_ms=period_ms,
+        poll_block_ms=poll_block_ms,
+    )
+    if idle_polls != 1 or idle_samples != 0:
+        raise AssertionError("idle poll must retain the modeled synchronous block")
+
+    print("POLL_WINDOW_ALWAYS_POLL_MUTATION_REJECTED samples=0 polls=1")
+    print("POLL_WINDOW_PENDING_EVIDENCE_DEFER_MODEL_PASS cases=2")
+    print("POLL_WINDOW_IDLE_POLL_BLOCK_MODEL_PASS polls=1 samples=0")
+    return pulse_width_ms // period_ms, duration_ms // period_ms
 
 def main() -> int:
     mutation_count = 0
