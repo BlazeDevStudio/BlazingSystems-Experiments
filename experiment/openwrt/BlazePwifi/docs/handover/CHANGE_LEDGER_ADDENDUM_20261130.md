@@ -83,3 +83,8 @@ The canonical append-only `docs/handover/CHANGE_LEDGER.md` now contains `PHX-HW-
 ## UTC15 terminal docs-head Full result
 
 Full #46453407619 completed FAILURE after handover freshness passed; validation job 141969891604 failed at QA-owned `tests/controllers.sh` because candidate ESP8266/ESP32 sketches lack `config_revision`. All 14/14 target/platform jobs passed; all downstream update/simulation/signing/release jobs skipped. Docs-head Push Poll #46453393536 and PR Poll #46453407313 both passed 3/3. No production firmware or schema change.
+
+
+## UTC16 — active coin/pending poll-window deferral
+
+PR #389 (child of #388@490c71e) changes both ESP8266 and ESP32 loops so the synchronous poll is deferred while insertMode is active, pendingPulses is nonzero, or pendingReady is true. The new source-linked host lab checks both board loops, rejects 8 guard mutations/comment decoys, and models a nominal 2 ms loop sampling a 40 ms pulse. Source/test SHA: 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0. PR Poll #46466743238 exact-source and both ESP32 PSA builds PASS; Native #46466743316 PASS. Full integration was still running when this addendum was written. Physical acceptance remains NOT TESTED; coin/relay remain DENIED; production NO-GO.

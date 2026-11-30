@@ -1,3 +1,17 @@
+<!-- PHX-HARDWARE UTC16 POLL WINDOW DEFERRAL:START -->
+> **PHX-HARDWARE UTC16 — blocking controller poll deferred while a coin window or pending pulse evidence exists.** PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED; parent #388@490c71e67c75a9c33b430759459d87689c7c244e; branch phoenix/hw-poll-window-deferral-20261201-utc16; source/test commit 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0.
+>
+> Both ESP8266 and ESP32 loop bodies now enter the synchronous post("poll") path only when insertMode is false, pendingPulses is zero, and pendingReady is false. The existing deny-before/after-poll and discarded unauthenticated response remain. The loop continues sampling while a coin window is active or pending evidence exists; no coin/relay admission is enabled.
+>
+> Source-linked host regression: [PR Poll #46466743238](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46466743238) exact-source job 142017371619 PASS; ESP32 PSA 3.3.13 job 142017371641 PASS; PSA 4.0.0 job 142017370915 PASS. Native [#46466743316](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46466743316), job 142017467146 PASS. The lab rejects 8 guard-removal/comment-decoy mutations and models a nominal 2 ms loop sampling a 40 ms pulse (20 samples); SIMULATED / CI VERIFIED only.
+>
+> Test-authoring failure: initial exact-source run [#46466570604](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46466570604), job 142016752874, rejected the missing-pendingPulses mutation setup because it altered an earlier unrelated token. The mutation was narrowed to the exact guard in commit 95ca6c7 and the final PR Poll passed.
+>
+> Full integration at source head [#46466743405](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46466743405) was still running when this handover was prepared; no Full pass is claimed. The inherited CORE/QA config_revision producer/parity blocker remains separate.
+>
+> Physical pulse capture, electrical recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. Coin/relay remain DENIED; PRODUCTION NO-GO.
+<!-- PHX-HARDWARE UTC16 POLL WINDOW DEFERRAL:END -->
+
 <!-- PHX-HARDWARE UTC15 TERMINAL FULL RESULT:START -->
 > **Terminal docs-head Full result:** [#46453407619](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453407619) completed FAILURE after the canonical handover freshness gate passed. QA validation job \`141969891604\` failed at \`tests/controllers.sh\` because both candidate sketches have zero \`config_revision\` while the QA script requires it. All 14/14 target/platform jobs passed; update/simulation/signing/release/candidate/publication stages skipped. Final docs-head Push Poll [#46453393536](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453393536) and PR Poll [#46453407313](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453407313) both passed 3/3. This supersedes the earlier in-progress note; CORE/QA semantics remain the blocker, not a Hardware-owned dummy field.
 <!-- PHX-HARDWARE UTC15 TERMINAL FULL RESULT:END -->

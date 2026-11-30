@@ -3964,3 +3964,32 @@ Both active-v0.6 candidate sketches execute the synchronous post("poll") before 
 Defer the poll unless insertMode == false, pendingPulses == 0, and pendingReady == false. This is a local firmware scheduling guard only: no protocol, authentication, coin-credit, relay-enable, journal-clear, NVS schema, finance, or shared API change. Add source-extracted mutation coverage for all three conditions and a synthetic 2 ms loop / 40 ms pulse model. Physical capture remains NOT TESTED.
 
 **Safety:** keep coin/relay admission DENIED; no flashing, device reset, money operation, migration, signer or witness action.
+
+
+## 2026-12-01 00:52 Asia/Manila — PHX-HARDWARE poll-window deferral source and focused CI
+
+**ID:** PHX-HW-20261130T16Z-POLL-WINDOW-DEFERRAL-001  
+**Role / priority:** PHX-HARDWARE / P1  
+**Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments, PR #389 OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-poll-window-deferral-20261201-utc16  
+**Parent:** PR #388 at 490c71e67c75a9c33b430759459d87689c7c244e  
+**Source/test SHA:** 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0  
+**Status:** CI VERIFIED (focused Poll + Native); Full integration pending; physical acceptance NOT TESTED
+
+### Firmware change
+Both ESP8266 and ESP32 candidate loops defer the synchronous controller poll unless insertMode is false, pendingPulses is zero, and pendingReady is false. This prevents a 3.5-second blocking poll from starving the loop while an active coin window or pending pulse journal exists. Existing denyRemoteControl calls before and after poll remain; poll response remains discarded. No controller contract, authentication, coin credit, relay enable, journal clearing, NVS schema, finance, migration, signer, witness or COE destination changed.
+
+### Host regression and failure injection
+Added poll_window_deferral_lab.py and wired it into the Hardware Poll workflow. It source-extracts both loop bodies, checks the three executable guard terms, rejects missing-guard and comment-decoy mutations (8/8 across both boards), and runs a synthetic 2 ms / 40 ms pulse schedule (20 nominal samples in 3.5 seconds). This is source-level simulation, not physical GPIO timing.
+
+- Initial test-authoring failure: Push Poll #46466570604, exact-source job 142016752874, FAIL because the missing-pendingPulses mutation changed an earlier unrelated token. Corrected in commit 95ca6c7 by targeting the exact guard expression.
+- Final PR Poll #46466743238: exact-source job 142017371619 PASS; ESP32 PSA 3.3.13 job 142017371641 PASS; ESP32 PSA 4.0.0 job 142017370915 PASS.
+- Native Synthetic Journal #46466743316, job 142017467146 PASS.
+- Exact-source append-only verifier: base 1,161,123 bytes; candidate 1,162,522 bytes; 1,399 bytes appended; prefix preserved.
+
+### Integration and safety
+Full source-head run #46466743405 was in progress at handover preparation; no Full pass claimed. Parent #388 remains OPEN / DRAFT / UNMERGED; inherited CORE/QA config_revision parity remains unresolved. P0 #177 remains OPEN. Current candidate remains deny-only; coin/relay admission DENIED.
+
+Physical coin pulse capture, electrical pulse/recovery, 150 controlled power cuts, 30-device 24-hour soak, actual NVS crash recovery, protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
+
+**NEXT ACTION:** finish exact-head Full validation on the docs-synchronized PR head; record the QA-owned controller parity result without adding a dummy config_revision field or weakening assertions. Then coordinate any further shared contract changes with MASTER/CORE/QA.
