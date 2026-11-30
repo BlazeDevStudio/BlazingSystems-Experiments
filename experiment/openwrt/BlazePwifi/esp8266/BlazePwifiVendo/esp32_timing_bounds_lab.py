@@ -146,7 +146,7 @@ def validate_form_contract(source: str) -> str:
 
     # Locate the sole POST handler in masked code so comments cannot impersonate it.
     portal_code = mask_non_code(setup_portal)
-    post_handlers = list(re.finditer(r"\\bweb\\.on\\s*\\(\\s*[^,]*,\\s*HTTP_POST\\b", portal_code))
+    post_handlers = list(re.finditer(r"\bweb\.on\s*\(\s*[^,]*,\s*HTTP_POST\b", portal_code))
     if len(post_handlers) != 1:
         raise AssertionError("ESP32_TIMING_FORM_FAIL: expected exactly one setup POST handler")
     save_handler = setup_portal[post_handlers[0].start():]
