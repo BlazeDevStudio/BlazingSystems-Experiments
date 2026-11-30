@@ -3993,3 +3993,28 @@ Full source-head run #46466743405 was in progress at handover preparation; no Fu
 Physical coin pulse capture, electrical pulse/recovery, 150 controlled power cuts, 30-device 24-hour soak, actual NVS crash recovery, protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
 
 **NEXT ACTION:** finish exact-head Full validation on the docs-synchronized PR head; record the QA-owned controller parity result without adding a dummy config_revision field or weakening assertions. Then coordinate any further shared contract changes with MASTER/CORE/QA.
+
+
+## 2026-12-01 01:00 Asia/Manila — PHX-HARDWARE poll-window deferral Full terminal result
+
+**ID:** PHX-HW-20261130T16Z-POLL-WINDOW-DEFERRAL-001  
+**Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments, PR #389 OPEN / DRAFT / UNMERGED, child of #388@490c71e67c75a9c33b430759459d87689c7c244e  
+**Branch:** phoenix/hw-poll-window-deferral-20261201-utc16  
+**Source/test SHA:** 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0  
+**Docs head tested:** cda5f8199e55020af5228afca2d13706800a8fc8  
+**Status:** focused Poll + Native CI VERIFIED; Full integration FAILED at QA-owned controller parity; all target/platform builds PASS
+
+### Exact-head CI
+- Poll #46467239034: exact-source job 142019153664 PASS; ESP32 PSA 3.3.13 job 142019154216 PASS; PSA 4.0.0 job 142019154038 PASS.
+- Native Synthetic Journal #46467239066, job 142019154449 PASS.
+- Full #46467239008: CI-0701 job 142019333649 PASS; mandatory handover freshness gate PASS; validation job 142019486260 FAIL at tests/controllers.sh because candidate ESP8266/ESP32 each contain zero config_revision occurrences while current main sketches contain one each.
+- All 14/14 target/platform builds PASS: ESP8266 142019486177; ESP32 142019486217; Android 142019486164; Orange Pi One 142019486172; Orange Pi Zero3 142019486186; Orange Pi One Plus 142019486239; x86_64 142019486252; Ruijie 142019486280; Orange Pi Zero2W 142019486290; Orange Pi Zero2 142019486296; Orange Pi PC2 142019486337; Orange Pi PC Plus 142019486340; Orange Pi Zero 142019486386; Orange Pi PC 142019486493.
+- Update bundle, V04 simulations, Android emulator, production signing handoff, release, candidate gate, prerelease and lab-preview publication all SKIPPED after validation failure.
+
+### Defect mitigation and scope
+Both candidate sketches defer the synchronous poll unless insertMode is false, pendingPulses is zero and pendingReady is false. Source-linked lab rejects 8/8 guard mutations/comment decoys and simulates a nominal 2 ms loop observing 20 samples of a 40 ms pulse. This is MODEL_ONLY, not physical GPIO evidence. Existing deny-before/after poll behavior remains.
+
+### Remaining blockers
+CORE owns authenticated config_revision producer semantics; QA owns independent parity/fault assertions. Do not add a dummy field or weaken tests. P0 #177 remains OPEN. Physical coin/electrical acceptance, 150 power cuts, 30-device 24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Coin/relay DENIED; PRODUCTION NO-GO.
+
+**NEXT ACTION:** PHX-MASTER registers #389 in ROLE_ASSIGNMENTS / INTEGRATION_MATRIX; PHX-CORE and PHX-QA resolve config_revision semantics; Hardware preserves deny-only behavior and does not claim P0 acceptance without physical evidence. Re-run Full on the terminal docs checkpoint.

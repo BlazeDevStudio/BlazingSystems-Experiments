@@ -88,3 +88,8 @@ Full #46453407619 completed FAILURE after handover freshness passed; validation 
 ## UTC16 — active coin/pending poll-window deferral
 
 PR #389 (child of #388@490c71e) changes both ESP8266 and ESP32 loops so the synchronous poll is deferred while insertMode is active, pendingPulses is nonzero, or pendingReady is true. The new source-linked host lab checks both board loops, rejects 8 guard mutations/comment decoys, and models a nominal 2 ms loop sampling a 40 ms pulse. Source/test SHA: 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0. PR Poll #46466743238 exact-source and both ESP32 PSA builds PASS; Native #46466743316 PASS. Full integration was still running when this addendum was written. Physical acceptance remains NOT TESTED; coin/relay remain DENIED; production NO-GO.
+
+
+## UTC16 terminal Full result — poll-window deferral PR #389
+
+Full #46467239008 on docs head cda5f8199e55020af5228afca2d13706800a8fc8 completed FAILURE after CI-0701 and mandatory handover freshness passed. QA validation job 142019486260 failed at tests/controllers.sh because candidate ESP8266/ESP32 sketches have zero config_revision occurrences while main has one each. All 14/14 target/platform builds passed (including Android); update bundle, V04 simulations, signing, release, candidate and publication jobs were skipped. Focused Poll #46467239034 passed 3/3 and Native #46467239066 passed. No dummy field or QA assertion change. Physical acceptance remains NOT TESTED; production NO-GO.

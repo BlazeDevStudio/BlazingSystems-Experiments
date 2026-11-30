@@ -32,3 +32,8 @@ Physical GPIO/coin capture, electrical pulse/recovery, 150 power cuts, 30-device
 ## Next action
 
 Finish exact-head Full validation on the docs-synchronized PR head. Preserve the CORE/QA-owned config_revision contract boundary; do not add a placeholder field or weaken QA assertions.
+
+
+## Terminal Full result — 2026-11-30 UTC16 / 2026-12-01 Asia-Manila
+
+Full #46467239008 completed FAILURE on docs head cda5f8199e55020af5228afca2d13706800a8fc8. HND freshness and CI-0701 passed; QA validation job 142019486260 failed at tests/controllers.sh due the unresolved config_revision producer/parity contract (candidate ESP8266/ESP32 each zero; current main each one). All 14/14 target/platform builds passed; all downstream update/simulation/signing/release/candidate/publication stages skipped. Focused Poll #46467239034 and Native #46467239066 passed. This terminal record is docs-only; run Full again on the new docs head. No physical acceptance or production readiness claim.
