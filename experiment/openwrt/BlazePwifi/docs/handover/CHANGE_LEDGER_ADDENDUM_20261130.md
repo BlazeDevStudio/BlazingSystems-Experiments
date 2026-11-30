@@ -75,3 +75,7 @@ The connected GitHub reader returns a 0-byte body for the canonical large `CHANG
 - Host-only model: 13 sequential writes, 13 interruption points, 12 mixed old/new modeled reboot states. This is not ESP-IDF NVS emulation or physical power-cut acceptance.
 - No production sketch, schema, migration, controller API, financial code, coin/relay admission, signer, witness, or COE destination changed. Canonical CHANGE_LEDGER.md was not reconstructed or overwritten; this addendum is supplemental.
 - Full source-head #46451752742 validation job 141964248735 failed the expected stale-handover freshness gate; docs-head Full rerun is required.
+
+## UTC15 canonical CHANGE_LEDGER reconciliation
+
+The canonical append-only `docs/handover/CHANGE_LEDGER.md` now contains `PHX-HW-20261130T15Z-NVS-READKEY-MODULE-001` with source/test SHA `4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa`, RED/GREEN Poll evidence, the HND freshness failure and process-order reconciliation. The new docs checkpoint co-commits PROJECT_HANDOVER, CURRENT_STATE, the ledger and this supplemental addendum. A new docs-head Full run is required; no Full pass is claimed.

@@ -1,3 +1,7 @@
+<!-- PHX-HARDWARE UTC15 CANONICAL LEDGER RECONCILIATION:START -->
+> **UTC15 handover reconciliation:** the earlier docs commit \`6a009df0472dbe7ea4f87b130050a4507aeb11db\` updated PROJECT_HANDOVER/CURRENT_STATE and the supplemental addendum but did not append the canonical CHANGE_LEDGER. Exact docs-head Full [#46452271200](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46452271200), validation job \`141967471743\`, therefore failed the mandatory ledger-freshness gate. The append-only canonical ledger is now updated in this same checkpoint commit together with these live-state documents; the HND gate must be rerun. The required pre-source IN-PROGRESS record was omitted earlier in this activation; the deviation and future prevention are recorded in the new ledger entry. No production firmware/schema changed.
+<!-- PHX-HARDWARE UTC15 CANONICAL LEDGER RECONCILIATION:END -->
+
 <!-- PHX-HARDWARE UTC15 NVS READ-KEY VALIDATOR + MODULE SPLIT:START -->
 > **PHX-HARDWARE UTC15 — source-contract false-positive closed; NVS lab separated into contract and runner modules.** [PR #388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) remains OPEN / DRAFT / UNMERGED, stacked on [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386).
 >

@@ -49,3 +49,7 @@ Physical NVS power-loss recovery, coin pulse capture, relay polarity, electrical
 ## Next exact action
 
 PHX-MASTER / PHX-QA review the 13-key evidence and specify record versioning, legacy-key migration, crash recovery and rollback semantics. PHX-HARDWARE must not integrate a storage-schema change before that decision.
+
+## Canonical ledger reconciliation
+
+The required append-only entry `PHX-HW-20261130T15Z-NVS-READKEY-MODULE-001` is now appended to `docs/handover/CHANGE_LEDGER.md` in the same checkpoint commit as PROJECT_HANDOVER and CURRENT_STATE. The prior docs-head Full run #46452271200 failed job 141967471743 because the canonical ledger was stale. Re-run Full on this new docs head; do not claim acceptance until HND passes.
