@@ -219,6 +219,8 @@ int main() {
     assert(!parseBoundedTimingMs(" 40", 1, 2000, &value) && value == 777);
     assert(!parseBoundedTimingMs("40 ", 1, 2000, &value) && value == 777);
     assert(!parseBoundedTimingMs("40ms", 1, 2000, &value) && value == 777);
+    // Colon maps to digit 10 if the decimal-only guard is removed; this makes the mutation observable.
+    assert(!parseBoundedTimingMs("10:", 10, 10000, &value) && value == 777);
     assert(!parseBoundedTimingMs("40.0", 1, 2000, &value) && value == 777);
     assert(!parseBoundedTimingMs("4294967295", 1, 2000, &value) && value == 777);
     assert(!parseBoundedTimingMs("4294967296", 1, 2000, &value) && value == 777);
