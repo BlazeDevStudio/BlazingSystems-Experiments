@@ -1398,3 +1398,15 @@ The pre-documentation Full #46365385502 validate job 141669961852 failed only at
 - Focused CI for this new source/test commit: PENDING at handover preparation. Full integration remains subject to CORE/QA controller parity.
 
 **Disposition:** coin/relay admission DENIED; SIMULATED / CI pending; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## PHX-HARDWARE UTC18 — exact-source correction and deny-only model result
+
+- Initial mutation-helper attempt at `ace9525facbad880ca04fee2b077ddda335c776d` failed in the host test because the new mutation helper called the existing poll-guard rejection helper with the wrong signature. This was a test-harness defect, not a firmware compile failure.
+- Corrected source/test commit: `66c16bc59841c62bc640fcf7ea04fe3714a2629c`.
+- Exact-source Poll run [#46481244185](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481244185), job `142068831151`: PASS. The host lab reports both boards' deny-only logical relay-off source checks, 8/8 deny-preflight mutations rejected, 14/14 poll-window mutations rejected, and the raw-sample gap remains MODEL_ONLY with COIN_ADMISSION=DENIED.
+- Native Synthetic Journal [#46481244171](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481244171), job `142068838774`: PASS.
+- ESP32 PSA compatibility jobs `142068831457` (4.0.0) and `142068831664` (3.3.13) were still in progress at this checkpoint; do not claim their final result here.
+- Full Build [#46481244393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481244393): CI-0701 job `142068868114` PASS; target matrix and QA validation still in progress. This run is on the source commit with pre-correction handover pins and is not the final docs-head acceptance run.
+- Logical relay OFF is source/host evidence only; physical GPIO polarity, relay contact state and electrical recovery remain NOT TESTED. The raw 40 ms pulse model is not proof of a credited coin loss in the current deny-only candidate.
+- No production sketch, controller contract, coin credit, financial state, journal schema, signer, witness, migration or COE destination changed.
