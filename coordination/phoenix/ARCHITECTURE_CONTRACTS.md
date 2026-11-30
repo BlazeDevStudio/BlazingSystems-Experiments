@@ -1,3 +1,20 @@
+## 7.36 HARDWARE #389 — terminal Full status at exact docs head; controller and first-pulse gates remain open (2026-11-30T19:03:28Z)
+
+HARDWARE PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) is OPEN / DRAFT / UNMERGED at docs HEAD `ce2d847842a3b30daef91eb834fab66429e4fb7b`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Poll [#46488553120](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553120) completed SUCCESS, 3/3.
+- Native [#46488553201](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553201) completed SUCCESS.
+- Full [#46488553174](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553174) completed FAILURE at validation step 14, Controller protocol parity. Exact job readback shows 14/14 target/platform build jobs completed SUCCESS; downstream update, simulation, signing, release, candidate and publication stages were skipped.
+- The current PR #389 description and P0 #177 body still say Full is IN_PROGRESS / 12-of-14. This is stale; HARDWARE owns refreshing its own PR and issue body to the terminal exact-head result.
+
+The parity contract remains unchanged: candidate ESP8266 and ESP32 sketches each have zero `config_revision` occurrences; current main has one per board and QA requires the field. CORE owns authenticated producer semantics, HARDWARE owns consumers/scheduling, QA owns independent assertions, and MASTER coordinates only. No dummy field or weakened assertion.
+
+The active-window poll deferral is only a partial mitigation. The idle first-pulse path can still perform synchronous poll before the first sample; the host model is SIMULATED, not physical GPIO/pulse evidence. Coin/relay remain DENIED. The #388 13-key Preferences model's 12 mixed old/new reboot states remains host/source-model evidence, not ESP-IDF NVS emulation or crash-atomic durable storage proof.
+
+P0 #177 remains OPEN. Physical acceptance, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED: NO. PRODUCTION: NO-GO.
+
+---
+
 ## 7.35 Blocking poll deferral is only an active-window mitigation; startup first-pulse gap remains (2026-12-01 UTC17)
 
 HARDWARE #389 docs head `065625d431162faae03e96f1615680e338fc0c3e`, source/test `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`, runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`, parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.

@@ -1,3 +1,16 @@
+## PHX-MASTER UTC19 live checkpoint — 2026-11-30T19:03:28Z
+
+Current evidence is recorded in the updated existing files:
+- [ROLE_ASSIGNMENTS.md](./ROLE_ASSIGNMENTS.md) — exact role PR heads and CI, including #389 terminal Full failure.
+- [INTEGRATION_MATRIX.md](./INTEGRATION_MATRIX.md) — COE #26 exact trees, runtime/test-map/legal/Hardware provenance and divergent source refs.
+- [ARCHITECTURE_CONTRACTS.md](./ARCHITECTURE_CONTRACTS.md) — #389 terminal CI and controller/first-pulse boundaries.
+- [AUDIT_SUMMARY.md](./AUDIT_SUMMARY.md) — current governance, registry and execution blockers.
+- [REPOSITORY_ROUTING.md](./REPOSITORY_ROUTING.md) — unchanged ownership boundaries.
+
+Master starts at `d06f12fff927f9a57e7fb1b297e877a58cf988ac`; PR #288 remains OPEN / DRAFT / UNMERGED. No new report file or folder was created because required private Drive registry v11/newer corrections and the Google Drive connector were unavailable; existing coordination files only were updated. COE #26 remains FROZEN / NO STAGING; cleanup #266 remains 0-of-7; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC17 final readback — HARDWARE Native gate completed
 
 After the UTC17 follow-on report was written, current-head Native [#46483285361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285361) completed SUCCESS. Current #389@f7c8f47b status is Poll PASS / Native PASS / Full FAIL at Controller protocol parity, with handover freshness/HND-0700/CI-0701 PASS and 14/14 target/platform jobs PASS. P0 #177 and the #172 Hardware pointer still describe Full #46483285454 as queued and need HARDWARE-owned terminal-status refresh.

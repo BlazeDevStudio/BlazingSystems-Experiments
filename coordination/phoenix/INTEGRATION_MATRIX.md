@@ -1,3 +1,33 @@
+## PHX-MASTER UTC19 — COE #26 exact-tree, intake and ancestry revalidation (2026-11-30T19:03:28Z)
+
+COE main remains the three-entry structure-only tree at `a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR [#26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26) remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base main@a6513ab4, 205 changed paths. Its current exact file blobs are `Pisowifi/SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and `Pisowifi/MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`.
+
+### Exact recursive trees and source ancestry
+
+- Pinned source `Experiments@6d4c9b487af4d768c4d7627654d119417fcc6e00`: 2,391 entries, non-truncated.
+- Destination PR #26 `COE@b382d233ff06c8791b1028bed3c617cc7b670d12`: 286 entries, non-truncated.
+- Current Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`: 2,341 entries, non-truncated.
+- Within `experiment/openwrt/BlazePwifi/`: pinned source 1,445 files versus current main 1,268; 61 same-path blob/mode changes, 1 added path and 178 removed paths.
+- **New provenance warning:** `OWNERSHIP_ROUTES.json` records source_ref `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, while PR #26 intake pins `6d4c9b487af4d768c4d7627654d119417fcc6e00`. GitHub compare reports these refs as `diverged` (comparison 6d4c9b...f4e8: ahead_by 22, behind_by 1,854), not a simple ancestor/descendant pair. Do not silently normalize either pin; COE integration owner must document the intended source lineage and route baseline before any staging.
+
+### Runtime, tests and map integrity
+
+- 61/61 runtime rows match the exact source and destination Git blob IDs; zero mode mismatches. Actual split is 46 byte-identical / 15 derived, while intake summary says 47 / 14.
+- Intake lists 4 original tests and 15 derived tests. Migration map omits `voucher_txn_journal.sh`; destination blob is `4277a56af800b930135745bb942d62b6d580cb99`.
+- Map `run_focus.sh` SHA `fa1f4f2c6393504499d50659d8bf980caf7ff85b` is stale; exact destination blob is `2b7b861ec63cf811d18d0e63b11a65efd1bec0e9`.
+- Map `member_txn_journal.sh` SHA `01dc9c65ae9d74eaafb403d47aebcd20edd14390` is stale; exact destination blob is `d04df3c6f3ada60b9fda8c8c04230dd31e37019a`.
+- Intake destination branch remains wrong (`feature/pisowifi-cleanup-stabilization)); actual PR branch is `integration/ecosystem-nonproprietary-candidate-20261111`.
+
+### Licensing, Hardware and CI
+
+- Pinned source has 9 LICENSE/NOTICE-named paths including repository-root NOTICE; destination has 4; 4 exact same-path legal blobs match and 5 source legal paths are absent. This is not blanket licensing clearance.
+- Source Hardware routes contain 3 files each for ESP32 and ESP8266; destination contains only one sketch per board. README and test provenance remain incomplete.
+- All five PR #26 workflows remain CANCELLED: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632).
+
+**Disposition: FROZEN / NO STAGING.** No destination copy, move, overwrite, cherry-pick or staging occurred. COE integration owner must reconcile the divergent source refs, correct intake/map/test identities, resolve licensing applicability and complete Hardware provenance, then rerun all five #26 workflows and obtain independent review before Master considers a staging proposal.
+
+---
+
 ## PHX-MASTER UTC17 in-hour correction — COE #26 exact-pin recount
 
 Current COE main is the three-entry structure-only tree at `a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`. The exact PR branch still contains SOURCE_INTAKE blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and MIGRATION_MAP blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9`; intake pins Experiments source `6d4c9b487af4d768c4d7627654d119417fcc6e00` but incorrectly names destination branch `feature/pisowifi-cleanup-stabilization`.

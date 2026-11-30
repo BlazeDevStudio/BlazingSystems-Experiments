@@ -1,5 +1,35 @@
 # Phoenix role assignments and exact-head evidence
 
+## PHX-MASTER UTC19 — live role/CI revalidation (2026-11-30T19:03:28Z)
+
+**Master starting HEAD:** `d06f12fff927f9a57e7fb1b297e877a58cf988ac` on `phoenix/master-coordination`. **PR #288:** OPEN / DRAFT / UNMERGED, head `d06f12fff927f9a57e7fb1b297e877a58cf988ac`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; 322 changed paths, all under `coordination/phoenix/`; no exact-head Actions run returned. Experiments default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; project development branch `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5` (literal branch `development` is absent). Main is one commit ahead of PR #288 base, solely root `promp CallerID` (943 lines); no coordination overlap. No rebase or retarget.
+
+The unchanged `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target is null. No source ownership changed.
+
+| Role | PR / exact head | Exact-head CI | Disposition |
+|---|---|---|---|
+| CORE | [#252](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/252) `c82705f2de865c89ab733b10efa84f26f56a5cc4` | [Build #42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS | CORE-owned; authenticated producer semantics remain with CORE. No CORE files or automation touched. |
+| RENTAL | [#289](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/289) `68928774d0d7cf65adb26bc6b54199a3159d066c` | [Build #43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) PASS; [Native auth #43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS | RENTAL-owned; no source change. |
+| RENTAL | [#328](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/328) `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | [Build #45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21/23 #45622918364, auth/recovery #45622918551 and APK identity #45622918340 PASS | Full Build remains failed; focused passes do not replace it. |
+| PISONET | [#255](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/255) `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | [Windows Release #42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS | PISONET-owned; no source change. |
+| HARDWARE | [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll #46402104131 PASS; Native #46402104117 PASS; Full #46402103951 FAIL | Controller parity remains blocked. |
+| HARDWARE | [#388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) `490c71e67c75a9c33b430759459d87689c7c244e` | Poll [#46454260498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260498) PASS; Build [#46454260483](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260483) FAIL | Host-only 13-write Preferences model still is not NVS or physical durability proof. |
+| HARDWARE | [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) `ce2d847842a3b30daef91eb834fab66429e4fb7b`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@490c71e6 | Poll [#46488553120](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553120) PASS 3/3; Native [#46488553201](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553201) PASS; Full [#46488553174](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553174) terminal FAIL at Controller protocol parity step 14; 14/14 target/platform builds PASS | Current PR/docs head is ce2d. PR #389 and P0 #177 bodies still say Full IN_PROGRESS / 12-of-14; HARDWARE must refresh its own PR and issue. Idle first-pulse remains simulated/unresolved; coin/relay DENIED. |
+| QA | [#290](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/290) `5c29d15994cee1279058f1eca12f2a3180704292` | [Windows synthetic #43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS | QA retains independent assertions. |
+| QA | [#292](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/292) `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run returned | QA evidence missing. |
+| RELEASE | [#291](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/291) `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned | No signing/publishing authority. |
+
+[PR #387](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/387) remains OPEN / DRAFT at `e4bee033e4018392f16547a0d0cdc70b027030be`, based on Master `abb998b13e210b0829bcb1e12c329abc90cc84c5`; its description labels it a Codex review submission and exact-head Actions returned none. It remains unaccepted; no code was copied, cherry-picked, rebased or adopted.
+
+Cleanup #266 remains OPEN / 0-of-7. Automation inventory shows a separate active `Blaze Hourly Production Development` task and this Master task; the exact title `Blaze Production Continuation` was not present. CORE remains reserved and no CORE source or automation was modified.
+
+Private Drive registry v11/newer corrections were not available: no Google Drive connector surfaced and Library search exposed only older v3-v7 registry snapshots. No older snapshot was substituted. Master local suite / `verify_coordination.py` / `test_architecture_contracts.py` remain NOT RUN: ordinary `git ls-remote` failed DNS resolution for github.com. Master branch protection remains UNKNOWN; Experiments main/development and COE main report `protected=false`; repository rulesets are empty.
+
+**PRODUCTION NO-GO.** No merge, release, signing, secret provisioning, hardware flash, physical test, payment operation, destination migration or customer cutover occurred.
+
+---
+
+
 **Last verified:** 2026-12-01, UTC17 follow-on after HARDWARE UTC18 head advance.  
 **Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
 **Master branch:** `phoenix/master-coordination` (starting head `fc57dc401a0ff8d685e21064ec8bfc52acda5c23`; this document is part of its next coordination-only commit).  

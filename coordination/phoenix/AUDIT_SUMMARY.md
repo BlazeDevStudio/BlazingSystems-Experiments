@@ -1,3 +1,19 @@
+## PHX-MASTER UTC19 — current live state and execution limits (2026-11-30T19:03:28Z)
+
+Master branch `phoenix/master-coordination` starts at `d06f12fff927f9a57e7fb1b297e877a58cf988ac`; PR #288 is OPEN / DRAFT / UNMERGED, head d06f, base main@`f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Experiments main is `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development branch `blazepwifi-v0.5.3-development` is `aad3aade72c1156eecba1fed30907c6d0283b2c5`. Main is one commit ahead of the PR base, only root `promp CallerID` (943 lines); no coordination overlap. No rebase/retarget. PR #288 has 322 changed paths, all under `coordination/phoenix/`; no exact-head Actions run returned.
+
+HARDWARE #389@ce2d: Poll #46488553120 PASS 3/3; Native #46488553201 PASS; Full #46488553174 terminal FAIL at Controller protocol parity step 14, while 14/14 target/platform builds PASS. PR #389 and P0 #177 still advertise Full IN_PROGRESS / 12-of-14; HARDWARE owns refreshing those records. P0 first-pulse remains simulated/unresolved; coin/relay DENIED. CORE producer / HARDWARE consumer / QA assertion ownership remains unchanged.
+
+COE #26 remains FROZEN / NO STAGING. Exact trees 2,391 source / 286 destination; 61/61 runtime source/destination blobs match, actual 46 identical / 15 derived vs intake 47 / 14. Map omits voucher journal, has two stale hashes and wrong destination branch; legal inventory and Hardware provenance remain incomplete. New source-lineage discrepancy: ownership manifest source_ref f4e8 and intake source pin 6d4c9b compare as DIVERGED (22 ahead / 1,854 behind), so neither may be silently substituted. All five #26 workflows remain CANCELLED. No destination writes.
+
+Cleanup #266 remains OPEN / 0-of-7. PR #387 remains unaccepted, Codex-labelled, no exact-head CI, and no code adopted. Experiments main/development and COE main report protected=false; rulesets empty; Master protection UNKNOWN. Private Drive registry v11/newer corrections and canonical artifact manifest/sync ledger were not available: no Google Drive connector surfaced; Library search exposed only older v3-v7 registry snapshots. No older snapshot substituted. No new folder/report artifact was created; only existing coordination documents were updated.
+
+Ordinary local `git ls-remote` failed DNS resolution for github.com. No local checkout exists; Master verifier, architecture tests and full Python suite remain NOT RUN. Exact-head CI was inspected via GitHub; this is not local test execution.
+
+**PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified. No merge, release, signing, secret provisioning, flash, physical test, payment operation, financial migration or customer cutover occurred.
+
+---
+
 ## PHX-MASTER UTC17 final readback — HARDWARE Native gate completed
 
 After the UTC17 follow-on report was written, current-head Native [#46483285361](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285361) completed SUCCESS. Current #389@f7c8f47b status is Poll PASS / Native PASS / Full FAIL at Controller protocol parity, with handover freshness/HND-0700/CI-0701 PASS and 14/14 target/platform jobs PASS. P0 #177 and the #172 Hardware pointer still describe Full #46483285454 as queued and need HARDWARE-owned terminal-status refresh.
