@@ -166,8 +166,8 @@ def validate_form_contract(source: str) -> str:
         call_positions[label] = position
 
     verify_position = save_code.find("verifyWifi(newSsid,newPass)")
-    mutate_position = save_code.find("cfg.ssid=newSsid")
-    persist_position = save_code.find("saveConfig()")
+    mutate_position = save_code.find("Config candidate=cfg;")
+    persist_position = save_code.find("saveConfig(candidate)")
     if not (
         0 <= call_positions["debounce"] < verify_position
         and 0 <= call_positions["pulse-group"] < verify_position
@@ -200,13 +200,13 @@ def validate_form_contract(source: str) -> str:
         raise AssertionError(
             "ESP32_TIMING_FORM_FAIL: invalid timing input must return HTTP 400 before side effects"
         )
-    if "cfg.coinDebounceMs=newDebounceMs;" not in save_handler:
+    if "candidate.coinDebounceMs=newDebounceMs;" not in save_handler:
         raise AssertionError(
-            "ESP32_TIMING_FORM_FAIL: validated debounce value is not assigned"
+            "ESP32_TIMING_FORM_FAIL: validated debounce value is not staged in the candidate config"
         )
-    if "cfg.pulseGroupMs=newPulseGroupMs;" not in save_handler:
+    if "candidate.pulseGroupMs=newPulseGroupMs;" not in save_handler:
         raise AssertionError(
-            "ESP32_TIMING_FORM_FAIL: validated pulse-group value is not assigned"
+            "ESP32_TIMING_FORM_FAIL: validated pulse-group value is not staged in the candidate config"
         )
     return parser
 
@@ -459,8 +459,8 @@ def main() -> None:
         1,
     )
     late_pulse_source = late_pulse_source.replace(
-        "    cfg.ssid=newSsid;",
-        "    if (!parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)) { web.send(400,\"text/plain\",\"invalid\"); return; }\n    cfg.ssid=newSsid;",
+        "    Config candidate=cfg;",
+        "    if (!parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)) { web.send(400,\"text/plain\",\"invalid\"); return; }\n    Config candidate=cfg;",
         1,
     )
     expect_rejected(
@@ -483,26 +483,30 @@ def main() -> None:
 
 def validate_save_config_contract(source: str) -> str:
     try:
-        save = extract_function(source, "bool saveConfig()")
+        save = extract_function(source, "bool saveConfig(const Config &candidate)")
         setup_portal = extract_function(source, "void setupPortal()")
     except AssertionError as exc:
         raise AssertionError(f"ESP32_CONFIG_SAVE_FAIL: {exc}") from exc
 
     save_code = mask_non_code(save)
+    if "cfg." in save_code:
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: persistence must read only the staged candidate, never mutate active cfg"
+        )
     expected_writes = (
-        ("ssid", "putString", "cfg.ssid"),
-        ("pass", "putString", "cfg.pass"),
-        ("server", "putString", "cfg.server"),
-        ("key", "putString", "cfg.key"),
-        ("id", "putString", "cfg.id"),
-        ("coinpin", "putInt", "cfg.coinPin"),
-        ("ledpin", "putInt", "cfg.insertLedPin"),
-        ("relaypin", "putInt", "cfg.relayPin"),
-        ("coinlow", "putBool", "cfg.coinActiveLow"),
-        ("relayhi", "putBool", "cfg.relayActiveHigh"),
-        ("ledhi", "putBool", "cfg.ledActiveHigh"),
-        ("debounce", "putUInt", "cfg.coinDebounceMs"),
-        ("groupms", "putUInt", "cfg.pulseGroupMs"),
+        ("ssid", "putString", "candidate.ssid"),
+        ("pass", "putString", "candidate.pass"),
+        ("server", "putString", "candidate.server"),
+        ("key", "putString", "candidate.key"),
+        ("id", "putString", "candidate.id"),
+        ("coinpin", "putInt", "candidate.coinPin"),
+        ("ledpin", "putInt", "candidate.insertLedPin"),
+        ("relaypin", "putInt", "candidate.relayPin"),
+        ("coinlow", "putBool", "candidate.coinActiveLow"),
+        ("relayhi", "putBool", "candidate.relayActiveHigh"),
+        ("ledhi", "putBool", "candidate.ledActiveHigh"),
+        ("debounce", "putUInt", "candidate.coinDebounceMs"),
+        ("groupms", "putUInt", "candidate.pulseGroupMs"),
     )
     positions = []
     for key, method, field in expected_writes:
@@ -544,11 +548,11 @@ def validate_save_config_contract(source: str) -> str:
     save_handler = setup_portal[post_handlers[0].start():]
     handler_code = mask_non_code(save_handler)
     guarded_calls = list(
-        re.finditer(r"\bif\s*\(\s*!\s*saveConfig\s*\(\s*\)\s*\)\s*\{", handler_code)
+        re.finditer(r"\bif\s*\(\s*!\s*saveConfig\s*\(\s*candidate\s*\)\s*\)\s*\{", handler_code)
     )
-    if len(guarded_calls) != 1 or len(re.findall(r"\bsaveConfig\s*\(", handler_code)) != 1:
+    if len(guarded_calls) != 1 or len(re.findall(r"\bsaveConfig\s*\(\s*candidate\s*\)", handler_code)) != 1:
         raise AssertionError(
-            "ESP32_CONFIG_SAVE_FAIL: setup POST must have one guarded saveConfig call"
+            "ESP32_CONFIG_SAVE_FAIL: setup POST must have one guarded candidate save call"
         )
     guard_start = guarded_calls[0].start()
     error_send = handler_code.find("web.send(500", guard_start)
@@ -564,9 +568,30 @@ def validate_save_config_contract(source: str) -> str:
         raise AssertionError(
             "ESP32_CONFIG_SAVE_FAIL: error response must disclose possible partial NVS writes"
         )
-    if "ESP.restart" in failure_branch:
+    if "ESP.restart" in failure_branch or "cfg=candidate;" in failure_branch:
         raise AssertionError(
-            "ESP32_CONFIG_SAVE_FAIL: failed NVS save must not reboot"
+            "ESP32_CONFIG_SAVE_FAIL: failed NVS save must not reboot or activate the candidate config"
+        )
+    for required in (
+        "denyRemoteControl();",
+        "WiFi.disconnect();",
+        "WiFi.begin(cfg.ssid.c_str(),cfg.pass.c_str());",
+        "startSetupAp();",
+        "Previous in-memory settings were retained",
+        "partially updated",
+    ):
+        if required not in failure_branch:
+            raise AssertionError(
+                "ESP32_CONFIG_SAVE_FAIL: failure must retain active cfg, reassert deny, and restore the previous network/AP"
+            )
+    candidate_commit = handler_code.find("cfg=candidate;", error_return)
+    if not (error_return < candidate_commit < success_send):
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: candidate config may become active only after persistence succeeds"
+        )
+    if len(re.findall(r"\bcfg\s*=\s*candidate\s*;", handler_code)) != 1:
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: setup POST must activate the candidate exactly once after save success"
         )
     return save
 
@@ -611,23 +636,55 @@ struct MockPreferences {
 };
 
 Config cfg;
+Config candidate;
 MockPreferences prefs;
+
+void assertActiveConfigUnchanged() {
+    assert(cfg.ssid == "ssid");
+    assert(cfg.pass == "pass");
+    assert(cfg.server == "10.0.0.1");
+    assert(cfg.key == "key");
+    assert(cfg.id == "vendo-01");
+    assert(cfg.coinPin == 27);
+    assert(cfg.insertLedPin == 2);
+    assert(cfg.relayPin == 26);
+    assert(cfg.coinActiveLow);
+    assert(cfg.relayActiveHigh);
+    assert(cfg.ledActiveHigh);
+    assert(cfg.coinDebounceMs == 40);
+    assert(cfg.pulseGroupMs == 400);
+}
 """ + save + r"""
 
 int main() {
+    candidate.ssid = "candidate-ssid";
+    candidate.pass = "candidate-pass";
+    candidate.server = "192.0.2.10";
+    candidate.key = "candidate-key";
+    candidate.id = "candidate-vendo";
+    candidate.coinPin = 33;
+    candidate.insertLedPin = 4;
+    candidate.relayPin = 25;
+    candidate.coinActiveLow = false;
+    candidate.relayActiveHigh = false;
+    candidate.ledActiveHigh = false;
+    candidate.coinDebounceMs = 100;
+    candidate.pulseGroupMs = 800;
+
     for (int failure = 0; failure < 13; ++failure) {
         prefs = MockPreferences(failure);
-        assert(!saveConfig());
+        assert(!saveConfig(candidate));
         assert(prefs.calls == failure + 1);
+        assertActiveConfigUnchanged();
     }
 
     prefs = MockPreferences(-1);
-    assert(saveConfig());
+    assert(saveConfig(candidate));
     assert(prefs.calls == 13);
+    assertActiveConfigUnchanged();
     return 0;
 }
 """
-
 
 if __name__ == "__main__":
     main()
