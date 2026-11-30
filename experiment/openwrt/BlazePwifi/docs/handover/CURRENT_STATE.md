@@ -1,3 +1,17 @@
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — BLOCKED PENDING MASTER STACK SELECTION
+
+- **PR/branch:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, OPEN / DRAFT / UNMERGED; base #239@d83b715b116185107737fef721c2eece8feebf39.
+- **Source/test SHA:** `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`; preflight SHA `f555ad16347846bdb81d7fd081a7ebd423968497`.
+- **Change:** isolated sketch SHA-256-to-hex helper; Mbed TLS 2/3 legacy SHA256, Mbed TLS 4 PSA Crypto. No HMAC, response authentication, producer contract, request schema, coin/relay, GPIO, finance, witness or migration changes.
+- **Exact evidence:** focused [#46524452596](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46524452596) PASS (Mbed TLS 2/3 vectors, PSA4 init/hash/length failure injection, deny guards); Native [#46524452533](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46524452533) PASS; ControllerAuth focused [#46524452298](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46524452298) PASS. Full [#46524437815](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46524437815) terminal FAIL at handover freshness because the ledger lacked a dated `## 2026-` entry; target/platform jobs 14/14 PASS including ESP32 and Android. Duplicate PR Full #46524452668 had the same handover failure plus transient core-install failures.
+- **Safety:** `kCoinAdmissionEnabled=false`; ControllerAuthV1Lab admission helpers remain false. No flash/reset/signing/real money/migration/deployment.
+- **Governance blocker:** current Master role matrix selects #386/#388/#389 and omits #254; prior #254 conversation says explicit stack selection is pending. Do not retarget, rebase or merge until Master decides.
+- **Next exact action:** Master selects #254 child-stack placement versus moving the SHA-only fix to #239; then re-run Full at the synchronized docs head and request QA review.
+
+## NEXT EXACT ACTION
+
+Await PHX-MASTER's explicit stack selection for the SHA-only ESP32 compatibility change on #254. Do not change the PR base or merge it. After selection, verify parent/child HEADs again, run exact-head Full and obtain QA review. Keep all admission paths denied.
+
 ## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT (IN PROGRESS)
 
 - **Owner:** PHX-HARDWARE. **Branch:** `phoenix/hardware-core252-deny-consumer-20261030`. **PR:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), stacked on deny-only [#239](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/239).

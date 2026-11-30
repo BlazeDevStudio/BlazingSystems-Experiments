@@ -52,3 +52,13 @@ The non-actuating helper cleanup from source commit `3692ddf889470da8a002e9a16bf
 The native lab exposed an out-of-bounds read when `hex64(const char *)` inspected byte 65 of a parser-owned 64-byte non-NUL-terminated digest span. The helper now requires explicit lengths for digest and signature spans and for canonical HMAC input. It validates exactly 64 digest/signature bytes and hashes/HMACs exactly the supplied byte counts; no terminator scan or `strlen` is used on parser-owned spans. The focused workflow compiles with AddressSanitizer and UndefinedBehaviorSanitizer so the regression remains visible.
 
 This is a lab-only helper API change. It does not change CORE's producer contract, wire format, application intake, coin admission, GPIO or relay behavior. Both admission helpers remain hard-coded false.
+
+
+## ESP32 sketch SHA-256 provider compatibility — 2026-12-01
+
+The application sketch's existing `hexDigest()` now delegates to `Sha256Compat.h`. That small adapter preserves SHA-256 output bytes and lowercase hexadecimal formatting while selecting the platform API from `MBEDTLS_VERSION_MAJOR`: Mbed TLS 2.x/3.x uses the legacy `mbedtls_sha256_*_ret` functions; Mbed TLS 4 uses `psa_crypto_init()` and `psa_hash_compute(PSA_ALG_SHA_256,...)`. Any init/hash/output-length failure returns false and the sketch returns an empty digest.
+
+This is **not** the ControllerAuthV1Lab HMAC adapter. `ControllerAuthV1Lab.h` remains explicitly restricted to reviewed Mbed TLS 2.x/3.x APIs; Mbed TLS 4 HMAC support is still rejected pending its own separately reviewed PSA adapter. The sketch SHA-256 adapter does not authenticate controller responses, define CORE's producer contract, change the wire format, admit coins or energize a relay. Phase A remains deny-only.
+
+Focused host tests cover real Mbed TLS SHA-256 vectors and a PSA-4 test double with injected initialization, hash and output-length failures. The real ESP32 target compile is separately evidenced by the Full target job; the PSA test double is not physical or target-runtime acceptance.
+

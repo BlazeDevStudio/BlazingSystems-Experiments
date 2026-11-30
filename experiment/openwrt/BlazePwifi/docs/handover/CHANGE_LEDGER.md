@@ -13,3 +13,19 @@
 - Full [44683292995](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44683292995), validation job 136112096462: FAILED mandatory handover freshness because canonical handovers predated the narrow handover. ESP8266 passed; other jobs were running at last read. No Full PASS.
 - Canonical handovers updated after narrow handover; new exact-head Full run must confirm freshness.
 - LAB ONLY / HARDWARE NOT TESTED / PRODUCTION NO-GO.
+
+
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT
+
+- **scope / priority:** ESP32 sketch SHA-256 provider compatibility; P2 build compatibility.
+- **status:** validated source change; PR placement blocked pending explicit Master stack selection.
+- **branch / base:** `phoenix/hardware-core252-deny-consumer-20261030` / #239@`d83b715b116185107737fef721c2eece8feebf39`.
+- **commits:** preflight `f555ad16347846bdb81d7fd081a7ebd423968497`; source/test `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`.
+- **paths:** ESP32 `BlazePwifiVendo32.ino`, new `Sha256Compat.h`, native Mbed TLS vector test, PSA4 failure-injection test and fixtures, focused GitHub Actions workflow.
+- **RED:** prior Full #44683629491 at 84c442a failed ESP32 compile because core 4.0.0 lacks `mbedtls/sha256.h`; handover gate also failed due no dated ledger heading.
+- **GREEN / focused:** #46524452596 job 142221618411 PASS (Mbed TLS 2/3 vectors, PSA4 init/hash/length failure injection, deny checks); Native #46524452533 job 142221618761 PASS; ControllerAuth focused #46524452298 job 142221618260 PASS.
+- **Full exact source:** #46524437815 at 20d28b terminal FAIL at validation job 142221675824 because CHANGE_LEDGER lacked `## 2026-`; all 14/14 target/platform jobs PASS including ESP32 142221676123 and Android 142221676339. Duplicate PR run #46524452668 had transient ESP32/ESP8266 core-install failures plus the same handover failure.
+- **behavior / rollback:** SHA-256 digest bytes and lowercase hex remain unchanged on success; errors return false/empty digest. ControllerAuthV1Lab remains Mbed TLS 2/3 only; no PSA HMAC adapter. Revert the isolated header, sketch include/call and focused tests/workflow if rejected. No protocol, coin, relay, GPIO, financial, witness or migration changes.
+- **blockers:** Master role matrix does not select #254; prior #254 comment says stack selection pending. CORE producer contract and QA parity remain separate cross-role work.
+- **NEXT ACTION:** Master explicitly selects #254 child placement or directs moving this compatibility fix to #239; then run Full at the synchronized docs head and obtain QA review. Production remains NO-GO.
+
