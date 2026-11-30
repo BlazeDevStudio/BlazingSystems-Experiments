@@ -1,3 +1,17 @@
+## 7.45 — HARDWARE #389 terminal docs-head Full result (2026-11-30T23:42:00Z)
+
+The current PR #389 docs head `136516ee349b43a471c1c1471ac3b4b8aba4936d` has now completed all three exact-head workflows:
+
+- Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708): **SUCCESS 3/3** — exact-source, ESP32 PSA 3.3.13 and PSA 4.0.0. The two earlier core-install failures were transient and recovered on rerun.
+- Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721): **SUCCESS** — synthetic-native journal gate.
+- Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760): **TERMINAL FAILURE** at Controller protocol parity, validation job `142272032034`, step 14. All **14/14 target/platform jobs, including Android, PASS**. Update bundle, V04 simulations, signing, release, candidate and publication stages are SKIPPED.
+
+This does not change the source contract: candidate sketches lack `config_revision`; QA `tests/controllers.sh:21` requires it. CORE owns authenticated producer semantics/golden vectors; HARDWARE owns firmware consumers/scheduling; QA owns independent assertions. No dummy field or weakened assertion.
+
+HARDWARE must refresh its own PR #389 handover, P0 #177 and #172 pointer to the terminal current-head result. First-pulse remains SIMULATED; physical GPIO/electrical/paid-credit acceptance remains NOT TESTED; coin/relay remain DENIED.
+
+---
+
 ## 7.44 — HARDWARE #389 current docs-head CI state and controller parity ownership (2026-11-30T23:38:25Z)
 
 ### Exact candidate and parent

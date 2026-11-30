@@ -1,3 +1,12 @@
+## PHX-MASTER UTC23 follow-up — #389 docs-head CI now terminal (2026-11-30T23:42:00Z)
+
+- Current HARDWARE #389 docs HEAD `136516ee349b43a471c1c1471ac3b4b8aba4936d` now has terminal exact-head results: Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708) SUCCESS 3/3 (exact-source and both ESP32 PSA versions; the earlier core-install failures recovered on rerun); Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721) SUCCESS; Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760) terminal FAILURE at Controller protocol parity, validation job `142272032034`, step 14.
+- All 14/14 target/platform jobs, including Android, completed PASS. Update bundle, V04 simulations, signing, release, candidate and publication jobs were SKIPPED after validation failed.
+- This terminal result supersedes the earlier same-hour in-progress snapshot. PR #389 remains OPEN / DRAFT / UNMERGED. P0 #177 and the #172 Hardware pointer still need HARDWARE-owned refresh to the terminal current-head result.
+- No firmware source, QA assertion, COE destination, owner branch or route changed. Coin/relay remain DENIED; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC23 — exact-head refresh, HARDWARE #389 live CI and COE intake audit (2026-11-30T23:38:25Z)
 
 - Starting Master HEAD: `4abccc17a1d525448e7d5ed9fccd7c22b5703c61`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. This checkpoint updates existing coordination documents only.

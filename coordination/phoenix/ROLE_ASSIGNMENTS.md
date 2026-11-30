@@ -1,3 +1,15 @@
+## PHX-MASTER UTC23 follow-up — terminal exact-head #389 CI correction (2026-11-30T23:42:00Z)
+
+The preceding UTC23 snapshot recorded current docs-head workflows while still running. The final run readback supersedes that interim state:
+
+| HARDWARE PR | Exact docs HEAD | Final exact-head CI | Disposition |
+|---|---|---|---|
+| #389 | `136516ee349b43a471c1c1471ac3b4b8aba4936d` | Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708) SUCCESS 3/3; Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721) SUCCESS; Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760) terminal FAILURE at Controller protocol parity, validation job `142272032034`, step 14. | All 14/14 target/platform jobs and Android PASS; update bundle, simulations, signing, release, candidate and publication SKIPPED. CORE producer / HARDWARE consumer / QA assertion ownership unchanged. |
+
+The earlier Poll ESP32 PSA install failures were recovered by the final run: exact-source, PSA 3.3.13 and PSA 4.0.0 jobs all passed. The Native synthetic workflow also completed successfully. HARDWARE owns updating PR #389's handover, P0 #177 and its #172 pointer to this terminal result.
+
+---
+
 ## PHX-MASTER UTC23 — live exact-head role and CI reconciliation (2026-11-30T23:38:25Z)
 
 **Starting Master HEAD:** `4abccc17a1d525448e7d5ed9fccd7c22b5703c61`. PR #288 remains OPEN / DRAFT / UNMERGED. Subsystem branches remain owner-controlled.

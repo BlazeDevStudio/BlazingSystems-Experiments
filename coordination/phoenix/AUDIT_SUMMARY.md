@@ -1,3 +1,15 @@
+## PHX-MASTER UTC23 follow-up — #389 exact-head CI terminal classification (2026-11-30T23:42:00Z)
+
+The current #389 docs head `136516ee349b43a471c1c1471ac3b4b8aba4936d` is no longer pending:
+
+- Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708): SUCCESS 3/3; exact-source and both ESP32 PSA core versions passed after transient install failures.
+- Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721): SUCCESS.
+- Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760): terminal FAILURE at controller parity step 14; all 14/14 target/platform jobs and Android PASS; update/simulation/signing/release/candidate/publication skipped.
+
+This is a terminal CI failure, not an in-progress Full run and not a target-build failure. The remaining blocker is the CORE/HARDWARE/QA controller contract. P0 #177 and the #172 Hardware pointer require HARDWARE-owned terminal status refresh. No Master source ownership or production gate changes.
+
+---
+
 ## PHX-MASTER UTC23 — live refs, CI, governance and execution limits (2026-11-30T23:38:25Z)
 
 ### Exact branch and integration refs
