@@ -164,6 +164,33 @@ def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
     return observed_samples, poll_count
 
 
+def assert_first_pulse_gap_source(source: str, board: str) -> None:
+    """Confirm the idle blocking-poll path still precedes the first coin sample.
+
+    This is a gap characterization, not an acceptance assertion: no coin GPIO
+    interrupt capture path exists in these sketches, so a pulse beginning while
+    the synchronous poll blocks cannot be sampled by loop().
+    """
+    masked_source = mask_non_code(source)
+    interrupt_patterns = (
+        r"\\battachInterrupt(?:Arg)?\\s*\\(",
+        r"\\bgpio_isr_handler_add\\s*\\(",
+    )
+    if any(re.search(pattern, masked_source) for pattern in interrupt_patterns):
+        raise AssertionError(
+            f"{board}: coin interrupt capture path changed; re-evaluate first-pulse model"
+        )
+
+    loop = extract_function(source, "void loop()")
+    calls = _poll_calls(loop)
+    masked_loop = mask_non_code(loop)
+    sample = re.search(r"\\bdigitalRead\\s*\\(\\s*runCoinPin\\s*\\)", masked_loop)
+    if len(calls) != 1 or not sample or sample.start() <= calls[0].end():
+        raise AssertionError(
+            f"{board}: expected the synchronous poll to precede the first loop coin sample"
+        )
+
+
 def verify_schedule_model() -> tuple[int, int]:
     if not should_poll(True, True, False, 0, False):
         raise AssertionError("idle connected device should be allowed to poll")
@@ -261,6 +288,30 @@ def verify_schedule_model() -> tuple[int, int]:
     )
     if idle_polls != 1 or idle_samples != 0:
         raise AssertionError("idle poll must retain the modeled synchronous block")
+    print(
+        "P0_FIRST_PULSE_IDLE_POLL_GAP_REPRODUCED "
+        "pulse_start_ms=2000 pulse_width_ms=40 poll_block_ms=3500 "
+        "samples=0 polls=1 MODEL_ONLY=1"
+    )
+
+    reference_samples, reference_polls = simulate_loop_schedule(
+        lambda *_state: False,
+        connected=True,
+        insert_mode=False,
+        pending_pulses=0,
+        pending_ready=False,
+        pulse_start_ms=pulse_start_ms,
+        pulse_width_ms=pulse_width_ms,
+        duration_ms=duration_ms,
+        period_ms=period_ms,
+        poll_block_ms=poll_block_ms,
+    )
+    if reference_polls != 0 or reference_samples != pulse_width_ms // period_ms:
+        raise AssertionError("nonblocking reference must preserve all first-pulse samples")
+    print(
+        "P0_NONBLOCKING_POLL_REFERENCE_MODEL_PASS "
+        f"samples={reference_samples} polls={reference_polls} MODEL_ONLY=1"
+    )
 
     cadence_samples, cadence_polls = simulate_loop_schedule(
         should_poll,
@@ -290,8 +341,10 @@ def main() -> int:
     for board, path in SKETCHES.items():
         source = path.read_text(encoding="utf-8")
         assert_poll_window_guard(source, board)
+        assert_first_pulse_gap_source(source, board)
         mutation_count += verify_mutations(source, board)
 
+    print("P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent")
     observed, loop_ticks = verify_schedule_model()
     print("POLL_WINDOW_DEFERRAL_SOURCE_PASS boards=2")
     print(f"POLL_WINDOW_DEFERRAL_MUTATIONS_REJECTED cases={mutation_count}")
