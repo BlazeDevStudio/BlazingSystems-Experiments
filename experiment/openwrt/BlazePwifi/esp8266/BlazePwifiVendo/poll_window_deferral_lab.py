@@ -192,6 +192,86 @@ def assert_first_pulse_gap_source(source: str, board: str) -> None:
         )
 
 
+
+def assert_deny_only_poll_preflight(source: str, board: str) -> None:
+    """Bind the idle-poll schedule model to the current deny-only relay gate.
+
+    The raw GPIO sample gap is not evidence of a credited coin loss while the
+    candidate keeps coin admission denied. Require logical relay OFF before
+    the blocking poll and after it; physical polarity remains unverified.
+    """
+    loop = extract_function(source, "void loop()")
+    masked_loop = mask_non_code(loop)
+    polls = _poll_calls(loop)
+    if len(polls) != 1:
+        raise AssertionError(f"{board}: expected one bounded synchronous poll call")
+
+    poll = polls[0]
+    pre_guard = masked_loop.rfind("denyRemoteControl();", 0, poll.start())
+    post_guard = masked_loop.find("denyRemoteControl();", poll.end())
+    if pre_guard < 0 or poll.start() - pre_guard > 80:
+        raise AssertionError(f"{board}: logical coin deny must immediately precede blocking poll")
+    if post_guard < 0 or post_guard - poll.end() > 80:
+        raise AssertionError(f"{board}: logical coin deny must immediately follow blocking poll")
+
+    deny = mask_non_code(extract_function(source, "void denyRemoteControl()"))
+    for name in ("controllerEnabled", "coinEnabled", "relayEnabled", "insertMode"):
+        if not re.search(rf"\\b{name}\\s*=\\s*false\\s*;", deny):
+            raise AssertionError(f"{board}: denyRemoteControl must clear {name}")
+    if not re.search(r"\\bapplyOutputs\\s*\\(\\s*\\)\\s*;", deny):
+        raise AssertionError(f"{board}: denyRemoteControl must apply output state")
+    if re.search(r"\\brelayEnabled\\s*=\\s*(?:true|1)\\b", deny):
+        raise AssertionError(f"{board}: denyRemoteControl must not enable relay")
+
+    apply = mask_non_code(extract_function(source, "void applyOutputs()"))
+    relay_off = re.compile(
+        r"if\\s*\\(\\s*relayEnabled\\s*\\)\\s*"
+        r"writeLogical\\s*\\(\\s*runRelayPin\\s*,\\s*accepting\\s*,\\s*runRelayActiveHigh\\s*\\)\\s*;\\s*"
+        r"else\\s*writeLogical\\s*\\(\\s*runRelayPin\\s*,\\s*false\\s*,\\s*runRelayActiveHigh\\s*\\)\\s*;"
+    )
+    if not relay_off.search(apply):
+        raise AssertionError(f"{board}: relay-disabled branch must write logical OFF")
+    print(f"POLL_DENY_ONLY_LOGICAL_RELAY_OFF_SOURCE_PASS {board} PHYSICAL_POLARITY=NOT_TESTED")
+
+
+def verify_deny_only_poll_mutations(source: str, board: str) -> int:
+    def replace_function(signature: str, old: str, new: str) -> str:
+        original = extract_function(source, signature)
+        if old not in original:
+            raise AssertionError(f"{board}: mutation setup missing {old!r} in {signature}")
+        mutated = original.replace(old, new, 1)
+        return source.replace(original, mutated, 1)
+
+    loop = extract_function(source, "void loop()")
+    masked_loop = mask_non_code(loop)
+    poll = _poll_calls(loop)[0]
+    pre_guard = masked_loop.rfind("denyRemoteControl();", 0, poll.start())
+    if pre_guard < 0:
+        raise AssertionError(f"{board}: cannot locate pre-poll deny for mutation setup")
+    no_pre_poll_deny = loop[:pre_guard] + loop[pre_guard + len("denyRemoteControl();"):]
+    mutations = (
+        ("missing-pre-poll-deny", source.replace(loop, no_pre_poll_deny, 1)),
+        ("deny-enables-relay", replace_function(
+            "void denyRemoteControl()", "relayEnabled=false;", "relayEnabled=true;"
+        )),
+        ("deny-skips-output-apply", replace_function(
+            "void denyRemoteControl()", "applyOutputs();", "(void)0;"
+        )),
+        ("relay-disabled-branch-enables-output", replace_function(
+            "void applyOutputs()",
+            "writeLogical(runRelayPin,false,runRelayActiveHigh)",
+            "writeLogical(runRelayPin,true,runRelayActiveHigh)",
+        )),
+    )
+    for label, mutant in mutations:
+        if mutant == source:
+            raise AssertionError(f"{board}: mutation setup did not change source: {label}")
+        expect_rejected(
+            lambda mutant=mutant: assert_deny_only_poll_preflight(mutant, board),
+            f"{board} {label}",
+        )
+    return len(mutations)
+
 def verify_schedule_model() -> tuple[int, int]:
     if not should_poll(True, True, False, 0, False):
         raise AssertionError("idle connected device should be allowed to poll")
@@ -290,9 +370,9 @@ def verify_schedule_model() -> tuple[int, int]:
     if idle_polls != 1 or idle_samples != 0:
         raise AssertionError("idle poll must retain the modeled synchronous block")
     print(
-        "P0_FIRST_PULSE_IDLE_POLL_GAP_REPRODUCED "
+        "P0_FIRST_PULSE_IDLE_RAW_SAMPLE_GAP_REPRODUCED "
         "pulse_start_ms=2000 pulse_width_ms=40 poll_block_ms=3500 "
-        "samples=0 polls=1 MODEL_ONLY=1"
+        "samples=0 polls=1 MODEL_ONLY=1 COIN_ADMISSION=DENIED"
     )
 
     reference_samples, reference_polls = simulate_loop_schedule(
@@ -339,15 +419,20 @@ def verify_schedule_model() -> tuple[int, int]:
 
 def main() -> int:
     mutation_count = 0
+    deny_mutation_count = 0
     for board, path in SKETCHES.items():
         source = path.read_text(encoding="utf-8")
         assert_poll_window_guard(source, board)
         assert_first_pulse_gap_source(source, board)
+        assert_deny_only_poll_preflight(source, board)
         mutation_count += verify_mutations(source, board)
+        deny_mutation_count += verify_deny_only_poll_mutations(source, board)
 
     print("P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent")
     observed, loop_ticks = verify_schedule_model()
     print("POLL_WINDOW_DEFERRAL_SOURCE_PASS boards=2")
+    print("POLL_DENY_ONLY_PREFLIGHT_SOURCE_PASS boards=2")
+    print(f"POLL_DENY_ONLY_PREFLIGHT_MUTATIONS_REJECTED cases={deny_mutation_count}")
     print(f"POLL_WINDOW_DEFERRAL_MUTATIONS_REJECTED cases={mutation_count}")
     print(f"POLL_WINDOW_ACTIVE_SAMPLE_MODEL_PASS period_ms=2 pulse_ms=40 observed_samples={observed} loop_ticks={loop_ticks}")
     print("POLL_WINDOW_PENDING_EVIDENCE_DEFERS_POLL_PASS cases=2")
