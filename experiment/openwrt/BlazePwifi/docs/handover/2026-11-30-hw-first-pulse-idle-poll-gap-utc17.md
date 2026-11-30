@@ -40,3 +40,10 @@ Only `poll_window_deferral_lab.py` changed in the source/test commit. Added a so
 CORE owns authenticated controller producer semantics; QA owns independent protocol assertions; MASTER owns cross-role integration. Hardware requests a coordinated decision between nonblocking poll scheduling and an approved interrupt-capture design. Do not add a dummy API field, weaken QA, or enable coin/relay admission.
 
 **Classification:** source-linked host lab CI VERIFIED; synthetic schedule SIMULATED; physical pulse/electrical recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## Terminal docs-head Full result — #46477143896
+
+> **Terminal docs-head Full:** [#46477143896](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46477143896) completed FAILURE at exact docs HEAD `33195eb5215d958e849400857689a059d497820c`. CI-0701 job `142054294822` and mandatory handover freshness gate passed; validation job `142054412820` failed at QA-owned Controller protocol parity. All **14/14 target/platform jobs passed**, including Android job `142054412835`; downstream update bundle, simulations, signing, release, candidate and publication stages were skipped. The controller parity blocker remains CORE/QA-owned; no dummy `config_revision` was added and no QA assertion was weakened.
+
+All 14/14 target/platform jobs passed, including Android. The validation failure is the independent QA controller-parity gate, not a target build failure. Downstream update/simulation/signing/release/candidate/publication stages skipped. P0 first-pulse gap remains unresolved and model-only; coin/relay remain denied.

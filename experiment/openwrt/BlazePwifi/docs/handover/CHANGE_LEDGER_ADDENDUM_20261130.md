@@ -107,3 +107,14 @@ Full #46467239008 on docs head cda5f8199e55020af5228afca2d13706800a8fc8 complete
 - Source-head Full #46476370152 validation job 142051888346 failed mandatory handover freshness because the docs had not yet been synchronized to source/test 85f25ceb; no controller-parity result claimed from that run.
 - No firmware runtime, controller API, coin/relay state, financial code, signer, witness or COE destination changed. Current candidate remains deny-only.
 - CORE/QA/MASTER must review nonblocking poll vs interrupt-capture design before positive coin admission. Physical pulse/electrical acceptance, 150 power cuts, 30-device/24-hour soak remain NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC17 terminal docs-head Full result
+
+- PR #389 docs HEAD at run: 33195eb5215d958e849400857689a059d497820c; source/test: 85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a; parent #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- Full #46477143896 completed FAILURE. CI-0701 job 142054294822 PASS; mandatory handover freshness gate PASS; validation job 142054412820 FAIL at Controller protocol parity.
+- All 14/14 target/platform jobs PASS, including ESP32, ESP8266, Android and all required firmware target jobs. Android job 142054412835 PASS.
+- Downstream update bundle, V04 simulations, signing, release, candidate and publication stages skipped after mandatory validation failed.
+- The candidate sketches remain missing the authenticated config_revision producer value required by QA. CORE owns producer semantics; QA owns independent parity assertions. No dummy field or weakened test.
+- This terminal result does not resolve the first-pulse idle-poll gap: the 40 ms/3500 ms scenario is SIMULATED only. No physical GPIO/coin capture, electrical recovery, power-cut, soak or production acceptance occurred.
+- Coin/relay admission remains DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
