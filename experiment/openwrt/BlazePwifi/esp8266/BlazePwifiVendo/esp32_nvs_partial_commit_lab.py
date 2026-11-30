@@ -194,7 +194,7 @@ def main() -> None:
         reject("comment-only Preferences decoy changed the parsed write set")
 
     missing_write, removed_count = re.subn(
-        r'(?m)^[ \\t]*if\\(prefs\\.putString\\("id",candidate\\.id\\)==0\\) return false;\\r?\\n',
+        r'(?m)^[ \t]*if\(prefs\.putString\("id",candidate\.id\)==0\) return false;\r?\n',
         "",
         save_config,
         count=1,
