@@ -1,3 +1,18 @@
+## PHX-MASTER UTC21 routing and ownership revalidation — 2026-11-30T21:39:43Z
+
+The exact OWNERSHIP_ROUTES.json blob remains e4db324315a1b3543fec17a148fbf960170fcb29: 11 routes, DRAFT_REVIEW_ONLY, source_ref f4e8a891aed8af86d5fd315d28750a0ac3a7372b, destination candidate COE #26@b382d233ff06c8791b1028bed3c617cc7b670d12, and PHX-MASTER target null. MASTER owns only coordination/phoenix/, architecture/interface contracts, cross-repository provenance and integration matrices. No route or target was changed.
+
+- CORE remains reserved to its separate owner. No CORE source/branch/issue/automation was touched.
+- HARDWARE owns #389, P0 #177, firmware consumers, poll scheduling, its PR body, handovers and append-only ledger. The current linked UTC20 handover still pins e46b06c / Full #46499250764 while PR #389 and #177 now identify 99c4a6b / Full #46509871309. HARDWARE must reconcile its own handover and ledger; MASTER records the discrepancy but does not edit those paths.
+- CORE owns authenticated config_revision producer semantics/golden vectors; HARDWARE owns consumers and scheduling; QA owns independent parity assertions. MASTER does not add a placeholder field or weaken QA.
+- COE integration owner retains PR #26, source pin, SOURCE_INTAKE.json, MIGRATION_MAP.md, test/legal/Hardware provenance, candidate overlap resolution and all destination staging authority. #26 remains FROZEN / NO STAGING. No destination path was copied, moved, overwritten or staged.
+- Repository administrator must establish and independently verify protected branches and required checks. Branch metadata currently reports Experiments main/development/Master and COE main protected=false; both ruleset lists are empty; detailed protection reads return HTTP 403.
+- Registry custodian must provide authorized live Drive v11 and newer corrections. No Google Drive connector surfaced; only older Library snapshots were found. No private Drive IDs, manifest content or sync-ledger content was copied into this public repository.
+
+No merge, rebase, release, signing, secret provisioning, hardware flash, physical test, payment operation, financial migration or customer cutover occurred. Production remains NO-GO.
+
+---
+
 ## PHX-MASTER UTC20 routing and ownership revalidation (2026-11-30T20:37Z)
 
 `OWNERSHIP_ROUTES.json` remains unchanged at blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`, with PHX-MASTER target null. MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repo migration provenance and integration matrices. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source branch or COE destination path was changed.

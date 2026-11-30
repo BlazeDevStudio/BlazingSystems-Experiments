@@ -1,3 +1,37 @@
+## PHX-MASTER UTC21 — COE #26 exact-tree, test, legal and candidate revalidation (2026-11-30T21:39:43Z)
+
+COE main remains at a6513ab4412b4c014eee2863e45cbe32d06cb243. PR #26 remains OPEN / DRAFT / NO-GO / FROZEN at b382d233ff06c8791b1028bed3c617cc7b670d12, branch integration/ecosystem-nonproprietary-candidate-20261111, base main@a6513ab4, 205 changed files. Exact metadata blobs: SOURCE_INTAKE.json 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f; MIGRATION_MAP.md b54fc15d83bc2269de03db8aadd0e76259fd13d9.
+
+### Exact trees and source lineage
+- Recursive trees are non-truncated: pinned Experiments source 6d4c9b487af4d768c4d7627654d119417fcc6e00 = 2,391 entries; COE PR #26 = 286.
+- The ownership manifest source_ref f4e8a891aed8af86d5fd315d28750a0ac3a7372b and intake source pin 6d4c9b487af4d768c4d7627654d119417fcc6e00 compare as DIVERGED: intake pin 1,854 ahead / 22 behind; merge base 8af769249d894851f21efc9fae5eb48e75e9fe5e. Neither ref may be silently substituted.
+- All 61 runtime rows match actual source and destination Git blob IDs and modes at the exact pinned trees (zero row/tree mismatches). Actual byte-identical/derived split is 46/15. Intake runtime statuses agree with 46/15, but intake summary still claims 47/14; summary is stale.
+
+### Test identity and completeness
+- Source tests tree contains 149 files; destination Pisowifi/tests contains 19.
+- Four original test records and 15 derived_tests records are present and source/destination blob/mode identities were inspected. MIGRATION_MAP contains only 14 Pisowifi/tests rows and omits voucher_txn_journal.sh.
+- Stale map hashes: run_focus.sh map fa1f4f2c6393504499d50659d8bf980caf7ff85b vs actual/manifest 2b7b861ec63cf811d18d0e63b11a65efd1bec0e9; member_txn_journal.sh map 01dc9c65ae9d74eaafb403d47aebcd20edd14390 vs actual/manifest d04df3c6f3ada60b9fda8c8c04230dd31e37019a.
+- Intake excluded_or_not_yet_recovered is empty despite 145 source test files not represented in the 4 original + 15 derived destination records. Complete test-tree import is NOT established.
+
+### Legal and Hardware provenance
+- Exact source tree has 9 LICENSE/NOTICE/license.html paths; destination has 4. Five source paths are absent at their mapped path: android/BlazeRentalLauncher/LICENSE; android/BlazeRentalLauncher/assets/license.html; tests/vendor/jsqr-1.4.0/LICENSE; ui/vendor/qrcode/LICENSE; ui/vendor/tabler/LICENSE. Root NOTICE.md is not present in this exact pinned source tree and must not be counted as a missing source path. This is inventory evidence, not legal clearance.
+- Hardware source has 3 files per board (ESP32 and ESP8266, including board READMEs); destination has only 1 sketch per board. Separate Hardware firmware/test provenance is incomplete.
+- PR #26 body claims licensing/privacy P0-1 resolved, while its intake still sets source_admission_complete=false, release_authorized=false, hardware_tested=false and full_ci_tested=false. The claim is not readiness evidence.
+
+### Candidate overlap and exact-head CI
+| Candidate | Changed files | Overlap with #26 | Exact-head CI |
+|---|---:|---:|---|
+| #27 009f70cc2c2775039a5fb072c9d4fdedee76cfc7 | 21 | 21/21 | Case #43079646393 PASS; Hardware/Shared #43079646264 PASS |
+| #35 bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3 | 14 | 4/14 | Case #45897198239 PASS; Sandbox #45897198204 FAIL; Hardware/Shared #45897198326 FAIL; PR body still embeds stale e1ad4fad |
+| #45 9d76a134c1f6512aa40c20ec4d247306a71a8cce | 8 | 3/8 | Overlay/Shell #44295049727 PASS; Case #44295049903 PASS |
+| #49 aeb8ff11b2f5db9a5f86280ab62ab988245f3919 | 7 | 0/7 | Stage 5.1 #44646341873 PASS; Case #44646341992 PASS; Hardware/Shared #44646341922 FAIL |
+| #50 9e5bc61f531146470ba6cb1185b65ae2ac861878 | 6 | 5/6 | Case #46420996967 PASS; Hardware/Shared #46420996968 FAIL |
+| #51 9ccf84ee0e154288d1c2e43e172185ea39cf8e6c | 1 | 0/1 | Case #46421591960 PASS; no Sandbox run returned |
+
+All five #26 workflows at exact head b382d233 remain CANCELLED: Rental #43096752563; Hardware/Shared #43096752800; Overlay/Shell #43096752557; Case #43096752609; Pisonet #43096752632. Individual candidate passes do not establish combined integration acceptance. #26 remains FROZEN / NO STAGING; no destination writes or staging occurred.
+
+---
+
 ## PHX-MASTER UTC20 — COE #26 exact source, test, legal and candidate revalidation (2026-11-30T20:37Z)
 
 COE main remains a three-entry structure-only tree at `a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR [#26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26) remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base main@a6513ab4, 205 changed paths. Exact intake/map blobs remain `Pisowifi/SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and `Pisowifi/MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`.

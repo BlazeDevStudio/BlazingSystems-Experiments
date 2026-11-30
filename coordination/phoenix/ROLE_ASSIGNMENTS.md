@@ -1,3 +1,23 @@
+## PHX-MASTER UTC21 exact-head role/CI refresh — 2026-11-30T21:39:43Z
+
+Starting Master HEAD: 0ffd52e660ae4f94285266ff14206811c2dafdeb (parent 51aee1855642b36fe880a1842769cb9d5ae763c6), branch phoenix/master-coordination. PR #288 is OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. No exact-head Master workflow run or combined status returned.
+
+| Role | Current PR / exact head | Exact-head CI | Ownership / disposition |
+|---|---|---|---|
+| CORE | #252 c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS | CORE-owned/reserved. No CORE source, branch, issue or automation touched. |
+| RENTAL | #289 68928774d0d7cf65adb26bc6b54199a3159d066c; #328 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | #289 Build #43653329229 + native-auth #43653329235 PASS. #328 Build #45622918468 FAIL; API21/23 #45622918364, auth/recovery #45622918551 and APK identity #45622918340 PASS. | RENTAL-owned. Focused passes do not replace #328 full Build failure. |
+| PISONET | #255 d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS | PISONET-owned; no source change. |
+| HARDWARE | #386 a778e12f82371e8fe064f7fb3bb6fc419e7e1517; #388 490c71e67c75a9c33b430759459d87689c7c244e; #389 99c4a6b9500538cb3122deb0c57bac75a904ad56 | #386 Poll #46402104131 + Native #46402104117 PASS; Full #46402103951 FAIL. #388 Poll #46454260498 PASS; Build #46454260483 FAIL. #389 Push Poll #46509856922 PASS 3/3; PR Poll #46509871313 PASS 3/3 after HTTP 618 retry; Native #46509871247 PASS; Full #46509871309 terminal FAIL at Controller protocol parity step 14. | #389 source/test 66c16bc59841c62bc640fcf7ea04fe3714a2629c; runtime guard 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0; parent #388. Android and 14/14 firmware/platform targets PASS; downstream update/simulation/signing/release/publication skipped. HARDWARE owns #177 and its handover. |
+| QA | #290 5c29d15994cee1279058f1eca12f2a3180704292; #292 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | #290 Windows synthetic #43633486963 PASS; #292 no exact-head run | QA owns independent controller parity assertions. |
+| RELEASE | #291 bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head run returned | RELEASE-owned; no source change. |
+| MASTER candidate | #387 e4bee033e4018392f16547a0d0cdc70b027030be | No exact-head run returned | Unaccepted Codex-labelled parallel Master-path candidate; no code adopted or copied. |
+
+Cross-role contract: CORE defines authenticated/versioned config_revision producer semantics and golden vectors; HARDWARE owns firmware consumers and poll scheduling; QA owns independent semantic assertions; MASTER coordinates only. No dummy field, lexical decoy or weakened assertion.
+
+Automation deconfliction: CORE remains reserved to its separately designated owner; no CORE work or automation change was made. The automation inventory shows this enabled Master task and a separate enabled production-development task whose saved prompt is PHX-HARDWARE. The exact title “Blaze Production Continuation” was not present in the returned inventory; no competing worker was started or modified.
+
+---
+
 # Phoenix role assignments and exact-head evidence
 
 ## PHX-MASTER UTC20 exact-head role/CI refresh — 2026-11-30T20:37Z

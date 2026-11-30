@@ -1,3 +1,22 @@
+## 7.41 HARDWARE #389 current-head parity, handover freshness and durable-state boundary (2026-11-30T21:39:43Z)
+
+HARDWARE PR #389 is OPEN / DRAFT / UNMERGED at docs head 99c4a6b9500538cb3122deb0c57bac75a904ad56; source/test 66c16bc59841c62bc640fcf7ea04fe3714a2629c; runtime poll-window guard 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0; parent #388@490c71e67c75a9c33b430759459d87689c7c244e.
+
+- Push Poll #46509856922 PASS 3/3.
+- PR Poll #46509871313 PASS 3/3 after a targeted retry of transient upstream ESP32 PSA 3.3.13 download HTTP 618.
+- Native Synthetic Journal #46509871247 PASS.
+- Full #46509871309 terminal FAILURE. Validation job 142170157509 fails at step 14, Controller protocol parity. Android job 142170157496 PASS; all 14/14 firmware/platform target jobs PASS. Update bundle, V04 simulations, signing, release, candidate and publication jobs are SKIPPED.
+- Exact source readback: candidate ESP32 sketch blob 4b80f2b9695f7170d3eebb8707fa2109f30d2f31 and ESP8266 sketch blob b21e903e701f31f73b65caa132117273694cd992 each contain zero config_revision occurrences. QA controllers.sh blob 53a7af25fdee9a650e10e870c4204e0fb43239c requires config_revision. This confirms the lexical parity failure, not authenticated producer semantics or a runtime payment vulnerability.
+- Ownership is unchanged: CORE owns authenticated/versioned producer semantics and golden vectors; HARDWARE owns firmware consumers and poll scheduling; QA owns independent semantic assertions; MASTER coordinates only. Do not insert a dummy field, lexical decoy or weaken QA.
+
+### Handover freshness discrepancy
+PR #389 and P0 #177 now identify 99c4a6b / Full #46509871309 as current and terminal. However the linked file experiment/openwrt/BlazePwifi/docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc20.md is blob abdcb65bec9eb25c84885ba895a17f9fec48668e and still states tested docs HEAD e46b06c / Full #46499250764. The PR #389 commit 99c4a6b added/updated Hardware-owned handover/ledger records but the linked file remains stale. HARDWARE must refresh the linked handover and canonical ledger to the 99c4a6b exact-head run; MASTER must not edit Hardware-owned paths.
+
+### Physical and financial gates
+The active-window poll deferral still does not close the first-pulse path during an idle synchronous poll. Host schedule model is SIMULATED only, not GPIO/electrical/paid-credit evidence. Coin and relay admission remain DENIED. Parent #388's 13 sequential Preferences writes and host model's 12 mixed old/new reboot states are not ESP-IDF NVS emulation, crash-atomic persistence or physical power-cut proof. P0 #177 remains OPEN. Physical acceptance, 150 real power cuts, 30-device/24-hour soak, protected witness, reversible v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED. HARDWARE ACCEPTED: NO. PRODUCTION: NO-GO.
+
+---
+
 ## 7.40 HARDWARE #389 exact-head Full failure, controller parity and durable-state boundary (2026-11-30T20:37Z)
 
 HARDWARE PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) is OPEN / DRAFT / UNMERGED at docs head `e46b06c9781e738efe85a0dda24e0f8a55a241be`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
