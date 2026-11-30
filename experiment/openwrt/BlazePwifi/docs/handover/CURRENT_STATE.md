@@ -1,3 +1,23 @@
+<!-- PHX-HARDWARE UTC04 COMMENTED-FUNCTION OFFSET REGRESSION:START -->
+> **PHX-HARDWARE UTC04 — source-offset detection for preprocessor deny guards now ignores comment/string decoys.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `464eefec0a24b975c6a79c1bffa69fd6749d5647` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd` · **Master task ID:** null (not assigned).
+>
+> **Defect:** `assert_deny_calls_unconditional()` used `source.find(function)`. A byte-for-byte copy of the extracted `loop()` inside an earlier block comment could shadow the actual code offset, so a deny call wrapped in `#if 0` could evade the conditional-span check.
+>
+> **Test-first RED:** [`139ecf86`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/139ecf86ee4c31f5939b510740e014356321f4b6). Push Poll [#46352188798](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352188798), exact-source job `141628011779`, failed as expected with `commented function decoy hid a preprocessor-conditional deny call`.
+>
+> **Fix:** [`464eefec`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/464eefec0a24b975c6a79c1bffa69fd6749d5647) locates the extracted function by searching `mask_non_code(source)` for `mask_non_code(function)`, preserving offsets while preventing comment/string copies from shadowing the real source.
+>
+> **Exact push Poll** [#46352253048](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352253048): exact-source `141628219658`, ESP32 PSA 3.3.13 `141628219912`, PSA 4.0.0 `141628219949` — all PASS. **Exact PR Poll** [#46352264097](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352264097): exact-source `141628252258`, PSA 3.3.13 `141628252373`, PSA 4.0.0 `141628251901` — final Mbed result to be read back.
+>
+> Exact-source logs include `DENY_PREPROCESSOR_COMMENT_DECOY_OFFSET_REJECTED ESP8266` and `... ESP32`, plus the existing macro/conditional deny mutations, bounded process-tree failures, GPIO polarity, pending-send guards and explicit simulated-only / physical-not-tested markers.
+>
+> The source-only Full run [#46352264034](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352264034) failed the handover-freshness gate because this source commit preceded the synchronized documentation update. A docs-head Full is triggered by this handover commit; the existing QA-owned controller `config_revision` parity blocker remains separate.
+>
+> **Scope:** Hardware-owned host-lab source-offset regression only. No production .ino, controller/API contract, coin/relay admission, pending journal, finance, signer, witness, migration, QA source or COE destination changed. Coin/relay admission remains DENIED. P0 #177 and physical acceptance remain open.
+<!-- PHX-HARDWARE UTC04 COMMENTED-FUNCTION OFFSET REGRESSION:END -->
+
 <!-- PHX-HARDWARE UTC03 PROCESS-RUNNER REGRESSION MODULE SEPARATION:START -->
 > **PHX-HARDWARE UTC03 — shared process runner and its failure-injection suite are now separate modules.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >

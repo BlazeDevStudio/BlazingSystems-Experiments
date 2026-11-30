@@ -3737,3 +3737,12 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Target/platform jobs: 14/14 PASS — ESP8266 141623226244; Android 141623226245; Orange Pi PC 141623226317; optional PC Plus 141623226356; Orange Pi Zero 3 141623226359; ESP32 141623226364; Orange Pi One 141623226365; x86_64 141623226366; optional PC2 141623226370; Ruijie 141623226404; optional Zero2 141623226458; optional Zero 141623226476; optional Zero2W 141623226484; optional One Plus 141623226492.
 - Update bundle, all V04 simulations, candidate gate, signing handoff and release/publication stages SKIPPED. No release or deployment.
 - Exact docs-head Poll #46350641472 and PR Poll #46350647168 both PASS 3/3. Host-lab module separation remains CI VERIFIED; controller contract and physical hardware acceptance remain blocked / NOT TESTED.
+
+## 2026-11-30 UTC04 — Hardware commented-function source-offset regression
+
+- PR #384 remains OPEN / DRAFT / UNMERGED; source/test SHA `464eefec0a24b975c6a79c1bffa69fd6749d5647`, child of #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+- Test-first RED `139ecf86`: Poll #46352188798 exact-source job 141628011779 failed as expected when a commented duplicate function shadowed the actual function offset and hid a `#if 0` deny-call mutation.
+- Fix `464eefec`: resolve the extracted function offset in masked source, not raw source; new regression proves the comment decoy is rejected for both ESP8266 and ESP32.
+- Exact push Poll #46352253048: jobs 141628219658, 141628219912, 141628219949 — 3/3 PASS. Exact PR Poll #46352264097: exact-source 141628252258 PASS, Mbed 3.3.13 141628252373 PASS, Mbed 4.0.0 141628251901 pending at ledger preparation.
+- Source-only Full #46352264034 failed the expected HND freshness check because docs had not yet been synchronized. Docs-head Full is triggered by this record; no result is claimed until read back.
+- Host-lab test tooling only. No production sketch, controller protocol, coin/relay admission, journal, finance, signer, witness, migration or COE destination changed. P0 #177, physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak and release gates remain open / NOT TESTED / NOT ACCEPTED.
