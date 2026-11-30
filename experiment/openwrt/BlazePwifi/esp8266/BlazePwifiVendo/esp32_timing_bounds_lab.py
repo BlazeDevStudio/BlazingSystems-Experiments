@@ -472,6 +472,162 @@ def main() -> None:
     print("ESP32_TIMING_FORM_PARSER_PASS strict decimal, range and overflow cases")
     print("ESP32_TIMING_BOUNDS_PASS 12 boundary/overflow cases")
 
+    save_function = validate_save_config_contract(source)
+    compile_and_run(
+        make_save_config_harness(save_function),
+        True,
+        "ESP32 Preferences save failure handling",
+    )
+    print("ESP32_CONFIG_SAVE_FAILURE_INJECTION_PASS 13 NVS write failure points")
+
+
+def validate_save_config_contract(source: str) -> str:
+    try:
+        save = extract_function(source, "bool saveConfig()")
+        setup_portal = extract_function(source, "void setupPortal()")
+    except AssertionError as exc:
+        raise AssertionError(f"ESP32_CONFIG_SAVE_FAIL: {exc}") from exc
+
+    save_code = mask_non_code(save)
+    expected_writes = (
+        ("ssid", "putString", "cfg.ssid"),
+        ("pass", "putString", "cfg.pass"),
+        ("server", "putString", "cfg.server"),
+        ("key", "putString", "cfg.key"),
+        ("id", "putString", "cfg.id"),
+        ("coinpin", "putInt", "cfg.coinPin"),
+        ("ledpin", "putInt", "cfg.insertLedPin"),
+        ("relaypin", "putInt", "cfg.relayPin"),
+        ("coinlow", "putBool", "cfg.coinActiveLow"),
+        ("relayhi", "putBool", "cfg.relayActiveHigh"),
+        ("ledhi", "putBool", "cfg.ledActiveHigh"),
+        ("debounce", "putUInt", "cfg.coinDebounceMs"),
+        ("groupms", "putUInt", "cfg.pulseGroupMs"),
+    )
+    positions = []
+    for key, method, field in expected_writes:
+        pattern = (
+            rf"if\\s*\\(\\s*prefs\\.{method}\\s*\\(\\s*[^,]+,\\s*"
+            rf"{re.escape(field)}\\s*\\)\\s*==\\s*0\\s*\\)\\s*return\\s+false\\s*;"
+        )
+        matches = list(re.finditer(pattern, save_code))
+        if len(matches) != 1:
+            raise AssertionError(
+                f"ESP32_CONFIG_SAVE_FAIL: {key} NVS write must fail closed on a zero-byte result"
+            )
+        snippet = save[matches[0].start():matches[0].end()]
+        if f'"{key}"' not in snippet:
+            raise AssertionError(
+                f"ESP32_CONFIG_SAVE_FAIL: {key} write must retain its exact Preferences key"
+            )
+        positions.append(matches[0].start())
+
+    all_writes = list(re.finditer(r"\\bprefs\\.put(?:String|Int|Bool|UInt)\\s*\\(", save_code))
+    if len(all_writes) != len(expected_writes):
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: saveConfig must contain exactly the 13 reviewed NVS writes"
+        )
+    success = re.search(r"\\breturn\\s+true\\s*;", save_code)
+    if success is None or success.start() <= max(positions):
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: success may be returned only after every checked NVS write"
+        )
+
+    portal_code = mask_non_code(setup_portal)
+    post_handlers = list(
+        re.finditer(r"\\bweb\\.on\\s*\\(\\s*[^,]*,\\s*HTTP_POST\\b", portal_code)
+    )
+    if len(post_handlers) != 1:
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: expected exactly one setup POST handler"
+        )
+    save_handler = setup_portal[post_handlers[0].start():]
+    handler_code = mask_non_code(save_handler)
+    guarded_calls = list(
+        re.finditer(r"\\bif\\s*\\(\\s*!\\s*saveConfig\\s*\\(\\s*\\)\\s*\\)\\s*\\{", handler_code)
+    )
+    if len(guarded_calls) != 1 or len(re.findall(r"\\bsaveConfig\\s*\\(", handler_code)) != 1:
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: setup POST must have one guarded saveConfig call"
+        )
+    guard_start = guarded_calls[0].start()
+    error_send = handler_code.find("web.send(500", guard_start)
+    error_return = handler_code.find("return;", error_send)
+    success_send = handler_code.find("web.send(200", error_return)
+    restart = handler_code.find("ESP.restart()", success_send)
+    if not (guard_start < error_send < error_return < success_send < restart):
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: failed NVS save must return HTTP 500 before success or reboot"
+        )
+    failure_branch = save_handler[guard_start:error_return + len("return;")]
+    if "NVS write failed" not in failure_branch or "partially persisted" not in failure_branch:
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: error response must disclose possible partial NVS writes"
+        )
+    if "ESP.restart" in failure_branch:
+        raise AssertionError(
+            "ESP32_CONFIG_SAVE_FAIL: failed NVS save must not reboot"
+        )
+    return save
+
+
+def make_save_config_harness(save: str) -> str:
+    return r"""
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <string>
+
+using String = std::string;
+
+struct Config {
+    String ssid = "ssid";
+    String pass = "pass";
+    String server = "10.0.0.1";
+    String key = "key";
+    String id = "vendo-01";
+    int coinPin = 27;
+    int insertLedPin = 2;
+    int relayPin = 26;
+    bool coinActiveLow = true;
+    bool relayActiveHigh = true;
+    bool ledActiveHigh = true;
+    uint16_t coinDebounceMs = 40;
+    uint16_t pulseGroupMs = 400;
+};
+
+struct MockPreferences {
+    int failAt;
+    int calls;
+    explicit MockPreferences(int fail_at = -1) : failAt(fail_at), calls(0) {}
+    std::size_t result() {
+        const int index = calls++;
+        return index == failAt ? 0U : 1U;
+    }
+    std::size_t putString(const char *, const String &) { return result(); }
+    std::size_t putInt(const char *, int) { return result(); }
+    std::size_t putBool(const char *, bool) { return result(); }
+    std::size_t putUInt(const char *, uint32_t) { return result(); }
+};
+
+Config cfg;
+MockPreferences prefs;
+""" + save + r"""
+
+int main() {
+    for (int failure = 0; failure < 13; ++failure) {
+        prefs = MockPreferences(failure);
+        assert(!saveConfig());
+        assert(prefs.calls == failure + 1);
+    }
+
+    prefs = MockPreferences(-1);
+    assert(saveConfig());
+    assert(prefs.calls == 13);
+    return 0;
+}
+"""
+
 
 if __name__ == "__main__":
     main()
