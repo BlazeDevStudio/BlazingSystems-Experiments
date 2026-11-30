@@ -3729,3 +3729,11 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Exact push Poll #46350135397: jobs 141621516915, 141621517146, 141621517149 — 3/3 PASS. Exact PR Poll #46350142253: jobs 141621538896, 141621539152, 141621539183 — 3/3 PASS.
 - New-head Full #46350142263 was PENDING at this record. Prior Full #46333993882 fails QA-owned `tests/controllers.sh:21` controller parity; no firmware sketch/API change in this task.
 - Scope is host-lab structure only. No production sketch, coin/relay admission, finance, signer, witness, migration, physical hardware, or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+## 2026-11-30 UTC03 follow-up — docs-head Full integration result
+
+- Docs HEAD before this append: `22c174ba909aba3e2acb4bd21f2131daf78837f8`; source/test HEAD: `db5038ba4b752b2e29103c5f7be67b55952eedfd`.
+- Docs-head Full [#46350646983](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46350646983) completed FAILURE. CI-0701 job 141623144440 PASS; validate job 141623226177 FAIL at QA-owned `tests/controllers.sh:21` (`config_revision`).
+- Target/platform jobs: 14/14 PASS — ESP8266 141623226244; Android 141623226245; Orange Pi PC 141623226317; optional PC Plus 141623226356; Orange Pi Zero 3 141623226359; ESP32 141623226364; Orange Pi One 141623226365; x86_64 141623226366; optional PC2 141623226370; Ruijie 141623226404; optional Zero2 141623226458; optional Zero 141623226476; optional Zero2W 141623226484; optional One Plus 141623226492.
+- Update bundle, all V04 simulations, candidate gate, signing handoff and release/publication stages SKIPPED. No release or deployment.
+- Exact docs-head Poll #46350641472 and PR Poll #46350647168 both PASS 3/3. Host-lab module separation remains CI VERIFIED; controller contract and physical hardware acceptance remain blocked / NOT TESTED.
