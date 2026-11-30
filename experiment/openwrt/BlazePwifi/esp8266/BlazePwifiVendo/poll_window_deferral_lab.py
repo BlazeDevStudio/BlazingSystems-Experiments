@@ -216,18 +216,18 @@ def assert_deny_only_poll_preflight(source: str, board: str) -> None:
 
     deny = mask_non_code(extract_function(source, "void denyRemoteControl()"))
     for name in ("controllerEnabled", "coinEnabled", "relayEnabled", "insertMode"):
-        if not re.search(rf"\\b{name}\\s*=\\s*false\\s*;", deny):
+        if not re.search(rf"\b{name}\s*=\s*false\s*;", deny):
             raise AssertionError(f"{board}: denyRemoteControl must clear {name}")
-    if not re.search(r"\\bapplyOutputs\\s*\\(\\s*\\)\\s*;", deny):
+    if not re.search(r"\bapplyOutputs\s*\(\s*\)\s*;", deny):
         raise AssertionError(f"{board}: denyRemoteControl must apply output state")
-    if re.search(r"\\brelayEnabled\\s*=\\s*(?:true|1)\\b", deny):
+    if re.search(r"\brelayEnabled\s*=\s*(?:true|1)\b", deny):
         raise AssertionError(f"{board}: denyRemoteControl must not enable relay")
 
     apply = mask_non_code(extract_function(source, "void applyOutputs()"))
     relay_off = re.compile(
-        r"if\\s*\\(\\s*relayEnabled\\s*\\)\\s*"
-        r"writeLogical\\s*\\(\\s*runRelayPin\\s*,\\s*accepting\\s*,\\s*runRelayActiveHigh\\s*\\)\\s*;\\s*"
-        r"else\\s*writeLogical\\s*\\(\\s*runRelayPin\\s*,\\s*false\\s*,\\s*runRelayActiveHigh\\s*\\)\\s*;"
+        r"if\s*\(\s*relayEnabled\s*\)\s*"
+        r"writeLogical\s*\(\s*runRelayPin\s*,\s*accepting\s*,\s*runRelayActiveHigh\s*\)\s*;\s*"
+        r"else\s*writeLogical\s*\(\s*runRelayPin\s*,\s*false\s*,\s*runRelayActiveHigh\s*\)\s*;"
     )
     if not relay_off.search(apply):
         raise AssertionError(f"{board}: relay-disabled branch must write logical OFF")
