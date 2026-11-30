@@ -172,11 +172,12 @@ def assert_first_pulse_gap_source(source: str, board: str) -> None:
     the synchronous poll blocks cannot be sampled by loop().
     """
     masked_source = mask_non_code(source)
-    interrupt_patterns = (
-        r"\\battachInterrupt(?:Arg)?\\s*\\(",
-        r"\\bgpio_isr_handler_add\\s*\\(",
+    interrupt_markers = (
+        "attachInterrupt(",
+        "attachInterruptArg(",
+        "gpio_isr_handler_add(",
     )
-    if any(re.search(pattern, masked_source) for pattern in interrupt_patterns):
+    if any(marker in masked_source for marker in interrupt_markers):
         raise AssertionError(
             f"{board}: coin interrupt capture path changed; re-evaluate first-pulse model"
         )
@@ -184,8 +185,8 @@ def assert_first_pulse_gap_source(source: str, board: str) -> None:
     loop = extract_function(source, "void loop()")
     calls = _poll_calls(loop)
     masked_loop = mask_non_code(loop)
-    sample = re.search(r"\\bdigitalRead\\s*\\(\\s*runCoinPin\\s*\\)", masked_loop)
-    if len(calls) != 1 or not sample or sample.start() <= calls[0].end():
+    sample_position = masked_loop.find("digitalRead(runCoinPin)")
+    if len(calls) != 1 or sample_position < 0 or sample_position <= calls[0].end():
         raise AssertionError(
             f"{board}: expected the synchronous poll to precede the first loop coin sample"
         )
