@@ -3770,3 +3770,16 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - **Other blockers:** P0 #177 poll-before-first-sample remains OPEN; #266 cleanup-first remains 0/7 accepted; CORE/QA controller parity remains unresolved; physical coin/GPIO/relay/electrical behavior, 150 power cuts, 30-device/24-hour soak and electrical recovery are NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff are NOT ACCEPTED.
 - **Provenance:** private Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not retrievable from the available connected file surface; no older snapshot substituted.
 - **NEXT:** inspect the docs+ledger-head Poll and Full; MASTER registers #385 or chooses #299 and reconciles the #384 base pin; keep coin/relay fail-closed.
+
+
+## 2026-11-30 UTC01 — ESP32 controller README and exact-head Full synchronization
+
+- **ID:** `PHX-HW-ESP32-TIMING-README-SYNC-20261130T01Z`; role `PHX-HARDWARE`; task_id `null`.
+- **Branch / PR:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`, PR #385 OPEN / DRAFT / UNMERGED; #385 remains a duplicate of older OPEN/DRAFT #299 and is not registered in current Master role/matrix files. Master must choose the canonical stack and reconcile #384 base pin.
+- **Documentation:** nested `experiment/openwrt/BlazePwifi/esp32/README.md` now documents the v0.6 ESP32 candidate path, `debounce` default 40 ms / range 1..2000 ms, `groupms` default 400 ms / range 10..10000 ms, the host-lab validator path and the NOT TESTED physical acceptance boundary.
+- **Prior exact-head Poll:** [#46337660083](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46337660083) at `dce40e71f67d4c698d0a84f978d4f981db78d283`: exact-source `141581633244`, ESP32 PSA 3.3.13 `141581633003`, ESP32 PSA 4.0.0 `141581633265` all PASS.
+- **Full freshness history:** [#46337367968](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46337367968) at `4fc87fe` failed HND because the canonical ledger checkpoint was still `d8290496`. The full 1,138,663-byte ledger blob was then read back; its original prefix was preserved and the UTC01 source entry appended at `dce40e71f67d4c698d0a84f978d4f981db78d283`.
+- **This co-commit:** README, PROJECT_HANDOVER, CURRENT_STATE, dated handover and CHANGE_LEDGER are updated together. The nested README path is in the Full workflow's positive path filter while `docs/**` and the project-root README are excluded. The mandatory handover gate accepts the checkpoint commit itself; a new Full should now run against this exact head. Record its terminal result before claiming target validation.
+- **Scope:** documentation only; no production `.ino`, controller API, coin/relay, financial state, signer, witness or migration behavior changed. No flashing, reset, merge, release tag or deployment.
+- **Release gates:** physical coin/GPIO/relay/electrical behavior, 150 power cuts, 30-device/24-hour soak and electrical recovery NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- **NEXT:** inspect exact-head Poll and Full; MASTER chooses #385 vs #299 and refreshes base/role pins; coin/relay remain fail-closed.

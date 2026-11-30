@@ -52,7 +52,7 @@ An intermediate validator attempt at `640be0d` incorrectly expected string liter
 - Protected #239 Phase A deny, #254 ControllerAuthV1Lab and #283 parallel sketch drafts remain separate and unmerged.
 - P0 [#177](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177) poll-before-first-sample remains unresolved. Coin and relay admission remain denied.
 - #266 cleanup-first remains 0/7 accepted. Physical GPIO/coin/relay/electrical behavior, 150 controlled power cuts, 30-device/24-hour soak and electrical recovery are NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff are NOT ACCEPTED.
-- The canonical `CHANGE_LEDGER.md` fetch returned an empty body for its oversized blob. It was not rewritten. This dated report and the synchronized top handovers preserve the event; a canonical ledger append remains blocked until the original bytes can be read safely.
+- Canonical `CHANGE_LEDGER.md`: `fetch_file` returned an empty body for the oversized blob, but `fetch_blob` returned the complete 1,138,663-byte content. Its exact prefix was preserved and the UTC01 source record appended at `dce40e7`; this co-commit appends the nested ESP32 README and documentation synchronization record.
 - Private Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` is not available through the connected file surface. No older registry snapshot was substituted.
 
 ## Scope and safety
@@ -67,3 +67,8 @@ This follow-up changes only the Hardware-owned host-lab validator. No production
 ## Source/docs synchronization
 
 The docs-head commit co-commits a comment-only clarification in `esp32_timing_bounds_lab.py`: `mask_non_code()` blanks literals while preserving offsets, so the validator checks the matched raw source slice for the Preferences key. The functional validator and six new mutation tests remain those tested at `d11fb40e4ff61ef1f267b18b618f2614e4e046fa`. This co-commit is intended to trigger a Full run on a source-and-handover-synchronized exact SHA; no production firmware behavior changes.
+
+
+## ESP32 README and Full-gate synchronization
+
+The nested `experiment/openwrt/BlazePwifi/esp32/README.md` now documents the v0.6 candidate sketch, Preferences keys/defaults/clamp ranges, the host-lab validator path and the explicit physical-test boundary. The nested README is covered by the build workflow's positive path filter (unlike `docs/**` and the project-root README). This co-commit updates the README, PROJECT_HANDOVER, CURRENT_STATE, this dated report and the canonical CHANGE_LEDGER together. The HND gate accepts the checkpoint commit itself; inspect the resulting exact-head Full before claiming validation.
