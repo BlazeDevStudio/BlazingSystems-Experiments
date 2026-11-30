@@ -51,6 +51,9 @@ def _poll_calls(loop: str):
 
 
 def assert_poll_window_guard(source: str, board: str) -> None:
+    masked_source = mask_non_code(source)
+    if not re.search(r"\buint32_t\s+lastPoll\s*=", masked_source):
+        raise AssertionError(f"{board}: lastPoll must remain uint32_t for millis rollover")
     loop = extract_function(source, "void loop()")
     calls = _poll_calls(loop)
     if len(calls) != 1:
@@ -109,6 +112,9 @@ def verify_mutations(source: str, board: str) -> int:
         ("shifted-poll-due-boundary", source.replace(
             "millis()-lastPoll>1500", "millis()-lastPoll>1501", 1
         )),
+        ("signed-lastPoll-type", source.replace(
+            "uint32_t lastPoll=0", "int32_t lastPoll=0", 1
+        )),
     )
     for label, mutant in mutations:
         if mutant == source:
@@ -126,7 +132,9 @@ def should_poll(connected: bool, due: bool, insert_mode: bool,
 
 
 def poll_due(now_ms: int, last_poll_ms: int) -> bool:
-    return now_ms - last_poll_ms > 1500
+    # ESP8266/ESP32 millis() and lastPoll are uint32_t; subtraction wraps.
+    elapsed_ms = (now_ms - last_poll_ms) & 0xFFFFFFFF
+    return elapsed_ms > 1500
 
 
 def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
@@ -174,6 +182,11 @@ def verify_schedule_model() -> tuple[int, int]:
         raise AssertionError("poll must not become due at exactly 1500 ms")
     if not poll_due(1502, 0):
         raise AssertionError("poll must become due after the 1500 ms threshold")
+    wrap_last_poll = 0xFFFFFF00
+    if poll_due(0x4DC, wrap_last_poll):
+        raise AssertionError("poll must not become due at 1500 ms across uint32 rollover")
+    if not poll_due(0x4DE, wrap_last_poll):
+        raise AssertionError("poll must become due at 1502 ms across uint32 rollover")
 
     period_ms = 2
     pulse_start_ms = 2000  # after the 1500 ms poll-due threshold
@@ -250,6 +263,7 @@ def verify_schedule_model() -> tuple[int, int]:
         raise AssertionError("idle poll must retain the modeled synchronous block")
 
     print("POLL_WINDOW_DUE_BOUNDARY_PASS at_1500=not_due at_1502=due")
+    print("POLL_WINDOW_UINT32_ROLLOVER_PASS at_1500=not_due at_1502=due")
     print("POLL_WINDOW_ALWAYS_POLL_MUTATION_REJECTED samples=0 polls=1")
     print("POLL_WINDOW_PENDING_EVIDENCE_DEFER_MODEL_PASS cases=2")
     print("POLL_WINDOW_IDLE_POLL_BLOCK_MODEL_PASS polls=1 samples=0")
