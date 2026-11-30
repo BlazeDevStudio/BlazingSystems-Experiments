@@ -121,6 +121,43 @@ def main() -> None:
         "DIRECT_NARROWING",
     )
 
+    required_group = (
+        'cfg.pulseGroupMs=boundedTimingMs(prefs.getUInt("groupms",400),10,10000);'
+    )
+    callsite_mutations = (
+        (
+            "DEBOUNCE_MIN_POLICY",
+            required_debounce,
+            required_debounce.replace(",1,2000)", ",0,2000)"),
+        ),
+        (
+            "DEBOUNCE_MAX_POLICY",
+            required_debounce,
+            required_debounce.replace(",1,2000)", ",1,65535)"),
+        ),
+        (
+            "GROUP_MIN_POLICY",
+            required_group,
+            required_group.replace(",10,10000)", ",0,10000)"),
+        ),
+        (
+            "GROUP_MAX_POLICY",
+            required_group,
+            required_group.replace(",10,10000)", ",10,65535)"),
+        ),
+    )
+    for label, original, mutated_call in callsite_mutations:
+        if original not in load_config or mutated_call == original:
+            raise AssertionError(
+                f"ESP32_TIMING_BOUNDS_FAIL: {label} mutation anchor missing"
+            )
+        mutated_load_config = load_config.replace(original, mutated_call, 1)
+        mutated_source = source.replace(load_config, mutated_load_config, 1)
+        expect_rejected(
+            lambda candidate=mutated_source: validate_source(candidate),
+            label,
+        )
+
     compile_and_run(
         make_harness(helper),
         True,
