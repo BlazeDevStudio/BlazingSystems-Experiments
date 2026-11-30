@@ -1,3 +1,31 @@
+## PHX-MASTER UTC02 — live role/CI reconciliation (2026-11-30T02:37:06Z)
+
+**Starting Master HEAD:** `9f25ab1cf5f1da6d023b59872123d6455f8b0d54`; PR #288 remains OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 audit foundation `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`.
+
+`OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes / `DRAFT_REVIEW_ONLY` / PHX-MASTER target null. CORE remains owner-reserved.
+
+| Role / PR | Exact head | Exact-head CI / disposition |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS. |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS. |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS. |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; native COM NOT TESTED. |
+| HARDWARE #381 | `8ad96e67463efd8ece37899810e822dafb7d052f` | Poll/Mbed PASS; Native/Build FAIL. |
+| HARDWARE #382 | `89660598ea4d375a4c4b249c87e9e0cae2814c4d` | Poll/Native PASS; Build FAIL. |
+| HARDWARE #383 | `47dd4c91a68a5184b9ba0daccb391a34965cd4dd` | Poll/Native PASS; Build FAIL. |
+| HARDWARE #384 | `2f727246b78292efe6ec88c8457c5cf549de3095` | Poll #46333993849 PASS 3/3; Full #46333993882 FAIL at controller parity. |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; not native acceptance. |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run. |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run. |
+
+HARDWARE #384 is host-lab process-tree fail-closed only; controller parity remains blocked and P0 #177 remains open. See UTC02 report for exact sketch blob/count evidence and all workflow URLs.
+
+COE role PRs: #35@`bc57ba8e` Case PASS / Sandbox FAIL / Hardware-Shared FAIL; #45@`9d76a134` Overlay-Shell + Case PASS; #49@`aeb8ff11` Stage 5.1 + Case PASS / Hardware-Shared FAIL; #27@`009f70cc` Case + Hardware-Shared PASS.
+
+See [UTC02 exact-head report](./PHX_MASTER_UTC02_20261130_HW384_POSIX_FAIL_CLOSED_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md). No source-owner path was changed.
+
+---
+
 ## PHX-MASTER UTC23 — live role/CI reconciliation (2026-11-29T23:35:38Z)
 
 **Starting Master HEAD:** `d90686fd2aaee977d3aa65f4622e5905b0d94ddf`. **PR #288:** OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; 309 changed paths, all under `coordination/phoenix/`. No rebase, retarget, merge or source-owner path change.

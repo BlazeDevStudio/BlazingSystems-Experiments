@@ -1,3 +1,15 @@
+## PHX-MASTER UTC02 — current audit summary (2026-11-30T02:37:06Z)
+
+**Overall: PRODUCTION NO-GO.** Master branch starts at `9f25ab1cf5f1da6d023b59872123d6455f8b0d54`; PR #288 remains OPEN / DRAFT / UNMERGED. Exact current #384 head is `2f727246b78292efe6ec88c8457c5cf549de3095`: Poll PASS 3/3; Full FAIL at QA-owned controller parity. Candidate ESP8266/ESP32 sketches have zero `config_revision`; active-v0.6 baseline has one each. P0 #177 remains OPEN; poll-before-first-sample is unresolved; coin/relay admission denied.
+
+COE #26 remains FROZEN / NO STAGING. Runtime map 61/61 source/destination blob+mode identities match, but actual classification is 46/15 vs stale 47/14. The test intake has 15/15 exact derived test identities; the migration map has 14 rows, omits voucher, and carries two stale hashes. Destination branch pin is wrong. Four scoped PisoWiFi license/notice artifacts match; this is not blanket legal clearance.
+
+Cleanup #266 remains OPEN / 0-of-7. Private canonical registry v11/newer corrections NOT RECOVERED; older v3-v7 snapshots were not substituted. Branch API metadata reports protected=false, rulesets list empty, and classic protection detail 403; effective protection NOT VERIFIED. Local Git checkout/test suite is BLOCKED by GitHub DNS resolution; Master Python suite and validators NOT RUN.
+
+See [UTC02 evidence report](./PHX_MASTER_UTC02_20261130_HW384_POSIX_FAIL_CLOSED_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md). No subsystem source or COE destination paths changed.
+
+---
+
 ## PHX-MASTER UTC23 — current audit summary (2026-11-29T23:35:38Z)
 
 **Master:** starting branch `phoenix/master-coordination@d90686fd2aaee977d3aa65f4622e5905b0d94ddf`; PR #288 OPEN / DRAFT / UNMERGED; 309/309 paths coordination-only. **COE #26:** FROZEN / NO STAGING. **Cleanup #266:** OPEN / 0-of-7. **P0 #177:** OPEN. **PRODUCTION NO-GO.**

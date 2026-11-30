@@ -1,3 +1,21 @@
+## PHX-MASTER UTC02 — COE #26 exact-tree and migration-map revalidation (2026-11-30T02:37:06Z)
+
+COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`; integration PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`.
+
+Pinned source Experiments@`6d4c9b487af4d768c4d7627654d119417fcc6e00` has a complete 2,391-entry tree (rootfs tree 84 entries, test tree 152); destination #26 has a complete 286-entry tree.
+
+- 61/61 runtime source/destination blob+mode identities match the current migration map. Actual classification is 46 identical / 15 derived; intake summary 47/14 is stale.
+- Original tests 4/4 are present; 2 identical, 2 derived. The intake lists 15 derived tests and all 15/15 match actual destination blob+mode. The Markdown map has only 14 derived rows.
+- Missing map row: `tests/voucher_txn_journal.sh`.
+- Stale map hashes: `tests/run_focus.sh` recorded `fa1f4f2c...`, actual `2b7b861e...`; `tests/member_txn_journal.sh` recorded `01dc9c65...`, actual `d04df3c6...`.
+- Intake destination branch pin `feature/pisowifi-cleanup-stabilization` does not match the live PR branch.
+- Four scoped PisoWiFi legal artifacts (root LICENSE, QRCode LICENSE, TailAdmin LICENSE and TailAdmin NOTICE.md) match source/destination blobs and modes; no blanket legal clearance is inferred.
+- Five candidate workflows are CANCELLED. No staging or destination write is permitted.
+
+The exact tree comparison and all file identities are recorded in [UTC02 report](./PHX_MASTER_UTC02_20261130_HW384_POSIX_FAIL_CLOSED_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC23 — exact integration and migration provenance refresh (2026-11-29T23:35:38Z)
 
 - Experiments `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; named legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `d90686fd2aaee977d3aa65f4622e5905b0d94ddf`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`.

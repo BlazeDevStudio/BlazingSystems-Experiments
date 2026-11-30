@@ -1,3 +1,15 @@
+## PHX-MASTER UTC02 routing addendum (2026-11-30T02:37:06Z)
+
+PHX-MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.
+
+HARDWARE #384 remains on the existing HARDWARE route at `2f727246b78292efe6ec88c8457c5cf549de3095`, child of #383@`47dd4c91`. The new POSIX-only process-tree guard is host-lab tooling; Full integration still fails QA-owned controller parity. HARDWARE owns refreshing stale #177/#172 handover pointers; CORE owns producer semantics; QA owns independent assertions. MASTER did not edit Hardware files or issues.
+
+COE #26 remains FROZEN / NO STAGING. The runtime blob/mode map is 61/61 exact, but intake classification, derived-test map, two hashes and destination branch pin need owner correction. No COE destination writes.
+
+CORE remains reserved by the separate owner instruction; no CORE work or automation change occurred. Canonical private registry v11/newer corrections remain NOT RECOVERED; no older snapshot was substituted. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC22 routing addendum (2026-11-29T22:38:56Z)
 
 PHX-MASTER continues to own only coordination/phoenix/, architecture/interface contracts, cross-repository provenance and integration matrices. OWNERSHIP_ROUTES.json remains 11 routes / DRAFT_REVIEW_ONLY; PHX-MASTER target remains null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.
