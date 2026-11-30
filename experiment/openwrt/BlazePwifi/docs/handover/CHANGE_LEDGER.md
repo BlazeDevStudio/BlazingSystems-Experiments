@@ -3860,3 +3860,89 @@ These were test-authoring corrections, not production firmware defects.
 - Physical coin pulse capture, GPIO/relay behavior, NVS power-loss recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
 - Protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
 - P0 #177 synchronous poll-before-first-sample remains OPEN. Production remains NO-GO.
+
+
+## 2026-11-30 23:40 Asia/Manila — PHX-HARDWARE NVS read-key validator and module-boundary hardening
+
+**ID:** PHX-HW-20261130T15Z-NVS-READKEY-MODULE-001  
+**Scope / priority:** Hardware host-lab source-contract correctness and maintainability; P1  
+**Status:** validated (focused host-lab CI); Full integration blocked pending docs-head rerun and inherited controller parity  
+**Repository / PR:** \`BlazeDevStudio/BlazingSystems-Experiments\`, PR #388 OPEN / DRAFT / UNMERGED  
+**Branch:** \`phoenix/hw-esp32-nvs-partial-commit-model-20261130-utc12\`  
+**Base:** parent #386 at \`a778e12f82371e8fe064f7fb3bb6fc419e7e1517\`  
+**Source/test SHA:** \`4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa\`  
+**Prior docs checkpoint:** \`6a009df0472dbe7ea4f87b130050a4507aeb11db\`
+
+### Why
+
+The old \`parse_load_reads()\` searched from a Preferences getter to the end of \`loadConfig()\` for the first quoted string. A source mutation changing \`prefs.getString("ssid","")\` to \`prefs.getString(configKey,"ssid")\` was incorrectly accepted because the default string was mistaken for the key. This was a validator false positive, not a production firmware defect.
+
+### Exact paths changed
+
+- \`experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_contract.py\` — source parsing, literal-key validation and deterministic reboot model.
+- \`experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_lab.py\` — runner only: source discovery, scenarios, mutation injection and reporting.
+- \`.github/scripts/phx-hw-nvs-module-contract.py\` — AST module-boundary guard with inline-contract, missing-import and missing-function mutations.
+- \`.github/workflows/phx-hw-poll-preflight-inhibit.yml\` — runs the module-boundary guard.
+- \`experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md\`, \`docs/handover/CURRENT_STATE.md\`, this ledger and the dated narrow handover — exact evidence and continuation state.
+
+### Test-first / failure history
+
+- \`847b5b4dd016ef43d4ea3daccd61cfe6c6db6f75\`: first mutation anchor was over-escaped; exact-source failed at the test-authoring anchor. No source conclusion was drawn from that attempt.
+- \`197c397ecabe0a7a483d29d91aa12a349c660252\`: corrected mutation; Poll [#46451143529](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451143529), exact-source job \`141961710130\`, failed as expected because \`NONLITERAL_READ_KEY\` mutation was accepted.
+- \`061fe45148ed04600160c9b5fa1abe529d8f58a7\`: initial module split/fix draft; its first Poll exposed a key-span capture issue because leading \`\\s*\` consumed the masked string's blanked whitespace.
+- \`4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa\`: corrected first-argument capture; nonliteral keys now fail closed.
+
+### Exact successful focused CI
+
+- Source/test Poll [#46451753353](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451753353): exact-source \`141963858091\` PASS; ESP32 PSA 3.3.13 \`141963857401\` PASS; PSA 4.0.0 \`141963857960\` PASS.
+- Final docs-head push Poll [#46452254770](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46452254770): exact-source \`141965627220\` PASS; PSA 3.3.13 \`141965628141\` PASS; PSA 4.0.0 \`141965627994\` PASS.
+- Final docs-head PR Poll [#46452271389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46452271389): exact-source \`141965687959\` PASS; PSA 3.3.13 \`141965687750\` PASS; PSA 4.0.0 \`141965687323\` PASS.
+- Exact-source output includes \`ESP32_NVS_NONLITERAL_READ_KEY_MUTATION_REJECTED\`, \`ESP32_NVS_PARTIAL_COMMIT_MODEL_REPRODUCED writes=13 failure_points=13 mixed_reboots=12\`, \`ESP32_NVS_MODULE_BOUNDARY_PASS contract_functions=8 runner_imports=5\`, and \`ESP32_BOOT_FAIL_CLOSED_PARTIAL_NVS_MUTATIONS_REJECTED 3/3\`.
+
+### Full integration / handover correction
+
+- Source-head Full [#46451752742](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451752742), validation job \`141964248735\`, failed because the canonical CHANGE_LEDGER had not been appended after source/test. All 14/14 target/platform jobs later passed; simulation/update/signing/release jobs were skipped.
+- Docs-head Full [#46452271200](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46452271200), CI-0701 \`141967350728\` PASS, validation job \`141967471743\` FAILED for the same canonical-ledger freshness condition; target matrix was still running at readback. This append and the live-state documents are co-committed now; a new docs-head Full run is required. No Full/HND pass is claimed yet.
+- **Process reconciliation:** the pre-source \`CURRENT_STATE.md\` IN-PROGRESS entry required by HANDOVER_POLICY.md was not created before the source/test commit in this activation. This omission is recorded here rather than retroactively claiming compliance. The change was confined to host-lab test tooling/workflow; no production sketch, NVS schema, migration, controller API, finance, coin/relay admission, signer, witness or COE destination changed. Future work must enter IN-PROGRESS before source edits.
+
+### Model limits, rollback and blockers
+
+The 13-key reboot model assumes each successful Preferences write is individually durable before the next call. It is not ESP-IDF NVS emulation and not physical power-cut evidence. Rollback is reversible by reverting the PR #388 host-lab/workflow commits or closing the unmerged Draft; no production device or data is affected.
+
+Blockers: Master/QA/CORE must approve NVS record versioning, legacy-key migration, crash recovery and rollback semantics before any firmware schema change; controller \`config_revision\` producer/consumer parity remains CORE/QA-owned; P0 #177 poll-before-first-sample remains open; private registry v11 provenance and all physical acceptance gates remain outstanding.
+
+**NEXT ACTION:** run the exact docs-head Full workflow after this canonical ledger/live-state checkpoint; verify HND passes, then record the independent QA controller-parity result without adding a dummy field or weakening tests. Keep coin/relay DENIED.
+
+
+## 2026-11-30 23:46 Asia/Manila — PHX-HARDWARE NVS validator docs-head Full terminal result
+
+**ID:** PHX-HW-20261130T15Z-NVS-READKEY-FULL-TERMINAL-001  
+**Scope / priority:** Hardware host-lab validator and module-boundary checkpoint; P1  
+**Status:** focused Poll CI VERIFIED; Full validation BLOCKED by QA-owned controller parity; target/platform builds PASS  
+**Repository / PR:** \`BlazeDevStudio/BlazingSystems-Experiments\`, PR #388 OPEN / DRAFT / UNMERGED  
+**Branch:** \`phoenix/hw-esp32-nvs-partial-commit-model-20261130-utc12\`  
+**Source/test SHA:** \`4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa\`  
+**Prior docs checkpoint:** \`20580335b31c526775a12525d6698d21df98ed23\`
+
+### Terminal exact-head CI
+
+- Final docs-head Push Poll [#46453393536](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453393536): exact-source \`141969688240\` PASS; ESP32 PSA 3.3.13 \`141969688803\` PASS; PSA 4.0.0 \`141969688734\` PASS.
+- Final docs-head PR Poll [#46453407313](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453407313): exact-source \`141969738843\` PASS; ESP32 PSA 3.3.13 \`141969739759\` PASS; PSA 4.0.0 \`141969739624\` PASS.
+- Docs-head Full [#46453407619](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453407619) COMPLETED FAILURE:
+  - CI-0701 job \`141969741716\` PASS.
+  - Mandatory continuous handover freshness gate PASS.
+  - Validation job \`141969891604\` FAIL at QA-owned \`tests/controllers.sh\`.
+  - All 14/14 target/platform jobs PASS: ESP8266 \`141969891556\`, ESP32 \`141969891594\`, Android \`141969891682\`, Ruijie \`141969891799\`, Orange Pi One \`141969891823\`, Orange Pi PC \`141969891860\`, Orange Pi Zero \`141969891877\`, Orange Pi PC Plus \`141969891906\`, x86_64 \`141969891912\`, Orange Pi Zero2 \`141969891963\`, Orange Pi Zero3 \`141969892010\`, Orange Pi PC2 \`141969892117\`, Orange Pi One Plus \`141969892287\`, Orange Pi Zero2W \`141969892418\`.
+  - Update bundle, V04 simulations, Android emulator, production signing, prerelease, release, candidate gate and preview publication all SKIPPED after validation failure.
+
+### Exact controller parity finding
+
+Candidate ESP8266 sketch blob \`a5751ab8c870027101af2626bfce539f5c5d99b2\` and ESP32 sketch blob \`297186200427ca41e58affd295ef32d7e1f37e96\` each contain zero \`config_revision\` occurrences. QA test blob \`53a7af25fdee9a650e10e870c4204e0fb43239c6\` requires \`config_revision\` on both sketches. This is not a Hardware-owned producer-contract decision. CORE owns authenticated producer semantics; QA owns assertion semantics. No dummy field or weakened test was added.
+
+### Handover / safety disposition
+
+The prior Full docs-head run failed the canonical ledger freshness gate; the append-only ledger was synchronized in commit \`20580335b31c526775a12525d6698d21df98ed23\`, with the previous 1,149,738-character prefix preserved. The new Full run confirms the mandatory handover freshness gate passes. This entry records the terminal target matrix and controller-parity result.
+
+No production firmware sketch, NVS schema, migration, controller API, finance, coin/relay admission, signer, witness, or COE destination changed. The 13-key partial-commit model remains host-only and assumption-based, not ESP-IDF NVS emulation or physical power-cut evidence. P0 #177 remains OPEN; coin/relay remain DENIED.
+
+**NEXT ACTION:** PHX-CORE publishes the authenticated \`config_revision\` producer contract; PHX-QA confirms parity semantics; PHX-MASTER refreshes the exact #388 pins. Hardware must not add a decoy field or integrate an NVS schema change without approved record/migration/recovery semantics.

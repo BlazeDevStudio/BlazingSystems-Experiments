@@ -1,22 +1,54 @@
-<!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:START -->
-> **CI VERIFIED — source/test SHA:** `e0136ff9248dfeb550bf2a35d0370a40c15619ae`. **Current handover checkpoint:** this docs sync follows the source/test commit; docs-head Full is pending.
+<!-- PHX-HARDWARE UTC15 TERMINAL FULL RESULT:START -->
+> **Terminal docs-head Full result:** [#46453407619](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453407619) completed FAILURE after the canonical handover freshness gate passed. QA validation job \`141969891604\` failed at \`tests/controllers.sh\` because both candidate sketches have zero \`config_revision\` while the QA script requires it. All 14/14 target/platform jobs passed; update/simulation/signing/release/candidate/publication stages skipped. Final docs-head Push Poll [#46453393536](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453393536) and PR Poll [#46453407313](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46453407313) both passed 3/3. This supersedes the earlier in-progress note; CORE/QA semantics remain the blocker, not a Hardware-owned dummy field.
+<!-- PHX-HARDWARE UTC15 TERMINAL FULL RESULT:END -->
+
+<!-- PHX-HARDWARE UTC15 CANONICAL LEDGER RECONCILIATION:START -->
+> **UTC15 handover reconciliation:** the earlier docs commit \`6a009df0472dbe7ea4f87b130050a4507aeb11db\` updated PROJECT_HANDOVER/CURRENT_STATE and the supplemental addendum but did not append the canonical CHANGE_LEDGER. Exact docs-head Full [#46452271200](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46452271200), validation job \`141967471743\`, therefore failed the mandatory ledger-freshness gate. The append-only canonical ledger is now updated in this same checkpoint commit together with these live-state documents; the HND gate must be rerun. The required pre-source IN-PROGRESS record was omitted earlier in this activation; the deviation and future prevention are recorded in the new ledger entry. No production firmware/schema changed.
+<!-- PHX-HARDWARE UTC15 CANONICAL LEDGER RECONCILIATION:END -->
+
+<!-- PHX-HARDWARE UTC15 NVS READ-KEY VALIDATOR + MODULE SPLIT:START -->
+> **PHX-HARDWARE UTC15 — source-contract false-positive closed; NVS lab separated into contract and runner modules.** [PR #388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) remains OPEN / DRAFT / UNMERGED, stacked on [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386).
 >
-> **Role / PR:** PHX-HARDWARE · [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) OPEN / DRAFT / UNMERGED. **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical`. **Base:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`. **Master task ID:** null.
+> **Branch:** \`phoenix/hw-esp32-nvs-partial-commit-model-20261130-utc12\` · **Source/test HEAD:** \`4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa\` · **Parent #386:** \`a778e12f82371e8fe064f7fb3bb6fc419e7e1517\` · **Master task ID:** null (self-directed Hardware-owned host-lab hardening).
 >
-> **Finding:** the ESP32 timing-form validator could accept comments as proof of executable `web.arg("db")` / `web.arg("pg")` reads. A local exact-source mutation removed both real reads and inserted comment decoys; the old validator accepted it (expected RED).
+> **Proven validator defect:** the original \`parse_load_reads()\` searched from each Preferences getter to the end of the function for the first quoted string. A mutation changing \`prefs.getString("ssid","")\` to \`prefs.getString(configKey,"ssid")\` was incorrectly accepted because the default string was mistaken for the key. Test-first RED: commit \`197c397ecabe0a7a483d29d91aa12a349c660252\`, Poll [#46451143529](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451143529), exact-source job \`141961710130\`: **FAIL as expected**, \`NONLITERAL_READ_KEY mutation was accepted\`.
 >
-> **Fix:** `validate_form_contract()` now enumerates `web.arg` calls in masked executable code, validates exact field keys against original source spans, requires one read per field before the parser call, rejects immediate `.toInt()`, and checks candidate assignments in masked code. Only the host lab changed; production sketches remain byte-identical.
+> **Correction and modularization:** \`esp32_nvs_partial_commit_contract.py\` now owns source parsing, literal-key validation, and the deterministic reboot model; \`esp32_nvs_partial_commit_lab.py\` is the runner; \`.github/scripts/phx-hw-nvs-module-contract.py\` checks the boundary with inline-contract, missing-import and missing-function mutations. The getter parser now captures the original first-argument span without letting masked-string whitespace consume it, and requires a non-empty literal key. The workflow runs the module-boundary guard.
 >
-> **Evidence:** Poll [#46401271307](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271307): exact source `141788071601` PASS; PSA 3.3.13 `141788072177` PASS; PSA 4.0.0 `141788072040` PASS. Native [#46401271494](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271494), `141788091058`, PASS. Exact-source log records the comment-decoy rejection, 12 timing boundary/overflow cases, 13 NVS write failure points and 3 boot fail-closed mutations.
+> **Exact source/test CI at \`4ca7ed0c\`:** Poll [#46451753353](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451753353): exact-source job \`141963858091\` PASS; ESP32 PSA core 3.3.13 job \`141963857401\` PASS; core 4.0.0 job \`141963857960\` PASS. Logs include \`ESP32_NVS_NONLITERAL_READ_KEY_MUTATION_REJECTED\`, \`ESP32_NVS_PARTIAL_COMMIT_MODEL_REPRODUCED writes=13 failure_points=13 mixed_reboots=12\`, and \`ESP32_NVS_MODULE_BOUNDARY_PASS contract_functions=8 runner_imports=5\`.
 >
-> **Full source-head:** [#46401271411](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46401271411), validate `141788205965`, FAILED only because source/test `e0136ff` postdated the then-current PROJECT_HANDOVER checkpoint `b0319d9`. The handover was synchronized in commit `7418ea1bb4ca877041925d6f053cc6d4d29c4b70`; the docs-head Full rerun must now be inspected.
+> **Full source-head run:** [#46451752742](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46451752742), validation job \`141964248735\`, failed the mandatory handover-freshness check because the previous PROJECT_HANDOVER checkpoint was \`17c989ac0a48cc9c308d02d37dee85b37651e1fa\`. CI-0701 job \`141964054974\` passed; target jobs were still running at this checkpoint. This documentation sync follows the source/test commit; a docs-head Full rerun is required. No Full pass is claimed here.
 >
-> **Status:** focused host source contract **CI VERIFIED**; physical coin pulse, relay/GPIO, NVS power-loss recovery, 150 power cuts, 30-device/24-hour soak **NOT TESTED**. #177 remains open. Coin/relay admission remains DENIED. Production NO-GO.
+> **Scope / safety:** host test tooling and workflow only. No production ESP8266/ESP32 sketch, NVS schema, migration, controller API, financial journal, coin/relay admission, signer, witness, or COE destination changed. The 13-key model remains an assumption-based host model, not ESP-IDF NVS emulation or physical power-cut evidence. Coin/relay remain DENIED.
 >
-> **Ledger:** canonical `CHANGE_LEDGER.md` left untouched because the connected GitHub reader returned 0-byte content for its large blob. Supplemental addendum records this activation; it is not a canonical-ledger replacement.
+> **Classification:** source contract and module-boundary failure injections **CI VERIFIED**; mixed reboot states **SIMULATED**; physical NVS recovery, electrical pulse/relay, 150 power cuts and 30-device/24-hour soak **NOT TESTED**; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
 >
-> **NEXT EXACT ACTION:** inspect the docs-head Full run after this checkpoint; reconcile QA's controller-parity assertion with CORE/Master only through coordinated requests. Do not add a placeholder `config_revision` or weaken the QA assertion.
-<!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:END -->
+> **Next exact action:** PHX-MASTER / PHX-QA review the NVS evidence and publish the approved record-versioning, legacy-key migration, recovery and rollback requirements before Hardware integrates any storage-schema change. PHX-CORE retains authenticated controller/credit semantics.
+<!-- PHX-HARDWARE UTC15 NVS READ-KEY VALIDATOR + MODULE SPLIT:END -->
+
+<!-- PHX-HARDWARE UTC12 ESP32 NVS PARTIAL-COMMIT MODEL:START -->
+> **PHX-HARDWARE UTC12 — source-linked ESP32 Preferences partial-commit reboot model.** [PR #388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) is OPEN / DRAFT / UNMERGED, stacked on [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386).
+>
+> **Branch:** `phoenix/hw-esp32-nvs-partial-commit-model-20261130-utc12` · **Source/test HEAD before this documentation sync:** `86bc29635de407860e207661d8669a88eda92296` · **Parent #386:** `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` · **Master task ID:** null (self-directed Hardware lab).
+>
+> **Finding:** ESP32 `saveConfig(const Config &candidate)` performs 13 sequential Preferences key writes. A failed write returns false but does not roll back earlier keys. The existing 13-point failure test covers the running-session response, not the mixed persisted state that `loadConfig()` may observe after reboot between successful writes.
+>
+> **Change:** added `esp32_nvs_partial_commit_lab.py`, which extracts the actual `saveConfig()` / `loadConfig()` bodies, verifies 13 write/read key/type pairs, models interruption at every write boundary, and includes comment-decoy and missing-write mutation controls. The source-linked model reproduces 12 mixed old/new states in the 13-write sequence.
+>
+> **Exact CI:** PR Poll [#46421729424](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46421729424): exact-source job `141858325336` PASS; ESP32 PSA 3.3.13 `141858324737` PASS; PSA 4.0.0 `141858325120` PASS. Push Poll [#46421719952](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46421719952): exact-source `141858292578` PASS; PSA 3.3.13 `141858292998` PASS; PSA 4.0.0 `141858293042` PASS. Exact-source output: `ESP32_NVS_PARTIAL_COMMIT_MODEL_REPRODUCED writes=13 failure_points=13 mixed_reboots=12`.
+>
+> **Test-authoring failure:** intermediate commit `cc87884563cb673b151aa7d1026d1cff92125e87` failed exact-source because the missing-write mutation regex was over-escaped. Corrected in `86bc29635de407860e207661d8669a88eda92296`; final exact-source and both board-core jobs pass.
+>
+> **Limitations:** host model only. It assumes each successful key write is individually durable before the next call; it does not emulate ESP-IDF NVS flash internals or prove physical power-cut behavior. No firmware sketch, storage schema, migration, controller API, coin/relay state, or financial code changed. No two-slot format is integrated or proposed as approved.
+>
+> **Full integration:** docs-only CI-0701 proof [#46421728888](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46421728888) passed its classifier, but Full validation job `141858525669` failed the mandatory handover freshness gate because source/test `86bc296` postdated this checkpoint. This documentation sync is intended to refresh the handover; a docs-head Full rerun is required. Parent #386 Full remains blocked by QA-owned controller parity.
+>
+> **Status:** source-linked model **CI VERIFIED**; actual ESP32 NVS power-loss recovery, physical relay/pulse, 150 power cuts, 30-device/24-hour soak **NOT TESTED**. Coin/relay admission remains DENIED. #177 P0 remains OPEN. Production NO-GO.
+>
+> **Canonical ledger:** `CHANGE_LEDGER.md` reader returns an empty body for its large blob; it was not reconstructed or overwritten. Supplemental `CHANGE_LEDGER_ADDENDUM_20261130.md` records this checkpoint and is not a canonical-ledger replacement.
+>
+> **NEXT EXACT ACTION:** Master/QA review the NVS multi-key durability evidence and specify whether a versioned single-record or dual-slot config design is acceptable, including legacy-key migration and recovery semantics, before any firmware integration. Hardware keeps coin/relay admission denied.
+<!-- PHX-HARDWARE UTC12 ESP32 NVS PARTIAL-COMMIT MODEL:END -->
 
 <!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:START -->
 > **PHX-HARDWARE UTC05 — canonical ESP32 timing-bounds child plus lexical-safe portal validation ordering.** [PR #386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) remains OPEN / DRAFT / UNMERGED.

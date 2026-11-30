@@ -44,3 +44,42 @@
 ## Ledger-access limitation
 
 The connected GitHub file reader returned an empty content body (0 bytes) for the existing canonical `docs/handover/CHANGE_LEDGER.md` blob `8fab1f209c09874972bfcfa282796dfc007d1ebb`, including range and base64 attempts. The canonical ledger was left untouched rather than overwritten or reconstructed. This addendum is supplemental and does **not** replace or claim to modify the canonical ledger.
+
+
+### committed_untested — ESP32 NVS partial-commit reboot model (UTC12)
+
+- PR #388 is OPEN / DRAFT / UNMERGED, stacked on #386@a778e12f82371e8fe064f7fb3bb6fc419e7e1517.
+- Added `esp32_nvs_partial_commit_lab.py` and wired it into `phx-hw-poll-preflight-inhibit.yml`; no production firmware or storage schema changed.
+- Source/test fix commit: `86bc29635de407860e207661d8669a88eda92296`; workflow commit: `c74de8c438c39cf01a5efa39111c1ffbe22ab921`.
+- PR Poll #46421729424: exact source job 141858325336 PASS; ESP32 PSA 3.3.13 job 141858324737 PASS; PSA 4.0.0 job 141858325120 PASS.
+- Push Poll #46421719952: exact source job 141858292578 PASS; PSA 3.3.13 job 141858292998 PASS; PSA 4.0.0 job 141858293042 PASS.
+- Model output: 13 source-verified key writes, 13 interruption points, 12 mixed old/new reboot states; comment decoy ignored; missing-write mutation rejected.
+- Intermediate commit cc87884563cb673b151aa7d1026d1cff92125e87 failed exact-source due over-escaped mutation regex; corrected in 86bc29635de407860e207661d8669a88eda92296.
+- Full #46421728888 CI-0701 docs-only classifier PASS; validation job 141858525669 failed stale handover freshness because source/test 86bc postdated the prior checkpoint. Docs sync is now committed; docs-head Full rerun required.
+- This is a source-linked host model only; it does not emulate ESP-IDF NVS internals or prove hardware power-cut recovery. No firmware migration is authorized. Coin/relay remain denied; production NO-GO.
+
+## Canonical ledger access limitation
+
+The connected GitHub reader returns a 0-byte body for the canonical large `CHANGE_LEDGER.md` blob. It remains untouched; this supplemental addendum is not a replacement.
+
+## PHX-HARDWARE UTC15 — NVS read-key validator hardening and module boundary
+
+**Source/test SHA:** \`4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa\`  
+**PR:** [#388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) OPEN / DRAFT / UNMERGED  
+**Branch:** \`phoenix/hw-esp32-nvs-partial-commit-model-20261130-utc12\`
+
+- Reproduced a false-positive: a dynamic Preferences read key could be hidden by a later default string. RED Poll #46451143529, exact-source job 141961710130, failed because the mutation was accepted.
+- Fixed the parser to capture the first argument's original source span and require a non-empty literal key.
+- Split the source contract/reboot model from the runner and added an AST module-boundary guard with three mutation checks.
+- Exact Poll #46451753353: exact-source 141963858091 PASS; ESP32 PSA 3.3.13 141963857401 PASS; ESP32 PSA 4.0.0 141963857960 PASS.
+- Host-only model: 13 sequential writes, 13 interruption points, 12 mixed old/new modeled reboot states. This is not ESP-IDF NVS emulation or physical power-cut acceptance.
+- No production sketch, schema, migration, controller API, financial code, coin/relay admission, signer, witness, or COE destination changed. Canonical CHANGE_LEDGER.md was not reconstructed or overwritten; this addendum is supplemental.
+- Full source-head #46451752742 validation job 141964248735 failed the expected stale-handover freshness gate; docs-head Full rerun is required.
+
+## UTC15 canonical CHANGE_LEDGER reconciliation
+
+The canonical append-only `docs/handover/CHANGE_LEDGER.md` now contains `PHX-HW-20261130T15Z-NVS-READKEY-MODULE-001` with source/test SHA `4ca7ed0c5a0f7dcbdb464019814f39d21b5f43fa`, RED/GREEN Poll evidence, the HND freshness failure and process-order reconciliation. The new docs checkpoint co-commits PROJECT_HANDOVER, CURRENT_STATE, the ledger and this supplemental addendum. A new docs-head Full run is required; no Full pass is claimed.
+
+## UTC15 terminal docs-head Full result
+
+Full #46453407619 completed FAILURE after handover freshness passed; validation job 141969891604 failed at QA-owned `tests/controllers.sh` because candidate ESP8266/ESP32 sketches lack `config_revision`. All 14/14 target/platform jobs passed; all downstream update/simulation/signing/release jobs skipped. Docs-head Push Poll #46453393536 and PR Poll #46453407313 both passed 3/3. No production firmware or schema change.
