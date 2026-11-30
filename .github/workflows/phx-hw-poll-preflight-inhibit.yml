@@ -18,6 +18,9 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
       - 'experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py'
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
+      - 'experiment/openwrt/BlazePwifi/esp/libraries/BlazeCoinPulseCapture/**'
+      - 'experiment/openwrt/BlazePwifi/tests/coin_pulse_capture_lab.py'
+      - 'experiment/openwrt/BlazePwifi/tests/coin_pulse_capture_lab_cpp.py'
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md'
@@ -64,6 +67,8 @@ jobs:
           python3 experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py --base-sha "$BASE_SHA"
       - name: Compile source-extracted poll, startup-deny and actual GPIO writer polarity regression
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
+      - name: Verify ISR coin pulse capture across synchronous poll window
+        run: python3 experiment/openwrt/BlazePwifi/tests/coin_pulse_capture_lab.py
       - name: Verify ESP32 persisted pulse timing bounds before narrowing
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py
       - name: Enforce output-enable C++ fixture module boundary
