@@ -24,22 +24,25 @@ def validate_source(source: str) -> str:
         raise AssertionError(f"ESP32_TIMING_BOUNDS_FAIL: {exc}") from exc
 
     code = mask_non_code(load_config)
-    if not re.search(
-        r"\bcfg\.coinDebounceMs\s*=\s*boundedTimingMs\s*"
-        r"\(\s*prefs\.getUInt\s*\(",
-        code,
-    ):
-        raise AssertionError(
-            "ESP32_TIMING_BOUNDS_FAIL: persisted debounce must be clamped before narrowing"
-        )
-    if not re.search(
-        r"\bcfg\.pulseGroupMs\s*=\s*boundedTimingMs\s*"
-        r"\(\s*prefs\.getUInt\s*\(",
-        code,
-    ):
-        raise AssertionError(
-            "ESP32_TIMING_BOUNDS_FAIL: persisted pulse grouping must be clamped before narrowing"
-        )
+    expected_call_sites = (
+        (
+            "persisted debounce",
+            r'\bcfg\.coinDebounceMs\s*=\s*boundedTimingMs\s*'
+            r'\(\s*prefs\.getUInt\s*\(\s*"debounce"\s*,\s*40\s*\)'
+            r'\s*,\s*1\s*,\s*2000\s*\)\s*;',
+        ),
+        (
+            "persisted pulse grouping",
+            r'\bcfg\.pulseGroupMs\s*=\s*boundedTimingMs\s*'
+            r'\(\s*prefs\.getUInt\s*\(\s*"groupms"\s*,\s*400\s*\)'
+            r'\s*,\s*10\s*,\s*10000\s*\)\s*;',
+        ),
+    )
+    for label, pattern in expected_call_sites:
+        if len(re.findall(pattern, code)) != 1:
+            raise AssertionError(
+                f"ESP32_TIMING_BOUNDS_FAIL: {label} must use its approved default and exact clamp bounds before narrowing"
+            )
     if re.search(r"\(\s*uint16_t\s*\)\s*prefs\.getUInt", code):
         raise AssertionError(
             "ESP32_TIMING_BOUNDS_FAIL: direct uint32-to-uint16 preference cast remains"
@@ -144,6 +147,16 @@ def main() -> None:
             "GROUP_MAX_POLICY",
             required_group,
             required_group.replace(",10,10000)", ",10,65535)"),
+        ),
+        (
+            "DEBOUNCE_DEFAULT_POLICY",
+            required_debounce,
+            required_debounce.replace('"debounce",40', '"debounce",0'),
+        ),
+        (
+            "GROUP_DEFAULT_POLICY",
+            required_group,
+            required_group.replace('"groupms",400', '"groupms",0'),
         ),
     )
     for label, original, mutated_call in callsite_mutations:
