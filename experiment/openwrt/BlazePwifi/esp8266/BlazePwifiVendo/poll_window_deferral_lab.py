@@ -74,6 +74,9 @@ def assert_poll_window_guard(source: str, board: str) -> None:
             raise AssertionError(f"{board}: poll deferral guard missing: {message}")
 
     masked_loop = mask_non_code(loop)
+    interval = re.search(r"\bmillis\s*\(\s*\)\s*-\s*lastPoll\s*>\s*1500\b", masked_loop)
+    if not interval:
+        raise AssertionError(f"{board}: poll must retain the exact >1500 ms due boundary")
     sample = re.search(r"\bdigitalRead\s*\(\s*runCoinPin\s*\)", masked_loop)
     if not sample or sample.start() <= poll.end():
         raise AssertionError(f"{board}: coin sample must remain after the guarded poll block")
@@ -122,6 +125,10 @@ def should_poll(connected: bool, due: bool, insert_mode: bool,
     )
 
 
+def poll_due(now_ms: int, last_poll_ms: int) -> bool:
+    return now_ms - last_poll_ms > 1500
+
+
 def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
                             pending_pulses: int, pending_ready: bool,
                             pulse_start_ms: int, pulse_width_ms: int,
@@ -137,7 +144,7 @@ def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
     observed_samples = 0
     poll_count = 0
     while now_ms < duration_ms:
-        due = now_ms - last_poll_ms > 1500
+        due = poll_due(now_ms, last_poll_ms)
         if poll_guard(connected, due, insert_mode, pending_pulses, pending_ready):
             poll_count += 1
             now_ms += poll_block_ms
@@ -162,6 +169,11 @@ def verify_schedule_model() -> tuple[int, int]:
         raise AssertionError("disconnected device must not poll")
     if should_poll(True, False, False, 0, False):
         raise AssertionError("not-yet-due poll must remain deferred")
+
+    if poll_due(1500, 0):
+        raise AssertionError("poll must not become due at exactly 1500 ms")
+    if not poll_due(1502, 0):
+        raise AssertionError("poll must become due after the 1500 ms threshold")
 
     period_ms = 2
     pulse_start_ms = 2000  # after the 1500 ms poll-due threshold
@@ -237,6 +249,7 @@ def verify_schedule_model() -> tuple[int, int]:
     if idle_polls != 1 or idle_samples != 0:
         raise AssertionError("idle poll must retain the modeled synchronous block")
 
+    print("POLL_WINDOW_DUE_BOUNDARY_PASS at_1500=not_due at_1502=due")
     print("POLL_WINDOW_ALWAYS_POLL_MUTATION_REJECTED samples=0 polls=1")
     print("POLL_WINDOW_PENDING_EVIDENCE_DEFER_MODEL_PASS cases=2")
     print("POLL_WINDOW_IDLE_POLL_BLOCK_MODEL_PASS polls=1 samples=0")
