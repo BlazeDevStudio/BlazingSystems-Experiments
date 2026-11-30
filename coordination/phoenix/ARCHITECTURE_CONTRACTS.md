@@ -10,6 +10,17 @@ Contract: #389 is partial mitigation only. P0 #177 remains OPEN. CORE/HARDWARE/Q
 
 CORE owns authenticated `config_revision` producer semantics; HARDWARE owns firmware consumers/scheduling; QA owns independent parity assertions; MASTER owns cross-role coordination only. Current Push/PR Poll and Native pass; Build fails parity with 14/14 target jobs pass. Physical acceptance NOT TESTED.
 
+### UTC17 in-hour exact-head correction — #389 docs-only advance
+
+Current PR/docs HEAD is `f3b42483f751a966e49fbc354617080eb8ba12d8`; source/test remains `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`, runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`, parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`. The latest commit appends to `CHANGE_LEDGER_ADDENDUM_20261130.md` but does not update canonical `docs/handover/CHANGE_LEDGER.md`.
+
+- Poll [#46481500104](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500104) and Native [#46481499982](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481499982) PASS.
+- Full [#46481500123](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500123) remains in progress; mandatory handover freshness job `142070646987` failed step 3 because canonical `CHANGE_LEDGER.md` still records `065625d4`. Target matrix incomplete; do not claim 14/14 for this run.
+- Previous docs-head Full [#46478209213](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46478209213) on `065625d4` failed Controller protocol parity after 14/14 target/platform jobs passed; historical only.
+- P0 #177 remains OPEN and still pins `065625d4` / 13-of-14. HARDWARE owns refreshing its PR, issue and canonical handovers. Idle first-pulse gap remains OPEN.
+
+CORE owns authenticated producer semantics; HARDWARE owns consumers/scheduling; QA owns independent assertions; MASTER coordinates only. No decoy controller field, weakened assertion, positive coin/relay admission or hardware acceptance is allowed.
+
 ---
 ## 7.34 HARDWARE #388 — exact-head NVS parser/module boundary and controller contract (2026-12-01)
 

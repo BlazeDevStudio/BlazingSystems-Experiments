@@ -1,3 +1,13 @@
+## PHX-MASTER UTC17 in-hour correction — 2026-12-01
+
+- [Updated UTC17 audit](./PHX_MASTER_UTC17_20261201_HW389_CURRENT_HEAD_POLL_GAP_INDEX_LINK_COE26_ROLE_CI_AUDIT.md); Master coordination head before this correction `fc57dc401a0ff8d685e21064ec8bfc52acda5c23`.
+- Repaired previously empty `ROLE_ASSIGNMENTS.md` with exact current role PR heads and CI; all role source ownership remains unchanged.
+- HARDWARE #389 advanced to `f3b42483` (source/test `85f25ceb` unchanged). Poll/Native PASS; Full run #46481500123 is still running but mandatory canonical handover-freshness gate failed; do not claim target-matrix completion.
+- COE #26 exact recursive source/destination trees remain 2,391 / 286; 61/61 runtime records match recorded source/destination blobs and modes; actual 46 identical / 15 derived vs intake 47 / 14; original tests 4/4 and derived tests 15/15 match destination blobs; migration map still omits voucher and has two stale hashes; legal and Hardware provenance remain incomplete.
+- Cleanup #266 remains 0/7; private Drive registry v11/newer corrections NOT RECOVERED; branch protections not established; Master suite NOT RUN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC17 — 2026-12-01 #389 P0 gap, current role CI and documentation integrity
 
 - [UTC17 full audit report](./PHX_MASTER_UTC17_20261201_HW389_CURRENT_HEAD_POLL_GAP_INDEX_LINK_COE26_ROLE_CI_AUDIT.md).

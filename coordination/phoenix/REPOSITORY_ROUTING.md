@@ -1,3 +1,17 @@
+## PHX-MASTER UTC17 in-hour correction — exact #389 docs head and Full gate
+
+The current HARDWARE child PR #389 advanced after the first UTC17 checkpoint. Current docs/PR HEAD is `f3b42483f751a966e49fbc354617080eb8ba12d8`; the only commit after `065625d4` is a documentation append to `CHANGE_LEDGER_ADDENDUM_20261130.md`. Source/test remains `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`; runtime guard remains `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 remains `490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Poll [#46481500104](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500104) PASS; Native [#46481499982](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481499982) PASS.
+- Full [#46481500123](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500123) remains in progress at run level, but mandatory handover freshness job `142070646987` FAILED at step 3: source/workflow changes are newer than canonical `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md`; last checkpoint remains `065625d4`. Other target jobs were not complete at readback. Do not claim 14/14 for this run.
+- Previous docs-head Full [#46478209213](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46478209213) on `065625d4` failed QA-owned Controller protocol parity after 14/14 target/platform builds passed; that result is not transferred to the new head.
+- P0 #177 remains OPEN; its body still pins #389 at `065625d4` and says 13/14, and the #172 Hardware pointer still refers to `33195eb5`. HARDWARE owns its PR/issue/handover refresh. MASTER does not edit Hardware source or owner handovers.
+- Idle first-pulse gap remains: active/pending-window deferral does not protect the first pulse during an idle synchronous poll. Coin/relay remain DENIED.
+
+The CORE producer / HARDWARE consumer / QA assertion split is unchanged. No decoy `config_revision`, weakened test, firmware edit or positive admission was introduced.
+
+---
+
 ## PHX-MASTER UTC17 routing addendum — 2026-12-01
 
 PHX-MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repo migration provenance and integration matrices. Manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.

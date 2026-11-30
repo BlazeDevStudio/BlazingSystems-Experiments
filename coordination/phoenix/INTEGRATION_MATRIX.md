@@ -1,3 +1,20 @@
+## PHX-MASTER UTC17 in-hour correction — COE #26 exact-pin recount
+
+Current COE main is the three-entry structure-only tree at `a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`. The exact PR branch still contains SOURCE_INTAKE blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and MIGRATION_MAP blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9`; intake pins Experiments source `6d4c9b487af4d768c4d7627654d119417fcc6e00` but incorrectly names destination branch `feature/pisowifi-cleanup-stabilization`.
+
+Fresh recursive exact-tree audit at those pins:
+- Source tree: 2,391 entries, non-truncated. Destination tree: 286 entries, non-truncated.
+- PisoWiFi pinned source root has 1,445 files; current Experiments main has 1,268. Relative to the pin, current main has 61 same-path blob/mode changes, 1 added path and 178 removed paths. The pin is historical and must not be silently replaced.
+- All 61 runtime records exist at both exact trees and match their recorded source/destination blobs and modes. Actual identity classification is 46 byte-identical / 15 derived; intake summary incorrectly says 47 / 14.
+- Original tests: 4/4 exact destination blobs. Derived tests: 15/15 exact destination blobs. MIGRATION_MAP still omits `voucher_txn_journal.sh`; its `run_focus.sh` and `member_txn_journal.sh` hashes are stale.
+- Legal inventory: 9 source LICENSE/NOTICE-named paths, 4 destination paths, 4 exact same-relative-path blob matches. This is not blanket licensing clearance.
+- Separate Hardware route: 3 source files per ESP32/ESP8266 board versus 1 destination file per board; complete source/test provenance remains absent.
+- All five PR #26 workflows remain CANCELLED: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632).
+
+**Disposition: FROZEN / NO STAGING.** No destination copy, move, overwrite, cherry-pick or staging. COE integration owner must repair the map, test identities, branch pin, legal applicability and Hardware provenance, then rerun exact-head CI and obtain independent review before staging is reconsidered.
+
+---
+
 ## PHX-MASTER UTC17 — #389 scheduling candidate and COE #26 hold
 
 HARDWARE PR #389 current docs head `065625d431162faae03e96f1615680e338fc0c3e`; source/test `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`. Latest commit is docs-only; no COE route changed.

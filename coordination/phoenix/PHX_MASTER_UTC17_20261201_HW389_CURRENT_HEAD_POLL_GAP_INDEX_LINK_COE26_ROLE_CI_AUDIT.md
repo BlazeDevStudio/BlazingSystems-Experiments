@@ -92,3 +92,47 @@ Seven paths changed/added, all under `coordination/phoenix/`: INDEX, ROLE_ASSIGN
 6. Provide network-enabled ordinary checkout for Master tests.
 
 **PRODUCTION NO-GO:** independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory.
+
+---
+
+## UTC17 in-hour correction — exact #389 head, role-matrix repair and COE recount
+
+### Master state and ownership
+Starting Master `phoenix/master-coordination@fc57dc401a0ff8d685e21064ec8bfc52acda5c23`; PR #288 OPEN / DRAFT / UNMERGED, head matched branch, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Live Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`. `ROLE_ASSIGNMENTS.md` was zero bytes (blob `293cabba4ce4d153040c21461a4abdd3144c149c`) despite being linked from INDEX; this correction restores it. `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes / DRAFT_REVIEW_ONLY / Master target null.
+
+Seven bounded in-memory manifest assertions PASS: schema, route count, unique Master route, Master coordination-only/null target, broad Rental manual-only, COE destination identity and DRAFT_REVIEW_ONLY. This is not `verify_coordination.py` or the repository test suite.
+
+### HARDWARE #389 exact-head correction
+- Current docs/PR HEAD `f3b42483f751a966e49fbc354617080eb8ba12d8`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`; source/test `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`.
+- Latest commit is documentation-only and appends to `CHANGE_LEDGER_ADDENDUM_20261130.md`; canonical `docs/handover/CHANGE_LEDGER.md` remains stale at `065625d4`.
+- Poll [#46481500104](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500104) PASS; Native [#46481499982](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481499982) PASS.
+- Full [#46481500123](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500123) remains in progress; mandatory handover freshness job `142070646987` FAILED at step 3 because source/workflow changes are newer than canonical `CHANGE_LEDGER.md`. Target jobs incomplete; do not claim 14/14.
+- Previous docs-head Full [#46478209213](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46478209213) on `065625d4` failed Controller protocol parity after 14/14 target/platform jobs passed; historical only.
+- P0 #177 remains OPEN; its body still pins `065625d4` and says 13/14; #172 Hardware pointer still refers to `33195eb5`. HARDWARE owns PR/issue/canonical-handover refresh. Idle first-pulse gap remains; coin/relay DENIED.
+
+### Exact role PR/CI snapshot
+- CORE #252@`c82705f2`: Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS.
+- RENTAL #289@`68928774`: Build [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) and native auth [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS.
+- RENTAL #328@`10fc200b`: Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21/23 [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), auth/recovery [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), APK identity [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340) PASS.
+- PISONET #255@`d01fd164`: Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS.
+- QA #290@`5c29d159`: Windows synthetic [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS; QA #292@`75a3f66d` and RELEASE #291@`bf339a76` have no exact-head workflow.
+- Master starting head `fc57dc401a0ff8d685e21064ec8bfc52acda5c23` has no associated Actions run. Parallel Master PR #387@`e4bee033` has no exact-head workflow and remains unaccepted; no code adopted.
+
+### COE #26 exact-tree recount
+COE main is the three-entry structure-only tree at `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`. Intake/map blobs are `SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` / `MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`; intake destination branch pin is wrong (`feature/pisowifi-cleanup-stabilization`).
+
+- Recursive source/destination trees: 2,391 / 286 entries, non-truncated.
+- Pinned source root 1,445 files vs current Experiments main 1,268; 61 same-path changes, 1 added, 178 removed.
+- Runtime 61/61 exact to recorded source/destination blobs and modes; actual 46 identical / 15 derived vs intake 47 / 14.
+- Original tests 4/4 and derived tests 15/15 exact to destination blobs; map omits `voucher_txn_journal.sh` and has stale `run_focus.sh` / `member_txn_journal.sh` hashes.
+- Licensing: 9 source LICENSE/NOTICE paths, 4 destination, 4 exact same-relative matches. Hardware route: 3 source files per board vs 1 destination per board. No blanket licensing clearance.
+- All five PR #26 workflows CANCELLED: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632).
+
+**FROZEN / NO STAGING.** No destination write or migration proposal.
+
+### Governance / limits
+Experiments main/development and COE main report `protected=false`, required-status enforcement off; Master protection UNKNOWN. Cleanup #266 OPEN / 0-of-7. Private Drive registry v11/newer corrections NOT RECOVERED; no Drive connector surfaced, no older snapshot substituted, no private contents/IDs published. Master verifier/full suite NOT RUN: no authenticated local checkout; prior ordinary `git ls-remote` DNS probe failed. API tree/blob audit and seven in-memory assertions are not local test execution.
+
+**Next:** HARDWARE refresh canonical ledger/PR/#177 and rerun Full; CORE/HARDWARE/QA resolve first-pulse design and config_revision contract; COE owner correct intake/map/legal/Hardware provenance and rerun all five #26 workflows; repository admin verify protection; registry custodian provide authorized v11/newer corrections; Master owner provide network-enabled checkout.
+
+**PRODUCTION NO-GO.** No merge, release, signer, secrets, firmware flash, physical test, real payment, financial migration or customer cutover.

@@ -1,3 +1,17 @@
+## PHX-MASTER UTC17 in-hour correction — current blockers
+
+Master starting head `fc57dc401a0ff8d685e21064ec8bfc52acda5c23`; PR #288 OPEN / DRAFT / UNMERGED. Experiments main/development `6be5d19b` / `aad3aade`; COE main/#26 `a6513ab4` / `b382d233`.
+
+- `ROLE_ASSIGNMENTS.md` was zero bytes at the starting head; it is being restored with exact role PR heads and CI.
+- HARDWARE #389 current docs head `f3b42483`, source/test `85f25ceb`; Poll/Native PASS; Full #46481500123 failed mandatory canonical handover freshness at step 3 while target jobs remain incomplete. #177/PR description still pin `065625d4`; idle first-pulse gap remains OPEN / deny-only.
+- CORE #252 Build PASS; RENTAL #289 Build/native PASS; RENTAL #328 Build FAIL with focused API/auth/APK checks PASS; PISONET #255 Windows PASS; QA #290 Windows PASS; QA #292 and RELEASE #291 no exact-head runs.
+- COE #26 remains FROZEN / NO STAGING: 2,391/286 trees; runtime 61/61; actual 46/15 vs 47/14; original tests 4/4 and derived 15/15 exact; map misses voucher and has two stale hashes; 9/4 legal paths with 4 exact matches; Hardware source 3 files per board vs destination 1; all five workflows CANCELLED.
+- Cleanup #266 0/7; main/development/COE main protection disabled; Master protection UNKNOWN; private Drive registry v11/newer corrections NOT RECOVERED; Master suite NOT RUN.
+
+**PRODUCTION NO-GO.**
+
+---
+
 ## PHX-MASTER UTC17 — 2026-12-01 current blockers
 
 Master starts at 2b346e8f; PR #288 OPEN/DRAFT/UNMERGED, base main@f4e8a891. Main/development 6be5d19b/aad3aade; COE main/#26 a6513ab4/b382d233. Manifest 11 routes / DRAFT_REVIEW_ONLY / Master target null.
