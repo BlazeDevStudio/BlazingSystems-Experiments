@@ -40,3 +40,24 @@ COE [PR #26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26) is
 - The visible separate development automation is PHX-HARDWARE. The user-designated CORE continuation remains reserved; no CORE source or automation was changed.
 
 **PRODUCTION NO-GO.** No merge, release, signing, secret provisioning, firmware flash, physical test, real payment operation, financial migration or customer cutover was performed.
+
+---
+
+## PHX-MASTER UTC18 role/CI exact-head reconciliation (2026-11-30T18:47Z)
+
+| Role / PR | Exact PR head | Exact-head workflow evidence | State |
+|---|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS | OPEN / DRAFT; CORE-owned, untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) PASS; native-auth [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS | OPEN / DRAFT |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21/23 [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), auth/recovery [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), APK identity [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340) PASS | OPEN / DRAFT / NO-GO |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS | OPEN / DRAFT |
+| HARDWARE #386 | `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll [#46402104131](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104131) and Native [#46402104117](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104117) PASS; Full [#46402103951](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402103951) FAIL at Controller protocol parity after 14/14 targets | OPEN / DRAFT |
+| HARDWARE #388 | `490c71e67c75a9c33b430759459d87689c7c244e` | Poll [#46454260498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260498) PASS; Build [#46454260483](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260483) FAIL at Controller protocol parity | OPEN / DRAFT |
+| HARDWARE #389 | Current docs head `f1d4ed50a47d04bb70f7c1080c8ac5a6c4e787e5`; last fully tested docs head `f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9` | Current-head Poll [#46487758921](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758921) PASS; Native [#46487758740](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758740) PASS; Build [#46487758878](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758878) IN_PROGRESS; no Full observed at f1d4. Prior f7c8 Full [#46483285454](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46483285454) FAIL at Controller protocol parity after 14/14 targets | OPEN / DRAFT / DENY-ONLY |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS | OPEN / DRAFT |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run returned | OPEN / DRAFT / RED |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned | OPEN / DRAFT |
+
+Master-path PR #387 remains OPEN / DRAFT / unaccepted at `e4bee033e4018392f16547a0d0cdc70b027030be`, based on `abb998b13e210b0829bcb1e12c329abc90cc84c5`; its description labels it a Codex review submission and no exact-head CI was returned. No code was adopted or cherry-picked.
+
+CORE remains reserved to its separate owner. MASTER did not edit CORE, RENTAL, PISONET, HARDWARE, QA or RELEASE source branches.

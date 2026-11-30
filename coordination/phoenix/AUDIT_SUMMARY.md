@@ -5207,3 +5207,19 @@ PRODUCTION NO-GO. No merge, release, signer provisioning, secrets, hardware flas
 - Cleanup #266 remains OPEN / 0-of-7. Private Drive v11/newer corrections unavailable; no older Library snapshot substituted. Effective branch protection unverified.
 - Master Actions runs for starting HEAD: none returned. Local coordination suite and verify_coordination.py NOT RUN because git ls-remote cannot resolve github.com. Tree/API inspection is not a local test execution.
 - CORE remained owner-reserved and untouched; no subsystem or COE destination paths changed. PRODUCTION NO-GO.
+
+---
+
+## PHX-MASTER UTC18 live governance and execution state (2026-11-30T18:47Z)
+
+- Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; Master `2e78b124605bb4c9b1b8264ac06963dcabeeb967`. COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- PR #288 remains OPEN / DRAFT / UNMERGED, head `2e78b124`, base main@`f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; live main `6be5d19b` is one commit ahead. No rebase, retarget or merge.
+- Branch metadata: Experiments main/development and COE main report `protected=false`; both repositories' ruleset lists are empty. Detailed branch-protection reads return HTTP 403; effective Master protection remains UNKNOWN.
+- Master-path PR #387 remains OPEN / DRAFT / unaccepted at `e4bee033`, based on `abb998b1`; its description labels it a Codex review submission, no exact-head CI was returned, and no code was adopted.
+- Cleanup #266 remains OPEN / 0-of-7. P0 #177 remains OPEN; #389 current docs head is f1d4 with Poll/Native PASS, Build in progress and no Full run yet; the last fully tested f7c8 head failed Controller protocol parity after 14/14 targets.
+- COE #26 remains FROZEN / NO STAGING; exact tree/blob/test/legal recount is in the UTC18 report and INTEGRATION_MATRIX.md. All five #26 workflows are CANCELLED.
+- The owner-private Drive registry v11 and newer corrections were not found in the Library search; no Google Drive connector is exposed in this runtime. No older v4-v7 snapshot was substituted and no private IDs/data were published.
+- Local Master tests and verifiers remain NOT RUN: ordinary `git ls-remote` failed because this runtime cannot resolve github.com. GitHub tree/blob/Actions inspection is not a local test execution.
+- CORE remains reserved to its separate owner; no CORE source, branch, issue or automation was changed. The dedicated PHX-MASTER continuation remains enabled; no same-UTC18 Master checkpoint existed before this run.
+
+**PRODUCTION NO-GO.** No merge, release, signer operation, secret provisioning, firmware flash, physical test, real payment operation, financial migration or customer cutover.

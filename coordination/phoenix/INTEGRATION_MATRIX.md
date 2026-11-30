@@ -8060,3 +8060,19 @@ COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 remains OPEN
 - Five #26 workflows CANCELLED. Separate candidate CI does not establish #26 acceptance.
 
 **Disposition: FROZEN / NO STAGING.** No destination write or source migration. Require owner corrections, separate Hardware provenance and legal review, then rerun exact-head CI before staging review. See UTC11 report.
+
+---
+
+## PHX-MASTER UTC18 — COE #26 exact-pin recursive tree/blob/test/legal recount (2026-11-30T18:47Z)
+
+COE main remains the three-entry structure-only tree at `a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, 205 changed paths. Exact intake/map blobs are unchanged: `Pisowifi/SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and `Pisowifi/MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`.
+
+Fresh complete recursive trees at the exact pinned refs: source `6d4c9b487af4d768c4d7627654d119417fcc6e00` = 2,391 entries; destination #26 = 286; neither tree is truncated. All 61 runtime rows match their recorded source and destination Git blob SHAs and modes (61/61), but actual cross-tree classification is **46 byte-identical / 15 derived**, not the intake summary's 47 / 14. Four original test records match; 15 derived tests are listed, while the migration map has 14 rows and omits `tests/voucher_txn_journal.sh`. The `run_focus.sh` and `member_txn_journal.sh` map hashes are stale against exact destination blobs `2b7b861e...` and `d04df3c6...`.
+
+The intake still names destination branch `feature/pisowifi-cleanup-stabilization`; actual PR #26 branch is `integration/ecosystem-nonproprietary-candidate-20261111`.
+
+Legal-name inventory: nine source paths with basename LICENSE/NOTICE (case-insensitive; extensions allowed), four destination paths, four exact matching legal blobs, five source legal paths absent. Additionally, `BlazeRentalLauncher/assets/license.html` is a license-related source artifact not counted by the strict basename rule; including it gives 10 source / 4 destination / 6 absent. This is an inventory distinction, not legal clearance.
+
+Separate Hardware provenance remains incomplete: source has the sketch plus two README files per board (ESP32 and ESP8266); destination has only one sketch per board. All five PR #26 workflows remain CANCELLED: Rental #43096752563, Hardware/Shared #43096752800, Overlay/Shell #43096752557, Case #43096752609, Pisonet #43096752632.
+
+**Disposition: FROZEN / NO STAGING.** No destination writes, copies, moves, cherry-picks, overwrites or blanket license approvals. COE integration owner must repair the intake/map, test identities, branch pin, legal inventory and Hardware provenance, then rerun all five workflows and obtain independent review before staging is reconsidered.

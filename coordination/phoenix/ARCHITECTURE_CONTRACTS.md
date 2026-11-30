@@ -3167,3 +3167,17 @@ This UTC10 change is a host-lab test-oracle correction, not a production firmwar
 HARDWARE #386 exact head `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` has Poll 3/3 and Native PASS; Full fails at QA-owned Controller protocol parity after 14/14 target/platform builds pass. Candidate ESP8266/ESP32 sketches each contain zero `config_revision`; current main contains one in each. CORE must define authenticated producer semantics and golden vectors; HARDWARE owns consumers; QA owns independent semantic assertions. MASTER does not invent a placeholder or weaken QA.
 
 The ESP32 setup candidate checks 13 sequential Preferences/NVS writes before activating the staged configuration in RAM. This provides a running-session failure path only; it is not a multi-key crash-atomic persistence guarantee. Partial persisted keys remain possible after interruption. P0 #177 poll-before-first-sample remains unresolved; coin/relay admission remains DENIED.
+
+---
+
+## 7.36 HARDWARE #389 docs-only sync head and exact-head CI (2026-11-30 UTC18)
+
+HARDWARE PR #389 remains OPEN / DRAFT / UNMERGED. Current PR/docs HEAD is `f1d4ed50a47d04bb70f7c1080c8ac5a6c4e787e5` (docs-only synchronization); source/test remains `66c16bc59841c62bc640fcf7ea04fe3714a2629c`, runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`, parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Current-head Poll [#46487758921](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758921) PASS; Native [#46487758740](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758740) PASS; Build [#46487758878](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758878) IN_PROGRESS at the latest read; no Full run was returned for f1d4.
+- The last fully tested docs HEAD remains `f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9`: Poll #46483285385 PASS, Native #46483285361 PASS, Full #46483285454 terminal FAIL at QA-owned Controller protocol parity after 14/14 target/platform jobs passed. Do not transfer the prior Full result to the new docs-only head.
+- Latest Hardware #177 comment [#7287653132](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7287653132) still describes Full #46483285454 as running; exact Actions job readback shows terminal failure. The #172 Hardware pointer [#7287653934](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172#issuecomment-7287653934) says terminal result reconciled/current docs-only head recorded. HARDWARE owns refreshing its #177 issue comment/body in place.
+- P0 idle-first-pulse gap remains OPEN and SIMULATED only: a synthetic 40 ms pulse during a nominal 3,500 ms synchronous poll yields 0 raw samples / 1 poll, versus 20/20 in a nonblocking reference. No physical GPIO/electrical acceptance or paid-coin-loss evidence. Coin/relay admission remains DENIED.
+- CORE owns authenticated `config_revision` producer semantics; HARDWARE owns firmware consumers/scheduling; QA owns independent parity assertions. The 13 sequential Preferences writes and host-only 12 mixed-state model do not establish crash-atomic NVS or physical power-cut recovery.
+
+MASTER made no firmware, controller API, journal, finance, signer, migration, hardware or COE destination change.

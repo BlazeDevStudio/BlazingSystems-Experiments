@@ -2820,3 +2820,14 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - Current role CI: CORE #252 Build PASS; RENTAL #289 Build/native-auth PASS; RENTAL #328 Build FAIL with API21/23, auth and APK identity PASS; PISONET #255 Windows PASS; HARDWARE #386 Poll/Native PASS and Full controller parity FAIL; QA #290 Windows PASS; QA #292 and RELEASE #291 have no exact-head runs.
 - COE #26 remains FROZEN: source/destination trees 2,391/286 non-truncated; 61 runtime paths 46 identical/15 derived; intake says 47/14; test map misses voucher row and has two stale hashes; Hardware sketches and legal provenance remain incomplete; all five candidate workflows CANCELLED.
 - Cleanup #266 remains 0/7. Private registry v11/newer corrections unavailable. Local Master suite NOT RUN because github.com DNS resolution failed. **PRODUCTION NO-GO.**
+
+---
+
+## PHX-MASTER UTC18 — current #389 docs-head CI and exact COE #26 tree/legal recount (2026-11-30T18:47Z)
+
+[UTC18 full evidence report](./PHX_MASTER_UTC18_20261130_HW389_DOCS_HEAD_CI_COE26_TREE_LEGAL_RECOUNT.md).
+
+- Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`, development `aad3aade72c1156eecba1fed30907c6d0283b2c5`, Master start `2e78b124605bb4c9b1b8264ac06963dcabeeb967`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`, #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- HARDWARE #389 docs head advanced to `f1d4ed50` (docs-only); Poll #46487758921 and Native #46487758740 pass; Build #46487758878 is IN_PROGRESS; no Full run has been observed for this docs head. The last fully tested head `f7c8f47b` Full #46483285454 failed Controller protocol parity after 14/14 target jobs passed.
+- COE #26 remains FROZEN / NO STAGING. Exact trees 2,391 / 286, non-truncated; 61/61 runtime source/destination blob+mode records match; actual 46 identical / 15 derived versus intake 47 / 14; 15 derived tests versus 14 map rows; voucher row missing; two stale test hashes; destination branch pin wrong; legal inventory and Hardware route gaps are recorded in the full report.
+- Cleanup #266 remains OPEN / 0-of-7. Private Drive registry v11/newer corrections remain unavailable through the exposed tools. Master local suite NOT RUN because github.com DNS resolution failed. **PRODUCTION NO-GO.**
