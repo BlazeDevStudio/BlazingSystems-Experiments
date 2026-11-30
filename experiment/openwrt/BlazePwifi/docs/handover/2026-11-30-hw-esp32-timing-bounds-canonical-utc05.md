@@ -1,0 +1,57 @@
+# PHX-HARDWARE UTC05 — canonical ESP32 timing-bounds lineage refresh
+
+**Updated:** 2026-11-30T05:27:09.360Z
+**Role:** PHX-HARDWARE
+**Task ID:** null — Master did not assign a task ID
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments
+**Draft PR:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386
+**Branch:** phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical
+**Source/test commit:** 7209443a35783e5a573a2e457e5181885a6ca545
+**Current parent:** #384 at b0a4be5b68e4ed2c612e4435a550c70b2b088536
+
+## Canonical lineage decision
+
+Selected the more complete #385 implementation and ported it onto the current #384 head as a new child PR. The original #385 branch remains OPEN/DRAFT/UNMERGED at 30b4684c003b2329539af6731a0bc9a3154f7a0b and is still based on stale #384@f47d95e3855586a0350b1e7b4ef8c8755719c92d. Older #299 remains OPEN/DRAFT/UNMERGED at 7e57ffdb3fc647beee484003922cf326b0016b4a.
+
+#385 was selected over #299 because it includes both persisted Preferences clamping and strict setup-portal decimal validation, with source-linked boundary, overflow, null-pointer and malformed-input tests. #299 is the narrower NVS-only variant and also modifies QA-owned tests/controllers.sh; that QA file was not ported. Neither historical branch was rewritten or force-pushed.
+
+PR #386 is the refreshed canonical child of #384's live head b0a4be5b68e4ed2c612e4435a550c70b2b088536. This preserves the newer #384 host-lab changes without retargeting a stale, divergent branch.
+
+## Source changes
+
+- ESP32 Preferences uint32 values are clamped before narrowing to uint16: debounce 1..2000 ms; pulse group 10..10000 ms.
+- Setup-portal timing inputs must be nonempty whole decimal values within those ranges. The parser rejects null pointers, signs, whitespace, suffixes, fractions, uint32 overflow and invalid ranges.
+- Invalid timing inputs return HTTP 400 before Wi-Fi verification, configuration mutation or persistence.
+- Added source-linked C++ host-lab coverage for 12 persisted timing boundary/overflow cases and strict portal parser cases, plus mutation/failure injection.
+- Added the lab to the exact-source Poll workflow and documented the policy in esp32/README.md.
+- No ESP8266 sketch, shared controller/API contract, QA-owned source, journal/finance, signer/witness, migration or CoinOperatedEcosystem destination changed.
+
+## Exact-SHA evidence
+
+**Source/test SHA:** 7209443a35783e5a573a2e457e5181885a6ca545
+
+- PR Poll [#46358779491](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46358779491): exact-source job 141648942133 PASS; ESP32 PSA 3.3.13 job 141648941173 PASS; ESP32 PSA 4.0.0 job 141648941392 PASS — 3/3.
+- Push Poll [#46358719038](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46358719038): exact-source job 141648752613 PASS; PSA 3.3.13 job 141648752526 PASS; PSA 4.0.0 job 141648752262 PASS — 3/3.
+- Native synthetic journal [#46358779509](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46358779509), job 141648941510 PASS.
+- Exact-source log markers include ESP32_TIMING_BOUNDS_PASS 12 boundary/overflow cases, ESP32_TIMING_FORM_PARSER_PASS, and rejected direct-narrowing, range/default-policy, upper/lower clamp, non-decimal, uint32-overflow, null-pointer and form-minimum mutations.
+
+## Full integration result
+
+Pre-documentation Full [#46358779486](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46358779486) stopped at the mandatory HND-0700 freshness gate: validate job 141649031010 FAILURE before controller parity or later validation steps ran. This is expected for the source-only commit before handover synchronization; it is not a controller-parity result.
+
+All 14 target/platform build jobs in that run passed: ESP32 141649031051; ESP8266 141649031096; Android 141649031075; Orange Pi PC 141649031083; Orange Pi One 141649031095; Orange Pi PC Plus 141649031116; Orange Pi Zero 3 141649031117; Orange Pi Zero 2 141649031125; x86_64 141649031140; Ruijie 141649031147; Orange Pi Zero 141649031152; Orange Pi One Plus 141649031157; Orange Pi Zero 2W 141649031184; Orange Pi PC2 141649031224. CI-0701 job 141648941512 passed. Update bundle, simulations, candidate gate, signing and publication stages were skipped because validation stopped at HND-0700.
+
+A documentation-synchronized Full run is required next. The existing controller config_revision parity mismatch remains a known CORE/QA boundary from the parent stack, but this pre-sync run did not reach that assertion.
+
+## Safety and acceptance
+
+- Source-linked parser and persisted timing bounds: CI VERIFIED.
+- Actual ESP32 Preferences/NVS corruption recovery and physical coin-pulse timing: NOT TESTED.
+- Poll-before-first-sample P0 #177 remains unresolved; this timing-bounds change does not fix pulse loss or authorize intake.
+- Coin and relay admission remain DENIED.
+- Electrical pulse/recovery, 150 power cuts, 30-device/24-hour soak, protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
+- No flashing, reset, live money, production migration, merge, release tag or deployment.
+
+## Next exact action
+
+Run and inspect the docs-synchronized Full on PR #386. MASTER must refresh ROLE_ASSIGNMENTS/INTEGRATION_MATRIX to #386 and mark #385/#299 as historical alternatives; CORE/QA must still resolve the authenticated controller contract and config_revision semantics. Keep coin/relay admission denied.

@@ -1,3 +1,21 @@
+<!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:START -->
+> **PHX-HARDWARE UTC05 — canonical ESP32 timing-bounds lineage refreshed as a child of current #384.** [PR #386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) is OPEN / DRAFT / UNMERGED.
+>
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical` · **Source/test SHA:** `7209443a35783e5a573a2e457e5181885a6ca545` · **Parent:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536` · **Master task ID:** null.
+>
+> Selected #385's complete persisted-clamp plus strict portal-parser implementation over the narrower #299 NVS-only variant. The code/test were ported onto the current #384 head in a new child branch; no stale branch was force-pushed. #385 and #299 remain OPEN/DRAFT/UNMERGED and unchanged.
+>
+> ESP32 Preferences values are clamped before uint16 narrowing (debounce 1..2000 ms; pulse group 10..10000 ms). Setup timing fields reject empty/non-decimal/overflow/out-of-range/null input before Wi-Fi verification, config mutation or persistence. A source-linked host lab covers 12 persisted boundary/overflow cases plus parser and mutation failures.
+>
+> **Exact PR Poll #46358779491:** exact-source `141648942133`, PSA 3.3.13 `141648941173`, PSA 4.0.0 `141648941392` — **3/3 PASS**. **Push Poll #46358719038:** exact-source `141648752613`, PSA 3.3.13 `141648752526`, PSA 4.0.0 `141648752262` — **3/3 PASS**. Native synthetic journal #46358779509 job `141648941510` PASS.
+>
+> Pre-sync Full #46358779486 stopped at HND-0700 freshness (validate `141649031010`); it did not reach controller parity. All 14 target/platform builds passed; downstream update/simulation/signing/publication stages were skipped. A docs-synchronized Full is required.
+>
+> Timing parser/bounds: **CI VERIFIED**. Actual NVS corruption recovery and physical coin pulse timing: **NOT TESTED**. Poll-before-first-sample P0 #177 remains unresolved; coin/relay admission remains **DENIED**. Physical acceptance, 150 power cuts, 30-device/24-hour soak, signer/witness, migration, durable accounting/replay and independent QA/release approval remain NOT TESTED / NOT ACCEPTED.
+>
+> Detailed record: [UTC05 canonical timing handover](docs/handover/2026-11-30-hw-esp32-timing-bounds-canonical-utc05.md).
+<!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:END -->
+
 <!-- PHX-HARDWARE UTC04 PROCESS-REGRESSION SCENARIO SEPARATION:START -->
 > **PHX-HARDWARE UTC04 — process-runner failure injections are now split into eight named scenarios; the prior comment-decoy source-offset correction remains verified.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >
