@@ -28,20 +28,28 @@ def validate_source(source: str) -> str:
         (
             "persisted debounce",
             r'\bcfg\.coinDebounceMs\s*=\s*boundedTimingMs\s*'
-            r'\(\s*prefs\.getUInt\s*\(\s*"debounce"\s*,\s*40\s*\)'
+            r'\(\s*prefs\.getUInt\s*\(\s*[^,()]*\s*,\s*40\s*\)'
             r'\s*,\s*1\s*,\s*2000\s*\)\s*;',
+            '"debounce"',
         ),
         (
             "persisted pulse grouping",
             r'\bcfg\.pulseGroupMs\s*=\s*boundedTimingMs\s*'
-            r'\(\s*prefs\.getUInt\s*\(\s*"groupms"\s*,\s*400\s*\)'
+            r'\(\s*prefs\.getUInt\s*\(\s*[^,()]*\s*,\s*400\s*\)'
             r'\s*,\s*10\s*,\s*10000\s*\)\s*;',
+            '"groupms"',
         ),
     )
-    for label, pattern in expected_call_sites:
-        if len(re.findall(pattern, code)) != 1:
+    for label, pattern, expected_key in expected_call_sites:
+        matches = list(re.finditer(pattern, code))
+        if len(matches) != 1:
             raise AssertionError(
                 f"ESP32_TIMING_BOUNDS_FAIL: {label} must use its approved default and exact clamp bounds before narrowing"
+            )
+        call_site = load_config[matches[0].start():matches[0].end()]
+        if expected_key not in call_site:
+            raise AssertionError(
+                f"ESP32_TIMING_BOUNDS_FAIL: {label} must read the expected Preferences key"
             )
     if re.search(r"\(\s*uint16_t\s*\)\s*prefs\.getUInt", code):
         raise AssertionError(
