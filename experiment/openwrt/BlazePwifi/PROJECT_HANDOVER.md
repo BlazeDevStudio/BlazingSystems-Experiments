@@ -1,3 +1,24 @@
+<!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:START -->
+> **PHX-HARDWARE UTC10 — IN PROGRESS: harden the ESP32 setup timing-form source contract against comment decoys.**
+>
+> **PR:** [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) remains OPEN / DRAFT / UNMERGED.
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical` · **Starting HEAD:** `dcd6a1fff0b22c907f5ca29f8b211169e7b97bf7` · **Base:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536` · **Master task ID:** null.
+>
+> **Observed defect:** `validate_form_contract()` locates the POST handler and parser calls in masked executable code, but its final `web.arg("db")` / `web.arg("pg")` checks search raw source. A comment can therefore impersonate a form-field read while the executable read is absent.
+>
+> **Planned bounded work:** add a failure-injection mutation that removes both executable timing-field reads and inserts comment decoys; require rejection. Then make the validator identify exactly one executable `web.arg` call per key from masked offsets and verify the original matched span contains the exact key. Preserve parser-before-Wi-Fi and no-`toInt()` checks.
+>
+> **Scope:** host-only ESP32 timing contract lab and its handover. No production sketch, controller API, finance, pending journal, signer, witness, migration, QA-owned source or COE destination changes.
+>
+> **Hazards / fail-closed:** this is test-harness validation only; coin and relay admission remain DENIED. No flash, reset, physical test, live payment, migration, merge, release or deployment.
+>
+> **Success proof:** exact-head Poll source test plus ESP32 PSA 3.3.13/4.0.0 builds and Native synthetic journal; Full integration classified separately. **Failure proof:** the new comment-decoy mutation must fail against the old validator and be rejected by the corrected validator.
+>
+> **Rollback:** revert only the Hardware-owned lab/test commit; the product firmware blobs remain unchanged.
+>
+> **Status:** IN_PROGRESS; no source change in this checkpoint. Next action: commit the regression mutation, observe the expected RED, then correct the validator.
+<!-- PHX-HARDWARE UTC10 TIMING-FORM FIELD-READ GUARD:END -->
+
 <!-- PHX-HARDWARE UTC05 ESP32 TIMING BOUNDS CANONICAL:START -->
 > **PHX-HARDWARE UTC05 — canonical ESP32 timing-bounds child plus lexical-safe portal validation ordering.** [PR #386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) remains OPEN / DRAFT / UNMERGED.
 >
