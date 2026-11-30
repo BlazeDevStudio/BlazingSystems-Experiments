@@ -178,21 +178,38 @@ def validate_form_contract(source: str) -> str:
             "configuration mutation and persistence"
         )
 
-    if 'web.arg("db")' not in save_handler or 'web.arg("pg")' not in save_handler:
+    expected_fields = (
+        ("debounce", '"db"'),
+        ("pulse-group", '"pg"'),
+    )
+    form_field_positions = {}
+    executable_arg_calls = list(re.finditer(r"\\bweb\\.arg\\s*\\([^)]*\\)", save_code))
+    for label, expected_key in expected_fields:
+        matches = []
+        for match in executable_arg_calls:
+            original_call = save_handler[match.start():match.end()]
+            if re.search(
+                r"\\bweb\\.arg\\s*\\(\\s*" + re.escape(expected_key) + r"\\s*\\)",
+                original_call,
+            ):
+                matches.append(match)
+        if len(matches) != 1:
+            raise AssertionError(
+                f"ESP32_TIMING_FORM_FAIL: {label} field must be read exactly once in executable code"
+            )
+        field_call = matches[0]
+        if re.match(r"\\s*\\.toInt\\s*\\(", save_code[field_call.end():]):
+            raise AssertionError(
+                f"ESP32_TIMING_FORM_FAIL: {label} field must not use permissive String.toInt conversion"
+            )
+        form_field_positions[label] = field_call.start()
+
+    if not (
+        form_field_positions["debounce"] < call_positions["debounce"]
+        and form_field_positions["pulse-group"] < call_positions["pulse-group"]
+    ):
         raise AssertionError(
-            "ESP32_TIMING_FORM_FAIL: both timing form fields must be read explicitly"
-        )
-    if "parseBoundedTimingMs(debounceText.c_str(), 1, 2000, &newDebounceMs)" not in save_handler:
-        raise AssertionError(
-            "ESP32_TIMING_FORM_FAIL: debounce form must use the 1..2000 ms policy"
-        )
-    if "parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)" not in save_handler:
-        raise AssertionError(
-            "ESP32_TIMING_FORM_FAIL: pulse-group form must use the 10..10000 ms policy"
-        )
-    if 'web.arg("db").toInt()' in save_handler or 'web.arg("pg").toInt()' in save_handler:
-        raise AssertionError(
-            "ESP32_TIMING_FORM_FAIL: permissive String.toInt timing conversion remains"
+            "ESP32_TIMING_FORM_FAIL: both timing form fields must be read before their parser calls"
         )
 
     failure_path = save_code[min(call_positions.values()):verify_position]
@@ -200,11 +217,11 @@ def validate_form_contract(source: str) -> str:
         raise AssertionError(
             "ESP32_TIMING_FORM_FAIL: invalid timing input must return HTTP 400 before side effects"
         )
-    if "candidate.coinDebounceMs=newDebounceMs;" not in save_handler:
+    if "candidate.coinDebounceMs=newDebounceMs;" not in save_code:
         raise AssertionError(
             "ESP32_TIMING_FORM_FAIL: validated debounce value is not staged in the candidate config"
         )
-    if "candidate.pulseGroupMs=newPulseGroupMs;" not in save_handler:
+    if "candidate.pulseGroupMs=newPulseGroupMs;" not in save_code:
         raise AssertionError(
             "ESP32_TIMING_FORM_FAIL: validated pulse-group value is not staged in the candidate config"
         )
