@@ -507,8 +507,8 @@ def validate_save_config_contract(source: str) -> str:
     positions = []
     for key, method, field in expected_writes:
         pattern = (
-            rf"if\\s*\\(\\s*prefs\\.{method}\\s*\\(\\s*[^,]+,\\s*"
-            rf"{re.escape(field)}\\s*\\)\\s*==\\s*0\\s*\\)\\s*return\\s+false\\s*;"
+            rf"if\s*\(\s*prefs\.{method}\s*\(\s*[^,]+,\s*"
+            rf"{re.escape(field)}\s*\)\s*==\s*0\s*\)\s*return\s+false\s*;"
         )
         matches = list(re.finditer(pattern, save_code))
         if len(matches) != 1:
@@ -522,12 +522,12 @@ def validate_save_config_contract(source: str) -> str:
             )
         positions.append(matches[0].start())
 
-    all_writes = list(re.finditer(r"\\bprefs\\.put(?:String|Int|Bool|UInt)\\s*\\(", save_code))
+    all_writes = list(re.finditer(r"\bprefs\.put(?:String|Int|Bool|UInt)\s*\(", save_code))
     if len(all_writes) != len(expected_writes):
         raise AssertionError(
             "ESP32_CONFIG_SAVE_FAIL: saveConfig must contain exactly the 13 reviewed NVS writes"
         )
-    success = re.search(r"\\breturn\\s+true\\s*;", save_code)
+    success = re.search(r"\breturn\s+true\s*;", save_code)
     if success is None or success.start() <= max(positions):
         raise AssertionError(
             "ESP32_CONFIG_SAVE_FAIL: success may be returned only after every checked NVS write"
@@ -535,7 +535,7 @@ def validate_save_config_contract(source: str) -> str:
 
     portal_code = mask_non_code(setup_portal)
     post_handlers = list(
-        re.finditer(r"\\bweb\\.on\\s*\\(\\s*[^,]*,\\s*HTTP_POST\\b", portal_code)
+        re.finditer(r"\bweb\.on\s*\(\s*[^,]*,\s*HTTP_POST\b", portal_code)
     )
     if len(post_handlers) != 1:
         raise AssertionError(
@@ -544,9 +544,9 @@ def validate_save_config_contract(source: str) -> str:
     save_handler = setup_portal[post_handlers[0].start():]
     handler_code = mask_non_code(save_handler)
     guarded_calls = list(
-        re.finditer(r"\\bif\\s*\\(\\s*!\\s*saveConfig\\s*\\(\\s*\\)\\s*\\)\\s*\\{", handler_code)
+        re.finditer(r"\bif\s*\(\s*!\s*saveConfig\s*\(\s*\)\s*\)\s*\{", handler_code)
     )
-    if len(guarded_calls) != 1 or len(re.findall(r"\\bsaveConfig\\s*\\(", handler_code)) != 1:
+    if len(guarded_calls) != 1 or len(re.findall(r"\bsaveConfig\s*\(", handler_code)) != 1:
         raise AssertionError(
             "ESP32_CONFIG_SAVE_FAIL: setup POST must have one guarded saveConfig call"
         )
