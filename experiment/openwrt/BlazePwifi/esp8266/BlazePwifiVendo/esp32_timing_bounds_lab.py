@@ -111,9 +111,132 @@ int main() {
 """
 
 
+
+def validate_form_contract(source: str) -> str:
+    try:
+        parser = extract_function(source, "bool parseBoundedTimingMs(")
+        setup_portal = extract_function(source, "void setupPortal()")
+    except AssertionError as exc:
+        raise AssertionError(f"ESP32_TIMING_FORM_FAIL: {exc}") from exc
+
+    required_parser_fragments = (
+        "if (text == nullptr || result == nullptr || minimum > maximum || *text == '\\0') return false;",
+        "for (const char *cursor = text; *cursor != '\\0'; ++cursor) {",
+        "if (*cursor < '0' || *cursor > '9') return false;",
+        "const uint32_t digit = static_cast<uint32_t>(*cursor - '0');",
+        "if (value > (0xFFFFFFFFUL - digit) / 10UL) return false;",
+        "value = value * 10UL + digit;",
+        "if (value < minimum || value > maximum) return false;",
+        "*result = static_cast<uint16_t>(value);",
+        "return true;",
+    )
+    for fragment in required_parser_fragments:
+        if fragment not in parser:
+            raise AssertionError(
+                "ESP32_TIMING_FORM_FAIL: strict decimal parser is missing "
+                f"required guard: {fragment}"
+            )
+
+    range_check = parser.find("if (value < minimum || value > maximum) return false;")
+    assignment = parser.find("*result = static_cast<uint16_t>(value);")
+    if range_check < 0 or assignment < 0 or assignment < range_check:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: output must be assigned only after range validation"
+        )
+
+    save_start = setup_portal.find('web.on("/save",HTTP_POST')
+    if save_start < 0:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: save handler not found")
+    save_handler = setup_portal[save_start:]
+    parse_position = save_handler.find("parseBoundedTimingMs(")
+    verify_position = save_handler.find("verifyWifi(newSsid,newPass)")
+    mutate_position = save_handler.find("cfg.ssid=newSsid")
+    persist_position = save_handler.find("saveConfig()")
+    if not (0 <= parse_position < verify_position < mutate_position < persist_position):
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: timing validation must precede Wi-Fi verification, "
+            "configuration mutation and persistence"
+        )
+
+    if 'web.arg("db")' not in save_handler or 'web.arg("pg")' not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: both timing form fields must be read explicitly"
+        )
+    if "parseBoundedTimingMs(debounceText.c_str(), 1, 2000, &newDebounceMs)" not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: debounce form must use the 1..2000 ms policy"
+        )
+    if "parseBoundedTimingMs(pulseGroupText.c_str(), 10, 10000, &newPulseGroupMs)" not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: pulse-group form must use the 10..10000 ms policy"
+        )
+    if 'web.arg("db").toInt()' in save_handler or 'web.arg("pg").toInt()' in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: permissive String.toInt timing conversion remains"
+        )
+
+    failure_path = save_handler[parse_position:verify_position]
+    if "web.send(400" not in failure_path or "return;" not in failure_path:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: invalid timing input must return HTTP 400 before side effects"
+        )
+    if "cfg.coinDebounceMs=newDebounceMs;" not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: validated debounce value is not assigned"
+        )
+    if "cfg.pulseGroupMs=newPulseGroupMs;" not in save_handler:
+        raise AssertionError(
+            "ESP32_TIMING_FORM_FAIL: validated pulse-group value is not assigned"
+        )
+    return parser
+
+
+def make_parser_harness(parser: str) -> str:
+    return r"""
+#include <cassert>
+#include <cstdint>
+""" + parser + r"""
+
+int main() {
+    uint16_t value = 777;
+
+    assert(parseBoundedTimingMs("1", 1, 2000, &value) && value == 1);
+    assert(parseBoundedTimingMs("40", 1, 2000, &value) && value == 40);
+    assert(parseBoundedTimingMs("2000", 1, 2000, &value) && value == 2000);
+    assert(parseBoundedTimingMs("00040", 1, 2000, &value) && value == 40);
+    assert(parseBoundedTimingMs("10", 10, 10000, &value) && value == 10);
+    assert(parseBoundedTimingMs("400", 10, 10000, &value) && value == 400);
+    assert(parseBoundedTimingMs("10000", 10, 10000, &value) && value == 10000);
+
+    value = 777;
+    assert(!parseBoundedTimingMs("", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("0", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("2001", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("9", 10, 10000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("10001", 10, 10000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("-1", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("+1", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs(" 40", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("40 ", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("40ms", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("40.0", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("4294967295", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("4294967296", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("4294967297", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("999999999999999999999999999999", 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs(nullptr, 1, 2000, &value) && value == 777);
+    assert(!parseBoundedTimingMs("40", 1, 2000, nullptr));
+    assert(!parseBoundedTimingMs("40", 2000, 1, &value) && value == 777);
+    return 0;
+}
+"""
+
+
+
 def main() -> None:
     source = SKETCH.read_text(encoding="utf-8")
     helper = validate_source(source)
+    parser = validate_form_contract(source)
 
     required_debounce = (
         'cfg.coinDebounceMs=boundedTimingMs(prefs.getUInt("debounce",40),1,2000);'
@@ -218,6 +341,8 @@ def main() -> None:
         "ESP32 lower-underflow clamp mutation",
     )
     print("ESP32_TIMING_BOUNDS_LOWER_UNDERFLOW_MUTATION_REJECTED")
+    compile_and_run(make_parser_harness(parser), True, "ESP32 timing form parser")
+    print("ESP32_TIMING_FORM_PARSER_PASS strict decimal, range and overflow cases")
     print("ESP32_TIMING_BOUNDS_PASS 12 boundary/overflow cases")
 
 
