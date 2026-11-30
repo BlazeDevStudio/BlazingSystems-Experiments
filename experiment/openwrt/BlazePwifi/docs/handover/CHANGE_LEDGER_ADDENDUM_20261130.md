@@ -44,3 +44,20 @@
 ## Ledger-access limitation
 
 The connected GitHub file reader returned an empty content body (0 bytes) for the existing canonical `docs/handover/CHANGE_LEDGER.md` blob `8fab1f209c09874972bfcfa282796dfc007d1ebb`, including range and base64 attempts. The canonical ledger was left untouched rather than overwritten or reconstructed. This addendum is supplemental and does **not** replace or claim to modify the canonical ledger.
+
+
+### committed_untested — ESP32 NVS partial-commit reboot model (UTC12)
+
+- PR #388 is OPEN / DRAFT / UNMERGED, stacked on #386@a778e12f82371e8fe064f7fb3bb6fc419e7e1517.
+- Added `esp32_nvs_partial_commit_lab.py` and wired it into `phx-hw-poll-preflight-inhibit.yml`; no production firmware or storage schema changed.
+- Source/test fix commit: `86bc29635de407860e207661d8669a88eda92296`; workflow commit: `c74de8c438c39cf01a5efa39111c1ffbe22ab921`.
+- PR Poll #46421729424: exact source job 141858325336 PASS; ESP32 PSA 3.3.13 job 141858324737 PASS; PSA 4.0.0 job 141858325120 PASS.
+- Push Poll #46421719952: exact source job 141858292578 PASS; PSA 3.3.13 job 141858292998 PASS; PSA 4.0.0 job 141858293042 PASS.
+- Model output: 13 source-verified key writes, 13 interruption points, 12 mixed old/new reboot states; comment decoy ignored; missing-write mutation rejected.
+- Intermediate commit cc87884563cb673b151aa7d1026d1cff92125e87 failed exact-source due over-escaped mutation regex; corrected in 86bc29635de407860e207661d8669a88eda92296.
+- Full #46421728888 CI-0701 docs-only classifier PASS; validation job 141858525669 failed stale handover freshness because source/test 86bc postdated the prior checkpoint. Docs sync is now committed; docs-head Full rerun required.
+- This is a source-linked host model only; it does not emulate ESP-IDF NVS internals or prove hardware power-cut recovery. No firmware migration is authorized. Coin/relay remain denied; production NO-GO.
+
+## Canonical ledger access limitation
+
+The connected GitHub reader returns a 0-byte body for the canonical large `CHANGE_LEDGER.md` blob. It remains untouched; this supplemental addendum is not a replacement.
