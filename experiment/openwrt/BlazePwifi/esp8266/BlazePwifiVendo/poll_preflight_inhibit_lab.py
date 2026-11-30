@@ -330,6 +330,23 @@ def verify_deny_preprocessor_conditional_mutations(name: str, source: str):
     poll_guard_locations(decoy_source)
     print(f"DENY_PREPROCESSOR_DECOYS_IGNORED {name}")
 
+    # A commented copy must not shadow the real function's source offset.
+    guarded_loop = loop[:call.start()] + mutations[0][1] + loop[call.end():]
+    guarded_source = source.replace(loop, guarded_loop, 1)
+    commented_decoy_source = "/*\\n" + guarded_loop + "\\n*/\\n" + guarded_source
+    try:
+        poll_guard_locations(commented_decoy_source)
+    except AssertionError as exc:
+        if "preprocessor-conditional" not in str(exc):
+            raise AssertionError(
+                f"{name}: commented-function offset regression failed unexpectedly: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(
+            f"{name}: commented function decoy hid a preprocessor-conditional deny call"
+        )
+    print(f"DENY_PREPROCESSOR_COMMENT_DECOY_OFFSET_REJECTED {name}")
+
 
 def verify_board(name: str, path: Path):
     source = path.read_text(encoding="utf-8")
