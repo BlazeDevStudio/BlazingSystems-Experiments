@@ -341,6 +341,49 @@ def main() -> None:
         "ESP32 lower-underflow clamp mutation",
     )
     print("ESP32_TIMING_BOUNDS_LOWER_UNDERFLOW_MUTATION_REJECTED")
+
+    digit_guard = "if (*cursor < '0' || *cursor > '9') return false;"
+    digit_mutation = parser.replace(digit_guard, "/* missing decimal-only guard */", 1)
+    if digit_mutation == parser:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: digit-guard mutation anchor missing")
+    digit_source = source.replace(parser, digit_mutation, 1)
+    expect_rejected(
+        lambda: validate_form_contract(digit_source),
+        "NON_DECIMAL_INPUT",
+    )
+    compile_and_run(
+        make_parser_harness(digit_mutation),
+        False,
+        "ESP32 timing parser non-decimal mutation",
+    )
+    print("ESP32_TIMING_FORM_NON_DECIMAL_MUTATION_REJECTED")
+
+    overflow_guard = "if (value > (0xFFFFFFFFUL - digit) / 10UL) return false;"
+    overflow_mutation = parser.replace(overflow_guard, "/* missing uint32 overflow guard */", 1)
+    if overflow_mutation == parser:
+        raise AssertionError("ESP32_TIMING_FORM_FAIL: overflow-guard mutation anchor missing")
+    overflow_source = source.replace(parser, overflow_mutation, 1)
+    expect_rejected(
+        lambda: validate_form_contract(overflow_source),
+        "UINT32_OVERFLOW",
+    )
+    compile_and_run(
+        make_parser_harness(overflow_mutation),
+        False,
+        "ESP32 timing parser uint32 overflow mutation",
+    )
+    print("ESP32_TIMING_FORM_UINT32_OVERFLOW_MUTATION_REJECTED")
+
+    unsafe_minimum = source.replace(
+        "parseBoundedTimingMs(debounceText.c_str(), 1, 2000, &newDebounceMs)",
+        "parseBoundedTimingMs(debounceText.c_str(), 0, 2000, &newDebounceMs)",
+        1,
+    )
+    expect_rejected(
+        lambda: validate_form_contract(unsafe_minimum),
+        "DEBOUNCE_FORM_MINIMUM",
+    )
+
     compile_and_run(make_parser_harness(parser), True, "ESP32 timing form parser")
     print("ESP32_TIMING_FORM_PARSER_PASS strict decimal, range and overflow cases")
     print("ESP32_TIMING_BOUNDS_PASS 12 boundary/overflow cases")
