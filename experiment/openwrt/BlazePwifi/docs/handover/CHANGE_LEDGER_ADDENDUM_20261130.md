@@ -1,24 +1,46 @@
 # PHX-HARDWARE UTC10 — append-only change-ledger addendum
 
-**Observed at:** 2026-11-30T10:20:00Z  
+**Observed at:** 2026-11-30T10:34:00Z  
 **Role:** PHX-HARDWARE  
 **PR:** #386 (OPEN / DRAFT / UNMERGED)  
 **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc05-timing-bounds-canonical`  
-**Starting HEAD:** `dcd6a1fff0b22c907f5ca29f8b211169e7b97bf7`  
+**Source/test SHA:** `e0136ff9248dfeb550bf2a35d0370a40c15619ae`  
+**Handover sync:** `7418ea1bb4ca877041925d6f053cc6d4d29c4b70`  
 **Base:** #384@`b0a4be5b68e4ed2c612e4435a550c70b2b088536`  
-**Master task ID:** null  
-**State:** in_progress
+**Master task ID:** null
 
-## Planned entry
+## Entries
 
-- **Issue:** #177 hardware P0 context; cleanup-first #266; task remains host-lab-only.
-- **Path:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py`.
-- **Finding:** raw-source checks for `web.arg("db")` and `web.arg("pg")` can be satisfied by comments even though the validator already uses lexical masking for other checks.
-- **Intent:** add a failure-injection mutation with missing executable field reads plus comment decoys; update the validator to require exact executable calls using masked offsets and original source spans.
-- **Evidence before source change:** PR #386 current head `dcd6a1fff0b22c907f5ca29f8b211169e7b97bf7`; Poll #46398202052 PASS 3/3; Native #46398202181 PASS. Full build #46398202117 fails at mandatory handover freshness because the latest source/test commit postdates the current handover checkpoint; target jobs were not reached.
-- **Status:** in_progress; no source changes in this preflight checkpoint.
-- **Rollback:** revert only the Hardware-owned host-lab commit; no product firmware change is planned.
+### in_progress — preflight
+
+- Updated PROJECT_HANDOVER/CURRENT_STATE with the bounded host-lab intent before source edits.
+- Canonical ledger read attempt returned 0 bytes for blob `8fab1f209c09874972bfcfa282796dfc007d1ebb`; canonical file was not modified.
+- Source-only task; no production sketch or shared contract changes.
+
+### committed_untested — regression authoring
+
+- `c8c9564d792f5970214c748e44c7e39129fd92d0`: added missing-field/comment-decoy mutation, but newline anchors were over-escaped.
+- `acde959be36c084ba447eb4ba5440c046dd6eddb`: corrected the mutation anchor. Local reproduction using actual validator and ESP32 source showed baseline PASS and old-validator false-negative (comment decoy accepted).
+
+### committed_untested — validator correction
+
+- `d332e7bcdaff22ef2874175e7569990b4adf65c3`: first fix draft had over-escaped regex patterns.
+- `e0136ff9248dfeb550bf2a35d0370a40c15619ae`: corrected regexes; executable `web.arg` calls are now located in masked code and checked against original source spans; exactly one `db` and `pg` read is required before parser use; immediate `.toInt()` is rejected; candidate assignment checks use masked code.
+- Only `esp32_timing_bounds_lab.py` changed. No production sketch changed.
+
+### validated — focused CI
+
+- Poll #46401271307: exact-source job `141788071601` PASS; PSA 3.3.13 job `141788072177` PASS; PSA 4.0.0 job `141788072040` PASS.
+- Native #46401271494: job `141788091058` PASS.
+- Exact-source log: comment-decoy mutation rejected; 12 timing boundary/overflow cases; 13 NVS write-failure injection points; 3 boot fail-closed mutations.
+- Local corrected-validator targeted cases: baseline, comment-decoy and `.toInt()` all pass/reject as expected (3/3).
+
+### failed — source-head Full freshness gate
+
+- Full #46401271411 validation job `141788205965` failed because source/test `e0136ff` postdated PROJECT_HANDOVER checkpoint `b0319d9f9b542c9b9c47ab7f55106c0d62d303b9`.
+- This is a required handover freshness failure; no product or controller-parity assertion was reached in that job.
+- Handover synchronized after the source commit in `7418ea1bb4ca877041925d6f053cc6d4d29c4b70`; docs-head Full rerun is pending.
 
 ## Ledger-access limitation
 
-The connected GitHub file reader returned an empty content body (0 bytes) for the existing `docs/handover/CHANGE_LEDGER.md` blob `8fab1f209c09874972bfcfa282796dfc007d1ebb`, including line-range and base64 attempts. The canonical ledger was therefore left untouched rather than overwritten or reconstructed. This addendum is supplemental and does **not** replace or claim to modify the canonical ledger.
+The connected GitHub file reader returned an empty content body (0 bytes) for the existing canonical `docs/handover/CHANGE_LEDGER.md` blob `8fab1f209c09874972bfcfa282796dfc007d1ebb`, including range and base64 attempts. The canonical ledger was left untouched rather than overwritten or reconstructed. This addendum is supplemental and does **not** replace or claim to modify the canonical ledger.
