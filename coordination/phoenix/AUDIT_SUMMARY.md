@@ -1,3 +1,19 @@
+## PHX-MASTER UTC04 — current status and blockers (2026-11-30T04:33:00Z)
+
+**Master starting HEAD:** `e7d993e451976ba79dbad0451b72753373452727`; PR #288 OPEN / DRAFT / UNMERGED. Live Experiments main/development/v0.6 are `6be5d19b` / `aad3aade` / `2fbd2475`; COE main/#26 are `a6513ab4` / `b382d233`. Ownership routes remain 11 / `DRAFT_REVIEW_ONLY` / Master target null.
+
+- **HARDWARE #385:** exact-head Poll PASS 3/3, but no Full run at current head `30b4684`; parent pin is stale at #384@`f47d95e3` while current #384 is `6bbbfd66`. #299 shares the ESP32 sketch path with a different exact blob. Hardware owner must reconcile the timing-bounds lineage.
+- **HARDWARE #384:** current exact-head Poll PASS 3/3; Full FAIL at QA-owned controller parity. Current candidate sketches each lack `config_revision`; current main has one per board. All 14/14 target/platform jobs passed; downstream update/simulation/signing/release stages skipped.
+- **P0 #177:** OPEN; poll-before-first-sample remains unresolved. Coin/relay admission remains denied.
+- **COE #26:** OPEN / DRAFT / FROZEN / NO STAGING at unchanged `b382d233`; five workflows CANCELLED. The last exact tree audit still has the 46/15 vs 47/14 intake discrepancy, missing voucher map row, two stale hashes and wrong destination branch pin.
+- **Cleanup #266:** OPEN / 0-of-7 accepted.
+- **Private registry:** canonical Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections NOT RECOVERED. Library search surfaced older v3–v7 snapshots and a Nov 9 checkpoint only; none was substituted. No Google Drive connector is exposed in the current tool inventory; no private registry contents or identifiers are published.
+- **Branch governance:** Experiments main and named development branch metadata report `protected=false`; repository rulesets list is empty. Classic protection reads return HTTP 403; effective organization-level protection remains NOT VERIFIED.
+- **Master local validation:** `git ls-remote` fails because this runtime cannot resolve `github.com`; `verify_coordination.py`, `test_architecture_contracts.py`, and the Master Python suite were NOT RUN. GitHub API/source inspection is not a local test execution.
+- **Automation deconfliction:** 17 visible tasks include the active PHX-HARDWARE task `Blaze Hourly Production Development` and this PHX-MASTER task; exact title `Blaze Production Continuation` was not present in the visible inventory. CORE remained untouched and owner-reserved.
+
+**PRODUCTION NO-GO.** Protected signing/independent anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory and unverified. No merge, release, signing, secret provisioning, hardware flash, physical test, payment operation, financial migration or customer cutover occurred.
+
 ## PHX-MASTER UTC03 — current status and blockers (2026-11-30T03:36:24Z)
 
 **Overall: PRODUCTION NO-GO.** Master starts at `a404f7c8b5e7f162eb59c42cad9c7d66ee9d4251`; PR #288 remains OPEN / DRAFT / UNMERGED. Current main/development/v0.6 refs are `6be5d19b...` / `aad3aade...` / `2fbd2475...`; COE main/#26 are `a6513ab4...` / `b382d233...`. PR #288 retains its historical base `main@f4e8a891...`; no rebase, retarget or merge was performed.

@@ -1,3 +1,17 @@
+## PHX-MASTER UTC04 routing addendum (2026-11-30T04:33:00Z)
+
+PHX-MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains null. No source route, owner or destination changed.
+
+HARDWARE #385 remains PHX-HARDWARE-owned. Its base points to #384@`f47d95e3`, while #384 current head is `6bbbfd66`; the owner must refresh the parent pin and reconcile the overlapping four shared workflow/handover paths. #385 and older #299 also edit the same ESP32 sketch path but have different blob identities. MASTER makes no firmware selection, rebase, cherry-pick or merge.
+
+CORE remains reserved to its separate owner instruction. The visible automation inventory did not include the exact title `Blaze Production Continuation`; it did show a separate active PHX-HARDWARE automation. No CORE source or automation was touched.
+
+COE #26 remains FROZEN / NO STAGING. The COE integration owner owns #26/#27/#35/#45 path conflicts and all destination-side migration corrections. No destination writes.
+
+The private canonical registry v11 and newer corrections remain inaccessible through the current tool surface; no older snapshot was substituted and no private data/IDs were published. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC03 routing addendum (2026-11-30T03:36:24Z)
 
 PHX-MASTER continues to own only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains null. No owner, source route or target changed.

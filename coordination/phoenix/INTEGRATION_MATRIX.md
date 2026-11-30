@@ -1,3 +1,24 @@
+## PHX-MASTER UTC04 — COE #26 frozen-candidate and current destination CI revalidation (2026-11-30T04:33:00Z)
+
+COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`. Integration PR [#26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26) remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base `main`. All five current-head candidate workflows are terminal CANCELLED: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632). No destination file was changed.
+
+### Current candidate heads and exact-head CI
+
+| PR | Current head | Exact-head CI / disposition |
+|---|---|---|
+| #27 | `009f70cc2c2775039a5fb072c9d4fdedee76cfc7` | Case [#43079646393](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43079646393) and Hardware/Shared [#43079646264](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43079646264) PASS. |
+| #35 | `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3` | Case [#45897198239](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198239) PASS; ImageBuilder Sandbox [#45897198204](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198204) and Hardware/Shared [#45897198326](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198326) FAIL. Its body contains an older final-head reference `e1ad4fad`; current PR API head is `bc57ba8e`. |
+| #45 | `9d76a134c1f6512aa40c20ec4d247306a71a8cce` | PisoWiFi Overlay/Shell [#44295049727](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44295049727) and Case [#44295049903](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44295049903) PASS. |
+| #49 | `aeb8ff11b2f5db9a5f86280ab62ab988245f3919` | Stage 5.1 [#44646341873](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341873) and Case [#44646341992](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341992) PASS; Hardware/Shared [#44646341922](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341922) FAIL. |
+
+### Existing destination overlaps and exact-tree hold
+
+The previously computed direct changed-path overlap remains: #26/#27 share 20 paths; #26/#35 share 4; #26/#45 share 3; #27/#35 share 1; #49 has no direct overlap with this set. These are independent candidate branches, not integrated compatibility.
+
+The last full recursive-tree/blob/mode/test/license audit remains the latest valid audit because #26 and COE main are unchanged: source tree 2,391 entries; destination 286; runtime map 61/61 exact identities; actual 46 byte-identical / 15 derived versus stale intake summary 47/14; 15 derived tests versus 14 map rows; missing `voucher_txn_journal.sh`; stale `run_focus.sh` and `member_txn_journal.sh` hashes; wrong destination branch pin; four scoped legal artifacts byte/mode identical. That full tree/blob/license comparison was not repeated this UTC04 activation.
+
+**Decision: #26 stays FROZEN / NO STAGING.** The COE integration owner must resolve the #26/#27 Hardware+Shared, #26/#35 packaging, and #26/#45 migration metadata overlaps; correct intake counts, voucher row, hashes and destination branch pin; then provide exact source/test/license provenance before a new staging review. No copying, moving, cherry-picking or destination writes.
+
 ## PHX-MASTER UTC03 — COE candidate overlap and migration-routing audit (2026-11-30T03:36:24Z)
 
 COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`. Integration PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, 205 changed paths. No COE destination file was changed.

@@ -1,3 +1,14 @@
+## PHX-MASTER UTC04 — 2026-11-30 current exact-head and lineage checkpoint
+
+- [UTC04 #385 parent-drift, #384 controller parity, role CI and COE #26 revalidation](./PHX_MASTER_UTC04_20261130_HW385_PARENT_DRIFT_COE26_ROLE_CI_REVALIDATION.md).
+- Starting Master HEAD `e7d993e451976ba79dbad0451b72753373452727`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891`; live main `6be5d19b`; development `aad3aade`; v0.6 foundation `2fbd2475`.
+- HARDWARE #385@ `30b4684c`: Poll [#46342688847](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46342688847) PASS 3/3; no exact-head Full. Its base #384@`f47d95e3` is behind current #384@`6bbbfd66`; #299 shares the ESP32 sketch path but has a different blob.
+- HARDWARE #384@ `6bbbfd66`, source/test `464eefec`: Poll [#46352531564](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352531564) PASS 3/3; Full [#46352531565](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352531565) FAIL at QA-owned controller parity; 14/14 target/platform jobs PASS.
+- COE main/#26 `a6513ab4` / `b382d233`; #26 remains FROZEN / NO STAGING, five workflows CANCELLED. Prior exact-tree audit remains current because both pins are unchanged.
+- Cleanup #266 remains 0/7; P0 #177 remains OPEN; private registry v11/newer corrections unavailable; effective branch protection NOT VERIFIED; Master local suite NOT RUN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC03 — 2026-11-30 exact-head role-overlap and cleanup-first audit
 
 - [Role PR stack, shared handover collisions, and exact-head CI](./ROLE_ASSIGNMENTS.md#phx-master-utc03--exact-head-role-and-cleanup-first-overlap-audit-2026-11-30t033624z).
