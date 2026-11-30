@@ -1,5 +1,58 @@
 # Phoenix role assignments and exact-head evidence
 
+## PHX-MASTER UTC19 in-hour refresh — exact refs, role CI, COE claim and candidate reconciliation (2026-11-30T19:35:23Z)
+
+**Starting Master HEAD:** `ac6679ee8f96951fea519c3cfd52f19522f0e3d6` (parent `d06f12fff927f9a57e7fb1b297e877a58cf988ac`) on `phoenix/master-coordination`. PR [#288](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/288) remains OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`; current Master head has no PR workflow runs or combined statuses. Experiments main is `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development is `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5` (literal branch `development` is absent). Main is one commit ahead of PR base, only root `promp CallerID` (943 lines), no coordination overlap; no rebase/retarget.
+
+The unchanged `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target is null. MASTER owns `coordination/phoenix/`, architecture/interface contracts, cross-repo provenance and integration matrices only.
+
+| Role | PR / exact head | Exact-head CI | Disposition |
+|---|---|---|---|
+| CORE | [#252](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/252) `c82705f2de865c89ab733b10efa84f26f56a5cc4` | [Build #42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS | CORE-owned; authenticated producer semantics remain with CORE. No CORE work. |
+| RENTAL | [#289](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/289) `68928774d0d7cf65adb26bc6b54199a3159d066c` | [Build #43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) PASS; [Native auth #43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS | RENTAL-owned; no source change. |
+| RENTAL | [#328](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/328) `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | [Build #45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21/23 #45622918364, auth/recovery #45622918551 and APK identity #45622918340 PASS | Full Build remains failed; focused passes do not replace it. |
+| PISONET | [#255](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/255) `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | [Windows Release #42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS | PISONET-owned; no source change. |
+| HARDWARE | [#386](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/386) `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll #46402104131 PASS; Native #46402104117 PASS; Full #46402103951 FAIL | Controller parity remains blocked. |
+| HARDWARE | [#388](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/388) `490c71e67c75a9c33b430759459d87689c7c244e` | [Poll #46454260498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260498) PASS; [Build #46454260483](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260483) FAIL | 13-key Preferences model remains host-only; not ESP-IDF NVS or crash-atomicity proof. |
+| HARDWARE | [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) `ce2d847842a3b30daef91eb834fab66429e4fb7b`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@490c71e6 | [Poll #46488553120](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553120) PASS 3/3; [Native #46488553201](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553201) PASS; [Full #46488553174](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553174) terminal FAIL at Controller protocol parity step 14; 14/14 target/platform builds PASS | PR #389 and P0 #177 still describe Full IN_PROGRESS / 12-of-14. HARDWARE owns refreshing its own records. Idle first-pulse remains simulated/unresolved; coin/relay DENIED. |
+| QA | [#290](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/290) `5c29d15994cee1279058f1eca12f2a3180704292` | [Windows synthetic #43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS | QA retains independent assertions. |
+| QA | [#292](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/292) `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run returned | QA evidence missing. |
+| RELEASE | [#291](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/291) `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned | No signing/publishing authority. |
+
+[PR #387](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/387) remains OPEN / DRAFT at `e4bee033e4018392f16547a0d0cdc70b027030be`, based on Master `abb998b13e210b0829bcb1e12c329abc90cc84c5`; its seven files all overlap Master-owned coordination paths, its description labels it a Codex review submission, and exact-head Actions returned none. It remains unaccepted; no code copied, cherry-picked, rebased or adopted.
+
+### COE #26 exact-tree and intake reconciliation
+
+COE main is `a6513ab4412b4c014eee2863e45cbe32d06cb243` (3-entry structure-only tree). PR [#26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26) remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base main@a6513ab4, 205 changed paths. Exact intake/map blobs remain `SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` and `MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`.
+
+- Recursive trees are non-truncated: pinned Experiments source 2,391 entries; current Experiments main 2,341; COE #26 286; COE main 3.
+- Pinned `experiment/openwrt/BlazePwifi/` has 1,445 files vs 1,268 at current main: 61 same-path blobs changed, 1 path added and 178 removed.
+- All 61 intake runtime rows match the exact pinned source and destination blobs/modes. Actual split is 46 byte-identical / 15 derived; intake summary still claims 47 / 14.
+- Intake lists 4 original tests and 15 derived tests; map still omits `voucher_txn_journal.sh`, has stale `run_focus.sh` and `member_txn_journal.sh` hashes, and names destination branch `feature/pisowifi-cleanup-stabilization` instead of the actual PR branch.
+- `OWNERSHIP_ROUTES.json` source_ref `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` and intake source pin `6d4c9b487af4d768c4d7627654d119417fcc6e00` compare as DIVERGED (22 ahead / 1,854 behind; merge base `8af769249d894851f21efc9fae5eb48e75e9fe5e`). Neither pin may be silently substituted.
+- Source contains 9 LICENSE/NOTICE-named paths; destination has 4, with 4 exact same-path/blob matches and 5 absent source legal paths (root NOTICE, BlazeRentalLauncher, jsQR test vendor, UI qrcode and Tabler). PR #26's body says licensing/privacy P0-1 was resolved/removed, but its own intake still sets `source_admission_complete=false`, `release_authorized=false`, `hardware_tested=false`, and `full_ci_tested=false`. This claim is not a migration-readiness proof; owner must document per-path applicability/exclusions and notice handling.
+- Hardware source routes have 3 files per ESP32/ESP8266 board; destination has only one sketch per board. The PisoWiFi intake does not cover the missing firmware/test provenance.
+- All five PR #26 workflows remain CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632. No destination staging/copy/move/overwrite occurred.
+
+### COE candidate stack and new PRs
+
+- #27 overlaps #26 on 21/21 files; Case and Hardware/Shared runs #43079646393 / #43079646264 PASS.
+- #35 overlaps #26 on 4/14; its current PR head is `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3`, while its body still embeds `e1ad4fad1c234976ba76a34758d1ca993a897776`. Current-head Case #45897198239 PASS; Sandbox #45897198204 FAIL; Hardware/Shared #45897198326 FAIL.
+- #45 overlaps #26 on 3/8; Overlay/Shell #44295049727 and Case #44295049903 PASS.
+- #49 overlaps #26 on 0/7; Stage 5.1 #44646341873 and Case #44646341992 PASS; Hardware/Shared #44646341922 FAIL.
+- New #50 (`9e5bc61f531146470ba6cb1185b65ae2ac861878`) is based on #35@bc57; 5/6 paths overlap #26 and 4/6 overlap #35. Hardware/Shared #46420996968 FAIL; Case #46420996967 PASS.
+- New #51 (`9ccf84ee0e154288d1c2e43e172185ea39cf8e6c`) is based on #35@bc57; its single workflow path overlaps #35 but none of #26. Case #46421591960 PASS; no sandbox run returned. These candidates do not clear #26's frozen staging gate.
+
+### Governance, execution and ownership limits
+
+Cleanup #266 remains OPEN / 0-of-7. Branch-protection detail reads return 403 and repository rulesets are empty; effective required-check enforcement is not verified. The visible separate enabled production-development automation is PHX-HARDWARE; no active task with the exact title `Blaze Production Continuation` surfaced. The user-directed CORE reservation is honored: no CORE source, branch or automation was touched.
+
+The private Drive registry v11/newer corrections and canonical artifact manifest/sync ledger were not recovered; no Google Drive connector surfaced and Library search exposed only older v3-v7 registry snapshots. No older snapshot was substituted and no new report/artifact was created. Ordinary `git ls-remote` still fails DNS resolution for github.com; no local checkout exists. Master verifier, architecture tests and full Python suite remain NOT RUN. Exact-head GitHub Actions were inspected; this is not local test execution.
+
+**PRODUCTION NO-GO.** No merge, release, signing, secret provisioning, hardware flash, physical test, payment operation, destination migration or customer cutover occurred.
+
+---
+
 ## PHX-MASTER UTC19 — live role/CI revalidation (2026-11-30T19:03:28Z)
 
 **Master starting HEAD:** `d06f12fff927f9a57e7fb1b297e877a58cf988ac` on `phoenix/master-coordination`. **PR #288:** OPEN / DRAFT / UNMERGED, head `d06f12fff927f9a57e7fb1b297e877a58cf988ac`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; 322 changed paths, all under `coordination/phoenix/`; no exact-head Actions run returned. Experiments default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; project development branch `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5` (literal branch `development` is absent). Main is one commit ahead of PR #288 base, solely root `promp CallerID` (943 lines); no coordination overlap. No rebase or retarget.
