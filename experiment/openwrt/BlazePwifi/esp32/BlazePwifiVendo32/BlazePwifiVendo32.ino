@@ -198,12 +198,22 @@ void loadConfig(){
   }
 }
 
-void saveConfig(){
-  prefs.putString("ssid",cfg.ssid); prefs.putString("pass",cfg.pass);
-  prefs.putString("server",cfg.server); prefs.putString("key",cfg.key); prefs.putString("id",cfg.id);
-  prefs.putInt("coinpin",cfg.coinPin); prefs.putInt("ledpin",cfg.insertLedPin); prefs.putInt("relaypin",cfg.relayPin);
-  prefs.putBool("coinlow",cfg.coinActiveLow); prefs.putBool("relayhi",cfg.relayActiveHigh); prefs.putBool("ledhi",cfg.ledActiveHigh);
-  prefs.putUInt("debounce",cfg.coinDebounceMs); prefs.putUInt("groupms",cfg.pulseGroupMs);
+bool saveConfig(){
+  // Preferences put* methods return zero on failure; never report success after a failed write.
+  if(prefs.putString("ssid",cfg.ssid)==0) return false;
+  if(prefs.putString("pass",cfg.pass)==0) return false;
+  if(prefs.putString("server",cfg.server)==0) return false;
+  if(prefs.putString("key",cfg.key)==0) return false;
+  if(prefs.putString("id",cfg.id)==0) return false;
+  if(prefs.putInt("coinpin",cfg.coinPin)==0) return false;
+  if(prefs.putInt("ledpin",cfg.insertLedPin)==0) return false;
+  if(prefs.putInt("relaypin",cfg.relayPin)==0) return false;
+  if(prefs.putBool("coinlow",cfg.coinActiveLow)==0) return false;
+  if(prefs.putBool("relayhi",cfg.relayActiveHigh)==0) return false;
+  if(prefs.putBool("ledhi",cfg.ledActiveHigh)==0) return false;
+  if(prefs.putUInt("debounce",cfg.coinDebounceMs)==0) return false;
+  if(prefs.putUInt("groupms",cfg.pulseGroupMs)==0) return false;
+  return true;
 }
 
 String jsonString(const String &r,const String &k){
@@ -323,7 +333,11 @@ void setupPortal(){
     cfg.coinPin=web.arg("coin").toInt(); cfg.insertLedPin=web.arg("led").toInt(); cfg.relayPin=web.arg("relay").toInt();
     cfg.coinDebounceMs=newDebounceMs; cfg.pulseGroupMs=newPulseGroupMs;
     cfg.coinActiveLow=web.arg("cl")!="0"; cfg.relayActiveHigh=web.arg("rh")!="0"; cfg.ledActiveHigh=web.arg("lh")!="0";
-    saveConfig(); web.send(200,"text/plain","Wi-Fi verified and settings saved. Rebooting..."); delay(700); ESP.restart();
+    if(!saveConfig()){
+      web.send(500,"text/plain","NVS write failed. Settings may be partially persisted; controller remains disabled. Retry after checking NVS.");
+      return;
+    }
+    web.send(200,"text/plain","Wi-Fi verified and settings saved. Rebooting..."); delay(700); ESP.restart();
   });
   web.begin(); configuredApSince=millis();
 }
