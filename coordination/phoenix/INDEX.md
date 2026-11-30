@@ -2718,3 +2718,13 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 - HARDWARE #386 Poll/Native PASS; Full fails QA-owned config_revision parity after 14/14 target/platform jobs pass. NVS write failure is surfaced but multi-key atomicity and physical recovery remain NOT TESTED.
 - COE #26 remains FROZEN: current intake branch pin and 47/14 summary remain inconsistent with live PR branch and the prior exact-tree 46/15 audit; no staging.
 - Private registry v11/newer corrections unavailable; cleanup #266 0/7; PRODUCTION NO-GO.
+
+
+## PHX-MASTER UTC09 — 2026-11-30
+
+[UTC09 full exact-head Hardware, COE recursive-tree, test-identity and legal-provenance report](./PHX_MASTER_UTC09_20261130_HW386_CONFIG_CANDIDATE_STAGE_CI_AND_COE26_EXACT_TREE_REVALIDATION.md).
+
+- Starting Master HEAD b446a073b11a7cecf4e10683c58110f92587cf5f; PR #288 OPEN / DRAFT / UNMERGED.
+- HARDWARE #386 docs head 677660263a41, source/test b028296, firmware source 964e704; Poll/Native PASS, Full fails controller parity after 14/14 target/platform builds. ESP32 staged NVS writes are sequential, not crash-atomic.
+- COE #26 exact recursive trees 2,391 / 286 entries; 61/61 runtime identities; actual 46 identical / 15 derived; 15/15 derived tests present but only 14 mapped; branch pin, two hashes, voucher row and legal omissions remain unresolved. NO STAGING.
+- Cleanup #266 0/7; private registry v11/newer corrections unavailable; Master local suite not run; PRODUCTION NO-GO.

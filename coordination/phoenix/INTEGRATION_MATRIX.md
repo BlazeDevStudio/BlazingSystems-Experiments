@@ -7900,3 +7900,28 @@ COE PR #27 remains a separate candidate at 009f70cc2c2775039a5fb072c9d4fdedee76c
 - The prior exact audit found four scoped PisoWiFi legal artifacts byte/mode-identical; that is not blanket legal clearance. No new full licence comparison was run this activation.
 - Other COE candidates at exact heads: #27@009f70cc Case/Hardware-Shared PASS; #35@bc57ba8 Case PASS, Release Sandbox and Hardware-Shared FAIL; #45@9d76a134 PisoWiFi shell and Case PASS; #49@aeb8ff11 Case and Stage 5.1 PASS, Hardware-Shared FAIL. These separate candidates do not authorize combined staging.
 - No copy, move, overwrite, cherry-pick, rebase, destination write, merge or release. #26 remains FROZEN / NO STAGING pending owner correction of intake/map provenance, test identities, legal scope and exact-head CI.
+
+
+## PHX-MASTER UTC09 — COE #26 exact recursive tree and legal provenance revalidation (2026-11-30T09:59:31Z)
+
+Exact pins were fetched again: Experiments source commit 6d4c9b487af4d768c4d7627654d119417fcc6e00 / tree 9b0ec594cb5d2bfe62d09d4a7fb9a254b9ffad3f (2,391 entries, not truncated); COE PR #26 destination b382d233ff06c8791b1028bed3c617cc7b670d12 / tree 8a7d4cf81d7227118b876c1138dd2da12345fefa (286 entries, not truncated). COE main remains a6513ab4412b4c014eee2863e45cbe32d06cb243. PR #26 remains OPEN / DRAFT / FROZEN on integration/ecosystem-nonproprietary-candidate-20261111.
+
+- SOURCE_INTAKE blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f.
+- MIGRATION_MAP blob b54fc15d83bc2269de03db8aadd0e76259fd13d9.
+- 61/61 runtime rows match exact source blob+mode and 61/61 match exact destination blob+mode. Actual classification is 46 byte-identical / 15 derived; SOURCE_INTAKE still incorrectly declares 47/14.
+- Original tests: 4/4 exact source and destination identities, 2 identical / 2 derived. Derived tests: 15/15 exact destination identities, but MIGRATION_MAP maps only 14/15.
+- Missing map row: tests/voucher_txn_journal.sh, actual destination blob 4277a56af800b930135745bb942d62b6d580cb99.
+- Stale run_focus.sh map SHA fa1f4f2c6393504499d50659d8bf980caf7ff85b; actual 2b7b861ec63cf811d18d0e63b11a65efd1bec0e9.
+- Stale member_txn_journal.sh map SHA 01dc9c65ae9d74eaafb403d47aebcd20edd14390; actual d04df3c6f3ada60b9fda8c8c04230dd31e37019a.
+- SOURCE_INTAKE destination.branch says feature/pisowifi-cleanup-stabilization; actual PR #26 branch is integration/ecosystem-nonproprietary-candidate-20261111.
+
+Four scoped legal artifacts match byte+mode: PisoWiFi root LICENSE, QRCode LICENSE, TailAdmin LICENSE and TailAdmin NOTICE. Three source legal artifacts are absent at destination: repository root NOTICE.md, BlazeRentalLauncher LICENSE, and Tabler LICENSE. This is not blanket legal clearance.
+
+Exact-head COE candidate CI:
+- #26: five workflows CANCELLED: [Rental](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [Hardware/Shared](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [PisoWiFi](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [Case](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [Pisonet](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632).
+- #27@009f70cc: Case and Hardware/Shared PASS.
+- #35@bc57ba8e: Case PASS; Release Sandbox and Hardware/Shared FAIL.
+- #45@9d76a134: PisoWiFi Overlay/Shell and Case PASS.
+- #49@aeb8ff11: Case and Stage 5.1 PASS; Hardware/Shared FAIL.
+
+Separate candidate PRs do not establish combined integration. No copy, move, cherry-pick, rebase, overwrite, staging, destination write, merge or release is authorized. COE integration owner must correct intake/map/legal provenance and rerun all five #26 workflows on a new exact candidate head before any staging review.

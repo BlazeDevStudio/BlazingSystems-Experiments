@@ -2913,3 +2913,16 @@ Branch API metadata reports protected=false and required-check enforcement off f
 - COE #26 PR branch is `integration/ecosystem-nonproprietary-candidate-20261111`, while its SOURCE_INTAKE destination branch field still says `feature/pisowifi-cleanup-stabilization`. Runtime classification is 46/15, not 47/14; voucher test row absent; run_focus/member_txn hashes stale. Do not retarget, copy or stage. COE owner must correct map and supply Hardware provenance.
 - Private registry v11/newer corrections are not accessible through the current Library/Drive connector surface. Older artifact/sync records were read but not substituted. No private identifiers or records published.
 - Branch metadata reports `protected=false` and rulesets list is empty; administrator must verify effective protection. CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source branches remain owner-only.
+
+
+## PHX-MASTER UTC09 routing / ownership refresh (2026-11-30T09:59:31Z)
+
+The live OWNERSHIP_ROUTES.json blob is e4db324315a1b3543fec17a148fbf960170fcb29: 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null. No source route, role owner or destination changed. MASTER changed only coordination/phoenix/.
+
+- HARDWARE owns #386 and its firmware/host-lab branches; it must refresh the stale #386 PR description and #177 issue body from the latest Hardware checkpoint #7271683132. MASTER did not edit HARDWARE source or issue #177.
+- CORE owns the authenticated controller producer contract and remains reserved under the user's separate-worker instruction. QA owns independent controller assertions. PISONET, RENTAL, RELEASE and their source branches remain role-owned.
+- COE integration owner retains #26, all candidate overlap resolution, migration-map correction and destination staging authority. #26 remains FROZEN / NO STAGING.
+- Automation inventory showed the current Phoenix Master task and a separate active "Blaze Hourly Production Development" whose latest result is PHX-HARDWARE. The exact title "Blaze Production Continuation" was not present in the returned inventory. The user-designated CORE ownership was honored regardless: no CORE source, branch or automation was touched; no competing CORE worker was started.
+- The canonical private Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer corrections were not available through the exposed Library/connector surface. No older v3-v7 snapshot or November 9 checkpoint was substituted; no private registry content or identifiers were copied into this public repository.
+
+PRODUCTION NO-GO. No route changes, destination writes, rebase, merge, release, secret, signer, flash, hardware operation or payment action.

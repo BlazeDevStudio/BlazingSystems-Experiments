@@ -3061,3 +3061,22 @@ The same candidate clamps persisted debounce to 1–2000 ms and pulse grouping t
 The Full run #46366269410 fails at experiment/openwrt/BlazePwifi/tests/controllers.sh. Test blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 is identical on main and #386 and requires config_revision. Candidate ESP8266 blob a5751ab8c870027101af2626bfce539f5c5d99b2 and ESP32 blob 8d973505790eeb353bbe659c82623bff58ef10fb each contain zero occurrences; main ESP8266 bfb94920eb0a189ca01d52e5443954fa133f5423 and ESP32 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 each contain one. Do not add a decoy field or weaken QA. CORE owns authenticated producer semantics; HARDWARE owns firmware consumers; QA owns independent assertions; MASTER owns coordination only. The contract remains UNRESOLVED until owners define and independently verify it.
 
 P0 #177 still tracks poll-before-first-sample; it remains OPEN. Coin/relay admission remains DENIED. No physical NVS, pulse, GPIO or relay acceptance is inferred from CI.
+
+
+## 7.33 ESP32 setup configuration candidate staging is not crash-atomic NVS (2026-11-30 UTC09)
+
+Source: HARDWARE PR #386, firmware source 964e704ea1a8c15bd2c445364b426d4cdf4fceab, test/source head b028296dea10373c39e6c98286baec611508cfb3, current docs/PR head 677660263a41e15314be7c67fd7d2c231940d05c. Exact firmware file blob on #386: 297186200427ca41e58affd295ef32d7e1f37e96.
+
+The setup POST now validates timing and verifies the candidate Wi-Fi connection before active-config mutation; stages submitted values in a local Config candidate; writes 13 Preferences keys sequentially; and assigns global cfg=candidate only after all writes return success. On a reported write failure, the handler reasserts denyRemoteControl(), disconnects the candidate network, reconnects the previous cfg credentials, restarts the setup AP, returns HTTP 500 and does not reboot.
+
+**Accepted interpretation:** this prevents a failed save from activating the candidate in the current RAM session. It does not make the 13-key NVS update atomic. A failure or power cut after earlier successful writes may leave mixed persisted keys; a later boot may read a partial candidate. The firmware itself warns of partial persisted state. Do not describe this as crash-atomic persistence, durable financial state, or a payment transaction.
+
+Evidence boundaries:
+- Test-first RED: [Poll #46372196038](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46372196038).
+- Source/test SHA b028296: [Poll #46372585749](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46372585749), exact-source and ESP32 PSA 3.3.13/4.0.0 3/3 PASS; exact-source log reports 13 injected NVS write-failure points and unchanged active cfg.
+- Same source/test SHA: [Native synthetic journal #46372585760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46372585760) PASS; this is synthetic journal coverage, not physical NVS recovery.
+- Current docs-head: Poll [#46373238250](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46373238250) PASS 3/3; Native [#46373238302](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46373238302) PASS; Full [#46373238405](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46373238405) FAIL at QA-owned controller protocol parity. All 14/14 target/platform builds PASS; update, simulation, signing and release stages skipped.
+
+**Still NOT TESTED:** real NVS interruption/recovery, multi-key rollback after power loss, physical ESP32 setup behavior, coin pulse capture, GPIO/relay electrical behavior, 150 controlled power cuts, and 30-device/24-hour soak. This interface note does not change any shared controller schema or financial state contract. Before any crash-atomic claim, HARDWARE/CORE must provide an explicit durable versioned record/commit protocol, recovery/readback rules, fault-injection evidence and independent QA; MASTER does not prescribe a firmware implementation.
+
+Controller parity remains separately unresolved: candidate ESP8266/ESP32 each have zero config_revision occurrences while current main has one; the unchanged QA test requires it. CORE owns authenticated production semantics; QA owns independent assertions; HARDWARE owns consumers. No dummy field, weakened assertion, or positive admission.
