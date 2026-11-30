@@ -22,6 +22,8 @@ from firmware_lab_process import (
     run_with_timeout,
 )
 
+PROCESS_FIXTURE_PAYLOAD_SIZE = 256 * 1024
+
 
 
 class _InjectedTimeoutProcess:
@@ -90,11 +92,10 @@ def _verify_injected_phase_timeouts():
 
 def _verify_bounded_output_tail():
     """Prove successful stdout and stderr capture retains only the configured diagnostic tail."""
-    payload_size = 256 * 1024
     output_script = (
         "import sys; "
-        f"sys.stdout.write('O' * {payload_size}); sys.stdout.flush(); "
-        f"sys.stderr.write('E' * {payload_size}); sys.stderr.flush()"
+        f"sys.stdout.write('O' * {PROCESS_FIXTURE_PAYLOAD_SIZE}); sys.stdout.flush(); "
+        f"sys.stderr.write('E' * {PROCESS_FIXTURE_PAYLOAD_SIZE}); sys.stderr.flush()"
     )
     output_result = run_with_timeout(
         [sys.executable, "-c", output_script],
@@ -115,8 +116,8 @@ def _verify_real_timeout_partial_tail():
     """Prove a real timeout preserves bounded partial stdout and stderr diagnostics."""
     timeout_script = (
         "import sys,time; "
-        f"sys.stdout.write('S' * {payload_size}); sys.stdout.flush(); "
-        f"sys.stderr.write('T' * {payload_size}); sys.stderr.flush(); "
+        f"sys.stdout.write('S' * {PROCESS_FIXTURE_PAYLOAD_SIZE}); sys.stdout.flush(); "
+        f"sys.stderr.write('T' * {PROCESS_FIXTURE_PAYLOAD_SIZE}); sys.stderr.flush(); "
         "time.sleep(5)"
     )
     try:
