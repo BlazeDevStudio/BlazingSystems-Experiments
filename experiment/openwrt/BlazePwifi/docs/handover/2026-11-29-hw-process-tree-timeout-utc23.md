@@ -66,3 +66,13 @@ The previous fix correctly rejected descendants that kept inherited stdout/stder
 
 This remains POSIX host-lab containment only. No production sketch/runtime, GPIO, coin/relay admission, shared controller API, finance, signer, witness, migration, QA-owned source or COE destination changed. P0 #177 remains unresolved; keep coin and relay denied. Physical acceptance, power cuts, soak, signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.
 
+## Terminal docs-head Full result — 2026-11-29 UTC23 activation
+
+Full [#46326003510](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46326003510) at docs HEAD f159b3fc7fbe766472bf5353a217996b713bf862 completed with overall FAILURE:
+- CI-0701 docs-only sync job 141544823114 PASS; HND-0700 PASS.
+- QA-owned validate job 141544864090 FAIL at tests/controllers.sh:21, requiring config_revision.
+- 14/14 target/platform jobs PASS, including ESP8266, ESP32, Android and all 11 firmware targets.
+- Update bundle, browser/Orange Pi/Ruijie/x86/ESP/Android simulations, candidate gate, signer handoff and publication stages SKIPPED.
+
+The controller parity defect remains outside the Hardware-owned host-lab change: candidate ESP8266/ESP32 sketches contain zero config_revision occurrences while current main contains one each. CORE owns the producer contract; QA owns the assertion. No decoy field or weakened assertion was added.
+

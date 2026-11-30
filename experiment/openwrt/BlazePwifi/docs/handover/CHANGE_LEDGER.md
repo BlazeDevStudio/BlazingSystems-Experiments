@@ -3675,3 +3675,10 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Full pre-sync run #46325559075 validate job 141543545842 failed at HND-0700 because the handover had not yet been synchronized to source SHA 5a469e5; target matrix was still running at readback. No terminal Full result is claimed; this documentation sync triggers the docs-head rerun.
 - Host-lab only. No production firmware, GPIO, coin/relay admission, controller API, pending journal, finance, signer, witness, migration, QA source or COE destination changed. P0 #177 remains unresolved; keep coin/relay admission denied. Physical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
 
+## 2026-11-30 — PHX-HARDWARE UTC23 scheduled activation docs-head Full result
+
+- Docs-head Full #46326003510 at docs SHA f159b3fc7fbe766472bf5353a217996b713bf862 is terminal FAILURE: CI-0701 job 141544823114 PASS; HND-0700 PASS; QA-owned validate job 141544864090 FAIL at tests/controllers.sh:21 requiring config_revision; 14/14 target/platform jobs PASS; downstream update/simulation/signing/candidate/publication stages SKIPPED.
+- Exact docs-head Poll #46326003467: exact-source 141544822471, Mbed TLS 3.3.13 141544822743, Mbed TLS 4.0.0 141544822710 all PASS.
+- Candidate ESP8266/ESP32 sketch blobs contain zero config_revision; current main blobs contain one each. CORE owns producer semantics; QA owns parity assertions. No decoy field or weakened assertion was added.
+- This Full result does not change the Hardware source task: process-group residue correction remains CI VERIFIED at source/test SHA 5a469e50121ef820eee0fbafced60109a9195468. P0 #177 remains unresolved; coin/relay admission remains denied. Physical acceptance, power cuts, soak, signer/witness, migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED.
+

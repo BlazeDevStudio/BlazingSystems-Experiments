@@ -4,46 +4,52 @@
 **PR:** [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) OPEN / DRAFT / UNMERGED  
 **Branch:** phoenix/hw-active-v06-output-guard-offsets-20261129-utc21  
 **Source/test SHA:** 5a469e50121ef820eee0fbafced60109a9195468  
-**Task ID:** null — MASTER has not assigned a task ID.
+**Docs-head Full tested:** f159b3fc7fbe766472bf5353a217996b713bf862  
+**Task ID:** null — MASTER has not assigned one.
 
 ### Test-first defect and correction
 
-A second host-lab process-tree gap remained after the inherited-pipe timeout fix: a descendant could redirect both stdout and stderr to /dev/null, close the inherited pipes, and continue running after the parent exited. The readers completed, so the helper returned success while a child remained in the isolated process group.
+A descendant could redirect stdout/stderr to /dev/null, close inherited pipes, and continue running after its parent exited. RED test-only commit [3c0fe9a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3c0fe9a06ed8380deab6e4bda8011b0645a6918c); Poll [#46325476044](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325476044), exact-source job 141543133240: expected false-success assertion reproduced.
 
-- **RED:** test-only commit [3c0fe9a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3c0fe9a06ed8380deab6e4bda8011b0645a6918c); Poll [#46325476044](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325476044), exact-source job 141543133240: expected failure at "process returned success while a descendant survived after closing inherited pipes".
-- **Fix:** commit [5a469e5](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/5a469e50121ef820eee0fbafced60109a9195468) adds _process_group_has_members(), probes the isolated POSIX group after parent exit and pipe-reader completion, kills residual members, and fails closed instead of returning false success.
-- The structural AST guard now requires the group-emptiness probe and its use from run_with_timeout().
-- Existing process timeout, bounded-tail, compile/harness, output-enable, poll-deny and PSA failure-injection checks remain in place.
+Fix [5a469e5](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/5a469e50121ef820eee0fbafced60109a9195468) probes the isolated POSIX process group after parent exit and pipe drain, kills residual members, and rejects false success. The AST guard requires the probe and its use by run_with_timeout().
 
 ### Exact-head focused CI
 
-Poll [#46325559072](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325559072) at source/test SHA 5a469e50121ef820eee0fbafced60109a9195468:
+Docs-head Poll [#46326003467](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46326003467) at docs HEAD f159b3fc7fbe766472bf5353a217996b713bf862:
 
 | Job | Exact job ID | Result |
 |---|---:|---|
-| Exact source / host labs | 141543398487 | PASS |
-| ESP32 Mbed TLS 3.3.13 | 141543398432 | PASS |
-| ESP32 Mbed TLS 4.0.0 | 141543398282 | PASS |
+| Exact source / host labs | 141544822471 | PASS |
+| ESP32 Mbed TLS 3.3.13 | 141544822743 | PASS |
+| ESP32 Mbed TLS 4.0.0 | 141544822710 | PASS |
 
-Exact-source log markers include FIRMWARE_LAB_DESCENDANT_CLOSED_PIPE_FAILURE_INJECTION_REJECTED, FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED, OUTPUT_PROCESS_BOUNDARY_PASS ... process-group-residue, and append-only ledger prefix verification. The new regression proves a descendant cannot outlive a successful host-lab command merely by closing inherited output pipes.
+Logs confirm append-only ledger prefix PASS, handover sync PASS, inherited-pipe and closed-pipe descendant failure injections, compile/harness timeout guards, output-tail bound, both-board poll/deny checks, output sequence 4/4 and PSA failure injections.
 
-### Full integration and coordination
+### Docs-head Full result
 
-Full [#46325559075](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325559075) checked out the PR merge commit and its validate job 141543545842 failed at HND-0700 because the Hardware handover had not yet been synchronized to the new source commit. The target matrix was still running at this read; no final target count or controller-parity result is claimed for that pre-sync run. This handover commit triggers a docs-head Full rerun.
+Full [#46326003510](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46326003510) at docs HEAD f159b3fc7fbe766472bf5353a217996b713bf862 is terminal FAILURE:
 
-Master PR #288 is OPEN / DRAFT at 62458e068a5c5a2188ceb23d213d3a3374fdc595. ROLE_ASSIGNMENTS now registers #384 but still pins the previous docs/source heads 65cbed2d / 6d83c7a; INTEGRATION_MATRIX still pins the older 45a06670 / cf24f405. MASTER owns the matrix refresh; Hardware has not edited coordination/phoenix/*.
+- CI-0701 docs-only sync job 141544823114: PASS.
+- HND-0700: PASS.
+- QA-owned validate job 141544864090: FAIL at tests/controllers.sh:21, requiring config_revision.
+- All 14/14 target/platform jobs completed PASS, including ESP8266, ESP32, Android and 11 firmware targets.
+- Update bundle, browser/Orange Pi/Ruijie/x86/ESP/Android simulations, candidate gate, signer handoff and publication stages were SKIPPED.
 
-Protected drafts revalidated: #239@ d83b715b116185107737fef721c2eece8feebf39d (Phase A deny), #254@ 84c442a46ee2ee48dcbe68b71ff0f54edbc09ba9 (ControllerAuthV1Lab), and #283@ 4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30 (parallel sketches). All remain OPEN / DRAFT / UNMERGED.
+Current candidate ESP8266/ESP32 sketch blobs contain zero config_revision occurrences; current main blobs contain one each. This is a CORE producer / QA assertion mismatch. No dummy field or weakened assertion was added.
 
-### Scope and release status
+### Coordination and scope
 
-This is POSIX host-lab process containment only. No production sketch, GPIO runtime, coin/relay admission, controller API, pending journal, financial state, signer, witness, migration, QA-owned source, or CoinOperatedEcosystem destination changed. Coin and relay admission remain deny-only. P0 #177 poll-before-first-sample remains unresolved; no ISR/event integration without CORE's authenticated event/receipt contract and QA review.
+MASTER PR #288 remains OPEN / DRAFT at 62458e068a5c5a2188ceb23d213d3a3374fdc595. ROLE_ASSIGNMENTS registers #384 at prior docs/source pins 65cbed2d / 6d83c7a; INTEGRATION_MATRIX remains older at 45a06670 / cf24f405. MASTER owns the matrix refresh.
 
-The old owner path BlazingSystems/BlazingSystems-Experiments resolves to canonical BlazeDevStudio/BlazingSystems-Experiments. Root README legacy owner links remain Repo-Admin-owned. The private Google Drive registry v11 is not exposed by the current connector surface and was not found in the available Library search; no older snapshot was substituted.
+Protected drafts remain unchanged: #239@d83b715b116185107737fef721c2eece8feebf39d, #254@84c442a46ee2ee48dcbe68b71ff0f54edbc09ba9, #283@4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30. #382 remains deny-only and #383 remains the parent.
 
-**Status:** host-lab process-group correction CI VERIFIED; output-enable sequencing SIMULATED; physical GPIO/coin/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
+This is POSIX host-lab containment only. No production sketch, GPIO runtime, coin/relay admission, controller API, pending journal, financial state, signer, witness, migration, QA-owned source, or CoinOperatedEcosystem destination changed. P0 #177 poll-before-first-sample remains unresolved; coin and relay admission remain denied.
 
-**Next exact action:** MASTER refreshes #384 pins in INTEGRATION_MATRIX; CORE publishes the authenticated controller/event/receipt/disposition contract; QA reconciles controller parity; Hardware keeps admission denied and re-audits pulse capture only after the approved contract.
+The old owner path resolves to BlazeDevStudio. Root README legacy links remain Repo-Admin-owned. Private Google Drive registry v11 remains unavailable through the current connector surface; no older snapshot was substituted. COE #26 remains frozen, with no destination write.
+
+**Status:** host-lab process-group correction CI VERIFIED; output-enable sequence SIMULATED; physical GPIO/coin/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
+
+**Next exact action:** MASTER refreshes #384 pins in INTEGRATION_MATRIX; CORE publishes the authenticated controller/event/receipt/disposition contract; QA reconciles config_revision parity; Hardware keeps admission denied until the approved contract is available.
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:END -->
 

@@ -1,19 +1,19 @@
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
-> **PHX-HARDWARE UTC23 — process-group residue after output-pipe closure reproduced RED and fixed; exact-head Poll/Mbed CI VERIFIED.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+> **PHX-HARDWARE UTC23 — process-group residue after output-pipe closure is RED/GREEN verified; docs-head Full is terminal but controller parity remains blocked.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
 >
-> Task ID: **null (MASTER has not assigned one)** · branch phoenix/hw-active-v06-output-guard-offsets-20261129-utc21 · parent #383@ 47dd4c91a68a5184b9ba0daccb391a34965cd4dd · source/test SHA 5a469e50121ef820eee0fbafced60109a9195468.
+> Task ID: null — MASTER has not assigned one · branch phoenix/hw-active-v06-output-guard-offsets-20261129-utc21 · parent #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd · source/test SHA 5a469e50121ef820eee0fbafced60109a9195468.
 >
-> A successful parent could leave a descendant running after that descendant redirected stdout/stderr and closed inherited pipes. RED [3c0fe9a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3c0fe9a06ed8380deab6e4bda8011b0645a6918c), Poll [#46325476044](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325476044), exact-source job 141543133240: expected false-success assertion.
+> RED [3c0fe9a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3c0fe9a06ed8380deab6e4bda8011b0645a6918c), Poll #46325476044 exact-source 141543133240: expected failure when a descendant closed inherited pipes and survived parent exit. Fix [5a469e5](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/5a469e50121ef820eee0fbafced60109a9195468) checks isolated POSIX process-group emptiness after parent exit and pipe drain, kills residual members, and fails closed.
 >
-> Fix [5a469e5](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/5a469e50121ef820eee0fbafced60109a9195468) checks whether the isolated POSIX process group still has members after parent exit and pipe drain, terminates residual members, and rejects false success. The AST guard enforces the new probe.
+> Docs-head Poll [#46326003467](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46326003467) at f159b3fc: exact-source 141544822471, Mbed 3.3.13 141544822743 and Mbed 4.0.0 141544822710 all PASS. Append-only ledger prefix and handover sync pass.
 >
-> GREEN Poll [#46325559072](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325559072): exact-source 141543398487, Mbed 3.3.13 141543398432, Mbed 4.0.0 141543398282 all PASS. Logs include FIRMWARE_LAB_DESCENDANT_CLOSED_PIPE_FAILURE_INJECTION_REJECTED and OUTPUT_PROCESS_BOUNDARY_PASS ... process-group-residue.
+> Docs-head Full [#46326003510](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46326003510) at f159b3fc is terminal FAILURE: CI-0701 141544823114 PASS; HND-0700 PASS; QA-owned validate 141544864090 FAIL at tests/controllers.sh:21 (config_revision); all 14/14 target/platform jobs PASS; update/simulation/signing/candidate/publication stages SKIPPED.
 >
-> Full pre-sync run [#46325559075](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325559075) failed its validate job 141543545842 at HND-0700 because this handover had not yet been synchronized to source SHA 5a469e5. The target matrix was still running; no final target count or controller-parity result is claimed for that run. This handover sync triggers a docs-head Full rerun.
+> Candidate ESP8266/ESP32 sketches contain zero config_revision occurrences; current main contains one each. CORE owns producer semantics; QA owns parity assertions. No decoy field or weakened assertion added.
 >
-> MASTER #288@ 62458e068a5c5a2188ceb23d213d3a3374fdc595 now includes #384 in ROLE_ASSIGNMENTS at old pins 65cbed2d / 6d83c7a; INTEGRATION_MATRIX remains older at 45a06670 / cf24f405. MASTER owns the matrix refresh. #239, #254 and #283 remain separate protected drafts.
+> Host-lab only; no production sketch/runtime, GPIO, coin/relay admission, controller API, finance, signer, witness, migration, QA source or COE destination changed. P0 #177 remains unresolved; keep coin/relay denied. Physical acceptance and all financial/witness/release gates remain NOT TESTED / NOT ACCEPTED. Private Drive v11 registry remains inaccessible.
 >
-> Host-lab only; no production sketch/runtime, coin/relay admission, controller API, pending journal, finance, signer, witness, migration, QA source or COE destination changed. P0 #177 remains unresolved and coin/relay admission stays deny-only. Physical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; PRODUCTION NO-GO. Private Drive v11 registry remains inaccessible; no older snapshot substituted.
+> MASTER #288@62458e068a5c5a2188ceb23d213d3a3374fdc595 has registered #384 in ROLE_ASSIGNMENTS at stale pins; INTEGRATION_MATRIX still requires refresh. #239/#254/#283 remain separate protected drafts.
 >
 > Detailed record: [UTC23 process-tree handover](docs/handover/2026-11-29-hw-process-tree-timeout-utc23.md).
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:END -->
