@@ -3783,3 +3783,14 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - **Scope:** documentation only; no production `.ino`, controller API, coin/relay, financial state, signer, witness or migration behavior changed. No flashing, reset, merge, release tag or deployment.
 - **Release gates:** physical coin/GPIO/relay/electrical behavior, 150 power cuts, 30-device/24-hour soak and electrical recovery NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
 - **NEXT:** inspect exact-head Poll and Full; MASTER chooses #385 vs #299 and refreshes base/role pins; coin/relay remain fail-closed.
+
+## 2026-11-30T02:35Z — PHX-HARDWARE ESP32 timing parser null-guard mutation coverage
+
+- Source/test commit: `f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a`.
+- Added null-text and null-result guard-removal failure injections; corrected the non-decimal test vector to `10:`, which becomes in-range 110 ms if the decimal-only guard is removed.
+- Prior Poll #46341345309 exact-source job 141593494639 failed because the old `40ms` vector remained invalid via range/overflow checks even without the digit guard. This was a test-harness gap, not a firmware defect.
+- Exact-head Poll #46341614035: SUCCESS, 3/3 PASS — exact-source 141594354803; ESP32 PSA 4.0.0 141594355209; ESP32 PSA 3.3.13 141594355255.
+- Exact-source markers confirm call-site policy, direct narrowing, clamp, non-decimal, uint32 overflow, null-text and null-result mutation rejection; 12 boundary/overflow cases pass.
+- Full #46341614053 at source/test SHA failed HND freshness job 141594518455 because the handover was older than the code. CI-0701 passed; 14/14 target/platform builds passed; downstream update/simulation/signing/publication skipped. Revalidate a new docs-head Full after this synchronization.
+- No production .ino, API, coin/relay, finance, signer, witness or migration code changed in this activation. P0 #177 remains OPEN; coin/relay admission denied.
+- HARDWARE ACCEPTED: NO. Physical pulse/electrical, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.

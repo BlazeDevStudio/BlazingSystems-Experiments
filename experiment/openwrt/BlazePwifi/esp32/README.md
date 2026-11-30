@@ -11,7 +11,7 @@ The current candidate reads these Preferences values before narrowing them to `u
 | `debounce` | 40 ms | 1–2000 ms |
 | `groupms` | 400 ms | 10–10000 ms |
 
-The host-lab validator is `../esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py`. It checks the actual `loadConfig()` call sites (key, default and exact bounds), rejects direct narrowing and unsafe range mutations, and exercises boundary/overflow values including `UINT32_MAX`.
+The host-lab validator is `../esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py`. It checks the actual `loadConfig()` call sites (key, default and exact bounds), rejects direct narrowing and unsafe range mutations, and exercises boundary/overflow values including `UINT32_MAX`. Its strict portal parser is failure-injected for signs, whitespace, suffixes, fractional input, uint32 overflow, null text/result pointers and invalid ranges. The `10:` vector ensures removal of the decimal-only guard becomes observable (colon would otherwise contribute digit value 10 and yield an in-range 110 ms value).
 
 ## Evidence boundary
 

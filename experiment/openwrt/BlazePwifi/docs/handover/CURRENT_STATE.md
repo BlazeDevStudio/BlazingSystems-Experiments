@@ -1,3 +1,70 @@
+<!-- PHX-HARDWARE UTC02 ESP32 TIMING PARSER NULL GUARDS:START -->
+## PHX-HARDWARE UTC02 — ESP32 persisted timing parser failure-injection coverage
+
+**Role:** PHX-HARDWARE · **Task ID:** null (MASTER has not assigned one)  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments · **PR:** [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds` · **Source/test HEAD:** `f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a`  
+**Parent pin:** #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d` (current #384 head is now `2f727246b78292efe6ec88c8457c5cf549de3095`; no rebase/retarget performed).
+
+### Actual work this activation
+
+- Commit [`42854bf`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/42854bf087fb6c02306e04ca9282119341359f6d) added failure injections for removal of the parser's null-text and null-result guards.
+- The first exact-source Poll [#46341345309](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341345309), job `141593494639`, exposed a **test-harness gap** before reaching those new injections: deleting the decimal-only guard still rejected `40ms` because its accumulated value was outside the allowed range. This was not a firmware defect.
+- Commit [`f5d2c2b`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a) adds `10:` as a non-decimal vector. Without the digit guard, `:` maps to numeric 10 and the string parses to in-range 110 ms, so the mutation becomes observable.
+- Exact-head Poll [#46341614035](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614035) completed **SUCCESS**: exact-source job `141594354803`, ESP32 PSA 4.0.0 job `141594355209`, ESP32 PSA 3.3.13 job `141594355255` — **3/3 PASS**. Logs include the non-decimal, uint32-overflow, null-text, null-result, call-site policy, direct-narrowing and clamp-mutation rejection markers.
+
+### Full integration and boundaries
+
+- Full [#46341614053](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614053) at source/test HEAD `f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a` completed **FAILURE** at validation job `141594518455`: the handover freshness gate correctly rejected source newer than this checkpoint. CI-0701 job `141594448964` passed; **14/14 target/platform build jobs passed** (ESP8266, ESP32, Android and supported/optional firmware targets). Update bundle, simulations, signing and publication stages were skipped. A new docs-head Full must be read back after this synchronization; no Full success is claimed.
+- The inherited firmware fix [`78414f7`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/78414f7e31818cdab7690d3bb51b701f25f16a21) clamps ESP32 persisted `uint32_t` Preferences values before narrowing and validates portal timing inputs. This UTC02 activation changed the host-lab regression only; no production `.ino`, API, coin, relay, finance, signer, witness or migration code changed.
+- P0 #177 poll-before-first-sample remains OPEN; coin/relay admission stays denied. Physical Preferences corruption/recovery, coin pulse, GPIO/relay electrical behavior, 150 power cuts, 30-device/24-hour soak and electrical recovery remain NOT TESTED.
+- Master PR #288 is at `9f25ab1cf5f1da6d023b59872123d6455f8b0d54`; its assignment/matrix do not register #385. Older PR #299 is also OPEN/DRAFT for the same timing concern. MASTER must select the canonical stack and refresh exact pins. No rebase or retarget was attempted.
+- Protected #239@`d83b715b`, #254@`84c442a4`, and #283@`4dd0b01b` remain OPEN/DRAFT/UNMERGED and untouched. #266 remains 0/7 accepted.
+- The private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not accessible through the connected tool surface; older Library registry snapshots were not substituted. Effective main branch protection remains NOT VERIFIED.
+
+### BLAZE-COMMS/1 checkpoint
+
+```json
+{
+  "protocol": "BLAZE-COMMS/1",
+  "message_id": "PHX-HARDWARE-20261130T02Z-ESP32-TIMING-PARSER-NULL-GUARDS-001",
+  "from": "PHX-HARDWARE",
+  "to": [
+    "PHX-MASTER",
+    "PHX-CORE",
+    "PHX-QA"
+  ],
+  "type": "PROGRESS",
+  "priority": "P1",
+  "task_id": null,
+  "branch": "phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds",
+  "base_sha": "f47d95e3855586a0350b1e7b4ef8c8755719c92d",
+  "scope": [
+    "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py",
+    "experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md",
+    "experiment/openwrt/BlazePwifi/esp32/README.md"
+  ],
+  "status": "VERIFIED",
+  "evidence": [
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/f5d2c2bc58bc50cbe0b3288efd3edac12e047a3a",
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614035",
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46341614053"
+  ],
+  "blockers": [
+    "Full run 46341614053 failed the handover freshness gate at job 141594518455 because this checkpoint had not yet been committed; all 14 target/platform jobs passed and downstream stages were skipped.",
+    "Master has not registered #385 or selected between duplicate OPEN/DRAFT #299 and #385; #385 base pin #384@f47d95e is behind current #384 head 2f727246.",
+    "P0 #177 poll-before-first-sample remains unresolved; coin and relay admission remain denied.",
+    "Physical acceptance, protected signer/witness, migration, durable accounting/replay and independent QA/release signoff remain unaccepted.",
+    "Private Google Drive registry v11 is not exposed by the available connected tool surface."
+  ],
+  "next_action": "MASTER selects the canonical timing stack and refreshes role/matrix pins; HARDWARE revalidates a new docs-head Full run without rebasing or retargeting independently.",
+  "updated_utc": "2026-11-30T02:35:01Z"
+}
+```
+<!-- PHX-HARDWARE UTC02 ESP32 TIMING PARSER NULL GUARDS:END -->
+
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
 ## PHX-HARDWARE UTC01 — ESP32 persisted timing call-site policy guard
 
