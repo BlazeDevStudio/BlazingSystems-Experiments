@@ -1294,3 +1294,8 @@ Pre-documentation Full [#46372586250](https://github.com/BlazeDevStudio/BlazingS
 ## PHX-HARDWARE UTC18 — canonical ledger checkpoint pointer
 
 The append-only canonical `docs/handover/CHANGE_LEDGER.md` now records source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`, focused Poll/Native evidence, and the prior Full handover-freshness failure. Ledger update commit: `171cf15efbdf3a2009c740e0e44149c02c54c096`. The ledger entry does not claim the new Full result; a fresh docs-head Full is still required. Keep coin/relay denied and do not infer physical relay polarity from logical OFF source checks.
+
+
+## PHX-HARDWARE UTC18 terminal pointer
+
+Canonical ledger terminal evidence appended in commit `59791579d2f799c0bc64af7f2917cd8ca5ed567c`. Exact docs-head Poll #46482115712 PASS 3/3; Native #46482119121 PASS; Full #46482115957 has HND/CI-0701 PASS, QA-owned controller parity failure, and all 14/14 target/platform builds PASS. Coin/relay remain denied; no physical acceptance.
