@@ -59,7 +59,20 @@ def assert_gpio_writer_macro_compile_guards(source: str) -> dict:
     the real board compilation before any firmware function is compiled.
     """
     masked = mask_non_code(source)
-    logical = re.sub(r"\\\r?\n", "", masked)
+    logical_chars = []
+    original_offsets = []
+    index = 0
+    while index < len(masked):
+        if masked.startswith("\\\r\n", index):
+            index += 3
+            continue
+        if masked.startswith("\\\n", index):
+            index += 2
+            continue
+        logical_chars.append(masked[index])
+        original_offsets.append(index)
+        index += 1
+    logical = "".join(logical_chars)
     includes = list(re.finditer(r"(?m)^[ \t]*#[ \t]*include\b[^\r\n]*", logical))
     if not includes:
         raise RuntimeError("GPIO writer macro guard contract requires an include block")
@@ -83,7 +96,11 @@ def assert_gpio_writer_macro_compile_guards(source: str) -> dict:
             raise RuntimeError(f"GPIO writer compile guard must follow all includes: {name}")
         if match.end() >= first_declaration.start():
             raise RuntimeError(f"GPIO writer compile guard must precede declarations: {name}")
-        original = source[match.start():match.end()]
+        # Match offsets belong to the normalized view; map them back before
+        # reading the original source so masked diagnostic strings are preserved.
+        original_start = original_offsets[match.start()]
+        original_end = original_offsets[match.end() - 1] + 1
+        original = source[original_start:original_end]
         if "GPIO writer macro override:" not in original:
             raise RuntimeError(f"GPIO writer compile guard has no diagnostic: {name}")
         guards[name] = original
@@ -119,6 +136,64 @@ def compile_macro_header_override_and_expect_rejected(board: str, name: str, gua
 def verify_gpio_writer_macro_compile_guard_regressions(board: str, source: str) -> None:
     """Test missing guards and included-header macro overrides for every writer primitive."""
     guards = assert_gpio_writer_macro_compile_guards(source)
+
+    # Exercise LF, CRLF and mixed multi-include continuations. The old normalized
+    # match loses the quoted diagnostic, while slicing with normalized offsets
+    # points at the wrong bytes in the original source.
+    continuation_fixtures = (
+        ("LF", "#include \\\n<phx-continued-header.h>\n"),
+        ("CRLF", "#include \\\r\n<phx-continued-header.h>\r\n"),
+        (
+            "mixed-multiple",
+            "#include \\\r\n<phx-first-header.h>\r\n"
+            "#include \\\n<phx-second-header.h>\n",
+        ),
+    )
+    for label, prefix in continuation_fixtures:
+        continued_source = prefix + source
+        continued_guards = assert_gpio_writer_macro_compile_guards(continued_source)
+        masked = mask_non_code(continued_source)
+        logical = re.sub(r"\\\r?\n", "", masked)
+        for name, guard in continued_guards.items():
+            pattern = re.compile(
+                rf"(?m)^[ \t]*#[ \t]*ifdef[ \t]+{re.escape(name)}[ \t]*\r?\n"
+                rf"[ \t]*#[ \t]*error[ \t]+[^\r\n]*\r?\n"
+                rf"[ \t]*#[ \t]*endif[ \t]*"
+            )
+            match = pattern.search(logical)
+            if match is None or "GPIO writer macro override:" in match.group(0):
+                raise RuntimeError(
+                    f"{board}: {label} fixture no longer exercises masked diagnostic offsets: {name}"
+                )
+            original_start = continued_source.index(guard)
+            if original_start == match.start():
+                raise RuntimeError(
+                    f"{board}: {label} fixture did not shift normalized source offsets: {name}"
+                )
+            legacy_slice = continued_source[match.start():match.end()]
+            if legacy_slice == guard:
+                raise RuntimeError(
+                    f"{board}: {label} fixture did not expose normalized-offset slicing: {name}"
+                )
+            if continued_source.count(guard) != 1 or not guard.rstrip().endswith("#endif"):
+                raise RuntimeError(
+                    f"{board}: {label} guard extraction did not preserve the exact original block: {name}"
+                )
+            mutated = continued_source.replace(guard, "", 1)
+            if mutated == continued_source:
+                raise RuntimeError(
+                    f"{board}: {label} continuation prevented exact {name} guard mutation"
+                )
+            try:
+                assert_gpio_writer_macro_compile_guards(mutated)
+            except RuntimeError:
+                pass
+            else:
+                raise RuntimeError(
+                    f"{board}: {label} {name} guard mutation was not rejected"
+                )
+        print(f"{board}: {label} continuation offsets and missing-guard mutations verified")
+
     for name, guard in guards.items():
         mutated = source.replace(guard, "", 1)
         if mutated == source:

@@ -1,11 +1,15 @@
 name: PHX-HARDWARE Active v0.6 Poll Intake Inhibit
 on:
+  push:
+    branches:
+      - 'phoenix/hw-active-v06-output-guard-offsets-*'
   pull_request:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process_regressions.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/output_enable_sequence_lab_cpp.py'
       - '.github/scripts/phx-hw-output-enable-module-contract.py'
@@ -16,6 +20,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-30-hw-process-runner-regression-module-separation-utc03.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-pending-dispatch-deny-utc13.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-esp32-psa-sha256-compat-utc14.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-poll-harness-real-gpio-writer-utc14.md'
@@ -27,6 +32,11 @@ on:
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-extractor-shared-contract-utc19.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-enable-lab-cpp-module-utc20.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-shared-bounded-process-helper-utc21.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-guard-offset-line-ending-regressions-utc22.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-bounded-process-output-tail-utc22.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-output-guard-offset-regression-utc21.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-process-tree-timeout-utc23.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-29-hw-guard-offset-line-ending-regressions-utc22.md'
   workflow_dispatch:
 permissions:
   contents: read

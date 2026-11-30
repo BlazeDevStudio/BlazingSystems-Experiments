@@ -11,7 +11,8 @@ import re
 import tempfile
 
 from firmware_source_extract import extract_braced, extract_function, has_empty_string_assignment, mask_non_code
-from firmware_lab_process import compile_and_run, verify_subprocess_timeout_regressions
+from firmware_lab_process import compile_and_run
+from firmware_lab_process_regressions import verify_subprocess_timeout_regressions
 
 
 BLAZEPWIFI = Path(__file__).resolve().parents[2]
@@ -51,10 +52,13 @@ def _preprocessor_conditional_spans(source: str):
 def assert_deny_calls_unconditional(source: str, signature: str):
     """Reject deny callsites hidden inside any preprocessor conditional."""
     function = extract_function(source, signature)
-    function_offset = source.find(function)
-    if function_offset < 0:
-        raise AssertionError(f"cannot locate extracted function: {signature}")
+    # Locate the extracted code in the masked source so an earlier comment/string
+    # containing a byte-for-byte function copy cannot shadow its real offset.
+    masked_source = mask_non_code(source)
     masked_function = mask_non_code(function)
+    function_offset = masked_source.find(masked_function)
+    if function_offset < 0:
+        raise AssertionError(f"cannot locate extracted function in masked source: {signature}")
     calls = list(re.finditer(r"\bdenyRemoteControl\s*\(\s*\)\s*;", masked_function))
     if not calls:
         raise AssertionError(f"{signature} is missing denyRemoteControl call")
@@ -328,6 +332,23 @@ def verify_deny_preprocessor_conditional_mutations(name: str, source: str):
     decoy_source = source.replace(loop, decoy_loop, 1)
     poll_guard_locations(decoy_source)
     print(f"DENY_PREPROCESSOR_DECOYS_IGNORED {name}")
+
+    # A commented copy must not shadow the real function's source offset.
+    guarded_loop = loop[:call.start()] + mutations[0][1] + loop[call.end():]
+    guarded_source = source.replace(loop, guarded_loop, 1)
+    commented_decoy_source = "/*\\n" + guarded_loop + "\\n*/\\n" + guarded_source
+    try:
+        poll_guard_locations(commented_decoy_source)
+    except AssertionError as exc:
+        if "preprocessor-conditional" not in str(exc):
+            raise AssertionError(
+                f"{name}: commented-function offset regression failed unexpectedly: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(
+            f"{name}: commented function decoy hid a preprocessor-conditional deny call"
+        )
+    print(f"DENY_PREPROCESSOR_COMMENT_DECOY_OFFSET_REJECTED {name}")
 
 
 def verify_board(name: str, path: Path):

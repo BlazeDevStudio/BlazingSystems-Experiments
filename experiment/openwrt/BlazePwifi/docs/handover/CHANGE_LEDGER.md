@@ -3582,3 +3582,179 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - Append-only provenance: base blob a2c8a859eefa3f4febde9efd0d7501423f1cd544 (1,089,880 bytes) is an exact prefix of the pre-append candidate blob ca643d64713ffca115ce7ae44e915d8d3cf8688d (1,107,387 bytes). This entry is appended only; no historical bytes were rewritten.
 - Safety: no production sketch/GPIO runtime, coin/relay admission, controller/API, pending journal, financial logic, signer, witness, migration, QA-owned source or COE destination changed. P0 #177 remains OPEN; #382 remains deny-only. Physical GPIO/coin/electrical, 150 power cuts and 30-device/24-hour soak NOT TESTED; protected signer/witness, v1→v2 migration, durable accounting/replay and independent release signoff NOT ACCEPTED. PRODUCTION NO-GO.
 - NEXT EXACT ACTION: inspect the post-ledger exact-head Full/Native/Poll runs; preserve controller parity and CORE/QA ownership; request Master refresh of #383 exact pins. No ISR/event-capture integration until the authenticated CORE event contract and QA review exist.
+
+
+## 2026-11-29 UTC21 — PHX-HARDWARE GPIO guard continuation offsets
+
+- Marker: PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS
+- Task: `PHX-HW-383-CPP-GUARD-OFFSET-20261129T21Z`
+- PR: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384 (OPEN / DRAFT / UNMERGED)
+- Branch: `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`
+- source/test SHA: `3ab47c2acf6649745ce71c739cdabe0a70686a93`
+- Parent PR #383: `47dd4c91a68a5184b9ba0daccb391a34965cd4dd`; parent PR #382 remains deny-only.
+- Test-first RED: Poll #46313818338, exact-source job 141506005050; continued-include offset assertion failed as expected.
+- Intermediate attempt `01a237e0a6f111e955440540864049018e962bca` was rejected because normalized match text lost the masked diagnostic literal.
+- Final correction: preserve a normalized-to-original offset map so guard extraction retains the original #error diagnostic string after comments/literals are masked.
+- GREEN: Poll #46314107587 exact-source 141506913191 PASS; ESP32 core 3.3.13 141506912971 PASS; ESP32 core 4.0.0 141506913187 PASS.
+- Full #46314107585 validate job 141507053639 stopped at handover freshness before this documentation sync; rerun on the synchronized docs head is required.
+- Host-lab-only; no production sketch, shared API, financial state, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
+
+
+## 2026-11-29 UTC21 follow-up — synchronized Full result for PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS
+
+- PR #384 docs head at this read: `a92678cb8c17864fffd0ee4432a89fe64dab808f`; source/test SHA remains `3ab47c2acf6649745ce71c739cdabe0a70686a93`.
+- Full #46314600730: CI-0701 job 141508504304 PASS; HND-0700 and CI-0701 pass; validate job 141508567696 fails at Controller protocol parity / `tests/controllers.sh:21`.
+- Candidate ESP8266/ESP32 sketches have zero `config_revision` tokens; current main has one each. CORE owns the authenticated producer contract and QA owns semantic parity.
+- All 14/14 target/platform jobs pass, including Android 141508567723. Downstream update/simulation/signing/publication stages skipped.
+- Poll #46314600746 at docs head a92678: exact-source 141508503844, ESP32 core 3.3.13 141508504182, ESP32 core 4.0.0 141508504077 all PASS.
+
+
+## 2026-11-29 UTC22 — PHX-HARDWARE GPIO guard line-ending regressions
+
+- PR #384 remains OPEN / DRAFT / UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`; source/test SHA `cf24f4052c1a7a743033eb58b399b0f5992d23c8`.
+- Expanded the Hardware-owned GPIO guard source-offset regression from one LF continued include to LF, CRLF and mixed multiple continued includes on both boards.
+- Each of three writer guards is tested under each of three fixture variants for ESP8266 and ESP32: 18 missing-guard rejection injections. Tests confirm the legacy normalized match masks the diagnostic and normalized offsets cannot safely slice the original source.
+- Exact-source Poll #46316652789, job 141514969101: PASS. Logs confirm all six board/fixture combinations and existing 4/4 output sequence checks. Mbed 3.3.13 job 141514969271 and core 4.0.0 job 141514968846 were in progress at the initial source checkpoint; no result claimed here.
+- Pre-sync Full #46316652791 validation stopped at handover freshness before this docs sync; it is superseded.
+- A documentation-sync attempt received an empty oversized `fetch_file` result for the 1,112,472-byte ledger. The next commit restored the exact prior blob `7aae93274d50eb2d3e0db342d7d14c48fcde17ce` and appends this entry only; the transient truncation commit remains unmerged.
+- Host-lab-only; no production sketch, controller API, coin/relay admission, pending journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
+
+## 2026-11-29 UTC22 follow-up — terminal docs-head CI for GPIO guard line-ending regressions
+
+- Source/test SHA `cf24f4052c1a7a743033eb58b399b0f5992d23c8`; docs head at terminal read `3aa6cf4dbd87b80b4deb1bed6d90f2c21623c500`; PR #384 remains OPEN / DRAFT / UNMERGED.
+- Poll #46317026722: exact-source job 141516148293 PASS; Mbed TLS 3.3.13 job 141516148545 PASS; core 4.0.0 job 141516148581 PASS.
+- Full #46317026769: CI-0701 job 141516226711 PASS; HND-0700 and CI-0701 PASS; validate job 141516299936 fails at QA-owned controller protocol parity / `tests/controllers.sh`. All 14/14 target/platform jobs PASS. Downstream update/simulation/signing/publication stages SKIPPED.
+- Exact-source logs confirm LF, CRLF and mixed-multiple continued-include cases for both ESP8266 and ESP32; 18 missing-guard failure injections; output-enable 4/4; timeout and PSA failure injections; append-only ledger prefix verification.
+- The prior docs commit fba8567 temporarily truncated the large ledger after an empty fetch result. Commit 3aa6cf4 restored the exact prior blob and appended only the UTC22 record; the Poll append-only check passed. The intermediate commit remains unmerged.
+- No production sketch/runtime, controller API, coin/relay admission, pending journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
+
+## 2026-11-29 — PHX-HARDWARE bounded process-output capture (UTC22)
+
+- PR #384 remains OPEN / DRAFT / UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`, child of #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd. Master task ID remains null/unassigned.
+- Defect: the previous shared runner used `subprocess.run(capture_output=True)`; truncating the returned diagnostic string did not bound memory used while capturing noisy compiler/harness output.
+- Helper commit c8da420 replaces capture_output with Popen plus concurrent pipe-drain threads, incremental UTF-8 decoding and a 4,000-character tail per stream. Compile/harness timeouts remain 30s/5s. Contract commit d270b82 forbids run/communicate/capture_output and requires Popen plus concurrent readers.
+- Test-first commit 3e6a04f added a successful-output tail-cap regression. Full build run #46319516713 stopped at the mandatory handover-freshness gate before the source test; no CI RED is claimed.
+- Local behavioral reproduction using the implementation from c8da420 passed compile-timeout and harness-timeout injections, 256 KiB stdout/stderr tail cap, real timeout partial-tail cap, nonpositive-timeout rejection, and C++ compile/run smoke. Local evidence is not CI evidence.
+- Exact-head Poll/Mbed CI is pending the isolated branch push trigger. No production firmware, GPIO runtime, coin/relay admission, controller API, journal, finance, signer, witness, migration, QA source or COE destination changed.
+- Physical coin/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
+- Next: run exact-head Poll/Mbed, then synchronized Full; preserve deny-only admission.
+
+
+## 2026-11-29 — PHX-HARDWARE bounded process-output contract correction (UTC22)
+
+- PR #384 remains OPEN / DRAFT / UNMERGED on phoenix/hw-active-v06-output-guard-offsets-20261129-utc21, child of #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd; MASTER task ID remains null/unassigned.
+- Runtime helper commit c8da420 replaces subprocess.run(capture_output=True) with Popen, concurrent pipe readers, incremental UTF-8 decoding and a 4,000-character tail per stream; compile/harness bounds remain 30s/5s.
+- Exact-head Poll runtime tests passed in #46320017023 and #46320468847: timeout injections, 256 KiB stdout/stderr tail cap, real timeout partial tails, nonpositive timeout rejection, and both-board deny/poll source regressions. Both runs then failed in the structural contract, not runtime helper behavior. First failure: the contract did not recognize the injectable popen_factory default; second failure: AST default-argument alignment was incorrect.
+- Corrected structural contract commit 43a8b56 aligns defaults with trailing positional arguments and requires popen_factory=subprocess.Popen, concurrent readers, and absence of run/communicate/capture_output. Exact-head Poll/Mbed at 43a8b56 is pending.
+- Test-first commit 3e6a04f added the successful-output cap regression. The first Full run #46319516713 failed at HND-0700 before source tests; no CI RED is claimed. Local behavioral reproduction using c8da420 passed the timeout/output tests and C++ compile/run smoke.
+- No production firmware, GPIO runtime, coin/relay admission, controller API, journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
+- Next: verify exact-head Poll/Mbed and synchronized Full; keep default-deny.
+
+## 2026-11-29 — PHX-HARDWARE UTC23 process-tree timeout containment
+
+- PR #384 remains OPEN / DRAFT / UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`; task ID remains null pending MASTER assignment.
+- Test-first RED commit `3143e6186d6eb9ecb912c61af245d9ed28868480`; Poll #46322069485 exact-source job `141532227009` reproduced false success when a forked descendant held inherited stdout/stderr after the parent exited.
+- Fix/source-test commit `6d83c7a69be4f08e53d47d2409094dcd51cac6e5`: POSIX session isolation, process-group SIGKILL on deadline, one monotonic deadline for process wait and pipe drain, bounded reader joins, and AST structural assertions.
+- Exact-head Poll #46322280676: exact-source `141532914924`, Mbed TLS 3.3.13 `141532915156`, Mbed TLS 4.0.0 `141532915175` PASS. PR Poll #46322287099 SUCCESS. Full #46322287091 failed only at stale HND-0700 before this docs sync; synchronized Full rerun required.
+- Host-lab only; no production firmware/runtime, controller API, coin/relay admission, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance NOT TESTED; production NO-GO.
+
+## 2026-11-29 — PHX-HARDWARE UTC23 synchronized Full result
+
+- Synchronized docs-head Full #46322763936 at `3a788419d5c4c73841f3e0444f4920122d4c319e`: CI-0701 `141534503086` PASS; HND-0700 freshness gate passed; QA-owned validate `141534575550` FAIL at `tests/controllers.sh:21` because `config_revision` is absent in both candidate sketch blobs (0 occurrences each) while current main has one occurrence in each board sketch.
+- Full target matrix 14/14 PASS: ESP8266, ESP32, Android, Orange Pi PC/One/Zero3, optional Orange Pi PC Plus/One Plus/PC2/Zero/Zero2/Zero2W, x86_64 and Ruijie. Update bundle, simulations, signing and release jobs skipped.
+- Exact-head Poll #46322755927 at docs head `3a788419d5c4c73841f3e0444f4920122d4c319e`: exact-source `141534479142`, Mbed TLS 3.3.13 `141534479418`, Mbed TLS 4.0.0 `141534479468` PASS. The descendant-held-pipe failure injection and structural process-tree boundary passed.
+- Controller parity remains CORE/QA-owned; no dummy `config_revision`, ad-hoc response signature or weakened assertion was added. Host-lab only; no production firmware/runtime, coin/relay admission, finance, signer, witness, migration or physical acceptance. PRODUCTION NO-GO.
+
+## 2026-11-29 — PHX-HARDWARE UTC23 residual process-group descendants after pipe closure
+
+- Test-only RED commit 3c0fe9a06ed8380deab6e4bda8011b0645a6918c; Poll #46325476044 exact-source job 141543133240 failed as expected: a descendant redirected stdout/stderr, closed inherited pipes, and survived after the parent exited successfully.
+- Fix/source-test commit 5a469e50121ef820eee0fbafced60109a9195468 adds _process_group_has_members() and fails closed when the isolated POSIX process group is nonempty after parent exit and pipe drain. Residual members are terminated with the existing process-group SIGKILL path. The AST guard requires the group-emptiness probe and its use by run_with_timeout().
+- Exact-head Poll #46325559072 at source/test SHA 5a469e50121ef820eee0fbafced60109a9195468: exact-source job 141543398487, Mbed TLS 3.3.13 job 141543398432, Mbed TLS 4.0.0 job 141543398282 all PASS. Logs contain FIRMWARE_LAB_DESCENDANT_CLOSED_PIPE_FAILURE_INJECTION_REJECTED, FIRMWARE_LAB_DESCENDANT_PIPE_TIMEOUT_FAILURE_INJECTION_REJECTED, and OUTPUT_PROCESS_BOUNDARY_PASS ... process-group-residue.
+- Full pre-sync run #46325559075 validate job 141543545842 failed at HND-0700 because the handover had not yet been synchronized to source SHA 5a469e5; target matrix was still running at readback. No terminal Full result is claimed; this documentation sync triggers the docs-head rerun.
+- Host-lab only. No production firmware, GPIO, coin/relay admission, controller API, pending journal, finance, signer, witness, migration, QA source or COE destination changed. P0 #177 remains unresolved; keep coin/relay admission denied. Physical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
+
+## 2026-11-30 — PHX-HARDWARE UTC23 scheduled activation docs-head Full result
+
+- Docs-head Full #46326003510 at docs SHA f159b3fc7fbe766472bf5353a217996b713bf862 is terminal FAILURE: CI-0701 job 141544823114 PASS; HND-0700 PASS; QA-owned validate job 141544864090 FAIL at tests/controllers.sh:21 requiring config_revision; 14/14 target/platform jobs PASS; downstream update/simulation/signing/candidate/publication stages SKIPPED.
+- Exact docs-head Poll #46326003467: exact-source 141544822471, Mbed TLS 3.3.13 141544822743, Mbed TLS 4.0.0 141544822710 all PASS.
+- Candidate ESP8266/ESP32 sketch blobs contain zero config_revision; current main blobs contain one each. CORE owns producer semantics; QA owns parity assertions. No decoy field or weakened assertion was added.
+- This Full result does not change the Hardware source task: process-group residue correction remains CI VERIFIED at source/test SHA 5a469e50121ef820eee0fbafced60109a9195468. P0 #177 remains unresolved; coin/relay admission remains denied. Physical acceptance, power cuts, soak, signer/witness, migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED.
+
+
+## 2026-11-30 — PHX-HARDWARE process-group permission-denied fail-closed regression
+
+- Role: PHX-HARDWARE; task ID unassigned by MASTER; PR #384 OPEN/DRAFT/UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`.
+- Source/test SHA: `5064dc9623597fcd9ff9d45c3b0f21a032e99a02`; parent #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+- Added POSIX failure injection for `os.killpg` PermissionError. A successful direct child is rejected when process-group emptiness cannot be verified; the probe and cleanup calls are both asserted.
+- Push Poll #46327624254: exact-source `141549958591`, Mbed 3.3.13 `141549958194`, Mbed 4.0.0 `141549958438` all PASS.
+- PR Poll #46327629637: exact-source `141549975314`, Mbed 3.3.13 `141549975067`, Mbed 4.0.0 `141549975319` all PASS. Exact-source marker: `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
+- Full push #46327624266 and Full PR #46327629642 failed the mandatory handover freshness gate because the code commit was newer than `PROJECT_HANDOVER.md`; downstream validation was skipped. The live handover and this ledger entry are synchronized in the following documentation commit; exact-head Full must be rerun.
+- No production sketch, controller contract, coin/relay actuation, financial state, signer, witness, migration or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+## 2026-11-30 — PHX-HARDWARE process-group PermissionError clarification and co-committed handover
+
+- Added an explicit source comment explaining why `_process_group_has_members()` treats PermissionError as non-empty, alongside the already CI-verified POSIX failure injection at source/test SHA `5064dc9623597fcd9ff9d45c3b0f21a032e99a02`.
+- This co-commit changes no runtime logic; it refreshes `PROJECT_HANDOVER.md`, `CURRENT_STATE.md` and this append-only ledger in the same commit as the source comment so the Full workflow's mandatory freshness gate can evaluate a synchronized tree. Exact co-commit SHA will be recorded in the follow-up docs pin.
+- Previous exact Poll evidence: push #46327624254 and PR #46327629637, all three jobs PASS on source/test SHA 5064dc9.
+- Full #46327624266 / #46327629642 at 5064dc9 failed mandatory handover freshness because the previous Project_Handover commit was older; downstream validation skipped. This co-commit is intended to remove that stale-handover condition; no Full result is claimed until Actions completes.
+- No production sketch, controller contract, coin/relay actuation, finance, signer, witness, migration or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+## 2026-11-30 — PHX-HARDWARE process-group PermissionError regression terminal evidence
+
+- Source/test SHA: `01e89e332cb32775a23829c77f4f7abe7d0fad95`; PR #384 remains OPEN/DRAFT/UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`, child of #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+- Push Poll #46328173706: exact-source `141551662315`, Mbed TLS 3.3.13 `141551662543`, and 4.0.0 `141551662597` all PASS.
+- Full #46328173715: CI-0701 `141551662537` PASS; mandatory handover freshness/HND-0700 pass; validate `141551720681` fails at Controller protocol parity step 14; all 14/14 target/platform jobs PASS (including Android job `141551720637`). Update/simulation/signing/release jobs SKIPPED.
+- QA-owned `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `a5751ab8c870027101af2626bfce539f5c5d99b2` / `97bc0678e0a67dc00ecc53589cef4c42eeec7f6a` have 0 occurrences; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` have 1 each. No decoy field or weakened assertion added.
+- The POSIX PermissionError failure injection logs `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`; no production firmware or runtime behavior changed.
+- Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED. HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE POSIX process-tree containment boundary
+
+- Source/test SHA: `ff4ed20b3267cc8a8f048741a82c30c25336bd70`; PR #384 remains OPEN/DRAFT/UNMERGED on `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`, child of #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd.
+- Test-first RED commit c10e996; exact-source Poll #46333436680 / job 141568255831 failed because the non-POSIX simulated host reached the process factory without a containment guarantee.
+- Fix commit ff4ed20 rejects non-POSIX hosts and missing POSIX process-group capabilities before Popen; local README documents the POSIX-only boundary.
+- Push Poll #46333521540: exact-source 141568522151, PSA 3.3.13 141568522221, PSA 4.0.0 141568521989 — all PASS.
+- PR Poll #46333528544: exact-source 141568546086, PSA 3.3.13 141568546006, PSA 4.0.0 141568545619 — all PASS.
+- Full at ff4ed20 (#46333430851) failed mandatory handover freshness because source preceded this documentation update; final docs-head Full remains required.
+- No production sketch, controller API, coin/relay admission, finance, signer, witness, migration or COE destination changed. Physical acceptance remains NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+## 2026-11-30 UTC03 — PHX-HARDWARE process-runner regression module separation
+
+- Source/test HEAD: `db5038ba4b752b2e29103c5f7be67b55952eedfd`; parent #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`; PR #384 remains OPEN / DRAFT / UNMERGED.
+- Moved `verify_subprocess_timeout_regressions()` and test-only imports from `firmware_lab_process.py` into adjacent `firmware_lab_process_regressions.py`; updated Poll import, workflow path filter and structural module contract.
+- Initial split commit `23c93530e5b2f20969f2f67e9303e3a8518a1ca1` exposed a stale structural assertion (Poll #46349968961 / exact-source job 141620998231 FAIL); corrected in `db5038ba4b752b2e29103c5f7be67b55952eedfd`.
+- Exact push Poll #46350135397: jobs 141621516915, 141621517146, 141621517149 — 3/3 PASS. Exact PR Poll #46350142253: jobs 141621538896, 141621539152, 141621539183 — 3/3 PASS.
+- New-head Full #46350142263 was PENDING at this record. Prior Full #46333993882 fails QA-owned `tests/controllers.sh:21` controller parity; no firmware sketch/API change in this task.
+- Scope is host-lab structure only. No production sketch, coin/relay admission, finance, signer, witness, migration, physical hardware, or COE destination changed. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+
+## 2026-11-30 UTC03 follow-up — docs-head Full integration result
+
+- Docs HEAD before this append: `22c174ba909aba3e2acb4bd21f2131daf78837f8`; source/test HEAD: `db5038ba4b752b2e29103c5f7be67b55952eedfd`.
+- Docs-head Full [#46350646983](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46350646983) completed FAILURE. CI-0701 job 141623144440 PASS; validate job 141623226177 FAIL at QA-owned `tests/controllers.sh:21` (`config_revision`).
+- Target/platform jobs: 14/14 PASS — ESP8266 141623226244; Android 141623226245; Orange Pi PC 141623226317; optional PC Plus 141623226356; Orange Pi Zero 3 141623226359; ESP32 141623226364; Orange Pi One 141623226365; x86_64 141623226366; optional PC2 141623226370; Ruijie 141623226404; optional Zero2 141623226458; optional Zero 141623226476; optional Zero2W 141623226484; optional One Plus 141623226492.
+- Update bundle, all V04 simulations, candidate gate, signing handoff and release/publication stages SKIPPED. No release or deployment.
+- Exact docs-head Poll #46350641472 and PR Poll #46350647168 both PASS 3/3. Host-lab module separation remains CI VERIFIED; controller contract and physical hardware acceptance remain blocked / NOT TESTED.
+
+## 2026-11-30 UTC04 — Hardware commented-function source-offset regression
+
+- PR #384 remains OPEN / DRAFT / UNMERGED; source/test SHA `464eefec0a24b975c6a79c1bffa69fd6749d5647`, child of #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+- Test-first RED `139ecf86`: Poll #46352188798 exact-source job 141628011779 failed as expected when a commented duplicate function shadowed the actual function offset and hid a `#if 0` deny-call mutation.
+- Fix `464eefec`: resolve the extracted function offset in masked source, not raw source; new regression proves the comment decoy is rejected for both ESP8266 and ESP32.
+- Exact push Poll #46352253048: jobs 141628219658, 141628219912, 141628219949 — 3/3 PASS. Exact PR Poll #46352264097: exact-source 141628252258 PASS, Mbed 3.3.13 141628252373 PASS, Mbed 4.0.0 141628251901 pending at ledger preparation.
+- Source-only Full #46352264034 failed the expected HND freshness check because docs had not yet been synchronized. Docs-head Full is triggered by this record; no result is claimed until read back.
+- Host-lab test tooling only. No production sketch, controller protocol, coin/relay admission, journal, finance, signer, witness, migration or COE destination changed. P0 #177, physical coin/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak and release gates remain open / NOT TESTED / NOT ACCEPTED.
+
+## 2026-11-30 — PHX-HARDWARE UTC04 process regression scenario separation
+
+- Role: PHX-HARDWARE; PR #384 OPEN/DRAFT/UNMERGED; branch `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`; source/test SHA `f543b3c980b3852d09a3cf0ad3d80258dd874860`; parent #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`; Master task ID null.
+- Cleanup: split the 301-line process regression module's monolithic scenario into eight named failure-injection helpers and a stable orchestrator; moved timeout fakes to module scope; introduced `PROCESS_FIXTURE_PAYLOAD_SIZE`; extended the structural contract to require all helpers and exactly-once calls.
+- RED contract commit `abd4f07d5095bfa3e654c864c49715b4ad349085`: push Poll #46355445885 exact-source job `141638341392` and PR Poll #46355450294 job `141638355375` failed as expected because the eight named scenarios were absent.
+- First refactor commit `2b775d6b5a803eabe5ebeb7dc7fbf905e66845f5` exposed a split-scope `payload_size` NameError in exact-source job `141638838888`; corrected by source/test commit `f543b3c980b3852d09a3cf0ad3d80258dd874860` using the module-level fixture-size constant.
+- Exact-head push Poll #46355716499: exact-source `141639216845`, PSA 3.3.13 `141639217213`, PSA 4.0.0 `141639217082` — all PASS. Exact-head PR Poll #46355721541: exact-source `141639233879`, PSA 3.3.13 `141639233893`, PSA 4.0.0 `141639233619` — all PASS.
+- Source-head Full #46355716627 failed the mandatory handover-freshness gate because documentation had not yet been synchronized; docs-head Full is triggered by this append/update. No Full integration result is inferred from the focused Poll.
+- Earlier UTC04 comment-decoy source-offset correction remains at `464eefec0a24b975c6a79c1bffa69fd6749d5647`; RED #46352188798 exact-source `141628011779`; docs-head Polls #46352525259 and #46352531564 both PASS 3/3.
+- Scope is host-lab tests/structural contract only. No production sketch, controller API, coin/relay admission, journal, finance, signer, witness, migration, QA source or COE destination changed. Physical acceptance, power cuts, soak and release gates remain NOT TESTED / NOT ACCEPTED. Keep admission DENIED.
+- Master role pin remains stale; #385 is unregistered and based on stale #384, while #299 is a duplicate timing stack. MASTER must choose canonical lineage. CORE/QA controller `config_revision` parity remains blocked. Private registry v11 is not exposed by the connected tool surface; older snapshots were not substituted.

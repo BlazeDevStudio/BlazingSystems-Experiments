@@ -1,3 +1,182 @@
+<!-- PHX-HARDWARE UTC04 PROCESS-REGRESSION SCENARIO SEPARATION:START -->
+> **PHX-HARDWARE UTC04 — process-runner failure injections are now split into eight named scenarios; the prior comment-decoy source-offset correction remains verified.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `f543b3c980b3852d09a3cf0ad3d80258dd874860` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd` · **Master task ID:** null (not assigned).
+>
+> **Cleanup:** the 301-line `firmware_lab_process_regressions.py` had one monolithic scenario function. It now has eight focused helpers for injected phase timeouts, bounded output, real timeout tails, inherited-pipe descendants, closed-pipe descendants, process-group permission denial, non-POSIX rejection and nonpositive timeouts. The public orchestrator calls each exactly once. The structural contract enforces this split.
+>
+> **Test-first RED:** [`abd4f07d`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/abd4f07d5095bfa3e654c864c49715b4ad349085). Push Poll [#46355445885](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46355445885), exact-source job `141638341392`, failed as expected because all eight named scenarios were absent. PR Poll [#46355450294](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46355450294), job `141638355375`, observed the same expected failure.
+>
+> **Refactor correction:** [`2b775d6b`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/2b775d6b5a803eabe5ebeb7dc7fbf905e66845f5) exposed a split-scope `payload_size` NameError in exact-source job `141638838888`; [`f543b3c9`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/f543b3c980b3852d09a3cf0ad3d80258dd874860) moved the shared 256-KiB fixture size to `PROCESS_FIXTURE_PAYLOAD_SIZE`.
+>
+> **Exact-head GREEN:** push Poll [#46355716499](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46355716499) — exact-source `141639216845`, ESP32 PSA 3.3.13 `141639217213`, PSA 4.0.0 `141639217082`: **3/3 PASS**. PR Poll [#46355721541](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46355721541) — exact-source `141639233879`, PSA 3.3.13 `141639233893`, PSA 4.0.0 `141639233619`: **3/3 PASS**.
+>
+> The exact-source log retains all eight failure markers plus both-board deny/preprocessor/GPIO/pending-send checks and `OUTPUT_PROCESS_BOUNDARY_PASS`. Source-head Full [#46355716627](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46355716627) failed only the mandatory handover-freshness gate because documentation had not yet been synchronized; this update triggers a docs-head Full.
+>
+> **Earlier UTC04 source-offset fix:** RED [#46352188798](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352188798) job `141628011779` reproduced the comment-decoy false negative; fix [`464eefec`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/464eefec0a24b975c6a79c1bffa69fd6749d5647) locates the extracted function in masked source. Docs-head Polls [#46352525259](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352525259) and [#46352531564](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46352531564) passed 3/3.
+>
+> **Scope:** host-lab test organization and structural contract only. No production `.ino`, controller/API, coin/relay admission, journal, finance, signer, witness, migration, QA-owned source or COE destination changed. Admission remains DENIED. Physical acceptance remains NOT TESTED. See [UTC04 report](docs/handover/2026-11-30-hw-process-regression-scenario-separation-utc04.md).
+<!-- PHX-HARDWARE UTC04 PROCESS-REGRESSION SCENARIO SEPARATION:END -->
+
+<!-- PHX-HARDWARE UTC03 PROCESS-RUNNER REGRESSION MODULE SEPARATION:START -->
+> **PHX-HARDWARE UTC03 — shared process runner and its failure-injection suite are now separate modules.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> **Source/test HEAD:** `db5038ba4b752b2e29103c5f7be67b55952eedfd` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd` · **Task ID:** null (not assigned by Master).
+>
+> The regression suite moved to `firmware_lab_process_regressions.py`; the shared runner no longer contains test-only imports or the failure-injection function. Poll lab imports both modules explicitly, workflow path filters include the new module, and the structural contract enforces the boundary.
+>
+> **Exact push Poll** [#46350135397](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46350135397): exact-source `141621516915`, PSA 3.3.13 `141621517146`, PSA 4.0.0 `141621517149` — all PASS. **Exact PR Poll** [#46350142253](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46350142253): exact-source `141621538896`, PSA 3.3.13 `141621539152`, PSA 4.0.0 `141621539183` — all PASS.
+>
+> The first refactor commit exposed a stale structural assertion at [#46349968961](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46349968961); the contract was corrected in [`db5038b`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/db5038ba4b752b2e29103c5f7be67b55952eedfd). Docs-head Full [#46350646983](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46350646983) completed FAILURE: HND-0700/CI-0701 PASS; validate job `141623226177` fails QA-owned `tests/controllers.sh:21` (`config_revision`); 14/14 target/platform jobs PASS; update bundle, simulations, candidate gate, signing and release stages SKIPPED. This host-lab refactor does not change that contract.
+>
+> No production sketch or runtime/API/finance/witness path changed. P0 #177 and physical acceptance remain open; coin/relay admission remains DENIED. See [UTC03 report](docs/handover/2026-11-30-hw-process-runner-regression-module-separation-utc03.md).
+<!-- PHX-HARDWARE UTC03 PROCESS-RUNNER REGRESSION MODULE SEPARATION:END -->
+
+<!-- PHX-HARDWARE UTC01 POSIX PROCESS-TREE PLATFORM GUARD:START -->
+> **PHX-HARDWARE UTC01 — host-lab process-tree execution now fails closed on non-POSIX hosts.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `ff4ed20b3267cc8a8f048741a82c30c25336bd70` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+>
+> **Test-first RED:** commit [c10e996](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/c10e996051f6046c2bec7d7186168feb24dc405f) added a simulated non-POSIX-host regression. Poll #46333436680 exact-source job `141568255831` failed at the injected Popen factory because the prior runner silently proceeded without POSIX process-group containment.
+>
+> **Fix:** [ff4ed20](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/ff4ed20b3267cc8a8f048741a82c30c25336bd70) rejects non-POSIX execution (or missing `os.killpg`/`SIGKILL`) before invoking Popen. The new regression verifies the process factory is never reached; the module and local README now state the POSIX-only host-lab requirement. No Windows Job Object backend is claimed.
+>
+> **Exact-head Poll:** push [#46333521540](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46333521540) PASS 3/3 — exact-source `141568522151`, ESP32 PSA 3.3.13 `141568522221`, PSA 4.0.0 `141568521989`. PR [#46333528544](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46333528544) PASS 3/3 — exact-source `141568546086`, PSA 3.3.13 `141568546006`, PSA 4.0.0 `141568545619`. Exact-source log includes `FIRMWARE_LAB_NON_POSIX_PROCESS_TREE_FAIL_CLOSED` and all prior process timeout, bounded-output, descendant, deny, GPIO-sequence and PSA regressions.
+>
+> **Full at fix SHA:** [#46333430851](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46333430851) failed at the mandatory handover freshness gate because source commit `ff4ed20` preceded this documentation update; validation and downstream stages were cancelled. This docs commit is intended to restore freshness; no final docs-head Full result is claimed here.
+>
+> **Scope:** host-lab process helper and its local maintainer README only. No production ESP sketch, controller API, coin/relay admission, journal, finance, signer, witness, migration, QA-owned source or CoinOperatedEcosystem destination changed. Admission remains DENIED.
+>
+> **Blockers:** P0 #177 poll-before-first-sample and physical pulse capture remain unresolved; CORE/QA controller `config_revision` producer-consumer parity remains blocked. Physical coin/GPIO/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED.
+>
+> **Next:** verify synchronized docs-head Full, then keep Hardware deny-only pending the approved CORE contract and QA review. 
+<!-- PHX-HARDWARE UTC01 POSIX PROCESS-TREE PLATFORM GUARD:END -->
+
+<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:START -->
+> **PHX-HARDWARE UTC00 — process-group permission-denied fail-closed behavior is source-tested and exact-head CI verified.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · **Source/test SHA:** `01e89e332cb32775a23829c77f4f7abe7d0fad95` · **Parent:** #383@`47dd4c91a68a5184b9ba0daccb391a34965cd4dd`.
+>
+> **Poll:** [#46328173706](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46328173706) PASS 3/3 — exact-source `141551662315`, ESP32 PSA 3.3.13 `141551662543`, and 4.0.0 `141551662597`. Exact-source logs include `FIRMWARE_LAB_PROCESS_GROUP_PERMISSION_FAILURE_INJECTION_REJECTED`.
+>
+> **Full:** [#46328173715](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46328173715) terminal FAILURE. Mandatory handover freshness, HND-0700 and CI-0701 pass. QA-owned Controller protocol parity fails in validate job `141551720681` (step 14; `tests/controllers.sh:21` requires `config_revision`). Candidate ESP8266/ESP32 blobs contain 0 occurrences; current main blobs contain 1 each. **14/14 target/platform jobs PASS**; update/simulation/signing/release stages are SKIPPED.
+>
+> The failure-injection addition is host-lab only. No production sketch/runtime, GPIO, coin/relay admission, controller API, pending journal, finance, signer, witness or migration changed. Keep admission DENIED. Physical acceptance NOT TESTED; HARDWARE ACCEPTED=NO; PRODUCTION NO-GO.
+<!-- PHX-HARDWARE UTC00 PROCESS-GROUP PERMISSION FAIL-CLOSED:END -->
+
+<!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->
+## PHX-HARDWARE UTC23 — residual process-group descendants after pipe closure
+
+**PR:** [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-active-v06-output-guard-offsets-20261129-utc21  
+**Source/test SHA:** 5a469e50121ef820eee0fbafced60109a9195468  
+**Docs-head Full tested:** f159b3fc7fbe766472bf5353a217996b713bf862  
+**Task ID:** null — MASTER has not assigned one.
+
+### Test-first defect and correction
+
+A descendant could redirect stdout/stderr to /dev/null, close inherited pipes, and continue running after its parent exited. RED test-only commit [3c0fe9a](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3c0fe9a06ed8380deab6e4bda8011b0645a6918c); Poll [#46325476044](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46325476044), exact-source job 141543133240: expected false-success assertion reproduced.
+
+Fix [5a469e5](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/5a469e50121ef820eee0fbafced60109a9195468) probes the isolated POSIX process group after parent exit and pipe drain, kills residual members, and rejects false success. The AST guard requires the probe and its use by run_with_timeout().
+
+### Exact-head focused CI
+
+Docs-head Poll [#46326003467](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46326003467) at docs HEAD f159b3fc7fbe766472bf5353a217996b713bf862:
+
+| Job | Exact job ID | Result |
+|---|---:|---|
+| Exact source / host labs | 141544822471 | PASS |
+| ESP32 Mbed TLS 3.3.13 | 141544822743 | PASS |
+| ESP32 Mbed TLS 4.0.0 | 141544822710 | PASS |
+
+Logs confirm append-only ledger prefix PASS, handover sync PASS, inherited-pipe and closed-pipe descendant failure injections, compile/harness timeout guards, output-tail bound, both-board poll/deny checks, output sequence 4/4 and PSA failure injections.
+
+### Docs-head Full result
+
+Full [#46326003510](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46326003510) at docs HEAD f159b3fc7fbe766472bf5353a217996b713bf862 is terminal FAILURE:
+
+- CI-0701 docs-only sync job 141544823114: PASS.
+- HND-0700: PASS.
+- QA-owned validate job 141544864090: FAIL at tests/controllers.sh:21, requiring config_revision.
+- All 14/14 target/platform jobs completed PASS, including ESP8266, ESP32, Android and 11 firmware targets.
+- Update bundle, browser/Orange Pi/Ruijie/x86/ESP/Android simulations, candidate gate, signer handoff and publication stages were SKIPPED.
+
+Current candidate ESP8266/ESP32 sketch blobs contain zero config_revision occurrences; current main blobs contain one each. This is a CORE producer / QA assertion mismatch. No dummy field or weakened assertion was added.
+
+### Coordination and scope
+
+MASTER PR #288 remains OPEN / DRAFT at 62458e068a5c5a2188ceb23d213d3a3374fdc595. ROLE_ASSIGNMENTS registers #384 at prior docs/source pins 65cbed2d / 6d83c7a; INTEGRATION_MATRIX remains older at 45a06670 / cf24f405. MASTER owns the matrix refresh.
+
+Protected drafts remain unchanged: #239@d83b715b116185107737fef721c2eece8feebf39d, #254@84c442a46ee2ee48dcbe68b71ff0f54edbc09ba9, #283@4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30. #382 remains deny-only and #383 remains the parent.
+
+This is POSIX host-lab containment only. No production sketch, GPIO runtime, coin/relay admission, controller API, pending journal, financial state, signer, witness, migration, QA-owned source, or CoinOperatedEcosystem destination changed. P0 #177 poll-before-first-sample remains unresolved; coin and relay admission remain denied.
+
+The old owner path resolves to BlazeDevStudio. Root README legacy links remain Repo-Admin-owned. Private Google Drive registry v11 remains unavailable through the current connector surface; no older snapshot was substituted. COE #26 remains frozen, with no destination write.
+
+**Status:** host-lab process-group correction CI VERIFIED; output-enable sequence SIMULATED; physical GPIO/coin/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.**
+
+**Next exact action:** MASTER refreshes #384 pins in INTEGRATION_MATRIX; CORE publishes the authenticated controller/event/receipt/disposition contract; QA reconciles config_revision parity; Hardware keeps admission denied until the approved contract is available.
+
+<!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:END -->
+
+<!-- PHX-HARDWARE UTC22 BOUNDED PROCESS OUTPUT TAIL:START -->
+> **PHX-HARDWARE UTC22 — bounded-memory process output capture implemented; runtime failure-injection suite passes; structural-contract corrections are being revalidated.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> Task ID: **null (MASTER has not assigned a task ID)** · branch phoenix/hw-active-v06-output-guard-offsets-20261129-utc21 · parent #383@47dd4c91a68a5184b9ba0daccb391a34965cd4dd · source/test HEAD 43a8b562a9a6f98c456e71afeaef6091f987dc4c.
+>
+> Defect: the previous shared helper used subprocess.run(capture_output=True) and truncated diagnostics only after the process completed or timed out. The displayed tail was bounded, but the captured stdout/stderr memory was not.
+>
+> Fix: helper commit [c8da420](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/c8da42039ed53c1042ff9a17f6e70c0ddbc6282c) replaces that path with subprocess.Popen, concurrent stdout/stderr drain threads, incremental UTF-8 decoding and a 4,000-character tail per stream. The 30-second compile and 5-second harness bounds remain. Structural contract corrections are at [d270b82](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/d270b820e49f5e2792dbc01a2b3862078e937974), [7c11d9](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/7c11d9b878792158e07210e9d1d098116d1335f3) and [43a8b56](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/43a8b562a9a6f98c456e71afeaef6091f987dc4c).
+>
+> Exact-head Poll runtime tests passed in runs [#46320017023](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46320017023) and [#46320468847](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46320468847): compile/harness timeout injection, 256 KiB stdout/stderr bounded-tail regression, real timeout partial-tail regression, nonpositive timeout rejection, and both-board poll/deny source regressions. Both runs then failed at the structural contract: first it incorrectly required a direct subprocess.Popen call instead of the injectable popen_factory default; second its AST default-argument alignment was incorrect. These are test-contract failures, not runtime-helper failures. The AST alignment is corrected at 43a8b56; final exact-head Poll result is pending.
+>
+> The first test-first Full run [#46319516713](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46319516713) stopped at HND-0700 before source tests; no CI RED is claimed. Local behavioral reproduction using the implementation from c8da420 passed the same timeout/output tests plus a C++ compile/run smoke test.
+>
+> Scope is host-lab tooling only. No production sketch, GPIO runtime, coin/relay admission, controller API, journal, finance, signer, witness, migration, QA-owned source or COE destination changed. Physical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.
+>
+> Next exact action: verify the corrected structural contract on exact-head Poll/Mbed, then inspect synchronized Full; keep coin and relay admission denied.
+<!-- PHX-HARDWARE UTC22 BOUNDED PROCESS OUTPUT TAIL:END -->
+
+<!-- PHX-HARDWARE UTC22 GPIO GUARD LINE-ENDING REGRESSIONS:START -->
+> **PHX-HARDWARE UTC22 — continued-include guard regression expanded and exact-head CI VERIFIED.** PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) remains OPEN / DRAFT / UNMERGED.
+>
+> Task ID: **unassigned by MASTER** (the current Master assignment index has not registered #384). Branch: `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21`. Source/test SHA: `cf24f4052c1a7a743033eb58b399b0f5992d23c8`. Docs head at terminal read: `3aa6cf4dbd87b80b4deb1bed6d90f2c21623c500`.
+>
+> The GPIO guard regression exercises LF, CRLF, and mixed multiple continued `#include` directives on both ESP8266 and ESP32. Each case verifies exact original guard bytes and diagnostic preservation, confirms normalized offsets differ from original offsets, and injects removal of each writer guard.
+>
+> Exact-head Poll [#46317026722](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46317026722): exact-source job `141516148293` PASS; ESP32 Mbed TLS 3.3.13 job `141516148545` PASS; core 4.0.0 job `141516148581` PASS. The exact-source log confirms all six board/fixture combinations, 18 missing-guard failure injections, 4/4 output-enable sequence checks, timeout injections, and append-only ledger prefix verification.
+>
+> Full [#46317026769](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46317026769): CI-0701 job `141516226711` PASS; HND-0700 and CI-0701 PASS in validate job `141516299936`; the same validation job FAILS at QA-owned `tests/controllers.sh` / controller protocol parity. All 14/14 target/platform jobs PASS. Update bundle, simulations, signing handoff and publication remain SKIPPED. Candidate ESP8266/ESP32 sketches still lack `config_revision` while current main has one in each; no decoy field or weakened QA assertion was added.
+>
+> **Ledger recovery note:** documentation commit `fba8567f6766ebb996be24ca85b246d17730e170` received an empty oversized-file response for `CHANGE_LEDGER.md`. Corrective commit `3aa6cf4dbd87b80b4deb1bed6d90f2c21623c500` restored the exact prior ledger blob `7aae93274d50eb2d3e0db342d7d14c48fcde17ce` and appended the UTC22 record. Exact-prefix recovery was verified from the blob; Poll append-only verification passed. The intermediate commit remains unmerged.
+>
+> Host-lab only: no production sketch, GPIO runtime, controller contract, coin/relay admission, pending journal, finance, signer, witness, migration, QA assertion or CoinOperatedEcosystem destination changed. Physical GPIO/relay/electrical acceptance remains NOT TESTED; production remains NO-GO.
+>
+> Detailed report: [UTC22 handover](docs/handover/2026-11-29-hw-guard-offset-line-ending-regressions-utc22.md).
+<!-- PHX-HARDWARE UTC22 GPIO GUARD LINE-ENDING REGRESSIONS:END -->
+
+
+<!-- PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS:START -->
+> **PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS — test-first defect fixed; exact-source Poll and both ESP32 core builds CI VERIFIED. Full integration needs a post-handover rerun.**
+>
+> Task: `PHX-HW-383-CPP-GUARD-OFFSET-20261129T21Z` · PR [#384](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/384) OPEN / DRAFT / UNMERGED · branch `phoenix/hw-active-v06-output-guard-offsets-20261129-utc21` · source/test SHA: `3ab47c2acf6649745ce71c739cdabe0a70686a93`.
+> Parent: PR [#383](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/383) at `47dd4c91a68a5184b9ba0daccb391a34965cd4dd`; upstream [#382](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/382) remains deny-only.
+>
+> Defect: the GPIO compile-guard validator removes preprocessor backslash-newline continuations to build a logical source view, then used those shortened offsets to slice the original source. A continued include before the guard block returned a truncated guard and broke the missing-guard mutation. A first attempted fix using the normalized match alone also lost the diagnostic because `mask_non_code()` blanks literals. Final fix keeps an explicit normalized-to-original offset map and slices the original source through that map.
+>
+> RED: Poll [#46313818338](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46313818338), exact-source job `141506005050`, failed at the new continued-include offset assertion as expected.
+> Intermediate correction `01a237e0a6f111e955440540864049018e962bca` was correctly rejected by exact-source job `141506353209` because the normalized match omitted the masked diagnostic literal; this was not treated as green.
+> GREEN: Poll [#46314107587](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46314107587): exact-source `141506913191` PASS; ESP32 core 3.3.13 `141506912971` PASS; ESP32 core 4.0.0 `141506913187` PASS. Logs include continued-include mutation rejection for both ESP8266 and ESP32, output-sequence 4/4, process timeout injections, deny checks, PSA failure injection, and append-only ledger prefix verification.
+>
+> Pre-sync Full [#46314107585](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46314107585), validate job `141507053639`, stopped at handover freshness before the docs sync; it is superseded.
+>
+> Final synchronized docs-head Full [#46314600730](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46314600730) at docs head `a92678cb8c17864fffd0ee4432a89fe64dab808f`: CI-0701 job `141508504304` PASS; HND-0700 and CI-0701 PASS in validate job `141508567696`; the same validate job FAILS at `tests/controllers.sh:21` / Controller protocol parity. Direct source comparison confirms both candidate sketches contain zero `config_revision` occurrences while current main has one in each. All 14/14 target/platform jobs PASS, including Android job `141508567723`; downstream update/simulation/signing/publication stages are skipped. This is a CORE/QA producer-consumer contract blocker, not a failure of this host-lab correction.
+>
+> Scope: Hardware-owned host-lab validator, regression fixture, workflow path filter and handovers only. No production sketch/runtime change in this child; no controller/API, coin/relay admission, pending journal, finance, signer, witness, migration, QA-owned source or COE destination change. Physical GPIO/relay/coin behavior and power-cut acceptance remain NOT TESTED.
+>
+> Detailed record: [UTC21 handover](docs/handover/2026-11-29-hw-output-guard-offset-regression-utc21.md).
+<!-- PHX-HARDWARE UTC21 GPIO GUARD CONTINUATION OFFSETS:END -->
+
 <!-- PHX-HARDWARE UTC21 SHARED PROCESS HELPER:START -->
 > **PHX-HARDWARE UTC21 — bounded shared process runner complete; focused Poll/Mbed/Native CI VERIFIED; Full controller parity BLOCKED.**
 >
