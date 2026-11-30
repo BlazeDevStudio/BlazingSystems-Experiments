@@ -1,3 +1,23 @@
+## 7.43 #389 controller-parity failure, trust boundary and stack-selection gate (2026-11-30T23:01:41Z)
+
+### Exact failing contract
+
+HARDWARE #389 current docs head is `79bca6b05e479a13aa8a24262b20fea8bcec3bae`; source/test is `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard is `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 is `490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Poll [#46530693076](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693076) PASS; Native [#46530693183](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693183) PASS.
+- Full [#46530693113](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693113) is terminal FAILURE. Validation job `142243606435` fails at step 14, Controller protocol parity. All 14/14 firmware/platform targets and Android PASS; update bundle, simulations, signing, release and publication are SKIPPED.
+- Exact source readback: candidate ESP32 blob `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` and ESP8266 blob `b21e903e701f31f73b65caa132117273694cd992` each contain zero `config_revision` and zero `response_sig` occurrences. QA `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision` at line 21; the script exits 1 in the exact Full run. This is source-contract parity evidence, not proof of an authenticated producer or runtime payment vulnerability.
+
+### Ownership and candidate separation
+
+CORE owns authenticated/versioned `config_revision` producer semantics and golden vectors; HARDWARE owns firmware consumers and poll scheduling; QA owns independent semantic assertions; MASTER coordinates only. Do not add a dummy field, lexical decoy or weaken QA. #254 Full #46527107807 PASS is still lab-only and has no PR review; #283 Full #45057637196 fails ESP32 compile on missing `mbedtls/sha256.h` and modifies a QA-owned test invocation without QA review. #254/#283/#389 are pairwise divergent; no canonical stack is selected.
+
+### Physical and durable-state gates
+
+The active-window poll deferral does not prove the idle first-pulse path. Host schedule model remains SIMULATED only; GPIO/electrical/paid-credit acceptance is NOT TESTED. Parent #388's 13 sequential Preferences writes and host model's 12 mixed old/new reboot states are not ESP-IDF NVS emulation or crash-atomic proof. Coin and relay admission remain DENIED. P0 #177 remains OPEN. Protected signer/anti-rollback witness, reversible financial migration, crash-atomic durable state, independent QA, native acceptance, 150 real power cuts and 30-device/24-hour soak remain unproven.
+
+---
+
 ## 7.42 HARDWARE crypto-provider boundary, controller authentication and stack isolation (2026-11-30T22:54:38Z)
 
 ### #254 SHA-256 provider adapter is not controller-response authentication

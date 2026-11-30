@@ -1,3 +1,42 @@
+## PHX-MASTER UTC23 — exact-head role/CI and controller-parity handoff (2026-11-30T23:01:41Z)
+
+**Starting Master HEAD:** `a0b7862def331869529809a0065dbf85dc1d59fa`. PR #288 is OPEN / DRAFT / UNMERGED on `phoenix/master-coordination`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Subsystem PRs and branches remain owner-controlled.
+
+| Role | PR / exact head | Exact-head CI | Current disposition |
+|---|---|---|---|
+| CORE | #252 / `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS | CORE producer semantics/golden vectors remain owner work; no CORE source touched. |
+| HARDWARE | #254 / `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | ControllerAuth #46527107698 PASS; SHA256 #46527107779 PASS; Native #46527107695 PASS; Full [#46527107807](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107807) PASS | Lab-only; no PR reviews; SHA-256 adapter is not response authentication or coin/relay authority. |
+| HARDWARE | #283 / `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Quarantine #45057637178 PASS; Full #45057637196 FAIL at ESP32 compile (missing `mbedtls/sha256.h`) | Separate deny-only candidate; changes QA-owned `tests/controllers.sh` invocation; no QA review. |
+| HARDWARE | #386 / `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll #46402104131 PASS; Native #46402104117 PASS; Full #46402103951 FAIL | Earlier v0.6 ancestor. |
+| HARDWARE | #388 / `490c71e67c75a9c33b430759459d87689c7c244e` | Poll #46454260498 PASS; Full #46454260483 FAIL | Parent of #389. |
+| HARDWARE | #389 / `79bca6b05e479a13aa8a24262b20fea8bcec3bae` | Poll [#46530693076](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693076) PASS; Native [#46530693183](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693183) PASS; Full [#46530693113](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693113) terminal FAIL at validation job 142243606435, step 14 | All 14/14 target/platform jobs and Android PASS; update bundle, simulations, signing, release and publication SKIPPED. PR #389, P0 #177 and the #172 Hardware pointer still say IN PROGRESS; HARDWARE owns their correction. |
+| RENTAL | #289 / `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build and native-auth PASS | Owner-controlled. |
+| RENTAL | #328 / `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full build #45622918468 FAIL; API21 #45622918364, native-auth/recovery #45622918551 and APK identity #45622918340 PASS | Focused passes do not replace Full Build failure. |
+| PISONET | #255 / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS | Owner-controlled. |
+| QA | #290 / `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS | QA-owned. |
+| QA | #292 / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow returned | No pass claimed. |
+| RELEASE | #291 / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow returned | No pass claimed. |
+| MASTER | #288 / current branch head `a0b7862def331869529809a0065dbf85dc1d59fa` before this update | No exact-head Master workflow returned | Existing draft reused; coordination-only. |
+| MASTER candidate | #387 / `e4bee033e4018392f16547a0d0cdc70b027030be` | No exact-head CI returned | Unaccepted parallel candidate; no implementation adopted. |
+| COE integration | #26 / `b382d233ff06c8791b1028bed3c617cc7b670d12` | Five workflows CANCELLED | FROZEN / NO STAGING. |
+
+### Exact #389 controller-parity evidence
+
+The terminal Full run [#46530693113](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46530693113) completed FAILURE at validation job `142243606435`; `tests/controllers.sh` exits 1. Source/test SHA is `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard SHA is `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`.
+
+Exact source blobs at that SHA:
+- ESP32 sketch `4b80f2b9695f7170d3eebb8707fa2109f30d2f31`: zero `config_revision`, zero `response_sig`.
+- ESP8266 sketch `b21e903e701f31f73b65caa132117273694cd992`: zero `config_revision`, zero `response_sig`.
+- QA `tests/controllers.sh` `53a7af25fdee9a650e10e870c4204e0fb43239c6`: line 21 requires `config_revision`; line 12 also requires the poll marker.
+
+CORE owns authenticated producer semantics/golden vectors; HARDWARE owns firmware consumers and poll scheduling; QA owns independent assertions and tests. Do not add a dummy field, lexical decoy or weakened assertion. No canonical HARDWARE stack is selected across #254/#283/#389.
+
+### Master disposition
+
+The ownership manifest remains 11 routes / `DRAFT_REVIEW_ONLY` / PHX-MASTER target `null`. MASTER coordinates only; no source changes, rebase, cherry-pick, retarget, merge or ownership transfer. HARDWARE must refresh PR #389, issue #177 and its #172 pointer to terminal Full #46530693113.
+
+---
+
 ## PHX-MASTER UTC22 — live role/CI refresh and three-way HARDWARE stack decision (2026-11-30T22:54:38Z)
 
 **Starting Master HEAD:** 41a511e80f7e271f44e54e581d9bb63aad89c81d. Subsystem PRs and branches remain owner-controlled.

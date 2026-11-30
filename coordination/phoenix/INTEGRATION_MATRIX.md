@@ -1,3 +1,30 @@
+## PHX-MASTER UTC23 — COE #26 exact intake/map re-read and staging hold (2026-11-30T23:01:41Z)
+
+### Exact refs and candidate state
+
+- COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`.
+- Integration PR #26: `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN / DRAFT / FROZEN, base main@a6513ab4, 205 changed files.
+- Exact intake blob: `Pisowifi/SOURCE_INTAKE.json@1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`.
+- Exact map blob: `Pisowifi/MIGRATION_MAP.md@b54fc15d83bc2269de03db8aadd0e76259fd13d9`.
+- Source pin in intake: `6d4c9b487af4d768c4d7627654d119417fcc6e00`; ownership manifest source_ref: `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. They remain DIVERGED (intake pin 1,854 ahead / 22 behind; merge base `8af769249d894851f21efc9fae5eb48e75e9fe5e`). Neither may be silently substituted.
+
+### Runtime, tests, legal and firmware
+
+- The intake has 61 runtime rows; exact source/destination blobs and Git modes match all 61. Detailed row statuses are 46 `byte_identical` / 15 derived, while the aggregate summary still claims 47 / 14.
+- Source tests tree: 149 files; destination tests tree: 19. Intake declares 4 original and 15 derived test records; `MIGRATION_MAP.md` has 4 original + 14 derived rows. `tests/voucher_txn_journal.sh` is missing from the map; `run_focus.sh` and `member_txn_journal.sh` hashes are stale. The exclusion list is empty although 145 source tests are not represented by the 4 + 15 destination records. Complete test-tree import is NOT established.
+- Exact source legal inventory: 9 LICENSE/NOTICE/license.html paths; destination: 4. Five mapped source legal paths are absent: `android/BlazeRentalLauncher/LICENSE`, `android/BlazeRentalLauncher/assets/license.html`, `tests/vendor/jsqr-1.4.0/LICENSE`, `ui/vendor/qrcode/LICENSE`, `ui/vendor/tabler/LICENSE`. Root NOTICE.md is not present in this pinned source tree and is not counted as missing. This is inventory evidence, not legal clearance.
+- Hardware source has 3 files per board (ESP32 and ESP8266); destination has one sketch per board. The pinned source project tree includes four ESP sketches, while the destination Pisowifi tree has no corresponding firmware tree. Intake scope is rootfs-only; explicit firmware exclusion and separate Hardware provenance remain unresolved.
+
+### Intake admission flags and CI
+
+The current intake still sets `source_admission_complete=false`, `release_authorized=false`, `hardware_tested=false`, and `full_ci_tested=false`. Its summary claims 47 identical / 14 derived although the 61 detailed rows show 46 / 15. All five #26 workflows are CANCELLED: Rental #43096752563; Hardware/Shared #43096752800; Overlay/Shell #43096752557; Case #43096752609; Pisonet #43096752632.
+
+Candidate metadata re-read: #27 `009f70cc2c2775039a5fb072c9d4fdedee76cfc7`; #35 `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3`; #45 `9d76a134c1f6512aa40c20ec4d247306a71a8cce`; #49 `aeb8ff11b2f5db9a5f86280ab62ab988245f3919`; #50 `9e5bc61f531146470ba6cb1185b65ae2ac861878`; #51 `9ccf84ee0e154288d1c2e43e172185ea39cf8e6c`. All remain OPEN / DRAFT. Their individual CI does not establish combined #26 acceptance.
+
+**Disposition:** #26 remains FROZEN / NO STAGING until the integration owner reconciles source ancestry, runtime summary, test map/hashes/exclusions, legal scope and firmware scope, then reruns required workflows at the exact proposed destination SHA. No copy, move, cherry-pick, overwrite or destination write occurred.
+
+---
+
 ## PHX-MASTER UTC22 — exact COE #26 import/provenance revalidation and HARDWARE stack matrix (2026-11-30T22:54:38Z)
 
 ### COE #26 exact refs

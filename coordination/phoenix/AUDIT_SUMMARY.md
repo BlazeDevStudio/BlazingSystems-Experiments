@@ -1,3 +1,32 @@
+## PHX-MASTER UTC23 — live repository refs, exact CI and execution limits (2026-11-30T23:01:41Z)
+
+### Current refs
+
+- Experiments default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`.
+- Active v0.6 branch `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- Legacy development branch `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; literal branch `development` returns 404.
+- COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; integration #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN / DRAFT / FROZEN.
+- Master branch before this UTC23 update: `phoenix/master-coordination@a0b7862def331869529809a0065dbf85dc1d59fa`; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Main is one commit ahead of that base, only root `promp CallerID` (943 lines); no coordination-path overlap or rebase/retarget.
+- PR #288 has 322 changed paths, all under `coordination/phoenix/`; ownership manifest unchanged.
+
+### Current blockers
+
+1. HARDWARE #389 Poll/Native PASS, Full #46530693113 terminal FAIL at controller parity after Android and 14/14 target/platform jobs PASS. PR #389, P0 #177 and #172 Hardware pointer still advertise IN PROGRESS; HARDWARE owns correction.
+2. CORE authenticated `config_revision` producer semantics/golden vectors and QA independent parity assertions remain unresolved. No dummy field or weakened assertion.
+3. COE #26 remains FROZEN: divergent source pins, stale 47/14 aggregate vs 46/15 detail, missing test-map row, two stale hashes, empty exclusion list despite 145 unrepresented source tests, five missing legal paths, and incomplete firmware provenance. All five workflows CANCELLED.
+4. Cleanup #266 remains OPEN / 0-of-7.
+5. Private Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections NOT RECOVERED; no Google Drive connector is exposed. Older v3-v7 snapshots are not substitutes.
+6. Master local tests NOT RUN: ordinary `git ls-remote` fails because this runtime cannot resolve `github.com`. No exact-head Master Actions run returned.
+7. Branch-protection enforcement remains not independently verified: prior metadata/ruleset reads did not establish required-check enforcement.
+
+### Storage policy and test truth
+
+Public `BLAZE_CLOUD_ARTIFACT_POLICY.md` and `BLAZE_CLOUD_STORAGE_HANDOVER.md` were read from `BlazeDevStudio/BlazingSystems` main (blobs `5e503925750c4e511314e4b7624579d82f60aae2` and `a15f14cb3baf46424b820e1a921462794422f06b`). The handover confirms complete Git-history mirror bundles remain BLOCKED when the ordinary runtime cannot resolve GitHub. This does not recover the private registry or authorize Drive writes.
+
+GitHub recursive-tree/blob and CI reads are not local test execution. `verify_coordination.py`, `test_architecture_contracts.py` and the full Master suite remain NOT RUN.
+
+---
+
 ## PHX-MASTER UTC22 — exact evidence, current blockers and execution limits (2026-11-30T22:54:38Z)
 
 ### Current repository state
