@@ -52,10 +52,13 @@ def _preprocessor_conditional_spans(source: str):
 def assert_deny_calls_unconditional(source: str, signature: str):
     """Reject deny callsites hidden inside any preprocessor conditional."""
     function = extract_function(source, signature)
-    function_offset = source.find(function)
-    if function_offset < 0:
-        raise AssertionError(f"cannot locate extracted function: {signature}")
+    # Locate the extracted code in the masked source so an earlier comment/string
+    # containing a byte-for-byte function copy cannot shadow its real offset.
+    masked_source = mask_non_code(source)
     masked_function = mask_non_code(function)
+    function_offset = masked_source.find(masked_function)
+    if function_offset < 0:
+        raise AssertionError(f"cannot locate extracted function in masked source: {signature}")
     calls = list(re.finditer(r"\bdenyRemoteControl\s*\(\s*\)\s*;", masked_function))
     if not calls:
         raise AssertionError(f"{signature} is missing denyRemoteControl call")
