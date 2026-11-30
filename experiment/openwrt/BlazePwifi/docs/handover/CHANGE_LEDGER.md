@@ -4099,3 +4099,13 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - Candidate ESP8266/ESP32 sketches each contain zero config_revision occurrences while current main has one on each. CORE owns authenticated producer semantics; QA owns parity assertions. No dummy field or QA weakening.
 - First-pulse raw-sample gap remains SIMULATED; coin/relay remain DENIED. Physical pulse/GPIO/relay/electrical tests, 150 power cuts, 30-device/24-hour soak, signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.
 - No firmware runtime/source, controller API, financial state, NVS schema, signer, witness, migration, physical device, or COE destination changed in this reconciliation. PRODUCTION NO-GO.
+
+
+## 2026-11-30T18:48:33Z — PHX-HARDWARE UTC18 docs-head Full terminal result
+
+- Tested PR #389 docs HEAD f1d4ed50a47d04bb70f7c1080c8ac5a6c4e787e5; source/test 66c16bc59841c62bc640fcf7ea04fe3714a2629c; runtime guard 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0; parent #388 490c71e67c75a9c33b430759459d87689c7c244e.
+- Push Poll #46487742073 PASS 3/3; PR Poll #46487758921 PASS 3/3; Native #46487758740 job 142091801509 PASS.
+- Full #46487758878 terminal FAILURE: CI-0701 142091804474 and handover freshness/HND-0700 passed; validation job 142091955461 failed Controller protocol parity step 14; 14/14 target/platform builds passed; downstream update/simulation/signing/release/candidate/publication skipped.
+- Candidate ESP8266/ESP32 each contain zero config_revision; current main has one per board. CORE owns authenticated producer semantics; QA owns parity assertions. Hardware did not add a dummy field or weaken QA.
+- First-pulse raw-sample gap remains SIMULATED; coin/relay DENIED. Physical pulse/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- No firmware runtime, controller API, finance, NVS schema, signer, witness, migration, physical device, or COE destination changed. PRODUCTION NO-GO.

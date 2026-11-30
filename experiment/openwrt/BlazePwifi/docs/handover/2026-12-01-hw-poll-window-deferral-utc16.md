@@ -68,3 +68,15 @@ Master task: `PHX-MASTER-20261130T17Z-HW389-POLL-GAP-INDEX-LINK-COE26-001` (Hard
 - No source/runtime, API, finance, NVS schema, signer, witness, migration, physical flash, device reset or COE destination changed in this status reconciliation.
 
 **Next exact action:** CORE publishes authenticated `config_revision` semantics and golden vectors; QA reconciles parity; MASTER confirms the first-pulse architecture; Hardware implements only after that review.
+
+
+## Exact docs-head Full result — UTC18 / 2026-11-30T18:48:33Z
+
+Tested docs HEAD: `f1d4ed50a47d04bb70f7c1080c8ac5a6c4e787e5`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Push Poll [#46487742073](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487742073) PASS 3/3; PR Poll [#46487758921](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758921) PASS 3/3; Native [#46487758740](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758740), job `142091801509`, PASS.
+- Full [#46487758878](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46487758878) terminal FAILURE: CI-0701 `142091804474` and HND freshness/HND-0700 pass; validation `142091955461` fails step 14 Controller protocol parity; all 14/14 target/platform jobs pass; downstream update/simulation/signing/release/candidate/publication skipped.
+- Candidate ESP8266/ESP32 each have zero `config_revision`; current main has one per board. CORE owns producer semantics; QA owns parity. No dummy field or assertion weakening.
+- The first-pulse gap remains SIMULATED; coin/relay DENIED. Physical pulse/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+This is a terminal result for `f1d4ed50a47d04bb70f7c1080c8ac5a6c4e787e5`. The commit containing this report is docs-only and requires independent exact-head CI; parent results are not transferred.
