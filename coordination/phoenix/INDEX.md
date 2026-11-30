@@ -1,3 +1,14 @@
+## PHX-MASTER UTC03 — 2026-11-30 exact-head role-overlap and cleanup-first audit
+
+- [Role PR stack, shared handover collisions, and exact-head CI](./ROLE_ASSIGNMENTS.md#phx-master-utc03--exact-head-role-and-cleanup-first-overlap-audit-2026-11-30t033624z).
+- [COE #26/#27/#35/#45/#49 candidate overlap and migration hold](./INTEGRATION_MATRIX.md#phx-master-utc03--coe-candidate-overlap-and-migration-routing-audit-2026-11-30t033624z).
+- [Current blockers and execution limitations](./AUDIT_SUMMARY.md#phx-master-utc03--current-status-and-blockers-2026-11-30t033624z).
+- Starting Master HEAD \`a404f7c8b5e7f162eb59c42cad9c7d66ee9d4251\`; PR #288 remains OPEN / DRAFT / UNMERGED; all 311 changed paths remain coordination-only.
+- Experiments main/development/v0.6: \`6be5d19b\` / \`aad3aade\` / \`2fbd2475\`; COE main/#26: \`a6513ab4\` / \`b382d233\`.
+- Cleanup #266 remains 0/7; #177 remains OPEN; COE #26 remains FROZEN; private registry v11/newer corrections and effective branch protection remain unavailable/unverified; local Master suite NOT RUN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC02 — 2026-11-30 live exact-head checkpoint
 
 - [UTC02 exact-head role/CI, HARDWARE #384, COE #26 tree/test/license and governance report](./PHX_MASTER_UTC02_20261130_HW384_POSIX_FAIL_CLOSED_COE26_EXACT_TREE_ROLE_CI_REVALIDATION.md).

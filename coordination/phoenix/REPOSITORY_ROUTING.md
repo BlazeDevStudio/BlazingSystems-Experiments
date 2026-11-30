@@ -1,3 +1,17 @@
+## PHX-MASTER UTC03 routing addendum (2026-11-30T03:36:24Z)
+
+PHX-MASTER continues to own only \`coordination/phoenix/\`, architecture/interface contracts, cross-repository provenance and integration matrices. \`OWNERSHIP_ROUTES.json\` remains 11 routes / \`DRAFT_REVIEW_ONLY\`; PHX-MASTER target remains null. No owner, source route or target changed.
+
+The UTC03 direct changed-path audit identifies two integration hazards that require owner-controlled resolution:
+1. Experiments HARDWARE #381 and #382 are parallel branches with overlapping ESP8266/ESP32 sketches and \`poll_preflight_inhibit_lab.py\`; #382→#383→#384 is the separate stacked chain. HARDWARE owns the source-level lineage/reconciliation; MASTER does not merge or cherry-pick these files.
+2. COE #26 and #27 are independent main-based candidates with 20 overlapping Hardware/Shared paths; #26 also overlaps #35 packaging files and #45 PisoWiFi migration metadata/tests. COE integration owner owns file-by-file provenance and destination staging. No destination writes.
+
+Shared \`PROJECT_HANDOVER.md\`, \`CHANGE_LEDGER.md\`, and \`CURRENT_STATE.md\` are edited by nine Experiments role PRs. Treat them as owner-managed append/refresh records: re-read the exact branch blob immediately before writing; preserve other roles' entries; do not let a stale whole-file replacement erase another role's evidence.
+
+CORE remains reserved to the separate owner instruction; no CORE source or automation change. Private registry v11/newer corrections remain inaccessible and were not replaced with older snapshots. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC02 routing addendum (2026-11-30T02:37:06Z)
 
 PHX-MASTER owns only `coordination/phoenix/`, architecture/interface contracts, cross-repository provenance and integration matrices. `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target null. No CORE/RENTAL/PISONET/HARDWARE/QA/RELEASE source route, owner or target changed.

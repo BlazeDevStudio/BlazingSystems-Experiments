@@ -1,3 +1,33 @@
+## PHX-MASTER UTC03 — COE candidate overlap and migration-routing audit (2026-11-30T03:36:24Z)
+
+COE main remains \`a6513ab4412b4c014eee2863e45cbe32d06cb243\`. Integration PR #26 remains OPEN / DRAFT / FROZEN at \`b382d233ff06c8791b1028bed3c617cc7b670d12\`, branch \`integration/ecosystem-nonproprietary-candidate-20261111\`, 205 changed paths. No COE destination file was changed.
+
+### Direct changed-file overlap between COE candidate PRs
+
+| PR pair | Shared changed paths | Base relationship / disposition |
+|---|---:|---|
+| #26 ↔ #27 | 20 | Both based on COE main; independent candidates. Overlap includes Hardware sketches, hardware workflow/tests and Shared contract/schema/vector paths. #27's green scoped CI does not validate #26. |
+| #26 ↔ #35 | 4 | #35 is based on \`phoenix/release-imagebuilder-failclosed@59ed44d0...\`; overlaps hardware-ci and appliance packaging/profile tooling. |
+| #26 ↔ #45 | 3 | #45 is based on \`fix/pisowifi-controller-default-deny@d0830332...\`; overlaps \`Pisowifi/MIGRATION_MAP.md\`, \`Pisowifi/SOURCE_INTAKE.json\`, and \`Pisowifi/tests/run_focus.sh\`. CORE contract metadata and migration intake must be reconciled, not overwritten. |
+| #27 ↔ #35 | 1 | Shared \`.github/workflows/hardware-ci.yml\`; separate base branches. |
+| #49 ↔ listed COE PRs | 0 | No direct changed-file overlap in this set; this does not establish integrated compatibility. |
+
+### Exact candidate heads and CI
+
+- #26@ \`b382d233ff06c8791b1028bed3c617cc7b670d12\`: five candidate workflows [43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632) are all CANCELLED.
+- #27@ \`009f70cc2c2775039a5fb072c9d4fdedee76cfc7\`: Case [43079646393](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43079646393) and Hardware/Shared [43079646264](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43079646264) PASS.
+- #35@ \`bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3\`: Case [45897198239](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198239) PASS; ImageBuilder Sandbox [45897198204](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198204) and Hardware/Shared [45897198326](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/45897198326) FAIL.
+- #45@ \`9d76a134c1f6512aa40c20ec4d247306a71a8cce\`: PisoWiFi Overlay/Shell [44295049727](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44295049727) and Case [44295049903](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44295049903) PASS.
+- #49@ \`aeb8ff11b2f5db9a5f86280ab62ab988245f3919\`: Stage 5.1 [44646341873](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341873) and Case [44646341992](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341992) PASS; Hardware/Shared [44646341922](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/44646341922) FAIL.
+
+### Migration disposition
+
+The prior exact-tree audit at the unchanged #26 head remains the latest full source/destination identity review: source tree 2,391 entries; destination 286; 61/61 runtime blob/mode map identities; actual 46 identical / 15 derived vs stale 47 / 14 summary; 15 derived tests exist but the map has 14 rows, omits \`voucher_txn_journal.sh\`, and has two stale hashes; four scoped legal artifacts match byte/mode. That full recursive-tree/blob/licence comparison was **not repeated** in this UTC03 run; #26 head and COE main were re-read and unchanged. No new staging recommendation is made.
+
+**Decision: keep #26 FROZEN / NO STAGING.** Before any future staging proposal, the COE integration owner must resolve the #26/#27 Hardware+Shared overlap, #26/#35 packaging overlap, #26/#45 migration-map overlap, the 46/15 intake count, voucher row, two stale hashes, destination branch pin, separate Hardware source provenance, exact destination CI and licence/import completeness at the exact candidate SHA. No copy, move, cherry-pick, overwrite, or destination write is authorized by this audit.
+
+---
+
 ## PHX-MASTER UTC02 — COE #26 exact-tree and migration-map revalidation (2026-11-30T02:37:06Z)
 
 COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`; integration PR #26 remains OPEN / DRAFT / FROZEN at `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`.
