@@ -89,3 +89,10 @@ Run docs-head Poll and Full against the post-source synchronization HEAD. If Ful
 ## Source+docs freshness co-commit
 
 The post-source documentation sync is co-committed with a comment-only source clarification above the ESP32 persisted timing helper so the Full workflow is triggered on a head where source and handover checkpoints share the same commit. The functional fix remains source commit `78414f7e31818cdab7690d3bb51b701f25f16a21`. Exact-head Full result must be re-read before this record is promoted beyond IN_PROGRESS.
+
+
+## Exact-head Full parity checkpoint — 2026-11-30 UTC00
+
+- Head `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`: Poll #46332076331 PASS 3/3; Native synthetic #46332076377 PASS.
+- Full #46332076338: HND-0700/CI-0701 PASS; validate `141564233805` FAIL at `tests/controllers.sh:21` (`config_revision`). Candidate ESP8266/ESP32 0 occurrences; main 1 each. At checkpoint 11/14 target jobs passed; ESP32, Android and optional Orange Pi Zero were still in progress. No downstream update, simulation, signing or release acceptance.
+- This is a CORE producer / QA assertion contract blocker. Hardware did not add a dummy field or change the controller API. Re-read terminal target status next activation.

@@ -1,43 +1,16 @@
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:START -->
-## Current PHX-HARDWARE task — ESP32 persisted timing bounds
+## PHX-HARDWARE current task — ESP32 persisted timing bounds
 
-**Status:** functional correction committed and focused Poll CI VERIFIED 3/3; first source-head Full failed only at stale handover freshness; docs are synchronized and a source+docs co-commit is being made to trigger a fresh exact-head Full. PR [#385](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/385) remains OPEN / DRAFT / UNMERGED, child of #384.
+**PR #385:** OPEN / DRAFT / UNMERGED; branch `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`; latest source/docs HEAD `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`; functional fix `78414f7e31818cdab7690d3bb51b701f25f16a21`; parent #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
 
-- **Branch:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`
-- **Parent base SHA:** `f47d95e3855586a0350b1e7b4ef8c8755719c92d`
-- **Functional source/test commit:** `78414f7e31818cdab7690d3bb51b701f25f16a21`
-- **Source+docs co-commit:** this current synchronization commit
-- **Changed firmware:** `experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino`
-- **New lab:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py`
-- **CI integration:** `.github/workflows/phx-hw-poll-preflight-inhibit.yml`
-
-### Proven defect and correction
-
-ESP32 Preferences returns uint32, while the stored Config fields are uint16. The old `loadConfig()` directly cast both persisted timing values before applying bounds. The new `boundedTimingMs()` clamps debounce to 1..2000 ms and pulse grouping to 10..10000 ms before narrowing. A source comment documents the ordering. No controller or financial contract changed.
-
-### Exact evidence
-
-- RED: [Poll #46331085278](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331085278), exact-source `141560803249`: expected missing-helper failure before implementation.
-- GREEN: [Poll #46331192930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192930): exact-source `141561157675`, ESP32 core 3.3.13 `141561157316`, core 4.0.0 `141561157653` all PASS. Twelve boundary/overflow cases passed; direct narrowing and upper/lower clamp mutations rejected.
-- Docs-only Poll: [#46331891100](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331891100) at prior docs head `3ffc6ccb0d6e330d505cd8a607bbd540a5c4c2f0`: exact-source PASS; Mbed jobs still in progress at this checkpoint.
-- Full: [#46331192941](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192941) at functional source SHA `78414f7e31818cdab7690d3bb51b701f25f16a21` terminal FAILURE at `handover_gate.sh` because source changes were newer than the docs. CI-0701 passed; 14/14 target/platform build jobs passed; downstream release/signing stages skipped. The present source+docs co-commit triggers a fresh Full attempt.
-- Parallel native synthetic journal: [#46331192923](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46331192923) PASS; not hardware acceptance.
-
-### Ownership and blockers
-
-- MASTER owns role assignment and integration matrix. #288 needs exact #385 registration and a #299 duplicate-stack decision.
-- #299 remains a separate OPEN/DRAFT/UNMERGED Hardware PR with an equivalent earlier implementation; no changes were made to it.
-- #239 Phase A deny, #254 ControllerAuthV1Lab and #283 parallel sketch PRs remain separate protected drafts and were not modified.
-- P0 #177 poll-before-first-sample remains unresolved. CORE owns controller/event/receipt semantics; QA owns controller parity. No ISR, event schema or finance change was made.
-- Physical Preferences corruption/recovery, GPIO/relay/coin behavior, electrical pulse/recovery, 150 power cuts and 30-device/24-hour soak are NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
-- Private Drive registry v11 was not available through the current connected tool surface; no older snapshot was substituted.
+- Focused Poll #46332076331 PASS 3/3: exact-source `141563974279`, Mbed 3.3.13 `141563973986`, Mbed 4.0.0 `141563974372`. Twelve timing boundary/overflow cases; direct-narrowing and upper/lower clamp mutations rejected.
+- Native synthetic #46332076377 PASS; not hardware.
+- Full #46332076338: HND-0700 and CI-0701 PASS; validate job `141564233805` FAIL at `tests/controllers.sh:21` (`config_revision`). Candidate ESP8266/ESP32 have zero occurrences; main has one each. At latest check 11/14 target jobs PASS; ESP32, Android and optional Orange Pi Zero IN_PROGRESS.
+- Physical Preferences/pulse/GPIO/relay acceptance NOT TESTED. 150 power cuts, 30-device/24-hour soak and electrical recovery NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- MASTER has not registered #385 in latest #288@9f25ab1. Older #299 remains duplicate OPEN/DRAFT; #239/#254/#283 unchanged. Private Drive v11 registry unavailable through current connector.
 
 ## NEXT EXACT ACTION
-
-1. Inspect the new exact-head Poll and Full runs after the source+docs co-commit.
-2. If Full reaches controller parity and fails, send CORE/QA exact evidence; do not add a dummy `config_revision` or weaken QA.
-3. MASTER registers #385 and decides whether #299 is superseded.
-4. Keep coin/relay admission fail-closed; no flashing, migration, signer provisioning, merge, release or deployment.
+MASTER registers #385 and reconciles #299; CORE publishes config_revision producer semantics; QA reviews deny-only assertion. Re-read Full target terminal status next activation. Keep coin/relay fail-closed.
 <!-- PHX-HARDWARE UTC00 ACTIVE V0.6 TIMING BOUNDS:END -->
 
 <!-- PHX-HARDWARE UTC23 PROCESS-TREE TIMEOUT:START -->

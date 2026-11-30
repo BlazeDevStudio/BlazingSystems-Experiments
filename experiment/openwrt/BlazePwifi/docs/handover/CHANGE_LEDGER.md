@@ -3739,3 +3739,17 @@ Three deterministic failure injections are executed by the Poll workflow: compil
 - **Reason:** docs-only sync commit `3ffc6ccb0d6e330d505cd8a607bbd540a5c4c2f0` triggered the focused Poll but not the Full workflow because the Full path filter excludes docs-only changes. A source comment clarifying the uint32-before-uint16 clamp is being co-committed with the current handover/ledger update so Full is triggered on a head where code and handover checkpoints are synchronized.
 - **Prior docs-only Poll:** #46331891100 at `3ffc6ccb0d6e330d505cd8a607bbd540a5c4c2f0`; exact-source job `141563392422` PASS; Mbed jobs were running when this record was prepared.
 - **Next exact action:** inspect the new source+docs Poll and Full run IDs; confirm HND-0700 passes and record the downstream controller parity result without changing CORE/QA-owned semantics.
+
+
+## 2026-11-30 UTC00 — PHX-HARDWARE exact-head Full parity blocker
+
+- **ID:** `PHX-HW-ESP32-TIMING-BOUNDS-FULL-20261130T00Z`; task_id null (no MASTER assignment).
+- **Branch / PR:** `phoenix/hw-active-v06-output-guard-offsets-20261130-utc00-timing-bounds`, #385 OPEN / DRAFT / UNMERGED; head `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`; parent #384@`f47d95e3855586a0350b1e7b4ef8c8755719c92d`.
+- **Functional source fix:** `78414f7e31818cdab7690d3bb51b701f25f16a21`; ESP32 persisted uint32 timing values are clamped before uint16 narrowing (debounce 1..2000 ms, grouping 10..10000 ms).
+- **Poll:** #46332076331 SUCCESS 3/3 at `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`: exact-source `141563974279`, Mbed 3.3.13 `141563973986`, Mbed 4.0.0 `141563974372`. Twelve boundary/overflow cases and three mutation rejections.
+- **Native:** #46332076377 SUCCESS; synthetic only.
+- **Full:** #46332076338 at `6178ac644fce2ee9b617c3cd7172c1aa3c116bc8`; HND-0700 PASS, CI-0701 PASS; validate `141564233805` FAIL at QA-owned `tests/controllers.sh:21` requiring `config_revision`. Candidate ESP8266/ESP32 have zero occurrences; main has one each. At latest check 11/14 target jobs PASS; ESP32, Android and optional Orange Pi Zero IN_PROGRESS. Update/simulation/signing/release skipped.
+- **Disposition:** controller parity is a CORE producer / QA assertion contract blocker; no dummy field, controller schema change, finance change or weakened assertion. Coin/relay remain denied.
+- **Duplicate:** #299 remains OPEN/DRAFT/UNMERGED with equivalent earlier timing fix on stale stack; MASTER decides supersession. #239/#254/#283 unchanged.
+- **Production gates:** physical coin/GPIO/relay, 150 power cuts, 30-device/24-hour soak and electrical recovery NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release NOT ACCEPTED.
+- **NEXT:** MASTER registers #385 and reconciles #299; CORE defines config_revision; QA reviews deny-only parity; next activation rechecks terminal target jobs.
