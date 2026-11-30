@@ -266,9 +266,12 @@ def verify_deny_only_poll_mutations(source: str, board: str) -> int:
     for label, mutant in mutations:
         if mutant == source:
             raise AssertionError(f"{board}: mutation setup did not change source: {label}")
-        expect_rejected(
-            lambda mutant=mutant: assert_deny_only_poll_preflight(mutant, board),
-            f"{board} {label}",
+        try:
+            assert_deny_only_poll_preflight(mutant, board)
+        except AssertionError:
+            continue
+        raise AssertionError(
+            f"{board} {label}: unsafe mutation was not rejected"
         )
     return len(mutations)
 
