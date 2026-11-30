@@ -266,14 +266,14 @@ def validate_boot_fail_closed_contract(source: str) -> str:
     setup_code = mask_non_code(setup)
     deny_code = mask_non_code(deny)
     ordered_calls = (
-        ("loadConfig", r"\\bloadConfig\\s*\\(\\s*\\)\\s*;"),
+        ("loadConfig", r"\bloadConfig\s*\(\s*\)\s*;"),
         (
             "configureRuntimePins",
-            r"\\bconfigureRuntimePins\\s*\\(\\s*runCoinPin\\s*,\\s*runRelayPin\\s*,\\s*runLedPin\\s*\\)\\s*;",
+            r"\bconfigureRuntimePins\s*\(\s*runCoinPin\s*,\s*runRelayPin\s*,\s*runLedPin\s*\)\s*;",
         ),
-        ("denyRemoteControl", r"\\bdenyRemoteControl\\s*\\(\\s*\\)\\s*;"),
-        ("setupPortal", r"\\bsetupPortal\\s*\\(\\s*\\)\\s*;"),
-        ("connectSta", r"\\bconnectSta\\s*\\(\\s*\\)\\s*;"),
+        ("denyRemoteControl", r"\bdenyRemoteControl\s*\(\s*\)\s*;"),
+        ("setupPortal", r"\bsetupPortal\s*\(\s*\)\s*;"),
+        ("connectSta", r"\bconnectSta\s*\(\s*\)\s*;"),
     )
     positions = []
     for label, pattern in ordered_calls:
@@ -289,13 +289,13 @@ def validate_boot_fail_closed_contract(source: str) -> str:
         )
 
     deny_requirements = (
-        (r"\\bcontrollerEnabled\\s*=\\s*false\\s*;", "controller"),
-        (r"\\bcoinEnabled\\s*=\\s*false\\s*;", "coin"),
-        (r"\\brelayEnabled\\s*=\\s*false\\s*;", "relay"),
-        (r"\\bledEnabled\\s*=\\s*false\\s*;", "LED"),
-        (r"\\binsertMode\\s*=\\s*false\\s*;", "insert mode"),
-        (r"\\bactiveTarget\\s*=\\s*;", "active target"),
-        (r"\\bapplyOutputs\\s*\\(\\s*\\)\\s*;", "physical outputs"),
+        (r"\bcontrollerEnabled\s*=\s*false\s*;", "controller"),
+        (r"\bcoinEnabled\s*=\s*false\s*;", "coin"),
+        (r"\brelayEnabled\s*=\s*false\s*;", "relay"),
+        (r"\bledEnabled\s*=\s*false\s*;", "LED"),
+        (r"\binsertMode\s*=\s*false\s*;", "insert mode"),
+        (r"\bactiveTarget\s*=\s*;", "active target"),
+        (r"\bapplyOutputs\s*\(\s*\)\s*;", "physical outputs"),
     )
     for pattern, label in deny_requirements:
         if not re.search(pattern, deny_code):
@@ -306,13 +306,13 @@ def validate_boot_fail_closed_contract(source: str) -> str:
     deny_position = positions[2]
     before_deny = setup_code[:deny_position]
     if re.search(
-        r"\\b(?:controllerEnabled|coinEnabled|relayEnabled|ledEnabled|insertMode)\\s*=\\s*true\\b",
+        r"\b(?:controllerEnabled|coinEnabled|relayEnabled|ledEnabled|insertMode)\s*=\s*true\b",
         before_deny,
     ):
         raise AssertionError(
             "ESP32_BOOT_DENY_FAIL: setup enables a controller/output flag before deny"
         )
-    if re.search(r"\\bpost\\s*\\(", before_deny):
+    if re.search(r"\bpost\s*\(", before_deny):
         raise AssertionError(
             "ESP32_BOOT_DENY_FAIL: network request occurs before startup deny"
         )
@@ -546,23 +546,21 @@ def main() -> None:
 
     validate_boot_fail_closed_contract(source)
     setup = extract_function(source, "void setup()")
-    removed_deny = setup.replace(
-        "  denyRemoteControl();\\n  setupPortal(); connectSta();",
-        "  setupPortal(); connectSta();",
-        1,
-    )
-    if removed_deny == setup:
+    deny_anchor = r"  denyRemoteControl\(\);\r?\n  setupPortal\(\); connectSta\(\);"
+    removed_deny, removed_count = re.subn(deny_anchor, "  setupPortal(); connectSta();", setup, count=1)
+    if removed_count != 1:
         raise AssertionError("ESP32_BOOT_DENY_FAIL: removal mutation anchor missing")
     expect_rejected(
         lambda: validate_boot_fail_closed_contract(source.replace(setup, removed_deny, 1)),
         "BOOT_DENY_REMOVED",
     )
-    late_deny = setup.replace(
-        "  denyRemoteControl();\\n  setupPortal(); connectSta();",
-        "  setupPortal(); connectSta();\\n  denyRemoteControl();",
-        1,
+    late_deny, late_count = re.subn(
+        deny_anchor,
+        "  setupPortal(); connectSta();\n  denyRemoteControl();",
+        setup,
+        count=1,
     )
-    if late_deny == setup:
+    if late_count != 1:
         raise AssertionError("ESP32_BOOT_DENY_FAIL: late-deny mutation anchor missing")
     expect_rejected(
         lambda: validate_boot_fail_closed_contract(source.replace(setup, late_deny, 1)),
