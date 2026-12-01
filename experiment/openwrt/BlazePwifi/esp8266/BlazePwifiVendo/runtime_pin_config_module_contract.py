@@ -421,6 +421,21 @@ def main() -> int:
         1,
     )
 
+    unbounded_runpy_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import runpy as runtime_api\n"
+        + "    runtime_api.run_module('fixture_module')",
+        1,
+    )
+    unbounded_code_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import code as runtime_api\n"
+        + "    runtime_api.InteractiveInterpreter().runsource(\"import subprocess; subprocess.Popen(['true'])\")",
+        1,
+    )
+
     dynamic_hosts = (
         dynamic_builtin_import_host,
         dynamic_importlib_host,
@@ -448,6 +463,8 @@ def main() -> int:
         unbounded_posix_system_host,
         unbounded_posix_fork_host,
         unbounded_posix_subprocess_host,
+        unbounded_runpy_host,
+        unbounded_code_host,
     )
     if any(mutated == host_harness for mutated in dynamic_hosts):
         raise AssertionError("dynamic-import mutation fixture did not apply")
@@ -703,6 +720,20 @@ def main() -> int:
             runner,
             source_contract,
             unbounded_posix_subprocess_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-runpy-dynamic-module-execution",
+            runner,
+            source_contract,
+            unbounded_runpy_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-code-interpreter-execution",
+            runner,
+            source_contract,
+            unbounded_code_host,
             mutation_suite,
         ),
     )
