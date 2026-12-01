@@ -1,3 +1,14 @@
+## PHX-MASTER UTC01 final live-readback correction — HARDWARE #389 advanced to dd5677f5 (2026-12-01T02:01:51.082Z)
+
+At final live readback, HARDWARE PR #389 advanced again to docs HEAD `dd5677f509601e1f65bf7ba3c23fa640aa08b188`, parent `3d4f75fc48c1cc4d44d760a540ccd41ed0412ee4`, commit `docs(hw): normalize UTC01 handover markdown`. It changes only the four Hardware-owned handover files (`PROJECT_HANDOVER.md`, UTC01 handover note, `CHANGE_LEDGER.md`, `CURRENT_STATE.md`). MASTER did not edit these paths.
+
+Exact-head CI at `dd5677f5`:
+- Native [#46557646184](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646184): PASS.
+- Poll [#46557646375](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646375): IN PROGRESS.
+- Full [#46557646175](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646175): IN PROGRESS.
+No exact-head Poll/Full result is claimed. The branch has advanced repeatedly during this Master activation; earlier-head failures/passes are not transferred to `dd5677f5`. At readback, PR #389 description still cites `e455d1f` and P0 #177 still cites `58bd980`; HARDWARE owns updating those pointers after the current exact-head CI settles.
+
+---
 ## PHX-MASTER UTC01 latest in-hour correction — HARDWARE #389 handover docs refreshed at 3d4f75fc (2026-12-01T01:59:34.256Z)
 
 The live HARDWARE PR #389 advanced to docs HEAD `3d4f75fc48c1cc4d44d760a540ccd41ed0412ee4`, commit `docs(hw): reconcile coin-pin interrupt guard evidence`, parent `3ccfaa8eeda50508e90181fef749fc3f79749a79`. It changes only four Hardware-owned handover files: `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`, `docs/handover/2026-12-01-hw-interrupt-marker-lexer-guard-utc01.md`, `docs/handover/CHANGE_LEDGER.md`, and `docs/handover/CURRENT_STATE.md`. MASTER did not edit them. The exact `PROJECT_HANDOVER.md` blob is `181114d6025c7b5661b9a8021afa99f4c9df41ed`; its new UTC01 section records the coin-pin matcher false-positive, corrected source commit `3ccfaa8e`, exact-source Poll/Native evidence, and explicitly says the pre-sync Full failed because the docs refresh had not yet occurred.
