@@ -1,3 +1,75 @@
+## PHX-MASTER UTC02 — exact-head role/CI, cross-role overlap and COE provenance (2026-12-01T02:36Z)
+
+**Authority reread:** uploaded 00_MASTER_PROJECT_PHOENIX(1).txt, README_FIRST, COMMUNICATION_PROTOCOL (BLAZE-COMMS/1), Experiments root AGENTS.md, live #172/#266, current #288, role ownership manifest, current role PRs/CI, COE main/#26 and current coordination documents. STRICT NO CODEX.
+
+### Live refs and governance
+- Experiments main: 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5.
+- Active v0.6 comparison branch: blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859.
+- Legacy development: blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5.
+- Master starting HEAD: phoenix/master-coordination@0a79519a03210042f189fff685358bb766b48b17; parent e3d3b8d61811e093d04077424fd13ba1f86af51f. PR #288 is OPEN/DRAFT/UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b, 322 changed paths, all under coordination/phoenix/.
+- Experiments main is one commit ahead / zero behind PR #288 base; the sole difference is root file promp CallerID (943 additions). No rebase or retarget.
+- COE main: a6513ab4412b4c014eee2863e45cbe32d06cb243; its recursive tree has 3 entries (structure-only).
+- Cleanup #266 remains OPEN, 0/7 tracks checked.
+- OWNERSHIP_ROUTES.json remains blob e4db324315a1b3543fec17a148fbf960170fcb29: 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null. No route or owner changed.
+- Branch-protection reads for Experiments main, legacy development, active v0.6 and COE main returned HTTP 403. Both repository ruleset lists are empty. Effective protection is NOT VERIFIED.
+- The private Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer corrections remain NOT_RECOVERED; no Google Drive connector is exposed. No older Library snapshot was substituted and no private IDs/data were published.
+
+### Current owner PRs and exact-head CI
+| Owner | PR / exact HEAD | Current exact-head evidence |
+|---|---|---|
+| CORE | #252 / c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS. CORE remains owner-reserved. |
+| RENTAL | #289 / 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 PASS; native-auth #43653329235 PASS. |
+| RENTAL | #328 / 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full Build #45622918468 FAIL; API21/23 #45622918364, native-auth/recovery #45622918551 and APK identity #45622918340 PASS. Focused passes do not replace Full failure. |
+| PISONET | #255 / d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical adapter/pulse acceptance NOT TESTED. |
+| HARDWARE | #254 / 4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94 | Header #46527107698, SHA256 #46527107779, Native #46527107695 and Full #46527107807 PASS; lab-only. |
+| HARDWARE | #283 / 4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30 | Quarantine readback #45057637178 PASS; Full #45057637196 FAIL. |
+| HARDWARE | #386 / a778e12f82371e8fe064f7fb3bb6fc419e7e1517 | Poll #46402104131 and Native #46402104117 PASS; Full #46402103951 FAIL. |
+| HARDWARE | #388 / 490c71e67c75a9c33b430759459d87689c7c244e | Poll #46454260498 PASS; Build #46454260483 FAIL. Parent of #389. |
+| HARDWARE | #389 / bd716955ea3b0a55948d65a611b13daa0a95cea2 | Poll #46562596550 FAIL during ESP32 core 4.0.0 install: esp32:mkspiffs@0.2.3 download returned HTTP 618; exact-source and PSA 3.3.13 jobs passed, PSA 4.0.0 compile skipped. Native #46562596398 PASS. Build #46562596705 was PENDING at readback. This is a dependency-download failure, not a source compile result. |
+| QA | #290 / 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic #43633486963 PASS; PR description says NativeComInterfaceHandleLab is not invoked, so native COM lab execution is NOT CLAIMED. |
+| QA | #292 / 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head workflow run returned. |
+| RELEASE | #291 / bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow run returned. |
+
+**HARDWARE #389 handover freshness:** the live PR head is bd716955..., but the PR description still pins docs head dd5677f5/source-test 3ccfaa8e, and P0 #177 still pins older 58bd980d. The current bd716955 commit changes only the Hardware-owned poll_window_deferral_lab.py. HARDWARE must refresh its own PR description, P0 #177 and canonical handovers to bd716955, then rerun the transiently failed Poll job and obtain terminal Full evidence. MASTER did not edit Hardware-owned records or source. Do not transfer the prior dd5677 Full parity failure to bd716955.
+
+### Cross-role changed-path overlap audit
+A read-only exact PR-file-list comparison found six owner PRs (#252, #289, #255, #389, #291 and #290) all touch the same three shared canonical handover paths:
+- experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md
+- experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md
+- experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md
+
+That produces 15 pairwise PR overlaps across those six branches. This is a serial-integration/merge-conflict risk, not proof of conflicting source semantics. Preserve each role's handover ownership and append-only ledger; reconcile exact commits in owner-approved ancestry order rather than merging independent branches blindly. PISONET #255 and QA #290 additionally overlap two NativeComInterfaceHandleLab test files; #290 is explicitly stacked on #255, so that test overlap is an expected QA extension, not an independent parallel base.
+
+### COE #26 exact candidate and migration provenance
+- COE #26 remains OPEN/DRAFT/UNMERGED at integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12, base main@a6513ab..., 205 changed files. COE main remains a 3-entry structure-only tree.
+- Routing manifest source_ref is Experiments f4e8a891..., while Pisowifi/SOURCE_INTAKE.json and MIGRATION_MAP.md pin source commit 6d4c9b487af4d768c4d7627654d119417fcc6e00. Those recursive source trees contain 2,340 vs 2,391 entries respectively (51-entry difference); current Experiments main is 2,341 entries and active v0.6 is 2,392. The source pins are not interchangeable.
+- Candidate tree has 286 entries. SOURCE_INTAKE's 61 runtime path pairs all exist and all declared source/destination blobs match actual tree blobs and modes, but actual classification is 46 byte-identical / 15 derived; its summary incorrectly says 47 identical / 14 derived.
+- Source QA tree has 149 files under experiment/openwrt/BlazePwifi/tests/; candidate Pisowifi/tests/ has 19. SOURCE_INTAKE maps only four original test rows (two byte-identical, two derived), lists 15 derived tests (11 NOT_RUN, four PENDING_CI_RUN), and has an empty exclusion list. Thus 145 source test files have no explicit migration-map or exclusion record.
+- Source legal inventory has 11 paths; candidate has four. Seven source legal paths are absent from the destination candidate: root NOTICE.md; BlazeRentalLauncher LICENSE, MODULE_LICENSE_APACHE2 and assets/license.html; tests/vendor/jsqr-1.4.0/LICENSE; ui/vendor/qrcode/LICENSE; ui/vendor/tabler/LICENSE.
+- Intake destination branch is feature/pisowifi-cleanup-stabilization, but actual PR #26 branch is integration/ecosystem-nonproprietary-candidate-20261111.
+- Intake flags source_admission_complete=false, release_authorized=false, hardware_tested=false and full_ci_tested=false, while PR #26 still claims licensing/privacy P0-1 is “RESOLVED & REMOVED”. The claim and machine-readable gate state conflict.
+- All five exact-head PR #26 workflows (runs 43096752563, 43096752800, 43096752557, 43096752609, 43096752632) are CANCELLED; combined status is empty. No candidate CI pass is claimed.
+
+### COE #26 current source safety recheck (static only)
+Exact candidate blobs:
+- ESP32 sketch 3cc7ec54b476943dc04a8d1af5e2df5fe054e422: LittleFS.begin(true) at line 337 can format on mount failure before loadPending(); quarantinePending writes/flushes then calls clearPending() without checking append/flush result or readback (lines 144–152); POST /quarantine/clear removes the log without a handler-level authorization check (lines 293–296).
+- ESP8266 sketch c8be98f72596681e36a3ad1f8939bf8046c96887: mount failure calls LittleFS.format() before loadPending() (lines 140–145); quarantinePending ignores q.write result and clears pending immediately (lines 380–390); POST /quarantine/clear removes the log without a handler-level authorization check (lines 326–329).
+These are source-level hazards, not a live exploit, firmware runtime test or physical result.
+
+### COE #26 exact-head workflow state
+- Five PR #26 workflows were CANCELLED at candidate SHA b382d233: 43096752563, 43096752800, 43096752557, 43096752609 and 43096752632. Combined status is empty.
+- No migration, staging, copy, move, cherry-pick or destination write occurred.
+
+### Execution boundary and next owner actions
+- Read-only connector-side tree/blob/path audit and PR overlap comparison executed in this run. No project unit suite or Master workflow ran; no local checkout exists. Ordinary git ls-remote failed because this runtime could not resolve github.com. No local test pass is claimed.
+- CORE/HARDWARE/QA retain config_revision producer/consumer/parity ownership. HARDWARE must refresh #389/#177 and retry HTTP 618 dependency install. COE integration owner must correct source/destination pins, runtime aggregate, test identities/exclusions, legal paths and licensing-resolution contradiction, then rerun all five candidate workflows at an exact corrected SHA.
+- Repository administrator must establish and independently verify branch protections/required checks. Registry custodian must supply authorized v11/newer corrections through Drive.
+- No subsystem branch, owner PR, COE destination, route manifest, production secret, signer, firmware, payment system or hardware was modified. No merge, release, flash, physical test or financial migration occurred.
+
+**PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory.
+
+---
+
 ## PHX-MASTER UTC01 — final #389 terminal CI and COE #26 filesystem/journal revalidation (2026-12-01T02:15:42Z)
 
 - Experiments default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`.

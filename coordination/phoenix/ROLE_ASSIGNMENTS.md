@@ -1,3 +1,28 @@
+## PHX-MASTER UTC02 — live role heads and exact CI (2026-12-01T02:36Z)
+
+Master PR #288 starting HEAD 0a79519a03210042f189fff685358bb766b48b17; base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Live main is 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5, one commit ahead/zero behind solely for root file promp CallerID. All 322 #288 paths remain under coordination/phoenix/.
+
+| Role | PR / exact HEAD | Exact-head CI |
+|---|---|---|
+| CORE | #252 c82705f2 | Build #42698139210 PASS |
+| RENTAL | #289 68928774 | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL | #328 10fc200b | Full Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS |
+| PISONET | #255 d01fd164 | Windows Release #42462978704 PASS; physical adapter/pulse NOT TESTED |
+| HARDWARE | #254 4bc1011a | Header #46527107698, SHA256 #46527107779, Native #46527107695, Full #46527107807 PASS; lab-only |
+| HARDWARE | #283 4dd0b01b | Quarantine #45057637178 PASS; Full #45057637196 FAIL |
+| HARDWARE | #386 a778e12f | Poll #46402104131 + Native #46402104117 PASS; Full #46402103951 FAIL |
+| HARDWARE | #388 490c71e6 | Poll #46454260498 PASS; Build #46454260483 FAIL |
+| HARDWARE | #389 bd716955 | Poll #46562596550 FAIL at ESP32 core 4.0.0 dependency install (HTTP 618 mkspiffs); Native #46562596398 PASS; Full Build #46562596705 PENDING |
+| QA | #290 5c29d159 | Windows synthetic #43633486963 PASS; native COM lab not invoked |
+| QA | #292 75a3f66d | No exact-head run |
+| RELEASE | #291 bf339a76 | No exact-head run |
+
+#389's PR description still reports dd5677f5/3ccfaa8e; P0 #177 still reports 58bd980d. Current branch head is bd716955. HARDWARE owns its own handover/PR/P0 refresh and exact-head retry. Prior-head Full results are not carried forward.
+
+Six PRs (#252, #289, #255, #389, #291, #290) share PROJECT_HANDOVER.md, CHANGE_LEDGER.md and CURRENT_STATE.md (15 pairwise overlaps). #255/#290 also share two stacked QA test files. Keep owner-approved stack order and preserve append-only ledgers.
+
+---
+
 ## PHX-MASTER UTC01 final terminal correction — HARDWARE #389 at dd5677f5 (2026-12-01T02:15:42Z)
 
 At exact docs HEAD `dd5677f509601e1f65bf7ba3c23fa640aa08b188`, HARDWARE #389 is OPEN / DRAFT / UNMERGED; source/test SHA `3ccfaa8eeda50508e90181fef749fc3f79749a79`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`. The final docs commit normalizes the four Hardware-owned handover files; MASTER did not edit Hardware paths.

@@ -1,3 +1,16 @@
+## PHX-MASTER UTC02 — exact-head and migration blocker summary (2026-12-01T02:36Z)
+
+- #288 starting HEAD 0a79519a; main 6be5d19b is one unrelated commit ahead of base f4e8a891. #266 remains OPEN 0/7.
+- HARDWARE #389 advanced to bd716955. Poll failed only while downloading esp32:mkspiffs@0.2.3 (HTTP 618); Native passed; Full Build pending. The PR description and P0 #177 remain stale at prior heads. HARDWARE must refresh and retry.
+- COE #26 remains FROZEN / NO STAGING: source intake pin 6d4c9b differs from route manifest source_ref f4e8a891; 61 runtime records are actually 46 identical/15 derived vs summary 47/14; 149 source tests vs 19 destination, four mapped originals, 15 derived tests and no exclusions; seven missing legal paths; destination branch pin mismatch; licensing “resolved” claim contradicts false admission flags; all five candidate workflows CANCELLED.
+- Current COE candidate sketches still format on mount failure before pending recovery, clear pending after unchecked quarantine append, and expose a quarantine-clear POST without a handler-level auth guard. Static source inspection only.
+- Six owner PRs share three canonical handover files; preserve stack order. CORE remains owner-reserved.
+- Branch-protection API reads are 403 and both ruleset lists empty; protection not verified. Private Drive registry v11/newer corrections NOT_RECOVERED; no Drive connector exposed.
+- Connector-side static tree/blob/path audits executed. Project Master suite NOT RUN; Master Actions none at starting HEAD; ordinary git ls-remote failed DNS. No test pass is inferred.
+- No source-owner branch or COE destination changed. No merge, release, flash, payment operation or physical test. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC01 — final #389 terminal CI and COE #26 filesystem/journal revalidation (2026-12-01T02:15:42Z)
 
 - Experiments default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`.

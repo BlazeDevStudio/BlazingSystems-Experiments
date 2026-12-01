@@ -1,3 +1,11 @@
+## PHX-MASTER UTC02 — latest exact-head audit (2026-12-01T02:36Z)
+
+Current snapshot: [INTEGRATION_MATRIX.md](INTEGRATION_MATRIX.md), [ROLE_ASSIGNMENTS.md](ROLE_ASSIGNMENTS.md), [REPOSITORY_ROUTING.md](REPOSITORY_ROUTING.md), [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). PR #288 remains OPEN/DRAFT/UNMERGED.
+
+Key findings: HARDWARE #389 current head bd716955 has a transient ESP32 4.0.0 dependency-download failure (HTTP 618), Native PASS and Full Build pending; owner handover is stale. Six role PRs share three canonical handover paths. COE #26 source/runtime/test/legal/branch pins remain inconsistent and all five candidate workflows are CANCELLED. Cleanup #266 0/7; protection unverified; private registry v11/newer corrections unavailable; Master local tests NOT RUN. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC01 — final #389 terminal CI and COE #26 filesystem/journal revalidation (2026-12-01T02:15:42Z)
 
 Master PR #288 starts at `e3d3b8d61811e093d04077424fd13ba1f86af51f`; this UTC01 revalidation updates five existing coordination documents only. PR #288 remains OPEN / DRAFT / UNMERGED, 322 paths all under `coordination/phoenix/`, base unchanged. No new report or source file is added.
