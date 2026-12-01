@@ -1,3 +1,18 @@
+<!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:START -->
+## CURRENT STATUS — PHX-HARDWARE UTC14 pin-width/stack audit
+
+- **Task:** PHX-HW-PIN-VALIDATION-STACK-RECONCILIATION-20261201T14Z-001; **status:** BLOCKED pending MASTER canonical stack decision.
+- **PR #393:** OPEN / DRAFT / UNMERGED; branch `phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard`; pre-audit HEAD `fa168c384bca0811be5ca639db93af932bdb1367`; base #392@`c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e`.
+- **CI at pre-audit HEAD:** Poll #46663011438 PASS 3/3; Native #46663011431 PASS; Full #46663011264 terminal FAIL at Controller protocol parity step 14. ESP8266 HTTP 618 install failure was retried successfully; final target/platform matrix 14/14 PASS.
+- **New audit finding:** #393's `CoinPulseCapture.begin()` and setup path do not guard Arduino pin-width narrowing before `configureRuntimePins()`. ESP32 core 4.0.0's `digitalPinToInterrupt` casts for mapping but returns the original value; `attachInterrupt(uint8_t)` can narrow 256 to GPIO0. ESP8266 portal values are assigned to uint8_t before raw-range validation.
+- **Existing candidate guards:** Hardware PRs #357/#358 contain board-specific runtime pin validation on separate ancestry. Master PR #288's current role matrix omits #393/#357/#358/#352. No duplicate implementation was started; Master must choose the canonical stack.
+- **No firmware source changed.** Full audit and evidence are recorded in [UTC14 handover](docs/handover/2026-12-01-hw-pin-width-stack-audit-utc14.md). The CHANGE_LEDGER append preserves its entire existing prefix.
+- **Next exact action:** MASTER selects/records canonical hardware stack and pin policy; QA reviews pre-narrowing tests; HARDWARE applies only the approved guard and reruns Poll/Native/Full.
+- Coin/relay DENIED; physical GPIO, electrical recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED; PRODUCTION NO-GO.
+<!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:END -->
+
+---
+
 <!-- PHX-HW-20261201T08Z-FULL-RECONCILIATION:START -->
 ## PHX-HARDWARE UTC08 — exact docs-head Full terminal reconciliation
 
@@ -1865,3 +1880,248 @@ Recorded: 2026-12-01T12:50Z
 - Coin/relay remain DENIED. Physical GPIO/electrical acceptance, 150 power cuts, 30-device/24-hour soak remain NOT TESTED. Signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
 - **Next exact action:** CORE publishes the authenticated versioned controller producer contract and golden vectors; QA independently validates semantic parity; MASTER resolves stack selection; HARDWARE implements only the reviewed consumer and reruns exact-head Full.
 
+
+
+## PHX-HARDWARE UTC13 — validated coin interrupt attachment (2026-12-01T13:56:00Z)
+
+- Task: PHX-HW-INTERRUPT-ATTACH-FAIL-CLOSED-20261201T13Z-001. Draft child PR [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393), branch phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard, current source/test HEAD f5a7943040d7142d20e323979fb516c207968e13; stacked on #392@c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e. No merge or force-push.
+- Both board copies of CoinPulseCapture.h now return bool from begin(), reject negative pins, null handlers and negative digitalPinToInterrupt mappings, retain the resolved interrupt ID for detach, and detach the previous ISR on invalid re-attachment without clearing already queued timestamps. Both sketch setup paths check begin() and call failClosedCoinCapture() on failure. Coin/relay outputs remain denied.
+- Host/source contracts add invalid-pin, null-handler, unmapped-interrupt and queued-edge-preservation coverage. Strict host runtime now executes 8 scenarios on ESP8266 and 8 on ESP32. Source failure-injection rejects 46 mutations total (23 per board).
+- Test-first RED: Poll [#46660141823](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46660141823), exact-source job 142687165516, failed because the old header had no bool begin() definition. Source fix 499fa5662461072977a0de56de7f9f50a5d3c65c. Subsequent runs exposed stale Hardware-owned test anchors for checked setup, attach-before-deny and boot-deny; corrected by ba7be1ae0a25cc02048e86d53657000e5528a00c, 28b77e2001fe45373b686039092c2fe4a6ec0404, fbd25cfe21e7da607776f6e8f5b27fea8d3cf4c3, 50862e3c3589fdb42ce200f7998e2c11ae881dad, 3bf1bf83df3c62876ecbd6a754149366b3ecdff6 and f5a7943040d7142d20e323979fb516c207968e13.
+- Exact-head Poll [#46661603156](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46661603156): **3/3 PASS** — exact-source job 142692352210; PSA 3.3.13 job 142692352826; PSA 4.0.0 job 142692353120. Exact-source includes capture contract, 46 mutation rejections, queue host runtime 8/8 per board, ESP32 NVS and timing contracts, boot-deny mutations, output sequence and PSA source checks. Native [#46661603121](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46661603121) PASS, job 142692424137.
+- Pre-sync Full [#46661603227](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46661603227): CI-0701 PASS; mandatory handover freshness failed at validation job 142692659249 step 3 because the documentation did not yet identify this new head. Downstream validation skipped. This is a documentation-sync failure, not a new controller-parity result. Re-run Full after this handover/ledger append.
+- Limitations: attachInterrupt() returns void, so the code validates pin/handler/mapping preconditions but cannot prove Arduino-core attachment success. Host tests are deterministic stubs. Physical GPIO, electrical pulse/recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Idle-poll pulses remain deny/discard. Controller protocol parity, protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain open.
+- Next exact action: run exact-head Poll/Native/Full after this documentation sync; then resolve CORE producer contract + QA semantic parity and MASTER stack selection before any Hardware consumer/API work.
+
+
+## PHX-HARDWARE UTC13 — Full terminal readback (2026-12-01T14:02:30Z)
+
+- Full [#46662151449](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46662151449) reached terminal **FAIL** at exact docs/source HEAD 7d06a168ed1308255c0f6f1bd69a5d82a02883f3. CI-0701 job 142694523290 PASS; mandatory handover freshness PASS at validation job 142694661864 step 3; controller protocol parity FAIL at step 14 in that validation job. All **14/14 target/platform jobs PASS**: Android, ESP8266, ESP32, x86_64, Orange Pi One, Zero 3, PC, Ruijie and optional board jobs. Update bundle and V04 simulations were skipped after validation failure.
+- The parity gate invokes tests/controllers.sh, blob 53a7af25fdee9a650e10e870c4204e0fb43239c6, line 21: lexical grep for config_revision. Current candidate sketch blobs ea2b30579fb26086c5a9ce0182933f3f66b966a7 / 44632fa8c978e47ed6a72fac5b7adc4be07429d9 contain 0 occurrences; main blobs bfb94920eb0a189ca01d52e5443954fa133f5423 / 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 contain 1 each. This is a CORE/QA contract dependency, not fixed by this Hardware PR.
+- No firmware/source code changed after 7d06a168; this terminal update is documentation-only. Poll [#46662151303](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46662151303) remains 3/3 PASS and Native [#46662151506](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46662151506) PASS at 7d06.
+- Task-local result: interrupt attachment hardening is **CI VERIFIED**, not HARDWARE ACCEPTED. Coin/relay DENIED. Physical GPIO/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- Next exact action: CORE publishes authenticated controller producer semantics and golden vectors; QA independently validates parity; MASTER confirms canonical stack; HARDWARE implements only the approved consumer contract.
+
+ 
+## PHX-HARDWARE UTC15 — GPIO pre-narrowing guard and validation-lab correction
+
+**Recorded:** 2026-12-01T15:37:17Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393), OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard  
+**Base:** #392@c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e  
+**Source/test head after this activation's correction:** 2d926703f681c1955030190a8d73079927b6995b
+
+Master's UTC14 decision selected the first-pulse review spine #389 → #392 → #393. The live #393 branch had already received a test-first GPIO pin-width correction: RED 911a5af77108974d5a4078d82f161e08ccdf754d, source fix 036e74a4271b3fecb4538f5cf97588f565b70d6e, followed by contract alignment 3e88a2cad39cf06e686a7358b34a65b5f4b2d66d, bounded-parser test alignment 579a09e81fe34bf290a38a03a6c6672f8f808ecc, and scoped rejection check 2eb05f4f6fd782a8d835685e271eff74fc0ac582.
+
+Source readback confirms both board sketches parse raw decimal GPIO values into wide integers with board maxima (ESP8266 0..16; ESP32 0..33) before persistence/narrowing, reject invalid role maps before Wi-Fi verification or persistence, and validate runtime pins before GPIO writes/pinMode. The ESP8266 role policy rejects flash pins, boot straps, UART0 pins and GPIO16 as an INPUT_PULLUP coin input while permitting GPIO16 for relay/LED roles. Both CoinPulseCapture headers retain their own supported-pin domain checks. These are source/host claims only; physical pin behavior is NOT TESTED.
+
+This activation found a Hardware-owned lab assertion defect at exact pre-correction head 2eb05f4f6fd782a8d835685e271eff74fc0ac582: runtime_pin_config_lab.py searched for saveConfig() and failed to recognize the real ESP32 call saveConfig(candidate). ESP8266 policy and mutation cases completed; the ESP32 source contract then raised "ESP32: invalid GPIO must return before Wi-Fi side effects and persistence". This was a test-harness false negative, not a demonstrated firmware failure. Commit 2d926703f681c1955030190a8d73079927b6995b changes the contract to recognize both saveCfg( and saveConfig( and adds a mutation proving that removal of the persistence call is rejected. No production sketch, header, controller API, journal, financial or COE source was changed in this correction.
+
+Pre-correction exact-head evidence at 2eb05f4f6fd782a8d835685e271eff74fc0ac582:
+- Poll [#46678620061](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620061): FAIL in exact-source job 142753406488 at the ESP32 persistence-order assertion; ESP32 PSA 3.3.13 and 4.0.0 jobs PASS.
+- Native [#46678620203](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620203): PASS, job 142753420504.
+- Full [#46678620218](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620218): FAIL at mandatory handover freshness (validation job 142753747148, step 3); ESP32 core install also failed external download HTTP 618 (job 142753747183); the other 13 target/platform jobs passed. No downstream bundle/simulation/signing/release evidence is claimed.
+
+Exact-head Poll/Native/Full on corrected source/test head 2d926703f681c1955030190a8d73079927b6995b and the following documentation-synchronized head are PENDING at this record. Coin and relay remain DENIED. Controller config_revision producer semantics/golden vectors and QA parity remain outside Hardware authority. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
+
+**Next exact action:** finish the narrow handover sync, run exact-head Poll/Native/Full, inspect the ESP32 source-contract result and retry only transient toolchain downloads; if Full reaches the controller parity gate, route it to CORE/QA without adding a placeholder field or weakening assertions. No merge, rebase, force-push, flashing, reset, live payment, migration, signing or deployment.
+
+
+## PHX-HARDWARE UTC15 follow-up — branch-specific mutation-anchor corrections
+
+**Recorded:** 2026-12-01T15:50Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**PR:** #393 OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard  
+**Current source/test SHA:** 4c35694acd3b3724b36608de01c4719f5b56a55a  
+**Parent:** 2f129c79290a161c4ae3e8574cade422af61b2d0
+
+Two test-harness false negatives were found and corrected without changing firmware behavior:
+
+1. At pre-correction source head 2eb05f4f6fd782a8d835685e271eff74fc0ac582, the GPIO persistence-order check searched for saveConfig() and missed the real ESP32 call saveConfig(candidate). Commit 2d926703f681c1955030190a8d73079927b6995b recognizes both saveCfg( and saveConfig( and adds a persistence-call-removal mutation.
+2. At docs head da4a6f8f023793afaa17dc3be9889c7fb190834d, Poll #46682950903 exact-source job 142769028716 failed because the invalid-return mutation removed the first return in the ESP32 save handler (the earlier timing-validation return), leaving the GPIO-invalid return intact. Commit 2f129c79290a161c4ae3e8574cade422af61b2d0 now targets the return immediately after the GPIO 400 response following validRuntimePins().
+3. At source head 2f129c79290a161c4ae3e8574cade422af61b2d0, Poll #46683414347 exact-source job 142770700458 and PR Poll #46683429356 exact-source job 142770748905 failed in esp32_timing_bounds_lab.py: the boot-deny mutation regex expected the old direct begin() startup form and could not match the new runtimePinConfigValid fail-closed branch followed by checked coinPulseCapture.begin(). The live setup still calls denyRemoteControl() before portal/network activity, and validate_boot_fail_closed_contract() passed before the mutation-anchor error. Commit 4c35694acd3b3724b36608de01c4719f5b56a55a updates the Hardware-owned mutation anchor to preserve both failClosedCoinCapture branches while removing only the deny call; no firmware sketch/header changed.
+
+Exact evidence read:
+- Poll at 2f129c: #46683414347 and #46683429356 fail only at the stale ESP32 boot-deny mutation anchor; PSA 3.3.13 passes, while the 4.0.0 PR attempt also encountered transient toolchain download HTTP 618.
+- Native at 2f129c: #46683429276 PASS.
+- Full at da4a6f: #46682965230 passes CI-0701 and handover freshness, then fails QA-owned Controller protocol parity at validation job 142769597282 step 14. Nine of 14 target jobs passed; five were cancelled after validation failure.
+- Full at 2f129c: #46683430045 fails mandatory handover freshness at validation job 142771245341 step 3 because the branch had advanced to 2f129c after the prior docs sync. Target jobs were still in progress at readback; no target matrix or parity result is transferred.
+
+Current exact-head Poll/Native/Full on 4c35694acd3b3724b36608de01c4719f5b56a55a and the next docs-synchronized head remain PENDING. These corrections are test-lab changes only; no coin, relay, finance, controller API, journal, migration, signer, witness or COE behavior changed.
+
+Coin/relay remain DENIED. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
+
+**Next exact action:** synchronize the current test head into the narrow handover and append-only ledger, then run exact-head Poll/Native/Full. If Poll passes and Full reaches controller parity, leave the config_revision producer contract with CORE and the semantic assertion with QA; do not add a placeholder or weaken tests.
+
+
+## PHX-HARDWARE UTC15 follow-up — output-sequence host fixture isolation
+
+**Recorded:** 2026-12-01T15:55Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**PR:** #393 OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard  
+**Current source/test SHA:** 04b1d4e7da4ac678ff96c094238768ec3b48b5cb  
+**Parent:** 4c35694acd3b3724b36608de01c4719f5b56a55a
+
+The corrected boot-deny mutation now matches the current runtimePinConfigValid + checked coinPulseCapture.begin() startup form. The next exact-source Poll advanced to output_enable_sequence_lab.py and exposed a separate host-fixture dependency omission.
+
+At source head 4c35694acd3b3724b36608de01c4719f5b56a55a, Poll runs #46684093305 and #46684116664 fail at step 15, "Verify relay and LED OFF latches are preloaded before output enable". The actual compiler error is in the macro-override host fixture: extracted configureRuntimePins() now references validRuntimePins(), runtimePinConfigValid and Serial, none of which were declared in output_enable_sequence_lab_cpp.py. The production sketch itself compiled in the PSA compatibility jobs (3.3.13 and 4.0.0 PASS). The failure is therefore an incomplete isolated harness, not evidence that production firmware lacks those symbols.
+
+Commit 04b1d4e7da4ac678ff96c094238768ec3b48b5cb adds a deliberately scoped fixture stub for validRuntimePins(), runtimePinConfigValid and Serial in output_enable_sequence_lab_cpp.py. The stub accepts the harness scenario so this lab remains focused on output-latch sequencing; the actual board pin policy is independently exercised by runtime_pin_config_lab.py. No production .ino or header changed.
+
+Current exact-head Poll/Native/Full on 04b1d4e7da4ac678ff96c094238768ec3b48b5cb and the following docs-synchronized head remain PENDING at this record. Prior Native #46683429276 at 2f129c passed, but it is not represented as an exact-head result for this later test-fixture change.
+
+The original #393 source fix remains bounded: wide decimal parse before narrowing, ESP8266 0..16 and ESP32 0..33 bounds, board-role validation before Wi-Fi/persistence, runtime validation before GPIO writes, and board-specific capture pin-domain checks. This remains source/host evidence only.
+
+Coin and relay remain DENIED. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
+
+**Next exact action:** synchronize 04b1d4e7da4ac678ff96c094238768ec3b48b5cb into the handover, then run exact-head Poll/Native/Full. If the output-sequence harness passes, continue to the next exact-source assertion; do not relax the latch-order test or change production behavior to satisfy a host fixture.
+
+
+## PHX-HARDWARE UTC15 — exact-head GPIO guard verification and controller-parity handoff
+
+**Recorded:** 2026-12-01T15:59Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**PR:** #393 OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard  
+**Exact docs HEAD tested:** 863a83dd64b91d06d51bc9e69c8542f1e8c0e554  
+**Source/test head:** 04b1d4e7da4ac678ff96c094238768ec3b48b5cb  
+**Base:** #392@c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e
+
+### Exact-head CI
+
+- Poll [#46685306457](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46685306457): **PASS 3/3**. Exact-source job 142777527058 PASS; ESP32 PSA 3.3.13 job 142777527648 PASS; ESP32 PSA 4.0.0 job 142777527555 PASS.
+- Native synthetic journal [#46685305950](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46685305950): **PASS**, job 142777550857.
+- Full [#46685306761](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46685306761): **TERMINAL VALIDATION FAIL**. CI-0701 docs-sync job 142777731572 PASS; mandatory handover freshness passed (validation advanced to step 14); QA-owned Controller protocol parity failed at step 14 in validation job 142777872043. At readback 11/14 target/platform jobs had completed PASS and three (Android, ESP32, x86_64) were still in progress; therefore no 14/14 terminal target matrix is claimed. Update bundle and V04 browser simulation were skipped; no signing or publication occurred.
+
+### Exact-source test output
+
+At exact source/test SHA 04b1d4e7da4ac678ff96c094238768ec3b48b5cb:
+- Actual bounded coin-pulse C++ queue host runtime: ESP8266 10 scenarios PASS; ESP32 8 scenarios PASS.
+- Runtime GPIO policy: ESP8266 PASS and ESP32 PASS.
+- GPIO failure injection: ESP8266 and ESP32 PASS, including missing invalid-return, missing persistence, UART0, duplicate-role, flash, boot-strap, decimal-overflow, widened capture pin-domain and ESP32 input-only relay guards.
+- ESP8266 capability check: GPIO16 coin INPUT_PULLUP DENIED; GPIO16 relay/LED allowed.
+- ESP32 timing parser/range/overflow: 12 boundary/overflow cases PASS; 13 NVS write failure points PASS; 3/3 boot fail-closed mutations rejected.
+- Output sequencing: 4/4 checks PASS; active-high and active-low OFF levels were preloaded before OUTPUT mode; unsafe-order mutation rejected.
+- PSA SHA-256 source contract and failure injections PASS.
+- Log explicitly reports PHYSICAL_GPIO_OR_RELAY_ACCEPTANCE=0.
+
+### Controller parity is outside Hardware authority
+
+Exact source blob readback at docs HEAD 863a83:
+- Candidate ESP8266 sketch blob fb3adec70a518521971545691e9857055da87391: 0 occurrences of config_revision.
+- Candidate ESP32 sketch blob b6c88299a235c0e2ffea6e3679171bf261fdce7d: 0 occurrences.
+- Current main ESP8266 blob bfb94920eb0a189ca01d52e5443954fa133f5423: 1 occurrence.
+- Current main ESP32 blob 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0: 1 occurrence.
+
+Do not insert a placeholder config_revision. CORE must publish the authenticated producer contract and golden vectors; QA must approve semantic parity and failure behavior; MASTER must refresh the role/integration matrix and keep #394's former-base cleanup child separate. Current #394 remains OPEN / DRAFT at e7392f47040bf16bfee1668c7eafd081afad7cdf, based on former #393@4ea9fe; no automatic restack.
+
+### Classification
+
+- GPIO pin parsing/role contract and test harness: **CI VERIFIED / HOST ONLY**.
+- Target builds: partial exact Full readback; 11/14 PASS, 3 still running at readback; no complete target matrix.
+- Physical GPIO/electrical pulse recovery: **NOT TESTED**.
+- 150 power cuts and 30-device/24-hour soak: **NOT TESTED**.
+- Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff: **NOT ACCEPTED**.
+- Coin/relay: **DENIED**.
+- Production: **NO-GO**.
+
+No production sketch/header changed in the four lab corrections; no merge, rebase, force-push, flash, reset, live payment, migration, signing, release tag, deployment or cutover occurred. The prior append-only ledger prefix was preserved byte-for-byte.
+
+
+---
+
+## PHX-HARDWARE UTC16 — GPIO pre-narrowing guard terminal reconciliation
+
+**Recorded:** 2026-12-01T16:43Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393) — OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard`  
+**Exact documentation HEAD:** `6b244bcba78c8cf6b67b6530e488511512175418`  
+**Source/test HEAD:** `04b1d4e7da4ac678ff96c094238768ec3b48b5cb`  
+**Base:** #392@ `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e`
+
+### Source correction and scope
+
+The test-first GPIO correction is present on canonical #393. Both ESP8266 and ESP32 parse raw decimal pin text into a wide signed integer with digit-by-digit range/overflow checks before any narrowing or persistence. Board-role validation runs before Wi-Fi verification/persistence; runtime validation runs before GPIO writes and `pinMode`; each `CoinPulseCapture.begin()` checks its board-supported coin pin before `digitalPinToInterrupt`.
+
+- ESP8266 accepts only 0..16, rejects flash GPIO6..11, boot straps 0/2/15, UART0 1/3, GPIO16 as the coin `INPUT_PULLUP` role, and duplicate roles; GPIO16 remains allowed for relay/LED.
+- ESP32 accepts only 0..33, rejects flash GPIO6..11, boot straps 0/2/5/12/15, input-only output roles above GPIO33, and duplicate roles.
+- The setup save handlers reject invalid raw values before Wi-Fi verification and persistence. ESP8266 narrows into `uint8_t` only after validation.
+- The host lab covers 255, 256, signed integer boundaries, huge decimal overflow, invalid decimal characters, role collisions, board capability restrictions, missing early return, missing persistence, and widened capture-domain mutations.
+
+The production correction is in `036e74a4271b3fecb4538f5cf97588f565b70d6e`; follow-on Hardware-owned source-contract/test corrections are recorded in the branch history through `04b1d4e7da4ac678ff96c094238768ec3b48b5cb`. No controller, receipt, finance, journal, migration, signer, witness or COE behavior changed.
+
+### Exact-head evidence — documentation HEAD `6b244bcba78c8cf6b67b6530e488511512175418`
+
+- Poll [#46686016029](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46686016029), attempt 3: **PASS 3/3** — exact-source job `142811168518`, ESP32 PSA 3.3.13 job `142811095375`, ESP32 PSA 4.0.0 job `142811098042`. The PSA 3.3.13 install failed twice with upstream HTTP 618 and passed on the third attempt; no source change was made to mask the infrastructure failure.
+- Native synthetic journal [#46686016422](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46686016422): **PASS**, job `142780065713`.
+- Full [#46686016221](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46686016221), attempt 2: CI-0701 PASS; mandatory handover freshness and HND-0700 PASS; validation job `142810502041` **FAIL** at Controller protocol parity step 14. All **14/14 target/platform builds PASS** after ESP8266 retry job `142810499119` passed. Update bundle, simulations, candidate gate, signing, release and publication were skipped after the parity gate.
+- Exact source readback: candidate ESP8266 blob `fb3adec70a518521971545691e9857055da87391` and ESP32 blob `b6c88299a235c0e2ffea6e3679171bf261fdce7d` each contain zero `config_revision` occurrences. Current main ESP8266 blob `bfb94920eb0a189ca01d52e5443954fa133f5423` and ESP32 blob `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each contain one. QA's `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` line 21 is a lexical `grep -q 'config_revision'`.
+
+### Classification and boundaries
+
+- GPIO raw parsing, role validation and failure injection: **CI VERIFIED / HOST ONLY**.
+- ESP32 PSA 3.3.13 and 4.0.0 compatibility: **CI VERIFIED** on the Poll workflow; Full target matrix: **14/14 CI VERIFIED**.
+- Full integration: **BLOCKED** by QA-owned controller parity; do not add a dummy `config_revision`, enable remote configuration, or weaken the deny-only assertion. CORE owns authenticated producer semantics/golden vectors; QA owns semantic parity; MASTER owns the coordination matrix.
+- Physical GPIO/electrical pulse/recovery: **NOT TESTED**. 150 controlled power cuts and 30-device/24-hour soak: **NOT TESTED**. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff: **NOT ACCEPTED**.
+- Coin and relay remain **DENIED**. HARDWARE ACCEPTED: **NO**. PRODUCTION READY: **NO-GO**.
+
+PR #394 remains a separate cleanup child based on former #393@4ea9fe; it is not automatically restacked. PRs #239, #254 and #283 remain separate open/unmerged stacks and were not modified. Cleanup #266 remains open / 0-of-7; COE #26 remains FROZEN / NO STAGING. The private Drive registry v11 was not available through the exposed connectors; Library search did not recover the canonical v11 file, and no older snapshot was substituted.
+
+**Next exact action:** QA replaces the lexical parity check with an independently reviewed deny-only semantic contract; CORE publishes authenticated revision semantics/golden vectors; MASTER refreshes the role/integration matrix. HARDWARE keeps #393 DRAFT and does not insert a placeholder field or take ownership of those contracts. No merge, rebase, force-push, flash, reset, live payment, migration, signing, release tag, deployment or cutover occurred.
+
+
+---
+
+## PHX-HARDWARE UTC17 — ESP32 UART0 runtime-pin reservation
+
+**Recorded:** 2026-12-01T17:02Z  
+**Master source:** [UTC16 ESP32 UART0 reservation report](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/blob/37558258b4468195f9aa75e4663ff6bfa32a7d92/coordination/phoenix/PHX_MASTER_UTC16_20261201_HW393_ESP32_UART0_RESERVATION_AND_COE26_REVALIDATION.md)  
+**Master-assigned task ID:** not supplied; recorded as `null` in BLAZE-COMMS/1  
+**Related completed task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393) — OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard`  
+**Exact source/test HEAD:** `75f42049b76948ed47ccb256fc68d9ca88b12cab`  
+**Base:** #392@ `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e`
+
+### Implemented source correction
+
+Master identified that ESP32 `Serial.begin(115200)` uses default UART0 TX=GPIO1 and RX=GPIO3, while the runtime-role validator and direct capture guard did not reserve either pin. Hardware now:
+
+- Rejects GPIO1 and GPIO3 in `validRuntimePins` for every ESP32 coin, relay and LED role.
+- Rejects GPIO1 and GPIO3 in `CoinPulseCapture::isSupportedCoinPin` before `digitalPinToInterrupt` or interrupt attachment.
+- Preserves the existing GPIO2 LED-only default exception; does not remap `Serial.begin`, enable coin/relay, or change controller/finance APIs.
+- Leaves the existing ESP8266 UART0 restrictions intact and adds exact per-pin mutation checks for both board headers.
+
+Source correction commit: `b626b8fbf0975d4d266768b6c40d66bdcc0fbbaa`. Test-first commit: `08e34f2193e72a71603ebe014ea8978334090eb1`. Test-contract corrections: `55d9584db68d2ecfc1e6cf6991d19f90b88f0619` and `75f42049b76948ed47ccb256fc68d9ca88b12cab`.
+
+### Test-first and regression coverage
+
+- Test-first RED at `08e34f2`: Poll exact-source job `142818575789` failed at the capture source-contract gate because ESP32 GPIO1/GPIO3 exclusions were absent. The runtime-role, direct-begin and no-side-effect cases were added before the firmware guard.
+- The first source-fix run exposed a false-positive mutation matcher: substring `pin != 1` also matched `pin != 15`. The matcher now uses exact word-boundary regexes and mutation-tests GPIO1 and GPIO3 separately on both ESP8266 and ESP32.
+- `runtime_pin_config_lab.py` tests GPIO1/GPIO3 in all six ESP32 role positions, removes the combined UART0 role guard as a mutation, and compiles the actual `configureRuntimePins` function with GPIO/pinMode counters; every invalid UART0 tuple must return with zero effects.
+- `coin_pulse_capture_contract.py` requires exact GPIO1/GPIO3 exclusions and mutation-tests removal of each capture guard on both boards.
+- `coin_pulse_capture_host_test.cpp` includes GPIO1/GPIO3 in the invalid ESP32 pin set; direct `begin()` must reject before interrupt mapping/attachment.
+- The default ESP32 tuple (coin 27, relay 26, LED 2) remains accepted; no coin/relay actuation is enabled.
+
+### Exact-head evidence at `75f42049b76948ed47ccb256fc68d9ca88b12cab`
+
+- Poll [#46697743199](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46697743199): **PASS 3/3** — exact-source job `142822365429`, ESP32 PSA 3.3.13 job `142822364907`, ESP32 PSA 4.0.0 job `142822365339`.
+- Native synthetic journal [#46697743289](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46697743289): **PASS**, job `142822472575`.
+- Full [#46697743151](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46697743151): CI-0701 **PASS**; validation stops at mandatory handover freshness because this source/test HEAD had not yet been recorded; target/platform matrix **14/14 PASS**. Controller parity was not reached in this run. The prior docs-head Full [#46695204187](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46695204187) had freshness/HND-0700 PASS and failed the separate QA-owned Controller protocol parity step 14, with 14/14 target builds PASS.
+
+### Classification and boundaries
+
+- ESP32 UART0 runtime-role and direct-capture exclusion: **CI VERIFIED / HOST ONLY** at `75f42049b76948ed47ccb256fc68d9ca88b12cab`.
+- ESP32 PSA 3.3.13 and 4.0.0 compatibility: **CI VERIFIED**; native synthetic journal: **CI VERIFIED**; target/platform build matrix: **14/14 CI VERIFIED**.
+- Full current-head integration: **NOT VERIFIED** until handover freshness is rerun at the docs successor; previous docs-head parity remains a QA-owned blocker. QA independent verification of UART0 roles/capture is **PENDING**.
+- Physical UART0 serial-line, relay/LED electrical pulse/recovery and device behavior: **NOT TESTED**. 150 controlled power cuts and 30-device/24-hour soak: **NOT TESTED**. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent release signoff: **NOT ACCEPTED**.
+- Coin and relay remain **DENIED**. HARDWARE ACCEPTED: **NO**. PRODUCTION READY: **NO-GO**.
+
+**Next exact action:** rerun Poll/Native/Full on this handover successor; confirm mandatory freshness/HND-0700 passes and Full reaches the QA-owned parity gate; request independent QA source-linked and compiled negative verification of GPIO1/GPIO3. Keep #393 DRAFT; do not merge, flash, reset, migrate, sign, tag, deploy or cut over.

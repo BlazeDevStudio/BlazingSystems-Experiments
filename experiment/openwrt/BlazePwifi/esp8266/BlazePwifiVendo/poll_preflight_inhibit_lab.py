@@ -706,7 +706,10 @@ def assert_startup_guard(source: str):
     required = re.compile(
         r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
         r"denyRemoteControl\s*\(\s*\)\s*;\s*"
-        r"(?:coinPulseCapture\s*\.\s*begin\s*\([^;]*\)\s*;\s*)?"
+        r"if\s*\(\s*!\s*runtimePinConfigValid\s*\)\s*\{\s*"
+        r"failClosedCoinCapture\s*\([^;]*\)\s*;\s*\}\s*"
+        r"else\s+if\s*\(\s*!\s*coinPulseCapture\s*\.\s*begin\s*\([^;]*\)\s*\)\s*\{\s*"
+        r"failClosedCoinCapture\s*\([^;]*\)\s*;\s*\}\s*"
         r"setupPortal\s*\(\s*\)\s*;\s*"
         r"connectSta\s*\(\s*\)\s*;"
     )
@@ -772,6 +775,12 @@ def verify_startup_and_registration_mutations(name: str, source: str):
         )),
         f"{name} late startup deny",
     )
+    expect_rejected(
+        lambda: assert_startup_guard(source.replace(
+            setup, setup.replace("if(!runtimePinConfigValid){", "if(false){", 1), 1
+        )),
+        f"{name} missing invalid-pin attach guard",
+    )
     disabled_setup = setup.replace(
         "denyRemoteControl();",
         "#if 0\n  denyRemoteControl();\n#endif",
@@ -800,7 +809,7 @@ def verify_startup_and_registration_mutations(name: str, source: str):
         f"{name} remote-config actuation enable",
     )
     print(f"STARTUP_DENY_AND_REGISTER_DISCARD_PASS {name}")
-    print(f"STARTUP_AND_CONFIG_MUTATIONS_REJECTED {name} 7/7")
+    print(f"STARTUP_AND_CONFIG_MUTATIONS_REJECTED {name} 8/8")
 
 
 

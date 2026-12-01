@@ -46,6 +46,34 @@ int runCoinPin=27, runLedPin=2, runRelayPin=26, maxWifiRetries=6, wifiFailures=0
 uint16_t runDebounceMs=40, runPulseGroupMs=400;
 String activeTarget, pendingTarget, pendingNonce, setupApName;
 CoinPulseCapture coinPulseCapture;
+
+bool runtimePinConfigValid=true;
+
+bool parseGpioNumber(const char *text,int maximum,int &value){
+  if(!text || !*text || maximum<0) return false;
+  int parsed=0;
+  for(const char *cursor=text;*cursor;++cursor){
+    if(*cursor<'0'||*cursor>'9') return false;
+    int digit=*cursor-'0';
+    if(parsed>maximum/10 || (parsed==maximum/10 && digit>maximum%10)) return false;
+    parsed=parsed*10+digit;
+  }
+  value=parsed;
+  return true;
+}
+
+bool validRuntimePins(int coinPin,int relayPin,int ledPin){
+  if(coinPin<0||coinPin>33||relayPin<0||relayPin>33||ledPin<0||ledPin>33) return false;
+  if((coinPin>=6&&coinPin<=11)||(relayPin>=6&&relayPin<=11)||(ledPin>=6&&ledPin<=11)) return false;
+  // GPIO1/TX and GPIO3/RX are UART0 defaults used by Serial.begin; reserve every runtime role.
+  if(coinPin==1||coinPin==3||relayPin==1||relayPin==3||ledPin==1||ledPin==3) return false;
+  // Original ESP32 strapping pins: GPIO0/2/5/12/15. Keep coin/relay off all straps;
+  // GPIO2 remains the existing LED-only default and is not physically qualified.
+  if(coinPin==0||coinPin==2||coinPin==5||coinPin==12||coinPin==15||
+     relayPin==0||relayPin==2||relayPin==5||relayPin==12||relayPin==15||
+     ledPin==0||ledPin==5||ledPin==12||ledPin==15) return false;
+  return coinPin!=relayPin && coinPin!=ledPin && relayPin!=ledPin;
+}
 BLAZE_COIN_CAPTURE_ISR_ATTR void coinPulseIsr() {
   coinPulseCapture.recordFromIsr(millis(), runDebounceMs);
 }
@@ -237,6 +265,11 @@ int jsonInt(const String &r,const String &k,int def){
 }
 
 void configureRuntimePins(int coinPin,int relayPin,int ledPin){
+  if(!validRuntimePins(coinPin,relayPin,ledPin)){
+    runtimePinConfigValid=false;
+    Serial.println("CRITICAL: refusing invalid runtime GPIO tuple before pinMode; outputs remain denied.");
+    return;
+  }
   if(runLedPin!=ledPin) writeLogical(runLedPin,false,runLedActiveHigh);
   if(runRelayPin!=relayPin) writeLogical(runRelayPin,false,runRelayActiveHigh);
   runCoinPin=coinPin; runRelayPin=relayPin; runLedPin=ledPin;
@@ -337,6 +370,14 @@ void setupPortal(){
       web.send(400,"text/plain","Timing values must be whole decimal milliseconds (debounce 1..2000; pulse group 10..10000). Settings were NOT saved.");
       return;
     }
+    int coinPin=0,ledPin=0,relayPin=0;
+    if(!parseGpioNumber(web.arg("coin").c_str(),33,coinPin) ||
+       !parseGpioNumber(web.arg("led").c_str(),33,ledPin) ||
+       !parseGpioNumber(web.arg("relay").c_str(),33,relayPin) ||
+       !validRuntimePins(coinPin,relayPin,ledPin)){
+      web.send(400,"text/plain","GPIO values must be whole decimal pins with a safe ESP32 coin/relay/LED role map. Settings were NOT saved.");
+      return;
+    }
     if(!verifyWifi(newSsid,newPass)){
       web.send(400,"text/plain","Wi-Fi verification failed. Settings were NOT saved. Setup mode remains active.");
       if(!cfg.ssid.isEmpty()) WiFi.begin(cfg.ssid.c_str(),cfg.pass.c_str());
@@ -344,7 +385,7 @@ void setupPortal(){
     }
     Config candidate=cfg;
     candidate.ssid=newSsid; candidate.pass=newPass; candidate.server=web.arg("server"); if(web.arg("k").length()) candidate.key=web.arg("k"); candidate.id=web.arg("id");
-    candidate.coinPin=web.arg("coin").toInt(); candidate.insertLedPin=web.arg("led").toInt(); candidate.relayPin=web.arg("relay").toInt();
+    candidate.coinPin=coinPin; candidate.insertLedPin=ledPin; candidate.relayPin=relayPin;
     candidate.coinDebounceMs=newDebounceMs; candidate.pulseGroupMs=newPulseGroupMs;
     candidate.coinActiveLow=web.arg("cl")!="0"; candidate.relayActiveHigh=web.arg("rh")!="0"; candidate.ledActiveHigh=web.arg("lh")!="0";
     if(!saveConfig(candidate)){
@@ -434,12 +475,21 @@ void setup(){
     fsReady=false;
     Serial.println("CRITICAL: Vendo sequence journal is corrupt; coin relay will stay disabled.");
   } else if(!fsReady) Serial.println("CRITICAL: LittleFS unavailable; relay remains disabled.");
+  if(!validRuntimePins(cfg.coinPin,cfg.relayPin,cfg.insertLedPin) || !runtimePinConfigValid){
+    runtimePinConfigValid=false;
+    Serial.println("CRITICAL: stored GPIO tuple is invalid; using safe pin defaults in RAM and keeping coin admission denied.");
+    cfg.coinPin=27;cfg.insertLedPin=2;cfg.relayPin=26;
+  }
   runCoinPin=cfg.coinPin; runLedPin=cfg.insertLedPin; runRelayPin=cfg.relayPin;
   runCoinActiveLow=cfg.coinActiveLow; runRelayActiveHigh=cfg.relayActiveHigh; runLedActiveHigh=cfg.ledActiveHigh;
   runDebounceMs=cfg.coinDebounceMs; runPulseGroupMs=cfg.pulseGroupMs;
   configureRuntimePins(runCoinPin,runRelayPin,runLedPin);
   denyRemoteControl();
-  coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);
+  if(!runtimePinConfigValid){
+    failClosedCoinCapture("CRITICAL: stored GPIO configuration invalid; coin interrupt not attached; admission disabled.");
+  } else if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {
+    failClosedCoinCapture("CRITICAL: coin interrupt pin or handler is invalid; admission disabled.");
+  }
   setupPortal(); connectSta();
 }
 

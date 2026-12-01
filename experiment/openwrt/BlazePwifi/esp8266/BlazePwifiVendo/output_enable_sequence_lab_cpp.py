@@ -8,6 +8,12 @@ CPP = r'''
 #include <vector>
 
 static constexpr int HIGH=1, LOW=0, INPUT_PULLUP=2, OUTPUT=3;
+
+// This fixture isolates output-latch sequencing; board pin policy is exercised
+// separately by runtime_pin_config_lab.py.
+bool runtimePinConfigValid=true;
+bool validRuntimePins(int,int,int){ return true; }
+struct SerialStub { void println(const char*) {} } Serial;
 struct Event { int kind; int pin; int value; };
 std::vector<Event> events;
 void digitalWrite(int pin,int level){ events.push_back({1,pin,level}); }
