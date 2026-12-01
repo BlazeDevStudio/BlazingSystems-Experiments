@@ -1,3 +1,20 @@
+## PHX-MASTER UTC06 — COE #26 exact runtime tree and admission matrix (2026-12-01T06:39Z)
+
+| Gate / evidence | Exact result | Disposition |
+|---|---|---|
+| Source pin | Experiments 6d4c9b487af4d768c4d7627654d119417fcc6e00 | Historical intake pin; not reconciled to route manifest f4e8a891 or live main 6be5d19 |
+| Destination candidate | COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12 | Draft candidate only |
+| Runtime path/blob/mode parity | 61/61 source, 61/61 destination, 61/61 modes | Recorded runtime identities match these exact trees |
+| Intake summary | Says 47 identical / 14 derived; rows compute 46 / 15 | BLOCKED — correct summary or source rows |
+| Derived tests | 15 manifest / 14 map; voucher_txn_journal.sh missing; run_focus.sh and member_txn_journal.sh hashes stale | BLOCKED — owner refresh required |
+| Legal path inventory | 9 source legal paths; 4 destination paths; 3 mapped gaps; 2 UI paths have no route | BLOCKED — Rental/QA/UI owner and legal review |
+| Admission flags | source_admission_complete=false; release_authorized=false; hardware_tested=false; full_ci_tested=false | NO ADMISSION |
+| Migration plan | G1/G2 called resolved/removed; 95% software readiness claimed | Contradicts intake; owner correction required |
+| Exact-head candidate CI | Five workflows CANCELLED; combined status empty | NO CI ACCEPTANCE |
+| Destination staging | None performed | FROZEN / NO STAGING |
+
+The Master-owned offline verifier and synthetic tests are in coordination/phoenix/verify_source_intake_tree.py and test_verify_source_intake_tree.py. They check recorded runtime blobs and modes from full non-truncated snapshots only. They do not approve licenses, tests, functionality, CI, hardware or release. No source/destination file was changed.
+
 ## PHX-MASTER UTC05 — live branch, role CI and integration hold (2026-12-01T05:38Z)
 
 **Live refs (re-read this activation):** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 is OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`.

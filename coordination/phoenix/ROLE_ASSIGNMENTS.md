@@ -1,3 +1,21 @@
+## PHX-MASTER UTC06 — live owner heads and exact-head CI (2026-12-01T06:39Z)
+
+Starting Master HEAD: d837c1757602f6c6df2bbb0f65f402f4ec0debe5. Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 2fbd2475e9f54878c316fa7cea2f228386b0e859; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 candidate b382d233ff06c8791b1028bed3c617cc7b670d12. Routing manifest e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY; PHX-MASTER target is null.
+
+| Role / PR | Current exact head | Exact-head evidence |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS. CORE remains reserved; no Master edits. |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full #45622918468 FAIL at mandatory handover freshness. ESP32 job #139235967636 fails: mbedtls/sha256.h missing under ESP32 core 4.0.0. API21/23 #45622918364, native-auth/recovery #45622918551, APK identity #45622918340 PASS. |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical COM/adapter acceptance NOT TESTED. |
+| HARDWARE #389 | docs 65af8f4592ba58477f39088e96421a51c3563ab4; source/test c9433a2fff9344bb5106960f2b9e6c6b117387c1 | Poll #46582535650 PASS; Native #46582535626 PASS; Full #46582535676 FAIL at Controller protocol parity step 14; 14/14 target/platform builds PASS. PR body retains stale prior-run text; HARDWARE owns refresh. |
+| HARDWARE #254 | 4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94 | Focused header, SHA256 compatibility, Native and Full PASS; separate legacy-base lab-only stack. |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic #43633486963 PASS; native COM suite not invoked. |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head workflow. |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow. |
+
+HARDWARE P0 #177's body still points at an older head; latest owner checkpoint #7301680170 carries current PR #389 refs. Do not rewrite Hardware-owned records. COE #26 has five CANCELLED exact-head workflows and no combined statuses. Cleanup #266 remains OPEN / 0-of-7. CORE automation remains owner-reserved and untouched. PRODUCTION NO-GO.
+
 ## PHX-MASTER UTC05 — current owner heads, CI and stack separation (2026-12-01T05:38Z)
 
 **Starting Master HEAD:** `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`. **Live refs (re-read this activation):** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 is OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`.

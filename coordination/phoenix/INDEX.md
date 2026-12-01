@@ -1,3 +1,11 @@
+## PHX-MASTER UTC06 — COE #26 exact tree parity and reusable verifier (2026-12-01T06:39Z)
+
+- Starting Master HEAD: d837c1757602f6c6df2bbb0f65f402f4ec0debe5; current refs and owner CI are recorded in ROLE_ASSIGNMENTS.md.
+- Exact 61-row runtime tree audit, intake/map contradictions, route-aware license-path inventory and owner actions: [UTC06 audit report](PHX_MASTER_UTC06_20261201_COE26_EXACT_TREE_PARITY_AND_REUSABLE_VERIFIER.md).
+- New read-only exact-tree verifier: [verify_source_intake_tree.py](verify_source_intake_tree.py); synthetic regression suite: [test_verify_source_intake_tree.py](test_verify_source_intake_tree.py). Local scratch py_compile PASS; 11/11 tests PASS.
+- Master PR #288 remains OPEN / DRAFT / UNMERGED. COE PR #26 remains FROZEN / NO STAGING. Cleanup #266 remains OPEN / 0-of-7. Private registry v11/newer corrections NOT RECOVERED. CORE remains owner-reserved.
+- No destination staging, subsystem source changes, merges, releases, flashes, secret provisioning, physical tests or payment operations. PRODUCTION NO-GO.
+
 ## PHX-MASTER UTC05 — current checkpoint and first-pulse architecture disposition (2026-12-01T05:38Z)
 
 **Live refs (re-read this activation):** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 is OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`.
