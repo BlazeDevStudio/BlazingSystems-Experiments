@@ -619,11 +619,43 @@ def verify_schedule_model() -> tuple[int, int]:
     print("POLL_WINDOW_IDLE_POLL_BLOCK_MODEL_PASS polls=1 samples=0")
     return pulse_width_ms // period_ms, duration_ms // period_ms
 
+
+def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
+    """A pin registration alone is not a pulse-capture path.
+
+    The callback must actually publish loop-visible pulse state. These
+    negative fixtures catch empty, output-only, non-volatile and unused
+    counters, plus a declaration without a definition.
+    """
+    probes = (
+        ("empty-handler", "void coinIsr() {}"),
+        ("status-output-only", "void coinIsr() { digitalWrite(statusPin, HIGH); }"),
+        ("nonvolatile-counter", "uint32_t coinPulseCount=0; void coinIsr() { coinPulseCount++; }"),
+        ("volatile-counter-not-consumed", "volatile uint32_t coinPulseCount=0; void coinIsr() { coinPulseCount++; }"),
+        ("prototype-only", "void coinIsr();"),
+    )
+    for label, handler in probes:
+        mutant = (
+            source + "\\n" + handler + "\\n"
+            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\\n"
+        )
+        try:
+            assert_first_pulse_gap_source(mutant, board)
+        except AssertionError as error:
+            if "coin interrupt capture path changed" in str(error):
+                raise AssertionError(
+                    f"{board}: inert coin-pin ISR was misclassified as capture: {label}"
+                ) from error
+            raise
+    print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED {board} cases={len(probes)}")
+    return len(probes)
+
 def main() -> int:
     mutation_count = 0
     deny_mutation_count = 0
     interrupt_mutation_count = 0
     non_coin_interrupt_decoy_count = 0
+    inert_coin_isr_decoy_count = 0
     deadline_mutation_count = 0
     for board, path in SKETCHES.items():
         source = path.read_text(encoding="utf-8")
@@ -632,6 +664,7 @@ def main() -> int:
         rejected, ignored = verify_interrupt_capture_marker_mutations(source, board)
         interrupt_mutation_count += rejected
         non_coin_interrupt_decoy_count += ignored
+        inert_coin_isr_decoy_count += verify_inert_coin_interrupt_decoys(source, board)
         deadline_mutation_count += verify_poll_deadline_refresh_mutations(source, board)
         assert_deny_only_poll_preflight(source, board)
         mutation_count += verify_mutations(source, board)
@@ -640,6 +673,7 @@ def main() -> int:
     print("P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent")
     print(f"FIRST_PULSE_INTERRUPT_MARKER_MUTATIONS_REJECTED cases={interrupt_mutation_count}")
     print(f"FIRST_PULSE_NON_COIN_INTERRUPT_DECOYS_IGNORED cases={non_coin_interrupt_decoy_count}")
+    print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED cases={inert_coin_isr_decoy_count}")
     print(f"POLL_DEADLINE_REFRESH_MUTATIONS_REJECTED cases={deadline_mutation_count}")
     observed, loop_ticks = verify_schedule_model()
     print("POLL_WINDOW_DEFERRAL_SOURCE_PASS boards=2")
