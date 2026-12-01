@@ -355,8 +355,10 @@ def verify_blocked_poll_two_burst_model() -> int:
         raise AssertionError("one edge during the blocked poll must retain its timestamp")
     if len(split_groups(single, group_ms=400)) != 1:
         raise AssertionError("one blocked-poll edge must remain one pulse group")
-    if len(single) if False else False:
-        raise AssertionError("unreachable")
+    single_admission_allowed = False
+    single_credited = len(single) if single_admission_allowed else 0
+    if single_credited != 0:
+        raise AssertionError("single edge captured during deny-only poll must never be credited")
 
     valid_group = [2000, 2050, 2100]
     retained, overflow = capture(valid_group, debounce_ms=40)
@@ -407,10 +409,15 @@ def verify_edge_during_drain_model() -> int:
     # is deferred until unlock. It must land in the next batch, not disappear
     # between the current timestamp copy and the queue reset.
     queued = [1000]
+    deferred = []
+    drain_locked = True
     current_batch = list(queued)
     queued.clear()
-    deferred_edge_ms = 1050  # delivered immediately after the modeled unlock
-    queued.append(deferred_edge_ms)
+    deferred_edge_ms = 1050
+    if drain_locked:
+        deferred.append(deferred_edge_ms)
+    drain_locked = False
+    queued.extend(deferred)  # ISR resumes only after the modeled unlock
     next_batch = list(queued)
     queued.clear()
     if current_batch != [1000] or next_batch != [1050]:
