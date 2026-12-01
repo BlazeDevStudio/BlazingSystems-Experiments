@@ -4678,3 +4678,27 @@ Current exact-head Poll/Native/Full on 4c35694acd3b3724b36608de01c4719f5b56a55a 
 Coin/relay remain DENIED. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
 
 **Next exact action:** synchronize the current test head into the narrow handover and append-only ledger, then run exact-head Poll/Native/Full. If Poll passes and Full reaches controller parity, leave the config_revision producer contract with CORE and the semantic assertion with QA; do not add a placeholder or weaken tests.
+
+
+## PHX-HARDWARE UTC15 follow-up — output-sequence host fixture isolation
+
+**Recorded:** 2026-12-01T15:55Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**PR:** #393 OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard  
+**Current source/test SHA:** 04b1d4e7da4ac678ff96c094238768ec3b48b5cb  
+**Parent:** 4c35694acd3b3724b36608de01c4719f5b56a55a
+
+The corrected boot-deny mutation now matches the current runtimePinConfigValid + checked coinPulseCapture.begin() startup form. The next exact-source Poll advanced to output_enable_sequence_lab.py and exposed a separate host-fixture dependency omission.
+
+At source head 4c35694acd3b3724b36608de01c4719f5b56a55a, Poll runs #46684093305 and #46684116664 fail at step 15, "Verify relay and LED OFF latches are preloaded before output enable". The actual compiler error is in the macro-override host fixture: extracted configureRuntimePins() now references validRuntimePins(), runtimePinConfigValid and Serial, none of which were declared in output_enable_sequence_lab_cpp.py. The production sketch itself compiled in the PSA compatibility jobs (3.3.13 and 4.0.0 PASS). The failure is therefore an incomplete isolated harness, not evidence that production firmware lacks those symbols.
+
+Commit 04b1d4e7da4ac678ff96c094238768ec3b48b5cb adds a deliberately scoped fixture stub for validRuntimePins(), runtimePinConfigValid and Serial in output_enable_sequence_lab_cpp.py. The stub accepts the harness scenario so this lab remains focused on output-latch sequencing; the actual board pin policy is independently exercised by runtime_pin_config_lab.py. No production .ino or header changed.
+
+Current exact-head Poll/Native/Full on 04b1d4e7da4ac678ff96c094238768ec3b48b5cb and the following docs-synchronized head remain PENDING at this record. Prior Native #46683429276 at 2f129c passed, but it is not represented as an exact-head result for this later test-fixture change.
+
+The original #393 source fix remains bounded: wide decimal parse before narrowing, ESP8266 0..16 and ESP32 0..33 bounds, board-role validation before Wi-Fi/persistence, runtime validation before GPIO writes, and board-specific capture pin-domain checks. This remains source/host evidence only.
+
+Coin and relay remain DENIED. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
+
+**Next exact action:** synchronize 04b1d4e7da4ac678ff96c094238768ec3b48b5cb into the handover, then run exact-head Poll/Native/Full. If the output-sequence harness passes, continue to the next exact-source assertion; do not relax the latch-order test or change production behavior to satisfy a host fixture.
