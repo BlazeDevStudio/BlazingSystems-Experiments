@@ -34,3 +34,18 @@ Coin/relay admission remains DENIED. No hardware flashing, device reset, live pa
 ## Next
 
 Rerun exact-head Poll/Native/Full after synchronized docs. Resolve authenticated `config_revision` producer/golden vectors with CORE and independent QA before any positive admission or consumer implementation.
+
+
+## PHX-HARDWARE UTC12 terminal exact-head reconciliation
+
+Recorded: 2026-12-01T12:50Z
+
+- **Terminal docs HEAD:** `1db0f006891166c799102b2e6d6a5e3cd974636d`.
+- Poll [#46649060411](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46649060411): **PASS 3/3** — exact-source job `142648002930`, ESP32 PSA 4.0.0 job `142648003385`, ESP32 PSA 3.3.13 job `142648003582`.
+- Native [#46649060574](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46649060574): **PASS**, job `142648003573`.
+- Full [#46649060682](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46649060682): **TERMINAL FAIL**. Mandatory handover freshness passed (validation job `142648279430`, step 3); controller protocol parity failed (same job, step 14). All **14/14 target/platform jobs PASS**: ESP8266, ESP32, Android, Ruijie, x86_64 and Orange Pi variants. Update bundle, V04 simulations, signing and release/publication remain skipped after validation failure.
+- Exact parity recheck: candidate ESP8266 blob `0f5061c04c80b01ed15b2fa04aa9699e315724ea` and ESP32 blob `a919f6d85b13c67c0019fd6d30fefb2416e0cd3b` have zero `config_revision` occurrences; main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` and `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` have one each. QA check is lexical; CORE owns authenticated producer semantics/golden vectors, QA owns independent semantic parity, HARDWARE owns consumers.
+- The pending-event fail-closed source change remains CI VERIFIED; it does not resolve idle-poll deny/discard, protocol parity, or physical acceptance.
+- Coin/relay remain DENIED. Physical GPIO/electrical acceptance, 150 power cuts, 30-device/24-hour soak remain NOT TESTED. Signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- **Next exact action:** CORE publishes the authenticated versioned controller producer contract and golden vectors; QA independently validates semantic parity; MASTER resolves stack selection; HARDWARE implements only the reviewed consumer and reruns exact-head Full.
+
