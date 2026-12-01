@@ -15,8 +15,8 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py'
-      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_host_test.cpp'
-      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_host/stubs/**'
+      - 'experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host_test.cpp'
+      - 'experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host/stubs/**'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_lab.py'
@@ -83,11 +83,12 @@ jobs:
       - name: Compile and execute the actual bounded capture queue for ESP8266 and ESP32
         run: |
           set -eu
-          ROOT=experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo
-          STUBS="$ROOT/coin_pulse_capture_host/stubs"
-          TEST="$ROOT/coin_pulse_capture_host_test.cpp"
-          ESP8266_HEADERS=experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo
-          ESP32_HEADERS=experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32
+          ROOT=experiment/openwrt/BlazePwifi
+          HOST="$ROOT/tests/host"
+          STUBS="$HOST/coin_pulse_capture_host/stubs"
+          TEST="$HOST/coin_pulse_capture_host_test.cpp"
+          ESP8266_HEADERS="$ROOT/esp8266/BlazePwifiVendo"
+          ESP32_HEADERS="$ROOT/esp32/BlazePwifiVendo32"
           TMP="$(mktemp -d)"
           trap 'rm -rf "$TMP"' EXIT
           for BOARD in ESP8266 ESP32; do
