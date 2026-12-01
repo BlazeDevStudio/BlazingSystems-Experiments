@@ -152,3 +152,14 @@ The module-boundary contract now covers process-launch paths outside the standar
 - No `.ino`/`.h`, controller API, CGI, journal, finance, signer, witness, migration or runtime firmware behavior changed. Native journal NOT RUN; physical acceptance NOT TESTED; coin/relay DENIED; production NO-GO.
 
 Updated UTC: 2026-12-01T19:44:00Z
+
+## UTC19 terminal docs-head Full — parity remains blocked
+
+- Full [#46729952157](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729952157), docs head `568fc873026179a71084629c31dafb2b91133719`: terminal FAIL at Controller protocol parity, validation job `142938406656`, step 14. Mandatory handover freshness, HND-0700 and CI-0701 PASS. Target/platform matrix 14/14 PASS; downstream update-bundle, simulations, signing, prerelease and release jobs skipped.
+- Poll [#46729952130](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729952130), source/test `ad92c98cb351932d59a4e8334028a03fdcfdde0d`: PASS 3/3; exact-source `142938245839`, ESP32 PSA 3.3.13 `142938246449`, PSA 4.0.0 `142938246455` all PASS. 33/33 module-boundary mutations rejected; ledger append-only and handover-sync guards PASS.
+- This supersedes source-head Full #46729231462 freshness failure. The docs-head run passes freshness and reaches the unchanged controller-parity blocker. No response-signature contract was invented.
+- Current-main register/poll/coin response parity remains a CORE/QA dependency; see [#283 comment 6883020442](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/283#issuecomment-6883020442). #283 current ESP32 compile fails on missing `mbedtls/sha256.h`; `quarantinePending()` is definition-only in both sketches.
+- #239 head `d83b715b116185107737fef721c2eece8feebf39` remains Phase-A deny. #254 head `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` remains DRAFT; its latest Full validation/target matrix passed, while production signing/release stayed skipped. #266 remains 0/7 accepted.
+- Registry v11 unavailable (no Drive connector; exact-name Library listing searched 1,222 items; no v11 match; older v5 not substituted). No `.ino`/`.h`, finance, journal, signer, witness, migration, relay or coin path changed. Native journal NOT RUN; physical acceptance NOT TESTED; production NO-GO.
+
+Updated UTC: 2026-12-01T19:49:30Z
