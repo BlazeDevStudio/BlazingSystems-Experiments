@@ -88,7 +88,7 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
         coin_max, output_max = 33, 33
         defaults = ("cfg.coinPin=27;", "cfg.insertLedPin=2;", "cfg.relayPin=26;")
         require(all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 1", "pin != 3", "pin != 5", "pin != 12", "pin != 15")),
-                "ESP32: CoinPulseCapture.begin must reject flash/strapping/out-of-range coin pins")
+                "ESP32: CoinPulseCapture.begin must reject flash/UART0/strapping/out-of-range coin pins")
 
     setup = mask_non_code(extract_function(source, "void setup()"))
     setup_guard = setup.find("validRuntimePins(cfg.coinPin,cfg.relayPin,cfg.insertLedPin)")
@@ -228,7 +228,7 @@ void writeLogical(int pin, bool logicalOn, bool activeHigh) {
 }
 void pinMode(int pin, int mode) { (void)pin; (void)mode; ++gpioEffects; }
 void digitalWrite(int pin, int level) { (void)pin; (void)level; ++gpioEffects; }
-""" + valid_fn + "\\n" + configure_fn + r"""
+""" + valid_fn + "\n" + configure_fn + r"""
 int main() {
     const int invalid[][3] = {
         {1,26,2}, {3,26,2},
@@ -242,7 +242,7 @@ int main() {
         if (runtimePinConfigValid) return 1;
         if (gpioEffects != 0) return 2;
     }
-    std::cout << "RUNTIME_GPIO_NO_SIDE_EFFECT_PASS ESP32 UART0\\n";
+    std::cout << "RUNTIME_GPIO_NO_SIDE_EFFECT_PASS ESP32 UART0\n";
     return 0;
 }
 """

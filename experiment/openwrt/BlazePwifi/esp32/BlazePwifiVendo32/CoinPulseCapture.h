@@ -25,10 +25,10 @@ class CoinPulseCapture {
   enum { kMaxPulses = 20 };
 
   static bool isSupportedCoinPin(int pin) {
-    // INPUT_PULLUP-capable original ESP32 GPIOs only; reserve flash and boot straps.
+    // INPUT_PULLUP-capable original ESP32 GPIOs only; reserve flash, UART0 and boot straps.
     return pin >= 0 && pin <= 33 &&
            !(pin >= 6 && pin <= 11) &&
-           pin != 0 && pin != 2 && pin != 5 && pin != 12 && pin != 15;
+           pin != 0 && pin != 1 && pin != 2 && pin != 3 && pin != 5 && pin != 12 && pin != 15;
   }
 
 

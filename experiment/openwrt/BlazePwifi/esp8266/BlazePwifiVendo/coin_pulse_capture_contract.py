@@ -38,7 +38,7 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
             raise AssertionError("ESP8266: begin must reject strap/UART0/GPIO16 coin-input pins")
     else:
         if not all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 1", "pin != 3", "pin != 5", "pin != 12", "pin != 15")):
-            raise AssertionError("ESP32: begin must reject unsupported, flash and strapping coin-input pins")
+            raise AssertionError("ESP32: begin must reject unsupported, flash, UART0 and strapping coin-input pins")
     if not re.search(r"const int interrupt\s*=\s*digitalPinToInterrupt\s*\(\s*pin\s*\)", begin):
         raise AssertionError(f"{board}: begin must resolve the board interrupt mapping once")
     if not re.search(r"_interrupt\s*=\s*interrupt\s*;", begin):

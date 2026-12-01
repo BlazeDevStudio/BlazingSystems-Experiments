@@ -65,6 +65,8 @@ bool parseGpioNumber(const char *text,int maximum,int &value){
 bool validRuntimePins(int coinPin,int relayPin,int ledPin){
   if(coinPin<0||coinPin>33||relayPin<0||relayPin>33||ledPin<0||ledPin>33) return false;
   if((coinPin>=6&&coinPin<=11)||(relayPin>=6&&relayPin<=11)||(ledPin>=6&&ledPin<=11)) return false;
+  // GPIO1/TX and GPIO3/RX are UART0 defaults used by Serial.begin; reserve every runtime role.
+  if(coinPin==1||coinPin==3||relayPin==1||relayPin==3||ledPin==1||ledPin==3) return false;
   // Original ESP32 strapping pins: GPIO0/2/5/12/15. Keep coin/relay off all straps;
   // GPIO2 remains the existing LED-only default and is not physically qualified.
   if(coinPin==0||coinPin==2||coinPin==5||coinPin==12||coinPin==15||
