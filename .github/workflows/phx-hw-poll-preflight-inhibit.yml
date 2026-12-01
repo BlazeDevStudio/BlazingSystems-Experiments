@@ -5,10 +5,13 @@ on:
       - 'phoenix/hw-active-v06-output-guard-offsets-*'
       - 'phoenix/hw-esp32-nvs-partial-commit-*'
       - 'phoenix/hw-poll-window-deferral-*'
+      - 'phoenix/hw-first-pulse-capture-*'
   pull_request:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/CoinPulseCapture.h'
+      - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/CoinPulseCapture.h'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process.py'
