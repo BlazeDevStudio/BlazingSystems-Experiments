@@ -92,11 +92,11 @@ Complete the docs-synchronized exact-head Full run. Preserve any remaining contr
 ## UTC01 follow-up — scope interrupt markers to the configured coin input
 
 **Observed:** 2026-12-01T01:56Z  
-**Source/test HEAD:** \`3ccfaa8eeda50508e90181fef749fc3f79749a79\`
+**Source/test HEAD:** `3ccfaa8eeda50508e90181fef749fc3f79749a79`
 
-The previous detector was too broad: it treated an interrupt attached to any pin as coin capture. The test-first RED commit \`14ca1c3543c9a62c999f557092de44c6ff91d4b9\` reproduced the false-positive on a synthetic \`statusPin\` ISR in Push Poll #46556664880, exact-source job \`142333358607\`.
+The previous detector was too broad: it treated an interrupt attached to any pin as coin capture. The test-first RED commit `14ca1c3543c9a62c999f557092de44c6ff91d4b9` reproduced the false-positive on a synthetic `statusPin` ISR in Push Poll #46556664880, exact-source job `142333358607`.
 
-The final correction in \`3ccfaa8eeda50508e90181fef749fc3f79749a79\` parses the balanced first argument of interrupt calls after masking comments and strings. Only a reference to \`runCoinPin\` or \`cfg.coinPin\` invalidates the loop-only first-pulse gap model. The lab now includes three positive coin-pin formatting probes and three unrelated status-pin decoys for each board.
+The final correction in `3ccfaa8eeda50508e90181fef749fc3f79749a79` parses the balanced first argument of interrupt calls after masking comments and strings. Only a reference to `runCoinPin` or `cfg.coinPin` invalidates the loop-only first-pulse gap model. The lab now includes three positive coin-pin formatting probes and three unrelated status-pin decoys for each board.
 
 ### Exact-head evidence
 
@@ -106,8 +106,8 @@ The final correction in \`3ccfaa8eeda50508e90181fef749fc3f79749a79\` parses the 
 | PR Poll [#46557009823](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557009823) | PASS 3/3 | exact-source 142334518939; PSA 3.3.13 142334519340; PSA 4.0.0 142334519236 |
 | Native [#46557009775](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557009775) | PASS | synthetic-native 142334519245 |
 
-The exact-source log reports 6/6 positive interrupt markers rejected, 6/6 non-coin decoys ignored, deny-only 8/8 and poll-window 14/14 mutation rejections. An intermediate commit \`3dd3960\` had a double-escaped regex and was corrected in \`3ccfaa8\` before the green runs.
+The exact-source log reports 6/6 positive interrupt markers rejected, 6/6 non-coin decoys ignored, deny-only 8/8 and poll-window 14/14 mutation rejections. An intermediate commit `3dd3960` had a double-escaped regex and was corrected in `3ccfaa8` before the green runs.
 
-The source-first Full run [#46557009753](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557009753) failed its mandatory handover-freshness step \`142334730385\` before downstream validation; target jobs were still running at this report's creation. The new synchronized documentation head requires its own exact-head Full result.
+The source-first Full run [#46557009753](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557009753) failed its mandatory handover-freshness step `142334730385` before downstream validation; target jobs were still running at this report's creation. The new synchronized documentation head requires its own exact-head Full result.
 
 No firmware runtime behavior changed. The first-pulse idle-poll model remains SIMULATED; physical acceptance NOT TESTED; coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.

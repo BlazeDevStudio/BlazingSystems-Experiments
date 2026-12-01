@@ -4224,8 +4224,8 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 
 ## 2026-12-01 UTC01 — coin-pin-scoped interrupt detector
 
-- Test-first RED commit \`14ca1c3543c9a62c999f557092de44c6ff91d4b9\` reproduced a false-positive: an unrelated \`statusPin\` ISR was misclassified as coin capture (Push Poll #46556664880, exact-source job 142333358607).
-- Final correction \`3ccfaa8eeda50508e90181fef749fc3f79749a79\` parses the balanced first argument of interrupt calls in masked executable source and only recognizes \`runCoinPin\` or \`cfg.coinPin\`; three unrelated status-pin decoys and three positive coin-pin formatting variants are tested on both sketches.
+- Test-first RED commit `14ca1c3543c9a62c999f557092de44c6ff91d4b9` reproduced a false-positive: an unrelated `statusPin` ISR was misclassified as coin capture (Push Poll #46556664880, exact-source job 142333358607).
+- Final correction `3ccfaa8eeda50508e90181fef749fc3f79749a79` parses the balanced first argument of interrupt calls in masked executable source and only recognizes `runCoinPin` or `cfg.coinPin`; three unrelated status-pin decoys and three positive coin-pin formatting variants are tested on both sketches.
 - Push Poll #46556860626 PASS 3/3; PR Poll #46557009823 PASS 3/3; Native #46557009775 PASS. Exact-source output: six positive markers rejected, six non-coin decoys ignored, deny-only 8/8 and poll-window 14/14 mutations rejected.
 - Intermediate commit 3dd396055facba0734b0d528f3788df19dd4f1ec contained an over-escaped regex and was corrected before the green exact-source runs.
 - Full source-first #46557009753 failed mandatory handover freshness before downstream validation; its target jobs were still running at checkpoint. The docs-synchronized exact-head Full run is required.
