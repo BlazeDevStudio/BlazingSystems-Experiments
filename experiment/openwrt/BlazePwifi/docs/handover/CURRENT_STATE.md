@@ -1,3 +1,16 @@
+<!-- PHX-HW-20261201T03Z-EXACT-HEAD-FULL-TERMINAL:START -->
+## PHX-HARDWARE UTC03 — BLOCKED: exact docs-head Full parity failure
+
+- **Tested docs HEAD:** `0e904ff14acfa148e1b9322fa83f3ba64ec394eb`; **source/test HEAD:** `bd716955ea3b0a55948d65a611b13daa0a95cea2`; PR #389 OPEN / DRAFT / UNMERGED.
+- **Push Poll #46570975085:** PASS 3/3. **PR Poll #46570985202:** PASS 3/3. **Native #46570985239:** PASS.
+- **Full #46570985228:** terminal FAIL at validation job `142381879211`, step 14 Controller protocol parity. Handover freshness and HND-0700 PASS. All 14/14 firmware/platform targets PASS, including Android, ESP32 and ESP8266. Downstream update/simulation/signing/release/publication skipped.
+- **Confirmed mismatch:** `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `b21e903e...` / `4b80f2b...` contain zero; current main blobs `bfb94920...` / `117c6e93...` contain one each. CORE owns authenticated producer semantics; QA owns assertions.
+- **Source guard:** inert coin ISR decoys 14/14 ignored; valid markers 6/6; non-coin decoys 6/6; deny-only mutations 8/8; poll-window mutations 14/14. This is host/source evidence only.
+- **Safety:** coin/relay DENIED; first-pulse SIMULATED only; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- **NEXT EXACT ACTION:** CORE contract/golden vectors; QA parity review; MASTER architecture/stack decision; Hardware implementation only after review.
+
+<!-- PHX-HW-20261201T03Z-EXACT-HEAD-FULL-TERMINAL:END -->
+
 <!-- PHX-HW-20261201T03Z-POSITIVE-ISR-MUTATION-GUARD:START -->
 ## PHX-HARDWARE UTC03 — IN PROGRESS / BLOCKED PENDING SYNCHRONIZED FULL
 

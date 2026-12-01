@@ -4308,3 +4308,17 @@ BLAZE-COMMS/1 checkpoint:
 - **Blockers / owners:** CORE authenticated config_revision semantics/golden vectors; QA parity review; MASTER first-pulse architecture and canonical #239/#254 stack; private Drive v11 registry unavailable through the exposed connector surface.
 - **NEXT ACTION:** complete the targeted PSA 4.0.0 retry, then inspect exact-head Full after canonical handover synchronization. Do not change controller semantics or enable coin/relay.
 
+
+
+---
+
+## PHX-HARDWARE-20261201T03Z-EXACT-HEAD-FULL-TERMINAL-001 — 2026-12-01 11:52:40 Asia/Manila / 2026-12-01T03:52:40.991Z
+
+- **Priority / status:** P1 / `blocked`; exact-head Poll and Native PASS; Full terminal FAIL at QA-owned controller parity.
+- **Repository / branch:** `BlazeDevStudio/BlazingSystems-Experiments` / `phoenix/hw-poll-window-deferral-20261201-utc16`; tested docs HEAD `0e904ff14acfa148e1b9322fa83f3ba64ec394eb`; source/test HEAD `bd716955ea3b0a55948d65a611b13daa0a95cea2`; PR #389 OPEN / DRAFT / UNMERGED.
+- **Exact CI:** Push Poll #46570975085 PASS 3/3; PR Poll #46570985202 PASS 3/3; Native #46570985239 PASS; Full #46570985228 terminal FAIL at validation job 142381879211 step 14 Controller protocol parity. Handover freshness PASS; all 14/14 target/platform jobs PASS; downstream update/simulation/signing/release skipped.
+- **Parity evidence:** QA fixture blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires config_revision at line 21; candidate ESP8266 b21e903e701f31f73b65caa132117273694cd992 and ESP32 4b80f2b9695f7170d3eebb8707fa2109f30d2f31 each have zero occurrences; current main ESP8266 bfb94920eb0a189ca01d52e5443954fa133f5423 and ESP32 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 each have one.
+- **Ownership / blockers:** CORE authenticated producer contract/golden vectors; QA independent parity; MASTER first-pulse architecture and canonical stack; private Drive registry v11 not recovered through available connector surface.
+- **Rollback / impact:** no firmware runtime or payment behavior changed; no rollback action required for this docs checkpoint. Test-lab source commits fd0fd2ed and bd716955 remain isolated on the Hardware branch.
+- **NEXT ACTION:** CORE/QA resolve the contract/parity, MASTER records architecture and stack decision, then HARDWARE implements only the reviewed design and reruns exact-head failure-injection and Full CI. Keep coin/relay denied.
+

@@ -1,3 +1,20 @@
+<!-- PHX-HW-20261201T03Z-EXACT-HEAD-FULL-TERMINAL:START -->
+> **PHX-HARDWARE UTC03 — exact docs-head Full terminal result.** Observed `2026-12-01T03:52:40.991Z` (`2026-12-01 11:52:40 Asia/Manila`). PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) was OPEN / DRAFT / UNMERGED at tested docs HEAD `0e904ff14acfa148e1b9322fa83f3ba64ec394eb`; source/test HEAD `bd716955ea3b0a55948d65a611b13daa0a95cea2`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+>
+> - Push Poll [#46570975085](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46570975085): **PASS 3/3** — exact-source `142381747371`, PSA 3.3.13 `142381747319`, PSA 4.0.0 `142381746925`.
+> - PR Poll [#46570985202](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46570985202): **PASS 3/3** — exact-source `142381782179`, PSA 3.3.13 `142381781724`, PSA 4.0.0 `142381782007`.
+> - Native [#46570985239](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46570985239), job `142381782210`: **PASS**.
+> - Full [#46570985228](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46570985228): **TERMINAL FAILURE**. CI-0701 `142381782746` PASS; mandatory handover freshness and HND-0700 PASS; validation job `142381879211` fails at step 14, **Controller protocol parity**. All **14/14 target/platform jobs PASS**, including Android `142381879166`, ESP32 `142381879151`, and ESP8266 `142381879172`. Update bundle, V04 simulations, signing, release and publication stages SKIPPED after mandatory parity failure.
+> - **Current exact parity evidence:** QA fixture `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision` at line 21. Candidate ESP8266 blob `b21e903e701f31f73b65caa132117273694cd992` has 0 occurrences; current main blob `bfb94920eb0a189ca01d52e5443954fa133f5423` has 1 at line 209. Candidate ESP32 blob `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` has 0; current main blob `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` has 1 at line 168. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity assertions. No placeholder field or weakened assertion.
+> - The earlier PR Poll #46562596550 PSA 4.0.0 HTTP 618 dependency-fetch failure recovered on targeted retry: attempt-2 PSA 4.0.0 job `142379233768` PASS; exact-source `142379283991` PASS; PSA 3.3.13 `142379302469` PASS.
+> - The current Master role-assignment index still pins #389 to older `97ebad64`; live PR #389 has advanced beyond it. MASTER should refresh its coordination-only index; HARDWARE does not edit Master-owned paths.
+>
+> **Classification:** source guard, Poll, Native and 14/14 targets CI VERIFIED; Full integration FAIL; idle first-pulse model SIMULATED only; physical GPIO/pulse/relay/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED. HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+>
+> **Next exact action:** CORE publishes the authenticated `config_revision` producer contract and golden vectors; QA independently reconciles parity; MASTER records the first-pulse architecture and canonical #239/#254 stack decision. HARDWARE implements only after review, then repeats failure-injection and exact-head Full CI. Keep coin/relay denied.
+<!-- PHX-HW-20261201T03Z-EXACT-HEAD-FULL-TERMINAL:END -->
+
+
 # PHX-HARDWARE UTC03 — positive ISR mutation guard and exact-head CI reconciliation
 
 Observed: 2026-12-01T03:34:47Z
