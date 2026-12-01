@@ -624,3 +624,19 @@ The read-only metadata audit executed six assertions: 3 pass (61-row shape, Mast
 - Master local suite, `verify_coordination.py` and `test_architecture_contracts.py` remain NOT RUN; no authenticated local checkout is available and prior ordinary Git access failed DNS resolution. GitHub Actions and the read-only tree/blob assertions above are not local Master test-suite execution.
 
 **Disposition:** Master coordination-only; #288 remains draft/unmerged; COE #26 FROZEN / NO STAGING; cleanup #266 0-of-7; HARDWARE #389 current Build CANCELLED; no Full result observed; **PRODUCTION NO-GO**.
+
+
+---
+
+## PHX-MASTER UTC04 in-hour correction — HARDWARE #389 synchronized docs-head Full freshness result (2026-12-01T04:56:19.524Z)
+
+HARDWARE advanced PR #389 after the previous readback. Current PR/docs HEAD is `3e440cb56786cf7ad035b7a8d59bbdcfa0d27509`; its parent is the source/test head `c9433a2fff9344bb5106960f2b9e6c6b117387c1`. The new commit changes only Hardware-owned `PROJECT_HANDOVER.md`, `docs/handover/CURRENT_STATE.md`, and a new UTC04 handover report; it does not change firmware or controller schema.
+
+- Exact-head Poll [#46578914333](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578914333) PASS; Native [#46578914336](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578914336) PASS.
+- Full/Build [#46578914360](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578914360) remained IN_PROGRESS at readback. Its validation job `142408436970` has already failed step 3, Mandatory handover freshness gate. Exact log: `CHANGE_LEDGER.md` is older than source/workflow changes; last checkpoint commit remains `068399dd31e3cb58df49a93337818dad8e4c0761`; gate instructs the owner to update the live record and exact evidence after the code change. ESP32 and Android target jobs were still running; other target jobs visible at readback passed. The overall workflow is not yet terminal; do not label it terminal Full failure or transfer the prior-head Controller-parity result.
+- The prior source/test head `c9433a2` had Poll/Native PASS and its pre-handover Build #46578225872 was terminally CANCELLED. The new synchronized docs-head run is separate and must be judged only at `3e440cb`.
+- Current `PROJECT_HANDOVER.md` and `CURRENT_STATE.md` now record source/test `c9433a2`, but the exact Full log proves the canonical append-only `CHANGE_LEDGER.md` checkpoint is stale. HARDWARE owns appending the missing ledger record, then rerunning exact-head Full. PR #389 description still pins `068399dd`; issue #177 body still pins `b25d4840`; latest Hardware comment #7300632560 pins `068399dd`. MASTER did not edit Hardware-owned records.
+- The source/test change is host-lab only. Candidate ESP8266/ESP32 sketches still lack the QA-required `config_revision` at the last exact blob inspection; the current docs commit does not alter those sketches. CORE owns authenticated producer semantics/golden vectors; HARDWARE consumers; QA independent assertions. First-pulse remains SIMULATED; coin/relay DENIED; physical acceptance NOT TESTED.
+
+This correction supersedes the preceding in-hour note that c9433a2 Build was merely pending/cancelled as the latest PR head. It does not claim the 3e440cb Full workflow completed.
+
