@@ -52,6 +52,54 @@ def uses_dynamic_import_api(source: str, label: str) -> bool:
     """Reject dynamic imports/evaluation that can evade the bounded runner boundary."""
     tree = ast.parse(source, filename=label)
     dynamic_roots = {"builtins", "importlib"}
+    dynamic_call_names = {
+        "__import__",
+        "eval",
+        "exec",
+        "compile",
+        "getattr",
+        "globals",
+        "locals",
+        "vars",
+    }
+    aliases = set()
+
+    def assigned_names(target: ast.AST) -> set[str]:
+        if isinstance(target, ast.Name):
+            return {target.id}
+        if isinstance(target, (ast.Tuple, ast.List)):
+            names = set()
+            for item in target.elts:
+                names.update(assigned_names(item))
+            return names
+        return set()
+
+    # Resolve simple and chained aliases of dynamic builtins before checking calls.
+    for _ in range(len(tree.body) + 1):
+        changed = False
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign):
+                targets = node.targets
+                value = node.value
+            elif isinstance(node, (ast.AnnAssign, ast.NamedExpr)):
+                targets = [node.target]
+                value = node.value
+            else:
+                continue
+
+            if not isinstance(value, ast.Name):
+                continue
+            if value.id not in dynamic_call_names | aliases:
+                continue
+            for target in targets:
+                for name in assigned_names(target):
+                    if name not in aliases:
+                        aliases.add(name)
+                        changed = True
+        if not changed:
+            break
+
+    dynamic_calls = dynamic_call_names | aliases
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             if any(alias.name.split(".", 1)[0] in dynamic_roots for alias in node.names):
@@ -59,19 +107,13 @@ def uses_dynamic_import_api(source: str, label: str) -> bool:
         elif isinstance(node, ast.ImportFrom):
             if node.module and node.module.split(".", 1)[0] in dynamic_roots:
                 return True
+        elif isinstance(node, ast.Name) and node.id == "__builtins__":
+            return True
         elif isinstance(node, ast.Call):
             function = node.func
-            if isinstance(function, ast.Name) and function.id in {"__import__", "eval"}:
+            if isinstance(function, ast.Name) and function.id in dynamic_calls:
                 return True
             if isinstance(function, ast.Attribute) and function.attr in {"__import__", "import_module"}:
-                return True
-            if (
-                isinstance(function, ast.Name)
-                and function.id == "getattr"
-                and len(node.args) >= 2
-                and isinstance(node.args[1], ast.Constant)
-                and node.args[1].value in {"__import__", "import_module"}
-            ):
                 return True
     return False
 
