@@ -53,6 +53,9 @@ def validate_boundary(
     if actual != EXPECTED_FUNCTIONS:
         raise AssertionError(f"runtime GPIO function ownership changed: {actual!r}")
 
+    if runner.count('if __name__ == "__main__":') != 1 or runner.count("    main()") != 1:
+        raise AssertionError("CLI runner must invoke main() exactly once")
+
     if imports_from(runner, "runtime_pin_config_lab.py", "runtime_pin_config_mutations") != {
         "verify_board"
     }:
@@ -163,12 +166,19 @@ def main() -> int:
             host_harness,
             mutation_suite + "\n\ndef compile_and_run(code, expect_success, label):\n    pass\n",
         ),
+        (
+            "runner-duplicates-main-guard",
+            runner + "\nif __name__ == \"__main__\":\n    main()\n",
+            source_contract,
+            host_harness,
+            mutation_suite,
+        ),
     )
     for label, mutated_runner, mutated_source, mutated_host, mutated_mutations in mutations:
         expect_rejected(label, mutated_runner, mutated_source, mutated_host, mutated_mutations)
 
     print("RUNTIME_GPIO_MODULE_BOUNDARY_PASS source=1 harness=1 mutations=1 runner=thin")
-    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=6")
+    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=7")
     return 0
 
 
