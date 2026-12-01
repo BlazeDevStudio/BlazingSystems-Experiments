@@ -1,3 +1,18 @@
+<!-- PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD:START -->
+## PHX-HARDWARE UTC18 — nested subprocess imports rejected by the runtime GPIO module boundary
+
+- **Task:** PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD-001; **PR:** [#395 DRAFT](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395), child of #393; **branch:** `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; **base:** `da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- **Source/test HEAD:** `7ad06d9272b8bc9f520fbf8cad58470a4da458cb`. Only `runtime_pin_config_module_contract.py` changed in this follow-up; no .ino/.h, controller, CGI, journal, finance, signer, witness, migration or production path changed.
+- **Defect:** the module contract scanned only `tree.body`, so a function-local `from subprocess import Popen` or aliased `import subprocess as process_api` inside the host harness could bypass the bounded process-runner rule.
+- **Valid test-first RED:** commit `84be13e9431c3b18aec201f889f89d6ec2059a35`; Poll [#46712157509](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46712157509), exact-source job `142874275890`, failed as intended: `unsafe module-boundary mutation was accepted: host-harness-function-local-subprocess-import`.
+- **Fix:** commit `7ad06d9272b8bc9f520fbf8cad58470a4da458cb`; `imports_from()` and `imported_modules()` now use `ast.walk(tree)`, inspecting nested imports while preserving the module ownership boundaries.
+- **Exact-head GREEN:** Poll [#46712330061](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46712330061) attempt 2 SUCCESS. Exact-source job `142876067717` PASS; both new nested-import mutations plus the eight existing mutations rejected (10/10). ESP32 PSA 3.3.13 job `142875978222` PASS; 4.0.0 retry job `142875975701` PASS after initial HTTP 618 download failure.
+- **Full at source/test HEAD:** [#46712330199](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46712330199) CI-0701 job `142875086491` PASS; validation job `142875250750` stopped at mandatory handover freshness because this source commit had not yet been recorded. At this checkpoint 13/14 target jobs passed and Android was still running; no Full parity result is claimed. A docs successor is required.
+- **Readiness:** host contract CI VERIFIED only. Native synthetic journal NOT RUN. Physical UART/GPIO/electrical behavior, LittleFS durability, 150 power cuts, 30-device/24-hour soak, protected anti-rollback signer/witness, v1→v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED. Coin and relay remain DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+- **Next:** record this exact source/test SHA in the narrow handover and append-only ledger, rerun docs-head Full, then request QA/Master review. Keep #395 DRAFT/unmerged.
+<!-- PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD:END -->
+
+
 <!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:START -->
 ## PHX-HARDWARE UTC14 — IN PROGRESS / BLOCKED
 

@@ -79,3 +79,16 @@ Updated UTC: 2026-12-01T17:53:52.192Z
 - **Next exact action:** next activation revalidates the latest branch/PR heads and Full evidence; QA/CORE must resolve Controller protocol parity under Master coordination. Keep PR #395 DRAFT and unmerged.
 
 Updated UTC: 2026-12-01T18:02:09.006Z
+
+
+## UTC18 follow-up — nested subprocess import boundary
+
+- Task `PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD-001`; PR #395 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base #393@`da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- Source/test SHA `7ad06d9272b8bc9f520fbf8cad58470a4da458cb`. `runtime_pin_config_module_contract.py` now traverses the full AST for both `Import` and `ImportFrom`, so function-local subprocess imports and aliases cannot bypass the shared bounded runner rule.
+- Valid test-first RED: commit `84be13e9431c3b18aec201f889f89d6ec2059a35`, Poll #46712157509 exact-source job 142874275890 failed on `host-harness-function-local-subprocess-import` as intended.
+- Exact-head Poll #46712330061 attempt 2 PASS: exact-source job 142876067717, 10/10 module-boundary mutations rejected; ESP32 PSA 3.3.13 job 142875978222 PASS; PSA 4.0.0 retry job 142875975701 PASS after initial HTTP 618.
+- Full #46712330199 CI-0701 PASS, but validation job 142875250750 failed the mandatory handover freshness gate because this source commit was not yet recorded. Target matrix was 13/14 PASS with Android in progress at this checkpoint; no parity result claimed.
+- No firmware sketch/header or runtime behavior changed. Native journal NOT RUN; physical acceptance NOT TESTED; coin/relay DENIED; production NO-GO.
+- Next: record this source/test SHA and exact Poll evidence in the canonical handover/ledger, then rerun docs-head Full and leave controller parity to CORE/QA/Master.
+
+Updated UTC: 2026-12-01T18:17:08Z
