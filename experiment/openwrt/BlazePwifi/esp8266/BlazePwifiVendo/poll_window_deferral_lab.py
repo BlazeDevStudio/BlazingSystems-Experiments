@@ -34,6 +34,33 @@ def _matching_paren(source: str, opening: int) -> int:
     raise AssertionError("unbalanced if condition")
 
 
+def _first_call_argument(source: str, call_start: int) -> str:
+    """Return the first argument of a balanced C/C++ call in masked source."""
+    opening = source.find("(", call_start)
+    if opening < 0:
+        raise AssertionError("interrupt call has no opening parenthesis")
+    closing = _matching_paren(source, opening)
+    depth = 0
+    for index in range(opening + 1, closing):
+        if source[index] == "(":
+            depth += 1
+        elif source[index] == ")":
+            depth -= 1
+        elif source[index] == "," and depth == 0:
+            return source[opening + 1:index].strip()
+    return source[opening + 1:closing].strip()
+
+
+def _has_coin_interrupt_capture(masked_source: str) -> bool:
+    """Only an interrupt attached to the configured coin input invalidates the gap model."""
+    coin_pin = re.compile(r"\\b(?:runCoinPin|cfg\\s*\\.\\s*coinPin)\\b")
+    for call in INTERRUPT_CAPTURE_CALL.finditer(masked_source):
+        first_argument = _first_call_argument(masked_source, call.start())
+        if coin_pin.search(first_argument):
+            return True
+    return False
+
+
 def _if_blocks(loop: str):
     masked = mask_non_code(loop)
     for match in re.finditer(r"\bif\s*\(", masked):
@@ -230,7 +257,7 @@ def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
 
 
 
-def verify_interrupt_capture_marker_mutations(source: str, board: str) -> int:
+def verify_interrupt_capture_marker_mutations(source: str, board: str) -> tuple[int, int]:
     """Reject valid C++ interrupt-call formatting variants in the source gap guard."""
     probes = (
         ("attachInterrupt-space", "void phxProbe() { attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }"),
@@ -267,18 +294,19 @@ def verify_interrupt_capture_marker_mutations(source: str, board: str) -> int:
     decoy = source + "\n// attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);\n"
     decoy += "const char *note = \"gpio_isr_handler_add ((gpio_num_t)runCoinPin\";\n"
     assert_first_pulse_gap_source(decoy, board)
-    return len(probes)
+    return len(probes), len(non_coin_decoys)
 
 
 def assert_first_pulse_gap_source(source: str, board: str) -> None:
     """Confirm the idle blocking-poll path still precedes the first coin sample.
 
-    This is a gap characterization, not an acceptance assertion: no coin GPIO
-    interrupt capture path exists in these sketches, so a pulse beginning while
-    the synchronous poll blocks cannot be sampled by loop().
+    This is a gap characterization, not an acceptance assertion: no interrupt
+    is attached to the configured coin input, so a pulse beginning while the
+    synchronous poll blocks cannot be sampled by loop(). Unrelated pin ISRs do
+    not satisfy coin capture.
     """
     masked_source = mask_non_code(source)
-    if INTERRUPT_CAPTURE_CALL.search(masked_source):
+    if _has_coin_interrupt_capture(masked_source):
         raise AssertionError(
             f"{board}: coin interrupt capture path changed; re-evaluate first-pulse model"
         )
@@ -595,12 +623,15 @@ def main() -> int:
     mutation_count = 0
     deny_mutation_count = 0
     interrupt_mutation_count = 0
+    non_coin_interrupt_decoy_count = 0
     deadline_mutation_count = 0
     for board, path in SKETCHES.items():
         source = path.read_text(encoding="utf-8")
         assert_poll_window_guard(source, board)
         assert_first_pulse_gap_source(source, board)
-        interrupt_mutation_count += verify_interrupt_capture_marker_mutations(source, board)
+        rejected, ignored = verify_interrupt_capture_marker_mutations(source, board)
+        interrupt_mutation_count += rejected
+        non_coin_interrupt_decoy_count += ignored
         deadline_mutation_count += verify_poll_deadline_refresh_mutations(source, board)
         assert_deny_only_poll_preflight(source, board)
         mutation_count += verify_mutations(source, board)
@@ -608,6 +639,7 @@ def main() -> int:
 
     print("P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent")
     print(f"FIRST_PULSE_INTERRUPT_MARKER_MUTATIONS_REJECTED cases={interrupt_mutation_count}")
+    print(f"FIRST_PULSE_NON_COIN_INTERRUPT_DECOYS_IGNORED cases={non_coin_interrupt_decoy_count}")
     print(f"POLL_DEADLINE_REFRESH_MUTATIONS_REJECTED cases={deadline_mutation_count}")
     observed, loop_ticks = verify_schedule_model()
     print("POLL_WINDOW_DEFERRAL_SOURCE_PASS boards=2")
