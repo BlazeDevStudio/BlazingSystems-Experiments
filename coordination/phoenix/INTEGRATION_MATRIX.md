@@ -1,3 +1,24 @@
+## PHX-MASTER UTC15 — exact-head integration matrix (2026-12-01T15:40Z)
+
+| Component | Exact evidence | Disposition |
+|---|---|---|
+| Master | `phoenix/master-coordination@35289bef3ae60ebb7b355547ecae138916753dba`; PR #288 base f4e8a891 while live main 6be5d19 | OPEN / DRAFT / UNMERGED |
+| First-pulse review spine | #389 → #392 → #393; current #393@2eb05f4 | REVIEW LINEAGE ONLY |
+| #393 source pin guard | Raw decimal parsing, board-role checks and pre-side-effect ordering are source-present on both board candidates; ESP32 save call is `saveConfig(candidate)` | SOURCE INSPECTED; owner test correction required |
+| #393 Poll / Native | #46678620061 fails runtime pin lab at ESP32 assertion; #46678620203 PASS | POLL BLOCKED BY TEST ORACLE / NATIVE SYNTHETIC PASS |
+| #393 Full | #46678620218 fails mandatory handover freshness step 3; ESP32 core install fails HTTP 618; downstream validation skipped | BLOCKED |
+| #394 cleanup child | #46673625253 Poll 3/3 PASS; #46673624995 Full fails Controller parity; branch diverged 4 ahead / 5 behind current #393 | SEPARATE CLEANUP REVIEW / NO AUTO-RESTACK |
+| #389 / #392 | #389 Poll+Native PASS, Full FAIL; #392 Poll+Native PASS, Full FAIL Controller parity | HOST / SYNTHETIC ONLY |
+| Controller parity | #393 deny-only implementation; QA owns semantic deny-only assertion; CORE positive authenticated revision contract remains separate | QA + CORE OPEN |
+| COE #26 runtime provenance | 61/61 recorded blob/mode rows match; actual 46/15 vs intake 47/14 | PARTIAL |
+| COE #26 tests | 149 source / 19 destination; 15 derived listed / 14 mapped; voucher unmapped; 2 stale hashes; 145 source tests undispositioned | INCOMPLETE |
+| COE #26 routes / CI | 102/205 explicit non-broad matches; 103 uncovered; five workflows CANCELLED | FROZEN / NO STAGING |
+| Drive registry | v11 and newer corrections NOT_RECOVERED; no Google Drive read action | BLOCKED |
+| Cleanup #266 | OPEN / 0-of-7 | NOT COMPLETE |
+| Production | Witness, anti-rollback, crash-atomic state, reversible migration, independent QA/native acceptance, 150 power cuts, 30-device/24h soak | NO-GO |
+
+---
+
 ## PHX-MASTER UTC14 — current integration matrix (2026-12-01T14:34Z)
 
 | Component | Exact evidence | Disposition |

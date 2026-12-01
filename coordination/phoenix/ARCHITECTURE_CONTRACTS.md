@@ -3580,3 +3580,18 @@ HARDWARE #392 head c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e; source fix d68c5968
 - Exact #393 Full #46667037418 failed at Controller protocol parity step 14 after handover freshness and 14/14 target/platform builds passed. This is an assertion mismatch, not evidence of a missing CORE field in the deny-only candidate.
 - MASTER owns the cross-role contract and matrix only; CORE, HARDWARE and QA retain their source branches.
 
+
+
+## 7.59 — #393 pin guard is source-present; ESP32 Poll failure is a test-oracle false negative (2026-12-01T15:40Z)
+
+**Status: HARDWARE-owned test-harness correction required; MASTER coordination only.**
+
+At HARDWARE #393 exact head `2eb05f4f6fd782a8d835685e271eff74fc0ac582`, the raw signed GPIO parsing and board-role validation are source-present. The ESP32 portal checks `validRuntimePins(coinPin,relayPin,ledPin)`, returns on invalid input, then calls `verifyWifi(...)`, then persists via `saveConfig(candidate)`. Both board setup paths validate stored pin tuples before runtime GPIO setup; the ESP32 `CoinPulseCapture.begin` checks supported pins before `digitalPinToInterrupt`.
+
+Poll [#46678620061](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620061), exact-source job `142753406488`, passes the ESP8266 runtime-pin contract but fails the ESP32 assertion in `runtime_pin_config_lab.py:137`. The lab computes `persist = max(save_block.find("saveCfg()"), save_block.find("saveConfig()"))`; the ESP32 source uses `saveConfig(candidate)`, so both searches return -1. This makes the ordering assertion fail even though source order is validation → HTTP 400/return → Wi-Fi verification → `saveConfig(candidate)`. Treat this as a test-oracle false negative, not proof of an unsafe persistence order. HARDWARE must repair its own matcher and add a regression that covers the real argument-bearing call.
+
+Native [#46678620203](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620203) passes. Full [#46678620218](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620218) fails mandatory handover freshness at step 3; the ESP32 core install also failed HTTP 618, so the ESP32 compile was skipped. No full target matrix or Full integration pass is claimed. HARDWARE owns handover/ledger/PR refresh and exact-head reruns; QA independently reviews the negative/no-side-effect matrix.
+
+HARDWARE #394 is a separate cleanup-only module split at `e7392f47040bf16bfee1668c7eafd081afad7cdf`, based on former #393 head `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74`. Compare with current #393 is diverged 4 ahead / 5 behind, merge base 4ea9fe. Its Poll passes 3/3; Full fails Controller parity after freshness and 14/14 target jobs. Do not auto-rebase, cherry-pick, merge or transfer its evidence to current #393.
+
+This contract does not authorize coin/relay admission or production use. Idle first-pulse behavior remains deny/discard; physical GPIO/electrical acceptance, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/anti-rollback witness, crash-atomic durable financial state, reversible migration and independent QA/release gates remain NOT ACCEPTED. **PRODUCTION NO-GO.**

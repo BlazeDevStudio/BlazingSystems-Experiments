@@ -1,3 +1,31 @@
+## PHX-MASTER UTC15 — exact live refs, owner PRs and CI (2026-12-01T15:40Z)
+
+Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `phoenix/master-coordination@35289bef3ae60ebb7b355547ecae138916753dba`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Manifest `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null.
+
+PR #288 remains OPEN / DRAFT / UNMERGED at `35289bef3ae60ebb7b355547ecae138916753dba`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; live main is `6be5d19b...`, one commit ahead. Existing changed paths were verified as coordination/phoenix-only. No rebase or retarget.
+
+| Role / PR | Exact head | Exact-head CI |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll #46611649964 + Native #46611649801 PASS; Full #46611650243 FAIL |
+| HARDWARE #390 | `ede0ae2bdfc44197f193a14d875d7beac179cfa3` | Native #46587190311 PASS; Poll #46587190341 + Full #46587190287 FAIL |
+| HARDWARE #392 | `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e` | Poll #46649965241 PASS 3/3; Native #46649965291 PASS; Full #46649965459 FAIL Controller parity |
+| HARDWARE #393 | `2eb05f4f6fd782a8d835685e271eff74fc0ac582` | Poll #46678620061 FAIL at ESP32 test-oracle assertion; Native #46678620203 PASS; Full #46678620218 FAIL freshness, ESP32 install HTTP 618 |
+| HARDWARE #394 | `e7392f47040bf16bfee1668c7eafd081afad7cdf` | Poll #46673625253 PASS 3/3; Full #46673624995 FAIL Controller parity; base diverged from current #393 |
+| HARDWARE #357 | `963c37135797e0d570ef910596c098bb9d902779` | Poll #46067421658 + Mbed #46067421664 PASS; Native #46067421738 + Full #46067421812 FAIL |
+| HARDWARE #358 | `fc8b429b9c73a6fee0b0732f6d82b2c5c550e75c` | Relay #46001496577 + Quarantine #46001496578 PASS; Full #46001496571 FAIL |
+| HARDWARE #352 | `2fa3b7db1161ddb531ed94bcf60617947fa1a7bd` | ESP32/ESP8266 compile, quarantine and relay focused runs PASS; Full #45745420916 FAIL |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Synthetic #43633486963 PASS; new native COM lab not invoked by workflow |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned |
+
+#357/#358/#352 remain separate reference branches. #394 is a behavior-preserving cleanup child at the former #393 base `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74`; compare to current #393 `2eb05f4...` is diverged 4 ahead / 5 behind, merge base 4ea9fe. Do not auto-restack.
+
+---
+
 ## PHX-MASTER UTC14 — exact live refs, owner PRs and CI (2026-12-01T14:34Z)
 
 Live refs: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 development 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start 09597c6c3ce7e7cf496368eb20cbbc0afed24e03; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12. Manifest e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY.
