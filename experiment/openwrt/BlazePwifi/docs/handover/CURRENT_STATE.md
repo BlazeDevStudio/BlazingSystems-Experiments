@@ -2007,3 +2007,29 @@ Recorded: 2026-12-01T12:50Z
 - No firmware/source code changed after 7d06a168; this terminal update is documentation-only. Poll [#46662151303](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46662151303) remains 3/3 PASS and Native [#46662151506](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46662151506) PASS at 7d06.
 - Task-local result: interrupt attachment hardening is **CI VERIFIED**, not HARDWARE ACCEPTED. Coin/relay DENIED. Physical GPIO/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
 - Next exact action: CORE publishes authenticated controller producer semantics and golden vectors; QA independently validates parity; MASTER confirms canonical stack; HARDWARE implements only the approved consumer contract.
+
+ 
+## PHX-HARDWARE UTC15 — GPIO pre-narrowing guard and validation-lab correction
+
+**Recorded:** 2026-12-01T15:37:17Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393), OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard  
+**Base:** #392@c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e  
+**Source/test head after this activation's correction:** 2d926703f681c1955030190a8d73079927b6995b
+
+Master's UTC14 decision selected the first-pulse review spine #389 → #392 → #393. The live #393 branch had already received a test-first GPIO pin-width correction: RED 911a5af77108974d5a4078d82f161e08ccdf754d, source fix 036e74a4271b3fecb4538f5cf97588f565b70d6e, followed by contract alignment 3e88a2cad39cf06e686a7358b34a65b5f4b2d66d, bounded-parser test alignment 579a09e81fe34bf290a38a03a6c6672f8f808ecc, and scoped rejection check 2eb05f4f6fd782a8d835685e271eff74fc0ac582.
+
+Source readback confirms both board sketches parse raw decimal GPIO values into wide integers with board maxima (ESP8266 0..16; ESP32 0..33) before persistence/narrowing, reject invalid role maps before Wi-Fi verification or persistence, and validate runtime pins before GPIO writes/pinMode. The ESP8266 role policy rejects flash pins, boot straps, UART0 pins and GPIO16 as an INPUT_PULLUP coin input while permitting GPIO16 for relay/LED roles. Both CoinPulseCapture headers retain their own supported-pin domain checks. These are source/host claims only; physical pin behavior is NOT TESTED.
+
+This activation found a Hardware-owned lab assertion defect at exact pre-correction head 2eb05f4f6fd782a8d835685e271eff74fc0ac582: runtime_pin_config_lab.py searched for saveConfig() and failed to recognize the real ESP32 call saveConfig(candidate). ESP8266 policy and mutation cases completed; the ESP32 source contract then raised "ESP32: invalid GPIO must return before Wi-Fi side effects and persistence". This was a test-harness false negative, not a demonstrated firmware failure. Commit 2d926703f681c1955030190a8d73079927b6995b changes the contract to recognize both saveCfg( and saveConfig( and adds a mutation proving that removal of the persistence call is rejected. No production sketch, header, controller API, journal, financial or COE source was changed in this correction.
+
+Pre-correction exact-head evidence at 2eb05f4f6fd782a8d835685e271eff74fc0ac582:
+- Poll [#46678620061](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620061): FAIL in exact-source job 142753406488 at the ESP32 persistence-order assertion; ESP32 PSA 3.3.13 and 4.0.0 jobs PASS.
+- Native [#46678620203](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620203): PASS, job 142753420504.
+- Full [#46678620218](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46678620218): FAIL at mandatory handover freshness (validation job 142753747148, step 3); ESP32 core install also failed external download HTTP 618 (job 142753747183); the other 13 target/platform jobs passed. No downstream bundle/simulation/signing/release evidence is claimed.
+
+Exact-head Poll/Native/Full on corrected source/test head 2d926703f681c1955030190a8d73079927b6995b and the following documentation-synchronized head are PENDING at this record. Coin and relay remain DENIED. Controller config_revision producer semantics/golden vectors and QA parity remain outside Hardware authority. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
+
+**Next exact action:** finish the narrow handover sync, run exact-head Poll/Native/Full, inspect the ESP32 source-contract result and retry only transient toolchain downloads; if Full reaches the controller parity gate, route it to CORE/QA without adding a placeholder field or weakening assertions. No merge, rebase, force-push, flashing, reset, live payment, migration, signing or deployment.
