@@ -86,7 +86,7 @@ def assert_poll_window_guard(source: str, board: str) -> None:
     if len(poll_block_calls) != 1:
         raise AssertionError(f"{board}: guarded poll block must contain exactly one poll request")
     deadline_updates = list(re.finditer(
-        r"\\blastPoll\\s*=\\s*millis\\s*\\(\\s*\\)\\s*;",
+        r"\blastPoll\s*=\s*millis\s*\(\s*\)\s*;",
         masked_poll_block,
     ))
     if len(deadline_updates) != 1 or deadline_updates[0].start() <= poll_block_calls[0].end():
