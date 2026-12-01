@@ -23,3 +23,5 @@ The source contract now requires:
 Coin and relay admission remain DENIED. No physical GPIO test, flash, reset, live payment, production migration, signer provisioning, release or deployment is authorized or claimed.
 
 **Next exact action:** implement the shared fail-closed shutdown on both sketches, move the ESP8266 legacy type before the ISR callback, then rerun exact-head Poll, Native and Full.
+
+- Handover synchronization is committed; exact-head Poll/Full validation is now requested by the branch update. This note does not claim a pass.
