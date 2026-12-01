@@ -384,7 +384,13 @@ void processCapturedCoinPulses() {
     havePrevious=true;
   }
 
-  if (!insertMode || !fsReady || !activeTarget.length() || pendingReady) {
+  // A new edge while an older event awaits disposition is ambiguous. Keep the
+  // existing journal untouched and latch intake OFF instead of silently dropping it.
+  if (pendingReady) {
+    failClosedCoinCapture("CRITICAL: pulse arrived while a prior coin event awaits reconciliation; admission disabled.");
+    return;
+  }
+  if (!insertMode || !fsReady || !activeTarget.length()) {
     Serial.printf("Coin pulse edges captured while admission denied: edges=%u groups=%u; not credited.\n",
                   (unsigned)captured, (unsigned)groups);
     return;
