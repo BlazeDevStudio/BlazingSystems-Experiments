@@ -275,10 +275,14 @@ def verify_mutations(source: str, header: str, board: str) -> int:
 
     registration = (
         "denyRemoteControl();\n"
-        "  coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);"
+        "  if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {\n"
+        "    failClosedCoinCapture(\"CRITICAL: coin interrupt pin or handler is invalid; admission disabled.\");\n"
+        "  }"
     )
     swapped = (
-        "coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);\n"
+        "if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {\n"
+        "    failClosedCoinCapture(\"CRITICAL: coin interrupt pin or handler is invalid; admission disabled.\");\n"
+        "  }\n"
         "  denyRemoteControl();"
     )
     expect_rejected("attach-before-deny", source.replace(registration, swapped, 1), header, board)
