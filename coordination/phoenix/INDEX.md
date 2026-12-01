@@ -1,3 +1,13 @@
+## PHX-MASTER UTC10 — idle-poll capture disposition and COE #26 exact provenance audit (2026-12-01T10:37Z)
+
+- [UTC10 full audit](PHX_MASTER_UTC10_20261201_IDLE_POLL_DISCARD_AND_COE26_EXACT_PROVENANCE_AUDIT.md).
+- HARDWARE #392 exact head `9a203a449d5d42092a92b2bbc80bcf469f72afb6` on #389@32547c0c: Poll #46627588770 PASS 3/3 including timestamped capture contract; Native #46627588758 PASS; Full #46627588761 FAIL at mandatory handover freshness. 14/14 targets passed, but later validation/release stages were skipped.
+- Source-level clarification: the synchronous poll runs only while `!insertMode && pendingPulses==0 && !pendingReady`; outputs are denied before/after; post-poll processing discards edges while `!insertMode`. The model explicitly credits zero. Timestamp capture is not an idle first-pulse admission fix.
+- COE #26 remains FROZEN / NO STAGING: 102/205 paths under explicit non-broad route targets; 103 uncovered. Runtime rows match 61/61 actual source/destination blobs and modes, but statuses 46 identical/15 derived conflict with 47/14 summary. Test map, source-test disposition, branch pin, and license blockers remain; five exact-head workflows CANCELLED.
+- Private registry v11/newer corrections NOT_RECOVERED; 1,396 Library entries scanned; no Drive file-read connector. Cleanup #266 OPEN / 0-of-7; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC08 follow-up — HARDWARE #391 first-pulse review
 
 - [UTC08 first-pulse ISR capture review](PHX_MASTER_UTC08_20261201_HW391_FIRST_PULSE_CAPTURE_REVIEW.md)

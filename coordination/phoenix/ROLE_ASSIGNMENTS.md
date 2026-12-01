@@ -1,3 +1,29 @@
+## PHX-MASTER UTC10 — live exact-head role/CI refresh (2026-12-01T10:37Z)
+
+**Live refs:** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; Master starting head `74c25a8984303acd69f81a4152cbcd45eab3c9b7`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Manifest `e4db324315a1b3543fec17a148fbf960170fcb29` remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.
+
+| Role / PR | Exact head | Exact-head CI |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE reserved/untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 PASS; native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM/adapter NOT TESTED |
+| HARDWARE #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll #46611649964 PASS; Native #46611649801 PASS; Full #46611650243 FAIL |
+| HARDWARE #390 | `ede0ae2bdfc44197f193a14d875d7beac179cfa3` | Native #46587190311 PASS; Poll #46587190341 FAIL; Full #46587190287 FAIL |
+| HARDWARE #392 | `9a203a449d5d42092a92b2bbc80bcf469f72afb6` | Poll #46627588770 PASS 3/3; Native #46627588758 PASS; Full #46627588761 FAIL at handover freshness; 14/14 targets PASS |
+| HARDWARE #254 | `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Header #46527107698, SHA256 #46527107779, Native #46527107695, Build #46527107807 PASS (lab-only) |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow |
+
+HARDWARE #392's current Full failed before Controller protocol parity at the mandatory handover freshness gate; do not report a current-head parity result. Both sketches still lack `config_revision`. CORE owns authenticated producer semantics, QA owns independent parity, HARDWARE owns consumers. No source-owner branch was modified by MASTER.
+
+COE #26 remains FROZEN / NO STAGING: 102/205 explicit non-broad route coverage; 103 uncovered; 61/61 runtime blob/mode records match actual trees but row statuses 46/15 conflict with 47/14 summary; 15 derived tests vs 14 map rows; voucher row absent; `run_focus.sh` and `member_txn_journal.sh` map hashes stale; 145/149 source test files lack disposition. Content-based license comparison finds jsqr and Tabler license blobs absent; the QRCode license blob is present under the runtime vendor path. Five workflows CANCELLED. Intake source pin and branch label diverge from manifest/actual PR.
+
+CORE remains reserved. The separate active hourly task surfaced in automation inventory is PHX-HARDWARE; PHX-MASTER made no CORE or HARDWARE source changes.
+
+---
+
 ## PHX-MASTER UTC08 follow-up — live HARDWARE child PRs (2026-12-01T08:36Z)
 
 **Live refs:** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; Master branch `cfda34c9e570e7a8a0612f1a286d1d46074b6a6c`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.

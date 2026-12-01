@@ -1,3 +1,20 @@
+## PHX-MASTER UTC10 — first-pulse and COE admission matrix (2026-12-01T10:37Z)
+
+| Component | Current evidence | Disposition |
+|---|---|---|
+| HARDWARE #392 Poll | #46627588770 PASS 3/3; exact-source capture contract executed | CI VERIFIED / MODEL ONLY |
+| HARDWARE #392 Native | #46627588758 synthetic journal PASS | SYNTHETIC ONLY |
+| HARDWARE #392 Full | #46627588761 fails mandatory handover freshness; 14/14 targets PASS; later validation skipped | FULL BLOCKED |
+| Idle first-pulse path | Poll only while insertMode=false/no pending; post-poll capture is discarded while denied; model credits 0 | NOT AN ADMISSION FIX |
+| Controller parity | Both candidate sketches lack config_revision; current #392 Full did not reach parity gate | CORE + QA OPEN |
+| COE #26 runtime | 61/61 source/destination blob and mode records match; 46/15 statuses conflict with 47/14 summary | PROVENANCE PARTIAL |
+| COE #26 tests | 15 derived tests vs 14 map rows; voucher row missing; two stale hashes; 145/149 source tests unmapped | INTAKE INCOMPLETE |
+| COE #26 licenses | jsqr and Tabler license blobs absent; QRCode blob present under runtime vendor path | LEGAL REVIEW OPEN |
+| COE #26 routes | 102/205 under explicit non-broad routes; 103 uncovered; five workflows cancelled | FROZEN / NO STAGING |
+| Production gates | Independent witness, crash-atomic state, reversible migration, QA/native acceptance, 150 power cuts, 30-device/24-hour soak | NO-GO |
+
+---
+
 ## PHX-MASTER UTC08 follow-up — first-pulse admission matrix
 
 | Component | Current evidence | Disposition |

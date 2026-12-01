@@ -1,3 +1,15 @@
+## PHX-MASTER UTC10 — source-grounded audit update (2026-12-01T10:37Z)
+
+HARDWARE #392 at exact head `9a203a449d5d42092a92b2bbc80bcf469f72afb6` now has Poll #46627588770 PASS 3/3 (including the timestamp-preserving capture contract), Native #46627588758 PASS, and Full #46627588761 FAIL at the mandatory handover freshness gate. All 14/14 target/platform builds passed; the Full validation and downstream release stages were skipped. The current Full run did not reach controller parity. The handover log identifies last checkpoint commit `d51fbb2270ce189f289ee7d12332215e488d8ea8`.
+
+A source-level review of both board loops confirms the idle poll is only entered while `!insertMode && pendingPulses==0 && !pendingReady`. It denies outputs before/after the synchronous poll, then processes captured events while `insertMode` remains false; the capture processor discards them. The host model also asserts zero credit under deny. The timestamped queue is source-present and model-tested, but the original idle first-pulse admission gap remains unresolved. Coin/relay stay denied.
+
+COE #26 remains FROZEN / NO STAGING. Recomputed route coverage is 102/205 under explicit non-broad targets and 103 uncovered. Runtime records match 61/61 actual source/destination blobs and modes, but 46/15 row statuses conflict with 47/14 summary. The test map has 14 derived rows for 15 listed derived tests; voucher test has no map row, two map hashes are stale, and 145/149 source tests lack per-file disposition. Content-based license audit narrows the missing PisoWiFi license blobs to jsqr and Tabler; the QRCode license blob is present under the runtime vendor path. Five destination workflows remain CANCELLED.
+
+No subsystem or COE destination source changed. Registry v11/newer corrections NOT_RECOVERED; cleanup #266 0/7; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC08 follow-up — first-pulse capture review
 
 HARDWARE #391 now contains actual ESP8266/ESP32 ISR capture source, but it is not an accepted first-pulse fix:

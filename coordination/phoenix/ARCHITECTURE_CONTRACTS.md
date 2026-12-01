@@ -3452,3 +3452,18 @@ Source capture is not a paid event. Admission requires the existing authenticate
 COE #26 remains frozen. Exact pinned runtime rows match source/destination blobs and modes 61/61, but intake summary counts disagree with row statuses; 15 derived test blobs are present while the map omits voucher test and has two stale hashes; 145 source test files lack explicit disposition; three scoped license files are absent; 103/205 changed paths lack explicit non-broad routes; source pins diverge and five workflows are cancelled. No copy/move/overwrite/cherry-pick/staging is authorized by this audit.
 
 **Disposition:** SOURCE PRESENT / CI BLOCKED / HARDWARE NOT TESTED / FINANCIAL ADMISSION NOT AUTHORIZED / PRODUCTION NO-GO.
+
+
+## 7.52 — timestamped ISR capture does not admit the idle first pulse (2026-12-01T10:37Z)
+
+**Scope:** Master architecture clarification from exact HARDWARE #392 source and CI. MASTER does not edit Hardware firmware, workflow, handover, CORE producer or QA assertions.
+
+1. **Exact candidate:** #392 is OPEN / DRAFT / UNMERGED at `9a203a449d5d42092a92b2bbc80bcf469f72afb6`, based on #389@`32547c0ca8d5d64894df95423edcbd19878528f6`. Poll #46627588770 passes 3/3, including the timestamp-preserving capture contract; Native #46627588758 passes. Full #46627588761 fails mandatory handover freshness at step 3; 14/14 targets pass, but later validation and downstream jobs are skipped. Do not report current-head controller parity as executed.
+2. **The idle poll is deny-only by construction:** both board loops call synchronous `post("poll")` only while `!insertMode && pendingPulses==0 && !pendingReady`. They call `denyRemoteControl()` before and after the poll, then process captured events. The processor returns when `!insertMode` (or storage/target/pending preconditions fail), so an edge captured during this idle poll is discarded rather than admitted.
+3. **The host model confirms the denial:** its two-burst model checks timestamp retention and group boundaries but sets `admission_allowed = False` and requires `credited == 0`. The passing model is not an accepted paid first pulse, physical GPIO proof, or durable financial admission.
+4. **No silent authority promotion:** keep coin/relay denied. Do not turn an unauthenticated idle poll edge into a paid event. A future first-pulse design must establish the authenticated device/target/window/session authority before durable admission and must bind every captured edge to that authority.
+5. **Durability remains separate:** volatile ISR capture is not durable state. Per-edge timestamps, queue overflow, multi-group rejection and pending-journal write failure remain fail-closed requirements. Crash-atomic persistence, replay/ack reconciliation and independent anti-rollback witness remain mandatory.
+6. **Owner dependencies:** HARDWARE must refresh `PROJECT_HANDOVER.md` after the latest source/workflow change because the exact Full freshness gate reports last checkpoint commit `d51fbb2270ce189f289ee7d12332215e488d8ea8`; then rerun exact-head Full and update its own PR/P0 records. CORE owns authenticated `config_revision` producer semantics/golden vectors; QA owns independent parity. Both candidate sketches still lack `config_revision`.
+7. **Acceptance:** source and host model may be CI VERIFIED, but physical GPIO/electrical acceptance, 150 real power cuts, 30-device/24-hour soak, reversible migration, protected signer/witness and owner-authorized release remain separate gates.
+
+**Current classification:** timestamped capture source present; Poll + Native CI VERIFIED; Full BLOCKED at handover freshness; idle first pulse still captured then discarded under deny; controller parity unresolved; physical acceptance NOT TESTED; PRODUCTION NO-GO.
