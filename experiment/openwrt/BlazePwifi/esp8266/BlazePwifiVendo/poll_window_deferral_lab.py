@@ -239,6 +239,12 @@ def assert_first_pulse_gap_source(source: str, header: str, board: str) -> None:
         raise AssertionError(f"{board}: sketch must include CoinPulseCapture.h")
     if not re.search(r"\bCoinPulseCapture\s+coinPulseCapture\s*;", masked_source):
         raise AssertionError(f"{board}: sketch must own one capture queue")
+    legacy_type_at = masked_source.find("struct LegacyPendingRecord")
+    isr_callback_at = masked_source.find("void coinPulseIsr()")
+    if legacy_type_at < 0 or isr_callback_at < 0 or legacy_type_at > isr_callback_at:
+        raise AssertionError(
+            f"{board}: LegacyPendingRecord must precede ISR callback for Arduino prototype generation"
+        )
     if not re.search(r"enum\s*\{\s*kMaxPulses\s*=\s*20\s*\}", masked_header):
         raise AssertionError(f"{board}: ISR queue must have the bounded 20-pulse capacity")
     if not re.search(r"if\s*\(\s*_count\s*>=\s*kMaxPulses\s*\)\s*_overflow\s*=\s*true\s*;", masked_header):
@@ -277,14 +283,36 @@ def assert_first_pulse_gap_source(source: str, header: str, board: str) -> None:
     ):
         raise AssertionError(f"{board}: attach only the configured active coin edge")
 
-    processor = mask_non_code(extract_function(source, "void processCapturedCoinPulses()"))
+    helper_signature = "void failClosedCoinCapture(const char *reason)"
+    if helper_signature not in masked_source:
+        raise AssertionError(f"{board}: capture failures must use one fail-closed output shutdown helper")
+    helper = mask_non_code(extract_function(source, helper_signature))
+    for pattern, message in (
+        (r"\bfsReady\s*=\s*false\s*;", "storage readiness must be cleared"),
+        (r"\bpendingReady\s*=\s*true\s*;", "pending state must latch"),
+        (r"\bdenyRemoteControl\s*\(\s*\)\s*;", "coin and relay outputs must be denied immediately"),
+        (r"\bSerial\s*\.\s*println\s*\(\s*reason\s*\)\s*;", "loop-side failure reason must remain visible"),
+    ):
+        if not re.search(pattern, helper):
+            raise AssertionError(f"{board}: fail-closed capture helper missing {message}")
+
+    processor_raw = extract_function(source, "void processCapturedCoinPulses()")
+    processor = mask_non_code(processor_raw)
     if not re.search(r"coinPulseCapture\s*\.\s*drain\s*\(", processor):
         raise AssertionError(f"{board}: loop-side processor must drain the ISR queue")
-    overflow = re.search(r"if\s*\(\s*overflow\s*\)\s*\{([^}]*)\}", processor, re.S)
-    if overflow is None or not re.search(r"fsReady\s*=\s*false\s*;", overflow.group(1)) or not re.search(
-        r"pendingReady\s*=\s*true\s*;", overflow.group(1)
-    ):
-        raise AssertionError(f"{board}: overflow must latch a fail-closed session state")
+
+    def require_fail_closed_branch(condition_pattern: str, label: str) -> None:
+        for condition, _, _, block in _if_blocks(processor_raw):
+            if re.search(condition_pattern, condition, re.S) and re.search(
+                r"\bfailClosedCoinCapture\s*\(", mask_non_code(block)
+            ):
+                return
+        raise AssertionError(f"{board}: {label} must disable coin and relay outputs immediately")
+
+    require_fail_closed_branch(r"\boverflow\b", "queue overflow")
+    require_fail_closed_branch(r"\bpendingPulses\s*>\s*20.*\bcaptured\s*>", "pending pulse capacity")
+    require_fail_closed_branch(r"\bpendingTarget\s*!=\s*activeTarget\b", "target mismatch")
+    require_fail_closed_branch(r"!\s*savePending\s*\(", "journal persistence failure")
     if not re.search(r"if\s*\(\s*!insertMode\s*\|\|\s*!fsReady\s*\|\|\s*!activeTarget\.length\s*\(\s*\)\s*\|\|\s*pendingReady\s*\)", processor):
         raise AssertionError(f"{board}: captured edges must be discarded while admission is denied")
     if not re.search(r"captured\s*>\s*\(\s*20\s*-\s*pendingPulses\s*\)", processor):
@@ -348,15 +376,40 @@ def verify_capture_mutations(source: str, header: str, board: str) -> int:
         ),
     )
 
-    processor = extract_function(source, "void processCapturedCoinPulses()")
-    weakened = processor.replace(
+    type_decl = re.search(r"struct\s+LegacyPendingRecord\s*\{.*?\};", source, re.S)
+    if type_decl is None:
+        raise AssertionError(f"{board}: legacy pending record declaration is missing")
+    callback_definition = extract_function(source, "void coinPulseIsr()")
+    reordered = source.replace(type_decl.group(0), "", 1).replace(
+        callback_definition, callback_definition + "\n\n" + type_decl.group(0), 1
+    )
+    reject("legacy-type-after-isr-callback", reordered)
+
+    helper = extract_function(source, "void failClosedCoinCapture(const char *reason)")
+    weakened_state = helper.replace(
         "fsReady=false; pendingReady=true;",
         "fsReady=true; pendingReady=false;",
         1,
     )
-    reject("overflow-not-fail-closed", source.replace(processor, weakened, 1))
+    reject("overflow-not-fail-closed", source.replace(helper, weakened_state, 1))
+    weakened_outputs = helper.replace("denyRemoteControl();", "(void)reason;", 1)
+    reject("overflow-does-not-disable-outputs", source.replace(helper, weakened_outputs, 1))
+
+    processor = extract_function(source, "void processCapturedCoinPulses()")
+    failure_calls = (
+        ("overflow-does-not-disable-outputs", 'failClosedCoinCapture("CRITICAL: coin pulse ISR queue overflow; admission disabled for this boot.");'),
+        ("capacity-does-not-disable-outputs", 'failClosedCoinCapture("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");'),
+        ("target-mismatch-does-not-disable-outputs", 'failClosedCoinCapture("CRITICAL: captured pulse target changed; admission disabled.");'),
+        ("journal-failure-does-not-disable-outputs", 'failClosedCoinCapture("CRITICAL: failed to persist captured coin pulse; relay disabled.");'),
+    )
+    for label, call in failure_calls:
+        if call not in processor:
+            raise AssertionError(f"{board}: mutation setup missing fail-closed call for {label}")
+        mutated = processor.replace(call, 'Serial.println("missing fail-closed action");', 1)
+        reject(label, source.replace(processor, mutated, 1))
+
     reject("unbounded-pulse-capacity", source, header.replace("kMaxPulses = 20", "kMaxPulses = 21", 1))
-    return 8
+    return 15
 
 
 def verify_capture_queue_schedule_model() -> int:
