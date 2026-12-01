@@ -648,14 +648,31 @@ def assert_startup_guard(source: str):
     setup = extract_function(source, "void setup()")
     assert_deny_calls_unconditional(source, "void setup()")
     code = mask_non_code(setup)
-    required = re.compile(
-        r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
-        r"denyRemoteControl\s*\(\s*\)\s*;\s*"
-        r"setupPortal\s*\(\s*\)\s*;\s*"
-        r"connectSta\s*\(\s*\)\s*;"
-    )
+
+    # ESP8266 keeps the original setup sequence. ESP32 additionally requires
+    # the NVS-readiness decision before any AP/STA startup.
+    if re.search(r"\bconfigStorageReady\b", code):
+        if not re.search(
+            r"configStorageReady\s*=\s*loadConfig\s*\(\s*\)\s*;",
+            code,
+        ):
+            raise AssertionError("ESP32 setup must retain the NVS load result")
+        required = re.compile(
+            r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
+            r"denyRemoteControl\s*\(\s*\)\s*;\s*"
+            r"if\s*\(\s*!\s*configStorageReady\s*\)\s*return\s*;\s*"
+            r"[\s\S]*?setupPortal\s*\(\s*\)\s*;\s*"
+            r"connectSta\s*\(\s*\)\s*;"
+        )
+    else:
+        required = re.compile(
+            r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
+            r"denyRemoteControl\s*\(\s*\)\s*;\s*"
+            r"setupPortal\s*\(\s*\)\s*;\s*"
+            r"connectSta\s*\(\s*\)\s*;"
+        )
     if not required.search(code):
-        raise AssertionError("setup must configure pins, deny outputs, then start portal/network")
+        raise AssertionError("setup must configure pins, deny outputs, then gate portal/network startup")
 
 
 def assert_register_discard(source: str):
