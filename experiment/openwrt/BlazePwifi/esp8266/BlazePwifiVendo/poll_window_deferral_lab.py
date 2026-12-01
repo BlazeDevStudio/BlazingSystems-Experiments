@@ -816,19 +816,19 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
          'if (coinPulseCount > 0) { Serial.println("coin pulse observed"); }'),
     )
     for label, loop_statement in consumption_decoys:
-        prepared = "volatile uint32_t coinPulseCount=0;\\n" + source
+        prepared = "volatile uint32_t coinPulseCount=0;\n" + source
         loop = extract_function(prepared, "void loop()")
         loop_with_decoy = loop.replace(
             "{",
-            "{\\n  " + loop_statement + "\\n",
+            "{\n  " + loop_statement + "\n",
             1,
         )
         if loop_with_decoy == loop:
             raise AssertionError(f"{board}: consumption decoy could not add loop read: {label}")
         prepared = prepared.replace(loop, loop_with_decoy, 1)
         mutant = (
-            prepared + "\\nvoid coinIsr() { coinPulseCount++; }\\n"
-            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\\n"
+            prepared + "\nvoid coinIsr() { coinPulseCount++; }\n"
+            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
         )
         try:
             assert_first_pulse_gap_source(mutant, board)
