@@ -21,7 +21,7 @@ The live Experiments main is one commit ahead of PR #288's existing base. No reb
 
 ## 2. New HARDWARE #393 source finding — ESP32 UART0 pins are not reserved
 
-<badge color="warning">P1 pre-production hardware-configuration blocker</badge>
+**P1 pre-production hardware-configuration blocker**
 
 Current HARDWARE #393 exact head: `6b244bcba78c8cf6b67b6530e488511512175418`, based on #392 at `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e`.
 
