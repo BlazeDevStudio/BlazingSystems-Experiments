@@ -42,7 +42,7 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
             begin_code.find("!isSupportedCoinPin(pin)") < begin_code.find("digitalPinToInterrupt(pin)"),
             f"{board}: begin must reject board-invalid pins before interrupt mapping")
 
-    require("if(!text || !*text) return false;" in parse_code,
+    require("if(!text || !*text || maximum<0) return false;" in parse_code,
             f"{board}: numeric GPIO parser must reject an empty value")
     require("if(*cursor<'0'||*cursor>'9') return false;" in parse_fn,
             f"{board}: numeric GPIO parser must reject non-decimal characters")
