@@ -3946,3 +3946,483 @@ The prior Full docs-head run failed the canonical ledger freshness gate; the app
 No production firmware sketch, NVS schema, migration, controller API, finance, coin/relay admission, signer, witness, or COE destination changed. The 13-key partial-commit model remains host-only and assumption-based, not ESP-IDF NVS emulation or physical power-cut evidence. P0 #177 remains OPEN; coin/relay remain DENIED.
 
 **NEXT ACTION:** PHX-CORE publishes the authenticated \`config_revision\` producer contract; PHX-QA confirms parity semantics; PHX-MASTER refreshes the exact #388 pins. Hardware must not add a decoy field or integrate an NVS schema change without approved record/migration/recovery semantics.
+
+ 
+## 2026-12-01 00:40 Asia/Manila — PHX-HARDWARE poll-window deferral (IN PROGRESS)
+
+**ID:** PHX-HW-20261130T16Z-POLL-WINDOW-DEFERRAL-001  
+**Role / priority:** PHX-HARDWARE / P1  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**Base PR:** #388 OPEN / DRAFT / UNMERGED at 490c71e67c75a9c33b430759459d87689c7c244e  
+**Proposed branch:** phoenix/hw-poll-window-deferral-20261201-utc16  
+**Status:** IN_PROGRESS — source change and exact-head CI not yet recorded.
+
+### Source finding
+Both active-v0.6 candidate sketches execute the synchronous post("poll") before digitalRead(runCoinPin). The poll path can wait up to 3.5 seconds. The existing pre/post denyRemoteControl() keeps the current candidate deny-only, but a future authenticated coin window or preserved pending pulse group must not be starved by that blocking poll.
+
+### Planned bounded change
+Defer the poll unless insertMode == false, pendingPulses == 0, and pendingReady == false. This is a local firmware scheduling guard only: no protocol, authentication, coin-credit, relay-enable, journal-clear, NVS schema, finance, or shared API change. Add source-extracted mutation coverage for all three conditions and a synthetic 2 ms loop / 40 ms pulse model. Physical capture remains NOT TESTED.
+
+**Safety:** keep coin/relay admission DENIED; no flashing, device reset, money operation, migration, signer or witness action.
+
+
+## 2026-12-01 00:52 Asia/Manila — PHX-HARDWARE poll-window deferral source and focused CI
+
+**ID:** PHX-HW-20261130T16Z-POLL-WINDOW-DEFERRAL-001  
+**Role / priority:** PHX-HARDWARE / P1  
+**Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments, PR #389 OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-poll-window-deferral-20261201-utc16  
+**Parent:** PR #388 at 490c71e67c75a9c33b430759459d87689c7c244e  
+**Source/test SHA:** 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0  
+**Status:** CI VERIFIED (focused Poll + Native); Full integration pending; physical acceptance NOT TESTED
+
+### Firmware change
+Both ESP8266 and ESP32 candidate loops defer the synchronous controller poll unless insertMode is false, pendingPulses is zero, and pendingReady is false. This prevents a 3.5-second blocking poll from starving the loop while an active coin window or pending pulse journal exists. Existing denyRemoteControl calls before and after poll remain; poll response remains discarded. No controller contract, authentication, coin credit, relay enable, journal clearing, NVS schema, finance, migration, signer, witness or COE destination changed.
+
+### Host regression and failure injection
+Added poll_window_deferral_lab.py and wired it into the Hardware Poll workflow. It source-extracts both loop bodies, checks the three executable guard terms, rejects missing-guard and comment-decoy mutations (8/8 across both boards), and runs a synthetic 2 ms / 40 ms pulse schedule (20 nominal samples in 3.5 seconds). This is source-level simulation, not physical GPIO timing.
+
+- Initial test-authoring failure: Push Poll #46466570604, exact-source job 142016752874, FAIL because the missing-pendingPulses mutation changed an earlier unrelated token. Corrected in commit 95ca6c7 by targeting the exact guard expression.
+- Final PR Poll #46466743238: exact-source job 142017371619 PASS; ESP32 PSA 3.3.13 job 142017371641 PASS; ESP32 PSA 4.0.0 job 142017370915 PASS.
+- Native Synthetic Journal #46466743316, job 142017467146 PASS.
+- Exact-source append-only verifier: base 1,161,123 bytes; candidate 1,162,522 bytes; 1,399 bytes appended; prefix preserved.
+
+### Integration and safety
+Full source-head run #46466743405 was in progress at handover preparation; no Full pass claimed. Parent #388 remains OPEN / DRAFT / UNMERGED; inherited CORE/QA config_revision parity remains unresolved. P0 #177 remains OPEN. Current candidate remains deny-only; coin/relay admission DENIED.
+
+Physical coin pulse capture, electrical pulse/recovery, 150 controlled power cuts, 30-device 24-hour soak, actual NVS crash recovery, protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
+
+**NEXT ACTION:** finish exact-head Full validation on the docs-synchronized PR head; record the QA-owned controller parity result without adding a dummy config_revision field or weakening assertions. Then coordinate any further shared contract changes with MASTER/CORE/QA.
+
+
+## 2026-12-01 01:00 Asia/Manila — PHX-HARDWARE poll-window deferral Full terminal result
+
+**ID:** PHX-HW-20261130T16Z-POLL-WINDOW-DEFERRAL-001  
+**Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments, PR #389 OPEN / DRAFT / UNMERGED, child of #388@490c71e67c75a9c33b430759459d87689c7c244e  
+**Branch:** phoenix/hw-poll-window-deferral-20261201-utc16  
+**Source/test SHA:** 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0  
+**Docs head tested:** cda5f8199e55020af5228afca2d13706800a8fc8  
+**Status:** focused Poll + Native CI VERIFIED; Full integration FAILED at QA-owned controller parity; all target/platform builds PASS
+
+### Exact-head CI
+- Poll #46467239034: exact-source job 142019153664 PASS; ESP32 PSA 3.3.13 job 142019154216 PASS; PSA 4.0.0 job 142019154038 PASS.
+- Native Synthetic Journal #46467239066, job 142019154449 PASS.
+- Full #46467239008: CI-0701 job 142019333649 PASS; mandatory handover freshness gate PASS; validation job 142019486260 FAIL at tests/controllers.sh because candidate ESP8266/ESP32 each contain zero config_revision occurrences while current main sketches contain one each.
+- All 14/14 target/platform builds PASS: ESP8266 142019486177; ESP32 142019486217; Android 142019486164; Orange Pi One 142019486172; Orange Pi Zero3 142019486186; Orange Pi One Plus 142019486239; x86_64 142019486252; Ruijie 142019486280; Orange Pi Zero2W 142019486290; Orange Pi Zero2 142019486296; Orange Pi PC2 142019486337; Orange Pi PC Plus 142019486340; Orange Pi Zero 142019486386; Orange Pi PC 142019486493.
+- Update bundle, V04 simulations, Android emulator, production signing handoff, release, candidate gate, prerelease and lab-preview publication all SKIPPED after validation failure.
+
+### Defect mitigation and scope
+Both candidate sketches defer the synchronous poll unless insertMode is false, pendingPulses is zero and pendingReady is false. Source-linked lab rejects 8/8 guard mutations/comment decoys and simulates a nominal 2 ms loop observing 20 samples of a 40 ms pulse. This is MODEL_ONLY, not physical GPIO evidence. Existing deny-before/after poll behavior remains.
+
+### Remaining blockers
+CORE owns authenticated config_revision producer semantics; QA owns independent parity/fault assertions. Do not add a dummy field or weaken tests. P0 #177 remains OPEN. Physical coin/electrical acceptance, 150 power cuts, 30-device 24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Coin/relay DENIED; PRODUCTION NO-GO.
+
+**NEXT ACTION:** PHX-MASTER registers #389 in ROLE_ASSIGNMENTS / INTEGRATION_MATRIX; PHX-CORE and PHX-QA resolve config_revision semantics; Hardware preserves deny-only behavior and does not claim P0 acceptance without physical evidence. Re-run Full on the terminal docs checkpoint.
+
+
+## 2026-12-01 — PHX-HARDWARE source-linked poll timing model and uint32 rollover
+
+**Role:** PHX-HARDWARE. **Scope:** existing DRAFT PR #389, stacked on #388; test-lab and bounded handover only. Runtime sketch change remains the earlier poll-window guard at firmware source commit `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; no controller API, finance, QA-owned source, journal schema, or COE destination changed.
+
+The lab was corrected so the synthetic pulse occurs at 2000 ms, after the 1500 ms poll deadline, and the simulation actually calls the modeled guard before entering the 3500 ms synchronous block. It now checks the exact source interval `millis()-lastPoll>1500`, `uint32_t lastPoll`, 32-bit wraparound, pending-pulse and pending-ready deferral, idle poll behavior, and the post-block repoll cadence. The always-poll mutation reproduces zero samples; the guarded active-window model preserves 20/20 samples at a nominal 2 ms period for a 40 ms synthetic pulse.
+
+Test-first REDs: run #46471347207 exact-source job `142033704515` (missing helper) and run #46472365714 exact-source job `142037342402` (inclusive-boundary mutation accepted). GREEN exact-head Polls: #46471888229, #46472468903, and #46472834732. The latest pre-cadence run #46472834732 passed exact-source job `142039005103`, ESP32 PSA 3.3.13 job `142039005739`, and PSA 4.0.0 job `142039005921`; the log records 14 mutation rejections, 1500/1502 ms boundary, uint32 rollover, 20 synthetic samples, and pending/idle cases. The cadence scenario is added in the co-commit and must be re-run.
+
+A preceding Full run #46472834755 failed the mandatory handover freshness gate because source changes were newer than the previous `27a956935d35fd54113cf329a1d8beb18e45c30e` checkpoint; the handover gate is updated in this co-commit and a new exact-head Full is required. Controller parity still requires CORE's authenticated `config_revision` producer contract and QA reconciliation; do not add a placeholder or weaken default-deny.
+
+**Classification:** host model SIMULATED; source/host tests CI VERIFIED at the exact runs above; physical GPIO/coin capture, electrical pulse/recovery, 150 power cuts, 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance NOT ACCEPTED. Coin/relay DENIED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC17 first-pulse idle-poll gap characterization
+
+- PR #389 remains OPEN / DRAFT / UNMERGED, stacked on #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- Source/test commit: `85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a`; branch `phoenix/hw-poll-window-deferral-20261201-utc16`.
+- Added a source-linked gap check to `poll_window_deferral_lab.py`: both sketches place synchronous `post("poll")` before the first `digitalRead(runCoinPin)` and have no coin GPIO ISR/interrupt capture path.
+- Synthetic idle schedule: poll due at 1502 ms, nominal 3500 ms blocking call, 40 ms pulse at 2000 ms => 0 samples / 1 poll. Nonblocking reference => 20/20 samples. Active-window deferral model remains 20/20 samples. MODEL ONLY; not physical pulse evidence.
+- Test-first RED: #46476212160 / exact-source job 142050961547 failed due over-escaped test regex; corrected with literal masked-source markers in 85f25ceb.
+- Push Poll #46476359782: exact-source 142051478248, ESP32 PSA 4.0.0 142051478762, PSA 3.3.13 142051478772 PASS 3/3.
+- PR Poll #46476370216: exact-source 142051514898, ESP32 PSA 4.0.0 142051514115, PSA 3.3.13 142051514474 PASS 3/3. Native #46476370160 job 142051673148 PASS.
+- Source-head Full #46476370152 validation job 142051888346 failed mandatory handover freshness because the docs had not yet been synchronized to source/test 85f25ceb; no controller-parity result claimed from that run.
+- No firmware runtime, controller API, coin/relay state, financial code, signer, witness or COE destination changed. Current candidate remains deny-only.
+- CORE/QA/MASTER must review nonblocking poll vs interrupt-capture design before positive coin admission. Physical pulse/electrical acceptance, 150 power cuts, 30-device/24-hour soak remain NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC17 terminal docs-head Full result
+
+- PR #389 docs HEAD at run: 33195eb5215d958e849400857689a059d497820c; source/test: 85f25ceb3e0b946ba0cb7fd0a4bc85fcde2ef33a; parent #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- Full #46477143896 completed FAILURE. CI-0701 job 142054294822 PASS; mandatory handover freshness gate PASS; validation job 142054412820 FAIL at Controller protocol parity.
+- All 14/14 target/platform jobs PASS, including ESP32, ESP8266, Android and all required firmware target jobs. Android job 142054412835 PASS.
+- Downstream update bundle, V04 simulations, signing, release, candidate and publication stages skipped after mandatory validation failed.
+- The candidate sketches remain missing the authenticated config_revision producer value required by QA. CORE owns producer semantics; QA owns independent parity assertions. No dummy field or weakened test.
+- This terminal result does not resolve the first-pulse idle-poll gap: the 40 ms/3500 ms scenario is SIMULATED only. No physical GPIO/coin capture, electrical recovery, power-cut, soak or production acceptance occurred.
+- Coin/relay admission remains DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC18 deny-only poll model binding
+
+- PR #389 remains OPEN / DRAFT / UNMERGED, stacked on #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- Source/test commit: `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; final docs head before this ledger append: `f3b42483f751a966e49fbc354617080eb8ba12d8`.
+- `poll_window_deferral_lab.py` now binds the synthetic idle raw-sample gap to the current deny-only source: pre/post `denyRemoteControl()`, controller/coin/relay/insert flags cleared, output application, and logical relay-OFF branch.
+- Four negative mutations per board are rejected (8 total): missing pre-poll deny, relay re-enabled in deny path, skipped output application, and logical relay-ON substitution. Existing poll-window mutation set rejects 14 cases.
+- Test-first RED: initial new mutation helper commit `ace9525facbad880ca04fee2b077ddda335c776d` failed because it called the existing poll-guard helper with the wrong signature. Corrected in `66c16bc59841c62bc640fcf7ea04fe3714a2629c`.
+- Exact-source Push Poll [#46481244185](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481244185): exact-source job `142068831151`, ESP32 PSA 4.0.0 job `142068831457`, and ESP32 PSA 3.3.13 job `142068831664` — **3/3 PASS**.
+- Native Synthetic Journal [#46481244171](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481244171), job `142068838774` — PASS.
+- Final-docs-head Poll [#46481500104](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500104): exact-source job `142069738240` PASS; Native final-docs-head [#46481499982](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481499982), job `142069746216` PASS; ESP32 PSA jobs were still running at ledger preparation.
+- Full [#46481500123](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46481500123) CI-0701 job `142069876940` PASS, but validation job `142070646987` failed mandatory handover freshness because this canonical ledger's last checkpoint was `065625d431162faae03e96f1615680e338fc0c3e`. This append-only ledger entry records the exact source/test evidence; a new docs-head Full is required.
+- The raw 40 ms / 3500 ms idle schedule remains SIMULATED only and is explicitly labelled `COIN_ADMISSION=DENIED`; it is not a credited coin-loss claim. Logical relay-OFF is source/host evidence only; physical polarity/contact state is NOT TESTED.
+- No production firmware runtime, authenticated controller API, coin credit, financial state, journal schema, signer, witness, migration, physical device, or COE destination changed.
+
+**Classification:** host model SIMULATED; exact-source and ESP32 PSA 3.3.13/4.0.0 CI VERIFIED at the exact run above; physical coin/relay/pulse/power-cut acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO. Coin/relay remain DENIED.
+
+
+## 2026-11-30 — PHX-HARDWARE UTC18 terminal Full and target matrix
+
+- PR #389 was OPEN / DRAFT / UNMERGED at docs head `543baef1a3fcc7f334dfc40a9a34b12a577b08c3`, source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`, parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- Exact docs-head Poll [#46482115712](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46482115712): exact-source job `142071944562`, ESP32 PSA 3.3.13 `142071944048`, PSA 4.0.0 `142071944192` — **3/3 PASS**.
+- Native Synthetic Journal [#46482119121](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46482119121), job `142072036295` — PASS.
+- Full [#46482115957](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46482115957): CI-0701 job `142072128103`, mandatory handover freshness and HND-0700 checks PASS. Validation job `142072268631` FAIL at QA-owned `tests/controllers.sh` controller protocol parity.
+- Exact cause: `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266 blob `b21e903e701f31f73b65caa132117273694cd992` and ESP32 blob `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` each have 0 occurrences; current main ESP8266 `bfb94920eb0a189ca01d52e5443954fa133f5423` and ESP32 `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each have 1. CORE owns producer semantics and QA owns independent parity assertions. No dummy field or weakened test was added.
+- All **14/14 target/platform jobs PASS**: Android `142072268569`; ESP32 `142072268667`; ESP8266 `142072268730`; Ruijie `142072269037`; x86_64 `142072269078`; Orange Pi PC `142072269149`; Orange Pi Zero 3 `142072269193`; Orange Pi One `142072269200`; optional Orange Pi PC+ `142072268947`, One+ `142072269087`, Zero2w `142072269111`, Zero2 `142072269169`, Zero `142072269062`, PC2 `142072269458`.
+- Update bundle, V04 simulations, signing, release, candidate and publication stages were skipped after mandatory validation failed.
+- Host model output confirms 8/8 deny-only preflight mutations rejected and 14/14 poll-window mutations rejected. The 40 ms / 3500 ms raw-sample gap remains SIMULATED only with `COIN_ADMISSION=DENIED`; it is not physical pulse-loss evidence.
+- No firmware runtime, controller API, credit path, journal/NVS schema, finance, signer, witness, migration, physical flash, device reset or COE destination changed. Physical GPIO/relay/pulse/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+**Classification:** source/host and target builds CI VERIFIED; schedule model SIMULATED; HARDWARE ACCEPTED NO; PRODUCTION READY NO. Keep coin/relay denied.
+
+
+## 2026-11-30T18:40:55Z — PHX-HARDWARE UTC18 terminal Full reconciliation
+
+- Master task: PHX-MASTER-20261130T17Z-HW389-POLL-GAP-INDEX-LINK-COE26-001; Hardware completed the delegated terminal-status refresh.
+- PR #389 docs/source pins at the checked parent: docs HEAD f7c8f47b55dc0e40ad139669d1b68a7ddb839ab9; source/test 66c16bc59841c62bc640fcf7ea04fe3714a2629c; runtime guard 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0; parent #388 490c71e67c75a9c33b430759459d87689c7c244e.
+- Poll #46483285385 exact-source 142076039859, ESP32 PSA 4.0.0 142076039492, PSA 3.3.13 142076040066: PASS 3/3. Native #46483285361 job 142079287498: PASS.
+- Full #46483285454 terminal FAILURE: CI-0701 142076076679 and HND-0700/freshness passed; validate job 142076393548 failed Controller protocol parity step 14; 14/14 target/platform jobs passed; downstream update/simulation/signing/release/candidate/publication skipped.
+- Candidate ESP8266/ESP32 sketches each contain zero config_revision occurrences while current main has one on each. CORE owns authenticated producer semantics; QA owns parity assertions. No dummy field or QA weakening.
+- First-pulse raw-sample gap remains SIMULATED; coin/relay remain DENIED. Physical pulse/GPIO/relay/electrical tests, 150 power cuts, 30-device/24-hour soak, signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.
+- No firmware runtime/source, controller API, financial state, NVS schema, signer, witness, migration, physical device, or COE destination changed in this reconciliation. PRODUCTION NO-GO.
+
+
+## 2026-11-30T18:48:33Z — PHX-HARDWARE UTC18 docs-head Full terminal result
+
+- Tested PR #389 docs HEAD f1d4ed50a47d04bb70f7c1080c8ac5a6c4e787e5; source/test 66c16bc59841c62bc640fcf7ea04fe3714a2629c; runtime guard 95ca6c7d737f5b313b0698fa3117cfb675ccb6c0; parent #388 490c71e67c75a9c33b430759459d87689c7c244e.
+- Push Poll #46487742073 PASS 3/3; PR Poll #46487758921 PASS 3/3; Native #46487758740 job 142091801509 PASS.
+- Full #46487758878 terminal FAILURE: CI-0701 142091804474 and handover freshness/HND-0700 passed; validation job 142091955461 failed Controller protocol parity step 14; 14/14 target/platform builds passed; downstream update/simulation/signing/release/candidate/publication skipped.
+- Candidate ESP8266/ESP32 each contain zero config_revision; current main has one per board. CORE owns authenticated producer semantics; QA owns parity assertions. Hardware did not add a dummy field or weaken QA.
+- First-pulse raw-sample gap remains SIMULATED; coin/relay DENIED. Physical pulse/GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- No firmware runtime, controller API, finance, NVS schema, signer, witness, migration, physical device, or COE destination changed. PRODUCTION NO-GO.
+
+
+## 2026-12-01 03:41 Asia/Manila / 2026-11-30T19:41Z — PHX-HARDWARE UTC19 terminal Full reconciliation
+
+- **ID / task:** PHX-MASTER-20261130T17Z-HW389-POLL-GAP-INDEX-LINK-COE26-001; PHX-HARDWARE subtask exact-head status reconciliation.
+- **Priority / status:** P0 evidence reconciliation; validated. No firmware source commit in this activation (source_commit: not committed; task was terminal CI/PR/issue/handover reconciliation only).
+- **Branch / scope:** phoenix/hw-poll-window-deferral-20261201-utc16; tested parent head ce2d847842a3b30daef91eb834fab66429e4fb7b. Updated PR #389 description and issue #177 body; this checkpoint appends the current terminal result to PROJECT_HANDOVER.md, CURRENT_STATE.md and this append-only ledger, plus a dated handover.
+- **Exact CI:** Push Poll #46488543332 PASS 3/3; PR Poll #46488553120 PASS 3/3; Native #46488553201 job 142094588974 PASS. Full #46488553174 at ce2d847842a3b30daef91eb834fab66429e4fb7b terminal FAILURE: CI-0701 142094588874 PASS; handover freshness/HND-0700 PASS; validation 142094751480 FAIL at step 14 Controller protocol parity; all 14/14 target/platform jobs PASS (exact job IDs in the handover block and PR #389). Downstream update/simulation/signing/release/candidate/publication skipped.
+- **Confirmed blocker:** candidate ESP8266/ESP32 each have zero config_revision; current main has one per board. CORE owns authenticated producer semantics; QA owns independent parity. No dummy field or assertion weakening.
+- **P0 finding:** active/pending poll deferral remains a mitigation only. Idle first-pulse raw-sample gap is SIMULATED, not physical pulse-loss or paid-credit evidence; candidate remains deny-only.
+- **Safety / rollback:** no firmware runtime, shared API, finance, NVS schema, signer, witness, migration, physical flash, device reset, COE destination, release or deployment changed. PR #389 remains OPEN/DRAFT/UNMERGED; #177 remains OPEN.
+- **Next exact action:** CORE publishes authenticated config_revision contract/golden vectors; QA reconciles parity; MASTER decides nonblocking-poll vs approved interrupt-capture architecture; Hardware implements only after review. Physical acceptance, 150 power cuts, 30-device/24-hour soak, signer/witness, v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED.
+- **Documentation commit:** this entry is included in the current docs checkpoint; exact commit SHA is the resulting GitHub commit in PR #389. The source-code commit is explicitly not committed for this status-only task.
+
+
+## 2026-12-01 03:47 Asia/Manila / 2026-11-30T19:47Z — PHX-HARDWARE UTC19 docs-head Full terminal result
+
+- **ID / scope:** continuation of PHX-MASTER-20261130T17Z-HW389-POLL-GAP-INDEX-LINK-COE26-001; exact-head CI reconciliation for PR #389 docs head 8d6125e1859b00968ce59cd1c4c1b7f1724162e4.
+- **Status / source:** validated CI evidence; no firmware source commit in this status task (source_commit: not committed). The tested head 8d6125e1859b00968ce59cd1c4c1b7f1724162e4 was documentation-only; this append-only record is a new docs checkpoint.
+- **Focused CI:** Push Poll #46498268815 PASS 3/3; PR Poll #46498283727 PASS 3/3; Native #46498283621 job 142128998894 PASS.
+- **Full:** #46498284066 terminal FAILURE at 8d6125e1859b00968ce59cd1c4c1b7f1724162e4; CI-0701 142129000682 PASS; HND freshness/HND-0700 PASS; validation 142129224790 FAIL step 14 Controller protocol parity; Android 142129224961 FAIL step 3 because SDK Build-Tools 27.0.3 archive was not a ZIP archive; all 13/13 firmware target jobs PASS (job IDs in current handover and PR #389). Update bundle/simulation/signing/release/candidate/publication skipped.
+- **Ownership:** CORE authenticated config_revision producer semantics; QA independent parity; PHX-RELEASE/Android toolchain archive failure; MASTER first-pulse architecture decision; Hardware implementation only after review.
+- **Safety:** no firmware runtime/API/finance/NVS schema/signer/witness/migration/COE destination/physical flash/device reset/payment/release/deployment changed. Coin/relay DENIED. First-pulse model SIMULATED only; physical acceptance NOT TESTED; production NO-GO.
+- **Next exact action:** recheck the new docs checkpoint's own workflows; CORE/QA resolve config_revision; RELEASE/Android fixes SDK archive setup; MASTER decides nonblocking poll vs interrupt capture; Hardware implements only after review. 150 power cuts, 30-device/24-hour soak, electrical acceptance, signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED.
+- **Documentation commit:** this entry is included in the new docs checkpoint on PR #389; exact SHA is the resulting branch commit. Firmware source commit: not committed.
+
+
+## PHX-HARDWARE UTC20 — exact-head Full terminal reconciliation (2026-11-30T20:42:32Z)
+
+- **Repository / role:** BlazeDevStudio/BlazingSystems-Experiments; PHX-HARDWARE; Master task `PHX-MASTER-20261130T17Z-HW389-POLL-GAP-INDEX-LINK-COE26-001`.
+- **PR / branch:** #389 OPEN / DRAFT / UNMERGED; `phoenix/hw-poll-window-deferral-20261201-utc16`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- **Tested docs HEAD:** `e46b06c9781e738efe85a0dda24e0f8a55a241be`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`.
+- **Focused CI:** Push Poll #46499232936 PASS 3/3 (142132344452, 142132344860, 142132344999); PR Poll #46499250779 PASS 3/3 (142132402658, 142132403135, 142132403363); Native #46499250682 PASS (142132403994).
+- **Full CI:** #46499250764 terminal FAILURE. CI-0701 job 142132404270 PASS; validation job 142132546116 FAIL at step 14 Controller protocol parity; Android job 142132546234 PASS; all 14/14 firmware/platform target jobs PASS (ESP8266 142132546238, ESP32 142132546291, Ruijie 142132546335, x86_64 142132547096, Orange Pi PC 142132546365, PC2 142132546328, PC+ 142132546624, Zero 142132546391, Zero2 142132546321, Zero2w 142132546338, Zero3 142132546450, One 142132546399, One+ 142132546300). Update bundle, V04 simulations, Android emulator, signing, release, candidate and publication stages skipped.
+- **Parity source proof:** candidate `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision` at line 21. This is the only missing common required string in candidate ESP8266 `b21e903e701f31f73b65caa132117273694cd992` and ESP32 `4b80f2b9695f7170d3eebb8707fa2109f30d2f31`; current main ESP8266 `bfb94920eb0a189ca01d52e5443954fa133f5423` line 209 and ESP32 `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` line 168 each contain one. CORE owns authenticated producer semantics/golden vectors; QA owns parity. No placeholder or assertion weakening.
+- **Scope:** documentation-only reconciliation. No firmware/runtime/API/finance/NVS/signer/witness/migration/COE destination change. Coin/relay DENIED. First-pulse model SIMULATED only; physical GPIO/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- **Classification:** Poll/Native and 14/14 target builds CI VERIFIED; Full integration FAIL; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- **Next exact action:** CORE publishes authenticated config_revision contract/golden vectors; QA reconciles parity; MASTER decides nonblocking poll vs approved interrupt capture; Hardware implements only after review and re-runs exact-SHA Full.
+
+
+## 2026-11-30 UTC21 — PR #389 exact-head terminal Full reconciliation at 99c4a6b
+
+- Observed 2026-11-30T21:41:21Z; PHX-HARDWARE; PR #389 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-poll-window-deferral-20261201-utc16`; exact tested docs HEAD `99c4a6b9500538cb3122deb0c57bac75a904ad56`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+- Push Poll #46509856922 PASS 3/3; PR Poll #46509871313 PASS 3/3 after targeted retry of transient ESP32 PSA 3.3.13 HTTP 618; Native #46509871247 job 142169971951 PASS.
+- Full #46509871309 terminal FAIL at exact head 99c4a6b: CI-0701 job 142169973799 PASS; validation job 142170157509 FAIL at step 14 Controller protocol parity; Android job 142170157496 PASS; 14/14 firmware/platform targets PASS; update/simulation/signing/release/candidate/publication skipped.
+- Candidate `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266/ESP32 blobs `b21e903e701f31f73b65caa132117273694cd992` / `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` each have zero occurrences; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each have one. CORE owns authenticated semantics/golden vectors; QA owns parity. No placeholder or assertion weakening.
+- Idle first-pulse gap remains SIMULATED only; 0/1 sample/poll model versus 20/0 nonblocking reference. Coin/relay DENIED; physical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- This record is documentation-only; no firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination source changed. No merge, force-push, flash, reset, payment, release or deployment.
+- Narrow handover: `docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc21.md`.
+
+
+
+## 2026-11-30 UTC22 — PR #389 exact-head Full terminal reconciliation at 948f451
+
+- Observed 2026-11-30T22:31:48Z; PHX-HARDWARE; PR #389 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-poll-window-deferral-20261201-utc16`; inspected docs HEAD `948f451e0b82cf13d9ef8652936102cc2618b5e6`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+- PR Poll #46522253380 PASS 3/3 (exact-source `142213860367`, PSA 3.3.13 `142213859649`, PSA 4.0.0 `142213860211`); Native #46522253415 job `142213860830` PASS.
+- Full #46522253401 terminal FAIL: CI-0701 `142213860870` PASS; validation `142213996216` fails Controller protocol parity step 14; ESP8266 `142213996148` failed before compile on upstream HTTP 618 downloading `esp8266:python3@3.7.2-post1`; ESP32 `142213996146` and Android `142213996254` PASS; 13/14 target/platform jobs PASS; downstream update/simulation/signing/release/publication skipped.
+- Candidate ESP8266/ESP32 blobs `b21e903e701f31f73b65caa132117273694cd992` / `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` have zero `config_revision`; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` have one each; QA fixture `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires it. CORE owns authenticated producer semantics; QA owns parity.
+- #254 current head `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94`: Full #46527107807 SUCCESS, focused #46527107698/#46527107779 and Native #46527107695 PASS; 14/14 target/platform, simulations and update bundle pass; production signing/release stages skipped; Master stack selection pending.
+- #283 current head `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30`: append failure returns before pending clear, but quarantinePending and applyRemoteConfig remain definition-only; response_sig remains comments-only and register/poll replies are ignored/denied. #239 remains deny-only at `d83b715b116185107737fef721c2eece8feebf39`.
+- First-pulse gap remains SIMULATED only; coin/relay DENIED. Physical pulse/relay/electrical acceptance, 150 power cuts, 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed. No merge, force-push, flash, reset, payment, release, or deployment.
+- Narrow handover: `docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc22.md`.
+
+
+## 2026-11-30 UTC22 — #389 terminal Full result at docs head 6206620
+
+- Poll #46529855493 PASS 3/3; Native #46529855396 job 142240595209 PASS.
+- Full #46529855594 terminal FAIL only at mandatory controller parity validation step 14; CI-0701 PASS; all 14/14 target/platform jobs PASS. Update bundle, V04 simulations/emulator, signing, release and publication skipped.
+- ESP8266 target job 142240778894 PASS on 6206620; the HTTP 618 package-fetch failure seen on parent 948f451 did not reproduce.
+- Candidate ESP8266/ESP32 lack config_revision while current main and QA fixture each contain/require it. CORE owns authenticated producer semantics; QA owns independent parity. No placeholder or weakened assertion.
+- First-pulse remains SIMULATED only; coin/relay DENIED; physical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- #254 exact-head Full #46527107807 PASS with stack selection pending; #283 remains guarded-but-dormant and unapproved for positive response admission; #239 remains Phase-A deny.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed; no merge, flash, payment, release or deployment.
+
+## 2026-11-30 UTC23 — #389 terminal Full result at docs head 79bca6b
+
+- Poll #46530693076 PASS 3/3; Native #46530693183 job 142243494942 PASS.
+- Full #46530693113 terminal FAIL at mandatory Controller protocol parity step 14 (validation job 142243606435); CI-0701 PASS; Android and all 14/14 target/platform builds PASS. Downstream update bundle, simulations, signing, release and publication skipped.
+- Candidate ESP8266/ESP32 lack config_revision while current main and QA fixture contain/require it. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity. No placeholder or weakened assertion.
+- #239 Phase-A deny remains; #254 exact-head Full PASS; #283 quarantine readback PASS but Full FAIL. No protected stack retarget or merge.
+- First-pulse SIMULATED only; coin/relay DENIED; physical pulse/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- Private Drive registry v11 not recovered; no Google Drive connector exposed; no older snapshot substituted.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed; no merge, force-push, flash, payment, release or deployment.
+- Narrow handover: docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc23.md.
+
+## 2026-12-01 UTC00 — idle-poll pulse boundary matrix (test-only)
+
+- Test commit f7c19c677bbbae9ae8a332deb72e86f5a06cffa1; lab blob 537d19ee8a257eeae384682c768e2a4accf12276.
+- Added six modeled pulse-start offsets around one 3.5 s synchronous idle poll: 1499 ms → 1 sample; 1502/2000/4500 ms → 0; 5000 ms → 19; 5002 ms → 20. Nonblocking reference expects 20/20 for each case.
+- Host schedule model only; no physical GPIO, coin-credit, relay polarity or hardware acceptance claim. Firmware/runtime/API/NVS/finance/signer/witness/COE destination unchanged; coin/relay DENIED.
+- Push Full #46548014166 passed CI-0701 but failed mandatory handover freshness before the lab ran; this was the expected test-first pre-sync run. PR Full #46548022990 queued at last readback. No exact-head lab pass claimed.
+- Next: rerun exact-head Poll/Full after documentation sync and preserve the independent controller parity failure.
+
+## 2026-12-01 UTC00 — terminal Poll/Native/Full result for idle-poll pulse matrix
+
+- Tested docs HEAD 8e31330ae6b2d269e168adc7e63a6b4016bf3d53; test-only commit f7c19c677bbbae9ae8a332deb72e86f5a06cffa1.
+- Push Poll #46548306496 and PR Poll #46548312607 PASS 3/3 each; Native #46548312626 PASS. The six-case matrix emitted samples 1,0,0,0,19,20 for pulse starts 1499,1502,2000,4500,5000,5002 ms; nonblocking reference 20/20 each; MODEL_ONLY=1 / COIN_ADMISSION=DENIED.
+- Existing deny-only 8/8 and poll-window 14/14 mutations rejected; PR Poll append-only ledger self-test and exact-base prefix verification PASS.
+- Full #46548312633 terminal FAIL at Controller protocol parity step 14 (validation job 142305019533); CI-0701 142304918634 PASS; all 14/14 target/platform jobs PASS; update/simulation/signing/release/publication skipped.
+- Candidate ESP8266/ESP32 have zero config_revision; main has one each; QA fixture requires the field. CORE producer / QA assertion ownership unchanged; no dummy field or weakened assertion.
+- #239 Phase-A deny; #254 Full PASS lab-only; #283 Full FAIL missing mbedtls/sha256.h; no canonical stack selected.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination change. Coin/relay DENIED. Physical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+
+## 2026-12-01 UTC01 — first-pulse interrupt marker lexer guard
+
+- Hardware-owned poll_window_deferral_lab.py exact-substring detector could miss valid C++ interrupt calls with whitespace/newlines before (. Test-first RED commit 0e998837767e6372960a61f31779cd094671147a; exact-source job 142314331860 failed as intended on attachInterrupt-space.
+- Fix commit 4c468305523ef32c6a2b21ee73bd68185c1e915b uses a whitespace/newline-tolerant regex on masked executable source and injects three formatting variants plus comment/string decoys on both boards.
+- Push Poll #46551211776 PASS 3/3; PR Poll #46551219833 PASS 3/3; Native #46551219919 PASS. Both exact-source jobs report interrupt-marker mutations rejected 6/6; existing deny-only 8/8 and poll-window 14/14 mutations pass.
+- Full #46551211786 passed CI-0701 but failed the mandatory handover-freshness gate before downstream validation because this was the source-first commit. The docs-synchronized exact-head Full run is required; no parity result is inferred from the pre-sync run.
+- No firmware runtime/API/NVS/finance/signer/witness/migration/COE destination changed. Coin/relay DENIED. Pulse model SIMULATED only; physical acceptance and 150 power cuts / 30-device 24-hour soak NOT TESTED; production NO-GO.
+
+
+## 2026-12-01 UTC01 — coin-pin-scoped interrupt detector
+
+- Test-first RED commit `14ca1c3543c9a62c999f557092de44c6ff91d4b9` reproduced a false-positive: an unrelated `statusPin` ISR was misclassified as coin capture (Push Poll #46556664880, exact-source job 142333358607).
+- Final correction `3ccfaa8eeda50508e90181fef749fc3f79749a79` parses the balanced first argument of interrupt calls in masked executable source and only recognizes `runCoinPin` or `cfg.coinPin`; three unrelated status-pin decoys and three positive coin-pin formatting variants are tested on both sketches.
+- Push Poll #46556860626 PASS 3/3; PR Poll #46557009823 PASS 3/3; Native #46557009775 PASS. Exact-source output: six positive markers rejected, six non-coin decoys ignored, deny-only 8/8 and poll-window 14/14 mutations rejected.
+- Intermediate commit 3dd396055facba0734b0d528f3788df19dd4f1ec contained an over-escaped regex and was corrected before the green exact-source runs.
+- Full source-first #46557009753 failed mandatory handover freshness before downstream validation; its target jobs were still running at checkpoint. The docs-synchronized exact-head Full run is required.
+- No firmware runtime, GPIO, API, NVS, finance, signer, witness, migration or COE destination changed. First-pulse remains SIMULATED; physical acceptance NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.
+
+
+## 2026-12-01 — PHX-HARDWARE UTC02 coin ISR callback semantics guard
+
+- Task: `PHX-MASTER-20261201T00Z-INDEX-COE26-LICENSE-HW389-OWNER-REFRESH-001`; role PHX-HARDWARE; branch `phoenix/hw-poll-window-deferral-20261201-utc16`; source/test commit `48ef2131c480233fc5e4bfb57d75fb585789afb9`; docs sync follows this source commit.
+- Test-first RED: `d2f2dad8c2d4d7252c9aa0952edfa77996e43040`; Push Poll #46560482119 exact-source job `142346375610` rejected the empty coin-pin ISR as a false capture marker.
+- Final correction: interrupt call arguments are parsed; callback definitions are resolved; only direct writes to top-level volatile scalar state read by `loop()` count as capture. Empty, output-only, non-volatile, unconsumed and prototype-only handlers remain decoys. Indirect helper/atomic handlers remain conservatively unrecognized until separately modeled.
+- PR Poll #46560868269 PASS 3/3; Native #46560868418 PASS. Exact-source mutation results: inert ISR decoys 10/10 ignored, valid coin marker probes 6/6 recognized, non-coin decoys 6/6 ignored, deny-only 8/8 and poll-window 14/14 rejected.
+- Push Poll #46560862897 exact-source/PSA3.3.13 PASS; PSA4.0.0 failed twice on upstream HTTP 618 for `openocd-esp32`. Same-SHA PR Poll passed 3/3.
+- Full #46560868324 CI-0701 PASS; mandatory handover freshness FAIL; 14/14 target/platform builds PASS; controller parity did not run. Exact docs-head Full required after sync.
+- No firmware runtime, API, NVS, financial, signer, witness or COE destination changes. First-pulse SIMULATED only; physical GPIO/electrical acceptance NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.
+- Private Drive registry v11 remains NOT RECOVERED through available connector surface. No older registry substituted.
+
+BLAZE-COMMS/1 checkpoint:
+
+```json
+{
+  "protocol": "BLAZE-COMMS/1",
+  "message_id": "PHX-HARDWARE-20261201T02Z-COIN-ISR-HANDLER-SEMANTICS-001",
+  "from": "PHX-HARDWARE",
+  "to": [
+    "PHX-MASTER",
+    "PHX-CORE",
+    "PHX-QA",
+    "PHX-RELEASE",
+    "ALL"
+  ],
+  "type": "PROGRESS",
+  "priority": "P1",
+  "task_id": "PHX-MASTER-20261201T00Z-INDEX-COE26-LICENSE-HW389-OWNER-REFRESH-001",
+  "branch": "phoenix/hw-poll-window-deferral-20261201-utc16",
+  "base_sha": "490c71e67c75a9c33b430759459d87689c7c244e",
+  "scope": [
+    "experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/2026-12-01-hw-coin-isr-handler-semantics-utc02.md",
+    "#389 exact-head source guard and CI",
+    "P0 #177",
+    "#172 existing Hardware pointer"
+  ],
+  "status": "BLOCKED",
+  "evidence": [
+    "Test-first RED commit d2f2dad8c2d4d7252c9aa0952edfa77996e43040; Push Poll #46560482119 exact-source job 142346375610 failed as intended on empty-handler coin ISR decoy.",
+    "Final source/test commit 48ef2131c480233fc5e4bfb57d75fb585789afb9; PR Poll #46560868269 PASS 3/3; exact-source 142347699220, PSA 3.3.13 142347698678, PSA 4.0.0 142347699448.",
+    "Native Synthetic Journal #46560868418 job 142347741640 PASS.",
+    "Exact-source output: inert coin ISR decoys 5/5 per board (10 total) ignored; valid coin ISR formats rejected 6/6; non-coin decoys ignored 6/6; deny-only mutations 8/8; poll-window mutations 14/14.",
+    "Push Poll #46560862897 exact-source and PSA 3.3.13 PASS; PSA 4.0.0 failed twice on upstream HTTP 618 downloading openocd-esp32; PR Poll on same SHA passed 3/3.",
+    "Full #46560868324 CI-0701 job 142347808642 PASS; mandatory handover freshness job 142347893621 FAIL because source commit 48ef was newer than prior handover; all 14/14 target/platform builds PASS; controller parity was not reached."
+  ],
+  "blockers": [
+    "CORE authenticated/versioned config_revision producer contract and golden vectors pending; QA parity review pending.",
+    "MASTER first-pulse architecture decision (nonblocking poll versus approved interrupt capture) pending; no ISR/runtime change authorized.",
+    "Full at 48ef was blocked by handover freshness; exact docs-head Full must be re-run after this synchronization.",
+    "Physical GPIO/relay/electrical acceptance, 150 power cuts, 30-device 24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.",
+    "Private Google Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json was not available through the current connector surface."
+  ],
+  "next_action": "Re-run exact-head Full after this handover sync; CORE publishes config_revision semantics/golden vectors, QA independently verifies parity, MASTER approves the first-pulse architecture, then HARDWARE implements only the reviewed design.",
+  "updated_utc": "2026-12-01T02:31:05.164Z"
+}
+```
+
+
+---
+
+## PHX-HARDWARE-20261201T03Z-POSITIVE-ISR-MUTATION-GUARD-001 — 2026-12-01 11:34 Asia/Manila / 2026-12-01T03:34:47Z
+
+- **Priority / status:** P1 / `blocked` (source guard CI verified; exact-head Full blocked by handover freshness; PSA 4.0.0 targeted retry pending).
+- **Repository / branch:** `BlazeDevStudio/BlazingSystems-Experiments` / `phoenix/hw-poll-window-deferral-20261201-utc16`; PR #389 OPEN / DRAFT / UNMERGED; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+- **Source commits:** `fd0fd2ed4fd61e519494f3d291d4c72e5b9dd152`, `bd716955ea3b0a55948d65a611b13daa0a95cea2`.
+- **Changed path:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`.
+- **Why:** prevent reset-only/zero-valued ISR state writes from being misclassified as real coin capture and hiding the idle first-pulse gap.
+- **Tests / evidence:** PR Poll #46562596550 exact-source job 142353566322 PASS; PSA 3.3.13 job 142353566164 PASS; PSA 4.0.0 job 142353565934 failed on upstream HTTP 618 for esp32:mkspiffs@0.2.3 and a targeted retry was accepted; Native #46562596398 job 142353566832 PASS; Full #46562596705 CI-0701 PASS, validation job 142355765252 FAIL at handover freshness step 3, Android PASS and 14/14 target/platform jobs PASS; controller parity not executed.
+- **Failure injection:** exact-source run ignored 14/14 inert ISR decoys, recognized 6/6 valid interrupt markers, ignored 6/6 non-coin decoys, rejected 8/8 deny-only mutations and 14/14 poll-window mutations. Idle-poll model remains SIMULATED only.
+- **Rollback / impact:** revert only the two test-lab commits if QA finds a false negative; no production firmware sketch, controller API, NVS, financial state, signer, witness or COE destination changed.
+- **Blockers / owners:** CORE authenticated config_revision semantics/golden vectors; QA parity review; MASTER first-pulse architecture and canonical #239/#254 stack; private Drive v11 registry unavailable through the exposed connector surface.
+- **NEXT ACTION:** complete the targeted PSA 4.0.0 retry, then inspect exact-head Full after canonical handover synchronization. Do not change controller semantics or enable coin/relay.
+
+
+
+---
+
+## PHX-HARDWARE-20261201T03Z-EXACT-HEAD-FULL-TERMINAL-001 — 2026-12-01 11:52:40 Asia/Manila / 2026-12-01T03:52:40.991Z
+
+- **Priority / status:** P1 / `blocked`; exact-head Poll and Native PASS; Full terminal FAIL at QA-owned controller parity.
+- **Repository / branch:** `BlazeDevStudio/BlazingSystems-Experiments` / `phoenix/hw-poll-window-deferral-20261201-utc16`; tested docs HEAD `0e904ff14acfa148e1b9322fa83f3ba64ec394eb`; source/test HEAD `bd716955ea3b0a55948d65a611b13daa0a95cea2`; PR #389 OPEN / DRAFT / UNMERGED.
+- **Exact CI:** Push Poll #46570975085 PASS 3/3; PR Poll #46570985202 PASS 3/3; Native #46570985239 PASS; Full #46570985228 terminal FAIL at validation job 142381879211 step 14 Controller protocol parity. Handover freshness PASS; all 14/14 target/platform jobs PASS; downstream update/simulation/signing/release skipped.
+- **Parity evidence:** QA fixture blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires config_revision at line 21; candidate ESP8266 b21e903e701f31f73b65caa132117273694cd992 and ESP32 4b80f2b9695f7170d3eebb8707fa2109f30d2f31 each have zero occurrences; current main ESP8266 bfb94920eb0a189ca01d52e5443954fa133f5423 and ESP32 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 each have one.
+- **Ownership / blockers:** CORE authenticated producer contract/golden vectors; QA independent parity; MASTER first-pulse architecture and canonical stack; private Drive registry v11 not recovered through available connector surface.
+- **Rollback / impact:** no firmware runtime or payment behavior changed; no rollback action required for this docs checkpoint. Test-lab source commits fd0fd2ed and bd716955 remain isolated on the Hardware branch.
+- **NEXT ACTION:** CORE/QA resolve the contract/parity, MASTER records architecture and stack decision, then HARDWARE implements only the reviewed design and reruns exact-head failure-injection and Full CI. Keep coin/relay denied.
+
+
+
+---
+
+## PHX-HW-ISR-POINTER-DECLARATOR-GUARD-20261201T04Z-001 — 2026-12-01T04:10Z
+
+- **Role / scope:** PHX-HARDWARE; host/source ISR marker guard only. No firmware runtime, shared API, finance, journal schema, signer, witness, or COE destination changes.
+- **Test-first RED:** commit `53e7b538a9ecb77adf49ed6057e349586c92ce77`; Poll #46573671613 exact-source job `142390713431` failed as intended because a pointer-to-volatile declaration was accepted as scalar coin ISR state.
+- **Correction:** commit `911b24f5b066268e8bd7235e47ccb37d0342421c`; `_VOLATILE_SCALAR_DECL` now excludes pointer declarators and documents that `volatile T *p` does not make the pointer object volatile.
+- **Exact-head Poll:** #46573790139 — exact-source job `142391105512` PASS; ESP32 PSA 3.3.13 job `142391105873` PASS; PSA 4.0.0 job `142391105864` PASS.
+- **Native:** #46573790129 job `142391163336` PASS.
+- **Mutation evidence:** inert coin ISR decoys 8/8 per board (16/16 total); valid markers 6/6; non-coin decoys 6/6; deny-only 8/8; poll-window 14/14; six-case first-pulse boundary matrix PASS with `MODEL_ONLY=1`.
+- **Safety / blockers:** coin/relay DENIED; first-pulse SIMULATED only; physical GPIO/pulse/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay, independent QA/release signoff NOT ACCEPTED.
+- **Next:** inspect synchronized docs-head Full; CORE/QA resolve authenticated `config_revision` parity; MASTER coordinates first-pulse architecture and canonical #239/#254 stack.
+
+
+
+---
+
+## PHX-HARDWARE UTC05 — canonical ledger freshness restoration (2026-12-01T05:04:50Z)
+
+- **ID / status / priority:** `PHX-HARDWARE-20261201T05Z-LEDGER-FRESHNESS-389-001`; `blocked` pending synchronized Full; P1. This is an append-only evidence repair, not a firmware-runtime change.
+- **Repository / branch / PR:** `BlazeDevStudio/BlazingSystems-Experiments`; `phoenix/hw-poll-window-deferral-20261201-utc16`; [PR #389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED, based on #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- **Before this ledger append:** PR HEAD `31feec03cd61780ee754615b05f82c8a02db2f7f`; source/test HEAD `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; prior canonical ledger checkpoint commit `068399dd31e3cb58df49a93337818dad8e4c0761`.
+- **Source/test delta since that checkpoint:** RED test commit `aec3a9b65014cbb558ee9dff9ca86721126697a3` rejected a diagnostic-only volatile-state read as a false ISR-consumption signal; fix `3e87f041164f34da3d2749169f4291ef525e5eaf` requires loop-side condition use and clear/consume in the same branch; fixture line-ending correction `c9433a2fff9344bb5106960f2b9e6c6b117387c1` restored the intended exact-source mutation. The latest docs-only PR head `31feec03cd61780ee754615b05f82c8a02db2f7f` recorded the freshness blocker but did not append this canonical ledger.
+- **Focused Poll:** [#46579577363](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46579577363), exact HEAD `31feec03cd61780ee754615b05f82c8a02db2f7f`, PASS 3/3. Exact-source job `142410445812`; ESP32 PSA 4.0.0 job `142410446143`; ESP32 PSA 3.3.13 job `142410446196` — all PASS.
+- **Native:** [#46579577379](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46579577379), job `142410446384`, PASS. The synthetic journal/safety suite is not physical or production payment evidence.
+- **Full before this append:** [#46579577491](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46579577491), exact HEAD `31feec03cd61780ee754615b05f82c8a02db2f7f`, TERMINAL FAILURE at validation job `142410522795`, step 3 `Mandatory handover freshness gate`. Exact log: source/workflow changes are newer than `docs/handover/CHANGE_LEDGER.md`; last checkpoint `068399dd31e3cb58df49a93337818dad8e4c0761`; offending source `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`. All 14/14 firmware/platform target jobs passed; later validation, controller parity, update bundle, simulations, signer and release stages were skipped. **Controller parity was not reached on this run.**
+- **Append-only guarantee:** preserve the entire prior ledger byte sequence; add this entry only. No earlier event, failure, SHA, or result is rewritten. This entry is the canonical checkpoint for source/test HEAD `c9433a2` and the focused CI above; the Full freshness result is explicitly pre-repair.
+- **Safety / impact:** the current PR contains a poll-window deferral change in both sketches from its earlier source commit; this UTC04 source/test correction changed only the Hardware-owned host lab. No new controller API, credit, journal/NVS schema, finance, signer, witness, migration, COE destination, live payment, GPIO operation, or device state changed in this activation. Coin and relay remain DENIED. First-pulse is SIMULATED only; physical GPIO/pulse/electrical acceptance, 150 power cuts, and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- **Rollback / risk:** documentation-only append; if the entry is inaccurate, append a correction rather than deleting or rewriting history. No source rollback is implied.
+- **NEXT ACTION:** run exact-head Full after this canonical ledger checkpoint. Require freshness to pass, then preserve the independent QA controller-parity result and do not add a placeholder `config_revision` or weaken the QA assertion. CORE owns authenticated producer semantics/golden vectors; QA owns parity; MASTER owns first-pulse architecture and canonical #239/#254 stack selection.
+
+
+---
+
+## PHX-HARDWARE UTC05 — exact-head Full terminal after ledger freshness repair (2026-12-01T05:14:27Z)
+
+- **ID / status / priority:** `PHX-HARDWARE-20261201T05Z-FULL-TERMINAL-389-001`; `blocked` on CORE/QA controller parity and Master architecture; P1.
+- **Repository / branch / PR:** `BlazeDevStudio/BlazingSystems-Experiments`; `phoenix/hw-poll-window-deferral-20261201-utc16`; [PR #389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED; base #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- **Exact source/test SHA:** `c9433a2fff9344bb5106960f2b9e6c6b117387c1`. Canonical ledger freshness append commit: `1e7bb2b5ac1139bdef8182a7085fb726adeaa862`; tested docs HEAD for the Full run below is that exact commit.
+- **Push Poll:** [#46581113822](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581113822), exact HEAD `1e7bb2b5ac1139bdef8182a7085fb726adeaa862`, PASS 3/3 — exact-source job `142415620432`, PSA 3.3.13 `142415619954`, PSA 4.0.0 `142415620391`.
+- **PR Poll:** [#46581121446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581121446), same HEAD, PASS 3/3 — exact-source `142415646231`, PSA 3.3.13 `142415646559`, PSA 4.0.0 `142415646642`.
+- **Native:** [#46581121484](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581121484), job `142415646912`, PASS. Synthetic journal and native safety checks are not physical hardware/payment acceptance.
+- **Full:** [#46581121493](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581121493), tested HEAD `1e7bb2b5ac1139bdef8182a7085fb726adeaa862`, TERMINAL FAILURE. Validation job `142415745251`: mandatory handover freshness gate PASS; CI-0701, static, v0.3, admin security, config API and template gallery PASS; **Controller protocol parity FAIL** when `sh experiment/openwrt/BlazePwifi/tests/controllers.sh` exited 1. Exact log records the failing test command; the shell assertion is silent on failure.
+- **Parity evidence read directly:** QA-owned `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision` (line 21). Candidate ESP8266 blob `b21e903e701f31f73b65caa132117273694cd992` has 0 occurrences; current main ESP8266 `bfb94920eb0a189ca01d52e5443954fa133f5423` has 1. Candidate ESP32 `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` has 0; current main ESP32 `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` has 1. CORE owns authenticated producer semantics/golden vectors; QA owns independent assertion/parity. HARDWARE did not add a placeholder or weaken the check.
+- **Target matrix:** all 14/14 firmware/platform jobs passed (ESP8266, ESP32, Android, x86_64, Ruijie and ten Orange Pi targets). CI-0701 also passed. Update bundle, v0.4 simulations/emulator, signing, candidate gate, release and publication stages were skipped after mandatory validation failure.
+- **Freshness repair:** the preceding Full #46579577491 failed only because the canonical ledger was stale after source/test commits `aec3a9b`, `3e87f04`, and `c9433a2`. The append-only ledger was read through its exact Git blob; the complete prior 1,210,870-character prefix was preserved byte-for-byte, then this UTC05 evidence was appended. The new Full confirms `handover_gate.sh` now passes. No earlier ledger entries were rewritten.
+- **Safety / impact:** this UTC05 activation changed documentation/evidence only; no firmware runtime, shared controller API, credit, journal/NVS schema, finance, signer, witness, migration, COE destination, GPIO, live payment, or device state changed. The earlier PR poll-window deferral remains deny-only and does not close the idle first-pulse gap. First-pulse is SIMULATED only; physical GPIO/pulse/electrical acceptance, 150 power cuts, and 30-device/24-hour soak remain NOT TESTED. Signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. Coin/relay admission remains DENIED.
+- **Rollback / risk:** append-only documentation update; correct future mistakes with a later append, never rewrite history. No source rollback or migration is implied.
+- **NEXT ACTION:** CORE publishes the authenticated versioned `config_revision` producer contract and golden vectors; QA independently reconciles controller parity; MASTER records the first-pulse architecture and canonical #239/#254 stack selection; HARDWARE implements only the reviewed contract and reruns exact-head failure injection/Full. No coin/relay enablement until accepted.
+
+
+---
+
+## PHX-HARDWARE UTC05 — final docs-head Full terminal (2026-12-01T05:20:57Z)
+
+- **ID / status / priority:** `PHX-HARDWARE-20261201T05Z-FULL-727EAF-TERMINAL-001`; `blocked` on CORE/QA parity and Master architecture; P1.
+- **Repository / branch / PR:** `BlazeDevStudio/BlazingSystems-Experiments`; `phoenix/hw-poll-window-deferral-20261201-utc16`; [PR #389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED; base #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- **Exact docs HEAD:** `727eafbc35b2bbb5ba727574b29cf835c57a7a9c`; **source/test SHA:** `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; canonical ledger append `1e7bb2b5ac1139bdef8182a7085fb726adeaa862`.
+- **Push Poll:** [#46581841663](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581841663), PASS 3/3 — exact-source job `142418064793`, PSA 4.0.0 `142418064605`, PSA 3.3.13 `142418064882`.
+- **PR Poll:** [#46581852108](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581852108), PASS 3/3 — exact-source `142418098546`, PSA 3.3.13 `142418098756`, PSA 4.0.0 `142418098922`.
+- **Native:** [#46581852025](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581852025), job `142418098865`, PASS.
+- **Full:** [#46581852011](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581852011), exact docs HEAD `727eafbc`, terminal FAILURE. Validation job `142418182912`: CI-0701 and mandatory handover freshness PASS; Controller protocol parity FAIL when `tests/controllers.sh` exited 1. All 14/14 firmware/platform target jobs PASS (ESP8266, ESP32, Android, x86_64, Ruijie and Orange Pi variants); 13 conditional/downstream jobs SKIPPED.
+- **Confirmed mismatch:** QA fixture `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision` at line 21. Candidate ESP8266 `b21e903e701f31f73b65caa132117273694cd992` and ESP32 `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` each contain 0 occurrences; current main ESP8266 `bfb94920eb0a189ca01d52e5443954fa133f5423` and ESP32 `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each contain 1. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity. HARDWARE did not add a dummy field or weaken the assertion.
+- **Relationship to prior Full:** #46581121493 at docs HEAD `1e7bb2b` also passed freshness and failed parity with 14/14 targets PASS. This later run is the exact current docs-head terminal result.
+- **Safety / impact:** no new firmware runtime, shared API, finance, journal/NVS schema, signer, witness, migration, COE destination, GPIO, live payment or device-state change. The earlier poll-window deferral remains deny-only and does not close the idle first-pulse gap. Physical GPIO/pulse/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- **NEXT ACTION:** CORE publishes authenticated versioned `config_revision` semantics/golden vectors; QA independently reconciles parity; MASTER records first-pulse architecture and canonical #239/#254 stack; HARDWARE implements only the reviewed design and reruns exact-head failure injection/Full.
+
+
+## 2026-12-01 UTC07 — PHX-HARDWARE setup-only ISR registration guard
+
+- Task `PHX-HW-ISR-SETUP-REACHABILITY-20261201T07Z-001`; PR #389 branch `phoenix/hw-poll-window-deferral-20261201-utc16`; source/test fix `2d44a2484225477bc7653b4fb417a3541dc659ae`.
+- Test-first reproduction: [Poll #46598694493](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598694493), exact-source job `142474159575`, failed as intended because a valid coin ISR registered only in an unreachable helper was misclassified as active capture.
+- Correction: scan only registration calls inside `void setup()`; resolve callback body in translation unit; continue requiring loop-consumed volatile scalar state. Active/inert fixtures now register inside setup and include a dead-helper negative fixture.
+- Exact-source GREEN [Poll #46598780817](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598780817), job `142474455461` PASS. PSA 3.3.13 `142475501774` PASS; PSA 4.0.0 targeted retry `142475454904` PASS after HTTP 618; Poll 3/3 PASS after retry. Native [#46598780865](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598780865), job `142474565919`, PASS.
+- Failure injection: inert ISR decoys 11 per board / 22 total ignored; valid markers 6/6 rejected; non-coin decoys 6/6 ignored; deny-only mutations 8/8 rejected; poll-window mutations 14/14 rejected.
+- Pre-handover Full [#46598780900](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598780900) failed the mandatory handover-freshness gate; no Full acceptance is inferred from it. Exact docs-head Full is required after this checkpoint.
+- No production `.ino`, GPIO, controller API, NVS, journal, finance, signer, witness or COE destination changed. First-pulse SIMULATED only; physical GPIO/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- CORE owns authenticated `config_revision` semantics/golden vectors; QA owns independent parity; MASTER owns first-pulse architecture and canonical #239/#254 stack selection. #239 Phase-A deny, #254 lab-only legacy-base stack, #283 parallel/unmerged. #266 OPEN 0/7; #31/#32/#34/#43 OPEN; COE #26 FROZEN / NO STAGING. Private Drive registry v11 NOT RECOVERED.
+- Next exact action: after CORE/QA/Master resolve the shared contract and architecture, HARDWARE implements only the reviewed first-pulse capture/nonblocking-poll design and reruns exact-head Poll/Native/Full.
+
+## 2026-12-01 — PHX-HARDWARE UTC08 unconditional ISR-state consumption guard
+
+- Task: PHX-HW-ISR-CONSUMPTION-20261201T08Z-001; PR #389 branch phoenix/hw-poll-window-deferral-20261201-utc16, final source/test 7efad64e8399ec9fe258e8cfb4c6379af8c9426a, parent #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- RED test-only commit ff627a04afede12b8f32fc4ca5fb59144d1db2ce; Poll #46609569141 exact-source job 142511002489 failed as intended on nested-braced conditional clear.
+- Final correction: top-level statement walker and unconditional scalar-clear check. Nested braced/unbraced conditional clears no longer count as ISR state consumption. Intermediate b946b38d regex escaping was corrected at final source SHA 7efad64e before green tests.
+- Push Poll #46609781602: exact-source 142511724037, PSA 3.3.13 142511724268, PSA 4.0.0 142511723694 all PASS. PR Poll #46609793696: exact-source 142511764997, PSA 3.3.13 142511765652, PSA 4.0.0 142511765541 all PASS. Native #46609793633 job 142511794093 PASS.
+- Failure injection: inert ISR decoys 13/board (26 total) ignored; interrupt markers 6/6 rejected; non-coin decoys 6/6 ignored; deny-only 8/8 rejected; poll-window 14/14 rejected; six-case first-pulse model and 20/20 nonblocking-reference samples PASS, MODEL_ONLY=1.
+- Full #46609781620 and #46609793743 at source head 7efad64e failed the mandatory handover-freshness gate because this source change was not yet recorded. Push ESP32 core 4.0.0 install failed upstream HTTP 618 downloading openocd-esp32; other target jobs were incomplete when recorded. New docs-head Full required after synchronization.
+- No production sketch, GPIO, API, NVS/journal, finance, signer, witness, migration, COE destination or hardware behavior changed. First-pulse SIMULATED; physical acceptance, 150 cuts and 30-device/24-hour soak NOT TESTED; coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- CORE owns authenticated config_revision semantics/golden vectors; QA owns parity; MASTER owns first-pulse architecture and canonical #239/#254 stack. #266 OPEN 0/7; #31/#32/#34/#43 OPEN; COE #26 FROZEN / NO STAGING. Private Drive registry v11 not recovered.
+- Next: rerun exact-docs-head Full after this append-only handover/ledger synchronization; wait for CORE/QA/MASTER contracts before any runtime capture change.
+
+
+## 2026-12-01 — PHX-HARDWARE UTC08 exact docs-head Full reconciliation
+
+- Task PHX-HW-ISR-CONSUMPTION-20261201T08Z-001; docs head 391582ca5cf44a0c8e1a30a68406c5eb2cdc0143; source/test 7efad64e8399ec9fe258e8cfb4c6379af8c9426a.
+- Full #46610391830 attempt 2 TERMINAL FAILURE at validation job 142513943538 step 14 Controller protocol parity; CI-0701 and handover freshness PASS.
+- 14/14 target/platform jobs PASS after targeted retry. ESP32 first job 142513943444 failed upstream HTTP 618; retry 142516091856 PASS and uploaded artifact 15468466481.
+- Candidate ESP8266/ESP32 blobs b21e903e701f31f73b65caa132117273694cd992 / 4b80f2b9695f7170d3eebb8707fa2109f30d2f31 have zero config_revision; main blobs bfb94920eb0a189ca01d52e5443954fa133f5423 / 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 have one each; QA tests/controllers.sh blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires the field at line 21.
+- Push Poll #46610384586 PASS 3/3; PR Poll #46610391913 attempt 2 PASS 3/3; Native #46610391791 PASS. Release/signing/simulation downstream jobs skipped after parity failure.
+- No runtime firmware or production behavior changed. First-pulse SIMULATED; physical acceptance NOT TESTED; coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- Next: CORE/QA contract and parity; MASTER #391 restack/architecture; HARDWARE implement approved first-pulse path with two-burst boundary tests.
