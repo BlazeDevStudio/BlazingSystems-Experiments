@@ -48,10 +48,20 @@ def imported_modules(source: str, label: str) -> set[str]:
     }
 
 
-def uses_dynamic_import_api(source: str, label: str) -> bool:
-    """Reject dynamic imports/evaluation and aliases that bypass bounded execution."""
+def uses_unbounded_execution_api(source: str, label: str) -> bool:
+    """Reject dynamic evaluation and process APIs outside the bounded runner."""
     tree = ast.parse(source, filename=label)
-    dynamic_roots = {"builtins", "importlib"}
+    forbidden_execution_roots = {
+        "builtins",
+        "importlib",
+        "os",
+        "sys",
+        "multiprocessing",
+        "pty",
+        "asyncio",
+        "ctypes",
+        "concurrent",
+    }
     dynamic_call_names = {
         "__import__",
         "eval",
@@ -64,10 +74,16 @@ def uses_dynamic_import_api(source: str, label: str) -> bool:
     }
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            if any(alias.name.split(".", 1)[0] in dynamic_roots for alias in node.names):
+            if any(
+                alias.name.split(".", 1)[0] in forbidden_execution_roots
+                for alias in node.names
+            ):
                 return True
         elif isinstance(node, ast.ImportFrom):
-            if node.module and node.module.split(".", 1)[0] in dynamic_roots:
+            if (
+                node.module
+                and node.module.split(".", 1)[0] in forbidden_execution_roots
+            ):
                 return True
         elif isinstance(node, ast.Name) and node.id == "__builtins__":
             return True
@@ -140,8 +156,8 @@ def validate_boundary(
        imports_from(host_harness, "runtime_pin_config_host_harness.py", "subprocess") or \
        "subprocess.run(" in host_harness:
         raise AssertionError("host harness must not bypass bounded process-tree execution")
-    if uses_dynamic_import_api(host_harness, "runtime_pin_config_host_harness.py"):
-        raise AssertionError("host harness must not use dynamic import/evaluation APIs to bypass bounded process-tree execution")
+    if uses_unbounded_execution_api(host_harness, "runtime_pin_config_host_harness.py"):
+        raise AssertionError("host harness must not use dynamic import/evaluation or unbounded process APIs outside the bounded process-tree runner")
 
 
 def expect_rejected(
