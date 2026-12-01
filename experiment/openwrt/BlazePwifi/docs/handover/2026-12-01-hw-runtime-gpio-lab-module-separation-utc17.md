@@ -117,3 +117,14 @@ Updated UTC: 2026-12-01T19:05:58.125Z
 - No firmware sketch/header or runtime behavior changed. Coin/relay DENIED; native journal NOT RUN; physical acceptance NOT TESTED; production NO-GO.
 
 Updated UTC: 2026-12-01T19:25:31.918Z
+
+
+## UTC19 Full reconciliation — exact-byte ledger update
+
+- Full docs-head #46726200725 failed mandatory handover freshness job 142925120838 because CHANGE_LEDGER.md still pointed to checkpoint 963b25abb0ccbbfa9e2cc958b235fe820f970988. CI-0701 passed; all 14/14 target/platform builds passed. Controller parity was skipped, so this is not a parity result.
+- Appended one Hardware record to CHANGE_LEDGER.md using the exact pre-existing blob bytes; the no-op re-create preflight returned the original SHA dd46cdc8f079d1ca37a5382fa81e536b696f598d before append. New ledger blob: d0e8a9d45d67116416fbc7828494735b85605b7d.
+- Docs-head Poll #46726200655 remains PASS 3/3 with 24/24 module-boundary mutations rejected, both board GPIO policy checks PASS, both failure-injection suites PASS, append-only prefix check PASS and HANDOVER_SYNC_PASS.
+- The private Drive registry v11 could not be accessed; no older registry was substituted. No firmware sketch/header or runtime behavior changed. Physical acceptance NOT TESTED; coin/relay DENIED; production NO-GO.
+- Next: rerun Full on the new ledger-updated docs head; QA/CORE resolve Controller protocol parity if reached.
+
+Updated UTC: 2026-12-01T19:29:45.758Z

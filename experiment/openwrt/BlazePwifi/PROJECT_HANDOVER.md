@@ -2256,3 +2256,14 @@ Updated UTC: 2026-12-01T19:05:58.125Z
 - **Next:** rerun Full on the refreshed docs head; PHX-QA independently reviews the 24 mutation cases; PHX-CORE / QA resolve Controller protocol parity under PHX-MASTER; Master reviews this single Hardware cleanup contribution under #266. Keep #395 DRAFT / UNMERGED.
 
 Updated UTC: 2026-12-01T19:25:31.918Z
+
+
+### UTC19 Full reconciliation — append-only ledger checkpoint
+
+- **Source/test:** \`4f989ae6ba52f9d612e6e3d73899ad004f3b97be\`; **docs head tested:** \`42c40b7ea9bf8bd09d3e71befad5fe86620501f7\`; **new ledger blob:** \`d0e8a9d45d67116416fbc7828494735b85605b7d\`.
+- **Full docs-head result:** [#46726200725](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46726200725) terminal FAIL at mandatory handover freshness job \`142925120838\`, which identified \`CHANGE_LEDGER.md\` as the stale checkpoint (last checkpoint commit \`963b25abb0ccbbfa9e2cc958b235fe820f970988\`). CI-0701 job \`142924940427\` PASS. The 14/14 target/platform build jobs all completed PASS: Android \`142925120786\`, ESP8266 \`142925120984\`, ESP32 \`142925121000\`, Orange Pi Zero \`142925121119\`, Ruijie \`142925121155\`, Orange Pi Zero2 \`142925121201\`, Zero2W \`142925121218\`, One Plus \`142925121276\`, One \`142925121282\`, x86_64 \`142925121287\`, PC \`142925121290\`, PC Plus \`142925121303\`, PC2 \`142925121317\`, Zero3 \`142925121499\`. Controller parity and downstream update/simulation/sign/release gates were skipped by the freshness failure; this run is not a parity result.
+- **Ledger correction:** appended one record to \`CHANGE_LEDGER.md\` using the exact existing blob bytes; the preflight re-created the original blob SHA \`dd46cdc8f079d1ca37a5382fa81e536b696f598d\` exactly before appending. No historical prefix was rewritten.
+- **Drive provenance:** \`BLAZE_PROJECT_REGISTRY_v11_20261027.json\` could not be read because no Google Drive connector is exposed in this run and the exact-title Library search did not find it. No older registry was substituted.
+- **Next:** rerun Full on the new ledger-updated docs head. If freshness passes, resolve any remaining QA-owned Controller protocol parity failure with PHX-CORE/QA; Master reviews this single Hardware cleanup contribution under #266. Keep #395 DRAFT / UNMERGED.
+
+Updated UTC: 2026-12-01T19:29:45.758Z
