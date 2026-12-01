@@ -1,3 +1,25 @@
+## PHX-MASTER UTC17 — exact-head integration matrix (2026-12-02T17:37Z)
+
+| Component | Exact evidence | Disposition |
+|---|---|---|
+| Master | Start `phoenix/master-coordination@37558258b4468195f9aa75e4663ff6bfa32a7d92`; PR #288 base f4e8a891 while live main 6be5d19b | OPEN / DRAFT / UNMERGED; no rebase |
+| First-pulse review lineage | #389 → #392 → #393; #393 docs head da107d04, source/test head 75f42049 | REVIEW LINEAGE ONLY |
+| #393 ESP32 UART0 runtime roles | `validRuntimePins` rejects GPIO1/TX and GPIO3/RX for coin/relay/LED; `isSupportedCoinPin` rejects 1/3 before mapping; GPIO2 LED-only default retained | SOURCE FIX PRESENT / HARDWARE OWNER |
+| #393 UART0 tests | Runtime role matrix, compiled no-GPIO/pinMode-side-effect harness, per-pin mutation tests, direct capture begin(1/3) rejection before mapping | CI VERIFIED / HOST ONLY |
+| #393 Poll / Native | #46698887372 PASS 3/3; #46698887817 PASS | CI VERIFIED / SYNTHETIC NATIVE |
+| #393 Full | #46698887322 freshness PASS, Controller protocol parity step 14 FAIL, 14/14 target/platform jobs PASS; update/simulation/sign/release/publication skipped | BLOCKED BY SEPARATE QA/CORE CONTRACT |
+| #393 owner records | UTC17 hardware handover exists at source/test 75f42049; current docs successor da107d04 terminal Full is newer than handover; PR body and P0 #177 still need owner refresh | HARDWARE ACTION REQUIRED |
+| #394 cleanup child | #46673625253 Poll PASS; #46673624995 Full FAIL; current comparison diverged 4 ahead / 19 behind #393 | SEPARATE REVIEW / NO AUTO-RESTACK |
+| #389 / #392 | Poll+Native PASS; Full fails | HOST/SYNTHETIC ONLY |
+| Controller parity | #393 remains deny-only; QA semantic deny-only assertion required; CORE positive authenticated revision producer contract remains separate | QA + CORE OPEN |
+| COE #26 routes | 102/205 explicit non-broad route matches; 103 uncovered; manifest source_ref f4e8a891 stale vs live main 6be5d19b | FROZEN / NO STAGING |
+| COE #26 tree/test/legal | Prior 61/61 runtime blob/mode readback remains pinned historical evidence; 149 source tests / 19 destination; 15 derived / 14 mapped; voucher unmapped; 2 stale hashes; 145 source tests undispositioned; jsQR/Tabler license blobs absent | INCOMPLETE / REVALIDATION REQUIRED |
+| COE #26 CI | #43096752563, #43096752800, #43096752557, #43096752609, #43096752632 CANCELLED | NO CI ACCEPTANCE |
+| Private registry | v11/newer corrections NOT_RECOVERED; no Google Drive read connector | BLOCKED |
+| Cleanup #266 | OPEN / 0-of-7 | NOT COMPLETE |
+| Production | Protected signer/anti-rollback witness, crash-atomic state, reversible migration, independent QA/native acceptance, 150 power cuts, 30-device/24h soak | NO-GO |
+
+---
 ## PHX-MASTER UTC16 — exact-head integration matrix (2026-12-01T16:36:50Z)
 
 | Component | Exact evidence | Disposition |

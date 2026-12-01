@@ -1,3 +1,13 @@
+## PHX-MASTER UTC17 — 2026-12-02T17:37Z current live state
+
+- [UTC17 full report](PHX_MASTER_UTC17_20261202_HW393_UART0_GUARD_TERMINAL_CI_AND_COE26_REVALIDATION.md).
+- HARDWARE #393 docs HEAD `da107d04`; source/test HEAD `75f42049`: ESP32 GPIO1/TX and GPIO3/RX now rejected for coin/relay/LED roles and direct capture. GPIO2 LED-only default retained.
+- Exact #393 Poll #46698887372 PASS 3/3 and Native #46698887817 PASS. Full #46698887322 passes freshness and all 14/14 target/platform jobs, then fails QA-owned Controller protocol parity at step 14; downstream update/simulation/sign/release/publication skipped.
+- #394 remains separate and diverged 4 ahead / 19 behind current #393; no auto-restack.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit routes, 103 uncovered; manifest source pin f4e8a891 stale vs live main 6be5d19b; five workflows cancelled. Prior 61/61 runtime blob/mode check remains historical at pinned identities.
+- Registry v11/newer corrections NOT_RECOVERED; cleanup #266 OPEN / 0-of-7; CORE and subsystem ownership preserved; Master local tests NOT RUN; PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC16 — 2026-12-01T16:36:50Z current live state
 
 - [UTC16 full report](PHX_MASTER_UTC16_20261201_HW393_ESP32_UART0_RESERVATION_AND_COE26_REVALIDATION.md).

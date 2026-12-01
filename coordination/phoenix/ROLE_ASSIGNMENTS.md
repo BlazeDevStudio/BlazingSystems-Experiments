@@ -1,3 +1,30 @@
+## PHX-MASTER UTC17 — exact live refs, owner PRs and CI (2026-12-02T17:37Z)
+
+Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `phoenix/master-coordination@37558258b4468195f9aa75e4663ff6bfa32a7d92`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+
+PR #288 remains OPEN / DRAFT / UNMERGED at the Master start HEAD, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; live main is `6be5d19b...`. The existing 340 changed paths are under `coordination/phoenix/` only. No rebase or retarget.
+
+`OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target null. Its `source_ref=f4e8a891...` is stale against live main `6be5d19b...`; it is not migration authorization.
+
+| Role / PR | Exact current head | Exact-head CI readback |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE source untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll #46611649964 + Native #46611649801 PASS; Full #46611650243 FAIL |
+| HARDWARE #392 | `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e` | Poll #46649965241 + Native #46649965291 PASS; Full #46649965459 FAIL |
+| HARDWARE #393 | docs HEAD `da107d04c9606e420624e1b5e9bce22b8ad7389d`; source/test HEAD `75f42049b76948ed47ccb256fc68d9ca88b12cab` | Poll #46698887372 PASS 3/3; Native #46698887817 PASS; Full #46698887322 FAIL at Controller protocol parity step 14 after freshness and 14/14 targets PASS |
+| HARDWARE #394 | `e7392f47040bf16bfee1668c7eafd081afad7cdf` | Poll #46673625253 PASS; Full #46673624995 FAIL; diverged 4 ahead / 19 behind current #393, merge base `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74` |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM lab not invoked |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned |
+
+At current #393, ESP32 `validRuntimePins` rejects GPIO1/TX and GPIO3/RX for coin, relay and LED roles; `CoinPulseCapture::isSupportedCoinPin` rejects both before interrupt mapping. The GPIO2 LED-only default exception remains. Poll source-exact lab compiles the actual `configureRuntimePins` function with GPIO/pinMode counters; capture mutations and direct begin(1/3) are included. This is CI VERIFIED / HOST ONLY, not independent QA or physical acceptance.
+
+COE #26 remains FROZEN / NO STAGING: 205 changed paths, 102 under explicit non-broad routes, 103 uncovered. Five exact-head workflows are CANCELLED. Prior 61/61 runtime blob/mode verification is historical at its pinned identities, not repeated this run. Intake/test/legal gaps remain. Registry v11/newer corrections NOT_RECOVERED; cleanup #266 OPEN / 0-of-7. No subsystem source or destination path changed. **PRODUCTION NO-GO.**
+
+---
 ## PHX-MASTER UTC16 — exact live refs, owner PRs and CI (2026-12-01T16:36:50Z)
 
 Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `a68604305344de3940792a5e1b0886e5abd8586c`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Manifest `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null; manifest source_ref f4e8a891 is stale vs live Experiments main 6be5d19b.
