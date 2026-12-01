@@ -387,8 +387,8 @@ def verify_capture_mutations(source: str, header: str, board: str) -> int:
 
     helper = extract_function(source, "void failClosedCoinCapture(const char *reason)")
     weakened_state = helper.replace(
-        "fsReady=false;\\n  pendingReady=true;",
-        "fsReady=true;\\n  pendingReady=false;",
+        "fsReady=false;\n  pendingReady=true;",
+        "fsReady=true;\n  pendingReady=false;",
         1,
     )
     if weakened_state == helper:
