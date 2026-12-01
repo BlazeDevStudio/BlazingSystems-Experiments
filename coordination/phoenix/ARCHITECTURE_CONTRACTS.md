@@ -1,3 +1,16 @@
+## 7.67 — terminal #395 CI: parity remains red after freshness and all targets pass (2026-12-01T21:52:50.196Z)
+
+## PHX-MASTER UTC21 terminal correction — HARDWARE #395 current docs head (2026-12-01T21:52:50.196Z)
+
+At current PR #395 head `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`:
+- Poll [#46752759549](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759549) COMPLETED SUCCESS, 3/3: exact-source, ESP32 PSA 3.3.13 and 4.0.0 all PASS.
+- Full [#46752759605](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759605) is now COMPLETED FAILURE. CI-0701 and mandatory handover freshness PASS; validation fails at Controller protocol parity step 14. All 14/14 target/platform builds PASS (Android, ESP32, ESP8266, Ruijie, Orange Pi and x86 targets). Downstream update/simulation/sign/release/publication gates are skipped after validation failure.
+- The ESP32 package HTTP 500 seen on predecessor #76f33 did not recur at #05a59; current ESP32 build passed. The Full failure is the inherited deny-only Controller parity gate, not a target build failure.
+- The current PR #395 body is still stale and begins with UTC20 evidence for head `6633e493`; HARDWARE owns refreshing it to #05a59 and recording the terminal Poll/Full evidence.
+- The AST module-contract blob remains `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`; the #76f33 → #05a59 successor changed only canonical handover/ledger files. No firmware runtime, controller producer or positive coin admission changed.
+
+Coin/relay remain DENIED. This is CI VERIFIED at the host/source and target-build layers only; it is not QA-independent Controller parity acceptance, physical acceptance or production readiness.
+
 ## 7.66 — current #395 docs successor and exact-head CI are still pending (2026-12-01T21:49:56.238Z)
 
 #395 advanced to `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904` with only canonical handover/ledger changes since #76f33; the AST module-contract blob remains `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`. Current Poll #46752759549 remains in progress (exact-source and PSA 3.3.13 pass; PSA 4.0.0 pending). Full #46752759605 passes CI-0701 and handover freshness, then fails deny-only Controller parity at step 14; target jobs remain in progress, so no terminal target count is claimed. The HTTP 500 package failure was on predecessor #76f33 and is not transferred to #05a59. HARDWARE owns the PR-body refresh; QA owns parity; CORE owns any future authenticated producer. No positive coin admission.

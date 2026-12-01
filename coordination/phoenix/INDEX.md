@@ -1,3 +1,9 @@
+## UTC21 terminal correction — HARDWARE #395
+
+- Current #395 head `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`: Poll #46752759549 PASS 3/3; Full #46752759605 terminal FAIL at Controller parity step 14 after CI-0701 and handover freshness PASS, with 14/14 target/platform builds PASS.
+- ESP32 package HTTP 500 on predecessor #76f33 did not recur at #05a59; current ESP32 target passed.
+- HARDWARE owns refreshing its stale PR description. [UTC21 full report](PHX_MASTER_UTC21_20261202_HW395_DYNAMIC_EXECUTION_BOUNDARY_AND_COE26_PIN_RECHECK.md).
+
 ## UTC21 post-commit correction — current HARDWARE #395 docs head
 
 - Current #395 head: `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`; docs-only successor from #76f33 across four canonical handover/ledger files.

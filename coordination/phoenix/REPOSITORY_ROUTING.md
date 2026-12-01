@@ -1,4 +1,13 @@
-## PHX-MASTER UTC21 post-commit correction — HARDWARE #395 advanced again (2026-12-01T21:49:56.238Z)
+## PHX-MASTER UTC21 terminal correction — HARDWARE #395 current docs head (2026-12-01T21:52:50.196Z)
+
+At current PR #395 head `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`:
+- Poll [#46752759549](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759549) COMPLETED SUCCESS, 3/3: exact-source, ESP32 PSA 3.3.13 and 4.0.0 all PASS.
+- Full [#46752759605](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759605) is now COMPLETED FAILURE. CI-0701 and mandatory handover freshness PASS; validation fails at Controller protocol parity step 14. All 14/14 target/platform builds PASS (Android, ESP32, ESP8266, Ruijie, Orange Pi and x86 targets). Downstream update/simulation/sign/release/publication gates are skipped after validation failure.
+- The ESP32 package HTTP 500 seen on predecessor #76f33 did not recur at #05a59; current ESP32 build passed. The Full failure is the inherited deny-only Controller parity gate, not a target build failure.
+- The current PR #395 body is still stale and begins with UTC20 evidence for head `6633e493`; HARDWARE owns refreshing it to #05a59 and recording the terminal Poll/Full evidence.
+- The AST module-contract blob remains `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`; the #76f33 → #05a59 successor changed only canonical handover/ledger files. No firmware runtime, controller producer or positive coin admission changed.
+
+Coin/relay remain DENIED. This is CI VERIFIED at the host/source and target-build layers only; it is not QA-independent Controller parity acceptance, physical acceptance or production readiness.## PHX-MASTER UTC21 post-commit correction — HARDWARE #395 advanced again (2026-12-01T21:49:56.238Z)
 
 HARDWARE advanced PR #395 from `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b` to current docs head `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`. Compare #76f33 → #05a59 is one commit touching only four canonical handover/ledger files: `PROJECT_HANDOVER.md`, `docs/handover/CURRENT_STATE.md`, `docs/handover/CHANGE_LEDGER.md`, and the UTC21 handover. The AST module-contract source blob remains `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`; no new Hardware source change was observed in this successor.
 
