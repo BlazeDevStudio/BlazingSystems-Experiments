@@ -4202,3 +4202,13 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - Host schedule model only; no physical GPIO, coin-credit, relay polarity or hardware acceptance claim. Firmware/runtime/API/NVS/finance/signer/witness/COE destination unchanged; coin/relay DENIED.
 - Push Full #46548014166 passed CI-0701 but failed mandatory handover freshness before the lab ran; this was the expected test-first pre-sync run. PR Full #46548022990 queued at last readback. No exact-head lab pass claimed.
 - Next: rerun exact-head Poll/Full after documentation sync and preserve the independent controller parity failure.
+
+## 2026-12-01 UTC00 — terminal Poll/Native/Full result for idle-poll pulse matrix
+
+- Tested docs HEAD 8e31330ae6b2d269e168adc7e63a6b4016bf3d53; test-only commit f7c19c677bbbae9ae8a332deb72e86f5a06cffa1.
+- Push Poll #46548306496 and PR Poll #46548312607 PASS 3/3 each; Native #46548312626 PASS. The six-case matrix emitted samples 1,0,0,0,19,20 for pulse starts 1499,1502,2000,4500,5000,5002 ms; nonblocking reference 20/20 each; MODEL_ONLY=1 / COIN_ADMISSION=DENIED.
+- Existing deny-only 8/8 and poll-window 14/14 mutations rejected; PR Poll append-only ledger self-test and exact-base prefix verification PASS.
+- Full #46548312633 terminal FAIL at Controller protocol parity step 14 (validation job 142305019533); CI-0701 142304918634 PASS; all 14/14 target/platform jobs PASS; update/simulation/signing/release/publication skipped.
+- Candidate ESP8266/ESP32 have zero config_revision; main has one each; QA fixture requires the field. CORE producer / QA assertion ownership unchanged; no dummy field or weakened assertion.
+- #239 Phase-A deny; #254 Full PASS lab-only; #283 Full FAIL missing mbedtls/sha256.h; no canonical stack selected.
+- No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination change. Coin/relay DENIED. Physical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.

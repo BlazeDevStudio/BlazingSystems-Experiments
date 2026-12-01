@@ -1,11 +1,15 @@
 <!-- PHX-HW-20261201T00Z-IDLE-POLL-PULSE-MATRIX:START -->
-> **PHX-HARDWARE UTC00 — idle-poll pulse boundary matrix added (2026-12-01T00:46:54Z).** Test-only commit `f7c19c677bbbae9ae8a332deb72e86f5a06cffa1`; PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) remains OPEN / DRAFT / UNMERGED. The poll-window lab now checks six pulse offsets around the 3.5 s idle synchronous poll: modeled samples 1, 0, 0, 0, 19, 20 at starts 1499, 1502, 2000, 4500, 5000, 5002 ms; nonblocking reference is 20/20 each. **SIMULATED only; no physical GPIO or coin-credit claim.**
+> **PHX-HARDWARE UTC00 — terminal idle-poll pulse boundary matrix (tested docs HEAD `8e31330ae6b2d269e168adc7e63a6b4016bf3d53`).** PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED. Test-only commit `f7c19c677bbbae9ae8a332deb72e86f5a06cffa1`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`.
 >
-> - Push Full [#46548014166](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46548014166): CI-0701 PASS; mandatory handover freshness failed before test execution because this test-first commit preceded docs sync. No lab pass claimed.
-> - PR Full [#46548022990](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46548022990) was queued at last readback.
-> - Firmware/runtime/API/NVS/finance/signer/witness/COE destination unchanged. Coin/relay DENIED.
+> - Push Poll [#46548306496](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46548306496) PASS 3/3; PR Poll [#46548312607](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46548312607) PASS 3/3; Native [#46548312626](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46548312626) PASS.
+> - Six-case matrix exact output: `P0_IDLE_POLL_PULSE_BOUNDARY_MATRIX_PASS cases=6 samples=1,0,0,0,19,20 nonblocking_reference=20_each MODEL_ONLY=1 COIN_ADMISSION=DENIED`. Existing deny-only 8/8 and poll-window 14/14 mutations rejected; PR Poll append-only ledger self-test and base-prefix verification PASS.
+> - Full [#46548312633](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46548312633) TERMINAL FAIL at validation job `142305019533`, step 14 Controller protocol parity; CI-0701 `142304918634` PASS; all 14/14 target/platform jobs PASS. Downstream update/simulation/signing/release/publication stages skipped.
+> - Candidate ESP8266/ESP32 lack `config_revision`; current main and QA fixture contain/require it. CORE owns authenticated producer semantics/golden vectors; QA owns parity; no dummy field or weakened assertion.
+> - #239 remains Phase-A deny; #254 Full PASS lab-only; #283 Full FAIL missing `mbedtls/sha256.h`; Master has not selected a canonical stack or first-pulse runtime design.
 >
-> **Classification:** boundary matrix SIMULATED; exact-head CI NOT YET VERIFIED; Full integration still blocked; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+> **Classification:** Poll/Native and 14/14 target builds CI VERIFIED; Full integration FAIL; boundary matrix SIMULATED; physical GPIO/pulse/relay/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. **HARDWARE ACCEPTED NO; PRODUCTION READY NO; coin/relay DENIED.**
+>
+> No firmware runtime/API/finance/NVS/signer/witness/COE destination or production state changed. No merge, force-push, flash, reset, payment, release tag, deployment or cutover.
 <!-- PHX-HW-20261201T00Z-IDLE-POLL-PULSE-MATRIX:END -->
 
 <!-- PHX-HW-20261130T23Z-EXACT-HEAD-FULL-TERMINAL:START -->
