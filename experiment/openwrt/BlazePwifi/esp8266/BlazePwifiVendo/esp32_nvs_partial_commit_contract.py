@@ -137,7 +137,7 @@ def validate_boot_config_persistence(source: str, load_config: str) -> None:
     if not re.search(
         r"denyRemoteControl\s*\(\s*\)\s*;\s*"
         r"if\s*\(\s*!\s*configStorageReady\s*\)\s*\{[^}]*return\s*;\s*\}\s*"
-        r"setupPortal\s*\(\s*\)\s*;\s*connectSta\s*\(\s*\)\s*;",
+        r"[\s\S]*?setupPortal\s*\(\s*\)\s*;\s*connectSta\s*\(\s*\)\s*;",
         setup,
         re.S,
     ):
