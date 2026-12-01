@@ -32,7 +32,7 @@ def functions(source: str, label: str) -> set[str]:
 def imports_from(source: str, label: str, module: str) -> set[str]:
     tree = ast.parse(source, filename=label)
     names = set()
-    for node in ast.walk(tree):
+    for node in tree.body:
         if isinstance(node, ast.ImportFrom) and node.module == module:
             names.update(alias.name for alias in node.names)
     return names
@@ -42,7 +42,7 @@ def imported_modules(source: str, label: str) -> set[str]:
     tree = ast.parse(source, filename=label)
     return {
         alias.name
-        for node in ast.walk(tree)
+        for node in tree.body
         if isinstance(node, ast.Import)
         for alias in node.names
     }
@@ -158,21 +158,25 @@ def main() -> int:
         bounded_runner_import, "import subprocess\n", 1
     ).replace("run_with_timeout(", "subprocess.run(", 1)
 
-    compile_anchor = "def compile_and_run(code: str, expect_success: bool, label: str) -> None:\\n"
+    compile_anchor = "def compile_and_run(code: str, expect_success: bool, label: str) -> None:"
+    if compile_anchor not in host_harness:
+        raise AssertionError("host harness compile function anchor missing")
     nested_from_import_host = host_harness.replace(
         compile_anchor,
         compile_anchor
-        + "    from subprocess import Popen as launch\\n"
-        + "    launch([\\\"true\\\"])\\n",
+        + "\n    from subprocess import Popen as launch\n"
+        + "    launch(['true'])",
         1,
     )
     nested_module_import_host = host_harness.replace(
         compile_anchor,
         compile_anchor
-        + "    import subprocess as process_api\\n"
-        + "    process_api.Popen([\\\"true\\\"])\\n",
+        + "\n    import subprocess as process_api\n"
+        + "    process_api.Popen(['true'])",
         1,
     )
+    if nested_from_import_host == host_harness or nested_module_import_host == host_harness:
+        raise AssertionError("nested subprocess import mutation did not apply")
     mutations = (
         (
             "runner-skips-mutation-suite-import",
