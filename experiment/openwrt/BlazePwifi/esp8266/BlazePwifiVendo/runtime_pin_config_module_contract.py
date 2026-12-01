@@ -65,6 +65,9 @@ def uses_unbounded_execution_api(source: str, label: str) -> bool:
         "posix",
         # CPython's low-level fork/exec primitive bypasses subprocess imports.
         "_posixsubprocess",
+        # runpy and code can execute arbitrary module/interactive source without eval/exec calls at the harness site.
+        "runpy",
+        "code",
     }
     dynamic_call_names = {
         "__import__",
