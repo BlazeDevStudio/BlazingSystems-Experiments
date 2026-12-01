@@ -115,9 +115,10 @@ def _has_coin_interrupt_capture(masked_source: str) -> bool:
     Registration alone is insufficient: an empty ISR, an output-only callback,
     a non-volatile counter, a prototype, or an unconsumed flag does not close
     the first-sample gap. This conservative host guard recognizes direct
-    writes to simple global volatile scalar state; indirect helper/atomic
-    implementations must extend this contract before they can suppress the
-    gap finding.
+    writes to simple global volatile scalar state; the loop must observe that
+    state in a control-flow condition and clear/consume it in the same branch.
+    Diagnostic-only reads do not close the first-pulse gap. Indirect helper or
+    atomic implementations remain conservatively unrecognized until tested.
     """
     coin_pin = re.compile(r"\b(?:runCoinPin|cfg\s*\.\s*coinPin)\b")
     volatile_names = _top_level_volatile_state_names(masked_source)
@@ -144,11 +145,7 @@ def _has_coin_interrupt_capture(masked_source: str) -> bool:
                 rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b))",
                 masked_callback,
             )
-            read = re.search(
-                rf"\b{re.escape(name)}\b(?!\s*(?:=(?!=)|\+\+|--|\+=|-=|\|=|&=))",
-                masked_loop,
-            )
-            if write and read:
+            if write and _loop_consumes_volatile_state(masked_loop, name):
                 return True
     return False
 
@@ -164,6 +161,26 @@ def _if_blocks(loop: str):
             continue
         block = extract_braced(loop, brace)
         yield masked[opening + 1:closing], brace, brace + len(block), block
+
+
+def _loop_consumes_volatile_state(masked_loop: str, name: str) -> bool:
+    """Require a control-flow read and explicit scalar clear in the same branch.
+
+    This intentionally narrow contract rejects diagnostic-only reads and
+    conditions that merely observe a pulse without consuming the captured state.
+    Atomic/helper-based consumers remain fail-closed until separately modeled.
+    """
+    escaped = re.escape(name)
+    clear = re.compile(
+        rf"\b{escaped}\s*=\s*(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
+        rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b"
+    )
+    for condition, _, _, block in _if_blocks(masked_loop):
+        if not re.search(rf"\b{escaped}\b", condition):
+            continue
+        if clear.search(block):
+            return True
+    return False
 
 
 def _poll_calls(loop: str):
@@ -735,9 +752,10 @@ def verify_schedule_model() -> tuple[int, int]:
 def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
     """A pin registration alone is not a pulse-capture path.
 
-    The callback must actually publish loop-visible pulse state. Negative
-    fixtures cover empty/output-only handlers, non-volatile or unconsumed
-    counters, declaration-only prototypes, and reset-only writes.
+    The callback must publish loop-visible pulse state that the loop consumes.
+    Negative fixtures cover empty/output-only handlers, non-volatile or
+    unconsumed counters, diagnostic-only reads, declaration-only prototypes,
+    and reset-only writes.
     """
     probes = (
         ("empty-handler", "void coinIsr() {}"),
@@ -851,7 +869,7 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
             ) from error
         raise
 
-    total = len(probes) + len(reset_only_probes) + 1
+    total = len(probes) + len(reset_only_probes) + len(consumption_decoys) + 1
     print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED {board} cases={total}")
     return total
 
