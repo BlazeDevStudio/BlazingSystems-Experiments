@@ -6,6 +6,7 @@
 #include <psa/crypto.h>
 #include <esp_system.h>
 #include <v060_pending_sequence.h>
+#include "CoinPulseCapture.h"
 #ifdef writeLogical
 #error "GPIO writer macro override: writeLogical must remain a function"
 #endif
@@ -33,10 +34,14 @@ struct LegacyPendingRecord {
 
 static const uint32_t LEGACY_PENDING_MAGIC=0x42504332;
 BpPendingSequence pendingSequenceState;
+
+BLAZE_COIN_CAPTURE_ISR_ATTR void coinPulseIsr() {
+  coinPulseCapture.recordFromIsr(millis(), runDebounceMs);
+}
 Config cfg;
 Preferences prefs;
 WebServer web(80);
-bool insertMode=false, lastCoin=false, pendingReady=false, fsReady=false;
+bool insertMode=false, pendingReady=false, fsReady=false;
 bool controllerEnabled=true, coinEnabled=true, relayEnabled=true, ledEnabled=true, setupApOn=false;
 bool runCoinActiveLow=true, runRelayActiveHigh=true, runLedActiveHigh=true;
 uint32_t lastPoll=0, lastEdge=0, lastSend=0, configuredApSince=0;
@@ -44,6 +49,7 @@ uint8_t pendingPulses=0;
 int runCoinPin=27, runLedPin=2, runRelayPin=26, maxWifiRetries=6, wifiFailures=0, remoteRevision=0;
 uint16_t runDebounceMs=40, runPulseGroupMs=400;
 String activeTarget, pendingTarget, pendingNonce, setupApName;
+CoinPulseCapture coinPulseCapture;
 
 String hexDigest(const String &s){
   unsigned char out[32]; char buf[65];
@@ -288,6 +294,13 @@ void denyRemoteControl(){
   applyOutputs();
 }
 
+void failClosedCoinCapture(const char *reason) {
+  fsReady=false;
+  pendingReady=true;
+  denyRemoteControl();
+  Serial.println(reason);
+}
+
 void startSetupAp(){
   if(setupApName.isEmpty()) setupApName="BlazePwifi-Vendo32-"+String((uint32_t)(ESP.getEfuseMac() & 0xffffffffULL),HEX);
   WiFi.mode(WIFI_AP_STA); WiFi.softAP(setupApName.c_str(),cfg.apPass.c_str()); setupApOn=true; configuredApSince=millis();
@@ -358,6 +371,57 @@ void connectSta(){
     denyRemoteControl(); }
 }
 
+void processCapturedCoinPulses() {
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses];
+  uint8_t captured=0;
+  bool overflow=false;
+  coinPulseCapture.drain(events, CoinPulseCapture::kMaxPulses, &captured, &overflow);
+  if (overflow) {
+    failClosedCoinCapture("CRITICAL: coin pulse ISR queue overflow; admission disabled for this boot.");
+    return;
+  }
+  if (!captured) return;
+
+  uint8_t groups = pendingPulses ? 1 : 0;
+  uint32_t previous = lastEdge;
+  bool havePrevious = pendingPulses != 0;
+  for (uint8_t i=0; i<captured; ++i) {
+    if (!havePrevious || (uint32_t)(events[i].atMs - previous) > runPulseGroupMs) ++groups;
+    previous=events[i].atMs;
+    havePrevious=true;
+  }
+
+  if (!insertMode || !fsReady || !activeTarget.length() || pendingReady) {
+    Serial.printf("Coin pulse edges captured while admission denied: edges=%u groups=%u; not credited.\n",
+                  (unsigned)captured, (unsigned)groups);
+    return;
+  }
+  if (groups > 1) {
+    failClosedCoinCapture("CRITICAL: multiple pulse groups arrived before prior journal reconciliation; admission disabled.");
+    return;
+  }
+  if (pendingPulses > 20 || captured > (20 - pendingPulses)) {
+    failClosedCoinCapture("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");
+    return;
+  }
+  for (uint8_t i=0; i<captured; ++i) {
+    if (pendingPulses == 0) {
+      pendingNonce=freshNonce();
+      pendingTarget=activeTarget;
+    }
+    if (pendingTarget != activeTarget) {
+      failClosedCoinCapture("CRITICAL: captured pulse target changed; admission disabled.");
+      return;
+    }
+    ++pendingPulses;
+    lastEdge=events[i].atMs;
+    if (!savePending()) {
+      failClosedCoinCapture("CRITICAL: failed to persist captured coin pulse; relay disabled.");
+      return;
+    }
+  }
+}
+
 void setup(){
   Serial.begin(115200); loadConfig();
   fsReady=LittleFS.begin(false);
@@ -370,41 +434,34 @@ void setup(){
   runDebounceMs=cfg.coinDebounceMs; runPulseGroupMs=cfg.pulseGroupMs;
   configureRuntimePins(runCoinPin,runRelayPin,runLedPin);
   denyRemoteControl();
+  coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);
   setupPortal(); connectSta();
 }
 
 void loop(){
+  processCapturedCoinPulses();
   web.handleClient();
+  processCapturedCoinPulses();
+
   if(WiFi.status()!=WL_CONNECTED && !cfg.ssid.isEmpty() && millis()-lastPoll>8000){
     WiFi.disconnect(); WiFi.begin(cfg.ssid.c_str(),cfg.pass.c_str()); wifiFailures++; lastPoll=millis();
     if(wifiFailures>=maxWifiRetries) startSetupAp();
   }
   if(WiFi.status()==WL_CONNECTED && millis()-lastPoll>1500){
-    // Do not block the coin sampler while a window or durable pending evidence exists.
+    // The idle poll is synchronous. Keep outputs denied before and after it.
+    // The ISR retains timestamps while blocked; the loop discards them under deny.
     if(!insertMode && pendingPulses==0 && !pendingReady){
       wifiFailures=0;
-      // Stop physical coin admission before the 3.5-second synchronous HTTP wait.
-      // The unauthenticated poll body is discarded; no positive state is restored.
       denyRemoteControl();
       (void)post("poll");
       denyRemoteControl();
+      processCapturedCoinPulses();
       lastPoll=millis();
     }
   }
 
-  bool raw=digitalRead(runCoinPin);
-  bool active=runCoinActiveLow?!raw:raw;
-  if(insertMode && fsReady && activeTarget.length() && !pendingReady && active && !lastCoin && millis()-lastEdge>runDebounceMs){
-    if(pendingPulses==0){ pendingNonce=freshNonce(); pendingTarget=activeTarget; }
-    if(pendingTarget==activeTarget && pendingPulses<20){
-      pendingPulses++; lastEdge=millis();
-      if(!savePending()){ fsReady=false; pendingReady=true; Serial.println("CRITICAL: pending journal write failed; relay disabled."); }
-    }
-  }
-  lastCoin=active;
   if(pendingPulses && !pendingReady && millis()-lastEdge>runPulseGroupMs){ pendingReady=true; lastSend=0; applyOutputs(); }
   // Preserved pending evidence is not authorization to submit or credit it.
-  // Keep it queued while the controller is in the deny-only state.
   if(controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
     String r=post("coin",String(pendingPulses),pendingTarget,pendingNonce); lastSend=millis();
     if(r.indexOf("\"ok\":true")>=0){ clearPending(true); applyOutputs(); }
