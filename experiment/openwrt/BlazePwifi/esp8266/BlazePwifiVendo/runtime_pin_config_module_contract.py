@@ -157,6 +157,17 @@ def main() -> int:
     unbounded_host = host_harness.replace(
         bounded_runner_import, "import subprocess\n", 1
     ).replace("run_with_timeout(", "subprocess.run(", 1)
+
+    nested_from_import_host = host_harness + (
+        "\n\ndef unsafe_nested_runner():\n"
+        "    from subprocess import Popen as launch\n"
+        "    launch([\"true\"])\n"
+    )
+    nested_module_import_host = host_harness + (
+        "\n\ndef unsafe_nested_runner():\n"
+        "    import subprocess as process_api\n"
+        "    process_api.Popen([\"true\"])\n"
+    )
     mutations = (
         (
             "runner-skips-mutation-suite-import",
@@ -201,6 +212,20 @@ def main() -> int:
             mutation_suite,
         ),
         (
+            "host-harness-function-local-subprocess-import",
+            runner,
+            source_contract,
+            nested_from_import_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-function-local-subprocess-module-alias",
+            runner,
+            source_contract,
+            nested_module_import_host,
+            mutation_suite,
+        ),
+        (
             "mutation-suite-inlines-compiler",
             runner,
             source_contract,
@@ -219,7 +244,7 @@ def main() -> int:
         expect_rejected(label, mutated_runner, mutated_source, mutated_host, mutated_mutations)
 
     print("RUNTIME_GPIO_MODULE_BOUNDARY_PASS source=1 harness=1 mutations=1 runner=thin")
-    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=8")
+    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=10")
     return 0
 
 
