@@ -107,7 +107,13 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     ):
         raise AssertionError(f"{board}: multiple pulse groups must not be merged into one pending record")
     if not re.search(
-        r"if\s*\(\s*!\s*insertMode\s*\|\|\s*!\s*fsReady\s*\|\|\s*!\s*activeTarget\.length\s*\(\s*\)\s*\|\|\s*pendingReady\s*\)\s*\{[^{}]*return\s*;",
+        r"if\s*\(\s*pendingReady\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
+        processor,
+        re.S,
+    ):
+        raise AssertionError(f"{board}: a pulse during an unresolved pending event must fail closed")
+    if not re.search(
+        r"if\s*\(\s*!\s*insertMode\s*\|\|\s*!\s*fsReady\s*\|\|\s*!\s*activeTarget\.length\s*\(\s*\)\s*\)\s*\{[^{}]*return\s*;",
         processor,
         re.S,
     ):
@@ -300,6 +306,10 @@ def verify_mutations(source: str, header: str, board: str) -> int:
             "pending-capacity-not-fail-closed",
             'failClosedCoinCapture("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");',
         ),
+        (
+            "pending-ready-not-fail-closed",
+            'failClosedCoinCapture("CRITICAL: pulse arrived while a prior coin event awaits reconciliation; admission disabled.");',
+        ),
     )
     for label, call in fail_closed_calls:
         if call not in source:
@@ -317,7 +327,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         header,
         board,
     )
-    return 15
+    return 16
 
 
 def capture(edges, debounce_ms: int, capacity: int = 20):
