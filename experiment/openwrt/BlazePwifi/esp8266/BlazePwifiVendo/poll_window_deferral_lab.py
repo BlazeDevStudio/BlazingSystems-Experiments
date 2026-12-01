@@ -387,10 +387,12 @@ def verify_capture_mutations(source: str, header: str, board: str) -> int:
 
     helper = extract_function(source, "void failClosedCoinCapture(const char *reason)")
     weakened_state = helper.replace(
-        "fsReady=false; pendingReady=true;",
-        "fsReady=true; pendingReady=false;",
+        "fsReady=false;\\n  pendingReady=true;",
+        "fsReady=true;\\n  pendingReady=false;",
         1,
     )
+    if weakened_state == helper:
+        raise AssertionError(f"{board}: fail-closed state mutation setup did not change helper")
     reject("overflow-not-fail-closed", source.replace(helper, weakened_state, 1))
     weakened_outputs = helper.replace("denyRemoteControl();", "(void)reason;", 1)
     reject("overflow-does-not-disable-outputs", source.replace(helper, weakened_outputs, 1))
