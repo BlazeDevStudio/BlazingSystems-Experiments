@@ -37,6 +37,7 @@ Config cfg;
 Preferences prefs;
 WebServer web(80);
 bool insertMode=false, lastCoin=false, pendingReady=false, fsReady=false;
+bool configStorageReady=false;
 bool controllerEnabled=true, coinEnabled=true, relayEnabled=true, ledEnabled=true, setupApOn=false;
 bool runCoinActiveLow=true, runRelayActiveHigh=true, runLedActiveHigh=true;
 uint32_t lastPoll=0, lastEdge=0, lastSend=0, configuredApSince=0;
@@ -176,8 +177,8 @@ bool parseBoundedTimingMs(const char *text,uint16_t minimum,uint16_t maximum,uin
   return true;
 }
 
-void loadConfig(){
-  prefs.begin("blazevendo",false);
+bool loadConfig(){
+  if(!prefs.begin("blazevendo",false)) return false;
   cfg.ssid=prefs.getString("ssid","");
   cfg.pass=prefs.getString("pass","");
   cfg.server=prefs.getString("server","10.0.0.1");
@@ -194,8 +195,14 @@ void loadConfig(){
   cfg.pulseGroupMs=boundedTimingMs(prefs.getUInt("groupms",400),10,10000);
   if(cfg.apPass.length()<8){
     char b[17]; snprintf(b,sizeof(b),"%08lX%08lX",(unsigned long)esp_random(),(unsigned long)esp_random());
-    cfg.apPass=String(b); prefs.putString("appass",cfg.apPass);
+    cfg.apPass=String(b);
+    if(prefs.putString("appass",cfg.apPass)!=cfg.apPass.length()){
+      cfg.apPass="";
+      prefs.end();
+      return false;
+    }
   }
+  return true;
 }
 
 bool saveConfig(const Config &candidate){
@@ -289,6 +296,7 @@ void denyRemoteControl(){
 }
 
 void startSetupAp(){
+  if(!configStorageReady || cfg.apPass.length()<8) return;
   if(setupApName.isEmpty()) setupApName="BlazePwifi-Vendo32-"+String((uint32_t)(ESP.getEfuseMac() & 0xffffffffULL),HEX);
   WiFi.mode(WIFI_AP_STA); WiFi.softAP(setupApName.c_str(),cfg.apPass.c_str()); setupApOn=true; configuredApSince=millis();
   Serial.println("BlazePwifi ESP32 setup AP: "+setupApName); Serial.println("Setup code: "+cfg.apPass);
@@ -302,6 +310,7 @@ bool verifyWifi(const String &ssid,const String &pass){
 }
 
 void setupPortal(){
+  if(!configStorageReady || cfg.apPass.length()<8) return;
   startSetupAp();
   web.on("/",[](){
     String h="<meta name=viewport content='width=device-width'><h2>BlazePwifi ESP32 Vendo</h2><form method=POST action=/save>"
@@ -350,7 +359,7 @@ void setupPortal(){
 }
 
 void connectSta(){
-  if(cfg.ssid.isEmpty()) return;
+  if(!configStorageReady || cfg.ssid.isEmpty()) return;
   WiFi.begin(cfg.ssid.c_str(),cfg.pass.c_str());
   uint32_t t=millis();
   while(WiFi.status()!=WL_CONNECTED && millis()-t<12000){ delay(250); }
@@ -359,21 +368,27 @@ void connectSta(){
 }
 
 void setup(){
-  Serial.begin(115200); loadConfig();
-  fsReady=LittleFS.begin(false);
-  if(fsReady && !loadPending()){
-    fsReady=false;
-    Serial.println("CRITICAL: Vendo sequence journal is corrupt; coin relay will stay disabled.");
-  } else if(!fsReady) Serial.println("CRITICAL: LittleFS unavailable; relay remains disabled.");
+  Serial.begin(115200);
+  configStorageReady=loadConfig();
   runCoinPin=cfg.coinPin; runLedPin=cfg.insertLedPin; runRelayPin=cfg.relayPin;
   runCoinActiveLow=cfg.coinActiveLow; runRelayActiveHigh=cfg.relayActiveHigh; runLedActiveHigh=cfg.ledActiveHigh;
   runDebounceMs=cfg.coinDebounceMs; runPulseGroupMs=cfg.pulseGroupMs;
   configureRuntimePins(runCoinPin,runRelayPin,runLedPin);
   denyRemoteControl();
+  if(!configStorageReady){
+    Serial.println("CRITICAL: NVS configuration unavailable; AP/STA startup and controller remain disabled.");
+    return;
+  }
+  fsReady=LittleFS.begin(false);
+  if(fsReady && !loadPending()){
+    fsReady=false;
+    Serial.println("CRITICAL: Vendo sequence journal is corrupt; coin relay will stay disabled.");
+  } else if(!fsReady) Serial.println("CRITICAL: LittleFS unavailable; relay remains disabled.");
   setupPortal(); connectSta();
 }
 
 void loop(){
+  if(!configStorageReady){ delay(2); return; }
   web.handleClient();
   if(WiFi.status()!=WL_CONNECTED && !cfg.ssid.isEmpty() && millis()-lastPoll>8000){
     WiFi.disconnect(); WiFi.begin(cfg.ssid.c_str(),cfg.pass.c_str()); wifiFailures++; lastPoll=millis();
