@@ -32,12 +32,14 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         raise AssertionError(f"{board}: begin must reject negative pins and null ISR handlers")
     if not re.search(r"const int interrupt\s*=\s*digitalPinToInterrupt\s*\(\s*pin\s*\)", begin):
         raise AssertionError(f"{board}: begin must resolve the board interrupt mapping once")
+    if not re.search(r"_interrupt\s*=\s*interrupt\s*;", begin):
+        raise AssertionError(f"{board}: begin must retain the resolved interrupt ID for safe detach")
     if not re.search(r"if\s*\(\s*interrupt\s*<\s*0\s*\)", begin):
         raise AssertionError(f"{board}: begin must reject unmapped interrupt IDs")
     if begin.count("detachIfAttached();") != 3:
         raise AssertionError(f"{board}: failed or repeated attachment must detach the prior ISR")
     if not re.search(
-        r"attachInterrupt\s*\(\s*interrupt\s*,\s*handler\s*,\s*edgeMode\s*\)\s*;\s*_attached\s*=\s*true\s*;\s*return\s+true\s*;",
+        r"attachInterrupt\s*\(\s*_interrupt\s*,\s*handler\s*,\s*edgeMode\s*\)\s*;\s*_attached\s*=\s*true\s*;\s*return\s+true\s*;",
         begin,
     ):
         raise AssertionError(f"{board}: begin may report success only after attaching the validated interrupt")
@@ -228,6 +230,12 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         board,
     )
     expect_rejected(
+        "begin-does-not-store-resolved-interrupt",
+        source,
+        header.replace("_interrupt = interrupt;", "_interrupt = pin;", 1),
+        board,
+    )
+    expect_rejected(
         "begin-accepts-null-handler",
         source,
         header.replace("if (pin < 0 || handler == nullptr)", "if (pin < 0)", 1),
@@ -400,7 +408,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         header,
         board,
     )
-    return 22
+    return 23
 
 
 def capture(edges, debounce_ms: int, capacity: int = 20):
