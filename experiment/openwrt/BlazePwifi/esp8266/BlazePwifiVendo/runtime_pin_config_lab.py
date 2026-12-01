@@ -82,9 +82,12 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
         strap_guard = "coinPin==0||coinPin==2||coinPin==5||coinPin==12||coinPin==15||relayPin==0||relayPin==2||relayPin==5||relayPin==12||relayPin==15||ledPin==0||ledPin==5||ledPin==12||ledPin==15"
         require(strap_guard in "".join(valid_code.split()),
                 "ESP32: strapping pins must be excluded from coin/relay and non-default LED roles")
+        uart_guard = "coinPin==1||coinPin==3||relayPin==1||relayPin==3||ledPin==1||ledPin==3"
+        require(uart_guard in "".join(valid_code.split()),
+                "ESP32: UART0 GPIO1/GPIO3 must remain reserved for every runtime role")
         coin_max, output_max = 33, 33
         defaults = ("cfg.coinPin=27;", "cfg.insertLedPin=2;", "cfg.relayPin=26;")
-        require(all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 5", "pin != 12", "pin != 15")),
+        require(all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 1", "pin != 3", "pin != 5", "pin != 12", "pin != 15")),
                 "ESP32: CoinPulseCapture.begin must reject flash/strapping/out-of-range coin pins")
 
     setup = mask_non_code(extract_function(source, "void setup()"))
@@ -179,6 +182,9 @@ def harness(parse_fn: str, valid_fn: str, board: str) -> str:
     if (validRuntimePins(0,26,33) || validRuntimePins(2,26,33) || validRuntimePins(5,26,33) || validRuntimePins(12,26,33) || validRuntimePins(15,26,33)) return 17;
     if (validRuntimePins(27,0,33) || validRuntimePins(27,2,33) || validRuntimePins(27,5,33) || validRuntimePins(27,12,33) || validRuntimePins(27,15,33)) return 18;
     if (validRuntimePins(27,26,0) || validRuntimePins(27,26,5) || validRuntimePins(27,26,12) || validRuntimePins(27,26,15)) return 19;
+    if (validRuntimePins(1,26,2) || validRuntimePins(3,26,2)) return 20;
+    if (validRuntimePins(27,1,2) || validRuntimePins(27,3,2)) return 21;
+    if (validRuntimePins(27,26,1) || validRuntimePins(27,26,3)) return 22;
 """
     return r"""
 #include <iostream>
@@ -202,6 +208,41 @@ int main() {
     if (!parseGpioNumber("33", 33, value) || value!=33) return 9;
 """ + cases + r"""
     std::cout << "RUNTIME_GPIO_CONFIG_PASS """ + board + r"""\\n";
+    return 0;
+}
+"""
+
+
+def configure_harness(valid_fn: str, configure_fn: str) -> str:
+    return r"""
+#include <iostream>
+struct SerialStub { void println(const char *message) { (void)message; } };
+SerialStub Serial;
+int gpioEffects = 0;
+bool runtimePinConfigValid = true;
+int runCoinPin = 27, runRelayPin = 26, runLedPin = 2;
+bool runLedActiveHigh = true, runRelayActiveHigh = true;
+const int INPUT_PULLUP = 1, OUTPUT = 2;
+void writeLogical(int pin, bool logicalOn, bool activeHigh) {
+    (void)pin; (void)logicalOn; (void)activeHigh; ++gpioEffects;
+}
+void pinMode(int pin, int mode) { (void)pin; (void)mode; ++gpioEffects; }
+void digitalWrite(int pin, int level) { (void)pin; (void)level; ++gpioEffects; }
+""" + valid_fn + "\\n" + configure_fn + r"""
+int main() {
+    const int invalid[][3] = {
+        {1,26,2}, {3,26,2},
+        {27,1,2}, {27,3,2},
+        {27,26,1}, {27,26,3}
+    };
+    for (unsigned i = 0; i < sizeof(invalid) / sizeof(invalid[0]); ++i) {
+        runtimePinConfigValid = true;
+        gpioEffects = 0;
+        configureRuntimePins(invalid[i][0], invalid[i][1], invalid[i][2]);
+        if (runtimePinConfigValid) return 1;
+        if (gpioEffects != 0) return 2;
+    }
+    std::cout << "RUNTIME_GPIO_NO_SIDE_EFFECT_PASS ESP32 UART0\\n";
     return 0;
 }
 """
@@ -272,11 +313,15 @@ def verify_board(board: str, path: Path) -> None:
 
     compile_and_run(harness(parse_fn, valid_fn, board), True, f"{board} runtime GPIO policy")
     print(f"RUNTIME_GPIO_POLICY_PASS {board}")
+    if board == "ESP32":
+        configure_fn = extract_function(source, "void configureRuntimePins(")
+        compile_and_run(configure_harness(valid_fn, configure_fn), True,
+                        "ESP32 UART0 invalid-role no-side-effect contract")
 
-    if board == "ESP8266":
+    if board in ("ESP8266", "ESP32"):
         uart_guard = "if(coinPin==1||coinPin==3||relayPin==1||relayPin==3||ledPin==1||ledPin==3) return false;"
         uart_mutation = valid_fn.replace(uart_guard, "", 1)
-        require(uart_mutation != valid_fn, "ESP8266: UART0 mutation anchor missing")
+        require(uart_mutation != valid_fn, f"{board}: UART0 mutation anchor missing")
         expect_rejected(parse_fn, valid_fn, board, "UART0-role-guard-removed", uart_mutation)
 
     duplicate_mutation = valid_fn.replace("coinPin!=relayPin && ", "", 1)

@@ -62,7 +62,7 @@ static void testBeginRejectsBoardInvalidPinsBeforeMapping() {
 #if defined(ESP8266)
   const int invalidPins[] = {-1, 0, 1, 2, 3, 6, 11, 15, 16, 17, 255, 256};
 #elif defined(ESP32)
-  const int invalidPins[] = {-1, 0, 2, 5, 6, 11, 12, 15, 34, 39, 255, 256};
+  const int invalidPins[] = {-1, 0, 1, 2, 3, 5, 6, 11, 12, 15, 34, 39, 255, 256};
 #else
 #error "Host pin policy test requires ESP8266 or ESP32"
 #endif
