@@ -541,12 +541,12 @@ def verify_board(name: str, path: Path):
     if after_poll_anchor < 0 and poll_at >= 0:
         # ISR-capture sketches have no loop digitalRead. Place the unguarded
         # request after the guarded poll block and before pending processing.
-        pending_match = re.search(r"\\bif\\s*\\(\\s*pendingPulses\\s*&&", masked_loop[poll_at:])
+        pending_match = re.search(r"\bif\s*\(\s*pendingPulses\s*&&", masked_loop[poll_at:])
         if pending_match is not None:
             after_poll_anchor = poll_at + pending_match.start()
     if poll_at < 0 or after_poll_anchor < 0:
         raise AssertionError(f"{name}: cannot place unguarded second-poll mutation")
-    mutated_loop = loop[:after_poll_anchor] + '    post("poll");\\n    ' + loop[after_poll_anchor:]
+    mutated_loop = loop[:after_poll_anchor] + '    post("poll");\n    ' + loop[after_poll_anchor:]
     try:
         poll_guard_locations(mutated_loop)
     except AssertionError:
