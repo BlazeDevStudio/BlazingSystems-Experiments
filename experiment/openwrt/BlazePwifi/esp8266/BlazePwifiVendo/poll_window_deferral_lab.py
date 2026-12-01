@@ -788,7 +788,37 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
                 ) from error
             raise
 
-    total = len(probes) + len(reset_only_probes)
+    # A pointer-to-volatile declaration does not make the pointer object volatile.
+    # It must not be mistaken for a scalar ISR counter by the source guard.
+    pointer_prepared = (
+        "uint32_t sampleValue=0;\\n"
+        "volatile uint32_t *coinPulsePtr=nullptr;\\n"
+        + source
+    )
+    pointer_loop = extract_function(pointer_prepared, "void loop()")
+    pointer_loop_with_read = pointer_loop.replace(
+        "{",
+        "{\\n  if (coinPulsePtr != nullptr) { sampleValue = *coinPulsePtr; }\\n",
+        1,
+    )
+    if pointer_loop_with_read == pointer_loop:
+        raise AssertionError(f"{board}: pointer decoy could not add loop read")
+    pointer_prepared = pointer_prepared.replace(pointer_loop, pointer_loop_with_read, 1)
+    pointer_decoy = (
+        pointer_prepared
+        + "\\nvoid coinIsr() { coinPulsePtr = &sampleValue; }\\n"
+        + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\\n"
+    )
+    try:
+        assert_first_pulse_gap_source(pointer_decoy, board)
+    except AssertionError as error:
+        if "coin interrupt capture path changed" in str(error):
+            raise AssertionError(
+                f"{board}: pointer-to-volatile decoy was misclassified as scalar coin capture"
+            ) from error
+        raise
+
+    total = len(probes) + len(reset_only_probes) + 1
     print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED {board} cases={total}")
     return total
 
