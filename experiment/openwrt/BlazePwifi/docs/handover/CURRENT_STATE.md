@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261201T04Z-ISR-LOOP-CONSUMPTION-GUARD:START -->
+## PHX-HARDWARE UTC04 — require loop-side consumption of ISR state
+
+- **Source/test HEAD:** `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; PR #389 OPEN / DRAFT / UNMERGED.
+- **Defect:** a diagnostic-only volatile-state read in `loop()` was enough to suppress the first-pulse gap finding.
+- **RED:** [aec3a9b](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/aec3a9b65014cbb558ee9dff9ca86721126697a3), Poll #46577985256 exact-source job 142405187571 FAIL as intended.
+- **Fix:** [3e87f04](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3e87f041164f34da3d2749169f4291ef525e5eaf) requires a loop condition and same-branch scalar clear; [c9433a2](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/c9433a2fff9344bb5106960f2b9e6c6b117387c1) corrects fixture newlines.
+- **Exact-head Poll:** #46578225790 PASS 3/3; exact-source 142405974589, PSA 3.3.13 142405974898, PSA 4.0.0 142405974154.
+- **Native:** #46578225780 job 142406012316 PASS.
+- **Mutation evidence:** inert coin ISR decoys 10/10 per board; valid markers 6/6; non-coin 6/6; deny-only 8/8; poll-window 14/14; pulse boundary model six cases, MODEL_ONLY=1.
+- **Limit:** test-lab/source guard only. No production sketch, controller API, finance, journal, signer, witness or COE path changed. Full integration parity remains CORE/QA-owned.
+- **Safety:** coin/relay DENIED; physical GPIO/electrical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- **Next:** verify synchronized docs-head Full; CORE supplies authenticated `config_revision` semantics/golden vectors; QA independently reconciles parity; MASTER owns first-pulse architecture and canonical stack selection.
+
+<!-- PHX-HW-20261201T04Z-ISR-LOOP-CONSUMPTION-GUARD:END -->
+
 <!-- PHX-HW-20261201T04Z-POINTER-ISR-SCALAR-GUARD:START -->
 ## PHX-HARDWARE UTC04 — CI-verified pointer-only ISR decoy rejection
 

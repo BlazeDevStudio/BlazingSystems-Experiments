@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261201T04Z-ISR-LOOP-CONSUMPTION-GUARD:START -->
+> **PHX-HARDWARE UTC04 — diagnostic-only ISR reads no longer suppress the first-pulse gap.** The prior source guard treated any loop read of a volatile scalar as consumption; a diagnostic `Serial.println(coinPulseCount)` or condition-only observation could falsely classify a coin ISR as a working capture path.
+>
+> - Test-first RED: commit [aec3a9b](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/aec3a9b65014cbb558ee9dff9ca86721126697a3); exact-source job `142405187571` in [Poll #46577985256](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46577985256) failed as intended on `diagnostic-only-read`.
+> - Fix: [3e87f04](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3e87f041164f34da3d2749169f4291ef525e5eaf) requires the captured scalar in a loop control-flow condition and a clear/consume assignment in that same branch.
+> - Fixture correction: [c9433a2](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/c9433a2fff9344bb5106960f2b9e6c6b117387c1) changes the new fixture strings to actual newline characters before green verification.
+> - Current source/test HEAD: `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; lab blob `e8b0dbda4a389062eefe8ce9aaba7cae04f05ecf`.
+> - Exact-head PR Poll [#46578225790](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578225790): exact-source `142405974589` PASS; ESP32 PSA 3.3.13 `142405974898` PASS; PSA 4.0.0 `142405974154` PASS. Native [#46578225780](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578225780), job `142406012316`: PASS.
+> - Failure injection: inert coin-ISR decoys 10/10 per board (20/20); valid marker mutations 6/6; non-coin decoys 6/6; deny-only 8/8; poll-window 14/14; six-case idle-pulse boundary model PASS with `MODEL_ONLY=1`.
+> - The recognized contract is deliberately narrow: direct simple volatile scalar writes plus same-branch conditional clear. Atomic/helper consumers remain unrecognized and fail closed. This is host/source evidence only; neither production sketch gained an ISR or runtime change.
+> - Both candidate sketches still have no proven coin-pin interrupt capture. The 3.5-second idle synchronous-poll first-pulse gap remains reproduced in the source model. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+> - Full Build `#46578225872` was the pre-handover-sync run on source/test HEAD `c9433a2`; it is not treated as final. The synchronized docs-head Full run will be reported separately.
+>
+> [UTC04 regression report](docs/handover/2026-12-01-hw-isr-loop-consumption-guard-utc04.md)
+<!-- PHX-HW-20261201T04Z-ISR-LOOP-CONSUMPTION-GUARD:END -->
+
 <!-- PHX-HW-20261201T04Z-POINTER-ISR-SCALAR-GUARD:START -->
 > **PHX-HARDWARE UTC04 — pointer-declarator false-positive corrected (source/test `911b24f5b066268e8bd7235e47ccb37d0342421c`).** The host ISR source guard previously accepted `volatile T *p` as a volatile scalar, although volatile qualifies the pointee rather than the pointer object. A new coin-pin pointer-only fixture reproduced the false positive: RED exact-source job `142390713431` in [Poll #46573671613](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46573671613) failed as intended. The fix removes pointer declarators from the scalar declaration pattern and documents the conservative boundary.
 >
