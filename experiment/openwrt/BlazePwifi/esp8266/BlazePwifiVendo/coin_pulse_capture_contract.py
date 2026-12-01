@@ -105,6 +105,34 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     if not re.search(r"savePending\s*\(\s*\)", processor):
         raise AssertionError(f"{board}: admitted events must use the existing pending journal")
 
+    fail_closed_requirements = (
+        (
+            r"if\\s*\\(\\s*pendingTarget\\s*!=\\s*activeTarget\\s*\\)\\s*\\{[^{}]*failClosedCoinCapture\\s*\\(",
+            "target/session mismatch",
+        ),
+        (
+            r"if\\s*\\(\\s*!\\s*savePending\\s*\\(\\s*\\)\\s*\\)\\s*\\{[^{}]*failClosedCoinCapture\\s*\\(",
+            "pending-journal persistence failure",
+        ),
+        (
+            r"if\\s*\\(\\s*pendingPulses\\s*>\\s*20\\s*\\|\\|\\s*captured\\s*>\\s*\\(\\s*20\\s*-\\s*pendingPulses\\s*\\)\\s*\\)\\s*\\{[^{}]*failClosedCoinCapture\\s*\\(",
+            "pending event capacity",
+        ),
+    )
+    for pattern, label in fail_closed_requirements:
+        if not re.search(pattern, processor, re.S):
+            raise AssertionError(f"{board}: {label} must fail closed")
+
+    helper = mask_non_code(extract_function(source, "void failClosedCoinCapture(const char *reason)"))
+    for token, label in (
+        ("fsReady=false;", "storage readiness"),
+        ("pendingReady=true;", "pending fail-closed latch"),
+        ("denyRemoteControl();", "coin and relay output denial"),
+        ("Serial.println(reason);", "loop-side failure reason"),
+    ):
+        if token not in helper:
+            raise AssertionError(f"{board}: fail-closed helper missing {label}")
+
     loop_source = extract_function(source, "void loop()")
     loop = mask_non_code(loop_source)
     if re.search(r"digitalRead\s*\(\s*runCoinPin\s*\)", loop):
@@ -207,7 +235,38 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     if missing_post_deny == source:
         raise AssertionError(f"{board}: blocked-poll post-deny mutation anchor missing")
     expect_rejected("blocked-poll-post-deny-removed", missing_post_deny, header, board)
-    return 9
+
+    fail_closed_calls = (
+        (
+            "target-mismatch-not-fail-closed",
+            'failClosedCoinCapture("CRITICAL: captured pulse target changed; admission disabled.");',
+        ),
+        (
+            "journal-write-not-fail-closed",
+            'failClosedCoinCapture("CRITICAL: failed to persist captured coin pulse; relay disabled.");',
+        ),
+        (
+            "pending-capacity-not-fail-closed",
+            'failClosedCoinCapture("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");',
+        ),
+    )
+    for label, call in fail_closed_calls:
+        if call not in source:
+            raise AssertionError(f"{board}: missing failure-injection anchor: {label}")
+        mutated = source.replace(call, 'Serial.println("missing fail-closed action");', 1)
+        expect_rejected(label, mutated, header, board)
+
+    helper = extract_function(source, "void failClosedCoinCapture(const char *reason)")
+    weakened = helper.replace("denyRemoteControl();", "(void)reason;", 1)
+    if weakened == helper:
+        raise AssertionError(f"{board}: deny-helper mutation setup failed")
+    expect_rejected(
+        "failure-helper-does-not-deny-outputs",
+        source.replace(helper, weakened, 1),
+        header,
+        board,
+    )
+    return 13
 
 
 def capture(edges, debounce_ms: int, capacity: int = 20):
