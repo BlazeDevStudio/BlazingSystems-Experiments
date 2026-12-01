@@ -395,6 +395,28 @@ def main() -> int:
         1,
     )
 
+    unbounded_posix_system_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import posix as process_api\n"
+        + "    process_api.system('true')",
+        1,
+    )
+    unbounded_posix_fork_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    from posix import fork as spawn\n"
+        + "    spawn()",
+        1,
+    )
+    unbounded_posix_subprocess_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import _posixsubprocess as native_api\n"
+        + "    native_api.fork_exec(...)",
+        1,
+    )
+
     dynamic_hosts = (
         dynamic_builtin_import_host,
         dynamic_importlib_host,
@@ -419,6 +441,9 @@ def main() -> int:
         unbounded_asyncio_host,
         unbounded_ctypes_host,
         unbounded_concurrent_host,
+        unbounded_posix_system_host,
+        unbounded_posix_fork_host,
+        unbounded_posix_subprocess_host,
     )
     if any(mutated == host_harness for mutated in dynamic_hosts):
         raise AssertionError("dynamic-import mutation fixture did not apply")
@@ -653,6 +678,27 @@ def main() -> int:
             runner,
             source_contract,
             unbounded_concurrent_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-posix-system-process-launch",
+            runner,
+            source_contract,
+            unbounded_posix_system_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-posix-fork-process-launch",
+            runner,
+            source_contract,
+            unbounded_posix_fork_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-posixsubprocess-native-launch",
+            runner,
+            source_contract,
+            unbounded_posix_subprocess_host,
             mutation_suite,
         ),
     )
