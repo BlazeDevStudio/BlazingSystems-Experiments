@@ -38,6 +38,15 @@ def imports_from(source: str, label: str, module: str) -> set[str]:
     return names
 
 
+def imported_modules(source: str, label: str) -> set[str]:
+    tree = ast.parse(source, filename=label)
+    return {
+        alias.name
+        for node in tree.body
+        if isinstance(node, ast.Import)
+        for alias in node.names
+    }
+
 def validate_boundary(
     runner: str,
     source_contract: str,
@@ -83,6 +92,17 @@ def validate_boundary(
     }:
         raise AssertionError("mutation suite must use the shared source extractor directly")
 
+    if imports_from(host_harness, "runtime_pin_config_host_harness.py", "firmware_lab_process") != {
+        "COMPILE_TIMEOUT_SECONDS",
+        "HARNESS_TIMEOUT_SECONDS",
+        "run_with_timeout",
+    }:
+        raise AssertionError("host harness must use the shared bounded process runner")
+    if "subprocess" in imported_modules(host_harness, "runtime_pin_config_host_harness.py") or \
+       imports_from(host_harness, "runtime_pin_config_host_harness.py", "subprocess") or \
+       "subprocess.run(" in host_harness:
+        raise AssertionError("host harness must not bypass bounded process-tree execution")
+
 
 def expect_rejected(
     label: str,
@@ -123,6 +143,19 @@ def main() -> int:
     runner_import = "from runtime_pin_config_mutations import verify_board\n"
     if runner_import not in runner:
         raise AssertionError("CLI mutation anchor is missing")
+
+    bounded_runner_import = (
+        "from firmware_lab_process import (\\n"
+        "    COMPILE_TIMEOUT_SECONDS,\\n"
+        "    HARNESS_TIMEOUT_SECONDS,\\n"
+        "    run_with_timeout,\\n"
+        ")\\n"
+    )
+    if bounded_runner_import not in host_harness:
+        raise AssertionError("bounded process-runner mutation anchor is missing")
+    unbounded_host = host_harness.replace(
+        bounded_runner_import, "import subprocess\\n", 1
+    ).replace("run_with_timeout(", "subprocess.run(", 1)
     mutations = (
         (
             "runner-skips-mutation-suite-import",
@@ -160,6 +193,13 @@ def main() -> int:
             mutation_suite,
         ),
         (
+            "host-harness-bypasses-bounded-process-runner",
+            runner,
+            source_contract,
+            unbounded_host,
+            mutation_suite,
+        ),
+        (
             "mutation-suite-inlines-compiler",
             runner,
             source_contract,
@@ -178,7 +218,7 @@ def main() -> int:
         expect_rejected(label, mutated_runner, mutated_source, mutated_host, mutated_mutations)
 
     print("RUNTIME_GPIO_MODULE_BOUNDARY_PASS source=1 harness=1 mutations=1 runner=thin")
-    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=7")
+    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=8")
     return 0
 
 

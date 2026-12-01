@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Compile-and-run host harness builders for runtime GPIO policy checks."""
 from pathlib import Path
-import subprocess
 import tempfile
+
+from firmware_lab_process import (
+    COMPILE_TIMEOUT_SECONDS,
+    HARNESS_TIMEOUT_SECONDS,
+    run_with_timeout,
+)
 
 
 def harness(parse_fn: str, valid_fn: str, board: str) -> str:
@@ -103,22 +108,33 @@ int main() {
 
 
 
+
 def compile_and_run(code: str, expect_success: bool, label: str) -> None:
     with tempfile.TemporaryDirectory(prefix="phx-runtime-gpio-") as directory:
         cpp = Path(directory) / "runtime_gpio.cpp"
         binary = Path(directory) / "runtime_gpio"
         cpp.write_text(code, encoding="utf-8")
-        compiled = subprocess.run(
-            ["g++", "-std=c++11", "-Wall", "-Wextra", "-Werror",
-             "-fsanitize=address,undefined", "-fno-omit-frame-pointer",
-             str(cpp), "-o", str(binary)],
-            text=True, capture_output=True,
+        compiled = run_with_timeout(
+            [
+                "g++", "-std=c++11", "-Wall", "-Wextra", "-Werror",
+                "-fsanitize=address,undefined", "-fno-omit-frame-pointer",
+                str(cpp), "-o", str(binary),
+            ],
+            timeout_seconds=COMPILE_TIMEOUT_SECONDS,
+            label=f"{label} compile",
         )
         if compiled.returncode:
-            raise AssertionError(f"{label}: compile failed:\\n{compiled.stdout}{compiled.stderr}")
-        result = subprocess.run([str(binary)], text=True, capture_output=True)
+            raise AssertionError(
+                f"{label}: compile failed:\n{compiled.stdout}{compiled.stderr}"
+            )
+        result = run_with_timeout(
+            [str(binary)],
+            timeout_seconds=HARNESS_TIMEOUT_SECONDS,
+            label=f"{label} harness",
+        )
         if expect_success and result.returncode:
-            raise AssertionError(f"{label}: failed ({result.returncode}): {result.stdout}{result.stderr}")
+            raise AssertionError(
+                f"{label}: failed ({result.returncode}): {result.stdout}{result.stderr}"
+            )
         if not expect_success and result.returncode == 0:
             raise AssertionError(f"{label}: unsafe mutation survived")
-

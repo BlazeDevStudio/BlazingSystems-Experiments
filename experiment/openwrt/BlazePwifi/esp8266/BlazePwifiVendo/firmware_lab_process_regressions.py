@@ -325,3 +325,7 @@ def verify_subprocess_timeout_regressions():
     _verify_process_group_permission_fail_closed()
     _verify_non_posix_rejection()
     _verify_nonpositive_timeout_rejection()
+
+
+if __name__ == "__main__":
+    verify_subprocess_timeout_regressions()
