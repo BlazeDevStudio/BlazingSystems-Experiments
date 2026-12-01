@@ -2378,3 +2378,18 @@ Updated UTC: 2026-12-01T19:25:31.918Z
 - **Next:** rerun Full on the new ledger-updated docs head. If freshness passes, resolve any remaining QA-owned Controller protocol parity failure with PHX-CORE/QA; Master reviews this single Hardware cleanup contribution under #266. Keep #395 DRAFT / UNMERGED.
 
 Updated UTC: 2026-12-01T19:29:45.758Z
+
+
+### UTC19 terminal Full reconciliation — parity blocker
+
+This supersedes the in-progress target count recorded above.
+
+- **Full docs-head:** [#46727009249](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46727009249) is terminal **FAIL** at Controller protocol parity, step 14 / job \`142927840461\`. Mandatory handover freshness and HND-0700 pass; CI-0701 job \`142927691326\` passes. The target/platform matrix is now **14/14 PASS**, including Android job \`142927840295\`; the earlier 13/14 line was captured before Android completed. Update-bundle, simulations, signing, prerelease and release/candidate jobs remain skipped because parity failed.
+- **Poll:** [#46727008648](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46727008648) remains PASS 3/3 at source/test \`4f989ae6ba52f9d612e6e3d73899ad004f3b97be\`; exact-source \`142927688004\`, PSA 3.3.13 \`142927688511\`, PSA 4.0.0 \`142927689009\`. Exact-source: 24/24 module-boundary mutations rejected, both board policy checks and both board failure-injection suites PASS.
+- **Current-main contract audit:** sketches \`bfb94920eb0a189ca01d52e5443954fa133f5423\` (ESP8266) and \`117c6e937e8f12f3890ace2ae23b3a23ff1c3df0\` (ESP32) have no \`response_sig\`; CGI \`2e3a1430d08cc6606429a042df3b5848f53c7267\` emits signatures for member endpoints, not register/ping, poll or coin. This matches the unresolved #283 audit comment \`6883020442\`. No ad-hoc signature or weakened deny-default was introduced.
+- **#283 quarantine audit:** current head \`4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30\` still has only a definition of \`quarantinePending()\` in each sketch and no active callsite; durable LittleFS quarantine lifecycle/power-loss recovery is not accepted.
+- **Ledger:** appended this terminal Full result as one new record; prior blob \`d0e8a9d45d67116416fbc7828494735b85605b7d\` was re-created exactly before append, preserving the full historical prefix. New ledger blob \`4f0f3e2b1fc2453bddbd85bb6068d4f9e01acc0e\`.
+- **Scope/safety:** no firmware \`.ino\`/\`.h\`, controller API, CGI, journal, finance, signer, witness, migration, relay, coin admission or COE code changed. Native synthetic journal NOT RUN. Physical GPIO/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next:** PHX-CORE publishes the versioned register/poll/coin response contract and golden vectors; PHX-QA reconciles parity with fail-closed tests; PHX-MASTER reviews this one Hardware contribution under #266. PHX-HARDWARE re-audits only after the shared contract is approved. Keep #395 DRAFT / UNMERGED.
+
+Updated UTC: 2026-12-01T19:34:25.783Z

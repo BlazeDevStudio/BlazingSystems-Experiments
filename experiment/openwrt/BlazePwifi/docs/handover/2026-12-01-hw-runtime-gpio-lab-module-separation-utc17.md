@@ -128,3 +128,15 @@ Updated UTC: 2026-12-01T19:25:31.918Z
 - Next: rerun Full on the new ledger-updated docs head; QA/CORE resolve Controller protocol parity if reached.
 
 Updated UTC: 2026-12-01T19:29:45.758Z
+
+
+## UTC19 terminal Full reconciliation — 14/14 target builds, parity remains blocked
+
+- Full docs-head #46727009249 is terminal FAIL at Controller protocol parity step 14/job 142927840461. CI-0701 and mandatory handover freshness pass; all 14/14 target/platform builds pass, including Android 142927840295.
+- Poll #46727008648 PASS 3/3; exact-source 142927688004 rejects 24/24 module-boundary mutations; PSA 3.3.13 and 4.0.0 both PASS; board policy and failure-injection checks PASS.
+- Current main still has no response_sig in either Vendo sketch and no response_sig in CGI register/ping, poll or coin; see current blobs bfb94920, 117c6e93, 2e3a1430 and #283 audit comment 6883020442. #283 quarantinePending remains unwired (definition only).
+- Appended the terminal Full result to CHANGE_LEDGER.md using exact existing blob bytes; old blob d0e8a9d45d67116416fbc7828494735b85605b7d was recreated exactly before append. New ledger blob 4f0f3e2b1fc2453bddbd85bb6068d4f9e01acc0e.
+- No firmware sketch/header or runtime behavior changed. Native journal NOT RUN; physical acceptance NOT TESTED; coin/relay DENIED; production NO-GO.
+- Next: CORE publishes the approved response contract and golden vectors; QA reconciles parity; Master reviews #395/#266; Hardware re-audits only after approval.
+
+Updated UTC: 2026-12-01T19:34:25.783Z
