@@ -140,3 +140,15 @@ Updated UTC: 2026-12-01T19:29:45.758Z
 - Next: CORE publishes the approved response contract and golden vectors; QA reconciles parity; Master reviews #395/#266; Hardware re-audits only after approval.
 
 Updated UTC: 2026-12-01T19:34:25.783Z
+
+## UTC19 follow-up — unbounded host process API bypasses denied
+
+The module-boundary contract now covers process-launch paths outside the standard subprocess module. The previous AST guard still allowed `os.system`, `os.popen`, `os.spawnv`, `sys.modules` lookup, `multiprocessing.Process`, `pty.spawn`, `asyncio.create_subprocess_exec`, `ctypes.CDLL` and `concurrent.futures.ProcessPoolExecutor`. These could bypass `firmware_lab_process.run_with_timeout`.
+
+- Test-first RED: [Poll #46729042118](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729042118), exact-source job `142934983574`, failed as expected on `host-harness-os-system-process-launch`.
+- Fix/source-test HEAD: `ad92c98cb351932d59a4e8334028a03fdcfdde0d`. The guard now rejects the unbounded process roots and retains dynamic import/evaluation denial.
+- GREEN: [Poll #46729231277](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729231277) PASS 3/3; exact-source job `142935691027` PASS with 33/33 module-boundary mutations rejected; ESP32 PSA 3.3.13 `142935690963` PASS; ESP32 PSA 4.0.0 `142935690371` PASS. Existing bounded-process and ESP8266/ESP32 runtime GPIO host tests also pass.
+- Full at source head [#46729231462](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729231462) failed only the mandatory handover-freshness gate (job `142936021323`) because this SHA had not yet been recorded. Rerun Full on the docs successor.
+- No `.ino`/`.h`, controller API, CGI, journal, finance, signer, witness, migration or runtime firmware behavior changed. Native journal NOT RUN; physical acceptance NOT TESTED; coin/relay DENIED; production NO-GO.
+
+Updated UTC: 2026-12-01T19:44:00Z

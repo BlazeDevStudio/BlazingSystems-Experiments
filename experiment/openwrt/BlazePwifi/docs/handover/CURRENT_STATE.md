@@ -2393,3 +2393,17 @@ This supersedes the in-progress target count recorded above.
 - **Next:** PHX-CORE publishes the versioned register/poll/coin response contract and golden vectors; PHX-QA reconciles parity with fail-closed tests; PHX-MASTER reviews this one Hardware contribution under #266. PHX-HARDWARE re-audits only after the shared contract is approved. Keep #395 DRAFT / UNMERGED.
 
 Updated UTC: 2026-12-01T19:34:25.783Z
+
+## PHX-HARDWARE UTC19 — unbounded host process APIs denied
+
+- **Role/PR:** PHX-HARDWARE; [#395 DRAFT](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395), child of [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393); branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base #393@da107d04c9606e420624e1b5e9bce22b8ad7389d.
+- **Source/test HEAD:** `ad92c98cb351932d59a4e8334028a03fdcfdde0d`; test-first RED `8df45d4527cadcffb4f1a1c7fcd12aa158804e03`.
+- **Proven bypass:** the host-harness AST contract rejected subprocess imports and dynamic evaluation but accepted unbounded process APIs via `os.system`, `os.popen`, `os.spawnv`, `sys.modules`, `multiprocessing.Process`, `pty.spawn`, `asyncio.create_subprocess_exec`, `ctypes.CDLL`, and `concurrent.futures.ProcessPoolExecutor`.
+- **Test-first RED:** Poll [#46729042118](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729042118), exact-source job `142934983574`, failed as intended at `host-harness-os-system-process-launch`.
+- **Fix:** `uses_unbounded_execution_api()` now rejects imports from `os`, `sys`, `multiprocessing`, `pty`, `asyncio`, `ctypes` and `concurrent`, while retaining builtins/importlib/dynamic-evaluation rejection. Only the Hardware-owned host-lab contract changed; no firmware sketch/header or runtime behavior changed.
+- **Exact-head GREEN:** Poll [#46729231277](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729231277) PASS 3/3. Exact-source job `142935691027` PASS; all **33/33** module-boundary mutations rejected. ESP32 PSA 3.3.13 job `142935690963` PASS; ESP32 PSA 4.0.0 job `142935690371` PASS. Bounded-process failure injections and ESP8266/ESP32 runtime GPIO policy/failure-injection suites also PASS.
+- **Source-head Full:** [#46729231462](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729231462) validation job `142936021323` failed the mandatory handover-freshness gate because this source/test SHA had not yet been recorded. A docs-successor Full is required; this is not a controller-parity result.
+- **Safety/readiness:** Native synthetic journal NOT RUN. Physical GPIO/electrical behavior, LittleFS power-loss recovery, 150 controlled power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin and relay remain DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next:** PHX-QA independently reviews the new 9 process-API mutations; PHX-MASTER reviews #395 under cleanup #266; PHX-CORE publishes the approved register/poll/coin response contract and golden vectors. Hardware reruns Full on the documentation successor and re-audits shared APIs only after approval.
+
+Updated UTC: 2026-12-01T19:44:00Z
