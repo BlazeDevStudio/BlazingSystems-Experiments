@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Source-linked contract for bounded, timestamp-preserving coin edge capture.
+
+The queue/model tests are synthetic. They prove source shape and deterministic
+boundary handling, not electrical pulse acceptance, durable capture, or credit.
+"""
+from pathlib import Path
+import re
+
+from firmware_source_extract import extract_function, mask_non_code
+
+BLAZEPWIFI = Path(__file__).resolve().parents[2]
+SKETCHES = {
+    "ESP8266": BLAZEPWIFI / "esp8266/BlazePwifiVendo/BlazePwifiVendo.ino",
+    "ESP32": BLAZEPWIFI / "esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino",
+}
+HEADERS = {
+    "ESP8266": BLAZEPWIFI / "esp8266/BlazePwifiVendo/CoinPulseCapture.h",
+    "ESP32": BLAZEPWIFI / "esp32/BlazePwifiVendo32/CoinPulseCapture.h",
+}
+
+
+def assert_capture_source(source: str, header: str, board: str) -> None:
+    masked = mask_non_code(source)
+    masked_header = mask_non_code(header)
+    if '#include "CoinPulseCapture.h"' not in source:
+        raise AssertionError(f"{board}: sketch must include CoinPulseCapture.h")
+    if not re.search(r"\bCoinPulseCapture\s+coinPulseCapture\s*;", masked):
+        raise AssertionError(f"{board}: one bounded capture queue must be owned by the sketch")
+    if not re.search(r"struct\s+CoinPulseEvent\s*\{\s*uint32_t\s+atMs\s*;\s*\};", masked_header):
+        raise AssertionError(f"{board}: queue event must carry the accepted edge timestamp")
+    if not re.search(r"enum\s*\{\s*kMaxPulses\s*=\s*20\s*\}", masked_header):
+        raise AssertionError(f"{board}: queue capacity must remain exactly 20")
+    if not re.search(r"uint32_t\s+_edgeTimes\s*\[\s*kMaxPulses\s*\]", masked_header):
+        raise AssertionError(f"{board}: queue must store each edge timestamp in fixed storage")
+    if not re.search(
+        r"void\s+drain\s*\(\s*CoinPulseEvent\s*\*\s*events\s*,\s*uint8_t\s+capacity\s*,\s*uint8_t\s*\*\s*count\s*,\s*bool\s*\*\s*overflow\s*\)",
+        masked_header,
+    ):
+        raise AssertionError(f"{board}: drain API must return timestamped events, not only a count")
+    if not re.search(r"events\s*\[\s*i\s*\]\s*\.\s*atMs\s*=\s*_edgeTimes\s*\[\s*i\s*\]", masked_header):
+        raise AssertionError(f"{board}: drain must copy every retained timestamp to the caller")
+    if not re.search(r"_edgeTimes\s*\[\s*_count\+\+\s*\]\s*=\s*nowMs", masked_header):
+        raise AssertionError(f"{board}: ISR must enqueue the timestamp for each accepted edge")
+    if not re.search(
+        r"if\s*\(\s*_count\s*>=\s*kMaxPulses\s*\)\s*\{\s*_overflow\s*=\s*true\s*;\s*\}\s*else\s*\{\s*_edgeTimes\s*\[\s*_count\+\+\s*\]\s*=\s*nowMs\s*;\s*\}",
+        masked_header,
+    ):
+        raise AssertionError(f"{board}: overflow must latch rather than truncate silently")
+    if not re.search(r"\(\s*uint32_t\s*\)\s*\(\s*nowMs\s*-\s*_lastAcceptedMs\s*\)", masked_header):
+        raise AssertionError(f"{board}: ISR debounce must use wrap-safe unsigned elapsed time")
+    if board == "ESP32":
+        for token in ("portENTER_CRITICAL_ISR", "portEXIT_CRITICAL_ISR", "portENTER_CRITICAL", "portEXIT_CRITICAL"):
+            if token not in masked_header:
+                raise AssertionError(f"{board}: ISR/task queue access must share the portMUX")
+    else:
+        if "noInterrupts();" not in masked_header or "interrupts();" not in masked_header:
+            raise AssertionError(f"{board}: task-side drain must mask ESP8266 interrupts")
+
+    callback = mask_non_code(extract_function(source, "void coinPulseIsr()"))
+    if not re.search(
+        r"coinPulseCapture\s*\.\s*recordFromIsr\s*\(\s*millis\s*\(\s*\)\s*,\s*runDebounceMs\s*\)",
+        callback,
+    ):
+        raise AssertionError(f"{board}: ISR must publish only a timestamped edge")
+    if re.search(
+        r"\b(?:Serial|digitalWrite|pinMode|post|String|malloc|calloc|realloc|new|WiFi|HTTPClient|LittleFS|Preferences|psa_)\b",
+        callback,
+    ):
+        raise AssertionError(f"{board}: ISR callback contains a forbidden side effect")
+
+    setup = mask_non_code(extract_function(source, "void setup()"))
+    configure_at = setup.find("configureRuntimePins(")
+    deny_at = setup.find("denyRemoteControl();")
+    attach_at = setup.find("coinPulseCapture.begin(")
+    connect_at = setup.find("connectSta(")
+    if not (0 <= configure_at < deny_at < attach_at < connect_at):
+        raise AssertionError(f"{board}: configure pins, deny outputs, then attach ISR before network waits")
+
+    processor_raw = extract_function(source, "void processCapturedCoinPulses()")
+    processor = mask_non_code(processor_raw)
+    if not re.search(
+        r"coinPulseCapture\s*\.\s*drain\s*\(\s*events\s*,\s*CoinPulseCapture::kMaxPulses\s*,\s*&captured\s*,\s*&overflow\s*\)",
+        processor,
+    ):
+        raise AssertionError(f"{board}: loop-side processor must drain the timestamped event array")
+    if not re.search(r"if\s*\(\s*overflow\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(", processor, re.S):
+        raise AssertionError(f"{board}: queue overflow must fail closed")
+    if not re.search(
+        r"if\s*\(\s*groups\s*>\s*1\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
+        processor,
+        re.S,
+    ):
+        raise AssertionError(f"{board}: multiple pulse groups must not be merged into one pending record")
+    if not re.search(
+        r"if\s*\(\s*!\s*insertMode\s*\|\|\s*!\s*fsReady\s*\|\|\s*!\s*activeTarget\.length\s*\(\s*\)\s*\|\|\s*pendingReady\s*\)\s*\{[^{}]*return\s*;",
+        processor,
+        re.S,
+    ):
+        raise AssertionError(f"{board}: events captured while admission is denied must be discarded")
+    if not re.search(r"events\s*\[\s*i\s*\]\s*\.\s*atMs\s*-\s*previous", processor):
+        raise AssertionError(f"{board}: group boundaries must be computed from each captured timestamp")
+    if not re.search(r"lastEdge\s*=\s*events\s*\[\s*i\s*\]\s*\.\s*atMs\s*;", processor):
+        raise AssertionError(f"{board}: lastEdge must use the captured edge time, not loop time")
+    if not re.search(r"savePending\s*\(\s*\)", processor):
+        raise AssertionError(f"{board}: admitted events must use the existing pending journal")
+
+    loop = mask_non_code(extract_function(source, "void loop()"))
+    if re.search(r"digitalRead\s*\(\s*runCoinPin\s*\)", loop):
+        raise AssertionError(f"{board}: loop sampling must not remain the only capture path")
+    if not re.search(
+        r"processCapturedCoinPulses\s*\(\s*\)\s*;\s*web\s*\.\s*handleClient\s*\(\s*\)\s*;\s*processCapturedCoinPulses\s*\(\s*\)\s*;",
+        loop,
+    ):
+        raise AssertionError(f"{board}: drain before and after potentially blocking web handling")
+    if not re.search(
+        r'\(void\)\s*post\s*\(\s*"poll"\s*\)\s*;\s*denyRemoteControl\s*\(\s*\)\s*;\s*processCapturedCoinPulses\s*\(\s*\)\s*;',
+        loop,
+        re.S,
+    ):
+        raise AssertionError(f"{board}: blocked-poll events must be drained only after outputs are denied")
+
+
+def expect_rejected(label: str, source: str, header: str, board: str) -> None:
+    try:
+        assert_capture_source(source, header, board)
+    except AssertionError:
+        print(f"CAPTURE_MUTATION_REJECTED {board} {label}")
+        return
+    raise AssertionError(f"{board}: unsafe capture mutation was accepted: {label}")
+
+
+def verify_mutations(source: str, header: str, board: str) -> int:
+    callback = extract_function(source, "void coinPulseIsr()")
+    noisy_callback = callback.replace(
+        "coinPulseCapture.recordFromIsr(millis(), runDebounceMs);",
+        'coinPulseCapture.recordFromIsr(millis(), runDebounceMs); Serial.println("unsafe ISR");',
+        1,
+    )
+    expect_rejected("ISR-side-effect", source.replace(callback, noisy_callback, 1), header, board)
+
+    registration = (
+        "denyRemoteControl();\n"
+        "  coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);"
+    )
+    swapped = (
+        "coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);\n"
+        "  denyRemoteControl();"
+    )
+    expect_rejected("attach-before-deny", source.replace(registration, swapped, 1), header, board)
+
+    expect_rejected(
+        "timestamp-copy-removed",
+        source,
+        header.replace("events[i].atMs = _edgeTimes[i];", "events[i].atMs = 0;", 1),
+        board,
+    )
+    expect_rejected(
+        "timestamp-not-used-for-grouping",
+        source.replace("events[i].atMs - previous", "millis() - previous", 1),
+        header,
+        board,
+    )
+    expect_rejected(
+        "timestamp-not-used-for-lastEdge",
+        source.replace("lastEdge=events[i].atMs;", "lastEdge=millis();", 1),
+        header,
+        board,
+    )
+    expect_rejected(
+        "burst-boundary-merged",
+        source.replace("if (groups > 1)", "if (groups > 2)", 1),
+        header,
+        board,
+    )
+    expect_rejected(
+        "overflow-truncated",
+        source,
+        header.replace(
+            "if (_count >= kMaxPulses) {\n        _overflow = true;\n      } else {\n        _edgeTimes[_count++] = nowMs;\n      }",
+            "_edgeTimes[_count++] = nowMs;",
+            1,
+        ),
+        board,
+    )
+    expect_rejected(
+        "unbounded-capacity",
+        source,
+        header.replace("kMaxPulses = 20", "kMaxPulses = 21", 1),
+        board,
+    )
+    return 8
+
+
+def capture(edges, debounce_ms: int, capacity: int = 20):
+    accepted = []
+    overflow = False
+    last = None
+    for edge in edges:
+        edge &= 0xFFFFFFFF
+        if last is not None and ((edge - last) & 0xFFFFFFFF) <= debounce_ms:
+            continue
+        last = edge
+        if len(accepted) >= capacity:
+            overflow = True
+        else:
+            accepted.append(edge)
+    return accepted, overflow
+
+
+def split_groups(timestamps, group_ms: int):
+    groups = []
+    previous = None
+    for stamp in timestamps:
+        if previous is None or ((stamp - previous) & 0xFFFFFFFF) > group_ms:
+            groups.append([])
+        groups[-1].append(stamp)
+        previous = stamp
+    return groups
+
+
+def verify_blocked_poll_two_burst_model() -> int:
+    poll_start, poll_end = 1502, 5002
+    two_bursts = [2000, 2050, 2600, 2650]
+    retained, overflow = capture(two_bursts, debounce_ms=40)
+    if overflow or retained != two_bursts:
+        raise AssertionError("two bursts during blocked poll must retain all accepted timestamps")
+    if not all(poll_start <= stamp < poll_end for stamp in retained):
+        raise AssertionError("two-burst regression timestamps must fall inside the blocked poll")
+    groups = split_groups(retained, group_ms=400)
+    if [len(group) for group in groups] != [2, 2]:
+        raise AssertionError(f"two bursts were collapsed or split incorrectly: {groups}")
+    admission_allowed = False
+    credited = len(retained) if admission_allowed else 0
+    if credited != 0:
+        raise AssertionError("events captured during deny-only blocked poll must never be credited")
+
+    max_group, overflow = capture([2000 + index * 50 for index in range(20)], debounce_ms=40)
+    if overflow or len(max_group) != 20:
+        raise AssertionError("20 timestamped events must fit the fixed queue")
+    _, overflow = capture([2000 + index * 50 for index in range(21)], debounce_ms=40)
+    if not overflow:
+        raise AssertionError("21st event must latch overflow")
+
+    debounced, overflow = capture([1000, 1030, 1080], debounce_ms=40)
+    if overflow or debounced != [1000, 1080]:
+        raise AssertionError("debounce must reject 30 ms duplicate and retain 50 ms edge")
+    wrapped, overflow = capture([0xFFFFFFF0, 0x0000001E], debounce_ms=40)
+    if overflow or wrapped != [0xFFFFFFF0, 0x0000001E]:
+        raise AssertionError("wrap-safe debounce must retain a 46 ms elapsed edge")
+
+    print(
+        "TWO_BURST_BLOCKED_POLL_MODEL_PASS edges=4 groups=2 group_sizes=2,2 "
+        "credited=0 MODEL_ONLY=1"
+    )
+    print("TIMESTAMP_QUEUE_CAPACITY_MODEL_PASS accepted=20 overflow_on=21")
+    print("TIMESTAMP_QUEUE_DEBOUNCE_MODEL_PASS wrap_safe=1")
+    return 3
+
+
+def main() -> int:
+    mutation_count = 0
+    model_cases = 0
+    for board, path in SKETCHES.items():
+        source = path.read_text(encoding="utf-8")
+        header = HEADERS[board].read_text(encoding="utf-8")
+        assert_capture_source(source, header, board)
+        mutation_count += verify_mutations(source, header, board)
+    model_cases = verify_blocked_poll_two_burst_model()
+    print("P0_TIMESTAMPED_COIN_CAPTURE_SOURCE_PASS boards=2 bounded=20 deny_only=1")
+    print(f"CAPTURE_FAILURE_INJECTION_REJECTED cases={mutation_count}")
+    print(f"CAPTURE_BLOCKED_POLL_MODEL_CASES={model_cases}")
+    print("COIN_PULSE_CAPTURE_CONTRACT_PASS MODEL_ONLY=1 HARDWARE_ACCEPTANCE=NOT_TESTED")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
