@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Source-linked guard for deferring the blocking poll outside coin/pending windows.
+"""Source-linked checks for poll deferral and deny-only preflight.
 
-This host lab verifies both real loop bodies and injects missing-guard mutations.
-The 2 ms / 40 ms schedule is synthetic; it is not GPIO timing or hardware acceptance.
+Coin edge capture is independently checked by coin_pulse_capture_contract.py.
+The 2 ms / 40 ms schedule remains synthetic, not GPIO or hardware acceptance.
 """
 from pathlib import Path
 import re
@@ -946,29 +946,18 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
 def main() -> int:
     mutation_count = 0
     deny_mutation_count = 0
-    interrupt_mutation_count = 0
-    non_coin_interrupt_decoy_count = 0
-    inert_coin_isr_decoy_count = 0
     deadline_mutation_count = 0
     for board, path in SKETCHES.items():
         source = path.read_text(encoding="utf-8")
         assert_poll_window_guard(source, board)
-        assert_first_pulse_gap_source(source, board)
-        rejected, ignored = verify_interrupt_capture_marker_mutations(source, board)
-        interrupt_mutation_count += rejected
-        non_coin_interrupt_decoy_count += ignored
-        inert_coin_isr_decoy_count += verify_inert_coin_interrupt_decoys(source, board)
-        deadline_mutation_count += verify_poll_deadline_refresh_mutations(source, board)
         assert_deny_only_poll_preflight(source, board)
         mutation_count += verify_mutations(source, board)
         deny_mutation_count += verify_deny_only_poll_mutations(source, board)
+        deadline_mutation_count += verify_poll_deadline_refresh_mutations(source, board)
 
-    print("P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent")
-    print(f"FIRST_PULSE_INTERRUPT_MARKER_MUTATIONS_REJECTED cases={interrupt_mutation_count}")
-    print(f"FIRST_PULSE_NON_COIN_INTERRUPT_DECOYS_IGNORED cases={non_coin_interrupt_decoy_count}")
-    print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED cases={inert_coin_isr_decoy_count}")
-    print(f"POLL_DEADLINE_REFRESH_MUTATIONS_REJECTED cases={deadline_mutation_count}")
     observed, loop_ticks = verify_schedule_model()
+    print("P0_FIRST_PULSE_CAPTURE_CONTRACT=coin_pulse_capture_contract.py")
+    print(f"POLL_DEADLINE_REFRESH_MUTATIONS_REJECTED cases={deadline_mutation_count}")
     print("POLL_WINDOW_DEFERRAL_SOURCE_PASS boards=2")
     print("POLL_DENY_ONLY_PREFLIGHT_SOURCE_PASS boards=2")
     print(f"POLL_DENY_ONLY_PREFLIGHT_MUTATIONS_REJECTED cases={deny_mutation_count}")
