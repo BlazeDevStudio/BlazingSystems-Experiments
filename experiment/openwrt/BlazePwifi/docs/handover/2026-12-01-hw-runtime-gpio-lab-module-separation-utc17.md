@@ -180,3 +180,30 @@ Updated UTC: 2026-12-01T19:49:30Z
 
 **Next exact action:** Re-read #394's live base branch and commit ancestry, then reconcile its stale PR base metadata without losing commits or force-pushing. Shared controller parity remains blocked on CORE/QA.
 
+
+
+## PHX-HARDWARE UTC23 — runpy/code dynamic execution boundary (2026-12-01T23:47:00Z)
+
+### Defect and test-first evidence
+
+The runtime GPIO host-lab AST contract already rejected subprocess, os/posix process APIs, dynamic imports, evaluation, and native process launch. It still accepted imports of Python's `runpy` and `code` modules, which expose `run_module`/`run_path` and `InteractiveInterpreter` execution paths without a direct `eval` or `exec` call in the harness source.
+
+- RED test commit: `e133bd193349ccdf7352dc56d3f2f4872bc66ed9`.
+- Poll [#46772732131](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772732131), exact-source job `143090184715`: expected failure at `host-harness-runpy-dynamic-module-execution`. The existing 36 mutation cases were rejected before the new runpy case exposed the gap; the code-interpreter case was not reached in this RED run.
+- Fix commit: `4297f82c6bbc520ab5cda00403e2af52f6104bc2` adds `runpy` and `code` to `forbidden_execution_roots`.
+- GREEN push Poll [#46772818128](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772818128), exact-source job `143090480098`: PASS. GREEN PR Poll [#46772827596](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772827596), exact-source job `143090512693`: PASS.
+- Exact-source logs explicitly reject both new fixtures and report `RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=38`.
+
+### Current exact-head workflow status
+
+- ESP32 PSA 3.3.13 / 4.0.0 jobs remained IN PROGRESS at the last readback (push `143090480243` / `143090480126`; PR `143090512254` / `143090512729`). No compile success is claimed yet.
+- Full push [#46772818155](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772818155) failed at mandatory handover freshness, job `143090731763`, because `PROJECT_HANDOVER.md` was older than source commit `4297f82c6bbc520ab5cda00403e2af52f6104bc2`. This successor refreshes the canonical live handover; exact-head Full must be rechecked.
+- The Full attempt's target jobs were still running and no terminal 14/14 count is claimed. Controller parity did not execute in that attempt.
+
+### Scope and safety
+
+Only the Hardware-owned host-lab AST module contract changed. No ESP8266/ESP32 sketch/header, pulse ISR, controller API, journal, coin/relay admission, finance, signer, witness, migration, release, or COE path changed. All new snippets are parsed as AST mutations; no process is launched.
+
+Physical GPIO/electrical pulse recovery, LittleFS power-loss recovery, 150 power cuts, and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay, and independent QA/release signoff remain NOT ACCEPTED. Coin/relay remain DENIED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+
+**Next exact action:** finish exact-head ESP32 PSA jobs and rerun the Full handover gate on the refreshed docs head; then update PR #395 description and request independent QA review of the AST mutation additions.

@@ -4831,3 +4831,9 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Next:** QA deny-only parity; CORE authenticated controller contract; MASTER #394 lineage decision. #266 remains 0/7. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
 - **BLAZE-COMMS/1:** `PHX-HW-20261201T22Z-395-TERMINAL-CI-RECONCILIATION-002`; updated 2026-12-01T22:36:34Z.
 
+
+## 2026-12-01T23:47Z — PHX-HARDWARE host-lab dynamic execution API boundary
+- Test-first RED: `e133bd193349ccdf7352dc56d3f2f4872bc66ed9`; Poll #46772732131 exact-source job 143090184715 rejected the runpy mutation as expected.
+- Fix: `4297f82c6bbc520ab5cda00403e2af52f6104bc2`; Poll #46772818128 exact-source 143090480098 and PR Poll #46772827596 exact-source 143090512693 PASS; 38/38 AST-only module-boundary mutations rejected, including runpy and code interpreter cases.
+- ESP32 PSA 3.3.13/4.0.0 compatibility jobs were IN PROGRESS at checkpoint; no result claimed. Full push #46772818155 stopped at stale PROJECT_HANDOVER freshness; this append-only successor refreshes the live handover. Full target matrix terminal result NOT YET VERIFIED.
+- Scope is the host-lab Python AST contract only; no firmware runtime or payment authority changed. Physical acceptance NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.

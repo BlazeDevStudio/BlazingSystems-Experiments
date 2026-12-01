@@ -2383,3 +2383,16 @@ BLAZE-COMMS/1 checkpoint: `PHX-HW-20261201T20Z-395-TERMINAL-CI-RECONCILIATION-00
 
 Updated UTC: 2026-12-01T20:42:01Z
 <!-- PHX-HW-20261201T20Z-395-TERMINAL-CI-RECONCILIATION:END -->
+
+
+## PHX-HARDWARE UTC23 — runpy/code dynamic execution guard (2026-12-01T23:47:00Z)
+
+- **Owned scope:** `runtime_pin_config_module_contract.py` only. The host-lab AST boundary now rejects `runpy` and `code` imports because `runpy.run_module/run_path` and `code.InteractiveInterpreter` can execute source without direct `eval`/`exec` calls in the host harness.
+- **Test-first RED:** test-only commit `e133bd193349ccdf7352dc56d3f2f4872bc66ed9`; Poll [#46772732131](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772732131), exact-source job `143090184715`, failed as intended at `host-harness-runpy-dynamic-module-execution`. The 36 pre-existing mutations were rejected before the new bypass was reached.
+- **Fix:** `4297f82c6bbc520ab5cda00403e2af52f6104bc2` adds `runpy` and `code` to the forbidden execution roots. AST-only failure-injection logs show `host-harness-runpy-dynamic-module-execution` and `host-harness-code-interpreter-execution` both rejected; total `RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=38`.
+- **Exact-source GREEN:** push Poll [#46772818128](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772818128), job `143090480098`, PASS; PR Poll [#46772827596](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772827596), job `143090512693`, PASS.
+- **ESP32 compatibility at this checkpoint:** push jobs `143090480126` (PSA 4.0.0) and `143090480243` (PSA 3.3.13), and PR jobs `143090512729` / `143090512254`, were IN PROGRESS at last readback; no terminal result is claimed here.
+- **Full integration:** push Full [#46772818155](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772818155), validation job `143090731763`, stopped at the mandatory handover freshness gate because this source commit was newer than `PROJECT_HANDOVER.md`. This commit refreshes the live record. Target jobs were still running; no final target count is transferred. Controller parity did not run in that attempt.
+- **Safety boundary:** no firmware sketch/header, ISR behavior, controller API, coin/relay admission, journal, finance, signer, witness, migration, release, or COE path changed. This is host-lab static-contract evidence only.
+- **Classification:** host-lab AST contract CI VERIFIED at exact source SHA; physical hardware NOT TESTED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+
