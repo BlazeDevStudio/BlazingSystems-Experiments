@@ -3397,3 +3397,14 @@ The source-linked host lab explicitly reports `P0_FIRST_PULSE_GAP_SOURCE_CONFIRM
 5. First-pulse closure requires source-linked negative/positive tests plus board-specific physical pulse/acceptor evidence on ESP8266 and ESP32, reviewed independently by QA. Any ISR path must be bounded, must not perform HTTP/flash/crypto/allocation, and must publish safely consumed event state.
 
 Related exact evidence and the separate `config_revision` Full blocker are recorded in [UTC07 Master audit](PHX_MASTER_UTC07_20261201_HW389_POLL_DEFERRAL_AND_COE26_SOURCE_PROVENANCE_RECONCILIATION.md). CORE owns authenticated revision semantics; HARDWARE owns firmware consumption/scheduling; QA owns independent assertions.
+
+## 7.49 Candidate path coverage is a migration admission gate
+
+**Decision:** A destination candidate's complete changed-file list must be classified against the exact `OWNERSHIP_ROUTES.json` blob and exact candidate head before any staging proposal. A path-prefix match is only evidence that a route may apply; it is not merge, license, test, functional-equivalence, or migration approval.
+
+1. Treat `manual-file-mapping-required` and `copy_permitted:false` as no recursive-copy authorization. In particular, the broad `Rental/` entry cannot authorize arbitrary files under `Rental/`; only independently reviewed exact mappings may proceed.
+2. Every candidate changed path must have an exact source repository/ref/path/blob, destination path/blob, named owner, license/notice provenance, test identity and disposition. Otherwise the owner must document an explicit exclusion and reason.
+3. Unmapped Shared contracts, runtime/UI paths, tests, tools, workflows, docs, or root files block staging. Do not infer ownership from a directory name or from a monorepo PR's strategic description.
+4. The route manifest remains `DRAFT_REVIEW_ONLY`; even a matched route is not authorization to copy or release. Independent QA, legal and destination CI remain separate gates.
+
+At COE #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`, the exact 205-path changed-file list yields 102 paths under explicit non-broad route targets and 103 outside them. `Shared/` contributes 19 paths with no route; the broad Rental route is non-copy-permitted. COE #26 remains FROZEN / NO STAGING. See [UTC08 route-coverage audit](PHX_MASTER_UTC08_20261201_COE26_ROUTE_COVERAGE_AND_LIVE_ROLE_CI_REVALIDATION.md).

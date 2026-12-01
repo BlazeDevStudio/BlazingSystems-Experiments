@@ -1,3 +1,15 @@
+## PHX-MASTER UTC08 — COE route coverage and owner-gate blockers (2026-12-01T08:09Z)
+
+- COE PR #26 exact changed-file list contains 205 paths. Against `OWNERSHIP_ROUTES.json@e4db3243`, 102 fall under explicit non-broad route targets and 103 do not. Uncovered groups: Pisowifi 55, Shared 19, docs 9, Rental 7, tools 6, `.github` 4, Hardware 2, `.gitignore` 1. The broad `Rental/` route is `copy_permitted=false`; it is not recursive permission. `Shared/` has no route. Any unmapped candidate path blocks staging pending explicit owner mapping or documented exclusion.
+- COE source pin `6d4c9b...` is diverged from manifest `f4e8a891...` (1,854 ahead / 22 behind) and current main `6be5d19b...` (23 ahead / 1,854 behind). The intake destination branch also differs from actual PR #26 branch.
+- Intake blob `1b9018ff...` still reports 47 identical / 14 derived; prior exact row recount is 46 / 15. The map has 14 rows for 15 derived tests, omits voucher journal, and retains two stale hashes; 140 source test/support files and broader legal paths still lack explicit disposition.
+- Intake source-admission/release/hardware/full-CI flags are false, while migration plan blob `21330665...` claims G1/G2 resolved and 95% readiness. All five exact-head candidate workflows remain CANCELLED. COE #26 FROZEN / NO STAGING.
+- HARDWARE #389 head `68234f85...`: Poll/Native PASS, Full #46599592554 terminal FAIL at controller `config_revision` parity; 14/14 targets pass. P0 #177 still says IN PROGRESS; HARDWARE owns its record correction. First-pulse remains OPEN/SIMULATED.
+- CORE #252 Build PASS; RENTAL #289 Build/native-auth PASS; RENTAL #328 Full FAIL with focused checks PASS; PISONET #255 Windows Release PASS; HARDWARE #254 lab CI PASS; QA #290 synthetic PASS; QA #292 and RELEASE #291 have no exact-head runs.
+- Private Drive v11/newer corrections NOT_RECOVERED; no Drive connector. Local Git DNS fails; Master test suite NOT RUN. CORE remains reserved and untouched.
+- Full evidence and exact owner actions: [UTC08 report](PHX_MASTER_UTC08_20261201_COE26_ROUTE_COVERAGE_AND_LIVE_ROLE_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC07 — new blockers and owner actions (2026-12-01T07:42Z)
 
 - HARDWARE #389 current head `68234f857bdbfa9ed1b65ee36cbb1e964612298a`: Poll 3/3 and Native PASS; Full #46599592554 terminal FAIL at Controller protocol parity because both candidate sketches lack the QA-required `config_revision`. All 14/14 target/platform builds pass; downstream update/simulation/signing/release/publication skipped.

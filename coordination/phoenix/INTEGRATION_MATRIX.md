@@ -1,3 +1,23 @@
+## PHX-MASTER UTC08 — route coverage and current integration admission matrix (2026-12-01T08:09Z)
+
+| Gate / evidence | Exact result | Disposition |
+|---|---|---|
+| Experiments refs | main `6be5d19b`; legacy dev `aad3aade`; active v0.6 `2fbd2475`; Master `e607eddb` | Exact refs re-read; no literal branch named `development` returned |
+| PR #288 | head `e607eddb`; base main@`f4e8a891`; 326 changed paths, all coordination/phoenix | OPEN / DRAFT / UNMERGED; no rebase |
+| COE #26 candidate | head `b382d233`; 205 changed paths | DRAFT / FROZEN / NO STAGING |
+| COE route coverage | 102 paths under explicit non-broad route targets; 103 outside (55 Pisowifi, 19 Shared, 9 docs, 7 Rental, 6 tools, 4 `.github`, 2 Hardware, 1 `.gitignore`) | BLOCKED — per-file owner route or documented exclusion required; broad Rental route has copy_permitted=false |
+| Shared contracts | 19 candidate paths; no Shared route in the 11-route manifest | BLOCKED — name owner and test/legal provenance before staging |
+| COE source ancestry | intake `6d4c9b` diverges from manifest `f4e8a891` (1,854/22) and current main `6be5d19b` (23/1,854) | BLOCKED — COE owner must reconcile source authority |
+| COE intake/tests/legal | intake 47/14 vs prior exact row count 46/15; 15 derived tests vs 14 map rows; voucher missing; two stale hashes; 140 test/support files without disposition; broader legal gaps remain | BLOCKED — owner reconciliation and independent review |
+| COE admission/CI | admission/release/hardware/full-CI flags false; plan says G1/G2 resolved and 95%; five exact-head workflows CANCELLED | FROZEN / NO STAGING |
+| HARDWARE #389 | Poll/Native PASS; Full #46599592554 FAIL at controller parity; 14/14 target builds PASS | First-pulse remains OPEN/SIMULATED; coin/relay denied; owner must refresh P0 #177 |
+| Other owner CI | CORE #252 PASS; RENTAL #289 PASS; RENTAL #328 Full FAIL; PISONET #255 PASS; HARDWARE #254 lab PASS; QA #290 synthetic PASS; QA #292 / RELEASE #291 no exact-head run | No cross-owner merge or evidence transfer |
+| Governance | cleanup #266 0/7; route manifest DRAFT_REVIEW_ONLY; Drive registry v11 unavailable; local Master suite not run | BLOCKED |
+| Production | independent signer/witness, crash-atomic finance, reversible migration, QA/native, 150 cuts, 30-device/24h and owner gates not verified | PRODUCTION NO-GO |
+
+See [UTC08 exact audit](PHX_MASTER_UTC08_20261201_COE26_ROUTE_COVERAGE_AND_LIVE_ROLE_CI_REVALIDATION.md). This matrix is coordination evidence only; no destination staging or subsystem edits occurred.
+
+---
 ## PHX-MASTER UTC07 — current integration admission matrix (2026-12-01T07:42Z)
 
 | Gate / evidence | Exact result | Disposition |

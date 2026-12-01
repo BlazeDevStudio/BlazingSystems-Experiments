@@ -1,3 +1,30 @@
+## PHX-MASTER UTC08 — live owner heads, exact-head CI and route-scope reconciliation (2026-12-01T08:09Z)
+
+Starting Master HEAD `e607eddb51561e387ad514a274a5d32e0414b0c6` (parent `4aac873e2c9ec4641b9ac01a4d50fe21327dc602`). Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Routing manifest `e4db324315a1b3543fec17a148fbf960170fcb29` remains DRAFT_REVIEW_ONLY / 11 routes / Master target null. PR #288 is OPEN / DRAFT / UNMERGED, head e607eddb, base main@f4e8a891; 326/326 changed paths are under `coordination/phoenix/`.
+
+| Role / PR | Exact head | Exact-head CI evidence |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE reserved/untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 and native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM/adapter acceptance NOT TESTED |
+| HARDWARE #389 | `68234f857bdbfa9ed1b65ee36cbb1e964612298a` | Poll #46599592419 PASS 3/3; Native #46599592417 PASS; Full #46599592554 terminal FAIL at Controller protocol parity; 14/14 target builds PASS |
+| HARDWARE #254 | `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Focused header #46527107698, SHA256 #46527107779, Native #46527107695 and Build #46527107807 PASS; lab-only legacy-base stack |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM not invoked |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow |
+
+HARDWARE #389's terminal Full failure is newer than the `IN PROGRESS` text still present in P0 #177; HARDWARE owns refreshing its records. COE #26 exact-head workflows remain all CANCELLED. No subsystem source branch was changed.
+
+COE #26 changed-file scope audit: 205 total paths; 102 under explicit non-broad route targets; 103 outside those targets (55 Pisowifi, 19 Shared, 9 docs, 7 Rental, 6 tools, 4 .github workflows, 2 Hardware, 1 .gitignore). The broad `Rental/` route is `copy_permitted=false` and is not recursive authorization. `Shared/` has no route. COE #26 remains FROZEN / NO STAGING.
+
+COE source intake pin 6d4c9b is diverged from manifest source_ref f4e8a891 and current main 6be5d19b; the intake's destination branch differs from actual PR branch. Intake admission/release/hardware/full-CI flags remain false while the plan claims G1/G2 resolved and 95%. Five exact-head workflows CANCELLED.
+
+Private Drive registry v11/newer corrections NOT_RECOVERED; no Drive file-read connector. Local Git DNS failure; Master suite NOT RUN. Cleanup #266 OPEN / 0-of-7. CORE remains reserved. PRODUCTION NO-GO.
+
+See [UTC08 route-coverage audit](PHX_MASTER_UTC08_20261201_COE26_ROUTE_COVERAGE_AND_LIVE_ROLE_CI_REVALIDATION.md).
+
+---
 ## PHX-MASTER UTC07 — exact owner heads, current CI and first-pulse disposition (2026-12-01T07:42Z)
 
 Starting Master HEAD: `7e7afac451e7f14fad51ac857a0c4046278d1e94`. Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Routing manifest `e4db324315a1b3543fec17a148fbf960170fcb29` remains DRAFT_REVIEW_ONLY / 11 routes / Master target null.

@@ -1,3 +1,12 @@
+## PHX-MASTER UTC08 — COE #26 route-coverage admission and exact owner-CI refresh (2026-12-01T08:09Z)
+
+- [UTC08 full audit](PHX_MASTER_UTC08_20261201_COE26_ROUTE_COVERAGE_AND_LIVE_ROLE_CI_REVALIDATION.md).
+- COE #26 has 205 changed paths; 102 are under explicit non-broad route targets and 103 are not. The broad `Rental/` route is `copy_permitted=false`; `Shared/` has no route. FROZEN / NO STAGING.
+- Source intake pin `6d4c9b` is diverged from manifest `f4e8a891` and current main `6be5d19b`; 15 derived tests vs 14 map rows, 140 test/support files lack disposition, and intake admission flags conflict with G1/G2/95% plan claims. Five exact-head workflows CANCELLED.
+- HARDWARE #389 Poll/Native PASS; Full terminal FAIL at controller parity; P0 #177 owner record remains stale. Exact current role CI is in ROLE_ASSIGNMENTS.md.
+- PR #288 remains OPEN / DRAFT / UNMERGED; all changed paths remain under coordination/phoenix. Cleanup #266 0/7; registry v11 NOT_RECOVERED; Master suite NOT RUN; PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC07 — poll-deferral and COE provenance reconciliation (2026-12-01T07:42Z)
 
 - Current owner heads/CI and exact branch pins: [ROLE_ASSIGNMENTS.md](ROLE_ASSIGNMENTS.md).
