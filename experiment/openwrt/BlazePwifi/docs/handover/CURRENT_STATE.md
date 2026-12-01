@@ -1,3 +1,20 @@
+<!-- PHX-HW-20261201T03Z-POSITIVE-ISR-MUTATION-GUARD:START -->
+## PHX-HARDWARE UTC03 — IN PROGRESS / BLOCKED PENDING SYNCHRONIZED FULL
+
+- **Work item:** PHX-HARDWARE-20261201T03Z-POSITIVE-ISR-MUTATION-GUARD-001
+- **Intent:** prevent a reset-only/zero-valued coin ISR callback from suppressing the idle first-pulse gap finding in the Hardware-owned host source guard.
+- **Repository / branch:** `BlazeDevStudio/BlazingSystems-Experiments` / `phoenix/hw-poll-window-deferral-20261201-utc16`
+- **Source commits:** `fd0fd2ed4fd61e519494f3d291d4c72e5b9dd152` and `bd716955ea3b0a55948d65a611b13daa0a95cea2`
+- **Affected path:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`
+- **Hazard:** a false-positive capture classification could hide an unresolved pulse-sampling gap. The guard now requires a positive mutation to loop-consumed top-level volatile state; indirect helper/atomic ISR handling remains outside this detector's proven scope.
+- **Proof:** exact-source job `142353566322` PASS; inert coin ISR decoys 14/14 ignored; valid markers 6/6; non-coin decoys 6/6; deny-only 8/8; poll-window 14/14; six-case pulse schedule remains MODEL_ONLY. Native job `142353566832` PASS. PSA 3.3.13 job `142353566164` PASS.
+- **Failures / pending:** PSA 4.0.0 job `142353565934` failed on external HTTP 618 fetching `esp32:mkspiffs@0.2.3`; targeted retry requested, pending. Full #46562596705 failed the handover freshness gate at validation step 3; controller parity was not executed. Android and 14/14 targets passed.
+- **Rollback:** if independent QA demonstrates false negatives, revert only the two test-lab commits above on this role branch; no firmware sketch/runtime or financial behavior changed.
+- **Safety:** coin/relay DENIED; physical GPIO, relay polarity, electrical recovery, power cuts and soak NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- **NEXT EXACT ACTION:** verify the targeted PSA 4.0.0 retry, then inspect the synchronized docs-head Full to terminal status. CORE owns authenticated producer semantics; QA owns parity assertions; MASTER owns first-pulse architecture and stack selection.
+
+<!-- PHX-HW-20261201T03Z-POSITIVE-ISR-MUTATION-GUARD:END -->
+
 <!-- PHX-HW-20261201T02Z-COIN-ISR-HANDLER-SEMANTICS:START -->
 > **PHX-HARDWARE UTC02 — test-first coin ISR callback semantics guard.** PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) remains OPEN / DRAFT / UNMERGED on `phoenix/hw-poll-window-deferral-20261201-utc16`; source/test HEAD `48ef2131c480233fc5e4bfb57d75fb585789afb9`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
 >

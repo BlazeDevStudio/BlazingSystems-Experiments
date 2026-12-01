@@ -4291,3 +4291,20 @@ BLAZE-COMMS/1 checkpoint:
   "updated_utc": "2026-12-01T02:31:05.164Z"
 }
 ```
+
+
+---
+
+## PHX-HARDWARE-20261201T03Z-POSITIVE-ISR-MUTATION-GUARD-001 — 2026-12-01 11:34 Asia/Manila / 2026-12-01T03:34:47Z
+
+- **Priority / status:** P1 / `blocked` (source guard CI verified; exact-head Full blocked by handover freshness; PSA 4.0.0 targeted retry pending).
+- **Repository / branch:** `BlazeDevStudio/BlazingSystems-Experiments` / `phoenix/hw-poll-window-deferral-20261201-utc16`; PR #389 OPEN / DRAFT / UNMERGED; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+- **Source commits:** `fd0fd2ed4fd61e519494f3d291d4c72e5b9dd152`, `bd716955ea3b0a55948d65a611b13daa0a95cea2`.
+- **Changed path:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`.
+- **Why:** prevent reset-only/zero-valued ISR state writes from being misclassified as real coin capture and hiding the idle first-pulse gap.
+- **Tests / evidence:** PR Poll #46562596550 exact-source job 142353566322 PASS; PSA 3.3.13 job 142353566164 PASS; PSA 4.0.0 job 142353565934 failed on upstream HTTP 618 for esp32:mkspiffs@0.2.3 and a targeted retry was accepted; Native #46562596398 job 142353566832 PASS; Full #46562596705 CI-0701 PASS, validation job 142355765252 FAIL at handover freshness step 3, Android PASS and 14/14 target/platform jobs PASS; controller parity not executed.
+- **Failure injection:** exact-source run ignored 14/14 inert ISR decoys, recognized 6/6 valid interrupt markers, ignored 6/6 non-coin decoys, rejected 8/8 deny-only mutations and 14/14 poll-window mutations. Idle-poll model remains SIMULATED only.
+- **Rollback / impact:** revert only the two test-lab commits if QA finds a false negative; no production firmware sketch, controller API, NVS, financial state, signer, witness or COE destination changed.
+- **Blockers / owners:** CORE authenticated config_revision semantics/golden vectors; QA parity review; MASTER first-pulse architecture and canonical #239/#254 stack; private Drive v11 registry unavailable through the exposed connector surface.
+- **NEXT ACTION:** complete the targeted PSA 4.0.0 retry, then inspect exact-head Full after canonical handover synchronization. Do not change controller semantics or enable coin/relay.
+
