@@ -142,8 +142,8 @@ def validate_boot_config_persistence(source: str, load_config: str) -> None:
         re.S,
     ):
         reject("setup must deny outputs and stop before AP/STA startup on NVS failure")
-    if not re.match(
-        r"\s*if\s*\(\s*!\s*configStorageReady\s*\)\s*\{\s*"
+    if not re.search(
+        r"\{\s*if\s*\(\s*!\s*configStorageReady\s*\)\s*\{\s*"
         r"delay\s*\(\s*2\s*\)\s*;\s*return\s*;\s*\}\s*",
         loop,
         re.S,
