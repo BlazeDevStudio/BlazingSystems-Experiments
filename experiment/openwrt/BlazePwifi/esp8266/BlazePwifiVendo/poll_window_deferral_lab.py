@@ -135,11 +135,8 @@ def _has_coin_interrupt_capture(masked_source: str) -> bool:
         return False
     loop = extract_function(masked_source, "void loop()")
     masked_loop = mask_non_code(loop)
-    # Only setup() registrations establish an active runtime path. A dead
-    # helper/probe elsewhere in the translation unit is not wired up.
-    setup = extract_function(masked_source, "void setup()")
-    for call in INTERRUPT_CAPTURE_CALL.finditer(setup):
-        arguments = _call_arguments(setup, call.start())
+    for call in INTERRUPT_CAPTURE_CALL.finditer(masked_source):
+        arguments = _call_arguments(masked_source, call.start())
         if len(arguments) < 2 or not coin_pin.search(arguments[0]):
             continue
         callback_body = _extract_callback_body(masked_source, arguments[1])
