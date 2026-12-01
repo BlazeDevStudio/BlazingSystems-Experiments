@@ -4230,3 +4230,64 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - Intermediate commit 3dd396055facba0734b0d528f3788df19dd4f1ec contained an over-escaped regex and was corrected before the green exact-source runs.
 - Full source-first #46557009753 failed mandatory handover freshness before downstream validation; its target jobs were still running at checkpoint. The docs-synchronized exact-head Full run is required.
 - No firmware runtime, GPIO, API, NVS, finance, signer, witness, migration or COE destination changed. First-pulse remains SIMULATED; physical acceptance NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.
+
+
+## 2026-12-01 — PHX-HARDWARE UTC02 coin ISR callback semantics guard
+
+- Task: `PHX-MASTER-20261201T00Z-INDEX-COE26-LICENSE-HW389-OWNER-REFRESH-001`; role PHX-HARDWARE; branch `phoenix/hw-poll-window-deferral-20261201-utc16`; source/test commit `48ef2131c480233fc5e4bfb57d75fb585789afb9`; docs sync follows this source commit.
+- Test-first RED: `d2f2dad8c2d4d7252c9aa0952edfa77996e43040`; Push Poll #46560482119 exact-source job `142346375610` rejected the empty coin-pin ISR as a false capture marker.
+- Final correction: interrupt call arguments are parsed; callback definitions are resolved; only direct writes to top-level volatile scalar state read by `loop()` count as capture. Empty, output-only, non-volatile, unconsumed and prototype-only handlers remain decoys. Indirect helper/atomic handlers remain conservatively unrecognized until separately modeled.
+- PR Poll #46560868269 PASS 3/3; Native #46560868418 PASS. Exact-source mutation results: inert ISR decoys 10/10 ignored, valid coin marker probes 6/6 recognized, non-coin decoys 6/6 ignored, deny-only 8/8 and poll-window 14/14 rejected.
+- Push Poll #46560862897 exact-source/PSA3.3.13 PASS; PSA4.0.0 failed twice on upstream HTTP 618 for `openocd-esp32`. Same-SHA PR Poll passed 3/3.
+- Full #46560868324 CI-0701 PASS; mandatory handover freshness FAIL; 14/14 target/platform builds PASS; controller parity did not run. Exact docs-head Full required after sync.
+- No firmware runtime, API, NVS, financial, signer, witness or COE destination changes. First-pulse SIMULATED only; physical GPIO/electrical acceptance NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.
+- Private Drive registry v11 remains NOT RECOVERED through available connector surface. No older registry substituted.
+
+BLAZE-COMMS/1 checkpoint:
+
+```json
+{
+  "protocol": "BLAZE-COMMS/1",
+  "message_id": "PHX-HARDWARE-20261201T02Z-COIN-ISR-HANDLER-SEMANTICS-001",
+  "from": "PHX-HARDWARE",
+  "to": [
+    "PHX-MASTER",
+    "PHX-CORE",
+    "PHX-QA",
+    "PHX-RELEASE",
+    "ALL"
+  ],
+  "type": "PROGRESS",
+  "priority": "P1",
+  "task_id": "PHX-MASTER-20261201T00Z-INDEX-COE26-LICENSE-HW389-OWNER-REFRESH-001",
+  "branch": "phoenix/hw-poll-window-deferral-20261201-utc16",
+  "base_sha": "490c71e67c75a9c33b430759459d87689c7c244e",
+  "scope": [
+    "experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/2026-12-01-hw-coin-isr-handler-semantics-utc02.md",
+    "#389 exact-head source guard and CI",
+    "P0 #177",
+    "#172 existing Hardware pointer"
+  ],
+  "status": "BLOCKED",
+  "evidence": [
+    "Test-first RED commit d2f2dad8c2d4d7252c9aa0952edfa77996e43040; Push Poll #46560482119 exact-source job 142346375610 failed as intended on empty-handler coin ISR decoy.",
+    "Final source/test commit 48ef2131c480233fc5e4bfb57d75fb585789afb9; PR Poll #46560868269 PASS 3/3; exact-source 142347699220, PSA 3.3.13 142347698678, PSA 4.0.0 142347699448.",
+    "Native Synthetic Journal #46560868418 job 142347741640 PASS.",
+    "Exact-source output: inert coin ISR decoys 5/5 per board (10 total) ignored; valid coin ISR formats rejected 6/6; non-coin decoys ignored 6/6; deny-only mutations 8/8; poll-window mutations 14/14.",
+    "Push Poll #46560862897 exact-source and PSA 3.3.13 PASS; PSA 4.0.0 failed twice on upstream HTTP 618 downloading openocd-esp32; PR Poll on same SHA passed 3/3.",
+    "Full #46560868324 CI-0701 job 142347808642 PASS; mandatory handover freshness job 142347893621 FAIL because source commit 48ef was newer than prior handover; all 14/14 target/platform builds PASS; controller parity was not reached."
+  ],
+  "blockers": [
+    "CORE authenticated/versioned config_revision producer contract and golden vectors pending; QA parity review pending.",
+    "MASTER first-pulse architecture decision (nonblocking poll versus approved interrupt capture) pending; no ISR/runtime change authorized.",
+    "Full at 48ef was blocked by handover freshness; exact docs-head Full must be re-run after this synchronization.",
+    "Physical GPIO/relay/electrical acceptance, 150 power cuts, 30-device 24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED.",
+    "Private Google Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json was not available through the current connector surface."
+  ],
+  "next_action": "Re-run exact-head Full after this handover sync; CORE publishes config_revision semantics/golden vectors, QA independently verifies parity, MASTER approves the first-pulse architecture, then HARDWARE implements only the reviewed design.",
+  "updated_utc": "2026-12-01T02:31:05.164Z"
+}
+```
