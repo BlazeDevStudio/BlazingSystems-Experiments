@@ -5,7 +5,7 @@
 | Experiments refs | main 6be5d19b; legacy dev aad3aade; v0.6 2fbd2475; Master starting 7e7afac | Re-read exact refs; no literal `development` branch returned |
 | PR #288 | head 7e7afac; base main@f4e8a891; live main 6be5d19b adds only `promp CallerID` outside routes | OPEN / DRAFT / UNMERGED; no rebase |
 | HARDWARE #389 | head 68234f85; Poll #46599592419 PASS 3/3; Native #46599592417 PASS; Full #46599592554 FAIL at config_revision parity; 14/14 targets PASS | Partial poll-window deny-only mitigation; first-pulse gap remains OPEN/SIMULATED |
-| COE #26 runtime | 61/61 source blobs, 61/61 destination blobs, 61/61 modes match at 6d4c9b / b382d233 | Identity-only proof, not source authority or functional acceptance |
+| COE #26 runtime | 61/61 source blobs, 61/61 destination blobs, 61/61 modes match at 6d4c9b / b382d233; rows compute 46 identical / 15 derived while intake summary says 47/14 | Identity-only proof; summary/status-count contradiction remains owner correction blocker |
 | COE source ancestry | intake 6d4c9b diverges from manifest f4e8a891 and live main 6be5d19b (compare: 1,854/22 and 23/1,854) | BLOCKED — source owner must reconcile |
 | COE tests | 4/4 original tests match; 15/15 derived blobs match intake; map lists 14, omits voucher, two hashes stale; 149 source test-tree blobs / 144 test-support files / 0 exclusions / 140 without disposition | BLOCKED — owner must map/exclude and repair map |
 | COE legal scope | Project LICENSE exact; three mapped rootfs vendor LICENSE/NOTICE blobs exact; broader non-rootfs legal paths outside intake | Partial path parity only; legal approval NOT GRANTED |

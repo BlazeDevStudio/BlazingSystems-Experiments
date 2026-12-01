@@ -71,7 +71,7 @@ The pinned source tree (2,391 entries, not truncated) and destination tree (286 
 - Destination blobs: 61/61 match.
 - Recorded Git modes: 61/61 match.
 
-This proves those 61 declared runtime identities at those exact refs only. It does not establish source authority, complete import, functional parity, licensing approval, CI, hardware acceptance, or release readiness.
+The 61 row statuses compute 46 byte-identical / 15 derived, but SOURCE_INTAKE.summary still declares 47 / 14. This classification contradiction is separate from blob identity parity. This proves those 61 declared runtime identities at those exact refs only. It does not establish source authority, complete import, functional parity, licensing approval, CI, hardware acceptance, or release readiness.
 
 ### Test identities and import completeness
 
