@@ -1802,3 +1802,51 @@ Recorded: 2026-12-01T11:55Z
 - **Next exact action:** CORE publishes the authenticated `config_revision` contract/golden vectors; QA independently verifies parity; HARDWARE then implements only the approved producer/consumer contract and re-runs exact-head Full.
 
 This reconciliation is documentation-only relative to the tested source/test head; the resulting docs HEAD requires its own exact-head workflow readback.
+
+
+## PHX-HARDWARE UTC12 — pending-event overlap now latches fail-closed
+
+Recorded: 2026-12-01T12Z
+
+- **Task:** `PHX-HW-PENDING-READY-FAIL-CLOSED-20261201T12Z-001`
+- **PR:** [#392](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/392), OPEN / DRAFT / UNMERGED.
+- **Branch:** `phoenix/hw-first-pulse-capture-restack-20261201-utc09`.
+- **Parent/base:** #389@ `32547c0ca8d5d64894df95423edcbd19878528f6`.
+- **Test-first RED:** `6988a6b21f3a8d78eb8ae7bf91fcf46362beef9c`.
+- **Source fix:** `d68c5968577bd7266b82014b906e6024a5db8c5b`.
+
+### Defect and bounded correction
+
+Previously, `processCapturedCoinPulses()` treated `pendingReady` as an ordinary deny condition and logged/discarded additional captured edges while an earlier event still awaited disposition. That made a second physical edge ambiguous without latching a durable fault.
+
+Both ESP8266 and ESP32 sketches now check `pendingReady` first. If a new edge arrives while a previous event is unresolved, they call the existing `failClosedCoinCapture()` helper, which:
+- marks storage unavailable for further intake,
+- keeps the pending fail-closed latch set,
+- invokes `denyRemoteControl()` to keep coin/relay/LED outputs OFF,
+- leaves the existing pending journal untouched,
+- does not call `clearPending()`, acknowledge, or credit the new edge.
+
+Ordinary deny-only idle-poll edges still follow the existing discard path. This does not implement authenticated admission, durable quarantine for the additional edge, or physical acceptance.
+
+### Test-first and exact-source evidence
+
+- RED Poll [#46648440258](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46648440258), exact-source job `142645821461`: FAILED as intended at “Verify timestamp-preserving bounded coin ISR capture and blocked-poll bursts” because the new pending-event fail-closed assertion was absent.
+- GREEN source commit: `d68c5968577bd7266b82014b906e6024a5db8c5b`.
+- Push Poll [#46648612342](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46648612342): exact-source job `142646414818` PASS; ESP32 PSA 3.3.13 job `142646415303` PASS; PSA 4.0.0 job `142646415402` failed during core installation (infrastructure/dependency step, not compile).
+- PR Poll [#46648624734](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46648624734): exact-source job `142646456767` PASS; PSA 3.3.13 job `142646457406` PASS; PSA 4.0.0 job `142646457312` was still running at this checkpoint.
+- Native [#46648624784](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46648624784): PASS at source HEAD `d68c5968577bd7266b82014b906e6024a5db8c5b`.
+- Full [#46648624762](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46648624762): validation failed at mandatory handover freshness because this source HEAD had not yet received its synchronized handover/ledger append. It is not a controller-parity result and does not establish the final docs head.
+- Failure injection now covers 16 source mutations per board (32 total), including removal of the pending-ready fail-closed call. Existing host C++ queue runtime scenarios remain five per board.
+
+### Ownership and safety
+
+- No `config_revision`, `response_sig`, HMAC, receipt, journal schema, or shared CORE contract was invented or changed.
+- CORE owns authenticated producer semantics/golden vectors; QA owns independent semantic parity; MASTER owns canonical stack selection.
+- #239, #254 and #283 remain separate OPEN / DRAFT / UNMERGED candidates.
+- COE #26 remains FROZEN / NO STAGING; no source migration or promotion.
+- Coin and relay remain DENIED. Physical GPIO/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- No flashing, reset, live payment, production migration, signer provisioning, release, deployment or cutover. No Codex.
+
+### Next exact action
+
+Finish the current PR Poll PSA 4.0.0 job (retry only if its terminal failure is an upstream install error), synchronize this handover on the new docs head, then inspect the new exact-head Full result. CORE/QA parity remains the cross-role blocker; no placeholder field is permitted.
