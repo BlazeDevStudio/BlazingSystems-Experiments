@@ -1,4 +1,4 @@
-name: PHX-HARDWARE Active v0.6 Poll Intake Inhibit
+name: PHX-HARDWARE Active v0.6 Poll and Coin ISR Capture
 on:
   push:
     branches:
@@ -73,7 +73,7 @@ jobs:
           python3 experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py --base-sha "$BASE_SHA"
       - name: Compile source-extracted poll, startup-deny and actual GPIO writer polarity regression
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
-      - name: Verify synchronous poll defers during active coin windows and pending journal
+      - name: Verify poll deferral and bounded coin ISR capture
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py
       - name: Model ESP32 Preferences partial-commit reboot states (host only)
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_lab.py
