@@ -1,3 +1,13 @@
+## PHX-MASTER UTC18 — 2026-12-01T18:36:31Z current live state
+
+HARDWARE #395 completed one bounded cleanup-first contribution: the 407-line runtime GPIO lab is split into source-contract, compiled-host-harness, mutation orchestration and CLI modules. Its AST boundary catches nested/function-local and aliased subprocess imports so the harness cannot bypass the shared bounded process runner. Test-first RED #46712157509 is followed by source/test Poll #46712330061 PASS (10/10 boundary mutations rejected), docs-head Poll #46713288501 PASS 3/3, and Full #46713288712 terminal FAIL at QA-owned Controller protocol parity after CI-0701/handover freshness and 14/14 target/platform builds pass. Native synthetic journal NOT RUN. The PR changes 11 Hardware-owned workflow/test/handover paths and no firmware `.ino` / `.h` source. This is CI VERIFIED-HOST ONLY, not Master/QA acceptance or hardware acceptance.
+
+Parent #393 remains OPEN / DRAFT at docs HEAD da107d04 and source/test 75f42049. Its UART0 GPIO1/TX and GPIO3/RX reservation is source-present; Poll/Native pass and Full fails the separate parity gate after 14/14 targets. #394 remains diverged 4 ahead / 19 behind current #393.
+
+The current 11-route ownership manifest remains DRAFT_REVIEW_ONLY with Master target null and stale source_ref f4e8a891. A read-only recomputation against COE #26's 205 changed paths finds 102 explicitly routed and 103 uncovered. Five exact-head destination workflows are CANCELLED. Prior 61/61 runtime blob/mode evidence is historical at pinned refs and was not repeated. Test/legal intake remains incomplete; no destination staging or write occurred.
+
+Private Drive registry v11/newer corrections NOT_RECOVERED; cleanup #266 OPEN / 0-of-7. CORE and all subsystem source branches remain owner-controlled. **PRODUCTION NO-GO.**
+
 ## PHX-MASTER UTC17 — 2026-12-02T17:37Z current live state
 
 HARDWARE #393 has now applied the ESP32 UART0 reservation that Master identified at UTC16. At current PR/docs HEAD `da107d04c9606e420624e1b5e9bce22b8ad7389d` (source/test HEAD `75f42049b76948ed47ccb256fc68d9ca88b12cab`), the ESP32 sketch rejects GPIO1/TX and GPIO3/RX in coin, relay and LED roles; `CoinPulseCapture::isSupportedCoinPin` rejects both before mapping. GPIO2 remains the existing LED-only default and is not physically qualified. Poll #46698887372 PASS 3/3 and Native #46698887817 PASS. Full #46698887322 passes handover freshness and all 14/14 target/platform builds, then fails Controller protocol parity at validation step 14; downstream update/simulation/sign/release/publication are skipped. This is CI VERIFIED / HOST ONLY, not QA-independent or hardware accepted.

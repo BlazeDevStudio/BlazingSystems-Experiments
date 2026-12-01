@@ -3621,3 +3621,24 @@ This contract is coordination guidance, not a firmware change, physical acceptan
 - QA must independently review the UART0 negative/mutation/no-side-effect tests. Controller parity remains a separate QA/CORE issue: do not add a placeholder `config_revision` or enable remote admission. Coin/relay remain DENIED.
 
 This contract is not physical acceptance or production authorization. Physical serial-line/electrical behavior, 150 real power cuts, 30-device/24-hour soak, independent protected signing/anti-rollback witness, crash-atomic durable financial state and reversible migration remain unverified. **PRODUCTION NO-GO.**
+
+
+## 7.62 — Hardware #395 host-lab module boundary is not firmware or hardware acceptance (2026-12-01T18:36:31Z)
+
+**Owner:** PHX-HARDWARE for implementation; PHX-QA for independent review; PHX-MASTER for coordination and integration status only.
+
+HARDWARE #395 is a cleanup child of #393 at exact parent `da107d04c9606e420624e1b5e9bce22b8ad7389d`. It separates the prior runtime GPIO lab into:
+- a thin CLI entrypoint (`runtime_pin_config_lab.py`);
+- source-linked GPIO policy assertions (`runtime_pin_config_source_contract.py`);
+- compiled C++ host harness helpers (`runtime_pin_config_host_harness.py`);
+- board-by-board failure-injection orchestration (`runtime_pin_config_mutations.py`);
+- a Python AST module/import boundary contract (`runtime_pin_config_module_contract.py`);
+- bounded process-runner regressions (`firmware_lab_process_regressions.py`).
+
+The module contract uses AST traversal across nested scopes to reject function-local/aliased `subprocess` imports and requires the shared `firmware_lab_process.run_with_timeout` helper. The test-first RED and exact-head Poll GREEN evidence is recorded in the UTC18 report. This proves the host-lab boundary only; it does not execute physical GPIO, serial, relay, coin-pulse, power-cut or journal tests.
+
+At docs HEAD `4ab874ce`, Poll #46713288501 passes 3/3. Full #46713288712 passes CI-0701 and handover freshness, then fails the separate QA-owned Controller protocol parity gate. All 14/14 target/platform build jobs pass after ESP32 retry. Native synthetic journal is NOT RUN. No firmware `.ino` / `.h` or runtime behavior changed.
+
+The parent #393 UART0 guard is source-present and focused CI verified, but Full #46698887322 also fails Controller protocol parity. Keep coin/relay denied. Do not add a placeholder `config_revision` or widen positive remote admission to satisfy a lexical assertion; QA owns deny-only semantic verification and CORE owns the separate authenticated producer contract.
+
+**Disposition:** cleanup source/test contribution CI VERIFIED-HOST ONLY; independent QA pending; hardware acceptance NOT TESTED; production NO-GO.

@@ -1,3 +1,23 @@
+## PHX-MASTER UTC18 — exact-head integration matrix (2026-12-01T18:36:31Z)
+
+| Component | Exact evidence | Disposition |
+|---|---|---|
+| Master | `phoenix/master-coordination@a34762f695001808f79c9a3394e2774768ad0e82`; PR #288 base f4e8a891 while live main 6be5d19b | OPEN / DRAFT / UNMERGED; no rebase |
+| HARDWARE #393 | docs da107d04; source/test 75f42049; UART0 GPIO1/GPIO3 guards present | Source fix present / CI VERIFIED-HOST ONLY |
+| HARDWARE #395 | parent #393@da107d04; docs 4ab874ce; source/test 7ad06d92; 11 changed paths, no firmware source | Cleanup contribution only; Poll PASS; Full parity FAIL; no native journal |
+| #395 module-boundary tests | RED #46712157509; GREEN #46712330061; docs Poll #46713288501 | 10/10 boundary mutations rejected; CI VERIFIED-HOST ONLY |
+| #393 exact-head CI | Poll #46698887372; Native #46698887817; Full #46698887322 | Poll/Native PASS; Full parity FAIL after 14/14 targets |
+| #394 | e7392f47 vs #393 da107d04; 4 ahead / 19 behind; merge base 4ea9fe92 | DIVERGED; no automatic restack |
+| CORE #252 | c82705f2; Build #42698139210 | Focused build PASS; owner-controlled |
+| RENTAL #289 / #328 | 68928774 / 10fc200b | #289 focused CI PASS; #328 Full FAIL with focused API/auth/identity PASS |
+| PISONET #255 / QA #290 | d01fd164 / 5c29d159 | Windows synthetic/release PASS; native COM lab NOT TESTED |
+| QA #292 / RELEASE #291 | 75a3f66d / bf339a76 | No exact-head run returned |
+| COE #26 | main a6513ab4; PR head b382d233; 205 changed paths | FROZEN / NO STAGING |
+| COE #26 routing | Current 11-route manifest: 102/205 explicit non-broad routes, 103 uncovered | Incomplete |
+| COE #26 CI | Five exact-head workflows cancelled | No destination acceptance |
+| Cleanup #266 | Seven role tracks; zero accepted | OPEN / 0-of-7 |
+| Production gates | Independent witness, crash-atomic finance, reversible migration, QA/native acceptance, 150 power cuts, 30-device/24-hour soak | NO-GO |
+
 ## PHX-MASTER UTC17 — exact-head integration matrix (2026-12-02T17:37Z)
 
 | Component | Exact evidence | Disposition |

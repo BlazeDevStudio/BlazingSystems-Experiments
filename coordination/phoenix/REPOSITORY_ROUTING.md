@@ -1,3 +1,11 @@
+## PHX-MASTER UTC18 — HARDWARE #395 cleanup ownership and exact parentage (2026-12-01T18:36:31Z)
+
+HARDWARE #395 is a direct child of #393 at exact parent docs HEAD `da107d04c9606e420624e1b5e9bce22b8ad7389d`; #395 docs HEAD is `4ab874ce4e93d82ee9cfbede2b47079dedae44d3` and source/test SHA is `7ad06d9272b8bc9f520fbf8cad58470a4da458cb`. Its 11 changed paths are confined to the Hardware Poll workflow, Hardware handover/ledger and Python host-lab modules. No firmware sketch/header, controller API, CGI, financial state, signer/witness, migration or COE destination path changed.
+
+The ownership route manifest is unchanged: `OWNERSHIP_ROUTES.json` remains 11 routes / `DRAFT_REVIEW_ONLY` / PHX-MASTER target null. This cleanup child is not a new migration route, not an integration selection, and not acceptance of the seven-role #266 cleanup gate. Keep #395 under HARDWARE ownership and request independent QA review; do not restack #394 automatically.
+
+---
+
 ## PHX-MASTER UTC02 — shared handover path ownership (2026-12-01T02:36Z)
 
 The exact changed-file lists for CORE #252, RENTAL #289, PISONET #255, HARDWARE #389, RELEASE #291 and QA #290 show the same three canonical handover paths in all six PRs: experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md, docs/handover/CHANGE_LEDGER.md and docs/handover/CURRENT_STATE.md. This creates 15 pairwise path overlaps across six branches. It is a sequencing/conflict risk, not proof of semantic conflict. Preserve role ownership, append-only ledger history and exact PR ancestry; do not merge independent stacks blindly.
