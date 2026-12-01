@@ -520,3 +520,56 @@ CORE remains reserved to its separate owner. MASTER did not edit CORE, RENTAL, P
 - Full [#46488553174](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46488553174) is terminal FAILURE at Controller protocol parity step 14; exact job readback shows 14/14 target/platform builds PASS, downstream stages skipped. This supersedes the earlier 12/14 in-progress status.
 - The current PR #389 description and issue #177 body still report Full IN_PROGRESS / 12-of-14; HARDWARE owns refreshing its PR/issue records in place. Master does not edit Hardware-owned records.
 - P0 first-pulse remains SIMULATED / unresolved; coin/relay DENIED. No hardware acceptance.
+
+---
+
+### PHX-MASTER UTC03 in-hour correction — exact role CI, source-pin scope and COE map reconciliation (2026-12-01T03:35Z)
+
+**Starting Master HEAD:** `b90e55a86c5612c2f7b5eb74dcb1315864edb161`. The live refs were re-read: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; Master `b90e55a86c5612c2f7b5eb74dcb1315864edb161`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR #288 is OPEN / DRAFT / UNMERGED at the starting Master HEAD, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, with 322 changed paths and zero paths outside `coordination/phoenix/`.
+
+#### Source-ref freshness — route-safe, not globally current
+
+The live Experiments main is one commit ahead of the PR #288 base / routing manifest source ref `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Exact compare returns one added path only: root `promp CallerID` (+943 lines). It does not overlap any of the 11 source route prefixes. This means the pinned source ref is still route-safe for the listed prefixes, but is not the current repository main; do not silently retarget the manifest or treat the whole-tree refs as identical.
+
+`OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains `null`. The broad Rental target remains `manual-file-mapping-required` with `copy_permitted=false`. No route, owner, source branch or destination changed.
+
+#### Exact role PR heads and CI
+
+| Role / PR | Exact head | Current exact-head CI |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) and native status-auth [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21/23 [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), native auth/recovery [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), APK identity [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340) PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS |
+| HARDWARE #254 | `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Header [#46527107698](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107698), SHA256 [#46527107779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107779), Native [#46527107695](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107695), Full [#46527107807](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107807) PASS; lab-only |
+| HARDWARE #283 | `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Quarantine [#45057637178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637178) PASS; Full [#45057637196](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637196) FAIL |
+| HARDWARE #386 | `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll [#46402104131](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104131) and Native [#46402104117](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402104117) PASS; Full [#46402103951](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402103951) FAIL |
+| HARDWARE #388 | `490c71e67c75a9c33b430759459d87689c7c244e` | Poll [#46454260498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260498) PASS; Build [#46454260483](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260483) FAIL |
+| HARDWARE #389 | `bd716955ea3b0a55948d65a611b13daa0a95cea2` | Poll [#46562596550](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596550) SUCCESS 3/3 (exact-source job 142379283991, ESP32 PSA 3.3.13 job 142379302469, ESP32 PSA 4.0.0 job 142379233768); Native [#46562596398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596398) PASS; Full [#46562596705](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596705) FAIL at mandatory handover freshness gate, job 142355765252 step 3 |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS; native COM lab not invoked |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned |
+
+The current #389 Poll result supersedes the earlier in-progress/HTTP-618 observation: all three exact-head jobs now pass. Full #46562596705 fails before validation at the mandatory handover freshness gate; Android and all 14/14 target/platform jobs that ran passed, while downstream update, simulation, signing and release stages were skipped. Do not transfer the older Controller-parity Full result to this head. At exact #389 HEAD, `PROJECT_HANDOVER.md` blob `cd24967ee9df927c87b61db095494423c43318cc` still ends with an older Full run; `CURRENT_STATE.md` blob `80c103aec8db72c7de78ccfd0166b734db6cab3b` still points to `e46b06c`. PR #389 description still cites `dd5677f5`; P0 #177 body still cites `58bd980d`. HARDWARE owns refreshing its own handover, PR and P0 issue, then rerunning Full. Coin/relay remain DENIED; first-pulse remains SIMULATED; physical acceptance NOT TESTED.
+
+#### COE #26 exact-head migration intake/map check
+
+COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`. Draft #26 remains `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12`, base main, OPEN / DRAFT / UNMERGED.
+
+- `SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` pins source `6d4c9b487af4d768c4d7627654d119417fcc6e00` and destination branch `feature/pisowifi-cleanup-stabilization`, not the actual PR branch `integration/ecosystem-nonproprietary-candidate-20261111`. The routing manifest source ref is `f4e8a891`; these distinct baselines require explicit per-file provenance, not silent substitution.
+- Its 61 runtime rows declare 47 identical / 14 derived; the row-level status count is 46 identical / 15 derived.
+- `MIGRATION_MAP.md` blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9`: 19 PisoWiFi test files are present in the current PR changed-file list, but only 18 are explicitly mapped; `Pisowifi/tests/voucher_txn_journal.sh` is the missing row. Two stale test hashes remain from the prior exact-map audit.
+- The current PR changed-file list contains only four license/notice paths; the previous exact source inventory found seven additional source legal paths absent from the candidate. No legal approval is inferred.
+- `MIGRATION_PLAN.md` blob `21330665c0700eaaacbbad96ee64c883229c0058` still labels G1/G2 resolved and states 95% software readiness, while intake flags remain `source_admission_complete=false`, `release_authorized=false`, `hardware_tested=false`, and `full_ci_tested=false`.
+- All five exact-head #26 workflows remain CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632. No combined-status checks were returned. No copy, move, cherry-pick, overwrite, staging or legal admission occurred.
+
+The read-only metadata audit executed six assertions: 3 pass (61-row shape, Master route target null, registry not substituted) and 3 fail (47/14 summary mismatch, voucher map row absent, G1/G2 narrative contradicts false intake flags). This is a source-document audit, not the COE test suite or CI. The current destination diff contains 205 paths, including 42 test paths and four license/notice paths.
+
+#### Registry, cleanup and automation boundaries
+
+- Cleanup #266 remains OPEN / 0-of-7.
+- The requested private Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections are NOT_RECOVERED. The Library exposes a 2026-11-09 checkpoint that references v11, but that checkpoint is not the registry and was not substituted. No Google Drive connector is exposed; no private IDs or contents were published.
+- Automation inventory shows the enabled companion `Blaze Hourly Production Development` as PHX-HARDWARE. It does not return the exact title `Blaze Production Continuation`; the user-designated CORE reservation is still honored. No CORE source, branch, issue or automation was touched; no competing CORE worker was started.
+- Ordinary `git ls-remote` fails because this runtime cannot resolve `github.com`. Master local tests and `verify_coordination.py` remain NOT RUN. GitHub API/tree/CI reads and the six metadata assertions are not local test-suite passes.
+
+**Disposition:** PHX-MASTER coordination-only; PR #288 remains draft/unmerged; COE #26 FROZEN / NO STAGING; cleanup #266 0/7; PRODUCTION NO-GO.
