@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261201T08Z-FULL-RECONCILIATION:START -->
+## PHX-HARDWARE UTC08 — exact docs-head Full terminal reconciliation
+
+- Task PHX-HW-ISR-CONSUMPTION-20261201T08Z-001; current docs HEAD 391582ca5cf44a0c8e1a30a68406c5eb2cdc0143; source/test SHA 7efad64e8399ec9fe258e8cfb4c6379af8c9426a.
+- Full [#46610391830](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46610391830) attempt 2 is TERMINAL FAILURE at validation job 142513943538, step 14 Controller protocol parity. CI-0701 and mandatory handover freshness passed.
+- All 14/14 target/platform jobs PASS after targeted retry. ESP32 initial job 142513943444 failed upstream HTTP 618 during openocd-esp32 installation; targeted retry job 142516091856 PASS, compiled ESP32 and uploaded artifact 15468466481. Other 13 targets passed on the same Full attempt.
+- Exact parity evidence: candidate ESP8266 blob b21e903e701f31f73b65caa132117273694cd992 and ESP32 blob 4b80f2b9695f7170d3eebb8707fa2109f30d2f31 each contain zero config_revision occurrences; current main blobs bfb94920eb0a189ca01d52e5443954fa133f5423 and 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 each contain one. QA fixture 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires config_revision at tests/controllers.sh line 21. Do not add a dummy field or weaken QA.
+- Push Poll #46610384586 PASS 3/3; PR Poll #46610391913 attempt 2 PASS 3/3 after targeted PSA 3.3.13 retry; Native #46610391791 PASS.
+- Update bundle, V04 simulations, signing handoff, prerelease/release/publication and candidate gates were SKIPPED after the parity failure. No production signing or release evidence.
+- No firmware .ino or runtime source changed in this task. The guard correction is host source-audit only; first-pulse remains SIMULATED, physical GPIO/pulse/electrical acceptance NOT TESTED, coin/relay DENIED, HARDWARE ACCEPTED NO, PRODUCTION READY NO.
+- Next: CORE publishes authenticated config_revision semantics/golden vectors; QA independently validates parity; MASTER resolves #391 restack/architecture; HARDWARE implements only the approved first-pulse design and adds two-burst boundary failure injection.
+**Updated UTC:** 2026-12-01T08:56:27.551Z
+<!-- PHX-HW-20261201T08Z-FULL-RECONCILIATION:END -->
+
+---
+
 <!-- PHX-HW-20261201T08Z-UNCONDITIONAL-CONSUMPTION:START -->
 ## PHX-HARDWARE UTC08 — nested conditional ISR-state clear no longer counts as consumption
 

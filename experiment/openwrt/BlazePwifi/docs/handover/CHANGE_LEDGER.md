@@ -4415,3 +4415,14 @@ BLAZE-COMMS/1 checkpoint:
 - No production sketch, GPIO, API, NVS/journal, finance, signer, witness, migration, COE destination or hardware behavior changed. First-pulse SIMULATED; physical acceptance, 150 cuts and 30-device/24-hour soak NOT TESTED; coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
 - CORE owns authenticated config_revision semantics/golden vectors; QA owns parity; MASTER owns first-pulse architecture and canonical #239/#254 stack. #266 OPEN 0/7; #31/#32/#34/#43 OPEN; COE #26 FROZEN / NO STAGING. Private Drive registry v11 not recovered.
 - Next: rerun exact-docs-head Full after this append-only handover/ledger synchronization; wait for CORE/QA/MASTER contracts before any runtime capture change.
+
+
+## 2026-12-01 — PHX-HARDWARE UTC08 exact docs-head Full reconciliation
+
+- Task PHX-HW-ISR-CONSUMPTION-20261201T08Z-001; docs head 391582ca5cf44a0c8e1a30a68406c5eb2cdc0143; source/test 7efad64e8399ec9fe258e8cfb4c6379af8c9426a.
+- Full #46610391830 attempt 2 TERMINAL FAILURE at validation job 142513943538 step 14 Controller protocol parity; CI-0701 and handover freshness PASS.
+- 14/14 target/platform jobs PASS after targeted retry. ESP32 first job 142513943444 failed upstream HTTP 618; retry 142516091856 PASS and uploaded artifact 15468466481.
+- Candidate ESP8266/ESP32 blobs b21e903e701f31f73b65caa132117273694cd992 / 4b80f2b9695f7170d3eebb8707fa2109f30d2f31 have zero config_revision; main blobs bfb94920eb0a189ca01d52e5443954fa133f5423 / 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 have one each; QA tests/controllers.sh blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires the field at line 21.
+- Push Poll #46610384586 PASS 3/3; PR Poll #46610391913 attempt 2 PASS 3/3; Native #46610391791 PASS. Release/signing/simulation downstream jobs skipped after parity failure.
+- No runtime firmware or production behavior changed. First-pulse SIMULATED; physical acceptance NOT TESTED; coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- Next: CORE/QA contract and parity; MASTER #391 restack/architecture; HARDWARE implement approved first-pulse path with two-burst boundary tests.
