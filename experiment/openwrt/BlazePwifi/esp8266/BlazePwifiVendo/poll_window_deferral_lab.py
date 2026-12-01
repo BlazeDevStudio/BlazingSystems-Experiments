@@ -275,6 +275,75 @@ def verify_deny_only_poll_mutations(source: str, board: str) -> int:
         )
     return len(mutations)
 
+def verify_idle_poll_pulse_boundary_matrix() -> int:
+    """Characterize pulse sampling around one idle synchronous poll.
+
+    This is a deterministic host schedule model only. It does not assert
+    electrical pulse acceptance, coin credit, relay polarity, or hardware
+    behavior. The candidate remains deny-only.
+    """
+    pulse_width_ms = 40
+    period_ms = 2
+    duration_ms = 6000
+    poll_block_ms = 3500
+    cases = (
+        ("just-before-poll", 1499, 1),
+        ("poll-start", 1502, 0),
+        ("inside-early", 2000, 0),
+        ("inside-late", 4500, 0),
+        ("one-loop-before-return", 5000, 19),
+        ("poll-return", 5002, 20),
+    )
+
+    for label, pulse_start_ms, expected_samples in cases:
+        observed_samples, poll_count = simulate_loop_schedule(
+            should_poll,
+            connected=True,
+            insert_mode=False,
+            pending_pulses=0,
+            pending_ready=False,
+            pulse_start_ms=pulse_start_ms,
+            pulse_width_ms=pulse_width_ms,
+            duration_ms=duration_ms,
+            period_ms=period_ms,
+            poll_block_ms=poll_block_ms,
+        )
+        if poll_count != 1 or observed_samples != expected_samples:
+            raise AssertionError(
+                f"idle poll boundary {label}: expected "
+                f"samples={expected_samples} polls=1, got "
+                f"samples={observed_samples} polls={poll_count}"
+            )
+
+        reference_samples, reference_polls = simulate_loop_schedule(
+            lambda *_state: False,
+            connected=True,
+            insert_mode=False,
+            pending_pulses=0,
+            pending_ready=False,
+            pulse_start_ms=pulse_start_ms,
+            pulse_width_ms=pulse_width_ms,
+            duration_ms=duration_ms,
+            period_ms=period_ms,
+            poll_block_ms=poll_block_ms,
+        )
+        expected_reference_samples = pulse_width_ms // period_ms
+        if reference_polls != 0 or reference_samples != expected_reference_samples:
+            raise AssertionError(
+                f"idle poll boundary {label}: nonblocking reference must "
+                f"sample {expected_reference_samples}/"
+                f"{expected_reference_samples}, got {reference_samples}/"
+                f"{expected_reference_samples} polls={reference_polls}"
+            )
+
+    print(
+        "P0_IDLE_POLL_PULSE_BOUNDARY_MATRIX_PASS "
+        "cases=6 samples=1,0,0,0,19,20 nonblocking_reference=20_each "
+        "MODEL_ONLY=1 COIN_ADMISSION=DENIED"
+    )
+    return len(cases)
+
+
 def verify_schedule_model() -> tuple[int, int]:
     if not should_poll(True, True, False, 0, False):
         raise AssertionError("idle connected device should be allowed to poll")
@@ -372,6 +441,7 @@ def verify_schedule_model() -> tuple[int, int]:
     )
     if idle_polls != 1 or idle_samples != 0:
         raise AssertionError("idle poll must retain the modeled synchronous block")
+    verify_idle_poll_pulse_boundary_matrix()
     print(
         "P0_FIRST_PULSE_IDLE_RAW_SAMPLE_GAP_REPRODUCED "
         "pulse_start_ms=2000 pulse_width_ms=40 poll_block_ms=3500 "
