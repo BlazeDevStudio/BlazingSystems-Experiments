@@ -177,6 +177,56 @@ def main() -> int:
     )
     if nested_from_import_host == host_harness or nested_module_import_host == host_harness:
         raise AssertionError("nested subprocess import mutation did not apply")
+
+    dynamic_builtin_import_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    __import__('subprocess').Popen(['true'])",
+        1,
+    )
+    dynamic_importlib_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import importlib as import_api\n"
+        + "    import_api.import_module('subprocess').Popen(['true'])",
+        1,
+    )
+    dynamic_importlib_alias_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    from importlib import import_module as load_module\n"
+        + "    load_module('subprocess').Popen(['true'])",
+        1,
+    )
+    dynamic_builtins_alias_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import builtins as builtins_api\n"
+        + "    builtins_api.__import__('subprocess').Popen(['true'])",
+        1,
+    )
+    dynamic_getattr_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    getattr(__builtins__, '__import__')('subprocess').Popen(['true'])",
+        1,
+    )
+    dynamic_eval_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    eval(\"__import__('subprocess').Popen(['true'])\")",
+        1,
+    )
+    dynamic_hosts = (
+        dynamic_builtin_import_host,
+        dynamic_importlib_host,
+        dynamic_importlib_alias_host,
+        dynamic_builtins_alias_host,
+        dynamic_getattr_host,
+        dynamic_eval_host,
+    )
+    if any(mutated == host_harness for mutated in dynamic_hosts):
+        raise AssertionError("dynamic-import mutation fixture did not apply")
     mutations = (
         (
             "runner-skips-mutation-suite-import",
@@ -235,6 +285,48 @@ def main() -> int:
             mutation_suite,
         ),
         (
+            "host-harness-dynamic-builtin-import",
+            runner,
+            source_contract,
+            dynamic_builtin_import_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-dynamic-importlib-module",
+            runner,
+            source_contract,
+            dynamic_importlib_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-dynamic-importlib-alias",
+            runner,
+            source_contract,
+            dynamic_importlib_alias_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-dynamic-builtin-alias",
+            runner,
+            source_contract,
+            dynamic_builtins_alias_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-dynamic-getattr-import",
+            runner,
+            source_contract,
+            dynamic_getattr_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-dynamic-eval-import",
+            runner,
+            source_contract,
+            dynamic_eval_host,
+            mutation_suite,
+        ),
+        (
             "mutation-suite-inlines-compiler",
             runner,
             source_contract,
@@ -253,7 +345,7 @@ def main() -> int:
         expect_rejected(label, mutated_runner, mutated_source, mutated_host, mutated_mutations)
 
     print("RUNTIME_GPIO_MODULE_BOUNDARY_PASS source=1 harness=1 mutations=1 runner=thin")
-    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=10")
+    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=16")
     return 0
 
 
