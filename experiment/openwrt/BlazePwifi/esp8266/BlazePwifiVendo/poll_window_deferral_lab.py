@@ -17,6 +17,11 @@ SKETCHES = {
 }
 
 
+INTERRUPT_CAPTURE_CALL = re.compile(
+    r"\b(?:attachInterruptArg|attachInterrupt|gpio_isr_handler_add)\s*\("
+)
+
+
 def _matching_paren(source: str, opening: int) -> int:
     depth = 0
     for index in range(opening, len(source)):
@@ -170,11 +175,11 @@ def verify_interrupt_capture_marker_mutations(source: str, board: str) -> int:
     """Reject valid C++ interrupt-call formatting variants in the source gap guard."""
     probes = (
         ("attachInterrupt-space", "void phxProbe() { attachInterrupt (0, coinIsr, CHANGE); }"),
-        ("attachInterruptArg-newline", "void phxProbe() { attachInterruptArg\\n(0, coinIsr, nullptr, CHANGE); }"),
-        ("gpio-isr-newline", "void phxProbe() { gpio_isr_handler_add\\n(runCoinPin, coinIsr, nullptr); }"),
+        ("attachInterruptArg-newline", "void phxProbe() { attachInterruptArg\n(0, coinIsr, nullptr, CHANGE); }"),
+        ("gpio-isr-newline", "void phxProbe() { gpio_isr_handler_add\n(runCoinPin, coinIsr, nullptr); }"),
     )
     for label, probe in probes:
-        mutant = source + "\\n" + probe + "\\n"
+        mutant = source + "\n" + probe + "\n"
         try:
             assert_first_pulse_gap_source(mutant, board)
         except AssertionError as error:
@@ -184,7 +189,8 @@ def verify_interrupt_capture_marker_mutations(source: str, board: str) -> int:
             raise AssertionError(f"{board}: interrupt marker mutation accepted: {label}")
 
     # Comments and string literals are not executable capture paths.
-    decoy = source + "\\n// attachInterrupt (0, coinIsr, CHANGE);\\nconst char *note = \\\"gpio_isr_handler_add (\\\";\\n"
+    decoy = source + "\n// attachInterrupt (0, coinIsr, CHANGE);\n"
+    decoy += "const char *note = \"gpio_isr_handler_add (\";\n"
     assert_first_pulse_gap_source(decoy, board)
     return len(probes)
 
@@ -197,12 +203,7 @@ def assert_first_pulse_gap_source(source: str, board: str) -> None:
     the synchronous poll blocks cannot be sampled by loop().
     """
     masked_source = mask_non_code(source)
-    interrupt_markers = (
-        "attachInterrupt(",
-        "attachInterruptArg(",
-        "gpio_isr_handler_add(",
-    )
-    if any(marker in masked_source for marker in interrupt_markers):
+    if INTERRUPT_CAPTURE_CALL.search(masked_source):
         raise AssertionError(
             f"{board}: coin interrupt capture path changed; re-evaluate first-pulse model"
         )
