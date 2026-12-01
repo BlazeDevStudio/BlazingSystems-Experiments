@@ -1,3 +1,10 @@
+## UTC21 latest-head correction — HARDWARE #395
+
+- Current #395 head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8`; only four canonical handover/ledger paths changed since #05a59.
+- Poll #46753697597 terminal FAIL: exact-source + ESP32 PSA 3.3.13 PASS; PSA 4.0.0 package install HTTP 500.
+- Full #46753697706 still in progress: CI-0701 + handover freshness PASS; Controller parity FAIL; 12/14 targets passed, ESP32 and Android pending.
+- Prior #05a59 terminal result is not transferred to #77916. [UTC21 full report](PHX_MASTER_UTC21_20261202_HW395_DYNAMIC_EXECUTION_BOUNDARY_AND_COE26_PIN_RECHECK.md).
+
 ## UTC21 terminal correction — HARDWARE #395
 
 - Current #395 head `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`: Poll #46752759549 PASS 3/3; Full #46752759605 terminal FAIL at Controller parity step 14 after CI-0701 and handover freshness PASS, with 14/14 target/platform builds PASS.

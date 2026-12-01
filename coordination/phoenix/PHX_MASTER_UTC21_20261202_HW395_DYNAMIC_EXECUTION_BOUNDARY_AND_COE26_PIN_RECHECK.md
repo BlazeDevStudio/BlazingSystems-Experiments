@@ -1,3 +1,15 @@
+## PHX-MASTER UTC21 post-commit correction — latest HARDWARE #395 docs successor (2026-12-01T21:55:43.076Z)
+
+HARDWARE advanced #395 from `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904` to current docs head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8`. The one-commit compare changes only four canonical handover/ledger files; the AST module-contract source blob remains `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`.
+
+Current exact-head CI:
+- Poll [#46753697597](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46753697597) COMPLETED FAILURE. Exact-source PASS and ESP32 PSA 3.3.13 PASS; ESP32 PSA 4.0.0 package installation failed with upstream HTTP 500 for `esp32-libs@4.0.0`. This is an external package-fetch failure, not a source compile result.
+- Full [#46753697706](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46753697706) remains IN PROGRESS at latest readback. CI-0701 and handover freshness PASS; Controller protocol parity fails at validation step 14. Twelve target/platform jobs had passed; ESP32 and Android were still running. No terminal Full result or final target count is claimed.
+- The prior #05a59 Poll PASS 3/3 and Full terminal parity failure after 14/14 target builds are exact to #05a59 only and are not transferred to #77916.
+
+The PR #395 description remains stale and starts with UTC20 evidence for head `6633e493`; HARDWARE owns updating it. QA owns deny-only parity; CORE owns any future authenticated revision producer. Coin/relay remain DENIED.
+---
+
 ## PHX-MASTER UTC21 terminal correction — HARDWARE #395 current docs head (2026-12-01T21:52:50.196Z)
 
 At current PR #395 head `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`:
