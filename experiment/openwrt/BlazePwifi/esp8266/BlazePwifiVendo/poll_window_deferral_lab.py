@@ -133,8 +133,11 @@ def _has_coin_interrupt_capture(masked_source: str) -> bool:
         masked_callback = mask_non_code(callback_body)
         for name in volatile_names:
             write = re.search(
-                rf"(?:\+\+\s*{re.escape(name)}\b|--\s*{re.escape(name)}\b|"
-                rf"\b{re.escape(name)}\s*(?:\+\+|--|\+=|-=|\|=|&=)|"
+                rf"(?:\+\+\s*{re.escape(name)}\b|\b{re.escape(name)}\s*\+\+|"
+                rf"\b{re.escape(name)}\s*\+=\s*(?!(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
+                rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b)|"
+                rf"\b{re.escape(name)}\s*\|=\s*(?!(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
+                rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b)|"
                 rf"\b{re.escape(name)}\s*=\s*(?!(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
                 rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b))",
                 masked_callback,
