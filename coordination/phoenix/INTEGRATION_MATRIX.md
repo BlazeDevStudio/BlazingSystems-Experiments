@@ -1,3 +1,18 @@
+## UTC22 in-hour cross-role shared-surface matrix (2026-12-01T22:40:56Z)
+
+| Shared path | Owner PR overlap | Exact disposition |
+|---|---|---|
+| `PROJECT_HANDOVER.md` | CORE #252, RENTAL #289, PISONET #255, QA #290, RELEASE #291, HARDWARE #395 | Six distinct head blobs; append-only, owner-reconciled |
+| `docs/handover/CURRENT_STATE.md` | Same six representative role PRs | Six distinct head blobs; preserve all role entries |
+| `docs/handover/CHANGE_LEDGER.md` | Same six representative role PRs | Six distinct head blobs; append-only, no stale whole-file replacement |
+| `.github/workflows/blazepisonet-softtimer-release.yml` | PISONET #238 + RELEASE #291 | Dual-owner review required |
+| `.github/workflows/blazepwifi-build.yml` | RENTAL #240 + RELEASE #291 | Dual-owner review required |
+| Native COM lab `NativePulseCaptureCases.cs` + `Program.cs` | PISONET #255 + QA #290 | QA test overlay based on #255 exact head; PISONET review required |
+
+The 15-PR changed-path audit also confirms same-role HARDWARE stack overlap (#389 → #392 → #393 → #395); #394 remains a separate non-mergeable cleanup child with stale base metadata. No rebase, cherry-pick, merge, route change or destination staging is authorized by path overlap. The ownership manifest remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null.
+
+**Current role gates:** CORE #252 Build PASS; RENTAL #289 Build + native-auth PASS; RENTAL #328 Build FAIL with API21/23, native-auth and APK identity focused checks PASS; PISONET #255 Windows Release PASS (physical COM not tested); HARDWARE #389/#392/#393/#394 Full FAIL, #395 Poll PASS and Full parity FAIL after 14/14 target builds PASS; QA #290 synthetic PASS (native COM not invoked), QA #292 no exact-head run; RELEASE #291 no exact-head run and mergeable=false.
+
 ## PHX-MASTER UTC22 — live COE candidate import and provenance audit (2026-12-01T22:01:55Z)
 
 At current COE #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`, the 11-route manifest remains `DRAFT_REVIEW_ONLY`, Master target null. Recomputed route coverage is **102/205 explicit; 103 uncovered**.

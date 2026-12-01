@@ -3722,3 +3722,36 @@ The first missing assertion in the test's loop is the ESP8266 `config_revision` 
 **Required owner action:** QA should replace the lexical positive-presence assertion with source-linked tests for the candidate's explicitly deny-only contract and preserve negative/no-side-effect behavior. CORE must separately define and implement the authenticated revision producer plus golden vectors before a positive revision contract is admitted. HARDWARE should not change the candidate to satisfy a stale lexical grep without the shared contract and independent QA.
 
 **Disposition:** Controller parity BLOCKED / QA+CORE owner action; #395 target builds PASS; native journal and physical acceptance NOT RUN; production NO-GO.
+
+## 7.65 — Cross-role handover and workflow files are shared merge surfaces (2026-12-01T22:40:56Z)
+
+**Status:** verified path/blob overlap; merge readiness UNKNOWN. PHX-MASTER coordination only.
+
+**Audit scope:** 15 open draft role PRs were inspected: #238, #240, #248, #252, #255, #289, #328, #389, #392, #393, #394, #395, #290, #292 and #291. The six affected roles are PHX-CORE, PHX-RENTAL, PHX-PISONET, PHX-HARDWARE, PHX-QA and PHX-RELEASE.
+
+All six role groups modify these three shared handover files:
+- `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`
+- `experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md`
+- `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md`
+
+At representative current role heads (#252 CORE `c82705f2`, #289 RENTAL `68928774`, #255 PISONET `d01fd164`, #290 QA `5c29d159`, #291 RELEASE `bf339a76`, #395 HARDWARE `77916b8b`), each shared file has six distinct Git blob SHAs: 18 distinct blob identities across the 18 role/path pairs. The exact blob table is recorded in the UTC22 audit report. This confirms divergent file contents across role heads. It is not proof of an unresolvable merge conflict because the branches may contain append-only updates on different bases, but it is a verified shared-file merge-surface risk.
+
+Additional exact path overlaps:
+- PISONET #238 and RELEASE #291 both change `.github/workflows/blazepisonet-softtimer-release.yml`. #238 adds a push-to-main guard for candidate artifact upload; #291 changes workflow permissions, pinned actions, signing guards and publisher tests. PISONET owner review is required.
+- RENTAL #240 and RELEASE #291 both change `.github/workflows/blazepwifi-build.yml`. #240 adds the Android instrumentation test target; #291 changes path filters, action pins, concurrency and release checks. RENTAL owner review is required.
+- PISONET #255 and QA #290 both change `experiment/windows/BlazePisonet-SoftTimer/tests/NativeComInterfaceHandleLab/NativePulseCaptureCases.cs` and `Program.cs`. QA #290 is based directly on PISONET #255 at `d01fd164`; this is a test overlay, not a source-ownership transfer. Keep the exact source anchor and require PISONET review.
+- HARDWARE #389 → #392 → #393 is the current first-pulse review spine. #394 is a separate cleanup child whose PR base SHA `4ea9fe92` differs from the current base-branch HEAD `da107d04`; GitHub reports `mergeable=false`. #395 is a child of #393. Do not auto-restack or merge.
+
+**Required merge protocol**
+1. The three shared handover files are multi-owner, append-only merge surfaces. Each role may append only its own dated checkpoint; do not replace, truncate or copy a stale whole-file version.
+2. Before integration, compare exact base/head blob IDs for all three shared files, preserve every role's entries, reconcile with the affected owners, then rerun the exact-head handover gate. A passing handover gate proves freshness only; it does not replace owner review.
+3. Any workflow file touched by both RELEASE and a subsystem role requires review by both owners. A RELEASE PR does not imply exclusive ownership of a shared subsystem workflow.
+4. QA overlays must pin the exact owner-source head and add only independently reviewable tests/fixtures; no source ownership transfer.
+5. Path overlap alone is not proof of a merge conflict or merge authorization. No automatic rebase, retarget, cherry-pick, merge or staging.
+
+**Routing manifest:** `OWNERSHIP_ROUTES.json` remains schema v1 / 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains `null`. Its source_ref `f4e8a891` remains stale versus live Experiments main `6be5d19b`. Do not modify or repin it based on this audit.
+
+**Cleanup #266:** the Master checklist remains unchecked. This audit covers shared path overlap, not the complete duplicate/canonical/dead-code inventory. Keep #266 OPEN / 0-of-7.
+
+**Disposition:** no source branch changed; COE #26 remains FROZEN / NO STAGING; PRODUCTION NO-GO.
+

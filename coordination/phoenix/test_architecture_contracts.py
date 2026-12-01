@@ -256,5 +256,28 @@ class PollResponseArchitectureTests(unittest.TestCase):
                 self.assertIn(required, section)
 
 
+    def test_cross_role_shared_handover_surfaces_are_append_only_and_owner_reviewed(self):
+        section = DOC[DOC.index("## 7.65 — Cross-role handover and workflow files are shared merge surfaces"):]
+        for required in (
+            "PROJECT_HANDOVER.md",
+            "docs/handover/CURRENT_STATE.md",
+            "docs/handover/CHANGE_LEDGER.md",
+            "six distinct Git blob SHAs",
+            "18 distinct blob identities",
+            "not proof of an unresolvable merge conflict",
+            "append-only",
+            "PHX-RELEASE",
+            "PHX-PISONET",
+            "PHX-RENTAL",
+            "PHX-QA",
+            "OWNERSHIP_ROUTES.json",
+            "DRAFT_REVIEW_ONLY",
+            "PRODUCTION NO-GO",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, section)
+
+
+
 if __name__ == "__main__":
     unittest.main()

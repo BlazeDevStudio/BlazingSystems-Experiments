@@ -2,6 +2,13 @@
 
 Master start HEAD `9d3e159e6cd44342eac316888f60854157b910da`; Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. PR #288 remains OPEN / DRAFT / UNMERGED at the Master branch head; base `main@f4e8a891` is one commit behind live main, with only the unrelated added path `promp CallerID`. No rebase or retarget.
 
+
+### UTC22 in-hour correction — cross-role shared-path audit (2026-12-01T22:40:56Z)
+
+15 open draft role PRs were compared by changed path. Six roles touch the same three handover files: `PROJECT_HANDOVER.md`, `docs/handover/CURRENT_STATE.md`, and `docs/handover/CHANGE_LEDGER.md`. At six representative current heads (#252 CORE, #289 RENTAL, #255 PISONET, #290 QA, #291 RELEASE, #395 HARDWARE), all 18 role/path blob identities are distinct. This is verified content divergence, not proof of an unresolvable conflict; treat the files as append-only shared merge surfaces and compare exact base/head blobs before integration.
+
+Additional source/workflow overlaps: #238 PISONET ↔ #291 RELEASE on `.github/workflows/blazepisonet-softtimer-release.yml`; #240 RENTAL ↔ #291 RELEASE on `.github/workflows/blazepwifi-build.yml`; #255 PISONET ↔ #290 QA on two NativeComInterfaceHandleLab test files (QA #290 is based on #255's exact head). Require both relevant owners to review workflow overlap and keep QA's source anchor exact. HARDWARE #394 base metadata remains stale vs current #393; no auto-restack. Full evidence: `PHX_MASTER_UTC22_20261202_COE26_LIVE_MAIN_IMPORT_IDENTITY_AND_LICENSE_AUDIT.md`, §UTC22 in-hour cross-role audit. Cleanup #266 Master row remains unchecked because the complete duplicate/dead-code inventory is not done.
+
 | Role / PR | Exact head | Exact-head CI |
 |---|---|---|
 | CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS |
