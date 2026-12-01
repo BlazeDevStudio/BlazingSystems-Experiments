@@ -105,7 +105,8 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     if not re.search(r"savePending\s*\(\s*\)", processor):
         raise AssertionError(f"{board}: admitted events must use the existing pending journal")
 
-    loop = mask_non_code(extract_function(source, "void loop()"))
+    loop_source = extract_function(source, "void loop()")
+    loop = mask_non_code(loop_source)
     if re.search(r"digitalRead\s*\(\s*runCoinPin\s*\)", loop):
         raise AssertionError(f"{board}: loop sampling must not remain the only capture path")
     if not re.search(
@@ -113,9 +114,13 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         loop,
     ):
         raise AssertionError(f"{board}: drain before and after potentially blocking web handling")
-    if not re.search(
-        r'\(void\)\s*post\s*\(\s*"poll"\s*\)\s*;\s*denyRemoteControl\s*\(\s*\)\s*;\s*processCapturedCoinPulses\s*\(\s*\)\s*;',
-        loop,
+    poll_matches = [
+        match for match in re.finditer(r'\bpost\s*\(\s*"poll"\s*\)', loop_source)
+        if loop[match.start():match.start() + 4] == "post"
+    ]
+    if len(poll_matches) != 1 or not re.match(
+        r'\bpost\s*\(\s*"poll"\s*\)\s*;\s*denyRemoteControl\s*\(\s*\)\s*;\s*processCapturedCoinPulses\s*\(\s*\)\s*;',
+        loop_source[poll_matches[0].start():] if poll_matches else "",
         re.S,
     ):
         raise AssertionError(f"{board}: blocked-poll events must be drained only after outputs are denied")
@@ -189,7 +194,20 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         header.replace("kMaxPulses = 20", "kMaxPulses = 21", 1),
         board,
     )
-    return 8
+    post_poll_sequence = (
+        '(void)post("poll");\n'
+        "      denyRemoteControl();\n"
+        "      processCapturedCoinPulses();"
+    )
+    missing_post_deny = source.replace(
+        post_poll_sequence,
+        '(void)post("poll");\n      processCapturedCoinPulses();',
+        1,
+    )
+    if missing_post_deny == source:
+        raise AssertionError(f"{board}: blocked-poll post-deny mutation anchor missing")
+    expect_rejected("blocked-poll-post-deny-removed", missing_post_deny, header, board)
+    return 9
 
 
 def capture(edges, debounce_ms: int, capacity: int = 20):
