@@ -158,15 +158,20 @@ def main() -> int:
         bounded_runner_import, "import subprocess\n", 1
     ).replace("run_with_timeout(", "subprocess.run(", 1)
 
-    nested_from_import_host = host_harness + (
-        "\n\ndef unsafe_nested_runner():\n"
-        "    from subprocess import Popen as launch\n"
-        "    launch([\"true\"])\n"
+    compile_anchor = "def compile_and_run(code: str, expect_success: bool, label: str) -> None:\\n"
+    nested_from_import_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "    from subprocess import Popen as launch\\n"
+        + "    launch([\\\"true\\\"])\\n",
+        1,
     )
-    nested_module_import_host = host_harness + (
-        "\n\ndef unsafe_nested_runner():\n"
-        "    import subprocess as process_api\n"
-        "    process_api.Popen([\"true\"])\n"
+    nested_module_import_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "    import subprocess as process_api\\n"
+        + "    process_api.Popen([\\\"true\\\"])\\n",
+        1,
     )
     mutations = (
         (
