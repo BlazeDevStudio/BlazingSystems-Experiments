@@ -4807,3 +4807,14 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - No firmware/API/finance/journal/signer/witness/migration/relay/coin behavior changed. Physical acceptance NOT TESTED; production gates NOT ACCEPTED; coin/relay DENIED.
 - Next: finish ESP32 retry; preserve QA/CORE ownership; keep PR #395 DRAFT and production NO-GO.
 
+
+## 2026-12-01 — PHX-HARDWARE UTC21 terminal docs-head Full result
+
+- PR #395 branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; source/test `a2e9133dc238922fab7348f39bcc90fb716be8d6`; docs predecessor `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`.
+- Docs-head push Poll #46752752547 and PR Poll #46752759549 COMPLETED SUCCESS 3/3 each, including exact-source and ESP32 PSA 3.3.13/4.0.0.
+- Full #46752759605 terminal FAILURE: CI-0701 `143020224025` PASS; mandatory handover freshness PASS; validation `143020412294` fails Controller protocol parity.
+- Target/platform matrix 14/14 PASS, including ESP32 `143020412412` and Android `143020412272`. Downstream update/simulation/sign/release/publication jobs skipped after parity failure.
+- QA owns deny-only assertion correction; CORE owns authenticated controller response contract/golden vectors. No placeholder field or member-signature reuse.
+- No firmware/API/finance/journal/signer/witness/migration/relay/coin behavior changed. Physical acceptance NOT TESTED; production gates NOT ACCEPTED; coin/relay DENIED.
+- Next: refresh PR #395 and P0 #177 with terminal result; request QA/CORE/Master review; then address separate Master-assigned #394 base-metadata reconciliation.
+

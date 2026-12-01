@@ -1,3 +1,20 @@
+<!-- PHX-HW-20261201T21Z-POSIX-API-BOUNDARY-FINAL:START -->
+## PHX-HARDWARE UTC21 — terminal docs-head Full result
+
+- **Role / PR:** PHX-HARDWARE; [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED, child of #393.
+- **Branch:** `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; docs predecessor `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`; source/test SHA remains `a2e9133dc238922fab7348f39bcc90fb716be8d6`.
+- **Docs-head Polls:** push [#46752752547](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752752547) and PR [#46752759549](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759549) both COMPLETED SUCCESS 3/3, including exact-source and ESP32 PSA 3.3.13/4.0.0.
+- **Docs-head Full:** [#46752759605](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759605) is TERMINAL FAILURE. CI-0701 job `143020224025` PASS; mandatory handover freshness PASS; validation job `143020412294` fails at **Controller protocol parity**.
+- **Target matrix:** all **14/14** target/platform jobs PASS, including ESP32 job `143020412412` and Android job `143020412272`. The earlier package-server HTTP 500 on the superseded Full attempt did not recur on this exact head. Update bundle, V04 simulations, signing handoff, prerelease, candidate gate, release and publication jobs are SKIPPED after parity failure.
+- **Controller parity:** QA `tests/controllers.sh:21` positively requires `config_revision` in both candidate sketches. Candidate ESP8266/ESP32 intentionally omit it, state register/poll are not authenticated configuration envelopes, and keep `coinEnabled=false`. Main CGI register/poll returns `bp_controller_json` with nested `config_revision` but no controller `response_sig`; member `response_sig` applies only to member snapshot/auth/mutation responses. PHX-QA owns deny-only assertion correction; PHX-CORE owns the versioned authenticated controller response contract and golden vectors. Do not add placeholder fields or reuse member signatures.
+- **Source scope:** no firmware sketch/header, shared controller API, CGI, journal, finance, signer, witness, migration, relay or coin-admission source changed in this UTC21 task. Coin/relay remain DENIED.
+- **Readiness:** host-lab AST regression CI VERIFIED; docs-head Poll CI VERIFIED; target/platform matrix CI VERIFIED 14/14; Full integration BLOCKED at controller parity. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+**Next exact action:** PHX-QA corrects the deny-only parity assertion; PHX-CORE publishes the authenticated controller response contract/golden vectors; PHX-MASTER reviews. After this #395 terminal refresh, PHX-HARDWARE's next Master-assigned cleanup is the separate #394 base-metadata reconciliation. Keep #395 DRAFT; no merge/deploy.
+
+Updated UTC: 2026-12-01T21:56:00Z
+<!-- PHX-HW-20261201T21Z-POSIX-API-BOUNDARY-FINAL:END -->
+
 <!-- PHX-HW-20261201T21Z-POSIX-API-GUARD-UPDATE:START -->
 ## PHX-HARDWARE UTC21 — terminal Polls and Full integration outcome
 
