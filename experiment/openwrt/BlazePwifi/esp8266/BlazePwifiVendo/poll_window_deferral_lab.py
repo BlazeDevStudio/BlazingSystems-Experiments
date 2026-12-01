@@ -71,7 +71,7 @@ def assert_poll_window_guard(source: str, board: str) -> None:
     ]
     if not enclosing:
         raise AssertionError(f"{board}: poll is not inside a braced if block")
-    condition, _, _ = min(enclosing, key=lambda item: item[1])
+    condition, _, poll_block = min(enclosing, key=lambda item: item[1])
     checks = (
         (r"!\s*insertMode\b", "insertMode must be inactive"),
         (r"\bpendingPulses\s*==\s*0\b", "pendingPulses must be zero"),
@@ -80,6 +80,19 @@ def assert_poll_window_guard(source: str, board: str) -> None:
     for pattern, message in checks:
         if not re.search(pattern, condition):
             raise AssertionError(f"{board}: poll deferral guard missing: {message}")
+
+    masked_poll_block = mask_non_code(poll_block)
+    poll_block_calls = _poll_calls(poll_block)
+    if len(poll_block_calls) != 1:
+        raise AssertionError(f"{board}: guarded poll block must contain exactly one poll request")
+    deadline_updates = list(re.finditer(
+        r"\\blastPoll\\s*=\\s*millis\\s*\\(\\s*\\)\\s*;",
+        masked_poll_block,
+    ))
+    if len(deadline_updates) != 1 or deadline_updates[0].start() <= poll_block_calls[0].end():
+        raise AssertionError(
+            f"{board}: poll deadline must be refreshed once after synchronous poll returns"
+        )
 
     masked_loop = mask_non_code(loop)
     interval = re.search(r"\bmillis\s*\(\s*\)\s*-\s*lastPoll\s*>\s*1500\b", masked_loop)
