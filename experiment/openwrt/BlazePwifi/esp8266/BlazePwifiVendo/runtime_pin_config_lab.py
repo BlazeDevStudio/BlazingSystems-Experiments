@@ -24,8 +24,7 @@ def main() -> None:
     print("PHYSICAL_GPIO_OR_RELAY_ACCEPTANCE=0")
 
 
-if __name__ == "__main__":
-    main()
+
 
 
 if __name__ == "__main__":
