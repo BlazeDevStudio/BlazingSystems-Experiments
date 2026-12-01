@@ -660,7 +660,7 @@ def assert_startup_guard(source: str):
         required = re.compile(
             r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
             r"denyRemoteControl\s*\(\s*\)\s*;\s*"
-            r"if\s*\(\s*!\s*configStorageReady\s*\)\s*return\s*;\s*"
+            r"if\s*\(\s*!\s*configStorageReady\s*\)\s*\{[^}]*return\s*;\s*\}\s*"
             r"[\s\S]*?setupPortal\s*\(\s*\)\s*;\s*"
             r"connectSta\s*\(\s*\)\s*;"
         )
