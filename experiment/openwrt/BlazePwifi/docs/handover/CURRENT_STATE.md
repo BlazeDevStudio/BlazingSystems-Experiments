@@ -1,3 +1,15 @@
+<!-- PHX-HW-20261201T04Z-POINTER-ISR-SCALAR-GUARD:START -->
+## PHX-HARDWARE UTC04 — CI-verified pointer-only ISR decoy rejection
+
+- **Source/test HEAD:** `911b24f5b066268e8bd7235e47ccb37d0342421c`; PR #389 remains OPEN / DRAFT / UNMERGED.
+- **RED:** Poll #46573671613 exact-source job `142390713431` failed as intended because `volatile uint32_t *coinPulsePtr` was misclassified as a scalar coin-capture counter.
+- **FIX / GREEN:** Poll #46573790139 exact-source job `142391105512` PASS; ESP32 PSA 3.3.13 `142391105873` PASS; PSA 4.0.0 `142391105864` PASS. Native #46573790129 job `142391163336` PASS.
+- **Failure injection:** pointer-only decoy now remains classified as no coin capture. Both sketches report inert ISR decoys 8/8; valid marker 6/6; non-coin decoys 6/6; deny-only 8/8; poll-window 14/14; pulse boundary matrix six cases, MODEL_ONLY=1.
+- **Limit:** host/source guard only; no production sketch or runtime change. Controller `config_revision` parity remains CORE/QA-owned; Full integration still requires a synchronized docs-head run.
+- **Safety:** coin/relay DENIED; physical GPIO/electrical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+
+<!-- PHX-HW-20261201T04Z-POINTER-ISR-SCALAR-GUARD:END -->
+
 <!-- PHX-HW-20261201T03Z-EXACT-HEAD-FULL-TERMINAL:START -->
 ## PHX-HARDWARE UTC03 — BLOCKED: exact docs-head Full parity failure
 
