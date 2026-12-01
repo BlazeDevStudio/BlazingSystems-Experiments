@@ -1,3 +1,24 @@
+## PHX-MASTER UTC22 — exact refs, role CI and current owner routing (2026-12-01T22:01:55Z)
+
+Master start HEAD `9d3e159e6cd44342eac316888f60854157b910da`; Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. PR #288 remains OPEN / DRAFT / UNMERGED at the Master branch head; base `main@f4e8a891` is one commit behind live main, with only the unrelated added path `promp CallerID`. No rebase or retarget.
+
+| Role / PR | Exact head | Exact-head CI |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll #46611649964 + Native #46611649801 PASS; Full #46611650243 FAIL |
+| HARDWARE #392 | `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e` | Poll #46649965241 + Native #46649965291 PASS; Full #46649965459 FAIL |
+| HARDWARE #393 | `da107d04c9606e420624e1b5e9bce22b8ad7389d` | Poll #46698887372 + Native #46698887817 PASS; Full #46698887322 FAIL |
+| HARDWARE #394 | `e7392f47040bf16bfee1668c7eafd081afad7cdf` | Poll #46673625253 PASS; Full #46673624995 FAIL; stale base metadata, mergeable=false |
+| HARDWARE #395 | docs `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8`, source/test `a2e9133dc238922fab7348f39bcc90fb716be8d6` | Poll #46753697597 attempt 3 PASS 3/3; Full #46753697706 FAIL at parity step 14 after 14/14 target jobs PASS |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM lab NOT INVOKED |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned; mergeable=false |
+
+The previous Poll HTTP 500 on #395 is superseded by attempt 3 success. Full remains blocked by QA-owned deny-only Controller parity; coin/relay remain DENIED. PR #395's own description is stale; HARDWARE owns refreshing it. CORE remains reserved and untouched. PR #387 is excluded as a self-described Codex review submission. Strict NO CODEX.
+
 ## PHX-MASTER UTC21 terminal correction — HARDWARE #395 latest docs head (2026-12-01T21:58:30.208Z)
 
 At current #395 head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8` (four handover/ledger-only paths changed from #05a59; AST module-contract blob unchanged at `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`):

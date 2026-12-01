@@ -1,3 +1,19 @@
+## PHX-MASTER UTC22 — live COE candidate import and provenance audit (2026-12-01T22:01:55Z)
+
+At current COE #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`, the 11-route manifest remains `DRAFT_REVIEW_ONLY`, Master target null. Recomputed route coverage is **102/205 explicit; 103 uncovered**.
+
+Historical intake source `6d4c9b48` → candidate rootfs: 61 source / 62 destination, **46 exact + 15 derived**, zero missing source paths, one destination-only. `SOURCE_INTAKE.summary` incorrectly says 47/14; its 61 row statuses and exact tree compare say 46/15. Current Experiments main `6be5d19b` → same candidate rootfs: 53 source / 62 destination, **25 exact + 28 derived**, zero missing source paths, nine destination-only. The historical source commit is divergent from current main; do not treat historical 61-file coverage as current-main equivalence.
+
+Historical route identities:
+- QA tests: 149 source / 19 destination; 2 exact, 2 derived, 145 missing, 15 destination-only.
+- Rental Android: 983 source / 8 destination; 0 exact, 0 derived, 983 missing, 8 destination-only (different app layout; owner-reviewed lineage required).
+- Rental standalone server: 12 source / 4 destination; 0 exact, 1 derived, 11 missing, 3 destination-only.
+- Pisonet SoftTimer: 44 source / 47 destination; 16 exact, 9 derived, 19 missing, 22 destination-only.
+
+License audit: four exact files (PisoWiFi root LICENSE and rootfs QRCode/TailAdmin license/notice); five missing (Android Launcher LICENSE + license.html, jsQR test LICENSE, UI QRCode LICENSE, UI Tabler LICENSE); root NOTICE.md remains unrouted. The intake destination branch `feature/pisowifi-cleanup-stabilization` does not match current PR #26 head branch `integration/ecosystem-nonproprietary-candidate-20261111`. Intake flags source admission/full CI/hardware/release all false; migration plan G1/G2 “resolved” and 95% claims do not override those flags.
+
+All five exact-head COE workflows remain CANCELLED. **FROZEN / NO STAGING**; no destination write. See [UTC22 full audit](PHX_MASTER_UTC22_20261202_COE26_LIVE_MAIN_IMPORT_IDENTITY_AND_LICENSE_AUDIT.md).
+
 ## PHX-MASTER UTC21 terminal correction — HARDWARE #395 latest docs head (2026-12-01T21:58:30.208Z)
 
 At current #395 head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8` (four handover/ledger-only paths changed from #05a59; AST module-contract blob unchanged at `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`):

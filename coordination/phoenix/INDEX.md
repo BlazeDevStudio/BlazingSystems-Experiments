@@ -1,3 +1,8 @@
+## UTC22 — COE #26 live-main provenance and route audit
+
+- [Full report](PHX_MASTER_UTC22_20261202_COE26_LIVE_MAIN_IMPORT_IDENTITY_AND_LICENSE_AUDIT.md): exact historical-vs-live source tree identity, 46/15 intake count correction, 102/205 route coverage, test/license/Android/Rental/Pisonet import gaps, current role CI and no-staging disposition.
+- Current status: COE #26 FROZEN / NO STAGING; cleanup #266 OPEN / 0-of-7; PR #288 remains OPEN / DRAFT / UNMERGED; PRODUCTION NO-GO. Strict NO CODEX.
+
 ## UTC21 terminal correction — HARDWARE #395 current head
 
 - Current #395 head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8`: Poll #46753697597 terminal FAIL on ESP32 PSA 4.0.0 package HTTP 500; exact-source and PSA 3.3.13 pass.
