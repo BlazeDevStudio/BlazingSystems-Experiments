@@ -2228,3 +2228,15 @@ Updated UTC: 2026-12-01T18:02:09.006Z
 - **Next:** complete the docs-head Poll/Full readback, request PHX-QA review of the 16 mutation cases, and keep #395 DRAFT/unmerged.
 
 Updated UTC: 2026-12-01T18:58:59.816Z
+
+
+## PHX-HARDWARE UTC19 terminal Full reconciliation — docs head b437de0
+
+- **Exact source/test:** `cba4c34f91a5b6713f8aeaa60dde927465892bca`; **exact docs head tested:** `b437de0ff4d1bc29a7f13e2e28848c3aeff86f5a`; PR #395 remains OPEN / DRAFT / UNMERGED, child of #393.
+- **Focused Poll:** docs-head [#46721113498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46721113498) PASS 3/3: exact-source job `142906498566`, ESP32 PSA 4.0.0 `142906498885`, PSA 3.3.13 `142906499002`. Append-only ledger verification PASS (base 1,273,263 bytes; candidate 1,276,700; appended 3,437); `HANDOVER_SYNC_PASS`.
+- **Full:** docs-head [#46721113465](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46721113465) terminal **FAIL**. CI-0701 docs-only sync job `142907983734` PASS; validation job `142908150991` passes mandatory handover freshness, HND-0700 and preceding checks, then fails at step 14, **Controller protocol parity**. This is the separate QA/CORE contract blocker; Hardware did not weaken it or add placeholder fields.
+- **Target matrix:** 14/14 PASS, including ESP8266 `142908151070`, ESP32 `142908151088`, Android `142908151097`; all remaining OpenWrt target jobs also PASS. Update bundle, V04 simulations, signing and release/publication stages remain SKIPPED after parity failure.
+- **Hardware scope:** source/test `cba4c34f...` adds only the AST dynamic-import/evaluation boundary guard and six failure injections. No firmware `.ino`/`.h`, controller API, CGI, journal, finance, signer, witness, migration, or production behavior changed. Native synthetic journal NOT RUN; physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next:** PHX-QA independently reviews the 16 module-boundary mutations and bounded-runner tests; PHX-CORE/QA resolve Controller protocol parity under PHX-MASTER; Master reviews this one Hardware cleanup contribution under #266. Keep #395 DRAFT/unmerged.
+
+Updated UTC: 2026-12-01T19:05:58.125Z

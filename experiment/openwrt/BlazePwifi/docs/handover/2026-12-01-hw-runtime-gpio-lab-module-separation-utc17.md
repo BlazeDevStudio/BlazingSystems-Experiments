@@ -99,3 +99,10 @@ Updated UTC: 2026-12-01T18:17:08Z
 The prior nested-import guard still accepted dynamic imports without a static import node. A test-first mutation set now covers direct `__import__`, `importlib.import_module`, an aliased importlib function, `builtins.__import__`, indirect `getattr` lookup, and `eval`. RED: #46720285222 exact-source job 142903518076 failed on the first dynamic-import mutation. Fix at source/test HEAD `cba4c34f91a5b6713f8aeaa60dde927465892bca` adds `uses_dynamic_import_api()`; GREEN: #46720567546 PASS 3/3, exact-source job 142904518735 and ESP32 PSA jobs 142904518082 / 142904518448 PASS, 16/16 module-boundary mutations rejected. No firmware sketch/header or runtime behavior changed. Full docs-head parity, independent QA review, physical acceptance and all production release gates remain outstanding; coin/relay denied.
 
 Updated UTC: 2026-12-01T18:58:59.816Z
+
+
+## UTC19 terminal Full reconciliation
+
+Docs-head Poll #46721113498 PASS 3/3; exact-source 142906498566, PSA 4.0.0 142906498885 and PSA 3.3.13 142906499002 PASS. Ledger prefix check PASS (base 1,273,263 bytes; candidate 1,276,700; appended 3,437) and HANDOVER_SYNC_PASS. Docs-head Full #46721113465 terminal FAIL at QA-owned Controller protocol parity, validation job 142908150991 step 14, after mandatory handover freshness and HND-0700 pass. All 14/14 target/platform jobs PASS, including ESP8266 142908151070, ESP32 142908151088 and Android 142908151097; downstream update/simulation/sign/release jobs skipped. This failure is not caused by the Hardware-owned AST guard. No firmware .ino/.h or runtime behavior changed. Native journal NOT RUN; physical acceptance NOT TESTED; coin/relay DENIED; production NO-GO.
+
+Updated UTC: 2026-12-01T19:05:58.125Z
