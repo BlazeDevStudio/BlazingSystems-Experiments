@@ -1,3 +1,23 @@
+## PHX-MASTER UTC13 — integration matrix (2026-12-01T13:40Z)
+
+| Component | Exact evidence | Disposition |
+|---|---|---|
+| HARDWARE #392 Poll | #46649965241 PASS 3/3 | CI VERIFIED / HOST |
+| HARDWARE #392 Native | #46649965291 PASS | SYNTHETIC PASS |
+| HARDWARE #392 Full | #46649965459 FAIL at Controller protocol parity step 14; freshness passed; 14/14 targets passed; downstream release jobs skipped | BLOCKED |
+| Pending-event overlap | Both sketches call failClosedCoinCapture when pendingReady is already true | SOURCE + CI VERIFIED |
+| Idle first-pulse | Deny-only synchronous poll drains while insertMode=false; consumer discards | NOT ADMITTED |
+| Controller revision | Candidate zero config_revision; main one each; QA line 21 lexical grep | CORE + QA OPEN |
+| COE runtime | 61/61 exact blob/mode matches; 46/15 row statuses vs 47/14 summary | PARTIAL |
+| COE tests | 149 source / 19 destination; 15 derived listed vs 14 mapped; voucher unmapped; 2 stale hashes; 145 source tests undispositioned | INCOMPLETE |
+| COE licences | First-party/runtime QRCode/TailAdmin exact; jsQR/Tabler absent; UI QRCode at runtime path only; Rental Android launcher target absent | REVIEW OPEN |
+| COE routes | 102/205 explicit route matches; 103 uncovered | FROZEN / NO STAGING |
+| COE CI | Five workflows CANCELLED | NO ACCEPTANCE |
+| Production | Signer/witness, anti-rollback, durable state, reversible migration, QA/native, 150 cuts, 30-device/24h soak | NO-GO |
+
+
+---
+
 ## PHX-MASTER UTC12 — terminal #392 parity and COE #26 exact-tree re-audit (2026-12-01T12:04:18Z)
 
 | Component | Current exact evidence | Disposition |

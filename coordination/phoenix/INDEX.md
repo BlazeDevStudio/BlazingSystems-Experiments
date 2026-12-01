@@ -1,3 +1,14 @@
+## PHX-MASTER UTC13 — COE route-gap verifier and current #392 revalidation (2026-12-01T13:40Z)
+
+- [UTC13 report](PHX_MASTER_UTC13_20261201_COE26_ROUTE_GAP_INVENTORY_AND_HW392_CURRENT_HEAD_REVALIDATION.md).
+- [Exact 103-path COE #26 inventory](COE26_UNROUTED_PATH_INVENTORY_UTC13_20261201.md).
+- New offline verifier and 9 synthetic tests; unittest 9/9 PASS, py_compile PASS, CLI help PASS.
+- COE #26: 205 changed paths, 102 explicit route matches, 103 uncovered. FROZEN / NO STAGING.
+- HARDWARE #392: Poll #46649965241 PASS 3/3; Native #46649965291 PASS; Full #46649965459 terminal FAIL at controller parity; idle first-pulse remains deny/discard.
+- Registry v11/newer corrections NOT RECOVERED; cleanup #266 OPEN / 0-of-7; PR #288 OPEN / DRAFT / UNMERGED; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC12 — terminal #392 parity and COE exact-tree re-audit (2026-12-01T12:04:18Z)
 
 - [UTC12 full report](PHX_MASTER_UTC12_20261201_HW392_FULL_PARITY_TERMINAL_AND_COE26_REAUDIT.md).

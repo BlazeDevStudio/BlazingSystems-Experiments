@@ -1,3 +1,24 @@
+## PHX-MASTER UTC13 — exact owner-head and CI refresh (2026-12-01T13:40Z)
+
+Live refs: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 development 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master bd4fa1aa815694c81a54e4c2910c6c61342d4694; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12. Manifest e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY.
+
+| Role / PR | Exact head | Exact-head CI |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full #45622918468 FAIL; focused checks PASS |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE #389 | 32547c0ca8d5d64894df95423edcbd19878528f6 | Poll/Native PASS; Full FAIL |
+| HARDWARE #390 | ede0ae2bdfc44197f193a14d875d7beac179cfa3 | Native PASS; Poll/Full FAIL |
+| HARDWARE #392 | c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e | Poll #46649965241 PASS 3/3; Native #46649965291 PASS; Full #46649965459 FAIL controller parity |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Synthetic #43633486963 PASS |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head Actions/status |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head Actions/status |
+
+#392 pendingReady fail-closed handling is now source-present; Poll/Native pass. Idle first-pulse remains deny/discard. Candidate sketches lack config_revision; current main has one each; QA line 21 is lexical grep only. CORE owns producer semantics, HARDWARE consumers, QA semantic parity. CORE remains untouched. The active separate automation surfaced is PHX-HARDWARE; no task titled exactly Blaze Production Continuation surfaced; no CORE automation was invoked.
+
+---
+
 ## PHX-MASTER UTC12 — terminal HARDWARE #392 parity and exact owner-head refresh (2026-12-01T12:04:18Z)
 
 **Live refs:** Experiments default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active development `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `6fda2e927998cd492da57f19e612b137d0f3cff1`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 remains OPEN / DRAFT / UNMERGED, base main@`f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 332 changed paths all under `coordination/phoenix/`. Live main is one commit ahead of the PR base; no rebase/retarget was performed.
