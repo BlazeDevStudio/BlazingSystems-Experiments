@@ -242,9 +242,14 @@ def verify_board(board: str, path: Path) -> None:
     save_at = source.find(save_marker)
     save_open = source.find("{", save_at)
     save_raw = extract_braced(source, save_open)
-    missing_invalid_return = save_raw.replace("return;", "", 1)
-    require(missing_invalid_return != save_raw,
-            f"{board}: invalid-GPIO early-return mutation anchor missing")
+    role_guard_at = save_raw.find("validRuntimePins(coinPin,relayPin,ledPin)")
+    invalid_response_at = save_raw.find("web.send(400,", role_guard_at)
+    invalid_return_at = save_raw.find("return;", invalid_response_at)
+    require(0 <= role_guard_at < invalid_response_at < invalid_return_at,
+            f"{board}: GPIO invalid-return mutation anchor missing")
+    missing_invalid_return = (
+        save_raw[:invalid_return_at] + save_raw[invalid_return_at + len("return;"):]
+    )
     mutated_source = source.replace(save_raw, missing_invalid_return, 1)
     try:
         assert_source_contract(board, mutated_source, header)
