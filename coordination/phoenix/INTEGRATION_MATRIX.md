@@ -1,3 +1,16 @@
+## PHX-MASTER UTC20 — COE #26 exact-tree admission audit (2026-12-02)
+
+- PR #26 candidate: `b382d233ff06c8791b1028bed3c617cc7b670d12`; COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`.
+- Current route manifest blob `e4db324315a1b3543fec17a148fbf960170fcb29`: 11 routes, `DRAFT_REVIEW_ONLY`; source pin `f4e8a891` stale vs live Experiments main `6be5d19b`; destination candidate pin matches #26.
+- Recomputed route coverage: **102/205 explicit matches; 103 uncovered**.
+- Exact pinned runtime provenance: **61/61 source/destination Git blobs and modes match** between Experiments source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00` and current #26 head. This does not establish equivalence to live main.
+- PisoWiFi tests: 149 source test files vs 19 destination; 2 exact same path/blob, 2 same path but derived blob, 145 source-only, 15 destination-only. Intake maps 4 original tests; 15 derived tests remain 11 NOT_RUN / 4 PENDING_CI_RUN.
+- License paths absent at destination: `tests/vendor/jsqr-1.4.0/LICENSE`, `ui/vendor/qrcode/LICENSE`, `ui/vendor/tabler/LICENSE`, plus `android/BlazeRentalLauncher/LICENSE` and `android/BlazeRentalLauncher/assets/license.html` requiring cross-module disposition. Root LICENSE and runtime QRCode/TailAdmin license blobs match.
+- `SOURCE_INTAKE.json`: `source_admission_complete=false`, `full_ci_tested=false`, `hardware_tested=false`, `release_authorized=false`. Five exact-head COE workflows CANCELLED.
+- The migration plan's G1/G2 “RESOLVED/REMOVED” and “95% software release ready” statements are not accepted as evidence against the intake flags, missing license paths, incomplete test mapping and cancelled CI.
+
+**Disposition:** PR #26 remains FROZEN / NO STAGING. No destination file was copied, moved, staged, overwritten or cherry-picked. See [UTC20 exact-tree audit](PHX_MASTER_UTC20_20261202_COE26_EXACT_TREE_TEST_LICENSE_AND_CODEX_PROVENANCE_AUDIT.md).
+
 ## PHX-MASTER UTC19 terminal reconciliation — 2026-12-01T20:01:30Z
 
 | Component | Exact evidence | Disposition |

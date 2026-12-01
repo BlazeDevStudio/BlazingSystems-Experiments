@@ -1,3 +1,10 @@
+## Latest PHX-MASTER checkpoint — UTC20 (2026-12-02)
+
+- [UTC20 exact-tree, test/license and no-Codex provenance audit](PHX_MASTER_UTC20_20261202_COE26_EXACT_TREE_TEST_LICENSE_AND_CODEX_PROVENANCE_AUDIT.md)
+- Starting Master HEAD: `18b6087810f3194c4430aa9baa04a89767548caf`
+- Scope: coordination/phoenix only; COE #26 remains FROZEN / NO STAGING; production remains NO-GO.
+
+
 ## PHX-MASTER UTC18 — 2026-12-01T18:36:31Z current live state
 
 ## UTC19 — route pin freshness and live Hardware revalidation

@@ -1,3 +1,15 @@
+## PHX-MASTER UTC20 — 2026-12-02
+
+**Current state:** PR #288 OPEN / DRAFT / UNMERGED; COE #26 FROZEN / NO STAGING; cleanup #266 OPEN / 0-of-7; PRODUCTION NO-GO.
+
+- HARDWARE #395 Full #46730958350 is terminal FAIL at Controller parity step 14, but all 14/14 target/platform jobs pass after ESP32 retry. Its PR body still contains a superseded 13/14 / retry-in-progress statement; HARDWARE owns the correction.
+- COE #26 exact audit: 61/61 pinned runtime blob/mode matches, but route coverage is 102/205, 145 source test files have no destination identity, 15 derived tests are not fully executed, five license files are absent, source pin is stale, and all five destination workflows are CANCELLED.
+- PR #387 self-identifies as a Codex review submission and has no exact-head Actions runs; it is excluded from PHX-MASTER use.
+- Private registry v11/newer corrections and the AGENTS-linked Cloud Artifact Policy/Storage Handover were not recovered. Branch protection is UNKNOWN because the API returns 403 and no rulesets were listed.
+- Master local tests and Master Actions were NOT RUN; exact-tree/blob/mode, route, test and license audits were executed read-only.
+
+No subsystem source edits or destination staging. CORE remains untouched. Strict NO CODEX.
+
 ## PHX-MASTER UTC18 — 2026-12-01T18:36:31Z current live state
 
 HARDWARE #395 completed one bounded cleanup-first contribution: the 407-line runtime GPIO lab is split into source-contract, compiled-host-harness, mutation orchestration and CLI modules. Its AST boundary catches nested/function-local and aliased subprocess imports so the harness cannot bypass the shared bounded process runner. Test-first RED #46712157509 is followed by source/test Poll #46712330061 PASS (10/10 boundary mutations rejected), docs-head Poll #46713288501 PASS 3/3, and Full #46713288712 terminal FAIL at QA-owned Controller protocol parity after CI-0701/handover freshness and 14/14 target/platform builds pass. Native synthetic journal NOT RUN. The PR changes 11 Hardware-owned workflow/test/handover paths and no firmware `.ino` / `.h` source. This is CI VERIFIED-HOST ONLY, not Master/QA acceptance or hardware acceptance.

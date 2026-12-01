@@ -1,3 +1,24 @@
+## PHX-MASTER UTC20 — live role/CI snapshot (2026-12-02)
+
+Source refs were re-read from GitHub. This table records exact PR heads and the latest returned exact-head workflow conclusions; it does not imply merge or production acceptance.
+
+| Role | PR / branch / head | Exact-head CI disposition |
+|---|---|---|
+| CORE | #252 `fix/phx-core-g-coin-fixture-controller-auth-v1-20261029` / `c82705f2de865c89ab733b10efa84f26f56a5cc4` | [Build #42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS |
+| RENTAL | #289 `phoenix/rental-revision-guard-cleanup-20261115` / `68928774d0d7cf65adb26bc6b54199a3159d066c` | [Build #43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) and [native-auth #43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS |
+| RENTAL | #328 `phoenix/rental-apk-contract-audit-20261121` / `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | API21/23, native-auth and APK identity PASS; [build #45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL |
+| PISONET | #255 `phoenix/pisonet-native-com-interface-20261030` / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | [Windows Release #42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS; physical COM NOT TESTED |
+| HARDWARE | #389 `phoenix/hw-poll-window-deferral-20261201-utc16` / `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll + Native PASS; Full #46611650243 FAIL |
+| HARDWARE | #392 `phoenix/hw-first-pulse-capture-restack-20261201-utc09` / `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e` | Poll + Native PASS; Full #46649965459 FAIL |
+| HARDWARE | #393 `phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard` / `da107d04c9606e420624e1b5e9bce22b8ad7389d` | Poll + Native PASS; Full #46698887322 FAIL |
+| HARDWARE | #394 `phoenix/hw-coin-capture-contract-modules-20261201-utc14` / `e7392f47040bf16bfee1668c7eafd081afad7cdf` | Poll PASS; Full #46673624995 FAIL; mergeable=false; base SHA differs from current parent ref |
+| HARDWARE | #395 `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17` / `0776e22c6a5f2191cedfc5d5753640f77f648750` | Poll #46730958341 PASS 3/3; Full #46730958350 FAIL at Controller parity; 14/14 target jobs PASS |
+| QA | #290 `qa/native-com-io-failclosed-20261115` / `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic PASS; native COM lab NOT INVOKED |
+| QA | #292 `qa/phoenix-comms-recipient-regression-20261115` / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE | #291 `phoenix/release-publisher-isolation-20261115` / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned; mergeable=false |
+
+PR #387 (`e4bee033e4018392f16547a0d0cdc70b027030be`) self-identifies as a “Codex review submission” and has no exact-head Actions run. It is excluded from PHX-MASTER execution, porting and integration under strict NO CODEX. Do not treat its claimed local tests as accepted evidence.
+
 ## PHX-MASTER UTC19 terminal reconciliation — 2026-12-01T20:01:30Z
 
 Live refs re-read: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master `phoenix/master-coordination@c06f9b4718ab7a81e663394d75558265fb4d36ee`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
