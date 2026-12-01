@@ -312,17 +312,18 @@ def assert_first_pulse_gap_source(source: str, header: str, board: str) -> None:
     if not re.search(r"savePending\s*\(\s*\)", processor):
         raise AssertionError(f"{board}: admitted capture must persist through the existing pending journal")
 
-    loop = mask_non_code(extract_function(source, "void loop()"))
+    loop_raw = extract_function(source, "void loop()")
+    loop = mask_non_code(loop_raw)
     if re.search(r"digitalRead\s*\(\s*runCoinPin\s*\)", loop):
         raise AssertionError(f"{board}: direct loop sampling must not be the only pulse capture path")
     if not re.search(r"processCapturedCoinPulses\s*\(\s*\)\s*;\s*web\.handleClient\s*\(", loop):
         raise AssertionError(f"{board}: drain captured pulses before potentially blocking web handling")
-    poll = _poll_calls(loop)
+    poll = _poll_calls(loop_raw)
     if len(poll) != 1:
         raise AssertionError(f"{board}: expected exactly one guarded synchronous poll call")
     if not re.search(
         r"\(void\)\s*post\s*\(\s*\"poll\"\s*\)\s*;\s*denyRemoteControl\s*\(\s*\)\s*;\s*processCapturedCoinPulses\s*\(\s*\)",
-        loop,
+        loop_raw,
         re.S,
     ):
         raise AssertionError(f"{board}: drain the ISR queue immediately after the blocking poll")
