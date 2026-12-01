@@ -673,3 +673,20 @@ HARDWARE advanced PR #389 again after the 3e440cb Full result. Current PR/docs H
 
 This supersedes the preceding in-hour note that 3e440cb was the latest HARDWARE head. It records the 31feec03 readback without claiming its still-running workflow is terminal.
 
+
+
+---
+
+## PHX-MASTER UTC04 final correction — HARDWARE #389 Full workflow terminal (2026-12-01T05:03:05.439Z)
+
+The exact docs-head run for #389 `31feec03cd61780ee754615b05f82c8a02db2f7f` has now completed:
+
+- Poll [#46579577363](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46579577363) PASS.
+- Native [#46579577379](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46579577379) PASS.
+- Full/Build [#46579577491](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46579577491) **TERMINAL FAILURE** at validation job `142410522795`, step 3 Mandatory handover freshness gate. The exact log says `CHANGE_LEDGER.md` is stale relative to source/workflow changes and last checkpoint remains `068399dd31e3cb58df49a93337818dad8e4c0761`.
+- All **14/14** firmware/platform targets (ESP32, ESP8266, Android, Ruijie, Orange Pi and x86_64) completed PASS. Update bundle, V04 simulations, signer handoff, candidate gate and release/publication jobs were skipped after freshness failure.
+- Controller parity step 14 was not reached. Do not report a parity failure for 31feec03. The prior 3e440cb run failed at the same freshness gate; this run is separately terminal at 31feec03.
+- HARDWARE owns the missing append-only ledger update, exact-head rerun and its PR #389 / P0 #177 pointer refresh. PR #389 body still pins 068399dd; issue #177 body still pins b25d4840; latest Hardware comment #7300632560 pins 068399dd. MASTER made no Hardware-owned changes.
+
+This supersedes the preceding in-hour note that the 31feec03 workflow was still in progress with 12/14 targets complete. First-pulse remains SIMULATED; coin/relay DENIED; physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
