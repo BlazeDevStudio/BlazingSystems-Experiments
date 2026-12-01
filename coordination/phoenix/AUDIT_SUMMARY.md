@@ -1,3 +1,14 @@
+## PHX-MASTER UTC07 — new blockers and owner actions (2026-12-01T07:42Z)
+
+- HARDWARE #389 current head `68234f857bdbfa9ed1b65ee36cbb1e964612298a`: Poll 3/3 and Native PASS; Full #46599592554 terminal FAIL at Controller protocol parity because both candidate sketches lack the QA-required `config_revision`. All 14/14 target/platform builds pass; downstream update/simulation/signing/release/publication skipped.
+- The current poll-window guard is not first-pulse closure: both sketches still synchronously call `post("poll")` while idle/no-pending, sample after the call, and contain no ISR capture. The source lab prints `P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED` and `samples=0` for the idle blocking-poll model. Keep P0 OPEN/SIMULATED.
+- COE #26: 61/61 runtime blob/mode parity; source intake pin `6d4c9b...` is diverged from manifest `f4e8a891` and current main `6be5d19b`; 4/4 original test records and 15/15 derived destination blobs match intake, but map has 14 rows, missing voucher journal and two stale hashes; 140 source test/support files lack explicit disposition; all five candidate workflows CANCELLED.
+- Intake flags all admission/release/hardware/full-CI booleans false while migration plan claims G1/G2 resolved and 95% readiness. Legal proof is limited to project LICENSE + three mapped rootfs vendor notices/licenses (all exact); broader non-rootfs legal paths need separate disposition.
+- Private Drive v11/newer corrections NOT_RECOVERED; no Drive file-read connector. Git DNS unavailable; local Master tests NOT RUN. CORE remains reserved; no subsystem or COE destination edits.
+- Full evidence and owner actions: [UTC07 report](PHX_MASTER_UTC07_20261201_HW389_POLL_DEFERRAL_AND_COE26_SOURCE_PROVENANCE_RECONCILIATION.md).
+
+---
+
 ## PHX-MASTER UTC06 — COE exact source/destination tree and intake-map audit (2026-12-01T06:39Z)
 
 The pinned source tree at 6d4c9b487af4d768c4d7627654d119417fcc6e00 (2,391 entries, not truncated) and COE candidate tree at b382d233ff06c8791b1028bed3c617cc7b670d12 (286 entries, not truncated) were compared against all 61 runtime rows in SOURCE_INTAKE.json. Source blobs 61/61, destination blobs 61/61 and recorded Git modes 61/61 match. MIGRATION_MAP rootfs table also has 61 rows and no missing/extra rootfs path. This verifies the recorded rows against those exact trees only; it does not prove source authority, tests, legal completeness, functionality, CI or acceptance.

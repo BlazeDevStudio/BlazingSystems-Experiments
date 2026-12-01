@@ -1,3 +1,25 @@
+## PHX-MASTER UTC07 — exact owner heads, current CI and first-pulse disposition (2026-12-01T07:42Z)
+
+Starting Master HEAD: `7e7afac451e7f14fad51ac857a0c4046278d1e94`. Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Routing manifest `e4db324315a1b3543fec17a148fbf960170fcb29` remains DRAFT_REVIEW_ONLY / 11 routes / Master target null.
+
+| Role / PR | Exact head | Exact-head evidence |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE reserved/untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 and native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM/adapter acceptance NOT TESTED |
+| HARDWARE #389 | `68234f857bdbfa9ed1b65ee36cbb1e964612298a` | Poll #46599592419 PASS 3/3; Native #46599592417 PASS; Full #46599592554 FAIL at Controller protocol parity / missing config_revision; 14/14 targets PASS |
+| HARDWARE #254 | `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Focused header #46527107698, SHA256 #46527107779, Native #46527107695 and Build #46527107807 PASS; lab-only legacy-base stack |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM not invoked |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow |
+
+HARDWARE #389 current source/test fix `2d44a2484225477bc7653b4fb417a3541dc659ae`; branch `phoenix/hw-poll-window-deferral-20261201-utc16`. Poll deferral is partial: synchronous poll remains guarded to idle/no-pending state, no ISR capture exists, and the source lab explicitly reports the first-pulse gap. Full is terminal FAIL at `tests/controllers.sh` config_revision parity. See [UTC07 audit](PHX_MASTER_UTC07_20261201_HW389_POLL_DEFERRAL_AND_COE26_SOURCE_PROVENANCE_RECONCILIATION.md).
+
+COE #26 remains FROZEN / NO STAGING. Exact source/destination runtime blobs and modes match 61/61, but source pin diverges from the route-manifest source_ref; test-map, legal-scope, admission and CI blockers remain. Cleanup #266 OPEN 0/7. Private Drive registry v11/newer corrections NOT_RECOVERED. CORE remains reserved. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC06 — live owner heads and exact-head CI (2026-12-01T06:39Z)
 
 Starting Master HEAD: d837c1757602f6c6df2bbb0f65f402f4ec0debe5. Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 2fbd2475e9f54878c316fa7cea2f228386b0e859; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 candidate b382d233ff06c8791b1028bed3c617cc7b670d12. Routing manifest e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY; PHX-MASTER target is null.

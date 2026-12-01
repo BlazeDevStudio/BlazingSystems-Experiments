@@ -3379,3 +3379,21 @@ HARDWARE PR #389 remains OPEN / DRAFT / UNMERGED at docs HEAD `dd5677f509601e1f6
 The candidate ESP8266/ESP32 blobs `b21e903e701f31f73b65caa132117273694cd992` / `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` contain zero `config_revision`; current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` contain one each; QA fixture `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires the field at `tests/controllers.sh:21`. CORE owns authenticated/versioned producer semantics and golden vectors; HARDWARE owns consumers/scheduling; QA owns independent assertions. Do not insert a placeholder or weaken the assertion.
 
 The first-pulse model remains SIMULATED only. Physical GPIO/relay/electrical acceptance, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED. This terminal CI result does not establish hardware acceptance or production readiness.
+
+
+## 7.48 Idle-poll deferral is not first-pulse capture
+
+**Decision:** classify HARDWARE #389's current poll-window guard as a partial deny-only scheduling mitigation, not resolution of the P0 first-pulse gap.
+
+At exact PR head `68234f857bdbfa9ed1b65ee36cbb1e964612298a`, both ESP8266 and ESP32 sketches still execute synchronous `post("poll")` from `loop()` only when `!insertMode && pendingPulses==0 && !pendingReady`. They call `denyRemoteControl()` before and after the request; the first subsequent `digitalRead(runCoinPin)` occurs after the request. Neither sketch contains active interrupt capture or volatile ISR state.
+
+The source-linked host lab explicitly reports `P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent` and an idle blocking-poll model with `polls=1 samples=0`. Its 2 ms / 40 ms schedule is synthetic and is not electrical or physical acceptance.
+
+**Required interpretation:**
+1. The guard prevents a synchronous poll from starting while an insert window or pending pulse evidence exists.
+2. It does not prove capture of a pulse during an idle blocking poll, and does not establish the electrical behavior of a coin acceptor while firmware admission is denied.
+3. Do not mark first-pulse P0 FIXED, do not claim coin-loss prevention, and do not grant hardware acceptance from Poll/Native CI.
+4. Keep coin/relay admission deny-only until authenticated controller parity, durable pending-state behavior and independent QA are established.
+5. First-pulse closure requires source-linked negative/positive tests plus board-specific physical pulse/acceptor evidence on ESP8266 and ESP32, reviewed independently by QA. Any ISR path must be bounded, must not perform HTTP/flash/crypto/allocation, and must publish safely consumed event state.
+
+Related exact evidence and the separate `config_revision` Full blocker are recorded in [UTC07 Master audit](PHX_MASTER_UTC07_20261201_HW389_POLL_DEFERRAL_AND_COE26_SOURCE_PROVENANCE_RECONCILIATION.md). CORE owns authenticated revision semantics; HARDWARE owns firmware consumption/scheduling; QA owns independent assertions.

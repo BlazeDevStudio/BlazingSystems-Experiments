@@ -1,3 +1,14 @@
+## PHX-MASTER UTC07 — poll-deferral and COE provenance reconciliation (2026-12-01T07:42Z)
+
+- Current owner heads/CI and exact branch pins: [ROLE_ASSIGNMENTS.md](ROLE_ASSIGNMENTS.md).
+- HARDWARE #389: Poll/Native PASS; Full terminal FAIL at controller `config_revision` parity. Poll-window deferral is a partial deny-only scheduling guard; first-pulse source gap remains OPEN/SIMULATED, not hardware accepted.
+- COE #26: 61/61 runtime source/destination blob and mode rows match at pinned refs; source pin diverges from route manifest/current main; four original tests and 15 derived blobs match intake, but map omits voucher journal and carries two stale test hashes; 140 source test/support files have no explicit disposition; five exact-head workflows CANCELLED. FROZEN / NO STAGING.
+- Architecture decision: [§7.48 idle-poll deferral is not first-pulse capture](ARCHITECTURE_CONTRACTS.md#748-idle-poll-deferral-is-not-first-pulse-capture).
+- [UTC07 full audit](PHX_MASTER_UTC07_20261201_HW389_POLL_DEFERRAL_AND_COE26_SOURCE_PROVENANCE_RECONCILIATION.md).
+- PR #288 OPEN/DRAFT/UNMERGED; cleanup #266 OPEN 0/7; private registry v11 NOT_RECOVERED; Master local tests NOT RUN; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC06 — COE #26 exact tree parity and reusable verifier (2026-12-01T06:39Z)
 
 - Starting Master HEAD: d837c1757602f6c6df2bbb0f65f402f4ec0debe5; current refs and owner CI are recorded in ROLE_ASSIGNMENTS.md.
