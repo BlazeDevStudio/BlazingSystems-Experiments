@@ -1,3 +1,28 @@
+## 7.47 — first-pulse source gap and split HARDWARE stack disposition (2026-12-01T05:38Z)
+
+**Live refs (re-read this activation):** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 is OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`.
+
+### Exact source evidence — #389 is a detector, not a runtime fix
+
+- #389 sketch blobs: ESP8266 `b21e903e701f31f73b65caa132117273694cd992`; ESP32 `4b80f2b9695f7170d3eebb8707fa2109f30d2f31`. Both have **zero** `attachInterrupt` registrations and **zero** `volatile` declarations.
+- ESP8266 synchronous `post("poll")` is line 379; first `digitalRead(runCoinPin)` is line 385. ESP32 synchronous `post("poll")` is line 389; first `digitalRead(runCoinPin)` is line 395. In both boards the blocking request precedes the first sample.
+- Poll lab blob `e8b0dbda4a389062eefe8ce9aaba7cae04f05ecf` explicitly emits `P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent` and `POLL_WINDOW_DEFERRAL_LAB_PASS MODEL_ONLY=1 HARDWARE_ACCEPTANCE=NOT_TESTED`. The passing Poll guard detects and locks the known gap/deny-only behavior; it does not add ISR capture, make HTTP nonblocking, or fix the idle first-pulse loss window. The Full workflow still fails QA-owned controller parity.
+- QA fixture `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision` at line 21; both #389 candidate sketches have zero occurrences. Do not add a dummy field or weaken QA.
+
+### Separate branch lineages — no canonical production stack selected
+
+- Phase-A deny reference: #239 `phoenix/hardware-phase-a-deny-until-provisioned-20261029@d83b715b116185107737fef721c2eece8feebf39`, based on #193@ `7c156cb0e0dd4a2311de7e79c3ba7044037c0767` (legacy light branch, not active v0.6). #254 is its direct child: `phoenix/hardware-core252-deny-consumer-20261030@4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94`. #239 exact-head Native/Build PASS; #254 focused SHA256, controller-header, Native and Full runs PASS. Both remain DRAFT / UNMERGED and deny-only.
+- #254's `Sha256Compat.h` supports SHA-256 across Mbed TLS 2/3 and PSA 4, but explicitly does **not** implement HMAC or authenticate a controller response. `ControllerAuthV1Lab.h` remains Mbed TLS 2/3 HMAC; no integrated authenticated `config_revision` producer/consumer contract or coin/relay admission results.
+- Separate active timing/persistence lab chain: #386@ `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` → #388@ `490c71e67c75a9c33b430759459d87689c7c244e` → #389@ `65af8f4592ba58477f39088e96421a51c3563ab4`. It is not descended from #239/#254. Do not cherry-pick, rebase, merge or call the two lineages one canonical stack.
+
+### Master architecture disposition
+
+Keep #239→#254 as a **Phase-A deny / authentication-lab reference only** and #386→#388→#389 as a **separate active-v0.6 host-lab candidate**. Select neither as a production stack. A first-pulse implementation must keep capture live across network waits using a reviewed nonblocking poll state machine or independently verified ISR/event queue; ISR work must remain bounded and free of HTTP, flash, crypto or allocation; loop-side event drain and durable journal failure/overflow must fail closed. No positive credit or relay admission until CORE publishes the authenticated device/request-bound revision contract and golden vectors, QA independently validates semantics, HARDWARE implements the reviewed consumer, and exact-head CI plus physical acceptance are complete. This is a Master contract decision, not a firmware implementation or approval.
+
+**Status:** first pulse SIMULATED / physical GPIO NOT TESTED; 150 power cuts NOT TESTED; 30-device/24-hour soak NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.
+
+---
+
 ## 7.46 — HARDWARE #389 owner refresh confirmed; parity remains blocked (2026-12-01T00:34:59Z)
 
 HARDWARE has completed the terminal-result refresh that §7.45 requested. PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) is OPEN / DRAFT / UNMERGED at docs HEAD `136516ee349b43a471c1c1471ac3b4b8aba4936d`; Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708) PASS 3/3, Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721) PASS, and Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760) terminal FAIL at Controller protocol parity (validation job `142272032034`, step 14), with Android and 14/14 target/platform jobs PASS and downstream update/simulation/signing/release/publication skipped.

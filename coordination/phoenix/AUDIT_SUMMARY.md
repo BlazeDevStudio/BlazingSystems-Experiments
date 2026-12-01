@@ -1,3 +1,26 @@
+## PHX-MASTER UTC05 — first-pulse architecture and exact-head reconciliation (2026-12-01T05:38Z)
+
+**Live refs (re-read this activation):** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 is OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`.
+
+- HARDWARE #389: current Poll/Native PASS; Full #46582535676 terminal FAIL at QA-owned Controller protocol parity after handover freshness PASS and 14/14 target builds PASS. The poll model confirms the first-pulse gap remains; no runtime ISR or nonblocking poll fix exists in the candidate sketches.
+- Hardware lineages remain separate: #239→#254 is a legacy-base Phase-A deny/authentication-lab chain; #386→#388→#389 is the separate active-v0.6 timing/NVS host-lab chain. No canonical production stack selected.
+- Current role CI: CORE #252 Build PASS; RENTAL #289 Build/native-auth PASS; RENTAL #328 Full Build FAIL with three focused checks PASS; PISONET #255 Windows Release PASS; QA #290 Windows synthetic PASS but native COM not invoked; QA #292 and RELEASE #291 have no exact-head runs. #291's prior e71413d runs are stale against current head bf339a.
+- COE #26 remains FROZEN / NO STAGING; all five exact-head workflows CANCELLED; intake/map/source/legal/test/branch contradictions remain unresolved. No destination staging.
+- Cleanup #266 OPEN / 0-of-7; repository rulesets empty and branch protection unavailable (403); private Drive registry v11/newer corrections NOT_RECOVERED; local Master suite NOT RUN because GitHub DNS fails.
+
+Cleanup #266 remains OPEN / 0-of-7. Both repository ruleset lists are empty; branch-protection reads return 403, so effective protection is NOT VERIFIED. Private Drive registry v11 and newer corrections are NOT_RECOVERED; no Google Drive connector is exposed, and no older Library snapshot was substituted. Local `git ls-remote` fails DNS for github.com; Master Python tests are NOT RUN. The visible companion automation is PHX-HARDWARE; CORE remains reserved under the user's separate-owner instruction and was not touched. STRICT NO CODEX. PRODUCTION NO-GO.
+
+### Next exact owner actions
+
+1. CORE publishes authenticated device/request-bound `config_revision` producer semantics and golden vectors.
+2. QA independently verifies controller parity and first-pulse negative cases at exact source SHA.
+3. HARDWARE implements only the reviewed nonblocking/interrupt capture design on its owner branch; preserve deny-only behavior and re-run Full.
+4. COE integration owner corrects intake/map counts, missing voucher row, stale hashes, branch pin, legal inventory and separate Hardware provenance; rerun all five exact-head workflows before staging review.
+5. Registry custodian provides authorized v11/newer corrections; repository administrator establishes protected branches and required checks.
+6. MASTER runs the local coordination suite once an ordinary network-enabled Git checkout is available.
+
+---
+
 ## PHX-MASTER UTC02 — exact-head and migration blocker summary (2026-12-01T02:36Z)
 
 - #288 starting HEAD 0a79519a; main 6be5d19b is one unrelated commit ahead of base f4e8a891. #266 remains OPEN 0/7.

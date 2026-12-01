@@ -1,3 +1,17 @@
+## PHX-MASTER UTC05 — current checkpoint and first-pulse architecture disposition (2026-12-01T05:38Z)
+
+**Live refs (re-read this activation):** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 is OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`.
+
+**Current result:** coordination-only commit on the existing #288 draft. HARDWARE #389's Poll/Native checks pass but Full fails at controller parity; source inspection proves the idle first-pulse gap remains. #239→#254 and #386→#388→#389 are separate, non-interchangeable stacks; no production stack is selected. COE #26 remains FROZEN / NO STAGING; cleanup #266 is OPEN / 0-of-7; private registry v11 remains NOT_RECOVERED; local Master tests NOT RUN; PRODUCTION NO-GO.
+
+- Architecture decision: [§7.47 first-pulse and stack disposition](ARCHITECTURE_CONTRACTS.md#747-first-pulse-source-gap-and-split-hardware-stack-disposition)
+- Current owner heads/CI: [ROLE_ASSIGNMENTS.md](ROLE_ASSIGNMENTS.md)
+- Exact integration status: [INTEGRATION_MATRIX.md](INTEGRATION_MATRIX.md)
+- Blockers and next actions: [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md)
+- [Master PR #288](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/288) · [Control plane #172](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172) · [Cleanup #266](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/266) · [HARDWARE #389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) · [COE #26](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/pull/26)
+
+---
+
 ## PHX-MASTER UTC02 — latest exact-head audit (2026-12-01T02:36Z)
 
 Current snapshot: [INTEGRATION_MATRIX.md](INTEGRATION_MATRIX.md), [ROLE_ASSIGNMENTS.md](ROLE_ASSIGNMENTS.md), [REPOSITORY_ROUTING.md](REPOSITORY_ROUTING.md), [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). PR #288 remains OPEN/DRAFT/UNMERGED.

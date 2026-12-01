@@ -1,3 +1,32 @@
+## PHX-MASTER UTC05 — live branch, role CI and integration hold (2026-12-01T05:38Z)
+
+**Live refs (re-read this activation):** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 is OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`.
+
+### Role CI matrix
+
+| Role / PR | Exact head | Exact-head CI evidence |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS. CORE remains reserved and untouched. |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 PASS; native-auth #43653329235 PASS. |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; API21/23 #45622918364, native-auth/recovery #45622918551 and APK identity #45622918340 PASS. |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical adapter/pulse acceptance NOT TESTED. |
+| HARDWARE #389 | `65af8f4592ba58477f39088e96421a51c3563ab4` | Poll/Native PASS; Full #46582535676 FAIL at Controller protocol parity; 14/14 target jobs PASS. |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM lab not invoked. |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run or status returned. |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run or status returned; older run at e71413d is stale and not transferable. |
+
+**HARDWARE #389 exact head:** `65af8f4592ba58477f39088e96421a51c3563ab4`; source/test `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`. Push Poll [#46581841663](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581841663) PASS 3/3; PR Poll [#46581852108](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581852108) PASS 3/3; Native [#46581852025](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581852025) PASS. Current docs-head Full [#46582535676](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46582535676) terminal FAIL at validation job `142422052812`, step 14 Controller protocol parity; handover freshness step 3 PASS; 14/14 firmware/platform target jobs PASS. ESP32 targeted retry job `142421997243` completed compile and artifact upload PASS after the initial HTTP 618 dependency fetch.
+
+### Migration gate — COE #26
+
+**COE #26:** branch `integration/ecosystem-nonproprietary-candidate-20261111` at `b382d233ff06c8791b1028bed3c617cc7b670d12`; all five exact-head workflows are CANCELLED (#43096752563, #43096752800, #43096752557, #43096752609, #43096752632). Current intake blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` still pins source `6d4c9b487af4d768c4d7627654d119417fcc6e00` and destination branch `feature/pisowifi-cleanup-stabilization`, both inconsistent with routing source_ref `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` / actual PR branch. Intake aggregate remains 47 identical / 14 derived; prior complete exact-tree/blob comparison at unchanged pins found 46 / 15. Intake lists 15 derived tests while map blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9` maps only 14 and omits `voucher_txn_journal.sh`; exclusions remain empty. Prior legal inventory: 11 source paths / 4 destination paths / 7 missing. Admission, release, hardware and full-CI flags remain false. FROZEN / NO STAGING; no destination write.
+
+### Ownership / governance
+
+Ownership manifest `OWNERSHIP_ROUTES.json@`e4db324315a1b3543fec17a148fbf960170fcb29` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER destination is null. CORE, RENTAL, PISONET, HARDWARE, QA and RELEASE retain their source branches. No source owner branch or COE destination was modified. Cleanup #266 remains OPEN / 0-of-7. Both repository ruleset lists are empty; branch-protection reads return 403, so effective protection is NOT VERIFIED. Private Drive registry v11 and newer corrections are NOT_RECOVERED; no Google Drive connector is exposed, and no older Library snapshot was substituted. Local `git ls-remote` fails DNS for github.com; Master Python tests are NOT RUN. The visible companion automation is PHX-HARDWARE; CORE remains reserved under the user's separate-owner instruction and was not touched. STRICT NO CODEX. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC02 — exact-head role/CI, cross-role overlap and COE provenance (2026-12-01T02:36Z)
 
 **Authority reread:** uploaded 00_MASTER_PROJECT_PHOENIX(1).txt, README_FIRST, COMMUNICATION_PROTOCOL (BLAZE-COMMS/1), Experiments root AGENTS.md, live #172/#266, current #288, role ownership manifest, current role PRs/CI, COE main/#26 and current coordination documents. STRICT NO CODEX.
