@@ -1,3 +1,14 @@
+## PHX-MASTER UTC01 latest in-hour correction — HARDWARE #389 advanced to 3ccfaa8e (2026-12-01T01:56:12.490Z)
+
+The live HARDWARE PR #389 head advanced again after the 14ca1c35 audit. Current exact HEAD is `3ccfaa8eeda50508e90181fef749fc3f79749a79`, parent `14ca1c3543c9a62c999f557092de44c6ff91d4b9`, commit `fix(hw): correct coin-pin matcher escaping`. Its only changed path remains the Hardware-owned `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`; MASTER made no Hardware source change.
+
+Current exact-head CI readback:
+- Native [#46557009775](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557009775): PASS.
+- Poll [#46557009823](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557009823): IN PROGRESS.
+- Full [#46557009753](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557009753): IN PROGRESS.
+No exact-head Poll/Full conclusion is claimed. Previous 14ca1c35 Poll failures (coin-pin matcher classified a status-pin ISR as coin capture; ESP32 PSA 3.3.13 OpenOCD download HTTP 618) and Full cancellation at the stale `PROJECT_HANDOVER.md` gate are historical, not transferable to 3ccfaa8e. At readback, PR #389 description still cites `e455d1f` and P0 #177 still cites `58bd980`; HARDWARE owns updating its live handover, PR and P0 pointer after the latest source fix.
+
+---
 ## PHX-MASTER UTC01 in-hour correction — HARDWARE #389 advanced to a new exact head (2026-12-01T01:53:17.350Z)
 
 The PHX-HARDWARE owner branch advanced after the preceding Master checkpoint. The live PR #389 HEAD is now `14ca1c3543c9a62c999f557092de44c6ff91d4b9`, parent `97ebad64acc4ddf9090350a51b4326fdcfa289e7`. The new commit message is `test(hw): distinguish coin interrupt from unrelated ISRs`; its only changed path is the Hardware-owned lab file `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`. MASTER did not edit this branch.
