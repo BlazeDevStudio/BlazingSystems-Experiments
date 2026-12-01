@@ -109,6 +109,15 @@ def _top_level_volatile_state_names(masked_source: str) -> set[str]:
     return names
 
 
+def _insert_setup_statement(source: str, statement: str) -> str:
+    """Insert one fixture statement into the executable setup() body."""
+    setup = extract_function(source, "void setup()")
+    updated = setup.replace("{", "{\\n  " + statement + "\\n", 1)
+    if updated == setup:
+        raise AssertionError("setup fixture could not accept the statement")
+    return source.replace(setup, updated, 1)
+
+
 def _has_coin_interrupt_capture(masked_source: str) -> bool:
     """Require a coin-pin ISR to publish volatile state that loop() consumes.
 
@@ -126,8 +135,11 @@ def _has_coin_interrupt_capture(masked_source: str) -> bool:
         return False
     loop = extract_function(masked_source, "void loop()")
     masked_loop = mask_non_code(loop)
-    for call in INTERRUPT_CAPTURE_CALL.finditer(masked_source):
-        arguments = _call_arguments(masked_source, call.start())
+    # Only setup() registrations establish an active runtime path. A dead
+    # helper/probe elsewhere in the translation unit is not wired up.
+    setup = extract_function(masked_source, "void setup()")
+    for call in INTERRUPT_CAPTURE_CALL.finditer(setup):
+        arguments = _call_arguments(setup, call.start())
         if len(arguments) < 2 or not coin_pin.search(arguments[0]):
             continue
         callback_body = _extract_callback_body(masked_source, arguments[1])
@@ -367,31 +379,32 @@ def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
 
 
 
-def _with_coin_capture_probe(source: str, registration: str) -> str:
-    """Build a source-only fixture with a real loop-consumed volatile counter."""
-    prepared = "volatile uint32_t coinPulseCount=0;\n" + source
+def _with_coin_capture_probe(source: str, registration: str,
+                             *, active_setup_registration: bool = True) -> str:
+    """Build a source-only fixture with a loop-consumed counter and registration."""
+    prepared = "volatile uint32_t coinPulseCount=0;\\n" + source
     loop = extract_function(prepared, "void loop()")
     loop_with_read = loop.replace(
         "{",
-        "{\n  if (coinPulseCount > 0) { coinPulseCount = 0; }\n",
+        "{\\n  if (coinPulseCount > 0) { coinPulseCount = 0; }\\n",
         1,
     )
     if loop_with_read == loop:
         raise AssertionError("coin capture fixture could not add loop-visible state")
     prepared = prepared.replace(loop, loop_with_read, 1)
-    return (
-        prepared
-        + "\nvoid coinIsr() { coinPulseCount++; }\n"
-        + "void phxProbe() { " + registration + " }\n"
-    )
+    if active_setup_registration:
+        prepared = _insert_setup_statement(prepared, registration)
+    else:
+        prepared += "\\nvoid phxProbe() { " + registration + " }\\n"
+    return prepared + "\\nvoid coinIsr() { coinPulseCount++; }\\n"
 
 
 def verify_interrupt_capture_marker_mutations(source: str, board: str) -> tuple[int, int]:
-    """Recognize real loop-visible coin capture across valid API formatting."""
+    """Recognize only active setup registrations for valid coin capture."""
     probes = (
         ("attachInterrupt-space", "attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);"),
-        ("attachInterruptArg-newline", "attachInterruptArg\n(digitalPinToInterrupt(runCoinPin), coinIsr, nullptr, CHANGE);"),
-        ("gpio-isr-newline", "gpio_isr_handler_add\n((gpio_num_t)runCoinPin, coinIsr, nullptr);"),
+        ("attachInterruptArg-newline", "attachInterruptArg\\n(digitalPinToInterrupt(runCoinPin), coinIsr, nullptr, CHANGE);"),
+        ("gpio-isr-newline", "gpio_isr_handler_add\\n((gpio_num_t)runCoinPin, coinIsr, nullptr);"),
     )
     for label, registration in probes:
         mutant = _with_coin_capture_probe(source, registration)
@@ -403,14 +416,14 @@ def verify_interrupt_capture_marker_mutations(source: str, board: str) -> tuple[
         else:
             raise AssertionError(f"{board}: valid coin capture mutation not recognized: {label}")
 
-    # An interrupt attached to a different pin is not coin capture.
+    # A registration for another pin, even inside setup(), is not coin capture.
     non_coin_decoys = (
-        ("status-pin-attachInterrupt", "void phxProbe() { attachInterrupt(digitalPinToInterrupt(statusPin), statusIsr, CHANGE); }"),
-        ("status-pin-attachInterruptArg", "void phxProbe() { attachInterruptArg(digitalPinToInterrupt(statusPin), statusIsr, nullptr, CHANGE); }"),
-        ("status-pin-gpio-isr", "void phxProbe() { gpio_isr_handler_add((gpio_num_t)statusPin, statusIsr, nullptr); }"),
+        ("status-pin-attachInterrupt", "attachInterrupt(digitalPinToInterrupt(statusPin), statusIsr, CHANGE);"),
+        ("status-pin-attachInterruptArg", "attachInterruptArg(digitalPinToInterrupt(statusPin), statusIsr, nullptr, CHANGE);"),
+        ("status-pin-gpio-isr", "gpio_isr_handler_add((gpio_num_t)statusPin, statusIsr, nullptr);"),
     )
     for label, probe in non_coin_decoys:
-        decoy = source + "\n" + probe + "\n"
+        decoy = _insert_setup_statement(source, probe)
         try:
             assert_first_pulse_gap_source(decoy, board)
         except AssertionError as error:
@@ -419,11 +432,10 @@ def verify_interrupt_capture_marker_mutations(source: str, board: str) -> tuple[
             ) from error
 
     # Comments and string literals are not executable capture paths.
-    decoy = source + '\n// attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);\n'
-    decoy += 'const char *note = "gpio_isr_handler_add ((gpio_num_t)runCoinPin";\n'
+    decoy = source + '\\n// attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);\\n'
+    decoy += 'const char *note = "gpio_isr_handler_add ((gpio_num_t)runCoinPin";\\n'
     assert_first_pulse_gap_source(decoy, board)
     return len(probes), len(non_coin_decoys)
-
 
 
 def assert_first_pulse_gap_source(source: str, board: str) -> None:
@@ -750,13 +762,13 @@ def verify_schedule_model() -> tuple[int, int]:
 
 
 def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
-    """A pin registration alone is not a pulse-capture path.
+    """A setup registration counts only when its callback captures consumed state.
 
-    The callback must publish loop-visible pulse state that the loop consumes.
     Negative fixtures cover empty/output-only handlers, non-volatile or
     unconsumed counters, diagnostic-only reads, declaration-only prototypes,
-    and reset-only writes.
+    reset-only writes, pointer-only state, and unreachable helper registration.
     """
+    registration = "attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);"
     probes = (
         ("empty-handler", "void coinIsr() {}"),
         ("status-output-only", "void coinIsr() { digitalWrite(statusPin, HIGH); }"),
@@ -765,10 +777,7 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
         ("prototype-only", "void coinIsr();"),
     )
     for label, handler in probes:
-        mutant = (
-            source + "\n" + handler + "\n"
-            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
-        )
+        mutant = _insert_setup_statement(source, registration) + "\\n" + handler + "\\n"
         try:
             assert_first_pulse_gap_source(mutant, board)
         except AssertionError as error:
@@ -785,20 +794,17 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
          "void coinIsr() { coinPulsePending=false; }", "coinPulsePending"),
     )
     for label, declaration, handler, loop_condition in reset_only_probes:
-        prepared = declaration + "\n" + source
+        prepared = declaration + "\\n" + source
         loop = extract_function(prepared, "void loop()")
         loop_with_read = loop.replace(
             "{",
-            "{\n  if (" + loop_condition + ") { }\n",
+            "{\\n  if (" + loop_condition + ") { }\\n",
             1,
         )
         if loop_with_read == loop:
             raise AssertionError(f"{board}: reset-only fixture could not add loop read: {label}")
         prepared = prepared.replace(loop, loop_with_read, 1)
-        mutant = (
-            prepared + "\n" + handler + "\n"
-            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
-        )
+        mutant = _insert_setup_statement(prepared, registration) + "\\n" + handler + "\\n"
         try:
             assert_first_pulse_gap_source(mutant, board)
         except AssertionError as error:
@@ -816,19 +822,19 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
          'if (coinPulseCount > 0) { Serial.println("coin pulse observed"); }'),
     )
     for label, loop_statement in consumption_decoys:
-        prepared = "volatile uint32_t coinPulseCount=0;\n" + source
+        prepared = "volatile uint32_t coinPulseCount=0;\\n" + source
         loop = extract_function(prepared, "void loop()")
         loop_with_decoy = loop.replace(
             "{",
-            "{\n  " + loop_statement + "\n",
+            "{\\n  " + loop_statement + "\\n",
             1,
         )
         if loop_with_decoy == loop:
             raise AssertionError(f"{board}: consumption decoy could not add loop read: {label}")
         prepared = prepared.replace(loop, loop_with_decoy, 1)
         mutant = (
-            prepared + "\nvoid coinIsr() { coinPulseCount++; }\n"
-            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
+            _insert_setup_statement(prepared, registration)
+            + "\\nvoid coinIsr() { coinPulseCount++; }\\n"
         )
         try:
             assert_first_pulse_gap_source(mutant, board)
@@ -842,23 +848,22 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
     # A pointer-to-volatile declaration does not make the pointer object volatile.
     # It must not be mistaken for a scalar ISR counter by the source guard.
     pointer_prepared = (
-        "uint32_t sampleValue=0;\n"
-        "volatile uint32_t *coinPulsePtr=nullptr;\n"
+        "uint32_t sampleValue=0;\\n"
+        "volatile uint32_t *coinPulsePtr=nullptr;\\n"
         + source
     )
     pointer_loop = extract_function(pointer_prepared, "void loop()")
     pointer_loop_with_read = pointer_loop.replace(
         "{",
-        "{\n  if (coinPulsePtr != nullptr) { sampleValue = *coinPulsePtr; }\n",
+        "{\\n  if (coinPulsePtr != nullptr) { sampleValue = *coinPulsePtr; }\\n",
         1,
     )
     if pointer_loop_with_read == pointer_loop:
         raise AssertionError(f"{board}: pointer decoy could not add loop read")
     pointer_prepared = pointer_prepared.replace(pointer_loop, pointer_loop_with_read, 1)
     pointer_decoy = (
-        pointer_prepared
-        + "\nvoid coinIsr() { coinPulsePtr = &sampleValue; }\n"
-        + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
+        _insert_setup_statement(pointer_prepared, registration)
+        + "\\nvoid coinIsr() { coinPulsePtr = &sampleValue; }\\n"
     )
     try:
         assert_first_pulse_gap_source(pointer_decoy, board)
@@ -869,10 +874,22 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
             ) from error
         raise
 
-    total = len(probes) + len(reset_only_probes) + len(consumption_decoys) + 1
+    # A fully valid ISR registered only in an unreachable helper is not active.
+    dead_helper = _with_coin_capture_probe(
+        source, registration, active_setup_registration=False
+    )
+    try:
+        assert_first_pulse_gap_source(dead_helper, board)
+    except AssertionError as error:
+        if "coin interrupt capture path changed" in str(error):
+            raise AssertionError(
+                f"{board}: unreachable helper registration was misclassified as active capture"
+            ) from error
+        raise
+
+    total = len(probes) + len(reset_only_probes) + len(consumption_decoys) + 2
     print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED {board} cases={total}")
     return total
-
 
 
 def main() -> int:
