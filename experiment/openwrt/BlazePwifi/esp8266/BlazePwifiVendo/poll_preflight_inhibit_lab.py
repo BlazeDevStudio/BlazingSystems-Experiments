@@ -706,7 +706,8 @@ def assert_startup_guard(source: str):
     required = re.compile(
         r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
         r"denyRemoteControl\s*\(\s*\)\s*;\s*"
-        r"(?:coinPulseCapture\s*\.\s*begin\s*\([^;]*\)\s*;\s*)?"
+        r"if\s*\(\s*!\s*coinPulseCapture\s*\.\s*begin\s*\([^;]*\)\s*\)\s*\{\s*"
+        r"failClosedCoinCapture\s*\([^;]*\)\s*;\s*\}\s*"
         r"setupPortal\s*\(\s*\)\s*;\s*"
         r"connectSta\s*\(\s*\)\s*;"
     )

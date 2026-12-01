@@ -185,9 +185,9 @@ int main() {
 #if defined(ESP8266)
   std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=8");
 #elif defined(ESP32)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=5");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=8");
 #else
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=5");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=8");
 #endif
   return 0;
 }
