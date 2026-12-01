@@ -1,7 +1,7 @@
 ## PHX-MASTER UTC02 — exact-head and migration blocker summary (2026-12-01T02:36Z)
 
 - #288 starting HEAD 0a79519a; main 6be5d19b is one unrelated commit ahead of base f4e8a891. #266 remains OPEN 0/7.
-- HARDWARE #389 advanced to bd716955. Poll failed only while downloading esp32:mkspiffs@0.2.3 (HTTP 618); Native passed; Full Build pending. The PR description and P0 #177 remain stale at prior heads. HARDWARE must refresh and retry.
+- HARDWARE #389 advanced to bd716955. Poll failed only while downloading esp32:mkspiffs@0.2.3 (HTTP 618); Native passed; Full Build #46562596705 terminal FAIL at handover freshness gate after all target compile jobs passed; later validation/release stages skipped. Poll #46562596550 failed at HTTP 618 dependency download. The PR description and P0 #177 remain stale at prior heads. HARDWARE must refresh and retry.
 - COE #26 remains FROZEN / NO STAGING: source intake pin 6d4c9b differs from route manifest source_ref f4e8a891; 61 runtime records are actually 46 identical/15 derived vs summary 47/14; 149 source tests vs 19 destination, four mapped originals, 15 derived tests and no exclusions; seven missing legal paths; destination branch pin mismatch; licensing “resolved” claim contradicts false admission flags; all five candidate workflows CANCELLED.
 - Current COE candidate sketches still format on mount failure before pending recovery, clear pending after unchecked quarantine append, and expose a quarantine-clear POST without a handler-level auth guard. Static source inspection only.
 - Six owner PRs share three canonical handover files; preserve stack order. CORE remains owner-reserved.

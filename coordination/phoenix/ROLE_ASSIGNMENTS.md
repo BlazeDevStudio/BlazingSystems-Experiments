@@ -12,12 +12,14 @@ Master PR #288 starting HEAD 0a79519a03210042f189fff685358bb766b48b17; base main
 | HARDWARE | #283 4dd0b01b | Quarantine #45057637178 PASS; Full #45057637196 FAIL |
 | HARDWARE | #386 a778e12f | Poll #46402104131 + Native #46402104117 PASS; Full #46402103951 FAIL |
 | HARDWARE | #388 490c71e6 | Poll #46454260498 PASS; Build #46454260483 FAIL |
-| HARDWARE | #389 bd716955 | Poll #46562596550 FAIL at ESP32 core 4.0.0 dependency install (HTTP 618 mkspiffs); Native #46562596398 PASS; Full Build #46562596705 PENDING |
+| HARDWARE | #389 bd716955 | Poll #46562596550 FAIL at ESP32 core 4.0.0 dependency install (HTTP 618 mkspiffs); Native #46562596398 PASS; Build #46562596705 FAIL at Mandatory handover freshness gate (step 3); all target compile jobs PASS; downstream validation skipped |
 | QA | #290 5c29d159 | Windows synthetic #43633486963 PASS; native COM lab not invoked |
 | QA | #292 75a3f66d | No exact-head run |
 | RELEASE | #291 bf339a76 | No exact-head run |
 
 #389's PR description still reports dd5677f5/3ccfaa8e; P0 #177 still reports 58bd980d. Current branch head is bd716955. HARDWARE owns its own handover/PR/P0 refresh and exact-head retry. Prior-head Full results are not carried forward.
+
+Full run [#46562596705](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596705) ended FAILURE in validation job `142355765252`, step 3 `Mandatory handover freshness gate`; ESP32, ESP8266, Android and all OpenWrt target compile jobs passed, while later validation/update/simulation/sign/release steps were skipped. The captured log did not expose the exact freshness comparison. The PR description still pins `dd5677f5` / `3ccfaa8e`, and P0 #177 still pins `58bd980d`; HARDWARE must refresh its own handover records before retrying Full. The separate Poll run [#46562596550](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596550) failed at ESP32 core 4.0.0 dependency download (HTTP 618); Native [#46562596398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596398) passed.
 
 Six PRs (#252, #289, #255, #389, #291, #290) share PROJECT_HANDOVER.md, CHANGE_LEDGER.md and CURRENT_STATE.md (15 pairwise overlaps). #255/#290 also share two stacked QA test files. Keep owner-approved stack order and preserve append-only ledgers.
 
