@@ -1,3 +1,48 @@
+## PHX-MASTER UTC03 — exact path-overlap and owner-gate reconciliation (2026-12-01T03:03:44Z)
+
+**Starting Master HEAD:** `41ba09a19d06a527576ea478498b7aafbe4268f7`. Branch refs were re-read: Experiments `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`, active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`, legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`, and COE `main@a6513ab4412b4c014eee2863e45cbe32d06cb243`. PR #288 was OPEN / DRAFT / UNMERGED at the starting Master HEAD, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Ownership manifest `OWNERSHIP_ROUTES.json@e4db324315a1b3543fec17a148fbf960170fcb29` remains 11 routes / `DRAFT_REVIEW_ONLY`; PHX-MASTER target is null.
+
+### Exact changed-file overlap audit
+
+Seven current role PR changed-file lists were compared: CORE #252, RENTAL #289/#328, PISONET #255, HARDWARE #389, RELEASE #291 and QA #290.
+
+- #252, #289, #255, #389, #291 and #290 all change the same three canonical handover files: `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`, `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md`, and `experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md` — 15 pairwise path overlaps.
+- PISONET #255 and QA #290 also share `NativePulseCaptureCases.cs` and `Program.cs`; #290 is stacked on #255's exact head `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09`.
+- RENTAL #289 and #328 share `experiment/openwrt/BlazePwifi/android/BlazeRentalLauncher/PHX_RENTAL_DEBUGGING.md`. #328's base is exactly #289's head `68928774d0d7cf65adb26bc6b54199a3159d066c`; the guide blob advances from `050d23eb25a8c64712812817e16715b0591fde26` to `799921c5fd05067f51d4a7946ab8c502cd0e70d1`, and the #328 patch appends 44 lines. This is an expected same-role stacked extension, not an independent competing branch.
+- Total: six distinct shared paths and 18 pairwise path-overlap edges. This measures path overlap, not semantic conflict. No owner, route, or source branch was changed.
+
+### HARDWARE #389 — current exact-head result and actionable freshness failure
+
+Current PR #389 head is `bd716955ea3b0a55948d65a611b13daa0a95cea2`, branch `phoenix/hw-poll-window-deferral-20261201-utc16`, based on #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Poll [#46562596550](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596550): FAIL while downloading `esp32:mkspiffs@0.2.3` (HTTP 618); the exact-source and ESP32 PSA 3.3.13 jobs passed, PSA 4.0.0 did not complete.
+- Native [#46562596398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596398): PASS.
+- Full [#46562596705](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46562596705): terminal FAIL in validation job `142355765252`, step 3 `Mandatory handover freshness gate`; target compile jobs that ran passed and downstream validation/release stages were skipped.
+- Exact job log: `handover_gate.sh` reports source/workflow changes newer than `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`; last recorded checkpoint commit `931be6178daf5b9b2423e9bd137cfac8cd4d1ff1`; offending source is `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`. The gate says to update the live record and exact evidence after the code change; it was not bypassed.
+- The PR #389 description still cites docs HEAD `dd5677f5` / source-test `3ccfaa8e`; P0 #177 body still cites `58bd980d`. HARDWARE owns refreshing its own PR, P0 and #172 pointer, then rerunning Poll/Full at the resulting exact head. MASTER did not edit Hardware-owned files or records.
+
+### COE #26 — current intake and governance contradictions
+
+COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`. Draft #26 remains `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12`, base main.
+
+- Current `Pisowifi/SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` pins source `6d4c9b487af4d768c4d7627654d119417fcc6e00` and the destination branch `feature/pisowifi-cleanup-stabilization`, which disagrees with the actual PR branch `integration/ecosystem-nonproprietary-candidate-20261111`.
+- Intake summary says 47 byte-identical / 14 derived; the prior exact blob/mode comparison found 46 / 15 among 61 runtime rows. Intake lists four original tests plus 15 derived; the map blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9` omits `voucher_txn_journal.sh`, retains two stale hashes, and has no exclusions. Seven legal/notice paths remain absent from the destination inventory.
+- `docs/migration/MIGRATION_PLAN.md` blob `21330665c0700eaaacbbad96ee64c883229c0058` still says G1/G2 are resolved and describes #26 as 100% CI green. PR #26 says P0-1 licensing is resolved. In contrast, intake flags `source_admission_complete=false`, `release_authorized=false`, `hardware_tested=false`, and `full_ci_tested=false`; all five exact-head #26 workflows are CANCELLED and combined status has zero checks. These narrative claims are not acceptance evidence; COE integration owner and legal reviewer must reconcile them before staging.
+- Related candidate PRs remain mixed: #27 Hardware/Shared and case checks PASS; #35 Release Sandbox and Hardware/Shared FAIL; #45 PisoWiFi overlay and case checks PASS; #49 router-bridge check PASS but Hardware/Shared FAIL; #50 Hardware/Shared FAIL; #51 only case-collision check returned. None authorizes #26 staging.
+- No destination copy, move, cherry-pick, overwrite, staging, legal admission, or source-pin substitution occurred.
+
+### Execution and access limits
+
+- This was a read-only GitHub source/metadata/CI-log audit plus one coordination-document update. No subsystem test suite was run.
+- Ordinary `git ls-remote` still fails DNS resolution for `github.com`; Master local verification suite remains NOT RUN.
+- Private Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections remain NOT RECOVERED; no Google Drive connector is exposed. Older snapshots were not substituted and no private registry data was published.
+- Branch metadata reports `protected=false` for Experiments main, legacy development, active v0.6, Master and COE main; both repositories return zero rulesets. Detailed branch-protection reads return HTTP 403.
+- CORE remains owner-reserved and untouched. The visible automation inventory did not return the exact title “Blaze Production Continuation”; the separate enabled “Blaze Hourly Production Development” prompt identifies PHX-HARDWARE. No automation was edited or run as a competing worker.
+
+**Disposition:** Master coordination only; COE #26 FROZEN / NO STAGING; cleanup #266 remains OPEN / 0-of-7; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC02 — live role heads and exact CI (2026-12-01T02:36Z)
 
 Master PR #288 starting HEAD 0a79519a03210042f189fff685358bb766b48b17; base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Live main is 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5, one commit ahead/zero behind solely for root file promp CallerID. All 322 #288 paths remain under coordination/phoenix/.
