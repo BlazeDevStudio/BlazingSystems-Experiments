@@ -69,7 +69,7 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
         uart_guard = "coinPin==1||coinPin==3||relayPin==1||relayPin==3||ledPin==1||ledPin==3"
         require(uart_guard in valid_code,
                 "ESP8266: UART0 GPIO1/GPIO3 must remain reserved for every runtime role")
-        require(all(token in supported_pin for token in ("pin <= 16", "pin != 1", "pin != 3", "pin != 15", "pin != 16")),
+        require(all(token in supported_pin for token in ("pin >= 0", "pin <= 16", "pin != 1", "pin != 3", "pin != 15", "pin != 16")),
                 "ESP8266: CoinPulseCapture.begin must reject strap/UART0/GPIO16 coin pins")
         configure = mask_non_code(extract_function(source, "void configureRuntimePins("))
         require("pinMode(runCoinPin,INPUT_PULLUP)" in "".join(configure.split()),
@@ -84,7 +84,7 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
                 "ESP32: strapping pins must be excluded from coin/relay and non-default LED roles")
         coin_max, output_max = 33, 33
         defaults = ("cfg.coinPin=27;", "cfg.insertLedPin=2;", "cfg.relayPin=26;")
-        require(all(token in supported_pin for token in ("pin <= 33", "pin >= 6", "pin <= 11", "pin != 5", "pin != 12", "pin != 15")),
+        require(all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 5", "pin != 12", "pin != 15")),
                 "ESP32: CoinPulseCapture.begin must reject flash/strapping/out-of-range coin pins")
 
     setup = mask_non_code(extract_function(source, "void setup()"))
