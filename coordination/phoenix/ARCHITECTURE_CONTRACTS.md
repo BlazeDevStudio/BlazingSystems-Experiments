@@ -1,4 +1,12 @@
-## 7.54 — host-test packaging collision corrected; current Full must finish on current head (2026-12-01T11:59:46.590Z)
+## 7.65 — host-lab process boundary is static-only; handover freshness and current CI are separate gates (2026-12-01T21:45:12.975Z)
+
+**Current HARDWARE PR:** #395 at `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`, child of #393@da107d04. Current module contract blob: `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`.
+
+The Hardware-owned AST module contract now rejects nested/aliased subprocess imports, dynamic import/evaluation and selected unbounded execution roots including `os`, `sys`, `builtins`, `importlib`, `posix` and `_posixsubprocess`. It also requires host harness compilation/execution to pass through the shared bounded process runner. This is a static source-structure guard with mutation fixtures. It is not an OS sandbox, not proof against every possible Python escape, not a firmware runtime test and not physical acceptance.
+
+The predecessor #731c Full #46751009597 failed the mandatory handover freshness gate after the module-contract source changed. HARDWARE updated the canonical project handover, current-state document, append-only change ledger and UTC21 handover on #76f33; the current Full #46751718769 now passes freshness and CI-0701, then fails the QA-owned Controller protocol parity assertion at step 14. The ESP32 build job separately fails during package installation with an upstream HTTP 500 for `riscv32-esp-elf-gdb`; other target jobs were still running. Current Poll #46751718620 remains in progress. These are exact-head CI facts, not a terminal Full result.
+
+**Ownership:** HARDWARE owns the source and handover; QA owns deny-only parity semantics; CORE owns any future authenticated revision producer. Do not add a dummy `config_revision` or enable positive coin/relay admission. Coin/relay remain DENIED. No hardware acceptance or production authorization is inferred.## 7.54 — host-test packaging collision corrected; current Full must finish on current head (2026-12-01T11:59:46.590Z)
 
 **Exact HARDWARE head:** 1627ead697190051ea0ec262c92d336a2726d0fb. MASTER does not modify Hardware source.
 

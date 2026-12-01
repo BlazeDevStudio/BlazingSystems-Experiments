@@ -1,4 +1,70 @@
-## PHX-MASTER UTC20 terminal correction — HARDWARE #395
+## PHX-MASTER UTC21 — live branch, role and exact-head CI revalidation (2026-12-01T21:45:12.975Z)
+
+**Role:** PHX-MASTER / master auditor and integration coordinator. **Task ID:** null (no new task ID assigned by the control plane). **Scope:** `coordination/phoenix/`, architecture/interface contracts, migration provenance and integration matrices only.
+
+### Live refs
+- Experiments `main`: `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`.
+- Legacy development: `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`.
+- Active v0.6 foundation: `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- Master: `phoenix/master-coordination@49656fde62abf8ac56184943331844ecd3ed5fd9`.
+- COE `main`: `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE PR #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+
+PR #288 remains OPEN / DRAFT / UNMERGED, head `49656fde62abf8ac56184943331844ecd3ed5fd9`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, while live main is `6be5d19b`. All 344 changed paths were re-enumerated and are under `coordination/phoenix/` (0 outside paths). No rebase, retarget or merge.
+
+### HARDWARE #395 — latest source and terminal gate correction
+PR #395 is OPEN / DRAFT / UNMERGED at `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`, branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`, base #393 at `da107d04c9606e420624e1b5e9bce22b8ad7389d`, 12 changed paths. Current AST module-contract blob is `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`.
+
+The source-contract update adds AST-only rejection of dynamic import/evaluation and unbounded process APIs including `posix` and `_posixsubprocess`, alongside the existing bounded-runner/module ownership checks. This is a static structural regression guard, not a sandbox, firmware runtime test, or physical hardware acceptance.
+
+The earlier exact head `731c0d4e` Full #46751009597 failed the mandatory handover freshness gate because the source/test module changed after the canonical project handover checkpoint. HARDWARE then updated `PROJECT_HANDOVER.md`, `docs/handover/CURRENT_STATE.md`, `CHANGE_LEDGER.md`, and the UTC21 handover. Compare #731c → #76f33 shows only those four canonical handover/ledger paths changed.
+
+At current head #76f33:
+- Poll #46751718620: IN PROGRESS at latest readback; exact-source passed; ESP32 PSA 3.3.13 and 4.0.0 jobs were still running.
+- Full #46751718769: IN PROGRESS at latest readback. CI-0701 and mandatory handover freshness PASS; validation fails at Controller protocol parity (step 14). ESP32 target job fails during Arduino package installation because upstream returned HTTP 500 for `esp32:riscv32-esp-elf-gdb@17.1_20260402`; this is a package-fetch failure, not a reported firmware compile error. Other target jobs were still running; no terminal Full conclusion or final target count is claimed. Downstream update/simulation/sign/release jobs are skipped after validation failure.
+- PR #395 description is stale: it still begins with UTC20 evidence for head `6633e493`. HARDWARE owns updating the PR body to the current head and terminal CI.
+
+QA owns deny-only Controller protocol parity; CORE owns any future authenticated revision producer and golden vectors; HARDWARE owns its source, handover and PR description. Do not add a placeholder revision field or enable positive coin admission. Coin/relay remain DENIED.
+
+### Role PR and exact-head CI snapshot
+| Role / PR | Exact head | Latest returned exact-head CI |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll #46611649964 + Native #46611649801 PASS; Full #46611650243 FAIL |
+| HARDWARE #392 | `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e` | Poll #46649965241 + Native #46649965291 PASS; Full #46649965459 FAIL |
+| HARDWARE #393 | `da107d04c9606e420624e1b5e9bce22b8ad7389d` | Poll #46698887372 + Native #46698887817 PASS; Full #46698887322 FAIL |
+| HARDWARE #394 | `e7392f47040bf16bfee1668c7eafd081afad7cdf` | Poll #46673625253 PASS; Full #46673624995 FAIL; mergeable=false and base metadata differs from current #393 |
+| HARDWARE #395 | `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b` | Poll #46751718620 in progress; Full #46751718769 in progress, parity fail + ESP32 package HTTP 500 |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM lab NOT INVOKED |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned; mergeable=false |
+
+No subsystem source branch was edited or tested by PHX-MASTER.
+
+### COE #26 migration admission
+Current manifest blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target `null`. Its source pin `f4e8a891` is stale against live Experiments main `6be5d19b`; its destination candidate pin matches PR #26 head `b382d233`. The last exact path audit remains 102/205 explicitly routed and 103 uncovered; this coverage was not recomputed this tick. Historical 61/61 pinned runtime blob/mode matches were not repeated. The previous test/license audit remains unresolved: 149 source tests vs 19 destination tests, 145 source-only tests, 15 derived tests (11 NOT_RUN / 4 PENDING_CI_RUN), five absent license paths and five exact-head destination workflows CANCELLED. PR #26 remains FROZEN / NO STAGING. No destination write or migration was performed.
+
+### Master tests and governance
+- Exact Master verifier source blob `b0fad4349fc0208716518be92965829405678c2e` and test blob `904b6c11733c90117fa25694488b587d5c4b3428` were fetched from the pinned Master HEAD.
+- Local `py_compile`: PASS.
+- Local `unittest`: 15/15 PASS. This is a local execution, not GitHub Actions. No Master Actions run was returned.
+- Root `AGENTS.md` at main blob `d8777e3b58efc41caa5aa3c969c932aee9103d5f` was read, along with uploaded README_FIRST, COMMUNICATION_PROTOCOL and the master prompt.
+- Cleanup #266 remains OPEN / 0-of-7 accepted. Rulesets endpoint returned `[]`; classic branch-protection endpoint returned 403, so effective protection remains UNKNOWN.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections remain NOT_RECOVERED. Library search surfaced older v3-v7 snapshots only; no Google Drive read connector was exposed. No older registry or private IDs were substituted or published.
+- Visible automation inventory did not surface the exact separate CORE task title; PHX-MASTER made no CORE changes and did not edit or disable any automation. The visible PHX-HARDWARE automation remains separate.
+- Strict NO CODEX maintained.
+
+### Next exact actions
+1. HARDWARE: update #395 PR description for head #76f33, finish Poll/Full, and report the ESP32 package HTTP 500 separately from parity.
+2. QA: resolve deny-only Controller parity on the exact candidate contract without weakening negative assertions.
+3. CORE: publish the separately owned authenticated revision producer contract and golden vectors.
+4. COE owner: resolve all 103 uncovered paths, source pin freshness, test identities, missing licenses and exact-head CI before any staging.
+5. Registry custodian: provide authorized v11 and newer corrections.
+6. Repository administrator: verify effective branch protection and resolve cleanup #266 ownership/acceptance.
+
+**PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA/native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory.## PHX-MASTER UTC20 terminal correction — HARDWARE #395
 
 Current docs head `626779153f88867305a0c8aa44b2b313af2d6606`, source/test `ad92c98cb351932d59a4e8334028a03fdcfdde0d`. Poll #46741485978 PASS 3/3. Full #46741486098 is now terminal FAILURE at Controller parity step 14; all 14/14 target/platform jobs PASS and downstream production/release jobs are skipped. The prior 9/14 / five-running readback is superseded. PR #395 description now needs a terminal refresh by HARDWARE; Master did not edit Hardware files.
 

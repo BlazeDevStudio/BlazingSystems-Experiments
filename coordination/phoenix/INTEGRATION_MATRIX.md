@@ -1,4 +1,10 @@
-## PHX-MASTER UTC20 terminal correction — HARDWARE #395
+## PHX-MASTER UTC21 — current exact-head integration reconciliation (2026-12-01T21:45:12.975Z)
+
+HARDWARE #395 current PR head is `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`, base #393@da107d04. Current Poll #46751718620 remains IN PROGRESS (exact-source PASS; ESP32 PSA 3.3.13/4.0.0 pending). Current Full #46751718769 remains IN PROGRESS: CI-0701 and handover freshness PASS; Controller parity fails at validation step 14; ESP32 target job fails on upstream package HTTP 500 for `riscv32-esp-elf-gdb`; remaining targets were still running at readback. Do not transfer predecessor-head 14/14 results to this SHA. The previous head #731c Full #46751009597 failed handover freshness; #76f33 updates four canonical handover/ledger files and now passes freshness. HARDWARE must refresh the stale PR description; QA owns deny-only parity; CORE owns any future authenticated revision producer. Coin/relay remain DENIED.
+
+The current COE ownership manifest remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`, Master target null. Its source pin f4e8a891 is stale vs live Experiments main 6be5d19b; destination pin matches #26 head b382d233. Last exact route audit remains 102/205 routed and 103 uncovered (not recomputed this tick). Historical 61/61 runtime blob/mode equality remains pinned evidence only, not current-main equivalence. Test/license and five cancelled-workflow gaps remain; #26 stays FROZEN / NO STAGING. No destination writes.
+
+Current role heads and exact-head CI are recorded in the UTC21 section of `ROLE_ASSIGNMENTS.md`. Cleanup #266 remains OPEN / 0-of-7. PRODUCTION NO-GO.## PHX-MASTER UTC20 terminal correction — HARDWARE #395
 
 At current docs head `626779153f88867305a0c8aa44b2b313af2d6606`, Poll #46741485978 PASS 3/3; Full #46741486098 terminal FAIL at Controller parity step 14. All 14/14 target/platform builds PASS; downstream update/simulation/sign/release/publication skipped. The earlier 9/14 in-progress status is superseded. HARDWARE owns refreshing its PR description; Master did not edit Hardware-owned files.
 

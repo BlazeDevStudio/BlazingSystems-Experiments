@@ -1,4 +1,10 @@
-## PHX-MASTER UTC20 terminal correction
+## PHX-MASTER UTC21 — current role and integration state (2026-12-01T21:45:12.975Z)
+
+Master branch remains `phoenix/master-coordination@49656fde62abf8ac56184943331844ecd3ed5fd9`; PR #288 OPEN / DRAFT / UNMERGED, base f4e8a891 behind live main 6be5d19b, 344 changed paths all under coordination/phoenix. Local exact-blob verifier checks `py_compile` PASS and `unittest` 15/15 PASS; no Master Actions run returned.
+
+HARDWARE #395 current head #76f33 has Poll #46751718620 in progress and Full #46751718769 in progress. Full passes CI-0701/handover freshness, fails Controller parity, and has an ESP32 package install HTTP 500; other target jobs were still running. HARDWARE must refresh its stale PR body; QA owns deny-only parity; CORE owns any future producer contract.
+
+COE #26 remains FROZEN / NO STAGING. Manifest remains 11 routes / DRAFT_REVIEW_ONLY with stale source pin; last exact route coverage 102/205 and 103 uncovered. Historical 61/61 pinned runtime equality not repeated. Cleanup #266 remains OPEN / 0-of-7. Private Drive registry v11/newer corrections NOT_RECOVERED; branch protection UNKNOWN. No subsystem source changes, destination staging, or CORE operations. Strict NO CODEX. **PRODUCTION NO-GO.**## PHX-MASTER UTC20 terminal correction
 
 HARDWARE #395 docs head `626779153f88867305a0c8aa44b2b313af2d6606` has Poll #46741485978 PASS 3/3 and Full #46741486098 terminal FAIL at Controller parity step 14 after 14/14 target/platform builds passed. The prior 9/14 in-progress snapshot is superseded; HARDWARE must refresh its PR description. Production remains NO-GO.
 

@@ -1,3 +1,10 @@
+## Latest PHX-MASTER checkpoint — UTC21 (2026-12-01T21:45:12.975Z)
+
+- [UTC21 Hardware AST boundary, handover freshness and COE route-pin audit](PHX_MASTER_UTC21_20261202_HW395_DYNAMIC_EXECUTION_BOUNDARY_AND_COE26_PIN_RECHECK.md)
+- Starting Master HEAD: `49656fde62abf8ac56184943331844ecd3ed5fd9`; scope remains `coordination/phoenix/` only.
+- HARDWARE #395 current head `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`; Poll #46751718620 and Full #46751718769 are not terminal. Full passes handover freshness, fails Controller parity and has an ESP32 package HTTP 500.
+- COE #26 remains FROZEN / NO STAGING; cleanup #266 OPEN / 0-of-7; registry v11 NOT_RECOVERED; production NO-GO.
+
 ## UTC20 terminal correction — HARDWARE #395
 
 - Current docs head `626779153f88867305a0c8aa44b2b313af2d6606`: Poll #46741485978 PASS 3/3; Full #46741486098 terminal FAIL at Controller parity after 14/14 target/platform jobs passed.

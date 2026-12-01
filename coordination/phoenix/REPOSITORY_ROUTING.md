@@ -1,4 +1,10 @@
-## PHX-MASTER UTC18 — HARDWARE #395 cleanup ownership and exact parentage (2026-12-01T18:36:31Z)
+## PHX-MASTER UTC21 — routing manifest and owner boundary revalidation (2026-12-01T21:45:12.975Z)
+
+`OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains unchanged: 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER is coordination-only with destination `null`. The manifest source pin f4e8a891 is stale against live Experiments main 6be5d19b; destination candidate pin matches COE PR #26 head b382d233. The last exact path audit remains 102/205 explicit route matches and 103 uncovered; not recomputed this tick. No route or target is changed and no staging is authorized.
+
+HARDWARE #395 remains a Hardware-owned child of #393 at current docs/source PR head `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`. Its AST process-boundary contract and canonical handover refresh remain within Hardware ownership. Current Poll/Full are not terminal; Full has deny-only Controller parity failure and an ESP32 package-server HTTP 500. Master records evidence only; no Hardware source, test, handover or PR body was edited.
+
+CORE, RENTAL, PISONET, HARDWARE, QA and RELEASE retain all subsystem source branches and PRs. CORE was not touched. COE #26 remains FROZEN / NO STAGING. Strict NO CODEX.## PHX-MASTER UTC18 — HARDWARE #395 cleanup ownership and exact parentage (2026-12-01T18:36:31Z)
 
 HARDWARE #395 is a direct child of #393 at exact parent docs HEAD `da107d04c9606e420624e1b5e9bce22b8ad7389d`; #395 docs HEAD is `4ab874ce4e93d82ee9cfbede2b47079dedae44d3` and source/test SHA is `7ad06d9272b8bc9f520fbf8cad58470a4da458cb`. Its 11 changed paths are confined to the Hardware Poll workflow, Hardware handover/ledger and Python host-lab modules. No firmware sketch/header, controller API, CGI, financial state, signer/witness, migration or COE destination path changed.
 
