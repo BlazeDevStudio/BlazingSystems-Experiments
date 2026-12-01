@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Keep runtime GPIO source checks, host harnesses and mutation suites separate.
+
+This is a structural regression guard, not a firmware or hardware test.
+"""
+import ast
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RUNNER = ROOT / "runtime_pin_config_lab.py"
+SOURCE_CONTRACT = ROOT / "runtime_pin_config_source_contract.py"
+HOST_HARNESS = ROOT / "runtime_pin_config_host_harness.py"
+MUTATION_SUITE = ROOT / "runtime_pin_config_mutations.py"
+
+EXPECTED_FUNCTIONS = {
+    "runner": {"main"},
+    "source_contract": {"require", "assert_source_contract"},
+    "host_harness": {"harness", "configure_harness", "compile_and_run"},
+    "mutation_suite": {"expect_rejected", "verify_board"},
+}
+
+
+def functions(source: str, label: str) -> set[str]:
+    tree = ast.parse(source, filename=label)
+    return {
+        node.name
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+
+
+def imports_from(source: str, label: str, module: str) -> set[str]:
+    tree = ast.parse(source, filename=label)
+    names = set()
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom) and node.module == module:
+            names.update(alias.name for alias in node.names)
+    return names
+
+
+def validate_boundary(
+    runner: str,
+    source_contract: str,
+    host_harness: str,
+    mutation_suite: str,
+) -> None:
+    actual = {
+        "runner": functions(runner, "runtime_pin_config_lab.py"),
+        "source_contract": functions(source_contract, "runtime_pin_config_source_contract.py"),
+        "host_harness": functions(host_harness, "runtime_pin_config_host_harness.py"),
+        "mutation_suite": functions(mutation_suite, "runtime_pin_config_mutations.py"),
+    }
+    if actual != EXPECTED_FUNCTIONS:
+        raise AssertionError(f"runtime GPIO function ownership changed: {actual!r}")
+
+    if imports_from(runner, "runtime_pin_config_lab.py", "runtime_pin_config_mutations") != {
+        "verify_board"
+    }:
+        raise AssertionError("CLI runner must delegate board verification to the mutation suite")
+    if imports_from(mutation_suite, "runtime_pin_config_mutations.py", "runtime_pin_config_source_contract") != {
+        "assert_source_contract",
+        "require",
+    }:
+        raise AssertionError("mutation suite must import source checks from their owning module")
+    if imports_from(mutation_suite, "runtime_pin_config_mutations.py", "runtime_pin_config_host_harness") != {
+        "harness",
+        "configure_harness",
+        "compile_and_run",
+    }:
+        raise AssertionError("mutation suite must import compiled harness helpers from their owning module")
+    if imports_from(source_contract, "runtime_pin_config_source_contract.py", "firmware_source_extract") != {
+        "extract_braced",
+        "extract_function",
+        "mask_non_code",
+    }:
+        raise AssertionError("source-contract module must retain the shared source extractor dependency")
+    if imports_from(mutation_suite, "runtime_pin_config_mutations.py", "firmware_source_extract") != {
+        "extract_braced",
+        "extract_function",
+    }:
+        raise AssertionError("mutation suite must use the shared source extractor directly")
+
+
+def expect_rejected(
+    label: str,
+    runner: str,
+    source_contract: str,
+    host_harness: str,
+    mutation_suite: str,
+) -> None:
+    try:
+        validate_boundary(runner, source_contract, host_harness, mutation_suite)
+    except (AssertionError, SyntaxError):
+        print(f"RUNTIME_GPIO_MODULE_MUTATION_REJECTED {label}")
+        return
+    raise AssertionError(f"unsafe module-boundary mutation was accepted: {label}")
+
+
+def main() -> int:
+    paths = {
+        "runner": RUNNER,
+        "source_contract": SOURCE_CONTRACT,
+        "host_harness": HOST_HARNESS,
+        "mutation_suite": MUTATION_SUITE,
+    }
+    missing = [label for label, path in paths.items() if not path.is_file()]
+    if missing:
+        raise AssertionError(f"runtime GPIO lab modules missing: {', '.join(missing)}")
+
+    sources = {
+        label: path.read_text(encoding="utf-8")
+        for label, path in paths.items()
+    }
+    runner = sources["runner"]
+    source_contract = sources["source_contract"]
+    host_harness = sources["host_harness"]
+    mutation_suite = sources["mutation_suite"]
+    validate_boundary(runner, source_contract, host_harness, mutation_suite)
+
+    runner_import = "from runtime_pin_config_mutations import verify_board\n"
+    if runner_import not in runner:
+        raise AssertionError("CLI mutation anchor is missing")
+    mutations = (
+        (
+            "runner-skips-mutation-suite-import",
+            runner.replace(runner_import, "", 1),
+            source_contract,
+            host_harness,
+            mutation_suite,
+        ),
+        (
+            "runner-inlines-source-contract",
+            runner + "\n\ndef assert_source_contract(source, header, board):\n    pass\n",
+            source_contract,
+            host_harness,
+            mutation_suite,
+        ),
+        (
+            "runner-inlines-host-harness",
+            runner + "\n\ndef harness(parse_fn, valid_fn, board):\n    return ''\n",
+            source_contract,
+            host_harness,
+            mutation_suite,
+        ),
+        (
+            "source-contract-absorbs-host-harness",
+            runner,
+            source_contract + "\n\ndef harness(parse_fn, valid_fn, board):\n    return ''\n",
+            host_harness,
+            mutation_suite,
+        ),
+        (
+            "host-harness-absorbs-source-check",
+            runner,
+            source_contract,
+            host_harness + "\n\ndef assert_source_contract(source, header, board):\n    pass\n",
+            mutation_suite,
+        ),
+        (
+            "mutation-suite-inlines-compiler",
+            runner,
+            source_contract,
+            host_harness,
+            mutation_suite + "\n\ndef compile_and_run(code, expect_success, label):\n    pass\n",
+        ),
+    )
+    for label, mutated_runner, mutated_source, mutated_host, mutated_mutations in mutations:
+        expect_rejected(label, mutated_runner, mutated_source, mutated_host, mutated_mutations)
+
+    print("RUNTIME_GPIO_MODULE_BOUNDARY_PASS source=1 harness=1 mutations=1 runner=thin")
+    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=6")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -16,6 +16,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_module_contract.py'
       - 'experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host_test.cpp'
       - 'experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host/stubs/**'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process.py'
@@ -97,6 +98,8 @@ jobs:
             g++ -std=c++11 -Wall -Wextra -Werror -pedantic -D"$BOARD" -I"$STUBS" -I"$HEADER_DIR" "$TEST" -o "$TMP/coin-capture-$BOARD"
             "$TMP/coin-capture-$BOARD"
           done
+      - name: Verify runtime GPIO lab module ownership boundaries
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_module_contract.py
       - name: Validate raw GPIO pins and board roles before narrowing or side effects
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_lab.py
       - name: Model ESP32 Preferences partial-commit reboot states (host only)
