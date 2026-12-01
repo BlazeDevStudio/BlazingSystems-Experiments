@@ -820,6 +820,13 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
         ("diagnostic-only-read", "Serial.println(coinPulseCount);"),
         ("condition-without-disposition",
          'if (coinPulseCount > 0) { Serial.println("coin pulse observed"); }'),
+        # A nested clear is conditional on storage readiness; the outer
+        # pulse condition alone does not guarantee that the captured state
+        # is consumed on every path.
+        ("nested-braced-conditional-clear",
+         "if (coinPulseCount > 0) { if (storageReady) { coinPulseCount = 0; } }"),
+        ("nested-unbraced-conditional-clear",
+         "if (coinPulseCount > 0) { if (storageReady) coinPulseCount = 0; }"),
     )
     for label, loop_statement in consumption_decoys:
         prepared = "volatile uint32_t coinPulseCount=0;\n" + source
