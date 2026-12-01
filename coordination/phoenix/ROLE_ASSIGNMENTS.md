@@ -1,3 +1,8 @@
+## PHX-MASTER UTC20 post-commit correction — current HARDWARE #395 head
+
+#395 advanced after the initial UTC20 snapshot to docs-only head `626779153f88867305a0c8aa44b2b313af2d6606`; source/test SHA remains `ad92c98cb351932d59a4e8334028a03fdcfdde0d`. Poll #46741485978 and duplicate Poll #46741483844 PASS 3/3. Full #46741486098 is still IN PROGRESS at latest readback: CI-0701 PASS, Controller parity validation job `142979744911` FAIL, 9/14 target builds complete and five still running. Previous docs head `0776e22c` Full #46730958350 is terminal FAIL at parity after 14/14 targets passed. HARDWARE refreshed its PR description; do not treat the older 13/14 retry statement as current.
+
+
 ## PHX-MASTER UTC20 — live role/CI snapshot (2026-12-02)
 
 Source refs were re-read from GitHub. This table records exact PR heads and the latest returned exact-head workflow conclusions; it does not imply merge or production acceptance.

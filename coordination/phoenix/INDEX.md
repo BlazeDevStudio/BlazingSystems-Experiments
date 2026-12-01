@@ -1,3 +1,10 @@
+## UTC20 post-commit correction
+
+- HARDWARE #395 docs successor: `626779153f88867305a0c8aa44b2b313af2d6606`; source/test remains `ad92c98cb351932d59a4e8334028a03fdcfdde0d`.
+- New docs-head Polls PASS 3/3; Full remains in progress with Controller parity failure at latest readback.
+- [UTC20 audit report](PHX_MASTER_UTC20_20261202_COE26_EXACT_TREE_TEST_LICENSE_AND_CODEX_PROVENANCE_AUDIT.md) includes this post-commit correction.
+
+
 ## Latest PHX-MASTER checkpoint — UTC20 (2026-12-02)
 
 - [UTC20 exact-tree, test/license and no-Codex provenance audit](PHX_MASTER_UTC20_20261202_COE26_EXACT_TREE_TEST_LICENSE_AND_CODEX_PROVENANCE_AUDIT.md)

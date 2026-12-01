@@ -1,3 +1,16 @@
+## PHX-MASTER UTC20 post-commit live-head correction — HARDWARE #395 docs successor
+
+A newer Hardware-owned docs-only successor was observed after the initial UTC20 audit commit. This correction supersedes only the #395 head/CI snapshot; it does not change the earlier source/test finding or the COE migration audit.
+
+- Current #395 PR head: `626779153f88867305a0c8aa44b2b313af2d6606`; branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base remains #393@ `da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- Source/test SHA remains `ad92c98cb351932d59a4e8334028a03fdcfdde0d`; the successor is docs-only.
+- Docs-head Poll [#46741485978](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46741485978) completed SUCCESS 3/3. The duplicate push/PR Poll [#46741483844](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46741483844) also completed SUCCESS 3/3.
+- Docs-head Full [#46741486098](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46741486098) was IN PROGRESS at the latest readback. CI-0701 docs sync PASS; validation job `142979744911` failed at Controller protocol parity step 14; 9/14 target/platform builds had completed successfully and five remained running. Do not claim terminal Full or 14/14 on this docs SHA yet.
+- The previous docs head `0776e22c6a5f2191cedfc5d5753640f77f648750` remains terminal Full FAIL at parity with 14/14 target/platform jobs PASS. Its ESP32 retry succeeded.
+- HARDWARE has refreshed its PR description with the new docs successor and the superseding evidence. Older UTC19 “13/14 / retry running” text remains historical only.
+
+No Hardware-owned files were edited by PHX-MASTER. QA still owns deny-only parity correction; CORE owns the future authenticated revision producer.
+
 # PHX-MASTER UTC20 — exact-tree, test/license, role-CI and no-Codex intake audit
 
 **Run timestamp:** 2026-12-01T20:34:39Z (UTC); 2026-12-02 Asia/Manila  

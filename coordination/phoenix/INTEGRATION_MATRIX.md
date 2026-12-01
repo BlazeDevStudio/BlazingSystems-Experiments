@@ -1,3 +1,8 @@
+## PHX-MASTER UTC20 post-commit correction — HARDWARE #395 docs successor
+
+Current PR #395 docs head is `626779153f88867305a0c8aa44b2b313af2d6606`; source/test remains `ad92c98cb351932d59a4e8334028a03fdcfdde0d`. Poll #46741485978 and #46741483844 PASS 3/3. Full #46741486098 remains IN PROGRESS at latest readback; CI-0701 PASS, Controller parity step 14 FAIL, 9/14 target builds complete with five still running. Prior docs head #0776 Full #46730958350 terminally failed parity after 14/14 targets passed. No Hardware source was changed by Master.
+
+
 ## PHX-MASTER UTC20 — COE #26 exact-tree admission audit (2026-12-02)
 
 - PR #26 candidate: `b382d233ff06c8791b1028bed3c617cc7b670d12`; COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`.
