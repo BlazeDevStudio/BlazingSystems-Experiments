@@ -1,3 +1,22 @@
+<!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:START -->
+## PHX-HARDWARE UTC14 — IN PROGRESS / BLOCKED
+
+**Work item:** PHX-HW-PIN-VALIDATION-STACK-RECONCILIATION-20261201T14Z-001  
+**Branch/PR:** `phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard` / [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393)  
+**Pre-audit HEAD/base:** `fa168c384bca0811be5ca639db93af932bdb1367` / #392@`c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e`  
+**Intent:** audit invalid GPIO integer narrowing and reconcile existing Hardware pin-policy branches before any duplicate firmware edit.  
+**Affected surfaces:** both `CoinPulseCapture.h` copies, both Vendo setup paths, ESP32/ESP8266 runtime GPIO parsing, #352/#357/#358 ancestry, Master role matrix.  
+**Hazard:** malformed stored/web GPIO values may be narrowed to another physical pin before the current begin() validation.  
+**Evidence:** Poll #46663011438 PASS 3/3 (jobs 142697345566 / 142697346285 / 142697346471); Native #46663011431 PASS (job 142697344527); Full #46663011264 terminal FAIL at validation job 142706067643 step 14 Controller protocol parity, with 14/14 target/platform jobs passing after ESP8266 retry job 142705960762.  
+**Failure-injection status:** pin-width/256 injection NOT RUN on #393; existing #357/#358 source guards are separate and not integrated.  
+**Rollback:** documentation-only checkpoint; no runtime behavior changed.  
+**Blocker:** MASTER must select canonical hardware stack and approve the pin-policy lineage; QA reviews independent pin-role tests.  
+**NEXT EXACT ACTION:** MASTER updates #172/#288 ROLE_ASSIGNMENTS and INTEGRATION_MATRIX with a canonical stack decision; then HARDWARE restacks the selected guard and runs test-first 256/role-collision injection before Poll/Native/Full.  
+**Release state:** coin/relay DENIED; physical acceptance NOT TESTED; PRODUCTION NO-GO.
+<!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:END -->
+
+---
+
 <!-- PHX-HW-20261201T08Z-FULL-RECONCILIATION:START -->
 ## PHX-HARDWARE UTC08 — exact docs-head Full terminal reconciliation
 

@@ -1,3 +1,18 @@
+<!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:START -->
+## CURRENT STATUS — PHX-HARDWARE UTC14 pin-width/stack audit
+
+- **Task:** PHX-HW-PIN-VALIDATION-STACK-RECONCILIATION-20261201T14Z-001; **status:** BLOCKED pending MASTER canonical stack decision.
+- **PR #393:** OPEN / DRAFT / UNMERGED; branch `phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard`; pre-audit HEAD `fa168c384bca0811be5ca639db93af932bdb1367`; base #392@`c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e`.
+- **CI at pre-audit HEAD:** Poll #46663011438 PASS 3/3; Native #46663011431 PASS; Full #46663011264 terminal FAIL at Controller protocol parity step 14. ESP8266 HTTP 618 install failure was retried successfully; final target/platform matrix 14/14 PASS.
+- **New audit finding:** #393's `CoinPulseCapture.begin()` and setup path do not guard Arduino pin-width narrowing before `configureRuntimePins()`. ESP32 core 4.0.0's `digitalPinToInterrupt` casts for mapping but returns the original value; `attachInterrupt(uint8_t)` can narrow 256 to GPIO0. ESP8266 portal values are assigned to uint8_t before raw-range validation.
+- **Existing candidate guards:** Hardware PRs #357/#358 contain board-specific runtime pin validation on separate ancestry. Master PR #288's current role matrix omits #393/#357/#358/#352. No duplicate implementation was started; Master must choose the canonical stack.
+- **No firmware source changed.** Full audit and evidence are recorded in [UTC14 handover](docs/handover/2026-12-01-hw-pin-width-stack-audit-utc14.md). The CHANGE_LEDGER append preserves its entire existing prefix.
+- **Next exact action:** MASTER selects/records canonical hardware stack and pin policy; QA reviews pre-narrowing tests; HARDWARE applies only the approved guard and reruns Poll/Native/Full.
+- Coin/relay DENIED; physical GPIO, electrical recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED; PRODUCTION NO-GO.
+<!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:END -->
+
+---
+
 <!-- PHX-HW-20261201T08Z-FULL-RECONCILIATION:START -->
 ## PHX-HARDWARE UTC08 — exact docs-head Full terminal reconciliation
 
