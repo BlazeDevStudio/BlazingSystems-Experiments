@@ -72,3 +72,48 @@ The moved source-contract function bodies compare byte-for-byte with the origina
 - Native Synthetic Journal workflow was NOT TRIGGERED by this cleanup path set. No Native PASS is claimed for PR #394.
 - The prior interim note that the pin-width task was blocked pending MASTER is superseded by the above UTC14 decision. No pin-width source change is included in PR #394.
 - Coin/relay remain DENIED. Idle-poll pulses remain deny/discard. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT ACCEPTED. COE #26 FROZEN / NO STAGING; cleanup #266 OPEN / 0-of-7; PRODUCTION NO-GO.
+
+
+## PHX-HARDWARE UTC23 — PR #394 lineage reconciliation (2026-12-01T23:39:38Z)
+
+**Purpose:** reconcile the PR's stale parent snapshot without silently retargeting or rewriting the stacked branch.
+
+### Exact live ancestry
+
+- PR #394 remains OPEN / DRAFT / UNMERGED.
+- Head branch: `phoenix/hw-coin-capture-contract-modules-20261201-utc14`
+- Head SHA at readback: `e7392f47040bf16bfee1668c7eafd081afad7cdf`
+- Base branch: `phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard` (PR #393 head branch)
+- PR metadata base SHA at readback: `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74`
+- Current PR #393 base-branch head: `da107d04c9606e420624e1b5e9bce22b8ad7389d`
+- The historical base is the merge-base of the current parent and child.
+
+GitHub compare evidence:
+
+| Comparison | Result |
+|---|---|
+| Historical base `4ea9fe92` → current #393 head `da107d04` | 19 commits ahead, 0 behind |
+| Current #393 head `da107d04` → PR #394 head `e7392f47` | DIVERGED; child has 4 commits ahead and is 19 behind |
+| Merge base | `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74` |
+| GitHub PR mergeable | `false` |
+
+The compare also confirms overlapping changed paths between the parent advancement and child: the Hardware Poll workflow, `PROJECT_HANDOVER.md`, `CURRENT_STATE.md`, `CHANGE_LEDGER.md`, and `coin_pulse_capture_contract.py`. These overlaps require explicit path-level reconciliation; a blind update could overwrite parent/child work or shared handover content.
+
+### Exact-head validation re-read
+
+- PR Poll [#46673625253](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46673625253): completed SUCCESS 3/3. Exact-source job `142735331266`; ESP32 PSA 3.3.13 job `142735331178`; ESP32 PSA 4.0.0 job `142735330843`.
+- Full [#46673624995](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46673624995): terminal FAILURE at QA-owned Controller protocol parity, validation job `142735565278`. CI-0701 job `142735332513` PASS; mandatory handover freshness PASS; all 14/14 target/platform jobs PASS.
+- Native Synthetic Journal workflow: NOT TRIGGERED by this cleanup path set.
+
+### Safe disposition
+
+No retarget, rebase, merge, force-push, branch deletion, or source rewrite was performed. The existing module split remains review-only. Because the child and parent both changed overlapping workflow/handover/runner paths, MASTER must decide whether to:
+1. preserve #394 as a historical review-only child; or
+2. authorize a history-preserving parent update with explicit conflict resolution and dual-owner review; or
+3. direct a clean replacement child from the current #393 head.
+
+HARDWARE does not choose among these integration dispositions. This update changes only this task-local handover; shared canonical handovers and Master-owned coordination files were not edited.
+
+**Next exact action:** PHX-MASTER records the #394 lineage disposition. Until then, keep #394 DRAFT and do not retarget/rebase it. Continue other unblocked Hardware-owned work on a current, approved branch.
+
+**Classification:** module split = CI VERIFIED at the recorded exact head; parent-lineage integration = BLOCKED; physical hardware = NOT TESTED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
