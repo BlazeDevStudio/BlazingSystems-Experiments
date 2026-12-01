@@ -1,3 +1,17 @@
+## PHX-MASTER UTC08 follow-up — first-pulse capture review
+
+HARDWARE #391 now contains actual ESP8266/ESP32 ISR capture source, but it is not an accepted first-pulse fix:
+- Exact-head Poll fails because setup attaches the ISR before the required deny-output call.
+- Exact-head Full fails controller parity because both candidate sketches lack QA-required `config_revision`.
+- The 20-entry queue stores counts, not per-edge timestamps; loop-side replay assigns the same drain-time `millis()` to all captured edges, so separate bursts during one blocking wait can collapse.
+- The idle poll is deny-only and discards its response; the consumer discards captured edges while `insertMode` is false. No durable paid admission is established.
+- #391 is 18 ahead / 8 behind current #389; owner restack required.
+- #390 also has Poll and Full failures; Native synthetic journal passes.
+
+COE #26 remains FROZEN / NO STAGING; cleanup #266 remains 0/7. Private Drive v11/newer corrections remain NOT_RECOVERED. No source-owner or destination file changed. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC08 — COE route coverage and owner-gate blockers (2026-12-01T08:09Z)
 
 - COE PR #26 exact changed-file list contains 205 paths. Against `OWNERSHIP_ROUTES.json@e4db3243`, 102 fall under explicit non-broad route targets and 103 do not. Uncovered groups: Pisowifi 55, Shared 19, docs 9, Rental 7, tools 6, `.github` 4, Hardware 2, `.gitignore` 1. The broad `Rental/` route is `copy_permitted=false`; it is not recursive permission. `Shared/` has no route. Any unmapped candidate path blocks staging pending explicit owner mapping or documented exclusion.

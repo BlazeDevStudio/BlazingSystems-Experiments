@@ -3408,3 +3408,18 @@ Related exact evidence and the separate `config_revision` Full blocker are recor
 4. The route manifest remains `DRAFT_REVIEW_ONLY`; even a matched route is not authorization to copy or release. Independent QA, legal and destination CI remain separate gates.
 
 At COE #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`, the exact 205-path changed-file list yields 102 paths under explicit non-broad route targets and 103 outside them. `Shared/` contributes 19 paths with no route; the broad Rental route is non-copy-permitted. COE #26 remains FROZEN / NO STAGING. See [UTC08 route-coverage audit](PHX_MASTER_UTC08_20261201_COE26_ROUTE_COVERAGE_AND_LIVE_ROLE_CI_REVALIDATION.md).
+
+
+## 7.50 — first-pulse ISR capture must preserve event boundaries and deny-before-attach (2026-12-01T08:36Z)
+
+HARDWARE PR #391 at `5e135426080c7918590098944e488f4466449bb9` adds bounded ISR capture source, but its current exact-head Poll and Full workflows fail. This contract is a Master review requirement, not a firmware approval.
+
+1. **Startup order:** configure runtime pins and establish logical outputs OFF / deny state before registering the coin ISR. The safe sequence is `configureRuntimePins → denyRemoteControl → coinPulseCapture.begin → setupPortal → connectSta`. No ISR may run before output denial is established.
+2. **Preserve pulse-group boundaries:** a count-only queue is insufficient when multiple pulse bursts can occur during one blocking wait. A bounded queue must preserve the monotonic timestamp or equivalent sequence/boundary information for every accepted edge, or prove another lossless grouping scheme. Loop-side replay must not replace all edge times with drain-time `millis()`.
+3. **Explicit overload behavior:** queue overflow, lost timestamp/sequence, invalid pin/registration, target/session mismatch, and pending-journal write failure must fail closed. ISR code remains bounded and allocation/logging/network/flash/crypto-free.
+4. **Admission semantics:** captured edges during an unauthenticated/idle deny-only poll are not paid events. They must not be credited or silently converted into a pending paid receipt. A future authenticated-window design must bind the captured events to the exact device, target, request/revision and session before durable admission.
+5. **Durability boundary:** volatile ISR capture is not durable financial state. No positive credit or relay enablement until each accepted pulse group is durably journaled with crash-atomic/replay-safe semantics; a power loss before journal commit remains an unresolved loss window.
+6. **Required host regressions:** one pulse during a blocked poll; one valid multi-pulse group; two distinct groups separated by more than `runPulseGroupMs` during the same blocked poll; debounce and timer rollover; queue full/overflow; edge during drain; target/session change; journal persistence failure; startup ordering. Mutations must prove each unsafe path is rejected.
+7. **Acceptance:** exact-head Poll, Native and Full must pass; QA independently verifies source/semantic behavior; then physical GPIO/electrical acceptance, 150 real power cuts and 30-device/24-hour soak remain separate gates.
+
+**Current classification:** bounded capture source present; exact-head Poll FAIL; Native synthetic PASS; Full FAIL at controller parity; pulse-group preservation NOT IMPLEMENTED/NOT PROVEN; physical acceptance NOT TESTED; PRODUCTION NO-GO.

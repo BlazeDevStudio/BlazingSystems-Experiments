@@ -1,3 +1,13 @@
+## PHX-MASTER UTC08 follow-up — HARDWARE #391 first-pulse review
+
+- [UTC08 first-pulse ISR capture review](PHX_MASTER_UTC08_20261201_HW391_FIRST_PULSE_CAPTURE_REVIEW.md)
+- Master starting head: `cfda34c9e570e7a8a0612f1a286d1d46074b6a6c`; PR #288 remains OPEN / DRAFT / UNMERGED.
+- HARDWARE #391 has bounded count-only ISR capture but fails exact-head Poll startup ordering and Full controller parity; its branch is 18 ahead / 8 behind current parent #389.
+- Per-edge pulse-group timing is not preserved by the current count-only queue; no end-to-end paid first-pulse fix is accepted.
+- COE #26 remains FROZEN / NO STAGING; production remains NO-GO.
+
+---
+
 ## PHX-MASTER UTC08 — COE #26 route-coverage admission and exact owner-CI refresh (2026-12-01T08:09Z)
 
 - [UTC08 full audit](PHX_MASTER_UTC08_20261201_COE26_ROUTE_COVERAGE_AND_LIVE_ROLE_CI_REVALIDATION.md).

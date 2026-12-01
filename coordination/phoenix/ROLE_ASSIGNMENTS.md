@@ -1,3 +1,18 @@
+## PHX-MASTER UTC08 follow-up — live HARDWARE child PRs (2026-12-01T08:36Z)
+
+**Live refs:** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; Master branch `cfda34c9e570e7a8a0612f1a286d1d46074b6a6c`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+
+| HARDWARE PR | Exact head | Exact-head evidence |
+|---|---|---|
+| #391 first-pulse capture | `5e135426080c7918590098944e488f4466449bb9` | Poll #46594695314 FAIL at startup guard; Native #46594695316 PASS; Full #46594695472 FAIL at controller parity, 14/14 target/platform builds PASS. Branch diverged from current #389: 18 ahead / 8 behind. |
+| #390 ESP32 NVS/AP boot fail-closed | `ede0ae2bdfc44197f193a14d875d7beac179cfa3` | Native #46587190311 PASS; Poll #46587190341 FAIL; Full #46587190287 FAIL. |
+| #389 poll-window deferral | `68234f857bdbfa9ed1b65ee36cbb1e964612298a` | Poll #46599592419 PASS 3/3; Native #46599592417 PASS; Full #46599592554 FAIL at controller parity. |
+| #254 Phase-A deny/authentication lab | `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Existing lab-only focused CI PASS; separate legacy-base lineage, not selected production stack. |
+
+No Hardware branch was modified. Other role pins/CI remain as recorded in the immediately preceding UTC08 role table; CORE remains reserved and untouched.
+
+---
+
 ## PHX-MASTER UTC08 — live owner heads, exact-head CI and route-scope reconciliation (2026-12-01T08:09Z)
 
 Starting Master HEAD `e607eddb51561e387ad514a274a5d32e0414b0c6` (parent `4aac873e2c9ec4641b9ac01a4d50fe21327dc602`). Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Routing manifest `e4db324315a1b3543fec17a148fbf960170fcb29` remains DRAFT_REVIEW_ONLY / 11 routes / Master target null. PR #288 is OPEN / DRAFT / UNMERGED, head e607eddb, base main@f4e8a891; 326/326 changed paths are under `coordination/phoenix/`.
