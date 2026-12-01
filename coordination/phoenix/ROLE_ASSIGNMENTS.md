@@ -1,3 +1,14 @@
+## PHX-MASTER UTC23 — exact refs, branch protection and live role PR/CI refresh (2026-12-01T23:37:45Z)
+
+- Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `c7f0b351d6fb4d4126b0fb26e45e4f7b2283dd16`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- Branch API: `main`, legacy development and active v0.6 all return `protected=false`, `protection.enabled=false`, required checks enforcement off; rulesets `[]`. Master branch protection NOT CHECKED. Repository admin action required before any merge.
+- #238 `0496482a` Windows Release PASS; #239 `d83b715b` native + build PASS; #240 `a7d113fb` build + native-auth PASS but stale base/mergeable=false; #248 `a1f80f30` build FAIL; #252 `c82705f2` build PASS; #254 `4bc1011a` focused/Mbed/native/build PASS; #255 `d01fd164` Windows Release PASS (physical COM NOT TESTED); #289 `68928774` build + native-auth PASS.
+- #290 `5c29d159` synthetic PASS (native COM NOT INVOKED); #291 `bf339a76` no exact-head run / mergeable=false; #292 `75a3f66d` no exact-head run / mergeable=false / stale Master base; #328 `10fc200b` build FAIL while API21/23, native-auth and APK identity PASS.
+- HARDWARE #389 `32547c0c`, #392 `c108f2c5`, #393 `da107d04`: Poll/Native PASS, Full FAIL. #394 `e7392f47`: Poll PASS, Full FAIL, stale base/mergeable=false. #395 docs `8dd001a9`, source/test `a2e9133d`: Poll PASS 3/3; Full FAIL at Controller parity after 14/14 target builds PASS; downstream signing/release skipped.
+- CORE source/branches untouched; role ownership and shared append-only handover contract unchanged. Full run URLs and exact heads are in the [UTC23 report](PHX_MASTER_UTC23_20261202_BRANCH_PROTECTION_ROLE_CI_AND_COE26_EXACT_TREE_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC22 — exact refs, role CI and current owner routing (2026-12-01T22:01:55Z)
 
 Master start HEAD `9d3e159e6cd44342eac316888f60854157b910da`; Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. PR #288 remains OPEN / DRAFT / UNMERGED at the Master branch head; base `main@f4e8a891` is one commit behind live main, with only the unrelated added path `promp CallerID`. No rebase or retarget.

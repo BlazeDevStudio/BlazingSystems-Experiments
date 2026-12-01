@@ -1,3 +1,11 @@
+## UTC23 — branch-protection and exact-tree audit
+
+- [PHX-MASTER UTC23 branch protection, role CI and COE #26 exact-tree revalidation](PHX_MASTER_UTC23_20261202_BRANCH_PROTECTION_ROLE_CI_AND_COE26_EXACT_TREE_REVALIDATION.md)
+- New governance finding: Experiments main, legacy development and active v0.6 branch report `protected=false`; rulesets endpoint is empty. Master branch protection NOT CHECKED.
+- COE #26 remains FROZEN / NO STAGING; 102/205 explicit routes; 103 uncovered; source pin stale; five workflows CANCELLED.
+- #395 current docs head `8dd001a9`: Poll PASS 3/3; Full FAIL at Controller parity after 14/14 target builds PASS.
+- Master route-verifier unit tests 15/15 PASS locally; full suite/Actions NOT RUN. Strict NO CODEX. PRODUCTION NO-GO.
+
 ## UTC22 — COE #26 live-main provenance and route audit
 
 - [Full report](PHX_MASTER_UTC22_20261202_COE26_LIVE_MAIN_IMPORT_IDENTITY_AND_LICENSE_AUDIT.md): exact historical-vs-live source tree identity, 46/15 intake count correction, 102/205 route coverage, test/license/Android/Rental/Pisonet import gaps, current role CI and no-staging disposition.

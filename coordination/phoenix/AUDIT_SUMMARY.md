@@ -1,3 +1,16 @@
+## PHX-MASTER UTC23 — branch protection, exact-head role CI and COE #26 tree revalidation (2026-12-01T23:37:45Z)
+
+- Master head before this audit: `c7f0b351d6fb4d4126b0fb26e45e4f7b2283dd16`; write scope remained `coordination/phoenix/` only.
+- **New governance blocker:** GitHub branch metadata reports `protected=false` and `protection.enabled=false` for default `main`, legacy development and active v0.6 foundation; repository rulesets endpoint is empty. Master branch protection itself remains NOT CHECKED. No merge.
+- Current refs: Experiments main `6be5d19b`; legacy development `aad3aade`; active v0.6 `2fbd2475`; COE main `a6513ab4`; COE #26 `b382d233`.
+- Role PR exact heads and Actions were refreshed. #395 docs `8dd001a9`: Poll PASS 3/3; Full FAIL at Controller parity after 14/14 target builds PASS. #248, #328, #389, #392, #393, #394 also retain exact-head Full/build failures; #291/#292 have no exact-head workflow run.
+- COE #26 re-audit: 102/205 routes, 103 uncovered; historical rootfs 46 exact + 15 derived; current-main rootfs 25 exact + 28 derived; test, Android, Rental, Pisonet, Hardware and license gaps persist. Five candidate workflows CANCELLED. **FROZEN / NO STAGING.**
+- Exact Master route-verifier unit test blobs: 15/15 PASS locally; full Master suite and Actions NOT RUN.
+- Private Drive registry v11/newer corrections NOT_RECOVERED; no Drive read connector surfaced. Strict NO CODEX. CORE remains untouched.
+- **PRODUCTION NO-GO.** Full evidence: [UTC23 report](PHX_MASTER_UTC23_20261202_BRANCH_PROTECTION_ROLE_CI_AND_COE26_EXACT_TREE_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC21 terminal correction — HARDWARE #395 latest docs head (2026-12-01T21:58:30.208Z)
 
 At current #395 head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8` (four handover/ledger-only paths changed from #05a59; AST module-contract blob unchanged at `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`):

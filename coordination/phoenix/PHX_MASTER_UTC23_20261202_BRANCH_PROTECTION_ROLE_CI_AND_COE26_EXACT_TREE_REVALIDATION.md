@@ -99,3 +99,8 @@ Master branch workflow lookup for `c7f0b351d6fb4d4126b0fb26e45e4f7b2283dd16` ret
 5. Registry custodian: provide authorized v11 and newer corrections through a readable Drive connector.
 
 **PRODUCTION NO-GO** until independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates are independently evidenced. No merge, release, flash, secret provisioning, payment operation, financial migration, physical test or customer cutover occurred.
+
+
+## Append-only placement correction
+
+The initial UTC23 commit `06c7ddfb5476b3d2140f1fda4aca36f8d77740d9` used repository-root-relative tree paths and briefly created these five audit files at the repository root. This follow-up commit removes those root entries and writes the same content under `coordination/phoenix/`. The initial commit remains in history; the final branch tree and PR diff are verified to keep every changed path inside `coordination/phoenix/`. No subsystem or destination source was touched.

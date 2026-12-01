@@ -1,3 +1,20 @@
+## UTC23 — branch protection and current COE/role integration gates (2026-12-01T23:37:45Z)
+
+| Governance target | Live result |
+|---|---|
+| Experiments `main` | `protected=false`; required checks enforcement off |
+| Legacy `blazepwifi-v0.5.3-development` | `protected=false`; required checks enforcement off |
+| Active `blazepwifi-v0.6.0-audit-foundation` | `protected=false`; required checks enforcement off |
+| Repository rulesets | Empty array |
+| Master branch protection | NOT CHECKED |
+| PR #288 | OPEN / DRAFT / UNMERGED; no rebase/merge |
+
+COE #26 remains FROZEN / NO STAGING. Current route coverage is 102/205 (103 uncovered); manifest source pin differs from live main, destination pin matches candidate. Exact-tree route counts: historical rootfs 46/15; current-main rootfs 25/28; historical QA tests 2 exact / 2 derived / 145 missing; current-main QA 1 exact / 3 derived / 34 missing; Android 983 missing; Rental server 11 missing; Pisonet 19 missing; both Hardware routes 2 source-only each. Five missing licenses plus unrouted root NOTICE remain blockers. All five destination workflows CANCELLED.
+
+HARDWARE #395 current docs head `8dd001a9`: Poll PASS 3/3; Full FAIL Controller parity after 14/14 target builds PASS. QA owns deny-only assertion; CORE owns authenticated producer semantics; HARDWARE retains firmware/source ownership. Other exact role CI and stale-base states are in the UTC23 report. No source owner or migration route changed.
+
+---
+
 ## UTC22 in-hour cross-role shared-surface matrix (2026-12-01T22:40:56Z)
 
 | Shared path | Owner PR overlap | Exact disposition |
