@@ -61,6 +61,10 @@ def uses_unbounded_execution_api(source: str, label: str) -> bool:
         "asyncio",
         "ctypes",
         "concurrent",
+        # The built-in POSIX module exposes system/fork/exec outside os.
+        "posix",
+        # CPython's low-level fork/exec primitive bypasses subprocess imports.
+        "_posixsubprocess",
     }
     dynamic_call_names = {
         "__import__",
