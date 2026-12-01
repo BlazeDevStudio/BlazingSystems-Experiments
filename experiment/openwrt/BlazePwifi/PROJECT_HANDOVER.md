@@ -1927,3 +1927,31 @@ Pre-correction exact-head evidence at 2eb05f4f6fd782a8d835685e271eff74fc0ac582:
 Exact-head Poll/Native/Full on corrected source/test head 2d926703f681c1955030190a8d73079927b6995b and the following documentation-synchronized head are PENDING at this record. Coin and relay remain DENIED. Controller config_revision producer semantics/golden vectors and QA parity remain outside Hardware authority. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
 
 **Next exact action:** finish the narrow handover sync, run exact-head Poll/Native/Full, inspect the ESP32 source-contract result and retry only transient toolchain downloads; if Full reaches the controller parity gate, route it to CORE/QA without adding a placeholder field or weakening assertions. No merge, rebase, force-push, flashing, reset, live payment, migration, signing or deployment.
+
+
+## PHX-HARDWARE UTC15 follow-up — branch-specific mutation-anchor corrections
+
+**Recorded:** 2026-12-01T15:50Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**PR:** #393 OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard  
+**Current source/test SHA:** 4c35694acd3b3724b36608de01c4719f5b56a55a  
+**Parent:** 2f129c79290a161c4ae3e8574cade422af61b2d0
+
+Two test-harness false negatives were found and corrected without changing firmware behavior:
+
+1. At pre-correction source head 2eb05f4f6fd782a8d835685e271eff74fc0ac582, the GPIO persistence-order check searched for saveConfig() and missed the real ESP32 call saveConfig(candidate). Commit 2d926703f681c1955030190a8d73079927b6995b recognizes both saveCfg( and saveConfig( and adds a persistence-call-removal mutation.
+2. At docs head da4a6f8f023793afaa17dc3be9889c7fb190834d, Poll #46682950903 exact-source job 142769028716 failed because the invalid-return mutation removed the first return in the ESP32 save handler (the earlier timing-validation return), leaving the GPIO-invalid return intact. Commit 2f129c79290a161c4ae3e8574cade422af61b2d0 now targets the return immediately after the GPIO 400 response following validRuntimePins().
+3. At source head 2f129c79290a161c4ae3e8574cade422af61b2d0, Poll #46683414347 exact-source job 142770700458 and PR Poll #46683429356 exact-source job 142770748905 failed in esp32_timing_bounds_lab.py: the boot-deny mutation regex expected the old direct begin() startup form and could not match the new runtimePinConfigValid fail-closed branch followed by checked coinPulseCapture.begin(). The live setup still calls denyRemoteControl() before portal/network activity, and validate_boot_fail_closed_contract() passed before the mutation-anchor error. Commit 4c35694acd3b3724b36608de01c4719f5b56a55a updates the Hardware-owned mutation anchor to preserve both failClosedCoinCapture branches while removing only the deny call; no firmware sketch/header changed.
+
+Exact evidence read:
+- Poll at 2f129c: #46683414347 and #46683429356 fail only at the stale ESP32 boot-deny mutation anchor; PSA 3.3.13 passes, while the 4.0.0 PR attempt also encountered transient toolchain download HTTP 618.
+- Native at 2f129c: #46683429276 PASS.
+- Full at da4a6f: #46682965230 passes CI-0701 and handover freshness, then fails QA-owned Controller protocol parity at validation job 142769597282 step 14. Nine of 14 target jobs passed; five were cancelled after validation failure.
+- Full at 2f129c: #46683430045 fails mandatory handover freshness at validation job 142771245341 step 3 because the branch had advanced to 2f129c after the prior docs sync. Target jobs were still in progress at readback; no target matrix or parity result is transferred.
+
+Current exact-head Poll/Native/Full on 4c35694acd3b3724b36608de01c4719f5b56a55a and the next docs-synchronized head remain PENDING. These corrections are test-lab changes only; no coin, relay, finance, controller API, journal, migration, signer, witness or COE behavior changed.
+
+Coin/relay remain DENIED. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
+
+**Next exact action:** synchronize the current test head into the narrow handover and append-only ledger, then run exact-head Poll/Native/Full. If Poll passes and Full reaches controller parity, leave the config_revision producer contract with CORE and the semantic assertion with QA; do not add a placeholder or weaken tests.
