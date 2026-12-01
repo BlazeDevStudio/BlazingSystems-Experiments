@@ -164,6 +164,31 @@ def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
     return observed_samples, poll_count
 
 
+
+
+def verify_interrupt_capture_marker_mutations(source: str, board: str) -> int:
+    """Reject valid C++ interrupt-call formatting variants in the source gap guard."""
+    probes = (
+        ("attachInterrupt-space", "void phxProbe() { attachInterrupt (0, coinIsr, CHANGE); }"),
+        ("attachInterruptArg-newline", "void phxProbe() { attachInterruptArg\\n(0, coinIsr, nullptr, CHANGE); }"),
+        ("gpio-isr-newline", "void phxProbe() { gpio_isr_handler_add\\n(runCoinPin, coinIsr, nullptr); }"),
+    )
+    for label, probe in probes:
+        mutant = source + "\\n" + probe + "\\n"
+        try:
+            assert_first_pulse_gap_source(mutant, board)
+        except AssertionError as error:
+            if "coin interrupt capture path changed" not in str(error):
+                raise
+        else:
+            raise AssertionError(f"{board}: interrupt marker mutation accepted: {label}")
+
+    # Comments and string literals are not executable capture paths.
+    decoy = source + "\\n// attachInterrupt (0, coinIsr, CHANGE);\\nconst char *note = \\\"gpio_isr_handler_add (\\\";\\n"
+    assert_first_pulse_gap_source(decoy, board)
+    return len(probes)
+
+
 def assert_first_pulse_gap_source(source: str, board: str) -> None:
     """Confirm the idle blocking-poll path still precedes the first coin sample.
 
@@ -493,15 +518,18 @@ def verify_schedule_model() -> tuple[int, int]:
 def main() -> int:
     mutation_count = 0
     deny_mutation_count = 0
+    interrupt_mutation_count = 0
     for board, path in SKETCHES.items():
         source = path.read_text(encoding="utf-8")
         assert_poll_window_guard(source, board)
         assert_first_pulse_gap_source(source, board)
+        interrupt_mutation_count += verify_interrupt_capture_marker_mutations(source, board)
         assert_deny_only_poll_preflight(source, board)
         mutation_count += verify_mutations(source, board)
         deny_mutation_count += verify_deny_only_poll_mutations(source, board)
 
     print("P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent")
+    print(f"FIRST_PULSE_INTERRUPT_MARKER_MUTATIONS_REJECTED cases={interrupt_mutation_count}")
     observed, loop_ticks = verify_schedule_model()
     print("POLL_WINDOW_DEFERRAL_SOURCE_PASS boards=2")
     print("POLL_DENY_ONLY_PREFLIGHT_SOURCE_PASS boards=2")
