@@ -315,6 +315,26 @@ def main() -> int:
         + "    lookup(__builtins__, '__import__')('subprocess').Popen(['true'])",
         1,
     )
+    dynamic_builtins_subscript_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    __builtins__['__import__']('subprocess').Popen(['true'])",
+        1,
+    )
+    dynamic_globals_subscript_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    globals()['__builtins__']['__import__']('subprocess').Popen(['true'])",
+        1,
+    )
+    dynamic_exec_chain_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    first_launch = exec\n"
+        + "    second_launch = first_launch\n"
+        + "    second_launch(\"import subprocess; subprocess.Popen(['true'])\")",
+        1,
+    )
     dynamic_hosts = (
         dynamic_builtin_import_host,
         dynamic_importlib_host,
@@ -326,6 +346,9 @@ def main() -> int:
         dynamic_compile_exec_host,
         dynamic_exec_alias_host,
         dynamic_getattr_alias_host,
+        dynamic_builtins_subscript_host,
+        dynamic_globals_subscript_host,
+        dynamic_exec_chain_host,
     )
     if any(mutated == host_harness for mutated in dynamic_hosts):
         raise AssertionError("dynamic-import mutation fixture did not apply")
@@ -454,6 +477,27 @@ def main() -> int:
             runner,
             source_contract,
             dynamic_getattr_alias_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-builtin-table-import",
+            runner,
+            source_contract,
+            dynamic_builtins_subscript_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-globals-builtin-table-import",
+            runner,
+            source_contract,
+            dynamic_globals_subscript_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-chained-dynamic-exec-alias",
+            runner,
+            source_contract,
+            dynamic_exec_chain_host,
             mutation_suite,
         ),
         (
