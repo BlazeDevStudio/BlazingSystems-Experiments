@@ -1,3 +1,18 @@
+<!-- PHX-HW-20261201T04Z-POINTER-ISR-SCALAR-GUARD:START -->
+> **PHX-HARDWARE UTC04 — pointer-declarator false-positive corrected (source/test `911b24f5b066268e8bd7235e47ccb37d0342421c`).** The host ISR source guard previously accepted `volatile T *p` as a volatile scalar, although volatile qualifies the pointee rather than the pointer object. A new coin-pin pointer-only fixture reproduced the false positive: RED exact-source job `142390713431` in [Poll #46573671613](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46573671613) failed as intended. The fix removes pointer declarators from the scalar declaration pattern and documents the conservative boundary.
+>
+> - Exact-source job `142391105512`, [Poll #46573790139](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46573790139): **PASS**.
+> - ESP32 PSA 3.3.13 job `142391105873`: **PASS**.
+> - ESP32 PSA 4.0.0 job `142391105864`: **PASS**.
+> - [Native #46573790129](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46573790129), job `142391163336`: **PASS**.
+> - Both sketches: inert ISR decoys 8/8 each (16/16 total); valid coin markers 6/6; non-coin decoys 6/6; deny-only mutations 8/8; poll-window mutations 14/14; six-case pulse boundary matrix PASS with `MODEL_ONLY=1`.
+>
+> **Scope:** host/source guard only. No firmware sketch/runtime, GPIO actuation, controller API, financial path, NVS/LittleFS schema, signer, witness, or COE destination changed. Coin/relay remain DENIED; first-pulse remains SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+>
+> **Next:** inspect synchronized docs-head Full to terminal status. CORE owns authenticated `config_revision` producer semantics/golden vectors; QA owns independent parity; MASTER coordinates first-pulse architecture and canonical #239/#254 stack.
+> [UTC04 report](docs/handover/2026-12-01-hw-pointer-isr-scalar-guard-utc04.md)
+<!-- PHX-HW-20261201T04Z-POINTER-ISR-SCALAR-GUARD:END -->
+
 <!-- PHX-HW-20261201T03Z-EXACT-HEAD-FULL-TERMINAL:START -->
 > **PHX-HARDWARE UTC03 — exact docs-head Full terminal result.** Observed `2026-12-01T03:52:40.991Z` (`2026-12-01 11:52:40 Asia/Manila`). PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) was OPEN / DRAFT / UNMERGED at tested docs HEAD `0e904ff14acfa148e1b9322fa83f3ba64ec394eb`; source/test HEAD `bd716955ea3b0a55948d65a611b13daa0a95cea2`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
 >
