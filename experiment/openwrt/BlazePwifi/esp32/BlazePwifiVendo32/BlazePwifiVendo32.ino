@@ -34,10 +34,6 @@ struct LegacyPendingRecord {
 
 static const uint32_t LEGACY_PENDING_MAGIC=0x42504332;
 BpPendingSequence pendingSequenceState;
-
-BLAZE_COIN_CAPTURE_ISR_ATTR void coinPulseIsr() {
-  coinPulseCapture.recordFromIsr(millis(), runDebounceMs);
-}
 Config cfg;
 Preferences prefs;
 WebServer web(80);
@@ -50,6 +46,9 @@ int runCoinPin=27, runLedPin=2, runRelayPin=26, maxWifiRetries=6, wifiFailures=0
 uint16_t runDebounceMs=40, runPulseGroupMs=400;
 String activeTarget, pendingTarget, pendingNonce, setupApName;
 CoinPulseCapture coinPulseCapture;
+BLAZE_COIN_CAPTURE_ISR_ATTR void coinPulseIsr() {
+  coinPulseCapture.recordFromIsr(millis(), runDebounceMs);
+}
 
 String hexDigest(const String &s){
   unsigned char out[32]; char buf[65];
