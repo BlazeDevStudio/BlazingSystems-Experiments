@@ -314,6 +314,71 @@ def main() -> int:
         + "    launch_code(\"import subprocess; subprocess.Popen(['true'])\")",
         1,
     )
+
+    unbounded_os_system_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import os as process_api\n"
+        + "    process_api.system('true')",
+        1,
+    )
+    unbounded_os_popen_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    from os import popen as launch\n"
+        + "    launch('true')",
+        1,
+    )
+    unbounded_os_spawn_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import os as process_api\n"
+        + "    process_api.spawnv(process_api.P_WAIT, '/bin/true', ['true'])",
+        1,
+    )
+    unbounded_sys_modules_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import sys as runtime_api\n"
+        + "    runtime_api.modules['subprocess'].Popen(['true'])",
+        1,
+    )
+    unbounded_multiprocessing_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import multiprocessing as process_api\n"
+        + "    process_api.Process(target=lambda: None).start()",
+        1,
+    )
+    unbounded_pty_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import pty as process_api\n"
+        + "    process_api.spawn(['true'])",
+        1,
+    )
+    unbounded_asyncio_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import asyncio as process_api\n"
+        + "    process_api.create_subprocess_exec('true')",
+        1,
+    )
+    unbounded_ctypes_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import ctypes as native_api\n"
+        + "    native_api.CDLL(None).system('true')",
+        1,
+    )
+    unbounded_concurrent_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    import concurrent.futures as process_api\n"
+        + "    process_api.ProcessPoolExecutor().submit(lambda: None)",
+        1,
+    )
+
     dynamic_hosts = (
         dynamic_builtin_import_host,
         dynamic_importlib_host,
@@ -329,6 +394,15 @@ def main() -> int:
         dynamic_globals_subscript_host,
         dynamic_exec_chain_host,
         dynamic_exec_reverse_chain_host,
+        unbounded_os_system_host,
+        unbounded_os_popen_host,
+        unbounded_os_spawn_host,
+        unbounded_sys_modules_host,
+        unbounded_multiprocessing_host,
+        unbounded_pty_host,
+        unbounded_asyncio_host,
+        unbounded_ctypes_host,
+        unbounded_concurrent_host,
     )
     if any(mutated == host_harness for mutated in dynamic_hosts):
         raise AssertionError("dynamic-import mutation fixture did not apply")
@@ -499,6 +573,70 @@ def main() -> int:
             runner + "\nif __name__ == \"__main__\":\n    main()\n",
             source_contract,
             host_harness,
+            mutation_suite,
+        ),
+
+        (
+            "host-harness-os-system-process-launch",
+            runner,
+            source_contract,
+            unbounded_os_system_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-os-popen-process-launch",
+            runner,
+            source_contract,
+            unbounded_os_popen_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-os-spawn-process-launch",
+            runner,
+            source_contract,
+            unbounded_os_spawn_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-sys-modules-subprocess-lookup",
+            runner,
+            source_contract,
+            unbounded_sys_modules_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-multiprocessing-process-launch",
+            runner,
+            source_contract,
+            unbounded_multiprocessing_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-pty-process-launch",
+            runner,
+            source_contract,
+            unbounded_pty_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-asyncio-subprocess-launch",
+            runner,
+            source_contract,
+            unbounded_asyncio_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-ctypes-native-process-launch",
+            runner,
+            source_contract,
+            unbounded_ctypes_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-concurrent-process-pool-launch",
+            runner,
+            source_contract,
+            unbounded_concurrent_host,
             mutation_suite,
         ),
     )
