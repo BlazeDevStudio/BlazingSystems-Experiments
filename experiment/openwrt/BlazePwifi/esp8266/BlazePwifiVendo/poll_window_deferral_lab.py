@@ -790,6 +790,37 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
                 ) from error
             raise
 
+    # A diagnostic read is not event consumption. The loop must make a
+    # control-flow decision and clear/consume the captured state in that branch.
+    consumption_decoys = (
+        ("diagnostic-only-read", "Serial.println(coinPulseCount);"),
+        ("condition-without-disposition",
+         'if (coinPulseCount > 0) { Serial.println("coin pulse observed"); }'),
+    )
+    for label, loop_statement in consumption_decoys:
+        prepared = "volatile uint32_t coinPulseCount=0;\\n" + source
+        loop = extract_function(prepared, "void loop()")
+        loop_with_decoy = loop.replace(
+            "{",
+            "{\\n  " + loop_statement + "\\n",
+            1,
+        )
+        if loop_with_decoy == loop:
+            raise AssertionError(f"{board}: consumption decoy could not add loop read: {label}")
+        prepared = prepared.replace(loop, loop_with_decoy, 1)
+        mutant = (
+            prepared + "\\nvoid coinIsr() { coinPulseCount++; }\\n"
+            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\\n"
+        )
+        try:
+            assert_first_pulse_gap_source(mutant, board)
+        except AssertionError as error:
+            if "coin interrupt capture path changed" in str(error):
+                raise AssertionError(
+                    f"{board}: non-consuming coin ISR read was misclassified as capture: {label}"
+                ) from error
+            raise
+
     # A pointer-to-volatile declaration does not make the pointer object volatile.
     # It must not be mistaken for a scalar ISR counter by the source guard.
     pointer_prepared = (
