@@ -1,3 +1,8 @@
+## PHX-MASTER UTC20 terminal correction
+
+HARDWARE #395 docs head `626779153f88867305a0c8aa44b2b313af2d6606` has Poll #46741485978 PASS 3/3 and Full #46741486098 terminal FAIL at Controller parity step 14 after 14/14 target/platform builds passed. The prior 9/14 in-progress snapshot is superseded; HARDWARE must refresh its PR description. Production remains NO-GO.
+
+
 ## PHX-MASTER UTC20 post-commit correction
 
 HARDWARE advanced #395 to docs-only head `626779153f88867305a0c8aa44b2b313af2d6606`; source/test remains `ad92c98cb351932d59a4e8334028a03fdcfdde0d`. New docs-head Polls #46741485978 and #46741483844 PASS 3/3. Full #46741486098 remains IN PROGRESS at latest readback, with CI-0701 PASS, parity validation FAIL, and 9/14 target jobs complete. The prior #0776 Full terminal result remains 14/14 targets PASS with parity failure. HARDWARE refreshed its own PR description; Master did not edit Hardware files.

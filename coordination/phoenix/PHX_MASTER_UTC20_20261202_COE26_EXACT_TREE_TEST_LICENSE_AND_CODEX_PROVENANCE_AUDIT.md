@@ -1,3 +1,14 @@
+## PHX-MASTER UTC20 terminal correction — current HARDWARE #395 docs head
+
+This terminal readback supersedes the earlier in-progress status for docs successor `626779153f88867305a0c8aa44b2b313af2d6606`.
+
+- Current #395 head: `626779153f88867305a0c8aa44b2b313af2d6606`; source/test remains `ad92c98cb351932d59a4e8334028a03fdcfdde0d` (docs-only successor).
+- Poll [#46741485978](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46741485978) PASS 3/3.
+- Full [#46741486098](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46741486098) is now **COMPLETED / FAILURE**. Validation job `142979744911` fails at Controller protocol parity step 14. All **14/14 target/platform jobs PASS** (including ESP32, ESP8266, Android, Ruijie, Orange Pi and x86); downstream update/simulation/sign/release/publication jobs are skipped.
+- The earlier 9/14 / five-running statement in the docs-successor snapshot is superseded by this terminal result. The current PR #395 description still reflects the in-progress readback and must be refreshed by HARDWARE; MASTER did not edit Hardware-owned files.
+- Previous docs head `0776e22c` also terminally failed at parity after 14/14 target jobs passed. The parity mismatch remains QA-owned; CORE owns future authenticated revision producer semantics. Coin/relay remain DENIED.
+
+
 ## PHX-MASTER UTC20 post-commit live-head correction — HARDWARE #395 docs successor
 
 A newer Hardware-owned docs-only successor was observed after the initial UTC20 audit commit. This correction supersedes only the #395 head/CI snapshot; it does not change the earlier source/test finding or the COE migration audit.

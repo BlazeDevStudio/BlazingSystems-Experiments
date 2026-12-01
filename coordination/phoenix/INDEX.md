@@ -1,3 +1,9 @@
+## UTC20 terminal correction — HARDWARE #395
+
+- Current docs head `626779153f88867305a0c8aa44b2b313af2d6606`: Poll #46741485978 PASS 3/3; Full #46741486098 terminal FAIL at Controller parity after 14/14 target/platform jobs passed.
+- The earlier in-progress / 9-of-14 snapshot is superseded. HARDWARE owns its PR description refresh.
+
+
 ## UTC20 post-commit correction
 
 - HARDWARE #395 docs successor: `626779153f88867305a0c8aa44b2b313af2d6606`; source/test remains `ad92c98cb351932d59a4e8334028a03fdcfdde0d`.
