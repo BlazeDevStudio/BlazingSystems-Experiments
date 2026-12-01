@@ -106,3 +106,14 @@ Updated UTC: 2026-12-01T18:58:59.816Z
 Docs-head Poll #46721113498 PASS 3/3; exact-source 142906498566, PSA 4.0.0 142906498885 and PSA 3.3.13 142906499002 PASS. Ledger prefix check PASS (base 1,273,263 bytes; candidate 1,276,700; appended 3,437) and HANDOVER_SYNC_PASS. Docs-head Full #46721113465 terminal FAIL at QA-owned Controller protocol parity, validation job 142908150991 step 14, after mandatory handover freshness and HND-0700 pass. All 14/14 target/platform jobs PASS, including ESP8266 142908151070, ESP32 142908151088 and Android 142908151097; downstream update/simulation/sign/release jobs skipped. This failure is not caused by the Hardware-owned AST guard. No firmware .ino/.h or runtime behavior changed. Native journal NOT RUN; physical acceptance NOT TESTED; coin/relay DENIED; production NO-GO.
 
 Updated UTC: 2026-12-01T19:05:58.125Z
+
+
+## UTC19 follow-on — dynamic execution and builtin-alias guard
+
+- Source/test HEAD \`4f989ae6ba52f9d612e6e3d73899ad004f3b97be\`; test-first RED Poll #46724357764 exact-source job 142918086188 failed on direct \`exec\` bypass.
+- The final AST guard rejects direct \`exec\`, \`compile\`, \`eval\`, \`getattr\`, \`globals\`, \`locals\`, \`vars\`, \`__import__\`, \`__builtins__\` access, importlib/builtins roots, and alias creation for those APIs. The alias rule is a direct assignment check rather than a bounded chain walk.
+- Exact-head Poll #46725633765 PASS 3/3: exact-source 142922689432, PSA 3.3.13 142922689941, PSA 4.0.0 142922690112. Exact-source rejects 24/24 module-boundary mutations; both board GPIO policy/failure-injection suites PASS. Append-only ledger guard and HANDOVER_SYNC_PASS also pass.
+- Full #46725633723 CI-0701 PASS, but validation job 142923086501 failed the mandatory handover freshness gate because this update was not yet committed; target matrix was still running. Rerun Full after this documentation commit. This is not a parity result.
+- No firmware sketch/header or runtime behavior changed. Coin/relay DENIED; native journal NOT RUN; physical acceptance NOT TESTED; production NO-GO.
+
+Updated UTC: 2026-12-01T19:25:31.918Z
