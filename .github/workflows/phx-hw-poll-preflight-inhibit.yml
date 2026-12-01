@@ -75,9 +75,9 @@ jobs:
       - name: Compile source-extracted poll, startup-deny and actual GPIO writer polarity regression
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
       - name: Verify synchronous poll defers during active coin windows and pending journal
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py
       - name: Verify timestamp-preserving bounded coin ISR capture and blocked-poll bursts
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py
-        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py
       - name: Model ESP32 Preferences partial-commit reboot states (host only)
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_lab.py
       - name: Verify ESP32 NVS contract/runner module boundary
