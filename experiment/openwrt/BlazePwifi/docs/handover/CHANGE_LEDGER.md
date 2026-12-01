@@ -4434,3 +4434,14 @@ BLAZE-COMMS/1 checkpoint:
 - Pre-fix Poll #46617142176 had zero jobs; Native #46617153268 job 142537114271 PASS; Full #46617153355 failed handover freshness job 142537432957, while 14/14 target/platform builds passed. No repaired-head test result is claimed here.
 - No runtime, credit, relay, finance, journal, signer, witness, migration, COE or production behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; PRODUCTION NO-GO.
 - Next: sync canonical handovers, then exact-head Poll/Native/Full and source-contract inspection.
+
+
+## 2026-12-01T11:07Z — PHX-HARDWARE #392 capture drain-race regression
+
+- Source/test commit: `0e350822b6311b6d451cf606d0c64ba509503bb6`; test blob `a100d278519463df280a2663170e04cbf8301d0f`.
+- Added board-specific source assertions that the ISR/task critical section covers timestamp copy and queue reset before unlock; negative mutations reject unlock-before-copy and unlock-before-reset.
+- Added a deferred edge-during-drain host model and explicit single-edge, valid multi-pulse group, two-burst, queue-capacity, debounce and rollover cases. Failure injection: 15 mutations per board / 30 total.
+- Prior exact docs head d235340: Poll #46632289939 3/3 PASS; Native #46632290401 PASS; Full #46632290031 failed mandatory ledger freshness, while 14/14 target/platform jobs passed. Controller parity was not reached.
+- Canonical ledger blob `011a47f9c4000aee53fc32e3020b6102bec15b0e` was fetched in full and this record is appended after the exact original bytes; no prior ledger content was changed.
+- No firmware runtime, API, journal schema, credit, relay, finance, signer, witness, migration, COE or production operation changed. Models SIMULATED; physical acceptance NOT TESTED; coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- Next: exact-head Poll/Native/Full on the new docs head; verify drain-race tests and let Full reach controller parity.
