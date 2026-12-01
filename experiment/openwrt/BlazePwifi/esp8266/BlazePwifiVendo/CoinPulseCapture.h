@@ -29,18 +29,28 @@ class CoinPulseCapture {
         _overflow(false),
         _lastAcceptedMs(0),
         _hasLastAccepted(false),
-        _pin(-1),
+        _interrupt(-1),
         _attached(false) {}
 
-  void begin(int pin, int edgeMode, void (*handler)()) {
-    if (_attached) detachInterrupt(digitalPinToInterrupt(_pin));
+  bool begin(int pin, int edgeMode, void (*handler)()) {
+    if (pin < 0 || handler == nullptr) {
+      detachIfAttached();
+      return false;
+    }
+    const int interrupt = digitalPinToInterrupt(pin);
+    if (interrupt < 0) {
+      detachIfAttached();
+      return false;
+    }
+    detachIfAttached();
     _count = 0;
     _overflow = false;
     _lastAcceptedMs = 0;
     _hasLastAccepted = false;
-    _pin = pin;
-    attachInterrupt(digitalPinToInterrupt(pin), handler, edgeMode);
+    _interrupt = interrupt;
+    attachInterrupt(_interrupt, handler, edgeMode);
     _attached = true;
+    return true;
   }
 
   void BLAZE_COIN_CAPTURE_ISR_ATTR recordFromIsr(uint32_t nowMs, uint16_t debounceMs) {
@@ -87,12 +97,18 @@ class CoinPulseCapture {
   }
 
  private:
+  void detachIfAttached() {
+    if (_attached) detachInterrupt(_interrupt);
+    _interrupt = -1;
+    _attached = false;
+  }
+
   volatile uint8_t _count;
   volatile bool _overflow;
   volatile uint32_t _lastAcceptedMs;
   volatile bool _hasLastAccepted;
   uint32_t _edgeTimes[kMaxPulses];
-  int _pin;
+  int _interrupt;
   bool _attached;
 #if defined(ESP32)
   portMUX_TYPE _mux = portMUX_INITIALIZER_UNLOCKED;

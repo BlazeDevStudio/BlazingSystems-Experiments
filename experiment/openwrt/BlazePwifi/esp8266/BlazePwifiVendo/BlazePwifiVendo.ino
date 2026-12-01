@@ -426,7 +426,9 @@ void setup(){
   runCoinPin=cfg.coinPin;runLedPin=cfg.insertLedPin;runRelayPin=cfg.relayPin;runCoinActiveLow=cfg.coinActiveLow;
   configureRuntimePins(runCoinPin,runRelayPin,runLedPin);
   denyRemoteControl();
-  coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);
+  if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {
+    failClosedCoinCapture("CRITICAL: coin interrupt pin or handler is invalid; admission disabled.");
+  }
   setupPortal();connectSta();
 }
 
