@@ -1,14 +1,17 @@
-## PHX-MASTER UTC01 final live-readback correction — HARDWARE #389 advanced to dd5677f5 (2026-12-01T02:01:51.082Z)
+## PHX-MASTER UTC01 final terminal correction — HARDWARE #389 at dd5677f5 (2026-12-01T02:15:42Z)
 
-At final live readback, HARDWARE PR #389 advanced again to docs HEAD `dd5677f509601e1f65bf7ba3c23fa640aa08b188`, parent `3d4f75fc48c1cc4d44d760a540ccd41ed0412ee4`, commit `docs(hw): normalize UTC01 handover markdown`. It changes only the four Hardware-owned handover files (`PROJECT_HANDOVER.md`, UTC01 handover note, `CHANGE_LEDGER.md`, `CURRENT_STATE.md`). MASTER did not edit these paths.
+At exact docs HEAD `dd5677f509601e1f65bf7ba3c23fa640aa08b188`, HARDWARE #389 is OPEN / DRAFT / UNMERGED; source/test SHA `3ccfaa8eeda50508e90181fef749fc3f79749a79`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`. The final docs commit normalizes the four Hardware-owned handover files; MASTER did not edit Hardware paths.
 
-Exact-head CI at `dd5677f5`:
+- Poll [#46557646375](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646375): PASS 3/3.
 - Native [#46557646184](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646184): PASS.
-- Poll [#46557646375](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646375): IN PROGRESS.
-- Full [#46557646175](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646175): IN PROGRESS.
-No exact-head Poll/Full result is claimed. The branch has advanced repeatedly during this Master activation; earlier-head failures/passes are not transferred to `dd5677f5`. At readback, PR #389 description still cites `e455d1f` and P0 #177 still cites `58bd980`; HARDWARE owns updating those pointers after the current exact-head CI settles.
+- Full [#46557646175](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646175): TERMINAL FAILURE at validation job `142336851396`, step 14 Controller protocol parity. Handover freshness passed; Android and 14/14 target/platform jobs passed; update bundle, simulations, signing, release and publication skipped.
+- Candidate ESP8266/ESP32 source blobs `b21e903e701f31f73b65caa132117273694cd992` / `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` lack `config_revision`; main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` / `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` contain one each; QA fixture `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires it at `tests/controllers.sh:21`.
+- CORE owns authenticated producer semantics/golden vectors; HARDWARE owns consumers/scheduling; QA owns independent assertions. No dummy field or weakened assertion. First-pulse remains SIMULATED; physical GPIO/electrical acceptance NOT TESTED; coin/relay DENIED.
+
+HARDWARE's exact terminal evidence is in P0 #177 [comment 7297306644](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7297306644). Earlier-head results are not transferred.
 
 ---
+
 ## PHX-MASTER UTC01 latest in-hour correction — HARDWARE #389 handover docs refreshed at 3d4f75fc (2026-12-01T01:59:34.256Z)
 
 The live HARDWARE PR #389 advanced to docs HEAD `3d4f75fc48c1cc4d44d760a540ccd41ed0412ee4`, commit `docs(hw): reconcile coin-pin interrupt guard evidence`, parent `3ccfaa8eeda50508e90181fef749fc3f79749a79`. It changes only four Hardware-owned handover files: `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`, `docs/handover/2026-12-01-hw-interrupt-marker-lexer-guard-utc01.md`, `docs/handover/CHANGE_LEDGER.md`, and `docs/handover/CURRENT_STATE.md`. MASTER did not edit them. The exact `PROJECT_HANDOVER.md` blob is `181114d6025c7b5661b9a8021afa99f4c9df41ed`; its new UTC01 section records the coin-pin matcher false-positive, corrected source commit `3ccfaa8e`, exact-source Poll/Native evidence, and explicitly says the pre-sync Full failed because the docs refresh had not yet occurred.
@@ -46,7 +49,7 @@ No exact-head Poll/Full conclusion is claimed. The prior head `97ebad64` Full [#
 
 ### Live refs and ownership
 - Experiments `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`.
-- Master starting HEAD `phoenix/master-coordination@111546b12eb4f1b74f91ba12168210ecc03741c0`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Main is 1 commit ahead / 0 behind, with only root file `promp CallerID` (943 additions); no rebase or retarget.
+- Master starting HEAD `phoenix/master-coordination@e3d3b8d61811e093d04077424fd13ba1f86af51f`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Main is 1 commit ahead / 0 behind, with only root file `promp CallerID` (943 additions); no rebase or retarget.
 - COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 branch `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12`.
 - `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`: 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER destination `null`. No ownership or route changed.
 
@@ -59,7 +62,7 @@ No exact-head Poll/Full conclusion is claimed. The prior head `97ebad64` Full [#
 | PISONET | #255 / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS; real adapter/pulse acceptance remains NOT TESTED. |
 | HARDWARE | #254 / `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Header [#46527107698](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107698), SHA256 [#46527107779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107779), Native [#46527107695](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107695), Full [#46527107807](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107807) PASS; lab-only, not hardware acceptance. |
 | HARDWARE | #283 / `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Quarantine [#45057637178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637178) PASS; Full [#45057637196](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637196) FAIL (ESP32 `mbedtls/sha256.h` missing). |
-| HARDWARE | #389 / `97ebad64acc4ddf9090350a51b4326fdcfa289e7` | Current Poll [#46555272828](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46555272828) PASS 3/3; Native [#46555272966](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46555272966) PASS; Full [#46555272940](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46555272940) terminal FAIL, detailed below. |
+| HARDWARE | #389 / `dd5677f509601e1f65bf7ba3c23fa640aa08b188` | Poll [#46557646375](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646375) PASS 3/3; Native [#46557646184](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646184) PASS; Full [#46557646175](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557646175) terminal FAIL at Controller protocol parity; Android and 14/14 target/platform jobs PASS; downstream stages skipped. |
 | QA | #290 / `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS; workflow does not invoke `NativeComInterfaceHandleLab`, so native COM test suite is NOT EXECUTED. |
 | QA | #292 / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned. |
 | RELEASE | #291 / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned. Keep DRAFT / UNMERGED. |
