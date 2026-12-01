@@ -292,8 +292,28 @@ def assert_poll_window_guard(source: str, board: str) -> None:
     if not interval:
         raise AssertionError(f"{board}: poll must retain the exact >1500 ms due boundary")
     sample = re.search(r"\bdigitalRead\s*\(\s*runCoinPin\s*\)", masked_loop)
-    if not sample or sample.start() <= poll.end():
-        raise AssertionError(f"{board}: coin sample must remain after the guarded poll block")
+    if sample is not None:
+        if sample.start() <= poll.end():
+            raise AssertionError(f"{board}: coin sample must remain after the guarded poll block")
+    else:
+        # Timestamped ISR capture replaces loop digitalRead on the first-pulse
+        # branch. The loop must drain only after the blocking poll's deny.
+        post_deny = re.search(
+            r"\bdenyRemoteControl\s*\(\s*\)\s*;",
+            masked_loop[poll.end():],
+        )
+        capture_drain = re.search(
+            r"\bprocessCapturedCoinPulses\s*\(\s*\)\s*;",
+            masked_loop[poll.end():],
+        )
+        if (
+            post_deny is None
+            or capture_drain is None
+            or capture_drain.start() <= post_deny.end()
+        ):
+            raise AssertionError(
+                f"{board}: ISR capture drain must remain after the guarded poll and post-poll deny"
+            )
     if not re.search(r"\bdelay\s*\(\s*2\s*\)", masked_loop):
         raise AssertionError(f"{board}: expected existing 2 ms loop yield is missing")
 
