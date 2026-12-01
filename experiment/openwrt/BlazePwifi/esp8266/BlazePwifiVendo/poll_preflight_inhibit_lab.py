@@ -146,10 +146,11 @@ def poll_guard_locations(source: str):
         last_post_guard = post_guard
 
     global_last_poll = brace + poll_matches[-1].start()
-    sample = masked_loop.find("digitalRead(runCoinPin)")
-    if sample < 0 or sample <= global_last_poll:
+    global_post_guard = brace + last_post_guard
+    drain = masked_loop.find("processCapturedCoinPulses();", global_last_poll)
+    if drain < 0 or drain <= global_post_guard:
         raise AssertionError(
-            "coin input sampling moved before/inside the blocking poll sequence"
+            "coin ISR queue must be drained after the blocking poll and post-poll deny"
         )
     return loop, first_pre_guard, poll_matches[0].start(), last_post_guard
 
@@ -488,10 +489,10 @@ def verify_board(name: str, path: Path):
     # must be rejected, not hidden by the first guarded site.
     poll_matches = _poll_call_matches(loop)
     poll_at = poll_matches[0].start() if poll_matches else -1
-    sample_at = mask_non_code(loop).find("digitalRead(runCoinPin)", poll_at)
-    if poll_at < 0 or sample_at < 0:
+    drain_at = mask_non_code(loop).find("processCapturedCoinPulses();", poll_at)
+    if poll_at < 0 or drain_at < 0:
         raise AssertionError(f"{name}: cannot place unguarded second-poll mutation")
-    mutated_loop = loop[:sample_at] + '    post("poll");\n    ' + loop[sample_at:]
+    mutated_loop = loop[:drain_at] + '    post("poll");\n    ' + loop[drain_at:]
     try:
         poll_guard_locations(mutated_loop)
     except AssertionError:
@@ -541,7 +542,7 @@ void loop() {
         (void)post("poll");
         denyRemoteControl();
     }
-    digitalRead(runCoinPin);
+    processCapturedCoinPulses();
 }
 '''
     poll_guard_locations(poll_source)
@@ -768,12 +769,12 @@ def verify_gpio_writer_handover():
 
 
 def verify_handover_record():
-    marker = "PHX-HARDWARE UTC13 PENDING DISPATCH DENY"
+    marker = "PHX-HARDWARE UTC06 FIRST-PULSE ISR CAPTURE"
     required = (
         BLAZEPWIFI / "PROJECT_HANDOVER.md",
         BLAZEPWIFI / "docs/handover/CURRENT_STATE.md",
         BLAZEPWIFI / "docs/handover/CHANGE_LEDGER.md",
-        BLAZEPWIFI / "docs/handover/2026-11-29-hw-pending-dispatch-deny-utc13.md",
+        BLAZEPWIFI / "docs/handover/2026-12-01-hw-first-pulse-isr-capture-utc06.md",
     )
     for path in required:
         content = path.read_text(encoding="utf-8")
@@ -781,7 +782,7 @@ def verify_handover_record():
             raise AssertionError(f"missing post-source handover checkpoint: {path}")
         if not re.search(r"source/test SHA:.*[0-9a-f]{40}", content, re.IGNORECASE):
             raise AssertionError(f"handover lacks exact source/test SHA: {path}")
-        if "pull/382" not in content:
+        if "pull/391" not in content:
             raise AssertionError(f"handover lacks PR reference: {path}")
     print("HANDOVER_SYNC_PASS PROJECT_HANDOVER CURRENT_STATE CHANGE_LEDGER")
 
