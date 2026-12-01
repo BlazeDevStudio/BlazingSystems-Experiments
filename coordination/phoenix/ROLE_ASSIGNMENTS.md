@@ -1099,3 +1099,43 @@ Content-based license review: first-party `LICENSE`, QRCode runtime license, and
 Cleanup #266 remains OPEN / 0-of-7. Private Drive registry v11 and newer corrections remain NOT_RECOVERED: exact-title Library search did not find the JSON and no Google Drive read connector is exposed; no older registry was substituted. The automation inventory shows another enabled hourly task titled `Blaze Hourly Production Development`; its equivalence to the user-named `Blaze Production Continuation` could not be established from the available task metadata. CORE remained untouched. Local Master suite was not run: `git ls-remote` failed because this runtime could not resolve `github.com`; GitHub tree/metadata/Actions inspection is not a local test execution.
 
 **Disposition:** PR #288 remains DRAFT / UNMERGED; COE #26 remains FROZEN; no subsystem source or destination source changed; PRODUCTION NO-GO.
+
+
+## PHX-MASTER UTC19 live owner / CI reconciliation — 2026-12-01T19:50:55.406Z
+
+### Exact repository and branch refs
+- Experiments default `main`: `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`.
+- Legacy development `blazepwifi-v0.5.3-development`: `aad3aade72c1156eecba1fed30907c6d0283b2c5`.
+- Active v0.6 foundation `blazepwifi-v0.6.0-audit-foundation`: `2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- Master branch before this checkpoint: `phoenix/master-coordination@fa0774e65f727b8aaf738d3ddad7b875942ad6ca`.
+- COE default `main`: `a6513ab4412b4c014eee2863e45cbe32d06cb243`; integration PR #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+
+### Exact role PR heads and observed Actions
+| Role | PR | Exact head | Observed exact-head CI |
+|---|---:|---|---|
+| CORE | #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build PASS [42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210); CORE source untouched by MASTER |
+| RENTAL | #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build PASS [43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229); native-auth instrumentation PASS [43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) |
+| RENTAL | #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build FAIL [45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468); API21/23 smoke PASS [45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364); native auth PASS [45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551); APK identity PASS [45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340) |
+| PISONET | #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release PASS [42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704); physical COM NOT TESTED |
+| QA | #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows Release workflow PASS [43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963); native COM lab NOT INVOKED |
+| QA | #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE | #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned |
+| HARDWARE | #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll PASS [46611649964](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46611649964); Native PASS [46611649801](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46611649801); Full FAIL [46611650243](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46611650243) |
+| HARDWARE | #392 | `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e` | Poll PASS [46649965241](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46649965241); Native PASS [46649965291](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46649965291); Full FAIL [46649965459](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46649965459) |
+| HARDWARE | #393 | `da107d04c9606e420624e1b5e9bce22b8ad7389d` | Poll PASS [46698887372](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46698887372); Native PASS [46698887817](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46698887817); Full FAIL [46698887322](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46698887322) at Controller parity |
+| HARDWARE | #394 | `e7392f47040bf16bfee1668c7eafd081afad7cdf` | Poll PASS [46673625253](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46673625253); Full FAIL [46673624995](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46673624995) |
+| HARDWARE | #395 | source/test `ad92c98cb351932d59a4e8334028a03fdcfdde0d`; docs `568fc873026179a71084629c31dafb2b91133719` | Docs-head Poll PASS [46729952130](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729952130); Full [46729952157](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729952157) was IN PROGRESS at readback; validation already failed Controller protocol parity and Android was still running, so no terminal 14/14 claim |
+
+### Stack and integration observations
+- #395 remains OPEN / DRAFT / UNMERGED, child of #393. Its source/test change is a host-lab AST boundary guard against dynamic import/evaluation APIs; docs head records the test-first change. No firmware `.ino`/`.h`, controller, journal, accounting, signer, witness, migration or COE files changed.
+- #395's PR description still references older source/docs SHAs and the prior queued run IDs; PHX-HARDWARE must refresh its own PR body after the current Full run is terminal. MASTER did not edit Hardware-owned files.
+- #394 base branch ref currently points to #393 head `da107d04`, while PR metadata still reports base SHA `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74`. Exact branch comparison: #394 head is 32 commits ahead / 0 behind current #393 head (merge base = `da107d04`). Treat the PR base metadata as stale and ask HARDWARE to reconcile; no automatic retarget/restack.
+- #393's ESP32 UART0 GPIO1/TX and GPIO3/RX reservation remains source-present and host/CI verified only; independent QA and physical electrical acceptance remain outstanding.
+- COE #26 is OPEN / DRAFT / FROZEN / NO STAGING. The current route manifest has 11 routes, source pin `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, and destination candidate pin `b382d233ff06c8791b1028bed3c617cc7b670d12`. The destination pin matches PR #26; the source pin differs from live Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`. Of 205 changed paths, 102 match explicit non-broad eligible routes and 103 remain uncovered. This is not a migration authorization.
+- Cleanup #266 remains OPEN / 0-of-7 accepted. No subsystem or destination source branch was modified.
+
+### Governance / limitations
+- Rulesets list returned empty; classic branch-protection endpoint returned 403, so effective protection remains UNKNOWN.
+- Private Drive registry v11 and newer corrections were not found in Library and no Google Drive read connector was exposed. No older registry was substituted.
+- CORE remained read-only; no CORE source files or branches were changed.
+- Strict NO CODEX maintained; no merge, release, flash, secrets, payment operations, physical test or customer migration.

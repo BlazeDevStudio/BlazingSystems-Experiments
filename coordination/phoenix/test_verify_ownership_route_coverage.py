@@ -1,7 +1,7 @@
 """Offline tests for the read-only route coverage verifier."""
 import copy, unittest
 from verify_ownership_route_coverage import verify
-M={"status":"DRAFT_REVIEW_ONLY","routes":[
+M={"status":"DRAFT_REVIEW_ONLY","source_ref":"a"*40,"destination_candidate_sha":"b"*40,"routes":[
  {"role":"PHX-CORE","target":"Pisowifi/runtime/","kind":"selective-review"},
  {"role":"PHX-RELEASE","target":".github/workflows/build.yml","kind":"reimplementation-review"},
  {"role":"PHX-RENTAL","target":"Rental/","kind":"manual-file-mapping-required","copy_permitted":False},
@@ -28,4 +28,18 @@ class Tests(unittest.TestCase):
   s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"]); self.assertEqual(e,[]); self.assertFalse(s["migration_authorized"])
  def test_manifest_status_is_reported(self):
   s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"]); self.assertEqual(e,[]); self.assertEqual(s["manifest_status"],"DRAFT_REVIEW_ONLY")
+ def test_pin_checks_opt_in(self):
+  s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"]); self.assertEqual(e,[]); self.assertEqual(s["source_head_status"],"NOT_CHECKED"); self.assertEqual(s["destination_head_status"],"NOT_CHECKED")
+ def test_matching_live_pins_pass(self):
+  s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"],source_head="a"*40,destination_head="b"*40)
+  self.assertEqual(e,[]); self.assertEqual(s["source_head_status"],"MATCH"); self.assertEqual(s["destination_head_status"],"MATCH")
+ def test_source_pin_differs_from_live_head(self):
+  s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"],source_head="c"*40)
+  self.assertEqual(s["source_head_status"],"DIFFERS"); self.assertTrue(any("differs from live source head" in x for x in e))
+ def test_destination_pin_differs_from_live_head(self):
+  s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"],destination_head="c"*40)
+  self.assertEqual(s["destination_head_status"],"DIFFERS"); self.assertTrue(any("differs from live destination PR head" in x for x in e))
+ def test_invalid_live_pin_is_rejected(self):
+  s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"],source_head="not-a-sha")
+  self.assertEqual(s["source_head_status"],"INVALID_INPUT"); self.assertTrue(any("source_head must" in x for x in e))
 if __name__=="__main__": unittest.main()

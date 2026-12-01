@@ -232,3 +232,22 @@
 | COE #26 routing and CI | 102/205 explicit non-broad routes; 103 uncovered; five exact-head workflows CANCELLED | FROZEN / NO STAGING |
 | Production gates | Independent witness, crash-atomic financial state, reversible migration, QA/native acceptance, 150 power cuts, 30-device/24-hour soak | NO-GO |
 
+
+
+## PHX-MASTER UTC19 live integration matrix — 2026-12-01T19:50:55.406Z
+
+| Boundary | Exact refs / evidence | Current disposition |
+|---|---|---|
+| Master PR #288 | Head `fa0774e65f727b8aaf738d3ddad7b875942ad6ca`; base `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; live main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; 342 changed paths before UTC19 | OPEN / DRAFT / UNMERGED; base behind; no rebase |
+| COE #26 | Head `b382d233ff06c8791b1028bed3c617cc7b670d12`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; 205 changed paths; 11 manifest routes | FROZEN / NO STAGING |
+| COE route coverage | 102/205 explicit eligible route matches; 103 uncovered; manifest source_ref differs from live Experiments main; destination_candidate_sha matches PR #26 head | SOURCE PIN REVIEW REQUIRED; NO MOVE |
+| COE exact-head CI | Five current PR #26 workflows: standalone rental, hardware/shared, Pisowifi overlay/shell, case-collision, Pisonet Windows | All five CANCELLED |
+| COE source/test/license provenance | Prior 61/61 runtime blob/mode evidence is historical at pinned identities; 149 source tests vs 19 destination tests; 15 derived tests vs 14 map rows; voucher journal test unmapped; two stale hashes; 145 source tests undispositioned; jsQR/Tabler license blobs absent; root NOTICE applicability unresolved | INTAKE / LEGAL / TEST IDENTITY INCOMPLETE |
+| HARDWARE #395 | Source/test `ad92c98cb351932d59a4e8334028a03fdcfdde0d`; docs `568fc873026179a71084629c31dafb2b91133719`; Poll #46729952130 PASS; Full #46729952157 IN PROGRESS at readback, Controller parity validation FAIL, Android still running | HOST-ONLY CI VERIFIED; FULL NOT TERMINAL |
+| HARDWARE #393 | `da107d04c9606e420624e1b5e9bce22b8ad7389d`; Poll/Native PASS; Full #46698887322 Controller parity FAIL after target matrix 14/14 | SOURCE PRESENT / HOST VERIFIED; QA + HARDWARE ACCEPTANCE OPEN |
+| HARDWARE #394 | Head `e7392f47040bf16bfee1668c7eafd081afad7cdf`; live base branch head `da107d04`; compare 32 ahead / 0 behind; PR base metadata `4ea9fe` | BASE METADATA RECONCILIATION REQUIRED |
+| Controller contract | Current parity failure belongs to shared CORE/QA interface; deny-only candidate must not add placeholder `config_revision` or ad-hoc `response_sig` | CORE producer contract + QA semantic verification |
+| Cleanup #266 | Seven role tracks remain unchecked | OPEN / 0-of-7 |
+| Protected release evidence | Independent protected signer/anti-rollback witness, crash-atomic financial state, reversible migration, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak | PRODUCTION NO-GO |
+
+No destination file was copied, moved, staged, cherry-picked or overwritten. No subsystem branch was changed by MASTER.

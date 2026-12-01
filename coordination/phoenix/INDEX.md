@@ -1,5 +1,10 @@
 ## PHX-MASTER UTC18 — 2026-12-01T18:36:31Z current live state
 
+## UTC19 — route pin freshness and live Hardware revalidation
+
+[PHX-MASTER UTC19 report](PHX_MASTER_UTC19_20261202_COE26_ROUTE_PIN_FRESHNESS_AND_HW395_LIVE_CI_AUDIT.md) records the opt-in source/destination pin checker, local 15/15 focused tests, COE #26 102/205 route coverage, and current HARDWARE #395 exact-head CI. COE remains frozen; production remains NO-GO.
+
+
 - [UTC18 full report](PHX_MASTER_UTC18_20261202_HW395_MODULE_BOUNDARY_COE26_ROUTE_REVALIDATION.md).
 - HARDWARE #395 child of #393: source/test `7ad06d92`, docs `4ab874ce`; 11 changed paths, no firmware sketch/header. Poll #46713288501 PASS 3/3; Full #46713288712 parity FAIL after CI-0701/freshness and 14/14 target builds PASS; Native journal NOT RUN.
 - Test-first module-boundary RED #46712157509; GREEN #46712330061 PASS, 10/10 unsafe module-boundary mutations rejected.

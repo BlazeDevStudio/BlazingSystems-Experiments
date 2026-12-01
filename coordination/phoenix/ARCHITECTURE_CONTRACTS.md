@@ -3642,3 +3642,14 @@ At docs HEAD `4ab874ce`, Poll #46713288501 passes 3/3. Full #46713288712 passes 
 The parent #393 UART0 guard is source-present and focused CI verified, but Full #46698887322 also fails Controller protocol parity. Keep coin/relay denied. Do not add a placeholder `config_revision` or widen positive remote admission to satisfy a lexical assertion; QA owns deny-only semantic verification and CORE owns the separate authenticated producer contract.
 
 **Disposition:** cleanup source/test contribution CI VERIFIED-HOST ONLY; independent QA pending; hardware acceptance NOT TESTED; production NO-GO.
+
+
+### 7.63 Cross-repository route-pin freshness is a separate admission check
+
+The read-only `verify_ownership_route_coverage.py` tool now accepts optional `--source-head` and `--destination-head` arguments. When supplied, it compares the live source branch HEAD with `OWNERSHIP_ROUTES.json.source_ref` and the live destination PR HEAD with `destination_candidate_sha`. Results are explicit: `NOT_CHECKED`, `MATCH`, `DIFFERS`, `INVALID_INPUT`, or `INVALID_MANIFEST_PIN`.
+
+A differing pin is a **review-required source snapshot**, not an automatic instruction to re-pin or migrate. The verifier never changes the manifest and always reports `migration_authorized=false`. Existing invocations without live heads remain backward-compatible. The unit tests cover matching pins, differing source/destination pins, malformed live SHA, and the default NOT_CHECKED state.
+
+At the UTC19 audit, the COE manifest source_ref `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` differs from live Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; destination_candidate_sha `b382d233ff06c8791b1028bed3c617cc7b670d12` matches current COE PR #26 head. The source mismatch is not silently rewritten: preserve the pinned candidate and require explicit owner provenance review before any migration proposal.
+
+This pin check is independent of route coverage, exact Git blob/mode equality, licensing, import completeness, test identity, or exact-head CI. Passing it cannot authorize file movement, merge, release or production admission.
