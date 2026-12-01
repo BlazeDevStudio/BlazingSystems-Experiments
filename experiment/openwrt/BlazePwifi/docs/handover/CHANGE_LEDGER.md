@@ -4194,3 +4194,11 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - Private Drive registry v11 not recovered; no Google Drive connector exposed; no older snapshot substituted.
 - No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination changed; no merge, force-push, flash, payment, release or deployment.
 - Narrow handover: docs/handover/2026-12-01-hw-full-terminal-reconciliation-utc23.md.
+
+## 2026-12-01 UTC00 — idle-poll pulse boundary matrix (test-only)
+
+- Test commit f7c19c677bbbae9ae8a332deb72e86f5a06cffa1; lab blob 537d19ee8a257eeae384682c768e2a4accf12276.
+- Added six modeled pulse-start offsets around one 3.5 s synchronous idle poll: 1499 ms → 1 sample; 1502/2000/4500 ms → 0; 5000 ms → 19; 5002 ms → 20. Nonblocking reference expects 20/20 for each case.
+- Host schedule model only; no physical GPIO, coin-credit, relay polarity or hardware acceptance claim. Firmware/runtime/API/NVS/finance/signer/witness/COE destination unchanged; coin/relay DENIED.
+- Push Full #46548014166 passed CI-0701 but failed mandatory handover freshness before the lab ran; this was the expected test-first pre-sync run. PR Full #46548022990 queued at last readback. No exact-head lab pass claimed.
+- Next: rerun exact-head Poll/Full after documentation sync and preserve the independent controller parity failure.

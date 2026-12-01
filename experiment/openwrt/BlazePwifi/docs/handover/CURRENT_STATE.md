@@ -1,3 +1,13 @@
+<!-- PHX-HW-20261201T00Z-IDLE-POLL-PULSE-MATRIX:START -->
+> **PHX-HARDWARE UTC00 — idle-poll pulse boundary matrix added (2026-12-01T00:46:54Z).** Test-only commit `f7c19c677bbbae9ae8a332deb72e86f5a06cffa1`; PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) remains OPEN / DRAFT / UNMERGED. The poll-window lab now checks six pulse offsets around the 3.5 s idle synchronous poll: modeled samples 1, 0, 0, 0, 19, 20 at starts 1499, 1502, 2000, 4500, 5000, 5002 ms; nonblocking reference is 20/20 each. **SIMULATED only; no physical GPIO or coin-credit claim.**
+>
+> - Push Full [#46548014166](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46548014166): CI-0701 PASS; mandatory handover freshness failed before test execution because this test-first commit preceded docs sync. No lab pass claimed.
+> - PR Full [#46548022990](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46548022990) was queued at last readback.
+> - Firmware/runtime/API/NVS/finance/signer/witness/COE destination unchanged. Coin/relay DENIED.
+>
+> **Classification:** boundary matrix SIMULATED; exact-head CI NOT YET VERIFIED; Full integration still blocked; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+<!-- PHX-HW-20261201T00Z-IDLE-POLL-PULSE-MATRIX:END -->
+
 <!-- PHX-HW-20261130T23Z-EXACT-HEAD-FULL-TERMINAL:START -->
 > **PHX-HARDWARE UTC23 — terminal exact-head Full result (2026-11-30T23:36:01Z).** PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED at docs HEAD `79bca6b05e479a13aa8a24262b20fea8bcec3bae`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
 >

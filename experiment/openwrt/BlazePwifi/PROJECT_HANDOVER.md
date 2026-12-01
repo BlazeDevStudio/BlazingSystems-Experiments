@@ -1419,3 +1419,15 @@ See [UTC20 exact-head handover](docs/handover/2026-12-01-hw-full-terminal-reconc
 
 **Next exact action:** CORE publishes authenticated `config_revision` semantics and golden vectors; QA independently reconciles parity; MASTER coordinates and records the approved first-pulse architecture and canonical #239/#254 stack. Hardware implements only after those reviews, then runs failure-injection and exact-head Full CI.
 
+
+## PHX-HARDWARE UTC00 — idle-poll pulse boundary matrix (2026-12-01T00:46:54Z)
+
+- Test-only commit `f7c19c677bbbae9ae8a332deb72e86f5a06cffa1` extends `poll_window_deferral_lab.py` with six idle-poll pulse offsets. For a modeled 40 ms pulse, 2 ms loop and 3.5 s synchronous poll, expected raw loop samples are 1, 0, 0, 0, 19 and 20 at pulse starts 1499, 1502, 2000, 4500, 5000 and 5002 ms. A nonblocking reference is checked at 20/20 for each case.
+- This is a deterministic host schedule model only; it is not GPIO timing, physical pulse capture, coin-credit, relay polarity or hardware acceptance.
+- Firmware sketches, runtime poll guard, controller/API, NVS, financial code, signer, witness and COE destination were not changed. Coin/relay remain DENIED.
+- Push Full #46548014166 reached CI-0701 PASS but stopped at mandatory handover freshness step 3 because this test-first commit preceded documentation sync; the lab did not execute in that run. PR Full #46548022990 was queued at last readback. No exact-head lab pass is claimed yet.
+- Existing controller parity remains CORE producer / QA assertion owned; MASTER still coordinates first-pulse architecture and canonical #239/#254 stack. No dummy `config_revision`, weakened assertion, stack retarget or merge.
+- Physical pulse/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains unavailable through the exposed connector surface; no older registry substitute was used.
+
+**Next exact action:** re-run exact-head Poll and Full CI after this synchronization; verify the boundary matrix output, then retain the independent controller-parity blocker and keep coin/relay denied.
