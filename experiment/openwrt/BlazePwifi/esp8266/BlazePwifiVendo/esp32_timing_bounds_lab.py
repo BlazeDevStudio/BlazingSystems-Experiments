@@ -584,7 +584,7 @@ def main() -> None:
     deny_anchor = re.compile(
         r"  denyRemoteControl\(\);\r?\n"
         r"(?P<capture>  (?:coinPulseCapture\.begin\([^;]*\);\r?\n|if\s*\(\s*!\s*coinPulseCapture\.begin\([^;]*\)\s*\)\s*\{\r?\n"
-        r"    failClosedCoinCapture\([^;]*\);\r?\n  \}\r?\n))?"
+        r"    failClosedCoinCapture\([^)]*\);\r?\n  \}\r?\n))?"
         r"  setupPortal\(\); connectSta\(\);"
     )
     removed_deny, removed_count = deny_anchor.subn(
