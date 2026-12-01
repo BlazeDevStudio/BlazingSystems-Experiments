@@ -78,11 +78,13 @@ def _extract_callback_body(masked_source: str, callback_expression: str):
     return None
 
 
+# Deliberately scalar-only: in `volatile T *p`, volatile qualifies the pointee,
+# not the pointer object. Pointer declarators must not satisfy this ISR-state guard.
 _VOLATILE_SCALAR_DECL = re.compile(
     r"(?:\b(?:static|extern|inline)\s+)*\bvolatile\s+"
     r"(?:(?:unsigned|signed)\s+)?"
     r"(?:bool|char|short|int|long|uint(?:8|16|32|64)_t|int(?:8|16|32|64)_t)"
-    r"\s+\**\s*([A-Za-z_]\w*)\b"
+    r"\s+([A-Za-z_]\w*)\b"
 )
 
 
