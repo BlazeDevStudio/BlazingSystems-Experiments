@@ -8,9 +8,53 @@ uint32_t blaze_test_now_ms = 0;
 void (*blaze_test_handler)() = nullptr;
 bool blaze_test_interrupts_enabled = true;
 bool blaze_test_interrupt_pending = false;
+int blaze_test_interrupt_override = -2;
+int blaze_test_last_detached_interrupt = -999;
 
 static CoinPulseCapture capture;
 static const uint16_t kDebounceMs = 40;
+
+static void onProbeEdge() {}
+
+static void testBeginRejectsInvalidPin() {
+  CoinPulseCapture probe;
+  blaze_test_handler = nullptr;
+  assert(!probe.begin(-1, 1, onProbeEdge));
+  assert(blaze_test_handler == nullptr);
+}
+
+static void testBeginRejectsNullHandler() {
+  CoinPulseCapture probe;
+  blaze_test_handler = nullptr;
+  assert(!probe.begin(4, 1, nullptr));
+  assert(blaze_test_handler == nullptr);
+}
+
+static void testBeginRejectsUnmappedInterruptAndPreservesQueuedEdge() {
+  CoinPulseCapture probe;
+  blaze_test_handler = nullptr;
+  blaze_test_interrupt_override = -2;
+  blaze_test_last_detached_interrupt = -999;
+  blaze_test_now_ms = 1000;
+  assert(probe.begin(4, 1, onProbeEdge));
+  assert(blaze_test_handler == onProbeEdge);
+  probe.recordFromIsr(1000, kDebounceMs);
+
+  blaze_test_interrupt_override = -1;
+  assert(!probe.begin(5, 1, onProbeEdge));
+  assert(blaze_test_handler == nullptr);
+  assert(blaze_test_last_detached_interrupt == 4);
+  blaze_test_interrupt_override = -2;
+
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  probe.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 1);
+  assert(events[0].atMs == 1000);
+}
+
 
 static void onCoinEdge() {
   capture.recordFromIsr(millis(), kDebounceMs);
@@ -20,7 +64,9 @@ static void resetCapture() {
   blaze_test_now_ms = 0;
   blaze_test_interrupt_pending = false;
   blaze_test_interrupts_enabled = true;
-  capture.begin(4, 1, onCoinEdge);
+  blaze_test_interrupt_override = -2;
+  blaze_test_last_detached_interrupt = -999;
+  assert(capture.begin(4, 1, onCoinEdge));
   assert(blaze_test_handler == onCoinEdge);
 }
 
@@ -128,13 +174,16 @@ static void testInsufficientDrainCapacityFailsClosed() {
 }
 
 int main() {
+  testBeginRejectsInvalidPin();
+  testBeginRejectsNullHandler();
+  testBeginRejectsUnmappedInterruptAndPreservesQueuedEdge();
   testTimestampedTwoBurstDrain();
   testEdgeArrivingDuringDrainIsDeferred();
   testWrapSafeDebounce();
   testQueueOverflowIsLatched();
   testInsufficientDrainCapacityFailsClosed();
 #if defined(ESP8266)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=5");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=8");
 #elif defined(ESP32)
   std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=5");
 #else

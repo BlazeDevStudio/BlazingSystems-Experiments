@@ -27,6 +27,25 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         raise AssertionError(f"{board}: sketch must include CoinPulseCapture.h")
     if not re.search(r"\bCoinPulseCapture\s+coinPulseCapture\s*;", masked):
         raise AssertionError(f"{board}: one bounded capture queue must be owned by the sketch")
+    begin = mask_non_code(extract_function(header, "bool begin("))
+    if not re.search(r"if\s*\(\s*pin\s*<\s*0\s*\|\|\s*handler\s*==\s*nullptr\s*\)", begin):
+        raise AssertionError(f"{board}: begin must reject negative pins and null ISR handlers")
+    if not re.search(r"const int interrupt\s*=\s*digitalPinToInterrupt\s*\(\s*pin\s*\)", begin):
+        raise AssertionError(f"{board}: begin must resolve the board interrupt mapping once")
+    if not re.search(r"if\s*\(\s*interrupt\s*<\s*0\s*\)", begin):
+        raise AssertionError(f"{board}: begin must reject unmapped interrupt IDs")
+    if begin.count("detachIfAttached();") != 3:
+        raise AssertionError(f"{board}: failed or repeated attachment must detach the prior ISR")
+    if not re.search(
+        r"attachInterrupt\s*\(\s*interrupt\s*,\s*handler\s*,\s*edgeMode\s*\)\s*;\s*_attached\s*=\s*true\s*;\s*return\s+true\s*;",
+        begin,
+    ):
+        raise AssertionError(f"{board}: begin may report success only after attaching the validated interrupt")
+    detach = mask_non_code(extract_function(header, "void detachIfAttached()"))
+    if not re.search(r"if\s*\(\s*_attached\s*\)\s*detachInterrupt\s*\(\s*_interrupt\s*\)", detach):
+        raise AssertionError(f"{board}: detach must use the stored interrupt mapping")
+    if "_interrupt = -1;" not in detach or "_attached = false;" not in detach:
+        raise AssertionError(f"{board}: detach must clear attachment state")
     if not re.search(r"struct\s+CoinPulseEvent\s*\{\s*uint32_t\s+atMs\s*;\s*\};", masked_header):
         raise AssertionError(f"{board}: queue event must carry the accepted edge timestamp")
     if not re.search(r"enum\s*\{\s*kMaxPulses\s*=\s*20\s*\}", masked_header):
@@ -90,6 +109,12 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     connect_at = setup.find("connectSta(")
     if not (0 <= configure_at < deny_at < attach_at < connect_at):
         raise AssertionError(f"{board}: configure pins, deny outputs, then attach ISR before network waits")
+    if not re.search(
+        r"if\s*\(\s*!\s*coinPulseCapture\.begin\s*\([^;]*\)\s*\)\s*\{\s*failClosedCoinCapture\s*\(",
+        setup,
+        re.S,
+    ):
+        raise AssertionError(f"{board}: failed interrupt attachment must latch fail-closed before network waits")
 
     processor_raw = extract_function(source, "void processCapturedCoinPulses()")
     processor = mask_non_code(processor_raw)
@@ -184,6 +209,54 @@ def expect_rejected(label: str, source: str, header: str, board: str) -> None:
 
 
 def verify_mutations(source: str, header: str, board: str) -> int:
+    expect_rejected(
+        "begin-does-not-return-status",
+        source,
+        header.replace("bool begin(", "void begin(", 1),
+        board,
+    )
+    expect_rejected(
+        "begin-accepts-negative-pin",
+        source,
+        header.replace("if (pin < 0 || handler == nullptr)", "if (handler == nullptr)", 1),
+        board,
+    )
+    expect_rejected(
+        "begin-accepts-unmapped-interrupt",
+        source,
+        header.replace("if (interrupt < 0)", "if (interrupt >= 0)", 1),
+        board,
+    )
+    expect_rejected(
+        "begin-accepts-null-handler",
+        source,
+        header.replace("if (pin < 0 || handler == nullptr)", "if (pin < 0)", 1),
+        board,
+    )
+    expect_rejected(
+        "begin-does-not-detach-on-invalid-request",
+        source,
+        header.replace(
+            "if (pin < 0 || handler == nullptr) {\n      detachIfAttached();",
+            "if (pin < 0 || handler == nullptr) {",
+            1,
+        ),
+        board,
+    )
+    setup_failure_block = (
+        "if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {\n"
+        "    failClosedCoinCapture(\"CRITICAL: coin interrupt pin or handler is invalid; admission disabled.\");\n"
+        "  }"
+    )
+    if setup_failure_block not in source:
+        raise AssertionError(f"{board}: interrupt attach fail-closed mutation anchor missing")
+    ignored_attach_result = source.replace(
+        setup_failure_block,
+        "coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);",
+        1,
+    )
+    expect_rejected("interrupt-attach-result-ignored", ignored_attach_result, header, board)
+
     callback = extract_function(source, "void coinPulseIsr()")
     noisy_callback = callback.replace(
         "coinPulseCapture.recordFromIsr(millis(), runDebounceMs);",
@@ -327,7 +400,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         header,
         board,
     )
-    return 16
+    return 22
 
 
 def capture(edges, debounce_ms: int, capacity: int = 20):
