@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261201T05Z-LEDGER-FRESHNESS-389:START -->
+> **PHX-HARDWARE UTC05 — canonical ledger freshness restored; exact-head Full reached controller parity and failed closed.**
+>
+> - PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) remains OPEN / DRAFT / UNMERGED on `phoenix/hw-poll-window-deferral-20261201-utc16`, stacked on #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+> - Source/test SHA: `c9433a2fff9344bb5106960f2b9e6c6b117387c1`. Canonical append-only ledger freshness checkpoint: `1e7bb2b5ac1139bdef8182a7085fb726adeaa862`.
+> - Push Poll [#46581113822](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581113822) and PR Poll [#46581121446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581121446): PASS 3/3 each. Native [#46581121484](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581121484), job `142415646912`: PASS.
+> - Full [#46581121493](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581121493) at docs HEAD `1e7bb2b`: mandatory handover freshness PASS; QA-owned `tests/controllers.sh` / Controller protocol parity FAIL. All 14/14 target/platform jobs PASS; update/simulation/signing/release/publication skipped.
+> - QA fixture requires `config_revision`; candidate ESP8266/ESP32 each contain zero occurrences, current main each one. CORE owns authenticated producer semantics/golden vectors; QA owns parity. No placeholder field or weakened assertion.
+> - The prior UTC04 statement that the ledger could not be read is superseded: the exact Git blob was recovered, the full prior prefix was preserved byte-for-byte, and the missing evidence was appended. No earlier history was rewritten.
+> - No new firmware runtime/API/finance/journal/signer/witness/migration/COE change, GPIO actuation, flash, device reset, payment, release or deployment occurred. The existing poll-window deferral remains deny-only and does not solve the idle first-pulse gap.
+>
+> **Safety:** first-pulse SIMULATED only; physical GPIO/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+>
+> [UTC05 exact-head handover](docs/handover/2026-12-01-hw-ledger-freshness-utc05.md)
+<!-- PHX-HW-20261201T05Z-LEDGER-FRESHNESS-389:END -->
+
 <!-- PHX-HW-20261201T04Z-ISR-LOOP-CONSUMPTION-GUARD:START -->
 > **PHX-HARDWARE UTC04 — diagnostic-only ISR reads no longer suppress the first-pulse gap.** The previous host guard treated any loop read of a volatile scalar as consumption. A diagnostic `Serial.println(coinPulseCount)` or condition-only observation could falsely classify a coin ISR as a working capture path.
 >
