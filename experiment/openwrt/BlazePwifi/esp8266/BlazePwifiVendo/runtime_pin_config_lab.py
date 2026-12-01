@@ -130,7 +130,7 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
     require(save_block.count("parseGpioNumber(") >= 3,
             f"{board}: GPIO parser calls must be executable code")
     role_guard = save_block.find("validRuntimePins(coinPin,relayPin,ledPin)")
-    invalid_response = save_block.find("web.send(400,")
+    invalid_response = save_block.find("web.send(400,", role_guard)
     invalid_return = save_block.find("return;", invalid_response)
     wifi_verify = save_block.find("verifyWifi(")
     persist = max(save_block.find("saveCfg()"), save_block.find("saveConfig()"))
