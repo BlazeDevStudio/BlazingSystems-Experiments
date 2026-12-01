@@ -1,3 +1,23 @@
+<!-- PHX-HW-20261201T08Z-UNCONDITIONAL-CONSUMPTION:START -->
+## PHX-HARDWARE UTC08 — nested conditional ISR-state clear no longer counts as consumption
+
+- **Task:** PHX-HW-ISR-CONSUMPTION-20261201T08Z-001; repository BlazeDevStudio/BlazingSystems-Experiments; branch phoenix/hw-poll-window-deferral-20261201-utc16; PR #389 remains OPEN / DRAFT / UNMERGED, stacked on #388@490c71e67c75a9c33b430759459d87689c7c244e.
+- **Test-first RED:** test-only commit ff627a04afede12b8f32fc4ca5fb59144d1db2ce added nested-braced and nested-unbraced conditional-clear fixtures. Push Poll #46609569141, exact-source job 142511002489, FAILED as intended at nested-braced-conditional-clear: the old guard treated a clear under if (storageReady) as unconditional consumption.
+- **Source correction:** final tested source/test SHA 7efad64e8399ec9fe258e8cfb4c6379af8c9426a. Added a small top-level statement walker and _has_unconditional_scalar_clear(); a volatile ISR counter now counts as consumed only when the same pulse branch contains a direct clear statement, not a clear nested under another condition. The two new fixtures cover braced and unbraced nested conditions. The intermediate implementation commit b946b38d had an over-escaped regex; it was corrected in 7efad64e before the green exact-source runs.
+- **Push Poll:** #46609781602 exact-source job 142511724037 PASS; ESP32 PSA 3.3.13 142511724268 PASS; ESP32 PSA 4.0.0 142511723694 PASS — 3/3.
+- **PR Poll:** #46609793696 exact-source 142511764997 PASS; PSA 3.3.13 142511765652 PASS; PSA 4.0.0 142511765541 PASS — 3/3.
+- **Native:** #46609793633, job 142511794093, PASS.
+- **Failure injection:** inert coin-ISR decoys 13/board (26 total) ignored; interrupt marker mutations 6/6 rejected; non-coin ISR decoys 6/6 ignored; deny-only mutations 8/8 rejected; poll-window mutations 14/14 rejected. Six-case first-pulse boundary model and 20/20 nonblocking-reference samples PASS with MODEL_ONLY=1.
+- **Full:** Push #46609781620 and PR #46609793743 at source head 7efad64e both failed the mandatory handover-freshness gate because this source/test change had not yet been recorded. The push ESP32 core 4.0.0 install separately failed on upstream HTTP 618 downloading openocd-esp32; other target jobs were still running at the time of this record. No Full acceptance is claimed; a new docs-head Full is required.
+- **Scope:** host source-audit only. No production .ino, GPIO, controller API, NVS/journal, finance, signer, witness, migration, COE destination or hardware behavior changed. First-pulse remains SIMULATED; physical GPIO/pulse/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Coin/relay admission DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- **Cross-role blockers:** CORE owns authenticated config_revision producer semantics/golden vectors; QA owns independent parity; MASTER owns first-pulse architecture and canonical #239/#254 stack selection. #239 Phase-A deny, #254 lab-only, #283 parallel/unmerged. Cleanup #266 remains OPEN 0/7; #31/#32/#34/#43 remain open; COE #26 remains FROZEN / NO STAGING. Private Drive registry v11 was not recovered; no Google Drive file-read connector is exposed.
+- **Next exact action:** rerun exact-head Full after this append-only handover/ledger synchronization; CORE/QA/MASTER resolve their owned contracts; HARDWARE implements only the reviewed first-pulse design and re-runs Poll/Native/Full.
+
+**Updated UTC:** 2026-12-01T08:48:30.444Z
+<!-- PHX-HW-20261201T08Z-UNCONDITIONAL-CONSUMPTION:END -->
+
+---
+
 <!-- PHX-HW-20261201T07Z-SETUP-ISR-REACHABILITY:START -->
 ## PHX-HARDWARE UTC07 — setup-only ISR registration guard CI VERIFIED
 
