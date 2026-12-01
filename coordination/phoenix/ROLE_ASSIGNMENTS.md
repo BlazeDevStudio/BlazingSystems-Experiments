@@ -573,3 +573,54 @@ The read-only metadata audit executed six assertions: 3 pass (61-row shape, Mast
 - Ordinary `git ls-remote` fails because this runtime cannot resolve `github.com`. Master local tests and `verify_coordination.py` remain NOT RUN. GitHub API/tree/CI reads and the six metadata assertions are not local test-suite passes.
 
 **Disposition:** PHX-MASTER coordination-only; PR #288 remains draft/unmerged; COE #26 FROZEN / NO STAGING; cleanup #266 0/7; PRODUCTION NO-GO.
+
+
+---
+
+## PHX-MASTER UTC04 — exact-head HARDWARE #389 and COE #26 migration-provenance correction (2026-12-01T04:52:08.078Z)
+
+**Live refs and ownership**
+- Experiments `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- Master starting HEAD `phoenix/master-coordination@3e6f654d5daba23dcd58f09daf03ff962b6a3ccf`; PR #288 remains OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`.
+- COE `main@a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 remains `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN / DRAFT / UNMERGED.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, `DRAFT_REVIEW_ONLY`; PHX-MASTER target remains null. No role, route, owner or destination changed. Cleanup #266 remains OPEN / 0-of-7.
+
+### HARDWARE #389 — current head advanced during this audit
+- Current PR head is `c9433a2fff9344bb5106960f2b9e6c6b117387c1` on `phoenix/hw-poll-window-deferral-20261201-utc16`, base #388@ `490c71e67c75a9c33b430759459d87689c7c244e`.
+- Commit `c9433a2` changes only the Hardware-owned host lab `poll_window_deferral_lab.py`, correcting fixture newline escaping. It does not change production firmware or controller schema.
+- Current exact-head Poll [#46578225790](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578225790) PASS; Native [#46578225780](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578225780) PASS; Build [#46578225872](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578225872) was PENDING at readback; no Full run was returned for `c9433a2`.
+- Do not transfer the predecessor `068399dd31e3cb58df49a93337818dad8e4c0761` Full result to the new head: its Full [#46574260084](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46574260084) terminally failed at Controller protocol parity, validation job `142392890946`, step 14, after handover freshness and CI-0701 passed and all 14/14 target/platform jobs passed. Downstream bundle, simulation, signer and release jobs were skipped.
+- At that predecessor, QA fixture `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; candidate ESP8266 blob `b21e903e701f31f73b65caa132117273694cd992` and ESP32 blob `4b80f2b9695f7170d3eebb8707fa2109f30d2f31` each contain zero occurrences. The c9433a2 patch changes only the host lab, so no firmware/schema fix is evidenced. CORE owns authenticated producer semantics/golden vectors; HARDWARE owns consumers; QA owns independent assertions; MASTER coordinates only. No placeholder or weakened assertion.
+- PR #389 description still pins `068399dd`; issue #177 body still pins `b25d4840`; latest Hardware issue comment #7300632560 pins `068399dd`. HARDWARE owns refreshing its own PR/issue handover after current-head CI becomes terminal. First-pulse remains SIMULATED; coin/relay DENIED; no physical GPIO acceptance.
+
+### Exact-head role PR / CI matrix
+| Role / PR | Exact head | Exact-head CI readback |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | API21/23, native-auth and APK identity PASS; Build #45622918468 FAIL at handover freshness and ESP32 compile (`mbedtls/sha256.h` missing) |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS |
+| HARDWARE #254 | `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Header, SHA256, Native and Full #46527107698/#46527107779/#46527107695/#46527107807 PASS; lab-only |
+| HARDWARE #283 | `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Quarantine #45057637178 PASS; Full #45057637196 FAIL, ESP32 compile missing `mbedtls/sha256.h` |
+| HARDWARE #386 | `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll #46402104131 + Native #46402104117 PASS; Full #46402103951 FAIL at controller parity |
+| HARDWARE #388 | `490c71e67c75a9c33b430759459d87689c7c244e` | Poll #46454260498 PASS; Build #46454260483 FAIL at controller parity |
+| HARDWARE #389 | `c9433a2fff9344bb5106960f2b9e6c6b117387c1` | Poll + Native PASS; Build #46578225872 PENDING; no Full result at this head |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM lab not invoked |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow returned |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow returned |
+
+### COE #26 — exact source/destination blob, mode, test and legal audit
+- Intake source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00`, tree `9b0ec594cb5d2bfe62d09d4a7fb9a254b9ffad3f`, 2,391 entries. Destination candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`, tree `8a7d4cf81d7227118b876c1138dd2da12345fefa`, 286 entries; both recursive tree responses were non-truncated.
+- The 61 intake runtime rows were compared to actual source and destination trees: **61/61 source blobs, 61/61 destination blobs, 61/61 source modes and 61/61 destination modes match** the recorded rows. Actual row statuses are 46 byte-identical / 15 derived, while the intake summary still says 47 / 14.
+- Source has 149 test files under the scoped BlazePwifi tests root; destination has 19 `Pisowifi/tests/` files; intake declares 15 derived tests; MIGRATION_MAP has 18 unique test-path rows and omits `Pisowifi/tests/voucher_txn_journal.sh`.
+- **Corrected legal inventory for this exact PisoWiFi intake scope:** source root NOTICE + BlazePwifi subtree has 10 license/notice paths; candidate has 4; 6 source paths are not represented at the mapped destination: root `NOTICE.md`, Android Launcher `LICENSE`, Launcher `assets/license.html`, jsQR vendor `LICENSE`, UI qrcode `LICENSE`, and UI tabler `LICENSE`. This supersedes the earlier 7-path count for this specific pinned PisoWiFi scope only; it does not audit every separate Rental, Pisonet or Hardware legal subtree. The four present destination artifacts match their source blob/mode mapping.
+- Intake still pins destination branch `feature/pisowifi-cleanup-stabilization`, while the actual PR branch is `integration/ecosystem-nonproprietary-candidate-20261111`. `MIGRATION_PLAN.md` still claims G1/G2 resolved and 95% software readiness, while intake flags `source_admission_complete=false`, `release_authorized=false`, `hardware_tested=false`, `full_ci_tested=false`.
+- All five exact-head PR #26 workflows remain CANCELLED (#43096752563, #43096752800, #43096752557, #43096752609, #43096752632). No combined-status checks returned. PR #26 remains FROZEN / NO STAGING. No copy, move, cherry-pick, overwrite, staging or legal admission occurred.
+
+### Governance, registry and execution boundaries
+- Branch API reports `protected=false` and required checks enforcement off for Experiments main, named development and COE main; both repositories' ruleset lists are empty. Effective Master-branch protection was not independently read.
+- Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections remain NOT_RECOVERED. No Google Drive connector is exposed; older Library snapshots/checkpoints were not substituted and no private contents were published.
+- Automation inventory identifies enabled `Blaze Hourly Production Development` as PHX-HARDWARE. The exact title `Blaze Production Continuation` was not returned; the user's CORE reservation is honored regardless. No CORE source, branch, issue or automation was touched.
+- Master local suite, `verify_coordination.py` and `test_architecture_contracts.py` remain NOT RUN; no authenticated local checkout is available and prior ordinary Git access failed DNS resolution. GitHub Actions and the read-only tree/blob assertions above are not local Master test-suite execution.
+
+**Disposition:** Master coordination-only; #288 remains draft/unmerged; COE #26 FROZEN / NO STAGING; cleanup #266 0-of-7; HARDWARE #389 current Full not yet observed; **PRODUCTION NO-GO**.
