@@ -81,15 +81,86 @@ def parse_load_reads(load_config: str):
     return reads
 
 
+def validate_boot_config_persistence(source: str, load_config: str) -> None:
+    """Require boot-time NVS setup credentials to be durably available or denied."""
+    load_masked = mask_non_code(load_config)
+    if not re.search(
+        r"if\s*\(\s*!\s*prefs\.begin\s*\([^)]*\)\s*\)\s*return\s+false\s*;",
+        load_masked,
+    ):
+        reject("loadConfig must fail closed when Preferences.begin fails")
+
+    if not re.search(
+        r"if\s*\(\s*prefs\.putString\s*\([^)]*\)\s*!=\s*cfg\.apPass\.length\s*\(\s*\)\s*\)"
+        r"\s*\{[^}]*prefs\.end\s*\(\s*\)\s*;[^}]*return\s+false\s*;[^}]*\}",
+        load_masked,
+        re.S,
+    ):
+        reject("generated AP password must be fully persisted or loadConfig must fail")
+
+    source_masked = mask_non_code(source)
+    if not re.search(r"\bbool\s+configStorageReady\s*=\s*false\s*;", source_masked):
+        reject("configuration storage readiness must default to false")
+
+    for signature, label, guard in (
+        (
+            "void startSetupAp()",
+            "startSetupAp",
+            r"if\s*\(\s*!\s*configStorageReady\s*\|\|\s*cfg\.apPass\.length\s*\(\s*\)\s*<\s*8\s*\)\s*return\s*;",
+        ),
+        (
+            "void setupPortal()",
+            "setupPortal",
+            r"if\s*\(\s*!\s*configStorageReady\s*\|\|\s*cfg\.apPass\.length\s*\(\s*\)\s*<\s*8\s*\)\s*return\s*;",
+        ),
+        (
+            "void connectSta()",
+            "connectSta",
+            r"if\s*\(\s*!\s*configStorageReady\s*\|\|\s*cfg\.ssid\.isEmpty\s*\(\s*\)\s*\)\s*return\s*;",
+        ),
+    ):
+        try:
+            body = mask_non_code(extract_function(source, signature))
+        except AssertionError as exc:
+            reject(str(exc))
+        if not re.match(r"\s*" + guard, body):
+            reject(f"{label} must deny startup when configuration storage is unavailable")
+
+    try:
+        setup = mask_non_code(extract_function(source, "void setup()"))
+        loop = mask_non_code(extract_function(source, "void loop()"))
+    except AssertionError as exc:
+        reject(str(exc))
+
+    if not re.search(r"configStorageReady\s*=\s*loadConfig\s*\(\s*\)\s*;", setup):
+        reject("setup must retain the loadConfig result")
+    if not re.search(
+        r"denyRemoteControl\s*\(\s*\)\s*;\s*"
+        r"if\s*\(\s*!\s*configStorageReady\s*\)\s*return\s*;\s*"
+        r"setupPortal\s*\(\s*\)\s*;\s*connectSta\s*\(\s*\)\s*;",
+        setup,
+        re.S,
+    ):
+        reject("setup must deny outputs and stop before AP/STA startup on NVS failure")
+    if not re.match(
+        r"\s*if\s*\(\s*!\s*configStorageReady\s*\)\s*\{\s*"
+        r"delay\s*\(\s*2\s*\)\s*;\s*return\s*;\s*\}\s*",
+        loop,
+        re.S,
+    ):
+        reject("loop must remain inert while boot configuration storage is unavailable")
+
+
 def validate_source(source: str):
     try:
         save_config = extract_function(
             source, "bool saveConfig(const Config &candidate)"
         )
-        load_config = extract_function(source, "void loadConfig()")
+        load_config = extract_function(source, "bool loadConfig()")
     except AssertionError as exc:
         reject(str(exc))
 
+    validate_boot_config_persistence(source, load_config)
     writes = parse_save_writes(save_config)
     reads = parse_load_reads(load_config)
     for write in writes:

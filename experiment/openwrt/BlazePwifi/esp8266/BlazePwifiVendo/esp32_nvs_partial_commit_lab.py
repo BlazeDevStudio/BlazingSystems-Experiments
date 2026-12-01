@@ -16,6 +16,7 @@ from esp32_nvs_partial_commit_contract import (
     expect_rejected,
     reject,
     simulate_reboot_after,
+    validate_boot_config_persistence,
     validate_source,
 )
 
@@ -27,6 +28,8 @@ SKETCH = ROOT / "esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino"
 def main() -> None:
     source = SKETCH.read_text(encoding="utf-8")
     writes = validate_source(source)
+    load_config = extract_function(source, "bool loadConfig()")
+    validate_boot_config_persistence(source, load_config)
     keys = [write["key"] for write in writes]
 
     old_values = {write["key"]: f"old:{write['field']}" for write in writes}
@@ -100,6 +103,60 @@ def main() -> None:
         "NONLITERAL_READ_KEY",
     )
 
+    # Boot-time NVS failure injection: neither an unavailable namespace nor an
+    # unpersisted generated AP credential may start the setup network.
+    load_config = extract_function(source, "bool loadConfig()")
+    unchecked_begin = load_config.replace(
+        'if(!prefs.begin("blazevendo",false)) return false;',
+        'prefs.begin("blazevendo",false);',
+        1,
+    )
+    if unchecked_begin == load_config:
+        reject("Preferences.begin failure mutation anchor was not found")
+    expect_rejected(
+        lambda: validate_source(source.replace(load_config, unchecked_begin, 1)),
+        "BEGIN_FAILURE_IGNORED",
+    )
+
+    unchecked_ap_write = load_config.replace(
+        'if(prefs.putString("appass",cfg.apPass)!=cfg.apPass.length()){',
+        'if(false){',
+        1,
+    )
+    if unchecked_ap_write == load_config:
+        reject("AP-password persistence mutation anchor was not found")
+    expect_rejected(
+        lambda: validate_source(source.replace(load_config, unchecked_ap_write, 1)),
+        "AP_PASSWORD_WRITE_IGNORED",
+    )
+
+    start_ap = extract_function(source, "void startSetupAp()")
+    no_ap_guard = start_ap.replace(
+        'if(!configStorageReady || cfg.apPass.length()<8) return;',
+        '(void)0;',
+        1,
+    )
+    if no_ap_guard == start_ap:
+        reject("setup AP readiness guard mutation anchor was not found")
+    expect_rejected(
+        lambda: validate_source(source.replace(start_ap, no_ap_guard, 1)),
+        "SETUP_AP_WITHOUT_DURABLE_CREDENTIAL",
+    )
+
+    loop = extract_function(source, "void loop()")
+    no_loop_guard = loop.replace(
+        'if(!configStorageReady){ delay(2); return; }',
+        '(void)0;',
+        1,
+    )
+    if no_loop_guard == loop:
+        reject("loop readiness guard mutation anchor was not found")
+    expect_rejected(
+        lambda: validate_source(source.replace(loop, no_loop_guard, 1)),
+        "LOOP_WITHOUT_CONFIG_STORAGE",
+    )
+
+    print("ESP32_NVS_BOOT_CONFIG_PERSISTENCE_GUARD_PASS")
     print(f"ESP32_NVS_CONFIG_SOURCE_CONTRACT_PASS keys={len(keys)}")
     print(
         "ESP32_NVS_PARTIAL_COMMIT_MODEL_REPRODUCED "
