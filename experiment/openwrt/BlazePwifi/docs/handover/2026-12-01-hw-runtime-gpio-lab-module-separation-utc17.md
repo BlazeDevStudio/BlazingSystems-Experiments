@@ -44,3 +44,9 @@ The focused Poll workflow now runs the module-boundary contract before the runti
 **HARDWARE ACCEPTED:** NO. **PRODUCTION READY:** NO-GO. Coin and relay remain DENIED.
 
 **Next action:** rerun Full on this docs successor, confirm freshness and record the controller-parity gate; request QA review and Master stack confirmation. Keep PR #395 DRAFT/unmerged.
+
+
+### Append-only ledger recovery (2026-12-01T17:30:25.348Z)
+
+- The first documentation successor `67933b8b7a19b0f7bd5c8a6c3ff07cf8783b335f` failed the exact-base append-only check: CI reported a 1,273,263-byte base ledger and a 402-byte candidate. The large-file content fetch had returned an empty body, so the first attempt did not preserve the historical prefix.
+- Restored the exact base blob `5d41f3a745c8f336d09981aa7502ce14b8acc59c` (full 1.27 MB text) and appended one PHX-HARDWARE record. No prior ledger entries were intentionally removed. The next Poll/Full run must prove `CHANGE_LEDGER_APPEND_ONLY_PASS` against base `da107d04c9606e420624e1b5e9bce22b8ad7389d` before this documentation correction is considered verified.
