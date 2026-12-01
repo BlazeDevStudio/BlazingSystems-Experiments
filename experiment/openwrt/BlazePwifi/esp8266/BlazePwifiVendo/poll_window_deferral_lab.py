@@ -53,7 +53,7 @@ def _first_call_argument(source: str, call_start: int) -> str:
 
 def _has_coin_interrupt_capture(masked_source: str) -> bool:
     """Only an interrupt attached to the configured coin input invalidates the gap model."""
-    coin_pin = re.compile(r"\\b(?:runCoinPin|cfg\\s*\\.\\s*coinPin)\\b")
+    coin_pin = re.compile(r"\b(?:runCoinPin|cfg\s*\.\s*coinPin)\b")
     for call in INTERRUPT_CAPTURE_CALL.finditer(masked_source):
         first_argument = _first_call_argument(masked_source, call.start())
         if coin_pin.search(first_argument):
