@@ -164,7 +164,7 @@ Updated UTC: 2026-12-01T19:44:00Z
 
 Updated UTC: 2026-12-01T19:49:30Z
 
-## UTC20 terminal Full and handover correction — 2026-12-02T20:42:01Z
+## UTC20 terminal Full and handover correction — 2026-12-01T20:42:01Z
 
 **This supersedes the UTC19 pending-ESP32-retry statement.**
 

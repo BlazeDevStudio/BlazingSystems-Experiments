@@ -2310,10 +2310,10 @@ Updated UTC: 2026-12-01T19:44:00Z
 
 Updated UTC: 2026-12-01T19:49:30Z
 
-<!-- PHX-HW-20261202T20Z-395-TERMINAL-CI-RECONCILIATION:START -->
+<!-- PHX-HW-20261201T20Z-395-TERMINAL-CI-RECONCILIATION:START -->
 ## PHX-HARDWARE UTC20 — #395 terminal CI and handover reconciliation
 
-Updated 2026-12-02T20:42:01Z. This entry supersedes the UTC19 statement that the ESP32 retry was still running.
+Updated 2026-12-01T20:42:01Z. This entry supersedes the UTC19 statement that the ESP32 retry was still running.
 
 - **Role / task:** PHX-HARDWARE; Master-directed refresh of the Hardware-owned #395 PR description and handover, as one contribution to cleanup-first #266. No separate task ID was assigned.
 - **Repository:** `BlazeDevStudio/BlazingSystems-Experiments`; default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`. Owner rename to `BlazeDevStudio` verified from the live repository API.
@@ -2328,7 +2328,7 @@ Updated 2026-12-02T20:42:01Z. This entry supersedes the UTC19 statement that the
 - **Private registry:** `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains NOT RECOVERED. No Google Drive read connector was available; exact-title Library search did not find v11. Historical v5 was not substituted.
 - **Next exact Hardware action:** owner-only reconciliation of #394's stale base metadata after a fresh ancestry check, preserving its branch history; do not retarget/rebase/force-push without an exact safe ancestry proof. Shared parity remains with QA/CORE.
 
-BLAZE-COMMS/1 checkpoint: `PHX-HW-20261202T20Z-395-TERMINAL-CI-RECONCILIATION-001`; status IN_PROGRESS pending a new docs-successor Poll/Full.
+BLAZE-COMMS/1 checkpoint: `PHX-HW-20261201T20Z-395-TERMINAL-CI-RECONCILIATION-001`; status IN_PROGRESS pending a new docs-successor Poll/Full.
 
-Updated UTC: 2026-12-02T20:42:01Z
-<!-- PHX-HW-20261202T20Z-395-TERMINAL-CI-RECONCILIATION:END -->
+Updated UTC: 2026-12-01T20:42:01Z
+<!-- PHX-HW-20261201T20Z-395-TERMINAL-CI-RECONCILIATION:END -->
