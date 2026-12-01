@@ -1,3 +1,15 @@
+## PHX-MASTER UTC14 — exact #393 pin-width review and verifier defect (2026-12-01T14:34Z)
+
+The current #393 capture header validates negative pins/null handlers/negative interrupt mappings but does not reject values above UINT8_MAX or the board-specific range before digitalPinToInterrupt/attachInterrupt. ESP32 attachInterrupt accepts uint8_t, so 256 can narrow to GPIO0. ESP8266 portal input is assigned to uint8_t config fields before raw validation, so 256 can wrap to 0. Both #393 setup paths call configureRuntimePins before capture begin. Existing #357/#358 guards are on different bases and are references only. Master selects #389 → #392 → #393 as the first-pulse review spine, not a production stack; Hardware must consolidate the approved pin policy in #393 and QA must test before narrowing and side effects.
+
+The current committed Master route verifier had a malformed manifest.get("status") expression. Exact-source py_compile reproduced a SyntaxError; the one-character fix and manifest-status regression are committed in this checkpoint. Local py_compile PASS; unittest 10/10 PASS. The previous UTC13 test/compile claim did not reproduce against the exact current blob.
+
+The #393 Full failure at tests/controllers.sh:21 is a lexical config_revision grep against a deny-only candidate whose applyRemoteConfig is intentionally inert. QA owns a source-linked deny-only assertion; do not add a dummy field. CORE's positive authenticated revision contract remains separate.
+
+COE #26 remains FROZEN / NO STAGING; 103/205 paths uncovered, 61/61 runtime rows match, but row counts, tests, licences, source pin and five cancelled workflows remain unresolved. Registry v11/newer corrections NOT_RECOVERED; cleanup #266 0/7; production NO-GO.
+
+---
+
 ## PHX-MASTER UTC12 — terminal #392 Full and COE #26 revalidation (2026-12-01T12:04:18Z)
 
 HARDWARE #392 is at exact head `1627ead697190051ea0ec262c92d336a2726d0fb`. Poll #46641132814 PASS 3/3 and Native #46641132903 PASS. Full #46641132806 is now terminal FAILURE at validation job `142623228038`, step 14 Controller protocol parity. Handover freshness passed; ESP8266, ESP32, Android and 14/14 target/platform builds passed; downstream update bundle, simulations, signing, release and publication were skipped. The candidate ESP8266/ESP32 blobs have zero `config_revision` occurrences while current main has one each; QA's test requires only lexical presence at `tests/controllers.sh:21`. CORE owns authenticated producer semantics/golden vectors, HARDWARE the consumers, QA independent semantic parity. No placeholder or weakened test. PR #392 description and P0 #177 remain stale at earlier evidence; HARDWARE owns their refresh.

@@ -26,4 +26,6 @@ class Tests(unittest.TestCase):
   s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a","Pisowifi/runtime/a"]); self.assertTrue(e); self.assertEqual(s["changed_path_count"],1)
  def test_not_authorized(self):
   s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"]); self.assertEqual(e,[]); self.assertFalse(s["migration_authorized"])
+ def test_manifest_status_is_reported(self):
+  s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"]); self.assertEqual(e,[]); self.assertEqual(s["manifest_status"],"DRAFT_REVIEW_ONLY")
 if __name__=="__main__": unittest.main()

@@ -1,3 +1,20 @@
+## PHX-MASTER UTC14 — current integration matrix (2026-12-01T14:34Z)
+
+| Component | Exact evidence | Disposition |
+|---|---|---|
+| First-pulse review spine | #389 → #392 → #393; #393@4ea9fe | REVIEW LINEAGE ONLY |
+| #393 Poll / Native | #46667038106 PASS 3/3; #46667037394 PASS | CI VERIFIED / HOST |
+| #393 Full | #46667037418 FAIL at Controller protocol parity step 14; freshness and 14/14 target jobs pass; downstream release jobs skipped | BLOCKED |
+| #393 GPIO pin width | No >UINT8_MAX or board-role guard before mapping/narrowing; ESP8266 uint8_t parse; configureRuntimePins precedes begin | HARDWARE FIX REQUIRED |
+| #357 / #358 / #352 | Separate ancestry; useful board pin/toolchain references; each has Full/Native integration failure | REFERENCE ONLY / NO AUTO-RESTACK |
+| Controller parity | Candidate applyRemoteConfig is deny-only; QA line 21 requires lexical config_revision token | QA ASSERTION MISMATCH |
+| CORE positive revision contract | Separate authenticated producer/golden-vector deliverable | OPEN / NOT A #393 DENY-ONLY BLOCKER |
+| COE runtime provenance | 61/61 recorded blob/mode rows match; 46/15 actual vs 47/14 intake summary | PARTIAL |
+| COE tests | 149 source / 19 destination; 15 derived listed vs 14 mapped; voucher unmapped; 2 stale hashes; 145 source tests undispositioned | INCOMPLETE |
+| COE licences | jsQR test and Tabler UI license blobs absent; QRCode/TailAdmin runtime blobs present | LEGAL REVIEW OPEN |
+| COE routes / CI | 102/205 explicit non-broad routes; 103 uncovered; five workflows CANCELLED | FROZEN / NO STAGING |
+| Production | Witness, anti-rollback, crash-atomic state, reversible migration, QA/native acceptance, 150 power cuts, 30-device/24h soak | NO-GO |
+
 ## PHX-MASTER UTC13 — integration matrix (2026-12-01T13:40Z)
 
 | Component | Exact evidence | Disposition |

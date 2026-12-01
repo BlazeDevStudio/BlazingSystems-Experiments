@@ -39,7 +39,7 @@ def verify(manifest: object, changed: object) -> tuple[dict[str,Any],list[str]]:
             covered.append({"path":p,"roles":roles})
             if len(roles)>1: ambiguous[p]=roles
     counts=Counter(p.split("/",1)[0] if "/" in p else "<root>" for p in uncovered)
-    summary={"schema":"phoenix/ownership-route-coverage-report/v1","manifest_status":manifest.get("status),
+    summary={"schema":"phoenix/ownership-route-coverage-report/v1","manifest_status":manifest.get("status"),
       "route_count":len(raw),"eligible_route_count":len(routes),"changed_path_count":len(paths),
       "covered_count":len(covered),"uncovered_count":len(uncovered),"ambiguous_count":len(ambiguous),
       "coverage_percent":round(len(covered)/len(paths)*100,2) if paths else 100.0,

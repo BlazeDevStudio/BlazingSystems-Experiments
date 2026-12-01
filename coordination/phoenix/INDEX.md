@@ -1,3 +1,16 @@
+## PHX-MASTER UTC14 — #393 pin-width decision and route-verifier syntax repair (2026-12-01T14:34Z)
+
+- [UTC14 full report](PHX_MASTER_UTC14_20261201_HW393_PIN_WIDTH_STACK_DECISION_AND_VERIFIER_FIX.md).
+- Master review spine for first-pulse capture: #389 → #392 → #393 (review lineage only; not production selection). #357/#358/#352 remain separate reference branches.
+- #393 current head 4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74: Poll #46667038106 PASS 3/3; Native #46667037394 PASS; Full #46667037418 terminal FAIL at Controller protocol parity after freshness and 14/14 target builds passed.
+- New source finding: #393 accepts pin 256 through an int path that can narrow to uint8_t; ESP8266 portal assigns directly into uint8_t before validation; setup calls configureRuntimePins before capture begin. HARDWARE owns the source correction.
+- Corrected Master route verifier syntax and added manifest-status regression; local py_compile PASS and unittest 10/10 PASS. The previous UTC13 py_compile/9-test claim did not reproduce against the exact committed blob.
+- Controller parity failure is a QA lexical-assertion mismatch against an intentionally deny-only candidate; QA owns semantic deny-only assertions. No dummy config_revision.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit route matches; 103 uncovered; exact runtime rows 61/61; intake/test/license/source-pin gaps and five cancelled workflows remain.
+- Private Drive v11/newer corrections NOT_RECOVERED; cleanup #266 OPEN / 0-of-7; CORE untouched; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC13 — COE route-gap verifier and current #392 revalidation (2026-12-01T13:40Z)
 
 - [UTC13 report](PHX_MASTER_UTC13_20261201_COE26_ROUTE_GAP_INVENTORY_AND_HW392_CURRENT_HEAD_REVALIDATION.md).

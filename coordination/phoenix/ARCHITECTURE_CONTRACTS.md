@@ -3555,3 +3555,28 @@ Manifest e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY;
 ## 7.56 — HARDWARE pendingReady overlap fix source-present; idle first-pulse remains blocked (2026-12-01T13:40Z)
 
 HARDWARE #392 head c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e; source fix d68c5968577bd7266b82014b906e6024a5db8c5b. Both boards call failClosedCoinCapture when pendingReady is already true. Poll #46649965241 PASS 3/3 (jobs 142651191930, 142651191242, 142651191758); Native #46649965291 job 142651191960 PASS. Full #46649965459 fails Controller protocol parity at step 14 after freshness and 14/14 targets pass. Candidate sketches lack config_revision; QA line 21 is lexical grep. CORE producer semantics, HARDWARE consumers, QA semantic parity. Idle poll still drains while insertMode=false and discards events. Coin/relay denied; physical acceptance and release gates unverified.
+
+
+## 7.57 — Validate board pins before narrowing, pinMode, or interrupt mapping (2026-12-01T14:34Z)
+
+**Status: PROPOSED CROSS-ROLE SAFETY CONTRACT; HARDWARE implements; QA independently verifies.**
+
+- Validate the raw signed integer from every portal, persisted record, or remote-config parser before assignment to a narrower unsigned field. In particular, ESP8266 portal input must not be assigned to the uint8_t Config field before validation.
+- Validate board-specific range, reserved flash/UART/strap pins, INPUT_PULLUP capability, role collisions, and the supported interrupt-pin domain before calling configureRuntimePins/pinMode or digitalPinToInterrupt/attachInterrupt.
+- CoinPulseCapture.begin(int, ...) must reject negative values, values above UINT8_MAX, and board-invalid values before mapping or narrowing. A successful mapping precondition does not prove attachInterrupt hardware success because the API returns void.
+- On invalid input, keep outputs denied, attach no new ISR, do not mutate the active pin configuration, and preserve unresolved queued/pending evidence for owner-reviewed reconciliation.
+- Preserve existing board defaults. Derive the approved board-role table from the reviewed Hardware source/official core capability evidence; do not copy #357/#358 branches blindly because they have different ancestry and independent integration failures.
+- Regression matrix must include negative, board-max+1, 255, 256, INT_MAX, strap/UART/flash reservations, INPUT_PULLUP role capability, role collisions, invalid re-attachment with queued edges, and proof that no pinMode/attach side effect occurs before validation.
+- Current #393 source/docs HEAD 4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74 has no upper uint8 or board-role guard in CoinPulseCapture.begin; ESP8266 portal narrows to uint8_t before validation; both setups call configureRuntimePins before begin. Hardware owns the correction on the #389 → #392 → #393 review spine. This section does not authorize coin credit or relay operation.
+
+## 7.58 — Deny-only candidate parity must not require a positive config_revision token (2026-12-01T14:34Z)
+
+**Status: QA test-contract correction required; no positive remote admission authorized.**
+
+- The #393 candidate's applyRemoteConfig implementation is intentionally inert and calls denyRemoteControl. The candidate sketches therefore contain no config_revision token by design.
+- QA's current tests/controllers.sh line 21 uses lexical grep for config_revision and causes Full to fail on the deny-only candidate. That assertion does not establish authenticated semantics.
+- QA owns a source-linked deny-only assertion that verifies the candidate does not apply remote config or enable outputs. Do not add a dummy config_revision, weaken deny-only checks, or introduce positive admission to satisfy the grep.
+- CORE's authenticated positive revision producer contract and golden vectors remain a separate future interface requirement before any positive remote configuration or coin admission.
+- Exact #393 Full #46667037418 failed at Controller protocol parity step 14 after handover freshness and 14/14 target/platform builds passed. This is an assertion mismatch, not evidence of a missing CORE field in the deny-only candidate.
+- MASTER owns the cross-role contract and matrix only; CORE, HARDWARE and QA retain their source branches.
+

@@ -1,3 +1,27 @@
+## PHX-MASTER UTC14 — exact live refs, owner PRs and CI (2026-12-01T14:34Z)
+
+Live refs: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 development 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start 09597c6c3ce7e7cf496368eb20cbbc0afed24e03; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12. Manifest e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY.
+
+| Role / PR | Exact head | Exact-head CI |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full #45622918468 FAIL; API21/23, native-auth and APK identity focused checks PASS |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS |
+| HARDWARE #389 | 32547c0ca8d5d64894df95423edcbd19878528f6 | Poll #46611649964 + Native #46611649801 PASS; Build #46611650243 FAIL |
+| HARDWARE #390 | ede0ae2bdfc44197f193a14d875d7beac179cfa3 | Native #46587190311 PASS; Poll #46587190341 + Build #46587190287 FAIL |
+| HARDWARE #392 | c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e | Poll #46649965241 PASS 3/3; Native #46649965291 PASS; Build #46649965459 FAIL |
+| HARDWARE #393 | 4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74 | Poll #46667038106 PASS 3/3; Native #46667037394 PASS; Full #46667037418 FAIL controller parity |
+| HARDWARE #357 | 963c37135797e0d570ef910596c098bb9d902779 | Poll #46067421658 + Mbed TLS #46067421664 PASS; Native #46067421738 + Build #46067421812 FAIL |
+| HARDWARE #358 | fc8b429b9c73a6fee0b0732f6d82b2c5c550e75c | Relay #46001496577 + Quarantine #46001496578 PASS; Build #46001496571 FAIL |
+| HARDWARE #352 | 2fa3b7db1161ddb531ed94bcf60617947fa1a7bd | ESP32/ESP8266 compile, relay and quarantine focused runs PASS; Build #45745420916 FAIL |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Synthetic #43633486963 PASS |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head Actions run returned |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head Actions run returned |
+
+Canonical first-pulse review lineage is #389 → #392 → #393 only. #357/#358/#352 are separate reference branches; no automatic cherry-pick/rebase. #393 has a pre-narrowing GPIO pin-width defect; Hardware owns implementation. Controller parity is a QA lexical assertion mismatch against an intentionally deny-only candidate; QA owns the test correction. CORE remains untouched.
+---
+
 ## PHX-MASTER UTC13 — exact owner-head and CI refresh (2026-12-01T13:40Z)
 
 Live refs: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 development 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master bd4fa1aa815694c81a54e4c2910c6c61342d4694; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12. Manifest e4db324315a1b3543fec17a148fbf960170fcb29, 11 routes, DRAFT_REVIEW_ONLY.
