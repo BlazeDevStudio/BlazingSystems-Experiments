@@ -233,9 +233,9 @@ def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
 def verify_interrupt_capture_marker_mutations(source: str, board: str) -> int:
     """Reject valid C++ interrupt-call formatting variants in the source gap guard."""
     probes = (
-        ("attachInterrupt-space", "void phxProbe() { attachInterrupt (0, coinIsr, CHANGE); }"),
-        ("attachInterruptArg-newline", "void phxProbe() { attachInterruptArg\n(0, coinIsr, nullptr, CHANGE); }"),
-        ("gpio-isr-newline", "void phxProbe() { gpio_isr_handler_add\n(runCoinPin, coinIsr, nullptr); }"),
+        ("attachInterrupt-space", "void phxProbe() { attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }"),
+        ("attachInterruptArg-newline", "void phxProbe() { attachInterruptArg\n(digitalPinToInterrupt(runCoinPin), coinIsr, nullptr, CHANGE); }"),
+        ("gpio-isr-newline", "void phxProbe() { gpio_isr_handler_add\n((gpio_num_t)runCoinPin, coinIsr, nullptr); }"),
     )
     for label, probe in probes:
         mutant = source + "\n" + probe + "\n"
@@ -247,9 +247,25 @@ def verify_interrupt_capture_marker_mutations(source: str, board: str) -> int:
         else:
             raise AssertionError(f"{board}: interrupt marker mutation accepted: {label}")
 
+    # An interrupt attached to a different pin is not coin capture and must
+    # not suppress the idle-poll gap finding.
+    non_coin_decoys = (
+        ("status-pin-attachInterrupt", "void phxProbe() { attachInterrupt(digitalPinToInterrupt(statusPin), statusIsr, CHANGE); }"),
+        ("status-pin-attachInterruptArg", "void phxProbe() { attachInterruptArg(digitalPinToInterrupt(statusPin), statusIsr, nullptr, CHANGE); }"),
+        ("status-pin-gpio-isr", "void phxProbe() { gpio_isr_handler_add((gpio_num_t)statusPin, statusIsr, nullptr); }"),
+    )
+    for label, probe in non_coin_decoys:
+        decoy = source + "\n" + probe + "\n"
+        try:
+            assert_first_pulse_gap_source(decoy, board)
+        except AssertionError as error:
+            raise AssertionError(
+                f"{board}: non-coin interrupt was misclassified as coin capture: {label}"
+            ) from error
+
     # Comments and string literals are not executable capture paths.
-    decoy = source + "\n// attachInterrupt (0, coinIsr, CHANGE);\n"
-    decoy += "const char *note = \"gpio_isr_handler_add (\";\n"
+    decoy = source + "\n// attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);\n"
+    decoy += "const char *note = \"gpio_isr_handler_add ((gpio_num_t)runCoinPin\";\n"
     assert_first_pulse_gap_source(decoy, board)
     return len(probes)
 
