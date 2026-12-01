@@ -4702,3 +4702,54 @@ The original #393 source fix remains bounded: wide decimal parse before narrowin
 Coin and relay remain DENIED. Physical GPIO/electrical pulse recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. PRODUCTION NO-GO.
 
 **Next exact action:** synchronize 04b1d4e7da4ac678ff96c094238768ec3b48b5cb into the handover, then run exact-head Poll/Native/Full. If the output-sequence harness passes, continue to the next exact-source assertion; do not relax the latch-order test or change production behavior to satisfy a host fixture.
+
+
+## PHX-HARDWARE UTC15 — exact-head GPIO guard verification and controller-parity handoff
+
+**Recorded:** 2026-12-01T15:59Z  
+**Task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**PR:** #393 OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard  
+**Exact docs HEAD tested:** 863a83dd64b91d06d51bc9e69c8542f1e8c0e554  
+**Source/test head:** 04b1d4e7da4ac678ff96c094238768ec3b48b5cb  
+**Base:** #392@c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e
+
+### Exact-head CI
+
+- Poll [#46685306457](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46685306457): **PASS 3/3**. Exact-source job 142777527058 PASS; ESP32 PSA 3.3.13 job 142777527648 PASS; ESP32 PSA 4.0.0 job 142777527555 PASS.
+- Native synthetic journal [#46685305950](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46685305950): **PASS**, job 142777550857.
+- Full [#46685306761](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46685306761): **TERMINAL VALIDATION FAIL**. CI-0701 docs-sync job 142777731572 PASS; mandatory handover freshness passed (validation advanced to step 14); QA-owned Controller protocol parity failed at step 14 in validation job 142777872043. At readback 11/14 target/platform jobs had completed PASS and three (Android, ESP32, x86_64) were still in progress; therefore no 14/14 terminal target matrix is claimed. Update bundle and V04 browser simulation were skipped; no signing or publication occurred.
+
+### Exact-source test output
+
+At exact source/test SHA 04b1d4e7da4ac678ff96c094238768ec3b48b5cb:
+- Actual bounded coin-pulse C++ queue host runtime: ESP8266 10 scenarios PASS; ESP32 8 scenarios PASS.
+- Runtime GPIO policy: ESP8266 PASS and ESP32 PASS.
+- GPIO failure injection: ESP8266 and ESP32 PASS, including missing invalid-return, missing persistence, UART0, duplicate-role, flash, boot-strap, decimal-overflow, widened capture pin-domain and ESP32 input-only relay guards.
+- ESP8266 capability check: GPIO16 coin INPUT_PULLUP DENIED; GPIO16 relay/LED allowed.
+- ESP32 timing parser/range/overflow: 12 boundary/overflow cases PASS; 13 NVS write failure points PASS; 3/3 boot fail-closed mutations rejected.
+- Output sequencing: 4/4 checks PASS; active-high and active-low OFF levels were preloaded before OUTPUT mode; unsafe-order mutation rejected.
+- PSA SHA-256 source contract and failure injections PASS.
+- Log explicitly reports PHYSICAL_GPIO_OR_RELAY_ACCEPTANCE=0.
+
+### Controller parity is outside Hardware authority
+
+Exact source blob readback at docs HEAD 863a83:
+- Candidate ESP8266 sketch blob fb3adec70a518521971545691e9857055da87391: 0 occurrences of config_revision.
+- Candidate ESP32 sketch blob b6c88299a235c0e2ffea6e3679171bf261fdce7d: 0 occurrences.
+- Current main ESP8266 blob bfb94920eb0a189ca01d52e5443954fa133f5423: 1 occurrence.
+- Current main ESP32 blob 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0: 1 occurrence.
+
+Do not insert a placeholder config_revision. CORE must publish the authenticated producer contract and golden vectors; QA must approve semantic parity and failure behavior; MASTER must refresh the role/integration matrix and keep #394's former-base cleanup child separate. Current #394 remains OPEN / DRAFT at e7392f47040bf16bfee1668c7eafd081afad7cdf, based on former #393@4ea9fe; no automatic restack.
+
+### Classification
+
+- GPIO pin parsing/role contract and test harness: **CI VERIFIED / HOST ONLY**.
+- Target builds: partial exact Full readback; 11/14 PASS, 3 still running at readback; no complete target matrix.
+- Physical GPIO/electrical pulse recovery: **NOT TESTED**.
+- 150 power cuts and 30-device/24-hour soak: **NOT TESTED**.
+- Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff: **NOT ACCEPTED**.
+- Coin/relay: **DENIED**.
+- Production: **NO-GO**.
+
+No production sketch/header changed in the four lab corrections; no merge, rebase, force-push, flash, reset, live payment, migration, signing, release tag, deployment or cutover occurred. The prior append-only ledger prefix was preserved byte-for-byte.
