@@ -250,26 +250,26 @@ def main() -> int:
     dynamic_exec_host = host_harness.replace(
         compile_anchor,
         compile_anchor
-        + "\\n    exec(\\\"import subprocess; subprocess.Popen(['true'])\\\")",
+        + "\n    exec(\"import subprocess; subprocess.Popen(['true'])\")",
         1,
     )
     dynamic_compile_exec_host = host_harness.replace(
         compile_anchor,
         compile_anchor
-        + "\\n    exec(compile(\\\"import subprocess; subprocess.Popen(['true'])\\\", '<lab>', 'exec'))",
+        + "\n    exec(compile(\"import subprocess; subprocess.Popen(['true'])\", '<lab>', 'exec'))",
         1,
     )
     dynamic_exec_alias_host = host_harness.replace(
         compile_anchor,
         compile_anchor
-        + "\\n    launch_code = exec\\n"
-        + "    launch_code(\\\"import subprocess; subprocess.Popen(['true'])\\\")",
+        + "\n    launch_code = exec\n"
+        + "    launch_code(\"import subprocess; subprocess.Popen(['true'])\")",
         1,
     )
     dynamic_getattr_alias_host = host_harness.replace(
         compile_anchor,
         compile_anchor
-        + "\\n    lookup = getattr\\n"
+        + "\n    lookup = getattr\n"
         + "    lookup(__builtins__, '__import__')('subprocess').Popen(['true'])",
         1,
     )
