@@ -92,3 +92,10 @@ Updated UTC: 2026-12-01T18:02:09.006Z
 - Next: record this source/test SHA and exact Poll evidence in the canonical handover/ledger, then rerun docs-head Full and leave controller parity to CORE/QA/Master.
 
 Updated UTC: 2026-12-01T18:17:08Z
+
+
+## UTC18 follow-up — dynamic-import bypass regression
+
+The prior nested-import guard still accepted dynamic imports without a static import node. A test-first mutation set now covers direct `__import__`, `importlib.import_module`, an aliased importlib function, `builtins.__import__`, indirect `getattr` lookup, and `eval`. RED: #46720285222 exact-source job 142903518076 failed on the first dynamic-import mutation. Fix at source/test HEAD `cba4c34f91a5b6713f8aeaa60dde927465892bca` adds `uses_dynamic_import_api()`; GREEN: #46720567546 PASS 3/3, exact-source job 142904518735 and ESP32 PSA jobs 142904518082 / 142904518448 PASS, 16/16 module-boundary mutations rejected. No firmware sketch/header or runtime behavior changed. Full docs-head parity, independent QA review, physical acceptance and all production release gates remain outstanding; coin/relay denied.
+
+Updated UTC: 2026-12-01T18:58:59.816Z

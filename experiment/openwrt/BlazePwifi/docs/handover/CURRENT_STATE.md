@@ -2324,3 +2324,18 @@ Updated UTC: 2026-12-01T18:02:09.006Z
 
 ## NEXT EXACT ACTION
 QA/CORE resolve the Controller protocol parity contract under Master coordination; the next Hardware activation revalidates current heads and CI. Keep coin/relay denied; no merge, flash, migration, signing, release or cutover.
+
+
+## PHX-HARDWARE UTC18 follow-up — dynamic-import bypasses denied in bounded runner contract
+
+- **Task:** `PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD-001` (continuation of the existing Hardware-owned cleanup contribution; no separate MASTER task ID).
+- **PR:** [#395 DRAFT](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395), stacked on [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393); branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base #393@`da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- **Source/test HEAD:** `cba4c34f91a5b6713f8aeaa60dde927465892bca`; test-only RED `034ff95fc2acd9a9d60cc05dea0094af36de34bf`.
+- **Proven bypass:** the prior AST contract rejected static and nested `subprocess` imports, but accepted dynamic access through `__import__`, `importlib.import_module`, aliased `builtins.__import__`, indirect `getattr` lookup, and `eval`. These forms could evade the shared bounded process-tree runner.
+- **Test-first RED:** Poll [#46720285222](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46720285222), exact-source job `142903518076`, failed as intended on `host-harness-dynamic-builtin-import`.
+- **Fix:** `uses_dynamic_import_api()` walks the host-harness AST and rejects imports from `builtins`/`importlib`, direct `__import__`/`eval`, `import_module`/attribute import calls, and `getattr` lookups of those APIs. The six dynamic-import/evaluation mutations plus the ten prior module-boundary mutations are now rejected. No firmware `.ino`/`.h`, controller API, CGI, journal, finance, signer, witness, migration, or production behavior changed.
+- **Exact-head GREEN:** Poll [#46720567546](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46720567546) PASS 3/3. Exact-source job `142904518735` PASS with `RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=16`; ESP32 PSA 4.0.0 job `142904518082` PASS; ESP32 PSA 3.3.13 job `142904518448` PASS.
+- **Readiness:** host-side module-boundary and process-runner checks are CI VERIFIED only. Full docs-head parity remains a separate QA/CORE blocker. Native synthetic journal NOT RUN; physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts, 30-device/24-hour soak NOT TESTED; protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay, and independent QA/release signoff NOT ACCEPTED. Coin/relay remain DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+- **Next:** complete the docs-head Poll/Full readback, request PHX-QA review of the 16 mutation cases, and keep #395 DRAFT/unmerged.
+
+Updated UTC: 2026-12-01T18:58:59.816Z
