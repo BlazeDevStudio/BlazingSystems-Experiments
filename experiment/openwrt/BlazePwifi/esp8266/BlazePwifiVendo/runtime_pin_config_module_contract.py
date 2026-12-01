@@ -47,6 +47,7 @@ def imported_modules(source: str, label: str) -> set[str]:
         for alias in node.names
     }
 
+
 def validate_boundary(
     runner: str,
     source_contract: str,
@@ -145,16 +146,16 @@ def main() -> int:
         raise AssertionError("CLI mutation anchor is missing")
 
     bounded_runner_import = (
-        "from firmware_lab_process import (\\n"
-        "    COMPILE_TIMEOUT_SECONDS,\\n"
-        "    HARNESS_TIMEOUT_SECONDS,\\n"
-        "    run_with_timeout,\\n"
-        ")\\n"
+        "from firmware_lab_process import (\n"
+        "    COMPILE_TIMEOUT_SECONDS,\n"
+        "    HARNESS_TIMEOUT_SECONDS,\n"
+        "    run_with_timeout,\n"
+        ")\n"
     )
     if bounded_runner_import not in host_harness:
         raise AssertionError("bounded process-runner mutation anchor is missing")
     unbounded_host = host_harness.replace(
-        bounded_runner_import, "import subprocess\\n", 1
+        bounded_runner_import, "import subprocess\n", 1
     ).replace("run_with_timeout(", "subprocess.run(", 1)
     mutations = (
         (
