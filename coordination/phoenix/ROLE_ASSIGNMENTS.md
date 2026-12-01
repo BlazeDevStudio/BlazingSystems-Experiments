@@ -1,3 +1,14 @@
+## PHX-MASTER UTC01 in-hour correction — HARDWARE #389 advanced to a new exact head (2026-12-01T01:53:17.350Z)
+
+The PHX-HARDWARE owner branch advanced after the preceding Master checkpoint. The live PR #389 HEAD is now `14ca1c3543c9a62c999f557092de44c6ff91d4b9`, parent `97ebad64acc4ddf9090350a51b4326fdcfa289e7`. The new commit message is `test(hw): distinguish coin interrupt from unrelated ISRs`; its only changed path is the Hardware-owned lab file `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`. MASTER did not edit this branch.
+
+Exact-head workflows returned:
+- Native [#46556674168](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46556674168): PASS.
+- Poll [#46556674192](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46556674192): IN PROGRESS at readback.
+- Full [#46556674256](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46556674256): QUEUED at readback.
+No exact-head Poll/Full conclusion is claimed. The prior head `97ebad64` Full [#46555272940](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46555272940) failed at the mandatory `PROJECT_HANDOVER.md` freshness gate and Android dependency HTTP 403; that result is historical and is not transferred to `14ca1c35`. At readback, PR #389 description still names `e455d1f` and P0 #177 still names `58bd980`. HARDWARE owns refreshing its handover, PR and P0 issue after the current source change.
+
+---
 ## PHX-MASTER UTC01 — live exact-head role/CI and COE provenance revalidation (2026-12-01T01:48:44.247Z)
 
 ### Live refs and ownership
