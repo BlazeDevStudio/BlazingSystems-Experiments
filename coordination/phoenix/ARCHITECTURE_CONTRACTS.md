@@ -1,3 +1,7 @@
+## 7.66 — current #395 docs successor and exact-head CI are still pending (2026-12-01T21:49:56.238Z)
+
+#395 advanced to `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904` with only canonical handover/ledger changes since #76f33; the AST module-contract blob remains `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`. Current Poll #46752759549 remains in progress (exact-source and PSA 3.3.13 pass; PSA 4.0.0 pending). Full #46752759605 passes CI-0701 and handover freshness, then fails deny-only Controller parity at step 14; target jobs remain in progress, so no terminal target count is claimed. The HTTP 500 package failure was on predecessor #76f33 and is not transferred to #05a59. HARDWARE owns the PR-body refresh; QA owns parity; CORE owns any future authenticated producer. No positive coin admission.
+
 ## 7.65 — host-lab process boundary is static-only; handover freshness and current CI are separate gates (2026-12-01T21:45:12.975Z)
 
 **Current HARDWARE PR:** #395 at `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`, child of #393@da107d04. Current module contract blob: `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`.

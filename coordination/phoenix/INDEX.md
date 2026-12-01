@@ -1,3 +1,11 @@
+## UTC21 post-commit correction — current HARDWARE #395 docs head
+
+- Current #395 head: `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`; docs-only successor from #76f33 across four canonical handover/ledger files.
+- Poll #46752759549 in progress: exact-source + ESP32 PSA 3.3.13 PASS; PSA 4.0.0 pending.
+- Full #46752759605 in progress: CI-0701 + handover freshness PASS; Controller parity FAIL at step 14; target jobs still running. No terminal result or final count claimed.
+- The predecessor #76f33 HTTP 500 is not attributed to current #05a59.
+- [UTC21 full report](PHX_MASTER_UTC21_20261202_HW395_DYNAMIC_EXECUTION_BOUNDARY_AND_COE26_PIN_RECHECK.md).
+
 ## Latest PHX-MASTER checkpoint — UTC21 (2026-12-01T21:45:12.975Z)
 
 - [UTC21 Hardware AST boundary, handover freshness and COE route-pin audit](PHX_MASTER_UTC21_20261202_HW395_DYNAMIC_EXECUTION_BOUNDARY_AND_COE26_PIN_RECHECK.md)

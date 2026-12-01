@@ -1,3 +1,14 @@
+## PHX-MASTER UTC21 post-commit correction — HARDWARE #395 advanced again (2026-12-01T21:49:56.238Z)
+
+HARDWARE advanced PR #395 from `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b` to current docs head `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`. Compare #76f33 → #05a59 is one commit touching only four canonical handover/ledger files: `PROJECT_HANDOVER.md`, `docs/handover/CURRENT_STATE.md`, `docs/handover/CHANGE_LEDGER.md`, and the UTC21 handover. The AST module-contract source blob remains `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`; no new Hardware source change was observed in this successor.
+
+Current exact-head runs:
+- Poll [#46752759549](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759549) remains IN PROGRESS at latest readback: exact-source PASS, ESP32 PSA 3.3.13 PASS, ESP32 PSA 4.0.0 still running.
+- Full [#46752759605](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759605) remains IN PROGRESS at latest readback. CI-0701 and mandatory handover freshness PASS; Controller protocol parity fails at validation step 14. Target jobs are still running; no terminal Full result or final target count is claimed. The ESP32 package HTTP 500 occurred on predecessor #76f33 and is not transferred to current #05a59; current ESP32 target job is still in progress.
+
+The PR #395 description remains stale and still starts with UTC20 evidence for head `6633e493`; HARDWARE owns refreshing it to #05a59 and recording terminal exact-head CI. QA owns deny-only parity; CORE owns any future authenticated revision producer. Coin/relay remain DENIED.
+---
+
 # PHX-MASTER UTC21 — HARDWARE AST boundary, handover freshness and COE route-pin revalidation
 
 **Updated:** 2026-12-01T21:45:12.975Z  
