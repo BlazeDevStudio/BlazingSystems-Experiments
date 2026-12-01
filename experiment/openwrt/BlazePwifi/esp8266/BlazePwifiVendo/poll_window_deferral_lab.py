@@ -175,25 +175,68 @@ def _if_blocks(loop: str):
         yield masked[opening + 1:closing], brace, brace + len(block), block
 
 
-def _loop_consumes_volatile_state(masked_loop: str, name: str) -> bool:
-    """Require a control-flow read and explicit scalar clear in the same branch.
+def _top_level_statements(block: str):
+    """Yield statements directly in a braced block, not nested control bodies."""
+    if len(block) < 2 or block[0] != "{" or block[-1] != "}":
+        return
 
-    This intentionally narrow contract rejects diagnostic-only reads and
-    conditions that merely observe a pulse without consuming the captured state.
-    Atomic/helper-based consumers remain fail-closed until separately modeled.
-    """
+    body = block[1:-1]
+    brace_depth = 0
+    paren_depth = 0
+    bracket_depth = 0
+    start = 0
+    for index, char in enumerate(body):
+        if char == "(":
+            paren_depth += 1
+        elif char == ")":
+            paren_depth = max(0, paren_depth - 1)
+        elif char == "[":
+            bracket_depth += 1
+        elif char == "]":
+            bracket_depth = max(0, bracket_depth - 1)
+        elif char == "{":
+            brace_depth += 1
+        elif char == "}":
+            brace_depth = max(0, brace_depth - 1)
+            if brace_depth == 0 and paren_depth == 0 and bracket_depth == 0:
+                statement = body[start:index + 1].strip()
+                if statement:
+                    yield statement
+                start = index + 1
+        elif char == ";" and brace_depth == 0 and paren_depth == 0 and bracket_depth == 0:
+            statement = body[start:index + 1].strip()
+            if statement:
+                yield statement
+            start = index + 1
+
+    tail = body[start:].strip()
+    if tail:
+        yield tail
+
+
+def _has_unconditional_scalar_clear(block: str, name: str) -> bool:
+    """Accept only a direct clear statement, not one nested under another condition."""
     escaped = re.escape(name)
     clear = re.compile(
-        rf"\b{escaped}\s*=\s*(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
-        rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b"
+        rf"\\s*{escaped}\\s*=\\s*(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
+        rf"0[bB]0+(?:[uUlL]*)|false|LOW)\\s*;\\s*"
     )
+    return any(clear.fullmatch(statement) for statement in _top_level_statements(block))
+
+
+def _loop_consumes_volatile_state(masked_loop: str, name: str) -> bool:
+    """Require a control-flow read and unconditional scalar clear in one branch.
+
+    Diagnostic-only reads, nested conditional clears, and conditions that merely
+    observe a pulse without consuming the captured state are rejected. Atomic or
+    helper-based consumers remain fail-closed until separately modeled.
+    """
     for condition, _, _, block in _if_blocks(masked_loop):
-        if not re.search(rf"\b{escaped}\b", condition):
+        if not re.search(rf"\\b{re.escape(name)}\\b", condition):
             continue
-        if clear.search(block):
+        if _has_unconditional_scalar_clear(block, name):
             return True
     return False
-
 
 def _poll_calls(loop: str):
     masked = mask_non_code(loop)
