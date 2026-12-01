@@ -34,11 +34,15 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     if begin.find("!isSupportedCoinPin(pin)") < 0 or begin.find("!isSupportedCoinPin(pin)") > begin.find("digitalPinToInterrupt(pin)"):
         raise AssertionError(f"{board}: coin pin domain must be checked before digitalPinToInterrupt")
     if board == "ESP8266":
-        if not all(token in supported_pin for token in ("pin >= 0", "pin <= 16", "pin != 1", "pin != 3", "pin != 15", "pin != 16")):
+        if not all(token in supported_pin for token in ("pin >= 0", "pin <= 16", "pin != 15", "pin != 16")):
             raise AssertionError("ESP8266: begin must reject strap/UART0/GPIO16 coin-input pins")
+        if not re.search(r"\\bpin\\s*!=\\s*1\\b", supported_pin) or not re.search(r"\\bpin\\s*!=\\s*3\\b", supported_pin):
+            raise AssertionError("ESP8266: begin must reserve exact UART0 GPIO1/GPIO3 coin-input pins")
     else:
-        if not all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 1", "pin != 3", "pin != 5", "pin != 12", "pin != 15")):
+        if not all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 5", "pin != 12", "pin != 15")):
             raise AssertionError("ESP32: begin must reject unsupported, flash, UART0 and strapping coin-input pins")
+        if not re.search(r"\\bpin\\s*!=\\s*1\\b", supported_pin) or not re.search(r"\\bpin\\s*!=\\s*3\\b", supported_pin):
+            raise AssertionError("ESP32: begin must reserve exact UART0 GPIO1/GPIO3 coin-input pins")
     if not re.search(r"const int interrupt\s*=\s*digitalPinToInterrupt\s*\(\s*pin\s*\)", begin):
         raise AssertionError(f"{board}: begin must resolve the board interrupt mapping once")
     if not re.search(r"_interrupt\s*=\s*interrupt\s*;", begin):
@@ -227,7 +231,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         board,
     )
     supported_pin_fn = extract_function(header, "static bool isSupportedCoinPin(")
-    if board == "ESP32":
+    if board in ("ESP8266", "ESP32"):
         for gpio in (1, 3):
             marker = f"pin != {gpio} &&"
             uart_mutation = supported_pin_fn.replace(marker, "", 1)
