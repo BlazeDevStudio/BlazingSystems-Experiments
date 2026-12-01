@@ -1,0 +1,46 @@
+# PHX-HARDWARE — runtime GPIO lab module separation
+
+**Updated:** 2026-12-01T17:28:34.238Z  
+**Task ID:** `null` (no separate MASTER cleanup assignment; contribution to #266)  
+**Repository:** `BlazeDevStudio/BlazingSystems-Experiments`  
+**PR:** [#395 DRAFT](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395)  
+**Parent PR:** [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393)  
+**Branch:** `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`  
+**Base SHA:** `da107d04c9606e420624e1b5e9bce22b8ad7389d`  
+**Source/test SHA:** `5adab86a090312748b5bf57acf58d79d8200ca5f`
+
+## Change
+
+The 407-line Hardware-owned `runtime_pin_config_lab.py` was separated into:
+
+- `runtime_pin_config_source_contract.py`: source-linked parsing and static policy assertions.
+- `runtime_pin_config_host_harness.py`: C++ harness generation, compile and run.
+- `runtime_pin_config_mutations.py`: board verification and failure-injection orchestration.
+- `runtime_pin_config_lab.py`: board paths and a thin CLI entrypoint.
+- `runtime_pin_config_module_contract.py`: AST/import ownership and structural mutation checks.
+
+The focused Poll workflow now runs the module-boundary contract before the runtime GPIO lab and includes all new module paths. The function bodies for the source assertions, host harness, compiler helper and mutation helper were preserved byte-for-byte. The board verifier only takes its header path as an explicit parameter; the CLI passes the same board header. No firmware sketch/header or runtime behavior changed.
+
+## Test-first evidence
+
+1. RED commit `4be8db11a83c5733c5c7da5c7e2220d47b03ffdc`: [Poll #46701278552](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46701278552), exact-source job `142835172282` failed because the destination modules were absent.
+2. RED commit `495e92764983b2901e68545ad9c4eaecbbcb06b9`: [Poll #46702022999](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46702022999), exact-source job `142837860214` caught a duplicate CLI main guard.
+3. Final source/test SHA `5adab86a090312748b5bf57acf58d79d8200ca5f`: [Poll #46702216160](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46702216160) **PASS 3/3**. Exact-source job `142839858640`; ESP32 PSA 3.3.13 job `142839965270`; ESP32 PSA 4.0.0 job `142839856796`.
+4. The exact-source log records seven module-boundary mutations rejected, runtime GPIO policy/failure-injection pass for ESP8266 and ESP32, and source-extracted capture host tests (10 ESP8266 / 8 ESP32 scenarios). This is host/CI evidence only.
+5. [Full #46702216156](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46702216156): CI-0701 PASS, target/platform matrix **14/14 PASS**, but validation stopped at mandatory handover freshness because the source/test SHA had not yet been recorded. Full must be rerun on the documentation successor.
+
+## Adjacent audit and blockers
+
+- #239, #254 and #283 remain OPEN / DRAFT / UNMERGED; #394 remains a separate diverged child. No rebase, merge or source edits to those PRs.
+- #283 current head `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30`: `quarantinePending()` is definition-only in both sketches; append failure returns before `clearPending()`, but there is no active callsite. The old unconditional-clear pattern is absent; durable lifecycle and physical power-loss acceptance remain NOT TESTED.
+- Current main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`: register/ping, poll and coin responses do not provide the controller `response_sig` contract. Member endpoint signatures are not interchangeable. CORE must define the versioned contract and golden vectors; QA/Master must coordinate. Firmware remains deny-only.
+- Google Drive registry `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not accessible in this runtime; no Drive connector action was exposed and no older registry was substituted.
+
+## Readiness
+
+**CI VERIFIED:** lab module split and focused host tests at `5adab86...`.  
+**NOT TESTED:** physical GPIO/electrical behavior, LittleFS power-loss recovery, 150 power cuts, 30-device/24-hour soak.  
+**NOT ACCEPTED:** protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay, independent QA/release signoff.  
+**HARDWARE ACCEPTED:** NO. **PRODUCTION READY:** NO-GO. Coin and relay remain DENIED.
+
+**Next action:** rerun Full on this docs successor, confirm freshness and record the controller-parity gate; request QA review and Master stack confirmation. Keep PR #395 DRAFT/unmerged.
