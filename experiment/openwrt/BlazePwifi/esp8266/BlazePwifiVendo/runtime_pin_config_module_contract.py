@@ -247,6 +247,32 @@ def main() -> int:
         + "\n    eval(\"__import__('subprocess').Popen(['true'])\")",
         1,
     )
+    dynamic_exec_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\\n    exec(\\\"import subprocess; subprocess.Popen(['true'])\\\")",
+        1,
+    )
+    dynamic_compile_exec_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\\n    exec(compile(\\\"import subprocess; subprocess.Popen(['true'])\\\", '<lab>', 'exec'))",
+        1,
+    )
+    dynamic_exec_alias_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\\n    launch_code = exec\\n"
+        + "    launch_code(\\\"import subprocess; subprocess.Popen(['true'])\\\")",
+        1,
+    )
+    dynamic_getattr_alias_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\\n    lookup = getattr\\n"
+        + "    lookup(__builtins__, '__import__')('subprocess').Popen(['true'])",
+        1,
+    )
     dynamic_hosts = (
         dynamic_builtin_import_host,
         dynamic_importlib_host,
@@ -254,6 +280,10 @@ def main() -> int:
         dynamic_builtins_alias_host,
         dynamic_getattr_host,
         dynamic_eval_host,
+        dynamic_exec_host,
+        dynamic_compile_exec_host,
+        dynamic_exec_alias_host,
+        dynamic_getattr_alias_host,
     )
     if any(mutated == host_harness for mutated in dynamic_hosts):
         raise AssertionError("dynamic-import mutation fixture did not apply")
@@ -354,6 +384,34 @@ def main() -> int:
             runner,
             source_contract,
             dynamic_eval_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-dynamic-exec-import",
+            runner,
+            source_contract,
+            dynamic_exec_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-dynamic-compile-exec-import",
+            runner,
+            source_contract,
+            dynamic_compile_exec_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-aliased-dynamic-exec",
+            runner,
+            source_contract,
+            dynamic_exec_alias_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-aliased-dynamic-getattr",
+            runner,
+            source_contract,
+            dynamic_getattr_alias_host,
             mutation_suite,
         ),
         (
