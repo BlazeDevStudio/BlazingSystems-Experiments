@@ -3423,3 +3423,32 @@ HARDWARE PR #391 at `5e135426080c7918590098944e488f4466449bb9` adds bounded ISR 
 7. **Acceptance:** exact-head Poll, Native and Full must pass; QA independently verifies source/semantic behavior; then physical GPIO/electrical acceptance, 150 real power cuts and 30-device/24-hour soak remain separate gates.
 
 **Current classification:** bounded capture source present; exact-head Poll FAIL; Native synthetic PASS; Full FAIL at controller parity; pulse-group preservation NOT IMPLEMENTED/NOT PROVEN; physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
+
+## 7.51 — timestamped first-pulse capture is source-present but CI-unverified until owner gates pass (2026-12-01T09:42Z)
+
+**Scope:** coordinate the Hardware-owned clean restack only; MASTER does not edit firmware, workflow, Hardware handover, CORE controller producer or QA assertions.
+
+### Candidate and exact evidence
+
+- HARDWARE PR #392 is OPEN / DRAFT / UNMERGED at `3570af3dd3735dc188a94c1469f6b81a6fb1ea15`, directly based on current #389 head `32547c0ca8d5d64894df95423edcbd19878528f6`. Prior #391 remains separate historical review material.
+- ESP32/ESP8266 now share exact header blob `cee1fc23d429759247ada6e1b517d5e0da4c31c0`; event queue is fixed at 20 and retains per-edge millisecond timestamps. Overflow latches; drain returns each timestamp; board-specific critical/interrupt masking protects queue access.
+- Both setup paths order `configureRuntimePins` → `denyRemoteControl` → `coinPulseCapture.begin` → portal/network. Captured events are dropped while admission is denied; multiple groups before prior journal reconciliation fail closed. This is not permission to credit an idle deny-only poll.
+- Static source inspection passed 12 assertions. The capture contract is model-only and not hardware acceptance. Both sketches still have zero `config_revision` occurrences.
+
+### Workflow and handover blockers
+
+- Poll workflow run #46617142176 has zero jobs. Workflow lines 77–80 contain a step with only `name` and a following step with two `run` keys; the intended capture contract did not execute. Hardware must give each step exactly one `run` or `uses` and rerun Poll at the exact head.
+- Native #46617153268 PASS is a synthetic journal gate, not pulse capture acceptance.
+- Full #46617153355 fails `Mandatory handover freshness gate`: the source/workflow changed after the last `PROJECT_HANDOVER.md` checkpoint at #389 base `32547c0c`. All 14/14 target/platform builds pass, but static validation, controller parity and downstream release jobs are skipped. Hardware must update `PROJECT_HANDOVER.md`, append-only `CHANGE_LEDGER.md`, and `CURRENT_STATE.md`, then rerun Full.
+- CORE owns authenticated `config_revision` semantics/golden vectors; HARDWARE owns consumers; QA owns independent parity. Do not add a dummy field or weaken QA.
+
+### Admission rule
+
+Source capture is not a paid event. Admission requires the existing authenticated active window/target, accepted event group, bounded queue, unambiguous single group, durable journal persistence and independent replay/ack reconciliation. Queue overflow, multiple groups, changed target, denied state or journal failure remain fail-closed. Physical GPIO/electrical acceptance, 150 real power cuts, 30-device/24-hour soak, protected signer/anti-rollback witness and reversible migration are separate mandatory gates.
+
+### Cross-repository migration revalidation
+
+COE #26 remains frozen. Exact pinned runtime rows match source/destination blobs and modes 61/61, but intake summary counts disagree with row statuses; 15 derived test blobs are present while the map omits voucher test and has two stale hashes; 145 source test files lack explicit disposition; three scoped license files are absent; 103/205 changed paths lack explicit non-broad routes; source pins diverge and five workflows are cancelled. No copy/move/overwrite/cherry-pick/staging is authorized by this audit.
+
+**Disposition:** SOURCE PRESENT / CI BLOCKED / HARDWARE NOT TESTED / FINANCIAL ADMISSION NOT AUTHORIZED / PRODUCTION NO-GO.

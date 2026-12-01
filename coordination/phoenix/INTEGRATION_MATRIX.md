@@ -12,3 +12,20 @@
 
 ---
 
+
+
+## PHX-MASTER UTC09 — timestamped ISR capture and migration admission matrix
+
+| Component | Current evidence | Disposition |
+|---|---|---|
+| HARDWARE #392 event capture | Fixed 20-entry timestamped queue, wrap-safe debounce, bounded ISR, overflow latch | SOURCE PRESENT / MODEL ONLY |
+| HARDWARE #392 startup | Configure pins → deny outputs → attach ISR → portal/network | SOURCE ORDER PASS; not hardware accepted |
+| HARDWARE #392 Poll workflow | #46617142176 failure / 0 jobs; malformed step mapping, capture contract not executed | CI INVALID / OWNER FIX |
+| HARDWARE #392 Native | #46617153268 synthetic journal gate PASS | SYNTHETIC ONLY |
+| HARDWARE #392 Full | #46617153355 fails mandatory handover freshness; 14/14 target builds pass | FULL BLOCKED |
+| Controller parity | Both candidate sketches lack `config_revision` | CORE + QA DEPENDENCY OPEN |
+| COE #26 runtime tree | 61/61 source/destination blobs and modes match; 46/15 row statuses conflict with 47/14 summary | PROVENANCE PARTIAL / RECONCILE |
+| COE #26 tests | 15 derived blobs exact; one test missing from map; two stale map hashes; 145/149 source tests unmapped | INTAKE INCOMPLETE |
+| COE #26 licenses | Three scoped vendor/test/UI license paths absent from destination | LEGAL INVENTORY INCOMPLETE |
+| COE #26 route coverage | 102/205 explicit non-broad; 103 uncovered; five workflows cancelled | FROZEN / NO STAGING |
+| Production gates | Independent witness, crash-atomic state, reversible migration, QA/native acceptance, 150 power cuts, 30-device/24-hour soak | NO-GO |

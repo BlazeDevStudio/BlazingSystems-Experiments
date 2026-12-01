@@ -803,3 +803,23 @@ The exact docs-head run for #389 `31feec03cd61780ee754615b05f82c8a02db2f7f` has 
 
 This supersedes the preceding in-hour note that the 31feec03 workflow was still in progress with 12/14 targets complete. First-pulse remains SIMULATED; coin/relay DENIED; physical acceptance NOT TESTED; PRODUCTION NO-GO.
 
+
+
+## PHX-MASTER UTC09 — exact role-head and CI refresh (2026-12-01T09:42Z)
+
+| Role / PR | Exact head | Current exact-head CI |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 PASS; native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS |
+| HARDWARE #254 | `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Header #46527107698, SHA256 #46527107779, Native #46527107695, Build #46527107807 PASS (lab-only) |
+| HARDWARE #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll 3/3 PASS; Native PASS; Full terminal FAIL at controller parity; 14/14 targets PASS |
+| HARDWARE #390 | `ede0ae2bdfc44197f193a14d875d7beac179cfa3` | Native #46587190311 PASS; Poll #46587190341 FAIL; Full #46587190287 FAIL |
+| HARDWARE #391 | `5e135426080c7918590098944e488f4466449bb9` | Native #46594695316 PASS; Poll #46594695314 FAIL; Full #46594695472 FAIL; historical child |
+| HARDWARE #392 | `3570af3dd3735dc188a94c1469f6b81a6fb1ea15` | Poll #46617142176 FAIL / 0 jobs; Native #46617153268 PASS; Full #46617153355 FAIL at handover freshness; 14/14 target builds PASS |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow |
+
+CORE remains reserved and untouched. No subsystem branch or owner record was modified by MASTER. The new UTC09 report contains exact workflow URLs and owner actions.

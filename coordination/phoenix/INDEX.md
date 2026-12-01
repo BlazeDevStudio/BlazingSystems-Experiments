@@ -3022,3 +3022,12 @@ Master branch before this refresh: fb18d3d7579eaa01e1cbaa3246355e485b2955f2. Mas
 [Updated UTC18 evidence report](./PHX_MASTER_UTC18_20261130_HW389_DOCS_HEAD_CI_COE26_TREE_LEGAL_RECOUNT.md).
 
 HARDWARE #389 current docs head is `ce2d847842a3b30daef91eb834fab66429e4fb7b`. Push Poll #46488543332, PR Poll #46488553120 and Native #46488553201 PASS. Full #46488553174 is now terminal FAILURE at QA-owned Controller protocol parity step 14; exact job readback shows all 14/14 target/platform builds PASS and downstream update/simulation/signing/release/publication jobs skipped. This supersedes the earlier in-run 12/14 status. The PR #389 description and #177 body still say Full is in progress / 12 of 14; HARDWARE owns refreshing its own records in place. Coin/relay remain DENIED; P0 #177 remains OPEN.
+
+## PHX-MASTER UTC09 — HARDWARE #392 timestamped capture and COE #26 revalidation
+
+- [UTC09 full report](PHX_MASTER_UTC09_20261201_HW392_TIMESTAMPED_CAPTURE_WORKFLOW_AND_COE26_REVALIDATION.md).
+- HARDWARE #392 is a clean restack on #389@`32547c0c`, head `3570af3d`; #391 remains historical and diverged. Source now preserves per-edge timestamps in a bounded 20-entry queue and denies before ISR attach, but both sketches still lack `config_revision`.
+- #392 Poll run `46617142176` failed before jobs (workflow step structure has a nameless `run`/duplicate `run` defect); Native `46617153268` PASS; Full `46617153355` FAIL at mandatory handover freshness. 14/14 target builds PASS; capture contract did not execute.
+- COE #26 exact tree: 61/61 runtime source/destination blobs and modes match; row status 46 identical/15 derived conflicts with 47/14 summary; 15 derived test blobs match but map omits voucher test and has stale `run_focus`/`member_txn_journal` hashes; 145/149 source test files lack explicit disposition; three scoped vendor/test/UI licenses are missing.
+- COE #26 remains 103/205 paths outside explicit non-broad routes; source pin is diverged; five workflows CANCELLED. FROZEN / NO STAGING.
+- Cleanup #266 remains 0/7; registry v11 NOT_RECOVERED; Master suite NOT RUN; PRODUCTION NO-GO.
