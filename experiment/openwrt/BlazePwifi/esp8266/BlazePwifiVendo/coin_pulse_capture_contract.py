@@ -107,15 +107,15 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
 
     fail_closed_requirements = (
         (
-            r"if\\s*\\(\\s*pendingTarget\\s*!=\\s*activeTarget\\s*\\)\\s*\\{[^{}]*failClosedCoinCapture\\s*\\(",
+            r"if\s*\(\s*pendingTarget\s*!=\s*activeTarget\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
             "target/session mismatch",
         ),
         (
-            r"if\\s*\\(\\s*!\\s*savePending\\s*\\(\\s*\\)\\s*\\)\\s*\\{[^{}]*failClosedCoinCapture\\s*\\(",
+            r"if\s*\(\s*!\s*savePending\s*\(\s*\)\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
             "pending-journal persistence failure",
         ),
         (
-            r"if\\s*\\(\\s*pendingPulses\\s*>\\s*20\\s*\\|\\|\\s*captured\\s*>\\s*\\(\\s*20\\s*-\\s*pendingPulses\\s*\\)\\s*\\)\\s*\\{[^{}]*failClosedCoinCapture\\s*\\(",
+            r"if\s*\(\s*pendingPulses\s*>\s*20\s*\|\|\s*captured\s*>\s*\(\s*20\s*-\s*pendingPulses\s*\)\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
             "pending event capacity",
         ),
     )
