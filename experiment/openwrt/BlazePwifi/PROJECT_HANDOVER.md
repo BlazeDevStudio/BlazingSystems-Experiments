@@ -1609,3 +1609,33 @@ See [UTC20 exact-head handover](docs/handover/2026-12-01-hw-full-terminal-reconc
 - First-pulse model SIMULATED only; coin/relay DENIED. Physical pulse/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED. Signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO.
 
 **Next exact action:** CORE publishes authenticated `config_revision` semantics/golden vectors; QA independently reconciles parity; MASTER coordinates first-pulse architecture and canonical stack; HARDWARE implements only after review and reruns exact-head CI/failure injection.
+
+## PHX-HARDWARE UTC10 — first-pulse restack Poll workflow repair
+
+Recorded: 2026-12-01T10:18:16Z
+
+Task: PHX-HW-FIRST-PULSE-RESTACK-20261201T09Z-001. PR #392 remains OPEN / DRAFT / UNMERGED on `phoenix/hw-first-pulse-capture-restack-20261201-utc09`, stacked on PR #389 at `32547c0ca8d5d64894df95423edcbd19878528f6`. Master directive: #172 comment 7307494104.
+
+### Exact defect and correction
+
+- At pre-fix head `3570af3dd3735dc188a94c1469f6b81a6fb1ea15`, `.github/workflows/phx-hw-poll-preflight-inhibit.yml` had a name-only step for `poll_window_deferral_lab.py`, then a second step with two duplicate `run:` keys. The Poll workflow dispatch produced zero jobs (`#46617142176`).
+- Fixed the workflow by restoring `poll_window_deferral_lab.py` as the `run:` command for its own named step and retaining `coin_pulse_capture_contract.py` as a separate named step.
+- Workflow-only commit: `91d10e97d6880404d321a2496b4b7b9618281dac`; new workflow blob `6e63db0609d7d6a31a4120c89b98fa252b922d8b`.
+- The source-linked capture implementation already present in this child remains limited to bounded timestamped ISR capture, loop-side drain, and fail-closed overflow; this workflow repair does not change runtime firmware, controller protocol, coin credit, relay actuation, finance, journal schema, signer, witness, migration, or COE.
+
+### Pre-fix exact-head evidence (not transferred to the repaired head)
+
+- Poll #46617142176: zero jobs; no source test executed.
+- Native #46617153268, job 142537114271: PASS.
+- Full #46617153355: CI-0701 job 142537279926 PASS; mandatory handover freshness job 142537432957 FAIL at step 3 because canonical Hardware handovers still described the parent task. All 14/14 target/platform build jobs completed PASS, but validation and downstream release/simulation/signing stages were skipped.
+- These results are baseline evidence only. No Poll/Native/Full result is claimed for the repaired docs head until the new runs finish.
+
+### Current boundaries
+
+- Master architecture contract §7.47 authorizes the bounded ISR/event capture path, but this host-side contract and target compile are not physical pulse acceptance.
+- CORE authenticated `config_revision` producer semantics and QA independent parity remain unresolved; do not add a dummy field or weaken QA.
+- PR #239 Phase-A deny, #254 ControllerAuthV1Lab, and #283 remain separate OPEN/DRAFT/UNMERGED lineages. PR #390 remains the ESP32 boot-persistence child; #391 remains historical diverged capture work. No stack was merged or force-pushed.
+- COE #26 remains FROZEN / NO STAGING; cleanup #266 remains OPEN / 0-of-7. Private Drive registry v11 was not recovered from the Library and no Google Drive file-read connector is exposed.
+- Coin and relay remain DENIED. Physical GPIO/electrical acceptance, 150 power cuts, 30-device/24-hour soak remain NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+
+**Next exact action:** append the canonical handover/ledger/state synchronization, then rerun exact-head Poll, Native and Full on PR #392; inspect the new capture contract's actual execution output and retain any independent QA/CORE blocker.

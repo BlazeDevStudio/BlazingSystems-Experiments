@@ -1728,3 +1728,16 @@ PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389)
 - No firmware/runtime/API/finance/NVS/signer/witness/migration/COE destination change. Coin/relay DENIED. Idle first-pulse gap SIMULATED only; physical acceptance NOT TESTED.
 
 **Classification:** Poll/Native + 14/14 target builds CI VERIFIED; Full integration FAIL; HARDWARE ACCEPTED NO; PRODUCTION READY NO. Next: CORE contract/golden vectors, QA parity, MASTER architecture decision, then Hardware implementation after review.
+
+## PHX-HARDWARE UTC10 — PR #392 Poll workflow repaired
+
+Recorded: 2026-12-01T10:18:16Z
+
+- PR #392 pre-fix head `3570af3dd3735dc188a94c1469f6b81a6fb1ea15`; workflow-only fix `91d10e97d6880404d321a2496b4b7b9618281dac`.
+- Corrected two malformed GitHub Actions steps so poll-window deferral and timestamped coin-capture source contracts each execute independently.
+- Prior Poll #46617142176 had zero jobs; Native #46617153268 PASS; Full #46617153355 failed handover freshness before validation. Its 14/14 target builds passed but do not establish the capture contract.
+- Repaired-head CI is pending; do not transfer parent/previous-head results.
+- Runtime remains fail-closed: coin/relay DENIED. Capture model is SIMULATED; physical GPIO/electrical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- CORE/QA config_revision parity, Master stack selection, COE #26 frozen intake, cleanup #266 0/7, registry v11 recovery, signer/witness, migration and durable accounting/replay remain blockers.
+
+Next: rerun Poll/Native/Full on the exact docs head and update this state only with returned job evidence.

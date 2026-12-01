@@ -4426,3 +4426,11 @@ BLAZE-COMMS/1 checkpoint:
 - Push Poll #46610384586 PASS 3/3; PR Poll #46610391913 attempt 2 PASS 3/3; Native #46610391791 PASS. Release/signing/simulation downstream jobs skipped after parity failure.
 - No runtime firmware or production behavior changed. First-pulse SIMULATED; physical acceptance NOT TESTED; coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
 - Next: CORE/QA contract and parity; MASTER #391 restack/architecture; HARDWARE implement approved first-pulse path with two-burst boundary tests.
+
+## 2026-12-01T10:18:16Z — PHX-HARDWARE PR #392 Poll workflow repair
+
+- Branch `phoenix/hw-first-pulse-capture-restack-20261201-utc09`; pre-fix head `3570af3dd3735dc188a94c1469f6b81a6fb1ea15`.
+- Commit `91d10e97d6880404d321a2496b4b7b9618281dac` repairs the malformed Poll workflow: two distinct named steps, one `run:` each.
+- Pre-fix Poll #46617142176 had zero jobs; Native #46617153268 job 142537114271 PASS; Full #46617153355 failed handover freshness job 142537432957, while 14/14 target/platform builds passed. No repaired-head test result is claimed here.
+- No runtime, credit, relay, finance, journal, signer, witness, migration, COE or production behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; PRODUCTION NO-GO.
+- Next: sync canonical handovers, then exact-head Poll/Native/Full and source-contract inspection.
