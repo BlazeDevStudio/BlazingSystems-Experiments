@@ -583,7 +583,7 @@ def main() -> None:
     setup = extract_function(source, "void setup()")
     deny_anchor = re.compile(
         r"  denyRemoteControl\(\);\r?\n"
-        r"(?P<capture>  (?:coinPulseCapture\.begin\([^;]*\);\r?\n|if\s*\(!coinPulseCapture\.begin\([^;]*\)\)\s*\{\r?\n"
+        r"(?P<capture>  (?:coinPulseCapture\.begin\([^;]*\);\r?\n|if\s*\(\s*!\s*coinPulseCapture\.begin\([^;]*\)\s*\)\s*\{\r?\n"
         r"    failClosedCoinCapture\([^;]*\);\r?\n  \}\r?\n))?"
         r"  setupPortal\(\); connectSta\(\);"
     )
