@@ -91,7 +91,7 @@ def main() -> None:
 
     # A nonliteral first argument must not be inferred from a later default
     # string. The old parser incorrectly treated the default "ssid" as the key.
-    load_config = extract_function(source, "void loadConfig()")
+    load_config = extract_function(source, "bool loadConfig()")
     old_read = 'cfg.ssid=prefs.getString("ssid","");'
     new_read = 'cfg.ssid=prefs.getString(configKey,"ssid");'
     if old_read not in load_config:
