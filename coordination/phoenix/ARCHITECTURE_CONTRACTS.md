@@ -1,3 +1,16 @@
+## 7.69 — terminal #395 Full parity failure after all target builds pass (2026-12-01T21:58:30.208Z)
+
+## PHX-MASTER UTC21 terminal correction — HARDWARE #395 latest docs head (2026-12-01T21:58:30.208Z)
+
+At current #395 head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8` (four handover/ledger-only paths changed from #05a59; AST module-contract blob unchanged at `5cd1f0263a4baaa92b77c81e6dbdade4f53a21b6`):
+
+- Poll [#46753697597](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46753697597) COMPLETED FAILURE: exact-source PASS, ESP32 PSA 3.3.13 PASS, ESP32 PSA 4.0.0 install failed with upstream HTTP 500 for `esp32-libs@4.0.0`.
+- Full [#46753697706](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46753697706) COMPLETED FAILURE. CI-0701 and mandatory handover freshness PASS; Controller protocol parity fails at validation step 14. **All 14/14 target/platform builds PASS**, including ESP32 and Android. Update bundle, simulations, signing, prerelease, release and publication jobs are skipped after validation failure.
+- The Poll package HTTP 500 is a separate external package-fetch issue; it did not prevent the Full target matrix from passing. Full failure is the QA-owned Controller parity gate, not a firmware target compile failure.
+- PR #395 description remains stale and starts with UTC20 evidence for head `6633e493`; HARDWARE owns refreshing it to current head #77916 and terminal Poll/Full results.
+
+Coin/relay remain DENIED. This is CI VERIFIED at host/source and target-build layers only; not QA-independent parity acceptance, physical acceptance or production readiness.
+
 ## 7.68 — latest #395 docs successor has separate package-fetch failure and parity blocker (2026-12-01T21:55:43.076Z)
 
 ## PHX-MASTER UTC21 post-commit correction — latest HARDWARE #395 docs successor (2026-12-01T21:55:43.076Z)

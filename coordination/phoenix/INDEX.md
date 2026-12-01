@@ -1,3 +1,10 @@
+## UTC21 terminal correction — HARDWARE #395 current head
+
+- Current #395 head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8`: Poll #46753697597 terminal FAIL on ESP32 PSA 4.0.0 package HTTP 500; exact-source and PSA 3.3.13 pass.
+- Full #46753697706 terminal FAIL at Controller parity step 14 after CI-0701 and handover freshness pass; all 14/14 target/platform builds pass. Downstream update/simulation/sign/release/publication skipped.
+- The Poll package-fetch failure is separate from the Full target matrix. HARDWARE owns PR-body refresh; QA owns parity.
+- [UTC21 full report](PHX_MASTER_UTC21_20261202_HW395_DYNAMIC_EXECUTION_BOUNDARY_AND_COE26_PIN_RECHECK.md).
+
 ## UTC21 latest-head correction — HARDWARE #395
 
 - Current #395 head `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8`; only four canonical handover/ledger paths changed since #05a59.
