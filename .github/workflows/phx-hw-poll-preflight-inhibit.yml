@@ -5,12 +5,18 @@ on:
       - 'phoenix/hw-active-v06-output-guard-offsets-*'
       - 'phoenix/hw-esp32-nvs-partial-commit-*'
       - 'phoenix/hw-poll-window-deferral-*'
+      - 'phoenix/hw-first-pulse-capture-restack-*'
   pull_request:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/CoinPulseCapture.h'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino'
+      - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/CoinPulseCapture.h'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py'
+      - 'experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host_test.cpp'
+      - 'experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host/stubs/**'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_lab_process.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_timing_bounds_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_lab.py'
@@ -72,6 +78,24 @@ jobs:
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
       - name: Verify synchronous poll defers during active coin windows and pending journal
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py
+      - name: Verify timestamp-preserving bounded coin ISR capture and blocked-poll bursts
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py
+      - name: Compile and execute the actual bounded capture queue for ESP8266 and ESP32
+        run: |
+          set -eu
+          ROOT=experiment/openwrt/BlazePwifi
+          HOST="$ROOT/tests/host"
+          STUBS="$HOST/coin_pulse_capture_host/stubs"
+          TEST="$HOST/coin_pulse_capture_host_test.cpp"
+          ESP8266_HEADERS="$ROOT/esp8266/BlazePwifiVendo"
+          ESP32_HEADERS="$ROOT/esp32/BlazePwifiVendo32"
+          TMP="$(mktemp -d)"
+          trap 'rm -rf "$TMP"' EXIT
+          for BOARD in ESP8266 ESP32; do
+            if [ "$BOARD" = ESP8266 ]; then HEADER_DIR="$ESP8266_HEADERS"; else HEADER_DIR="$ESP32_HEADERS"; fi
+            g++ -std=c++11 -Wall -Wextra -Werror -pedantic -D"$BOARD" -I"$STUBS" -I"$HEADER_DIR" "$TEST" -o "$TMP/coin-capture-$BOARD"
+            "$TMP/coin-capture-$BOARD"
+          done
       - name: Model ESP32 Preferences partial-commit reboot states (host only)
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_nvs_partial_commit_lab.py
       - name: Verify ESP32 NVS contract/runner module boundary

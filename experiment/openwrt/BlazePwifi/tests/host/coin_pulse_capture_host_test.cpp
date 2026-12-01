@@ -1,0 +1,144 @@
+#include <cassert>
+#include <cstdint>
+#include <cstdio>
+
+#include <CoinPulseCapture.h>
+
+uint32_t blaze_test_now_ms = 0;
+void (*blaze_test_handler)() = nullptr;
+bool blaze_test_interrupts_enabled = true;
+bool blaze_test_interrupt_pending = false;
+
+static CoinPulseCapture capture;
+static const uint16_t kDebounceMs = 40;
+
+static void onCoinEdge() {
+  capture.recordFromIsr(millis(), kDebounceMs);
+}
+
+static void resetCapture() {
+  blaze_test_now_ms = 0;
+  blaze_test_interrupt_pending = false;
+  blaze_test_interrupts_enabled = true;
+  capture.begin(4, 1, onCoinEdge);
+  assert(blaze_test_handler == onCoinEdge);
+}
+
+static void fireEdge(uint32_t atMs) {
+  assert(blaze_test_handler != nullptr);
+  blaze_test_now_ms = atMs;
+  blaze_test_handler();
+}
+
+static void testTimestampedTwoBurstDrain() {
+  resetCapture();
+  const uint32_t expected[] = {2000, 2050, 2600, 2650};
+  for (uint32_t stamp : expected) fireEdge(stamp);
+
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  capture.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 4);
+  for (uint8_t i = 0; i < count; ++i) assert(events[i].atMs == expected[i]);
+}
+
+static void testEdgeArrivingDuringDrainIsDeferred() {
+  resetCapture();
+  fireEdge(1000);
+
+  CoinPulseEvent first[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t firstCount = 0;
+  bool firstOverflow = false;
+  blaze_test_now_ms = 1050;
+  blaze_test_interrupt_pending = true;
+  capture.drain(first, CoinPulseCapture::kMaxPulses, &firstCount, &firstOverflow);
+
+  assert(!firstOverflow);
+  assert(firstCount == 1);
+  assert(first[0].atMs == 1000);
+  assert(!blaze_test_interrupt_pending);
+#if defined(ESP8266)
+  assert(blaze_test_interrupts_enabled);
+#endif
+
+  CoinPulseEvent second[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t secondCount = 0;
+  bool secondOverflow = false;
+  capture.drain(second, CoinPulseCapture::kMaxPulses, &secondCount, &secondOverflow);
+  assert(!secondOverflow);
+  assert(secondCount == 1);
+  assert(second[0].atMs == 1050);
+}
+
+static void testWrapSafeDebounce() {
+  resetCapture();
+  fireEdge(0xFFFFFFF0UL);
+  fireEdge(0x0000001EUL);  // 46 ms after wrap: accepted.
+  fireEdge(0x00000040UL);  // 34 ms after last accepted edge: debounced.
+  fireEdge(0x00000060UL);  // 66 ms after last accepted edge: accepted.
+
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  capture.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 3);
+  assert(events[0].atMs == 0xFFFFFFF0UL);
+  assert(events[1].atMs == 0x0000001EUL);
+  assert(events[2].atMs == 0x00000060UL);
+}
+
+static void testQueueOverflowIsLatched() {
+  resetCapture();
+  for (uint32_t i = 0; i < 21; ++i) fireEdge(1000U + i * 50U);
+
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  capture.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(overflow);
+  assert(count == CoinPulseCapture::kMaxPulses);
+  for (uint8_t i = 0; i < count; ++i) {
+    assert(events[i].atMs == 1000U + static_cast<uint32_t>(i) * 50U);
+  }
+
+  count = 0;
+  overflow = true;
+  capture.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 0);
+}
+
+static void testInsufficientDrainCapacityFailsClosed() {
+  resetCapture();
+  fireEdge(1000);
+  fireEdge(1050);
+  fireEdge(1100);
+
+  CoinPulseEvent events[2] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  capture.drain(events, 2, &count, &overflow);
+  assert(overflow);
+  assert(count == 2);
+  assert(events[0].atMs == 1000);
+  assert(events[1].atMs == 1050);
+}
+
+int main() {
+  testTimestampedTwoBurstDrain();
+  testEdgeArrivingDuringDrainIsDeferred();
+  testWrapSafeDebounce();
+  testQueueOverflowIsLatched();
+  testInsufficientDrainCapacityFailsClosed();
+#if defined(ESP8266)
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=5");
+#elif defined(ESP32)
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=5");
+#else
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=5");
+#endif
+  return 0;
+}

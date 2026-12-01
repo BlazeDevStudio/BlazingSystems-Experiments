@@ -146,11 +146,22 @@ def poll_guard_locations(source: str):
         last_post_guard = post_guard
 
     global_last_poll = brace + poll_matches[-1].start()
+    global_last_post_guard = brace + last_post_guard
     sample = masked_loop.find("digitalRead(runCoinPin)")
-    if sample < 0 or sample <= global_last_poll:
-        raise AssertionError(
-            "coin input sampling moved before/inside the blocking poll sequence"
-        )
+    if sample >= 0:
+        if sample <= global_last_poll:
+            raise AssertionError(
+                "coin input sampling moved before/inside the blocking poll sequence"
+            )
+    else:
+        # ISR-capture sketches replace the old loop digitalRead with a bounded
+        # loop-side drain. Require that drain after the post-poll deny; the
+        # separate capture contract verifies setup registration, ISR and queue.
+        capture_drain = masked_loop.find("processCapturedCoinPulses()", global_last_poll)
+        if capture_drain < 0 or capture_drain <= global_last_post_guard:
+            raise AssertionError(
+                "captured coin pulse drain is missing after the blocking poll and post-poll deny"
+            )
     return loop, first_pre_guard, poll_matches[0].start(), last_post_guard
 
 def make_harness(write_fn: str, apply_fn: str, deny_fn: str, pending_guard: str) -> str:
@@ -351,11 +362,48 @@ def verify_deny_preprocessor_conditional_mutations(name: str, source: str):
     print(f"DENY_PREPROCESSOR_COMMENT_DECOY_OFFSET_REJECTED {name}")
 
 
+def verify_capture_drain_after_poll_mutation(name: str, source: str) -> None:
+    """The ISR path must still drain captured edges after the blocking poll deny."""
+    loop = extract_function(source, "void loop()")
+    masked_loop = mask_non_code(loop)
+    if "processCapturedCoinPulses" not in masked_loop:
+        return  # Legacy loop-sampling sketches retain the digitalRead check above.
+
+    poll_matches = _poll_call_matches(loop)
+    if len(poll_matches) != 1:
+        raise AssertionError(f"{name}: cannot locate the unique executable poll call for capture-drain mutation")
+    poll = poll_matches[0]
+    drain = re.search(
+        r"\bprocessCapturedCoinPulses\s*\(\s*\)\s*;",
+        masked_loop[poll.end():],
+    )
+    if drain is None:
+        raise AssertionError(f"{name}: post-poll capture drain mutation anchor missing")
+
+    start = poll.end() + drain.start()
+    end = poll.end() + drain.end()
+    mutated_loop = loop[:start] + loop[end:]
+    mutated_source = source.replace(loop, mutated_loop, 1)
+    if mutated_source == source:
+        raise AssertionError(f"{name}: capture-drain mutation did not change the loop")
+    try:
+        poll_guard_locations(mutated_source)
+    except AssertionError as exc:
+        if "captured coin pulse drain" not in str(exc):
+            raise AssertionError(
+                f"{name}: missing post-poll drain failed for an unexpected reason: {exc}"
+            ) from exc
+    else:
+        raise AssertionError(f"{name}: missing post-poll capture drain was accepted")
+    print(f"CAPTURE_POST_POLL_DRAIN_MUTATION_REJECTED {name}")
+
+
 def verify_board(name: str, path: Path):
     source = path.read_text(encoding="utf-8")
     verify_deny_macro_override_mutations(name, source)
     verify_deny_preprocessor_conditional_mutations(name, source)
     loop, pre_guard, poll_at, post_guard = poll_guard_locations(source)
+    verify_capture_drain_after_poll_mutation(name, source)
     if not (pre_guard < poll_at < post_guard):
         raise AssertionError(f"{name}: invalid poll guard order")
 
@@ -488,10 +536,17 @@ def verify_board(name: str, path: Path):
     # must be rejected, not hidden by the first guarded site.
     poll_matches = _poll_call_matches(loop)
     poll_at = poll_matches[0].start() if poll_matches else -1
-    sample_at = mask_non_code(loop).find("digitalRead(runCoinPin)", poll_at)
-    if poll_at < 0 or sample_at < 0:
+    masked_loop = mask_non_code(loop)
+    after_poll_anchor = masked_loop.find("digitalRead(runCoinPin)", poll_at)
+    if after_poll_anchor < 0 and poll_at >= 0:
+        # ISR-capture sketches have no loop digitalRead. Place the unguarded
+        # request after the guarded poll block and before pending processing.
+        pending_match = re.search(r"\bif\s*\(\s*pendingPulses\s*&&", masked_loop[poll_at:])
+        if pending_match is not None:
+            after_poll_anchor = poll_at + pending_match.start()
+    if poll_at < 0 or after_poll_anchor < 0:
         raise AssertionError(f"{name}: cannot place unguarded second-poll mutation")
-    mutated_loop = loop[:sample_at] + '    post("poll");\n    ' + loop[sample_at:]
+    mutated_loop = loop[:after_poll_anchor] + '    post("poll");\n    ' + loop[after_poll_anchor:]
     try:
         poll_guard_locations(mutated_loop)
     except AssertionError:
@@ -651,6 +706,7 @@ def assert_startup_guard(source: str):
     required = re.compile(
         r"configureRuntimePins\s*\([^;]*\)\s*;\s*"
         r"denyRemoteControl\s*\(\s*\)\s*;\s*"
+        r"(?:coinPulseCapture\s*\.\s*begin\s*\([^;]*\)\s*;\s*)?"
         r"setupPortal\s*\(\s*\)\s*;\s*"
         r"connectSta\s*\(\s*\)\s*;"
     )
