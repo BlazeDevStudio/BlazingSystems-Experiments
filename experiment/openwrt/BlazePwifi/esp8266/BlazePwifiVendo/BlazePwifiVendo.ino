@@ -68,6 +68,33 @@ struct LegacyPendingRecord {
 };
 const uint32_t LEGACY_PENDING_MAGIC=0x42504331;
 BpPendingSequence pendingSequenceState;
+
+bool runtimePinConfigValid=true;
+
+bool parseGpioNumber(const char *text,int maximum,int &value){
+  if(!text || !*text || maximum<0) return false;
+  int parsed=0;
+  for(const char *cursor=text;*cursor;++cursor){
+    if(*cursor<'0'||*cursor>'9') return false;
+    int digit=*cursor-'0';
+    if(parsed>maximum/10 || (parsed==maximum/10 && digit>maximum%10)) return false;
+    parsed=parsed*10+digit;
+  }
+  value=parsed;
+  return true;
+}
+
+bool validRuntimePins(int coinPin,int relayPin,int ledPin){
+  if(coinPin<0||coinPin>16||relayPin<0||relayPin>16||ledPin<0||ledPin>16) return false;
+  if((coinPin>=6&&coinPin<=11)||(relayPin>=6&&relayPin<=11)||(ledPin>=6&&ledPin<=11)) return false;
+  // ESP8266 ROM samples GPIO0/GPIO2/GPIO15 at reset; no runtime role may load these straps.
+  if(coinPin==0||coinPin==2||coinPin==15||relayPin==0||relayPin==2||relayPin==15||ledPin==0||ledPin==2||ledPin==15) return false;
+  // Serial.begin(115200) reserves UART0 GPIO1/TX and GPIO3/RX for diagnostics/programming.
+  if(coinPin==1||coinPin==3||relayPin==1||relayPin==3||ledPin==1||ledPin==3) return false;
+  // The coin input uses INPUT_PULLUP; ESP8266 GPIO16 does not provide that mode.
+  if(coinPin==16) return false;
+  return coinPin!=relayPin && coinPin!=ledPin && relayPin!=ledPin;
+}
 BLAZE_COIN_CAPTURE_ISR_ATTR void coinPulseIsr() {
   coinPulseCapture.recordFromIsr(millis(), runDebounceMs);
 }
@@ -207,6 +234,11 @@ void loadCfg(){
     strlcpy(cfg.server,oldCfg.server,sizeof(cfg.server));
     strlcpy(cfg.key,oldCfg.key,sizeof(cfg.key));
     strlcpy(cfg.id,oldCfg.id,sizeof(cfg.id));
+    if(!validRuntimePins(oldCfg.coinPin,oldCfg.relayPin,oldCfg.insertLedPin)){
+      runtimePinConfigValid=false;
+      Serial.println("CRITICAL: legacy EEPROM GPIO tuple is invalid; preserving the EEPROM image and using safe defaults in RAM.");
+      return;
+    }
     cfg.coinPin=oldCfg.coinPin;
     cfg.insertLedPin=oldCfg.insertLedPin;
     cfg.relayPin=oldCfg.relayPin;
@@ -240,6 +272,11 @@ int jsonInt(const String&r,const String&k,int def){
 void writeLogical(int pin,bool on,bool activeHigh){ digitalWrite(pin,(on==activeHigh)?HIGH:LOW); }
 
 void configureRuntimePins(int coinPin,int relayPin,int ledPin){
+  if(!validRuntimePins(coinPin,relayPin,ledPin)){
+    runtimePinConfigValid=false;
+    Serial.println("CRITICAL: refusing invalid runtime GPIO tuple before pinMode; outputs remain denied.");
+    return;
+  }
   if(runLedPin!=ledPin) writeLogical(runLedPin,false,runLedActiveHigh);
   if(runRelayPin!=relayPin) writeLogical(runRelayPin,false,runRelayActiveHigh);
   runCoinPin=coinPin; runRelayPin=relayPin; runLedPin=ledPin;
@@ -330,13 +367,21 @@ void setupPortal(){
 
   web.on("/save",HTTP_POST,[](){
     String newSsid=web.arg("s"),newPass=web.arg("p").length()?web.arg("p"):String(cfg.pass);
+    int coinPin=0,ledPin=0,relayPin=0;
+    if(!parseGpioNumber(web.arg("coin").c_str(),16,coinPin) ||
+       !parseGpioNumber(web.arg("led").c_str(),16,ledPin) ||
+       !parseGpioNumber(web.arg("relay").c_str(),16,relayPin) ||
+       !validRuntimePins(coinPin,relayPin,ledPin)){
+      web.send(400,"text/plain","GPIO values must be whole decimal pins with a safe ESP8266 coin/relay/LED role map. Settings were NOT saved.");
+      return;
+    }
     if(!verifyWifi(newSsid,newPass)){
       web.send(400,"text/plain","Wi-Fi verification failed. Settings were NOT saved. Setup mode remains active.");
       if(strlen(cfg.ssid))WiFi.begin(cfg.ssid,cfg.pass); startSetupAp(); return;
     }
     strlcpy(cfg.ssid,newSsid.c_str(),sizeof(cfg.ssid));strlcpy(cfg.pass,newPass.c_str(),sizeof(cfg.pass));
     strlcpy(cfg.server,web.arg("server").c_str(),sizeof(cfg.server));if(web.arg("k").length())strlcpy(cfg.key,web.arg("k").c_str(),sizeof(cfg.key));strlcpy(cfg.id,web.arg("id").c_str(),sizeof(cfg.id));
-    cfg.coinPin=web.arg("coin").toInt();cfg.insertLedPin=web.arg("led").toInt();cfg.relayPin=web.arg("relay").toInt();
+    cfg.coinPin=(uint8_t)coinPin;cfg.insertLedPin=(uint8_t)ledPin;cfg.relayPin=(uint8_t)relayPin;
     saveCfg();web.send(200,"text/plain","Wi-Fi verified and settings saved. Rebooting...");delay(700);ESP.restart();
   });
   web.begin();
@@ -423,10 +468,17 @@ void processCapturedCoinPulses() {
 
 void setup(){
   Serial.begin(115200); loadCfg(); initPendingStore();
+  if(!validRuntimePins(cfg.coinPin,cfg.relayPin,cfg.insertLedPin) || !runtimePinConfigValid){
+    runtimePinConfigValid=false;
+    Serial.println("CRITICAL: stored GPIO tuple is invalid; using safe pin defaults in RAM and keeping coin admission denied.");
+    cfg.coinPin=4;cfg.insertLedPin=14;cfg.relayPin=5;cfg.coinActiveLow=1;
+  }
   runCoinPin=cfg.coinPin;runLedPin=cfg.insertLedPin;runRelayPin=cfg.relayPin;runCoinActiveLow=cfg.coinActiveLow;
   configureRuntimePins(runCoinPin,runRelayPin,runLedPin);
   denyRemoteControl();
-  if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {
+  if(!runtimePinConfigValid){
+    failClosedCoinCapture("CRITICAL: stored GPIO configuration invalid; coin interrupt not attached; admission disabled.");
+  } else if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {
     failClosedCoinCapture("CRITICAL: coin interrupt pin or handler is invalid; admission disabled.");
   }
   setupPortal();connectSta();

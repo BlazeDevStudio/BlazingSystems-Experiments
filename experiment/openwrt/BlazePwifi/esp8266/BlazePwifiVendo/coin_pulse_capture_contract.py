@@ -28,8 +28,17 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     if not re.search(r"\bCoinPulseCapture\s+coinPulseCapture\s*;", masked):
         raise AssertionError(f"{board}: one bounded capture queue must be owned by the sketch")
     begin = mask_non_code(extract_function(header, "bool begin("))
-    if not re.search(r"if\s*\(\s*pin\s*<\s*0\s*\|\|\s*handler\s*==\s*nullptr\s*\)", begin):
-        raise AssertionError(f"{board}: begin must reject negative pins and null ISR handlers")
+    if not re.search(r"if\s*\(\s*!\s*isSupportedCoinPin\s*\(\s*pin\s*\)\s*\|\|\s*handler\s*==\s*nullptr\s*\)", begin):
+        raise AssertionError(f"{board}: begin must reject board-invalid coin pins and null ISR handlers before mapping")
+    supported_pin = mask_non_code(extract_function(header, "static bool isSupportedCoinPin("))
+    if begin.find("!isSupportedCoinPin(pin)") < 0 or begin.find("!isSupportedCoinPin(pin)") > begin.find("digitalPinToInterrupt(pin)"):
+        raise AssertionError(f"{board}: coin pin domain must be checked before digitalPinToInterrupt")
+    if board == "ESP8266":
+        if not all(token in supported_pin for token in ("pin <= 16", "pin != 1", "pin != 3", "pin != 15", "pin != 16")):
+            raise AssertionError("ESP8266: begin must reject strap/UART0/GPIO16 coin-input pins")
+    else:
+        if not all(token in supported_pin for token in ("pin <= 33", "pin >= 6", "pin <= 11", "pin != 5", "pin != 12", "pin != 15")):
+            raise AssertionError("ESP32: begin must reject unsupported, flash and strapping coin-input pins")
     if not re.search(r"const int interrupt\s*=\s*digitalPinToInterrupt\s*\(\s*pin\s*\)", begin):
         raise AssertionError(f"{board}: begin must resolve the board interrupt mapping once")
     if not re.search(r"_interrupt\s*=\s*interrupt\s*;", begin):
@@ -217,10 +226,12 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         header.replace("bool begin(", "void begin(", 1),
         board,
     )
+    supported_pin_fn = extract_function(header, "static bool isSupportedCoinPin(")
+    negative_pin_mutation = supported_pin_fn.replace("pin >= 0", "pin >= -1", 1)
     expect_rejected(
         "begin-accepts-negative-pin",
         source,
-        header.replace("if (pin < 0 || handler == nullptr)", "if (handler == nullptr)", 1),
+        header.replace(supported_pin_fn, negative_pin_mutation, 1),
         board,
     )
     expect_rejected(
@@ -238,15 +249,15 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     expect_rejected(
         "begin-accepts-null-handler",
         source,
-        header.replace("if (pin < 0 || handler == nullptr)", "if (pin < 0)", 1),
+        header.replace("if (!isSupportedCoinPin(pin) || handler == nullptr)", "if (!isSupportedCoinPin(pin) || false)", 1),
         board,
     )
     expect_rejected(
         "begin-does-not-detach-on-invalid-request",
         source,
         header.replace(
-            "if (pin < 0 || handler == nullptr) {\n      detachIfAttached();",
-            "if (pin < 0 || handler == nullptr) {",
+            "if (!isSupportedCoinPin(pin) || handler == nullptr) {\n      detachIfAttached();",
+            "if (!isSupportedCoinPin(pin) || handler == nullptr) {",
             1,
         ),
         board,
@@ -275,12 +286,16 @@ def verify_mutations(source: str, header: str, board: str) -> int:
 
     registration = (
         "denyRemoteControl();\n"
-        "  if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {\n"
+        "  if(!runtimePinConfigValid){\n"
+        "    failClosedCoinCapture(\"CRITICAL: stored GPIO configuration invalid; coin interrupt not attached; admission disabled.\");\n"
+        "  } else if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {\n"
         "    failClosedCoinCapture(\"CRITICAL: coin interrupt pin or handler is invalid; admission disabled.\");\n"
         "  }"
     )
     swapped = (
-        "if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {\n"
+        "if(!runtimePinConfigValid){\n"
+        "    failClosedCoinCapture(\"CRITICAL: stored GPIO configuration invalid; coin interrupt not attached; admission disabled.\");\n"
+        "  } else if (!coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr)) {\n"
         "    failClosedCoinCapture(\"CRITICAL: coin interrupt pin or handler is invalid; admission disabled.\");\n"
         "  }\n"
         "  denyRemoteControl();"

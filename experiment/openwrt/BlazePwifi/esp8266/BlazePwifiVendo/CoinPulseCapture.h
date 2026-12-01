@@ -24,6 +24,14 @@ class CoinPulseCapture {
  public:
   enum { kMaxPulses = 20 };
 
+  static bool isSupportedCoinPin(int pin) {
+    // INPUT_PULLUP coin input; reserve ROM straps, UART0, flash pins and GPIO16.
+    return pin >= 0 && pin <= 16 &&
+           !(pin >= 6 && pin <= 11) &&
+           pin != 0 && pin != 1 && pin != 2 && pin != 3 && pin != 15 && pin != 16;
+  }
+
+
   CoinPulseCapture()
       : _count(0),
         _overflow(false),
@@ -33,7 +41,7 @@ class CoinPulseCapture {
         _attached(false) {}
 
   bool begin(int pin, int edgeMode, void (*handler)()) {
-    if (pin < 0 || handler == nullptr) {
+    if (!isSupportedCoinPin(pin) || handler == nullptr) {
       detachIfAttached();
       return false;
     }
