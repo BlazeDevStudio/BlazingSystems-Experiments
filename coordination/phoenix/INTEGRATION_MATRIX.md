@@ -1,3 +1,21 @@
+## PHX-MASTER UTC12 — terminal #392 parity and COE #26 exact-tree re-audit (2026-12-01T12:04:18Z)
+
+| Component | Current exact evidence | Disposition |
+|---|---|---|
+| HARDWARE #392 Poll | #46641132814 PASS 3/3 | CI VERIFIED / HOST |
+| HARDWARE #392 Native | #46641132903 PASS | SYNTHETIC PASS |
+| HARDWARE #392 Full | #46641132806 terminal FAIL at validation step 14, Controller protocol parity; handover freshness passed; 14/14 target/platform builds passed | INTEGRATION BLOCKED |
+| Controller revision | Candidate ESP8266/ESP32 blobs have zero `config_revision`; main has one each; QA line 21 is lexical grep | CORE + QA CONTRACT OPEN |
+| Idle first-pulse | Idle deny-only poll captures then discards events while `insertMode=false` | NOT ADMITTED |
+| COE #26 runtime | 61/61 source blob, destination blob and Git-mode records match intake; row statuses 46/15 vs summary 47/14 | PROVENANCE PARTIAL |
+| COE #26 tests | 149 source / 19 destination; 4 original mapped; 15 derived listed vs 14 map rows; voucher unmapped; 2 stale hashes; 145 source tests undispositioned | INTAKE INCOMPLETE |
+| COE #26 licenses | jsqr and Tabler license blobs absent; QRCode and TailAdmin license/notice blobs present under runtime paths | LEGAL REVIEW OPEN |
+| COE #26 routes | 102/205 paths under explicit non-broad routes; 103 uncovered; Rental broad route copy-permitted=false; Shared unrouted | FROZEN / NO STAGING |
+| COE #26 CI | Five exact-head workflows CANCELLED | NO CI ACCEPTANCE |
+| Drive registry | Private v11/newer corrections NOT_RECOVERED; no Drive read connector | BLOCKED |
+| Production | signer/witness, anti-rollback, crash-atomic state, reversible migration, QA/native acceptance, 150 cuts, 30-device/24h soak | NO-GO |
+
+---
 ## PHX-MASTER UTC11 late refresh — exact HARDWARE #392 head 1627ead6 (2026-12-01T11:59:46.590Z)
 
 | Component | Current evidence | Disposition |

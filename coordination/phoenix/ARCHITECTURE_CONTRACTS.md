@@ -3519,3 +3519,19 @@ COE #26 remains frozen. Exact pinned runtime rows match source/destination blobs
 7. **Acceptance:** source and host model may be CI VERIFIED, but physical GPIO/electrical acceptance, 150 real power cuts, 30-device/24-hour soak, reversible migration, protected signer/witness and owner-authorized release remain separate gates.
 
 **Current classification:** timestamped capture source present; Poll + Native CI VERIFIED; Full BLOCKED at handover freshness; idle first pulse still captured then discarded under deny; controller parity unresolved; physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
+## 7.53 — config_revision parity is a producer/consumer contract, not a lexical token (2026-12-01T12:04:18Z)
+
+**Exact candidate:** HARDWARE PR #392 @ `1627ead697190051ea0ec262c92d336a2726d0fb`. Full [#46641132806](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46641132806) terminally fails at `tests/controllers.sh` step 14 after handover freshness passes. The candidate ESP8266 blob `dbb146f805aec8a017d329d49ccf95d84015a24e` and ESP32 blob `2e07bfa161f6ad7eef86d9cfe767fdde14ad1de1` contain zero `config_revision` occurrences. Current main blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` and `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each contain one occurrence (`jsonInt(r,"config_revision",remoteRevision)` at ESP8266 line 209 and ESP32 line 168).
+
+**QA check limitation:** `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` currently checks line 21 with `grep -q 'config_revision'`. This is a lexical presence assertion; it does not establish field type, authenticated binding, revision freshness/monotonicity, default behavior or producer/consumer semantic parity. The missing token is the exact current CI blocker, but adding a placeholder string would not establish the protocol contract.
+
+**Ownership and decision:**
+1. CORE owns the authenticated producer contract, revision semantics and golden request/response vectors.
+2. HARDWARE owns firmware consumption and must not add a dummy field to satisfy grep.
+3. QA owns independent positive/negative semantic parity tests and must not weaken the current fail-closed gate.
+4. MASTER records the cross-role dependency only; it does not change CORE, HARDWARE or QA source branches.
+5. Until the producer contract and golden vectors are reviewed, treat the candidate controller interface as incompatible and keep coin/relay admission denied.
+
+This controller-parity failure is separate from the idle first-pulse issue. The current synchronous idle poll still denies outputs before/after `post("poll")`, and the consumer discards captured events while `insertMode=false`. Timestamped host-queue CI is not paid-event admission, durable journal evidence, physical GPIO/electrical acceptance, or production readiness. Physical acceptance, 150 real power cuts, 30-device/24-hour soak, protected signing/anti-rollback witness, crash-atomic financial state, reversible migration, independent QA and owner-authorized release remain separate gates.
+

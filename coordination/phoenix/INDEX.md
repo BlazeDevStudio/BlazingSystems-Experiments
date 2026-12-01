@@ -1,3 +1,14 @@
+## PHX-MASTER UTC12 — terminal #392 parity and COE exact-tree re-audit (2026-12-01T12:04:18Z)
+
+- [UTC12 full report](PHX_MASTER_UTC12_20261201_HW392_FULL_PARITY_TERMINAL_AND_COE26_REAUDIT.md).
+- Starting Master HEAD `6fda2e927998cd492da57f19e612b137d0f3cff1`; current default/development refs, role PRs and exact-head CI are in [ROLE_ASSIGNMENTS.md](ROLE_ASSIGNMENTS.md).
+- HARDWARE #392@1627ead6: Poll #46641132814 PASS 3/3; Native #46641132903 PASS; Full #46641132806 TERMINAL FAIL at Controller protocol parity step 14 after handover freshness passed. All 14/14 target/platform builds passed; downstream update/simulation/signing/release skipped.
+- Candidate ESP8266/ESP32 blobs have zero `config_revision`; current main has one each. QA's current line-21 check is lexical only. CORE producer semantics, HARDWARE consumers and QA semantic parity remain separate owner actions.
+- Idle first-pulse remains captured then discarded during the deny-only synchronous poll; no paid admission or physical acceptance.
+- COE #26 remains FROZEN / NO STAGING: 61/61 recorded runtime blobs/modes match; 46/15 statuses conflict with 47/14 summary; 15 derived tests vs 14 map rows; voucher test unmapped; two stale hashes; 145/149 source tests undispositioned; jsqr/Tabler license blobs absent; 103/205 candidate paths uncovered; five workflows CANCELLED.
+- Cleanup #266 OPEN / 0-of-7; private Drive v11/newer corrections NOT_RECOVERED; PR #288 remains OPEN/DRAFT/UNMERGED; PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC11 late refresh — host-test relocation and latest CI (2026-12-01T11:59:46.590Z)
 
 - [Late refresh report](PHX_MASTER_UTC11_LATE_REFRESH_20261201_HW392_HOST_HARNESS_RELOCATION.md).
