@@ -1,16 +1,19 @@
 <!-- PHX-HW-20261201T04Z-ISR-LOOP-CONSUMPTION-GUARD:START -->
-## PHX-HARDWARE UTC04 — require loop-side consumption of ISR state
+## PHX-HARDWARE UTC04 — source guard corrected; Full blocked by ledger freshness
 
-- **Source/test HEAD:** `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; PR #389 OPEN / DRAFT / UNMERGED.
-- **Defect:** a diagnostic-only volatile-state read in `loop()` was enough to suppress the first-pulse gap finding.
-- **RED:** [aec3a9b](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/aec3a9b65014cbb558ee9dff9ca86721126697a3), Poll #46577985256 exact-source job 142405187571 FAIL as intended.
-- **Fix:** [3e87f04](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3e87f041164f34da3d2749169f4291ef525e5eaf) requires a loop condition and same-branch scalar clear; [c9433a2](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/c9433a2fff9344bb5106960f2b9e6c6b117387c1) corrects fixture newlines.
-- **Exact-head Poll:** #46578225790 PASS 3/3; exact-source 142405974589, PSA 3.3.13 142405974898, PSA 4.0.0 142405974154.
-- **Native:** #46578225780 job 142406012316 PASS.
-- **Mutation evidence:** inert coin ISR decoys 10/10 per board; valid markers 6/6; non-coin 6/6; deny-only 8/8; poll-window 14/14; pulse boundary model six cases, MODEL_ONLY=1.
-- **Limit:** test-lab/source guard only. No production sketch, controller API, finance, journal, signer, witness or COE path changed. Full integration parity remains CORE/QA-owned.
-- **Safety:** coin/relay DENIED; physical GPIO/electrical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
-- **Next:** verify synchronized docs-head Full; CORE supplies authenticated `config_revision` semantics/golden vectors; QA independently reconciles parity; MASTER owns first-pulse architecture and canonical stack selection.
+- **Source/test HEAD:** `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; PR #389 remains OPEN / DRAFT / UNMERGED.
+- **Defect:** diagnostic-only or condition-only loop reads of a volatile ISR counter could falsely suppress the first-pulse gap.
+- **RED:** Poll #46577985256 exact-source job 142405187571 failed as intended on the diagnostic-only read decoy.
+- **Fix:** commit 3e87f041 requires the scalar in a loop condition and an explicit clear/consume in the same branch. Commit c9433a2 corrects fixture newlines.
+- **Synchronized docs-head Poll:** #46578914333 PASS 3/3 (exact-source 142408248513; PSA 3.3.13 142408248410; PSA 4.0.0 142408248169).
+- **Synchronized docs-head Native:** #46578914336 job 142408248450 PASS.
+- **Full:** #46578914360 terminal FAILURE at validation job 142408436970, `handover_gate.sh`. The gate reports source/workflow changes newer than `CHANGE_LEDGER.md`; last checkpoint commit `068399dd31e3cb58df49a93337818dad8e4c0761`. All 14/14 target/platform builds, including Android, PASS; downstream simulations/update/signing/release skipped. Controller parity was not reached.
+- **Ledger limitation:** blob `43799956735baca6d5fd631de2394ae87e1634f5` preserved unchanged because the connector returns empty content for all attempted reads, including line ranges, and the container cannot resolve github.com. No gate bypass or destructive rewrite.
+- **Separate parity blocker:** previous Full #46574260084 on source/test head 068399 failed at Controller protocol parity step 14. CORE owns authenticated `config_revision` producer semantics/golden vectors; QA owns independent assertions.
+- **Failure injection:** inert ISR decoys 10/10 per board (20/20); valid markers 6/6; non-coin 6/6; deny-only 8/8; poll-window 14/14; pulse model six cases, MODEL_ONLY=1.
+- **Limit:** host/source guard only; no production sketch or runtime change. Physical GPIO/electrical acceptance NOT TESTED.
+- **Safety:** coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- **Next exact action:** obtain authorized readable checkout or approved append-only ledger update, preserve prefix, rerun Full; independently resolve CORE/QA controller parity. Do not weaken or bypass the gate.
 
 <!-- PHX-HW-20261201T04Z-ISR-LOOP-CONSUMPTION-GUARD:END -->
 

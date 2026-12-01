@@ -71,3 +71,14 @@ Candidate ESP8266/ESP32 controller parity remains blocked: both candidate sketch
 - PRODUCTION READY: **NO**
 
 No production sketch, live money, physical flash, device reset, migration, signing, release tag, deployment or cutover was performed.
+
+
+## Synchronized docs-head Full result
+
+- [Full #46578914360](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578914360), docs HEAD `3e440cb56786cf7ad035b7a8d59bbdcfa0d27509`: terminal FAILURE at validation job `142408436970`, step `handover_gate.sh`.
+- Exact gate output: source/workflow changes newer than `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md`; last checkpoint commit `068399dd31e3cb58df49a93337818dad8e4c0761`.
+- CI-0701 passed; all 14/14 target/platform jobs, including ESP32, ESP8266 and Android, passed. Downstream update bundle, V04 simulations, signing, release and publication were skipped.
+- This run did **not** reach controller parity. The separate prior Full #46574260084 on source/test head `068399dd` failed at Controller protocol parity step 14.
+- The canonical ledger blob `43799956735baca6d5fd631de2394ae87e1634f5` was not modified: connected file reads returned empty content for full and line-range reads, and ordinary git access failed DNS. The append-only ledger was preserved; the freshness gate was not bypassed.
+- The synchronized docs-head PR Poll #46578914333 passed 3/3 and Native #46578914336 passed. Push Poll #46578907918 had a transient HTTP 618 in PSA 4.0.0; its targeted retry was still running at this observation.
+- **Next exact action:** obtain an authorized readable checkout or approved append-only ledger update, preserve the existing prefix, rerun Full; then resolve CORE/QA controller parity independently.
