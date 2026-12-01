@@ -128,6 +128,51 @@ def verify_mutations(source: str, board: str) -> int:
     return len(mutations)
 
 
+
+def verify_poll_deadline_refresh_mutations(source: str, board: str) -> int:
+    """Reject poll loops that fail to restart the deadline after blocking HTTP."""
+    loop = extract_function(source, "void loop()")
+    polls = _poll_calls(loop)
+    if len(polls) != 1:
+        raise AssertionError(f"{board}: expected one poll call for deadline mutation setup")
+
+    masked_loop = mask_non_code(loop)
+    update_pattern = re.compile(r"\\blastPoll\\s*=\\s*millis\\s*\\(\\s*\\)\\s*;")
+    updates = [
+        match for match in update_pattern.finditer(masked_loop)
+        if match.start() > polls[0].end()
+    ]
+    if len(updates) != 1:
+        raise AssertionError(
+            f"{board}: expected exactly one post-poll lastPoll refresh for mutation setup"
+        )
+
+    update = updates[0]
+    without_refresh = loop[:update.start()] + loop[update.end():]
+    missing_refresh = source.replace(loop, without_refresh, 1)
+    refreshed_before_poll = (
+        without_refresh[:polls[0].start()]
+        + "lastPoll=millis();\\n"
+        + without_refresh[polls[0].start():]
+    )
+    early_refresh = source.replace(loop, refreshed_before_poll, 1)
+
+    mutations = (
+        ("missing-post-poll-deadline-refresh", missing_refresh),
+        ("deadline-refreshed-before-blocking-poll", early_refresh),
+    )
+    for label, mutant in mutations:
+        if mutant == source:
+            raise AssertionError(f"{board}: deadline mutation setup did not change source: {label}")
+        try:
+            assert_poll_window_guard(mutant, board)
+        except AssertionError:
+            continue
+        raise AssertionError(
+            f"{board}: unsafe poll deadline mutation accepted: {label}"
+        )
+    return len(mutations)
+
 def should_poll(connected: bool, due: bool, insert_mode: bool,
                 pending_pulses: int, pending_ready: bool) -> bool:
     return (
@@ -520,17 +565,20 @@ def main() -> int:
     mutation_count = 0
     deny_mutation_count = 0
     interrupt_mutation_count = 0
+    deadline_mutation_count = 0
     for board, path in SKETCHES.items():
         source = path.read_text(encoding="utf-8")
         assert_poll_window_guard(source, board)
         assert_first_pulse_gap_source(source, board)
         interrupt_mutation_count += verify_interrupt_capture_marker_mutations(source, board)
+        deadline_mutation_count += verify_poll_deadline_refresh_mutations(source, board)
         assert_deny_only_poll_preflight(source, board)
         mutation_count += verify_mutations(source, board)
         deny_mutation_count += verify_deny_only_poll_mutations(source, board)
 
     print("P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent")
     print(f"FIRST_PULSE_INTERRUPT_MARKER_MUTATIONS_REJECTED cases={interrupt_mutation_count}")
+    print(f"POLL_DEADLINE_REFRESH_MUTATIONS_REJECTED cases={deadline_mutation_count}")
     observed, loop_ticks = verify_schedule_model()
     print("POLL_WINDOW_DEFERRAL_SOURCE_PASS boards=2")
     print("POLL_DENY_ONLY_PREFLIGHT_SOURCE_PASS boards=2")
