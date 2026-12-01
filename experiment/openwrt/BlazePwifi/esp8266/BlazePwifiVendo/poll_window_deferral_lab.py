@@ -34,30 +34,115 @@ def _matching_paren(source: str, opening: int) -> int:
     raise AssertionError("unbalanced if condition")
 
 
-def _first_call_argument(source: str, call_start: int) -> str:
-    """Return the first argument of a balanced C/C++ call in masked source."""
+def _call_arguments(source: str, call_start: int) -> list[str]:
+    """Split a masked C/C++ call at top-level commas."""
     opening = source.find("(", call_start)
     if opening < 0:
         raise AssertionError("interrupt call has no opening parenthesis")
     closing = _matching_paren(source, opening)
+    arguments = []
+    start = opening + 1
     depth = 0
     for index in range(opening + 1, closing):
-        if source[index] == "(":
+        char = source[index]
+        if char in "([{":
             depth += 1
-        elif source[index] == ")":
+        elif char in ")]}":
             depth -= 1
-        elif source[index] == "," and depth == 0:
-            return source[opening + 1:index].strip()
-    return source[opening + 1:closing].strip()
+        elif char == "," and depth == 0:
+            arguments.append(source[start:index].strip())
+            start = index + 1
+    tail = source[start:closing].strip()
+    if tail or arguments:
+        arguments.append(tail)
+    return arguments
+
+
+def _extract_callback_body(masked_source: str, callback_expression: str):
+    """Find a named callback definition; prototypes and calls are not bodies."""
+    callback = re.fullmatch(r"\\s*&?\\s*([A-Za-z_]\\w*)\\s*", callback_expression)
+    if callback is None:
+        return None
+    name = callback.group(1)
+    pattern = re.compile(rf"\\b{re.escape(name)}\\s*\\(")
+    for match in pattern.finditer(masked_source):
+        opening = masked_source.find("(", match.start())
+        closing = _matching_paren(masked_source, opening)
+        cursor = closing + 1
+        while cursor < len(masked_source) and masked_source[cursor].isspace():
+            cursor += 1
+        brace = masked_source.find("{", cursor)
+        semicolon = masked_source.find(";", cursor)
+        if brace >= 0 and (semicolon < 0 or brace < semicolon):
+            return extract_braced(masked_source, brace)
+    return None
+
+
+_VOLATILE_SCALAR_DECL = re.compile(
+    r"(?:\\b(?:static|extern|inline)\\s+)*\\bvolatile\\s+"
+    r"(?:(?:unsigned|signed)\\s+)?"
+    r"(?:bool|char|short|int|long|uint(?:8|16|32|64)_t|int(?:8|16|32|64)_t)"
+    r"\\s+\\**\\s*([A-Za-z_]\\w*)\\b"
+)
+
+
+def _top_level_volatile_state_names(masked_source: str) -> set[str]:
+    """Collect simple global volatile scalar state, not locals inside functions."""
+    names = set()
+    depth = 0
+    index = 0
+    while index < len(masked_source):
+        if depth == 0:
+            declaration = _VOLATILE_SCALAR_DECL.match(masked_source, index)
+            if declaration:
+                names.add(declaration.group(1))
+                index = declaration.end()
+                continue
+        char = masked_source[index]
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth = max(0, depth - 1)
+        index += 1
+    return names
 
 
 def _has_coin_interrupt_capture(masked_source: str) -> bool:
-    """Only an interrupt attached to the configured coin input invalidates the gap model."""
-    coin_pin = re.compile(r"\b(?:runCoinPin|cfg\s*\.\s*coinPin)\b")
+    """Require a coin-pin ISR to publish volatile state that loop() consumes.
+
+    Registration alone is insufficient: an empty ISR, an output-only callback,
+    a non-volatile counter, a prototype, or an unconsumed flag does not close
+    the first-sample gap. This conservative host guard recognizes direct
+    writes to simple global volatile scalar state; indirect helper/atomic
+    implementations must extend this contract before they can suppress the
+    gap finding.
+    """
+    coin_pin = re.compile(r"\\b(?:runCoinPin|cfg\\s*\\.\\s*coinPin)\\b")
+    volatile_names = _top_level_volatile_state_names(masked_source)
+    if not volatile_names:
+        return False
+    loop = extract_function(masked_source, "void loop()")
+    masked_loop = mask_non_code(loop)
     for call in INTERRUPT_CAPTURE_CALL.finditer(masked_source):
-        first_argument = _first_call_argument(masked_source, call.start())
-        if coin_pin.search(first_argument):
-            return True
+        arguments = _call_arguments(masked_source, call.start())
+        if len(arguments) < 2 or not coin_pin.search(arguments[0]):
+            continue
+        callback_body = _extract_callback_body(masked_source, arguments[1])
+        if callback_body is None:
+            continue
+        masked_callback = mask_non_code(callback_body)
+        for name in volatile_names:
+            write = re.search(
+                rf"(?:\\+\\+\\s*{re.escape(name)}\\b|--\\s*{re.escape(name)}\\b|"
+                rf"\\b{re.escape(name)}\\s*(?:\\+\\+|--|\\+=|-=|\\|=|&=|=(?!=)))",
+                masked_callback,
+            )
+            read = re.search(
+                rf"\\b{re.escape(name)}\\b(?!\\s*(?:=(?!=)|\\+\\+|--|\\+=|-=|\\|=|&=))",
+                masked_loop,
+            )
+            if write and read:
+                return True
     return False
 
 
@@ -257,32 +342,50 @@ def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
 
 
 
-def verify_interrupt_capture_marker_mutations(source: str, board: str) -> tuple[int, int]:
-    """Reject valid C++ interrupt-call formatting variants in the source gap guard."""
-    probes = (
-        ("attachInterrupt-space", "void phxProbe() { attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }"),
-        ("attachInterruptArg-newline", "void phxProbe() { attachInterruptArg\n(digitalPinToInterrupt(runCoinPin), coinIsr, nullptr, CHANGE); }"),
-        ("gpio-isr-newline", "void phxProbe() { gpio_isr_handler_add\n((gpio_num_t)runCoinPin, coinIsr, nullptr); }"),
+def _with_coin_capture_probe(source: str, registration: str) -> str:
+    """Build a source-only fixture with a real loop-consumed volatile counter."""
+    prepared = "volatile uint32_t coinPulseCount=0;\\n" + source
+    loop = extract_function(prepared, "void loop()")
+    loop_with_read = loop.replace(
+        "{",
+        "{\\n  if (coinPulseCount > 0) { coinPulseCount = 0; }\\n",
+        1,
     )
-    for label, probe in probes:
-        mutant = source + "\n" + probe + "\n"
+    if loop_with_read == loop:
+        raise AssertionError("coin capture fixture could not add loop-visible state")
+    prepared = prepared.replace(loop, loop_with_read, 1)
+    return (
+        prepared
+        + "\\nvoid coinIsr() { coinPulseCount++; }\\n"
+        + "void phxProbe() { " + registration + " }\\n"
+    )
+
+
+def verify_interrupt_capture_marker_mutations(source: str, board: str) -> tuple[int, int]:
+    """Recognize real loop-visible coin capture across valid API formatting."""
+    probes = (
+        ("attachInterrupt-space", "attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);"),
+        ("attachInterruptArg-newline", "attachInterruptArg\\n(digitalPinToInterrupt(runCoinPin), coinIsr, nullptr, CHANGE);"),
+        ("gpio-isr-newline", "gpio_isr_handler_add\\n((gpio_num_t)runCoinPin, coinIsr, nullptr);"),
+    )
+    for label, registration in probes:
+        mutant = _with_coin_capture_probe(source, registration)
         try:
             assert_first_pulse_gap_source(mutant, board)
         except AssertionError as error:
             if "coin interrupt capture path changed" not in str(error):
                 raise
         else:
-            raise AssertionError(f"{board}: interrupt marker mutation accepted: {label}")
+            raise AssertionError(f"{board}: valid coin capture mutation not recognized: {label}")
 
-    # An interrupt attached to a different pin is not coin capture and must
-    # not suppress the idle-poll gap finding.
+    # An interrupt attached to a different pin is not coin capture.
     non_coin_decoys = (
         ("status-pin-attachInterrupt", "void phxProbe() { attachInterrupt(digitalPinToInterrupt(statusPin), statusIsr, CHANGE); }"),
         ("status-pin-attachInterruptArg", "void phxProbe() { attachInterruptArg(digitalPinToInterrupt(statusPin), statusIsr, nullptr, CHANGE); }"),
         ("status-pin-gpio-isr", "void phxProbe() { gpio_isr_handler_add((gpio_num_t)statusPin, statusIsr, nullptr); }"),
     )
     for label, probe in non_coin_decoys:
-        decoy = source + "\n" + probe + "\n"
+        decoy = source + "\\n" + probe + "\\n"
         try:
             assert_first_pulse_gap_source(decoy, board)
         except AssertionError as error:
@@ -291,8 +394,8 @@ def verify_interrupt_capture_marker_mutations(source: str, board: str) -> tuple[
             ) from error
 
     # Comments and string literals are not executable capture paths.
-    decoy = source + "\n// attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);\n"
-    decoy += "const char *note = \"gpio_isr_handler_add ((gpio_num_t)runCoinPin\";\n"
+    decoy = source + "\\n// attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);\\n"
+    decoy += "const char *note = \\"gpio_isr_handler_add ((gpio_num_t)runCoinPin\\";\\n"
     assert_first_pulse_gap_source(decoy, board)
     return len(probes), len(non_coin_decoys)
 
