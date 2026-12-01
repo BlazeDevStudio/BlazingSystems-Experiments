@@ -97,3 +97,17 @@
 | COE #26 licenses | Three scoped vendor/test/UI license paths absent from destination | LEGAL INVENTORY INCOMPLETE |
 | COE #26 route coverage | 102/205 explicit non-broad; 103 uncovered; five workflows cancelled | FROZEN / NO STAGING |
 | Production gates | Independent witness, crash-atomic state, reversible migration, QA/native acceptance, 150 power cuts, 30-device/24-hour soak | NO-GO |
+
+
+## PHX-MASTER UTC12 in-hour revalidation — 2026-12-01T12:46:19Z
+
+| Area | Exact evidence | Disposition |
+|---|---|---|
+| HARDWARE #392 current head | `6988a6b21f3a8d78eb8ae7bf91fcf46362beef9c`; Poll #46648440258 fails pendingReady fail-closed assertion; Native #46648439041 PASS; Full #46648438969 CANCELLED after HTTP 618 ESP32 core download | OWNER FIX / FULL NOT VALIDATED |
+| Pending-ready event | Current sketches log/return when `pendingReady`; new test requires `failClosedCoinCapture` | PROPOSED SAFETY CONTRACT / HARDWARE + QA REVIEW |
+| COE #26 runtime provenance | 61/61 exact source/destination blob+mode matches; actual 46/15 vs summary 47/14 | ROW PROVENANCE VERIFIED / INTAKE SUMMARY INCONSISTENT |
+| COE #26 test identity | 149 source tests / 19 destination tests; 15 derived in intake / 14 map rows; voucher test unmapped; 2 stale hashes; 145 source tests undispositioned | INTAKE INCOMPLETE |
+| COE #26 licensing | jsQR and Tabler blobs absent; QRCode and TailAdmin blobs present; root NOTICE applicability unresolved | LEGAL REVIEW REQUIRED |
+| COE #26 routing and CI | 102/205 explicit non-broad routes; 103 uncovered; five exact-head workflows CANCELLED | FROZEN / NO STAGING |
+| Production gates | Independent witness, crash-atomic financial state, reversible migration, QA/native acceptance, 150 power cuts, 30-device/24-hour soak | NO-GO |
+

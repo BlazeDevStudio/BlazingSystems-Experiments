@@ -113,3 +113,38 @@ No subsystem source, COE destination source, ownership manifest, production paym
 6. Registry custodian provides authorized v11/newer corrections; repository admin addresses cleanup #266 and verifies protected branch/ruleset gates.
 
 **PRODUCTION NO-GO** remains mandatory: independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates.
+
+
+## UTC12 in-hour correction — exact-head #392 pending-ready failure and COE license/test reconciliation (2026-12-01T12:46:19Z)
+
+**Starting Master HEAD:** `22c7f7c45b237d21217eefda04af8133d352849e`  
+**Role:** PHX-MASTER — coordination/architecture/provenance only.  
+**No source-owner or COE destination files changed.**
+
+### HARDWARE #392 current exact head
+
+PR #392 advanced after the earlier UTC12 checkpoint to `6988a6b21f3a8d78eb8ae7bf91fcf46362beef9c`. The new commit changes only `coin_pulse_capture_contract.py` (blob `2521c9ecb115228394f58c8af67078712c16bd07`).
+
+- Poll [#46648440258](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46648440258): terminal FAIL at step 8, job `142645821461`, new assertion at test line 114. It expects `if (pendingReady) { failClosedCoinCapture(...); }`; current ESP8266 and ESP32 processors include `pendingReady` in the combined deny/log/return branch. The actual host queue execution step is skipped after this source-contract failure.
+- Native [#46648439041](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46648439041): PASS.
+- Full [#46648438969](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46648438969): CANCELLED. ESP32 install job `142645939720` failed while downloading `esp32:openocd-esp32@v0.12.0-esp32-20260831` with HTTP 618; the remaining target jobs were cancelled. No firmware compile, full validation or 14/14 result is claimed at this head.
+
+This is distinct from idle first-pulse: pulses during the synchronous idle deny-only poll remain discarded and uncredited. The new test raises a separate unresolved-pending-event safety boundary. HARDWARE owns source correction and refresh of its own PR #392/P0 #177; PR #392 body still pins `d235340f...`, and latest P0 #177 checkpoint #7309714555 pins `541e4cbb...`. MASTER made no Hardware-owned edit.
+
+### COE #26 exact-tree revalidation
+
+- Intake source pin `6d4c9b487af4d768c4d7627654d119417fcc6e00`: source tree 2,391 entries. Destination PR #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`: destination tree 286 entries. Neither recursive tree is truncated.
+- All 61 runtime rows match actual source/destination blob SHAs and Git modes. Actual statuses are 46 byte-identical + 15 derived, contradicting intake summary 47 + 14.
+- Source tests 149; destination tests 19; intake lists four original test rows and 15 derived tests; map has 14 test rows. `voucher_txn_journal.sh` exists at destination but has no map row; `run_focus.sh` and `member_txn_journal.sh` map hashes are stale; 145 source test files lack per-file disposition.
+- First-party `LICENSE`, QRCode runtime license, and TailAdmin license/NOTICE blobs match at destination. jsQR test license and Tabler UI license blobs are absent. Source repository root `NOTICE.md` is not in the PisoWiFi destination; legal owner must determine applicability. This corrects earlier path-only overcounting: two missing scoped third-party license blobs plus root NOTICE applicability review.
+- Intake destination branch `feature/pisowifi-cleanup-stabilization` differs from live PR #26 branch `integration/ecosystem-nonproprietary-candidate-20261111`.
+- Source pin is 1,854 ahead / 22 behind manifest source_ref `f4e8a891...`, and 1,854 ahead / 23 behind live main `6be5d19b...`.
+- 102/205 PR #26 changed paths fall under explicit non-broad manifest routes; 103 are uncovered. All five exact-head COE workflows are CANCELLED. Intake release, hardware, full-CI and source-admission flags are false despite PR narrative claims of resolved P0-1 and 21 passing shell suites; those claims are not independently verified at this exact head.
+
+COE #26 remains FROZEN / NO STAGING. No copy, move, overwrite, cherry-pick or destination staging occurred.
+
+### Governance / test execution
+
+Cleanup #266 remains OPEN / 0-of-7. Exact-title Library search did not recover private Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` or newer corrections; no Google Drive read connector is exposed. The automation inventory shows another enabled hourly task titled `Blaze Hourly Production Development`; its equivalence to the user-named `Blaze Production Continuation` could not be established from available task metadata. CORE remained untouched. Local Master suite was NOT RUN: `git ls-remote` failed because this runtime could not resolve `github.com`; GitHub tree/metadata/Actions inspection is not a local test execution.
+
+**Disposition:** PR #288 remains DRAFT / UNMERGED; COE #26 remains FROZEN; no subsystem source or destination source changed; PRODUCTION NO-GO.

@@ -3535,3 +3535,14 @@ COE #26 remains frozen. Exact pinned runtime rows match source/destination blobs
 
 This controller-parity failure is separate from the idle first-pulse issue. The current synchronous idle poll still denies outputs before/after `post("poll")`, and the consumer discards captured events while `insertMode=false`. Timestamped host-queue CI is not paid-event admission, durable journal evidence, physical GPIO/electrical acceptance, or production readiness. Physical acceptance, 150 real power cuts, 30-device/24-hour soak, protected signing/anti-rollback witness, crash-atomic financial state, reversible migration, independent QA and owner-authorized release remain separate gates.
 
+
+
+## 7.54 Pending-ready capture boundary — exact-head test-first hold (2026-12-01)
+
+**Status: PROPOSED SAFETY CONTRACT; HARDWARE/QA owner review required.** This section records a cross-role interface expectation, not an implementation approval.
+
+- A captured pulse arriving while an earlier pending event is unresolved or `pendingReady=true` must never be merged into the earlier event, credited as a second event, or silently treated as a successful admission. The expected fail-closed disposition is to latch capture admission disabled, keep coin/relay outputs denied, and preserve the unresolved evidence for authenticated reconciliation.
+- This boundary is distinct from the idle deny-only poll: when `insertMode=false`, `fsReady=false`, or no authenticated active target exists, captured edges remain uncredited and are discarded under the existing deny-only rule. Timestamp retention is not paid-event authorization.
+- At HARDWARE PR #392 head `6988a6b21f3a8d78eb8ae7bf91fcf46362beef9c`, the new Poll contract assertion requires a `pendingReady` branch that calls `failClosedCoinCapture`. Both candidate sketches currently include `pendingReady` in a combined deny/log/return condition, so exact Poll #46648440258 fails at the new assertion before the host queue execution step. Native #46648439041 passes; Full #46648438969 is cancelled after an external ESP32 core download failure (HTTP 618).
+- HARDWARE owns the firmware decision and source change; QA owns independent semantic regression coverage; CORE owns authenticated producer semantics. MASTER owns only this cross-role contract and status matrix. Do not weaken the assertion or insert a placeholder to turn CI green. Owner review may revise this proposed contract only with a documented failure model and QA agreement.
+- This does not fix idle first-pulse capture during synchronous polling, prove durable paid-event admission, or satisfy physical GPIO/power-cut acceptance. Coin/relay remain denied; PRODUCTION NO-GO.

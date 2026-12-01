@@ -5575,3 +5575,12 @@ HARDWARE #392 is the clean timestamped-capture restack on current #389@`32547c0c
 COE #26 remains FROZEN / NO STAGING. Exact tree recheck confirms 61/61 runtime source/destination blob and mode matches, but intake row status is 46 byte-identical + 15 derived while its summary says 47 + 14. The derived test list has 15 exact destination blobs; map has 14 rows, omits `voucher_txn_journal.sh`, and has stale `run_focus.sh` and `member_txn_journal.sh` hashes. 145 of 149 source test files have no explicit per-file disposition. Three scoped license files are absent from the destination. Route coverage remains 102/205; 103 paths are outside explicit non-broad routes. The manifest source pin is diverged from the intake pin; five exact-head COE workflows remain CANCELLED. Migration plan G1/G2/95% claims conflict with intake admission flags false.
 
 Cleanup #266 remains OPEN / 0-of-7; private Drive v11/newer corrections NOT_RECOVERED; Master suite NOT RUN; no source owner, COE destination, hardware, finance, release or secret operation was changed. PRODUCTION NO-GO.
+
+
+## PHX-MASTER UTC12 in-hour revalidation — 2026-12-01T12:46:19Z
+
+Exact-head refresh: HARDWARE #392 advanced to `6988a6b21f3a8d78eb8ae7bf91fcf46362beef9c`. Poll #46648440258 fails the new pendingReady fail-closed assertion; Native #46648439041 passes; Full #46648438969 is cancelled after ESP32 core install HTTP 618. The current source branch combines `pendingReady` with a deny/log/return condition instead of the new explicit `failClosedCoinCapture` branch. HARDWARE owns correction and owner-record refresh; no Hardware source was changed by MASTER.
+
+COE #26 was rechecked against actual source/destination trees: 61/61 runtime blob+mode rows match, but actual statuses 46 identical / 15 derived conflict with summary 47/14. Test map, source pin, route coverage and five cancelled workflows remain blockers. License correction: jsQR and Tabler scoped license blobs are absent; QRCode and TailAdmin blobs are present at runtime paths; source root NOTICE is outside the PisoWiFi destination and requires legal applicability review. COE remains FROZEN / NO STAGING.
+
+PR #288 remains draft/unmerged. Cleanup #266 remains 0/7. Private Drive registry v11/newer corrections NOT_RECOVERED. Master local tests NOT RUN because GitHub DNS resolution failed. PRODUCTION NO-GO.
