@@ -3595,3 +3595,15 @@ Native [#46678620203](https://github.com/BlazeDevStudio/BlazingSystems-Experimen
 HARDWARE #394 is a separate cleanup-only module split at `e7392f47040bf16bfee1668c7eafd081afad7cdf`, based on former #393 head `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74`. Compare with current #393 is diverged 4 ahead / 5 behind, merge base 4ea9fe. Its Poll passes 3/3; Full fails Controller parity after freshness and 14/14 target jobs. Do not auto-rebase, cherry-pick, merge or transfer its evidence to current #393.
 
 This contract does not authorize coin/relay admission or production use. Idle first-pulse behavior remains deny/discard; physical GPIO/electrical acceptance, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/anti-rollback witness, crash-atomic durable financial state, reversible migration and independent QA/release gates remain NOT ACCEPTED. **PRODUCTION NO-GO.**
+
+## 7.60 — ESP32 UART0 GPIO1/GPIO3 must be reserved from all runtime roles (2026-12-01T16:36:50Z)
+
+**Status: P1 pre-production hardware-configuration blocker; HARDWARE source correction and independent QA required. No positive coin/relay admission authorized.**
+
+- At HARDWARE #393 exact head `6b244bcba78c8cf6b67b6530e488511512175418`, the ESP32 sketch calls `Serial.begin(115200)` without explicit alternate UART pins. Arduino-ESP32 3.3.13 and 4.0.0 share variant header blob `3663de76cd4c439ab46a4b79b725b782e501ca7e`, defining `TX=1`, `RX=3`. The 4.0.0 HardwareSerial default arguments are `rxPin=-1, txPin=-1`; default pins are used when omitted.
+- ESP32 `validRuntimePins` and `CoinPulseCapture::isSupportedCoinPin` do not reject GPIO1/TX or GPIO3/RX. `configureRuntimePins` applies INPUT_PULLUP/OUTPUT modes to coin/relay/LED roles, so a role may collide with UART0. This can break the serial/programming interface and can allow UART TX activity to interfere with a relay/LED line; physical actuation was NOT tested.
+- ESP8266 already reserves GPIO1/GPIO3 for all runtime roles and capture input. ESP32 must reach the same reservation policy. Preserve the explicitly documented GPIO2 LED-only default exception; it is separate and remains physically unqualified.
+- HARDWARE must reject GPIO1/3 for coin, relay and LED in `validRuntimePins`, and for coin in `isSupportedCoinPin`. QA must add source-linked and compiled host negative cases for each role and direct capture begin, mutation-test guard removal, and assert invalid tuples return before GPIO side effects.
+- Current #393 runtime GPIO labs have no ESP32 UART0 negative cases; their missing assertions allowed the source omission to pass. Master did not edit Hardware source/tests. Keep coin/relay denied and rerun exact-head Poll/Native/Full after owner correction.
+
+This contract is coordination guidance, not a firmware change, physical acceptance or production authorization.

@@ -1,3 +1,14 @@
+## PHX-MASTER UTC16 — 2026-12-01T16:36:50Z current live state
+
+- [UTC16 full report](PHX_MASTER_UTC16_20261201_HW393_ESP32_UART0_RESERVATION_AND_COE26_REVALIDATION.md).
+- HARDWARE #393@6b244bc: ESP32 validators allow GPIO1/TX and GPIO3/RX although firmware uses `Serial.begin(115200)`; Arduino-ESP32 3.3.13/4.0.0 variant header defines TX=1/RX=3. HARDWARE must reserve both pins for every runtime role and direct capture; QA must add negative/mutation/no-side-effect tests.
+- #393 Poll #46686016029: exact-source + ESP32 4.0.0 PASS; ESP32 3.3.13 package install HTTP 618. Native #46686016422 PASS. Full #46686016221 fails controller parity step 14 and ESP8266 package install HTTP 618; downstream release gates skipped.
+- #394@e7392f is diverged 4 ahead / 13 behind current #393; no auto-restack. #389/#392 Poll+Native pass; Full fails.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit route matches, 103 uncovered; manifest source_ref f4e8a891 stale vs live main 6be5d19b; prior 61/61 runtime blob/mode result remains last verified at pinned identities; test/license gaps remain.
+- Registry v11/newer corrections NOT_RECOVERED; cleanup #266 OPEN / 0-of-7; CORE and all subsystem source ownership preserved; Master local tests NOT RUN; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC15 — 2026-12-01T15:40Z current live state
 
 - [UTC15 full report](PHX_MASTER_UTC15_20261201_HW393_PIN_GUARD_ORACLE_FALSE_NEGATIVE_AND_COE26_REVALIDATION.md).

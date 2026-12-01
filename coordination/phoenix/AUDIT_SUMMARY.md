@@ -5606,3 +5606,13 @@ Exact-head refresh: HARDWARE #392 advanced to `6988a6b21f3a8d78eb8ae7bf91fcf4636
 COE #26 was rechecked against actual source/destination trees: 61/61 runtime blob+mode rows match, but actual statuses 46 identical / 15 derived conflict with summary 47/14. Test map, source pin, route coverage and five cancelled workflows remain blockers. License correction: jsQR and Tabler scoped license blobs are absent; QRCode and TailAdmin blobs are present at runtime paths; source root NOTICE is outside the PisoWiFi destination and requires legal applicability review. COE remains FROZEN / NO STAGING.
 
 PR #288 remains draft/unmerged. Cleanup #266 remains 0/7. Private Drive registry v11/newer corrections NOT_RECOVERED. Master local tests NOT RUN because GitHub DNS resolution failed. PRODUCTION NO-GO.
+
+
+## PHX-MASTER UTC16 — ESP32 UART0 reservation gap and COE route revalidation (2026-12-01T16:36:50Z)
+
+- Starting Master HEAD `a68604305344de3940792a5e1b0886e5abd8586c`; default main `6be5d19b...`; legacy development `aad3aade...`; active v0.6 `2fbd2475...`; COE main `a6513ab...`; COE #26 `b382d233...`. PR #288 remains OPEN/DRAFT with old base `f4e8a891...`; no rebase/retarget.
+- New P1 source finding on HARDWARE #393@6b244bc: ESP32 runtime GPIO validators allow GPIO1/TX and GPIO3/RX although firmware calls `Serial.begin(115200)` with default UART pins. Arduino-ESP32 3.3.13/4.0.0 variant header defines TX=1/RX=3. Coin/relay/LED roles can collide with UART0. ESP8266 already reserves 1/3. HARDWARE owns correction; QA owns negative/no-side-effect tests. No Hardware source changed by Master.
+- #393 Poll #46686016029: exact-source and ESP32 4.0.0 PASS; ESP32 3.3.13 install HTTP 618. Native #46686016422 PASS. Full #46686016221 fails Controller parity step 14 and ESP8266 core install HTTP 618; downstream simulations/sign/release skipped. Not Full acceptance.
+- #394 remains divergent 4 ahead / 13 behind current #393; no auto-restack. #389/#392 Poll+Native pass, Full fail. Current role PR/CI heads are recorded in ROLE_ASSIGNMENTS.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicitly routed; 103 uncovered. Manifest source_ref `f4e8a891...` is stale vs live main `6be5d19b...`. Prior 61/61 runtime blob/mode result remains last verified at pinned source/destination identities; test/license/intake discrepancies remain. No destination write.
+- Private registry v11/newer corrections NOT_RECOVERED; no Google Drive file-read connector. Cleanup #266 OPEN / 0-of-7. Master local tests NOT RUN; source/tree inspection only. CORE untouched; PHX-HARDWARE remains owner of firmware changes. PRODUCTION NO-GO.

@@ -1,3 +1,27 @@
+## PHX-MASTER UTC16 — exact live refs, owner PRs and CI (2026-12-01T16:36:50Z)
+
+Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `a68604305344de3940792a5e1b0886e5abd8586c`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Manifest `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null; manifest source_ref f4e8a891 is stale vs live Experiments main 6be5d19b.
+
+PR #288 remains OPEN / DRAFT / UNMERGED at `a68604305344de3940792a5e1b0886e5abd8586c`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; live main is one commit ahead. Existing changed paths were coordination/phoenix-only. No rebase/retarget.
+
+| Role / PR | Exact head | Exact-head CI |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll #46611649964 + Native #46611649801 PASS; Full #46611650243 FAIL |
+| HARDWARE #392 | `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e` | Poll #46649965241 + Native #46649965291 PASS; Full #46649965459 FAIL |
+| HARDWARE #393 | `6b244bcba78c8cf6b67b6530e488511512175418` | Poll #46686016029 exact-source + ESP32 4.0.0 PASS; ESP32 3.3.13 install HTTP 618; Native #46686016422 PASS; Full #46686016221 parity step 14 FAIL + ESP8266 install HTTP 618 |
+| HARDWARE #394 | `e7392f47040bf16bfee1668c7eafd081afad7cdf` | Poll #46673625253 PASS; Full #46673624995 FAIL; diverged 4 ahead / 13 behind current #393 |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM lab not invoked by that workflow |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned |
+
+#393 source review found ESP32 GPIO1/TX and GPIO3/RX are not excluded from coin/relay/LED roles despite default `Serial.begin(115200)`; upstream core variant defines TX=1/RX=3. HARDWARE owns the guard; QA owns negative/no-side-effect tests. #393 PR body/handover requires refresh to 6b244bc. #357/#358/#352 remain separate reference branches. CORE, RENTAL, PISONET, HARDWARE, QA and RELEASE source branches were not modified by Master.
+
+---
+
 ## PHX-MASTER UTC15 — exact live refs, owner PRs and CI (2026-12-01T15:40Z)
 
 Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `phoenix/master-coordination@35289bef3ae60ebb7b355547ecae138916753dba`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Manifest `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29`, 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null.

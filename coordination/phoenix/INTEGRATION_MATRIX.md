@@ -1,3 +1,24 @@
+## PHX-MASTER UTC16 — exact-head integration matrix (2026-12-01T16:36:50Z)
+
+| Component | Exact evidence | Disposition |
+|---|---|---|
+| Master | Start `phoenix/master-coordination@a68604305344de3940792a5e1b0886e5abd8586c`; PR #288 base f4e8a891 while live main 6be5d19b | OPEN / DRAFT / UNMERGED; no rebase |
+| First-pulse review spine | #389 → #392 → #393; current #393@6b244bc | REVIEW LINEAGE ONLY |
+| #393 ESP32 UART0 policy | `Serial.begin(115200)`; default TX=GPIO1/RX=GPIO3; `validRuntimePins` and `isSupportedCoinPin` allow 1/3; configureRuntimePins applies INPUT_PULLUP/OUTPUT | P1 HARDWARE GUARD + QA TEST REQUIRED |
+| #393 Poll / Native | #46686016029 exact-source + ESP32 4.0.0 PASS; ESP32 3.3.13 install HTTP 618; #46686016422 PASS | PARTIAL CI / NATIVE SYNTHETIC PASS |
+| #393 Full | #46686016221 Controller parity step 14 FAIL; ESP8266 core install HTTP 618; downstream update/simulation/sign/release skipped | BLOCKED |
+| #394 cleanup child | #46673625253 Poll PASS; #46673624995 Full FAIL; diverged 4 ahead / 13 behind current #393 | SEPARATE REVIEW / NO AUTO-RESTACK |
+| #389 / #392 | Poll+Native PASS; Full fails | HOST/SYNTHETIC ONLY |
+| Controller parity | Deny-only candidate; QA semantic assertion still required; CORE positive authenticated revision contract separate | QA + CORE OPEN |
+| COE #26 routes | 102/205 explicit non-broad matches; 103 uncovered; manifest source_ref stale vs current main | FROZEN / NO STAGING |
+| COE #26 exact tree | Prior 61/61 runtime blob/mode readback remains last verified at pinned source/destination identities; 46/15 vs 47/14 intake contradiction | PARTIAL / REVALIDATION NEEDED |
+| COE #26 tests/legal | 149 source / 19 destination; 15 derived / 14 mapped; voucher unmapped; 2 stale hashes; 145 source tests undispositioned; jsQR/Tabler license gaps | INCOMPLETE |
+| Private registry | v11/newer corrections NOT_RECOVERED; no Google Drive read connector | BLOCKED |
+| Cleanup #266 | OPEN / 0-of-7 | NOT COMPLETE |
+| Production | Witness, anti-rollback, crash-atomic state, reversible migration, independent QA/native acceptance, 150 cuts, 30-device/24h soak | NO-GO |
+
+---
+
 ## PHX-MASTER UTC15 — exact-head integration matrix (2026-12-01T15:40Z)
 
 | Component | Exact evidence | Disposition |
