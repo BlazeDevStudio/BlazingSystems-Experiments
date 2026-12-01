@@ -163,3 +163,20 @@ Updated UTC: 2026-12-01T19:44:00Z
 - Registry v11 unavailable (no Drive connector; exact-name Library listing searched 1,222 items; no v11 match; older v5 not substituted). No `.ino`/`.h`, finance, journal, signer, witness, migration, relay or coin path changed. Native journal NOT RUN; physical acceptance NOT TESTED; production NO-GO.
 
 Updated UTC: 2026-12-01T19:49:30Z
+
+## UTC20 terminal Full and handover correction — 2026-12-02T20:42:01Z
+
+**This supersedes the UTC19 pending-ESP32-retry statement.**
+
+- PR #395 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; parent #393@ `da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- Source/test SHA `ad92c98cb351932d59a4e8334028a03fdcfdde0d`; previous documentation head `0776e22c6a5f2191cedfc5d5753640f77f648750`.
+- Poll [#46730958341](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958341) completed SUCCESS 3/3: exact-source `142941840401`; ESP32 PSA 3.3.13 `142941840835`; ESP32 PSA 4.0.0 `142941840956`.
+- Full [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) completed FAILURE, attempt 2. Validation job `142945241123` failed only at Controller protocol parity. All 14/14 target/platform builds passed, including ESP32 retry `142945237378`, ESP8266 `142945240216`, Android `142945239630`, Ruijie and Orange Pi/x86 targets. CI-0701 docs sync `142945308298` passed. Update bundle, simulations, signing, prerelease, release and publication jobs were skipped.
+- The parity failure is not a firmware compile failure. Inherited `tests/controllers.sh` requires `config_revision` in both candidate sketches; candidate blobs `fb3adec7` and `653a3a58` lack it while current main sketches each contain one. QA owns deny-only semantic assertion correction; CORE owns authenticated producer semantics/golden vectors. No placeholder field or ad-hoc signature is authorized.
+- The source change in `ad92c98cb351932d59a4e8334028a03fdcfdde0d` remains a host-lab AST/process-boundary contract improvement with 33/33 module-boundary mutations rejected by exact-source Poll. No production .ino/.h or controller/finance/journal/signer/witness/migration source changed.
+- #239/#254/#283 exact heads were revalidated and remain OPEN / DRAFT / UNMERGED. #394's metadata base SHA mismatch remains unresolved; no retarget/rebase was performed.
+- Cleanup #266 remains OPEN / 0-of-7. Private registry v11 remains unavailable; no Drive read connector, no older registry substitution.
+- Native synthetic journal NOT RUN. Physical GPIO/electrical/LittleFS recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+**Next exact action:** Re-read #394's live base branch and commit ancestry, then reconcile its stale PR base metadata without losing commits or force-pushing. Shared controller parity remains blocked on CORE/QA.
+

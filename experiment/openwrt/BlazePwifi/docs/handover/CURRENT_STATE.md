@@ -2420,3 +2420,26 @@ Updated UTC: 2026-12-01T19:44:00Z
 - **Next exact action:** PHX-CORE publishes the approved versioned register/poll/coin response contract and golden vectors; PHX-QA reconciles Controller protocol parity on the same SHA; PHX-MASTER reviews #395 under #266. PHX-HARDWARE keeps #395 DRAFT / UNMERGED and re-audits shared consumers only after approval.
 
 Updated UTC: 2026-12-01T19:49:30Z
+
+<!-- PHX-HW-20261202T20Z-395-TERMINAL-CI-RECONCILIATION:START -->
+## PHX-HARDWARE UTC20 — #395 terminal CI and handover reconciliation
+
+Updated 2026-12-02T20:42:01Z. This entry supersedes the UTC19 statement that the ESP32 retry was still running.
+
+- **Role / task:** PHX-HARDWARE; Master-directed refresh of the Hardware-owned #395 PR description and handover, as one contribution to cleanup-first #266. No separate task ID was assigned.
+- **Repository:** `BlazeDevStudio/BlazingSystems-Experiments`; default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`. Owner rename to `BlazeDevStudio` verified from the live repository API.
+- **PR:** [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED; branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; child of [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393) at base `da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- **Source/test SHA:** `ad92c98cb351932d59a4e8334028a03fdcfdde0d`. **Prior docs head being reconciled:** `0776e22c6a5f2191cedfc5d5753640f77f648750`. This work changes handovers only; no firmware runtime or controller contract is changed.
+- **Poll:** [#46730958341](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958341) COMPLETED SUCCESS, 3/3: exact-source job `142941840401`, ESP32 PSA 3.3.13 job `142941840835`, and ESP32 PSA 4.0.0 job `142941840956`.
+- **Full:** [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) COMPLETED FAILURE, attempt 2. Validation job `142945241123` fails at **Controller protocol parity**. All **14/14 target/platform build jobs PASS**, including ESP32 retry `142945237378`, ESP8266 `142945240216`, Android `142945239630`, Ruijie and Orange Pi/x86 targets. CI-0701 docs-sync job `142945308298` PASS. Update bundle, simulations, signing handoff, prerelease, release and publication jobs are SKIPPED after parity failure. This is not a firmware compile failure.
+- **Parity ownership:** inherited `tests/controllers.sh` requires `config_revision` in both candidate sketches; the candidate sketches do not yet contain the authenticated producer field. QA owns deny-only semantic test correction; CORE owns the versioned authenticated register/poll/coin producer contract and golden vectors. Do not add placeholder fields, invent signatures, or enable positive admission.
+- **Other live Hardware stacks:** #239 `d83b715b116185107737fef721c2eece8feebf39` remains Phase-A deny; #254 `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` remains lab-only DRAFT; #283 `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` remains parallel DRAFT. #394 head `e7392f47040bf16bfee1668c7eafd081afad7cdf` still reports base metadata `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74` while its base branch now resolves to #393 `da107d04c9606e420624e1b5e9bce22b8ad7389d`; mergeable=false. No retarget/rebase was performed.
+- **Governance:** #172 control plane remains open; cleanup #266 remains OPEN / 0-of-7. #31/#32/#34/#43 remain P0 blockers. COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 remains DRAFT / FROZEN / NO STAGING at `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- **Evidence classification:** host-lab boundary and focused Poll CI VERIFIED; target/platform build matrix CI VERIFIED. Native synthetic journal NOT RUN. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay remain DENIED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+- **Private registry:** `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains NOT RECOVERED. No Google Drive read connector was available; exact-title Library search did not find v11. Historical v5 was not substituted.
+- **Next exact Hardware action:** owner-only reconciliation of #394's stale base metadata after a fresh ancestry check, preserving its branch history; do not retarget/rebase/force-push without an exact safe ancestry proof. Shared parity remains with QA/CORE.
+
+BLAZE-COMMS/1 checkpoint: `PHX-HW-20261202T20Z-395-TERMINAL-CI-RECONCILIATION-001`; status IN_PROGRESS pending a new docs-successor Poll/Full.
+
+Updated UTC: 2026-12-02T20:42:01Z
+<!-- PHX-HW-20261202T20Z-395-TERMINAL-CI-RECONCILIATION:END -->
