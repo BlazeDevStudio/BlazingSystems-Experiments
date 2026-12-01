@@ -133,7 +133,8 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
     invalid_response = save_block.find("web.send(400,", role_guard)
     invalid_return = save_block.find("return;", invalid_response)
     wifi_verify = save_block.find("verifyWifi(")
-    persist = max(save_block.find("saveCfg()"), save_block.find("saveConfig()"))
+    # Match both zero-argument EEPROM and argument-bearing Preferences persistence calls.
+    persist = max(save_block.find("saveCfg("), save_block.find("saveConfig("))
     require(0 <= role_guard < invalid_response < invalid_return < wifi_verify < persist,
             f"{board}: invalid GPIO must return before Wi-Fi side effects and persistence")
     for field in ("coin", "led", "relay"):
@@ -251,6 +252,18 @@ def verify_board(board: str, path: Path) -> None:
         print(f"RUNTIME_GPIO_MUTATION_REJECTED {board} invalid-config-return-removed")
     else:
         raise AssertionError(f"{board}: invalid GPIO handler can fall through into Wi-Fi/persistence")
+
+    persistence_call = "saveCfg()" if board == "ESP8266" else "saveConfig(candidate)"
+    missing_persistence = save_raw.replace(persistence_call, "persistConfigRemoved()", 1)
+    require(missing_persistence != save_raw,
+            f"{board}: persistence-call mutation anchor missing")
+    mutated_source = source.replace(save_raw, missing_persistence, 1)
+    try:
+        assert_source_contract(board, mutated_source, header)
+    except AssertionError:
+        print(f"RUNTIME_GPIO_MUTATION_REJECTED {board} persistence-call-removed")
+    else:
+        raise AssertionError(f"{board}: setup save handler can omit persistence without detection")
 
     compile_and_run(harness(parse_fn, valid_fn, board), True, f"{board} runtime GPIO policy")
     print(f"RUNTIME_GPIO_POLICY_PASS {board}")
