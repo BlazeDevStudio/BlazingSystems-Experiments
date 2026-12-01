@@ -1,3 +1,21 @@
+<!-- PHX-HW-20261201T07Z-SETUP-ISR-REACHABILITY:START -->
+## PHX-HARDWARE UTC07 — setup-only ISR registration guard CI VERIFIED
+
+- Task `PHX-HW-ISR-SETUP-REACHABILITY-20261201T07Z-001`; source/test fix [`2d44a248`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/2d44a2484225477bc7653b4fb417a3541dc659ae); branch `phoenix/hw-poll-window-deferral-20261201-utc16`; PR #389 OPEN / DRAFT / UNMERGED; base #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- Proven false-positive: translation-unit-wide ISR registration scanning accepted a valid-looking registration in an uncalled helper. RED [Poll #46598694493](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598694493), exact-source job `142474159575`, failed at the new unreachable-helper fixture as intended.
+- Fix restricts registration scanning to executable `void setup()` calls while still resolving callback definitions across the translation unit. Active/inert fixtures now register in setup; the new valid-but-unreachable `phxProbe()` is rejected.
+- GREEN [Poll #46598780817](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598780817): exact-source `142474455461` PASS; PSA 3.3.13 `142475501774` PASS; PSA 4.0.0 targeted retry `142475454904` PASS after initial HTTP 618. Poll 3/3 PASS after retry. Native [#46598780865](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598780865), job `142474565919`, PASS.
+- Failure injection: inert ISR decoys 11 per board / 22 total ignored; valid marker mutations 6/6 rejected; non-coin decoys 6/6 ignored; deny-only 8/8 and poll-window 14/14 mutations rejected. First-pulse schedule remains MODEL_ONLY=1.
+- Pre-handover Full [#46598780900](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598780900) failed mandatory handover freshness because this source change had not yet been recorded; it is not a terminal Full acceptance result. A new exact-docs-head Full is required after this checkpoint.
+- No production `.ino`, GPIO, API, NVS, journal, finance, signer, witness or COE source changed. First-pulse remains SIMULATED; physical GPIO/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- CORE owns authenticated `config_revision` semantics/golden vectors; QA owns parity; MASTER owns first-pulse architecture and canonical #239/#254 stack selection. #239 Phase-A deny, #254 lab-only legacy-base stack, #283 parallel and unmerged. Cleanup #266 OPEN 0/7; #31/#32/#34/#43 OPEN; COE #26 FROZEN / NO STAGING. Private Drive registry v11 NOT RECOVERED; no Drive file-read connector exposed.
+- **Next:** CORE/QA/Master resolve their owned contracts; HARDWARE implements only the reviewed first-pulse capture/nonblocking-poll design and reruns exact-head Poll/Native/Full.
+
+[UTC07 narrow handover](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/blob/02b835aff19cb51ad2c270846f31e3ab8a4bfcaa/experiment/openwrt/BlazePwifi/docs/handover/2026-12-01-hw-setup-only-isr-guard-utc07.md)
+<!-- PHX-HW-20261201T07Z-SETUP-ISR-REACHABILITY:END -->
+
+---
+
 <!-- PHX-HW-20261201T05Z-LEDGER-FRESHNESS-389:START -->
 > **PHX-HARDWARE UTC05 — final exact-docs-head Full: freshness PASS, controller parity FAIL, all 14/14 target builds PASS.**
 >
