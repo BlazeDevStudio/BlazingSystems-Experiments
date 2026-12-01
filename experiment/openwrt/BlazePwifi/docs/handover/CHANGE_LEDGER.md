@@ -4753,3 +4753,6 @@ Do not insert a placeholder config_revision. CORE must publish the authenticated
 - Production: **NO-GO**.
 
 No production sketch/header changed in the four lab corrections; no merge, rebase, force-push, flash, reset, live payment, migration, signing, release tag, deployment or cutover occurred. The prior append-only ledger prefix was preserved byte-for-byte.
+
+
+[2026-12-01T16:43:00Z] PHX-HARDWARE | PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001 | PR #393 | docs HEAD 6b244bcba78c8cf6b67b6530e488511512175418 | source/test HEAD 04b1d4e7da4ac678ff96c094238768ec3b48b5cb | raw signed GPIO parsing and board-role validation before narrowing/persistence/GPIO effects | Poll #46686016029 attempt 3 PASS 3/3; Native #46686016422 PASS; Full #46686016221 attempt 2 FAIL at QA-owned Controller protocol parity after handover freshness/HND-0700 PASS and 14/14 target builds PASS | physical GPIO, 150 power cuts, 30-device/24-hour soak NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.
