@@ -1,3 +1,57 @@
+## PHX-MASTER UTC00 — corrected COE #26 exact-tree, legal and branch-provenance audit (2026-12-01T00:34:59Z)
+
+### Exact refs and complete trees
+
+- Experiments current main: `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; active v0.6: `2fbd2475e9f54878c316fa7cea2f228386b0e859`; legacy development: `aad3aade72c1156eecba1fed30907c6d0283b2c5`.
+- Ownership manifest source ref: `f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; COE intake source pin: `6d4c9b487af4d768c4d7627654d119417fcc6e00`. Compare API confirms DIVERGED: 1,854 ahead / 22 behind; merge base `8af769249d894851f21efc9fae5eb48e75e9fe5e`.
+- COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base main. Intake instead declares `destination.branch=feature/pisowifi-cleanup-stabilization`; this is a stale/wrong destination branch pin.
+- Recursive trees are complete/non-truncated: pinned source 2,391 entries (1,845 blobs); COE #26 286 entries. Source project root has 1,445 blobs; COE `Pisowifi/` has 95 blobs. Source current-main project root has 1,268 blobs: 1,206 same blobs, 61 changed, 178 removed and one added relative to the historical intake pin. COE main remains a three-entry structure-only tree.
+
+### Runtime provenance
+
+The intake has 61 runtime rows. Exact source and destination blob IDs and Git modes match all 61 rows. The actual classification is **46 byte-identical / 15 derived**, while `summary.recovered_byte_identical_count/locally_derived_files` still says **47 / 14**. The integration owner must correct the aggregate; MASTER does not edit the destination intake.
+
+### Test inventory and identity
+
+- Source test subtree: 149 blobs; destination: 19.
+- Intake declares four original test records and 15 derived test records; the migration map has 18 test rows (four original + 14 derived).
+- `tests/voucher_txn_journal.sh` is present in the intake-derived inventory (blob `4277a56af800b930135745bb942d62b6d580cb99`) but has no migration-map row.
+- Stale map hashes: `run_focus.sh` map `fa1f4f2c6393504499d50659d8bf980caf7ff85b` vs intake `2b7b861ec63cf811d18d0e63b11a65efd1bec0e9`; `member_txn_journal.sh` map `01dc9c65ae9d74eaafb403d47aebcd20edd14390` vs intake `d04df3c6f3ada60b9fda8c8c04230dd31e37019a`.
+- `excluded_or_not_yet_recovered=[]` despite 145 source test files not represented by the 4 + 15 destination records. Complete source test-tree import is NOT established; derived test declarations with `NOT_RUN` / `PENDING_CI_RUN` are not CI passes.
+
+### Corrected legal inventory — supersedes the prior 9/4/5 count
+
+A broader exact-path inventory includes both `MODULE_LICENSE_APACHE2` and `NOTICE.md`, which the previous UTC23 filter omitted. Correct count: **11 source license/notice paths / 4 destination paths / 7 absent destination paths**.
+
+Missing expected destination paths:
+1. `Pisowifi/android/BlazeRentalLauncher/LICENSE`
+2. `Pisowifi/android/BlazeRentalLauncher/MODULE_LICENSE_APACHE2`
+3. `Pisowifi/android/BlazeRentalLauncher/assets/license.html`
+4. `Pisowifi/profiles/r281-rental/root/www/rental/vendor/qrcode-LICENSE`
+5. `Pisowifi/tests/vendor/jsqr-1.4.0/LICENSE`
+6. `Pisowifi/ui/vendor/qrcode/LICENSE`
+7. `Pisowifi/ui/vendor/tabler/LICENSE`
+
+The four destination paths present are `Pisowifi/LICENSE`, the rootfs vendor qrcode LICENSE, tailadmin LICENSE and tailadmin NOTICE.md. This is an exact path inventory, not a legal opinion or admission decision.
+
+PR #26 body still says P0-1 Licensing/Privacy Conflict is “RESOLVED & REMOVED”, but its exact intake has `source_admission_complete=false`, `release_authorized=false`, `hardware_tested=false`, and `full_ci_tested=false`, and the seven paths above are absent. The claim and machine-readable intake are contradictory; COE owner/legal reviewer must reconcile them before any staging proposal.
+
+### Candidate CI and disposition
+
+At the exact PR #26 head, eight workflow runs exist and all are CANCELLED: five PR runs — Rental [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), Hardware/Shared [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), Overlay [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), Case [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), Pisonet [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632) — plus three push runs. Exact-head check-runs count is zero.
+
+Current independent candidate refs/CI:
+- #27 `009f70cc2c2775039a5fb072c9d4fdedee76cfc7`: all three current runs pass (7 checks).
+- #35 `bc57ba8ecc5245ce538c6770a45bb25e2b8b5ef3`: Hardware/Shared validation and ImageBuilder write-boundary checks fail.
+- #45 `9d76a134c1f6512aa40c20ec4d247306a71a8cce`: two current checks pass.
+- #49 `aeb8ff11b2f5db9a5f86280ab62ab988245f3919`: Stage 5.1 checks pass; ESP32 Vendo compile fails.
+- #50 `9e5bc61f531146470ba6cb1185b65ae2ac861878`: Case collision passes; Hardware/Shared validation fails.
+- #51 `9ccf84ee0e154288d1c2e43e172185ea39cf8e6c`: Case collision passes; no Sandbox run returned.
+
+**Disposition: FROZEN / NO STAGING.** COE integration owner must reconcile source ancestry, actual destination branch, runtime aggregate, test map/hashes/exclusions, seven legal paths and the PR description's admission claim; then rerun all five required #26 workflows at the exact proposed destination SHA. No source copy, move, cherry-pick, overwrite, legal admission or destination write occurred.
+
+---
+
 ## PHX-MASTER UTC23 — COE #26 exact-tree, test and legal inventory revalidation (2026-11-30T23:38:25Z)
 
 ### Exact references and complete trees

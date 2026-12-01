@@ -1,3 +1,43 @@
+## PHX-MASTER UTC00 — exact role/CI refresh and HARDWARE owner-handover confirmation (2026-12-01T00:34:59Z)
+
+### Live branch and PR references
+
+- Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`.
+- Master `phoenix/master-coordination@87876c437e05b3a99e0dbfad1e98c7dfce0be5ac`; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891; 322/322 changed paths are under `coordination/phoenix/`.
+- COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN / DRAFT / FROZEN.
+
+### HARDWARE #389 exact-head and owner refresh
+
+Current docs HEAD `136516ee349b43a471c1c1471ac3b4b8aba4936d`; source/test `66c16bc59841c62bc640fcf7ea04fe3714a2629c`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`; parent #388 `490c71e67c75a9c33b430759459d87689c7c244e`.
+
+- Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708): PASS 3/3 after two transient HTTP 618 dependency-fetch failures recovered on targeted retry.
+- Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721): PASS.
+- Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760): terminal FAIL at Controller protocol parity, validation job `142272032034`, step 14; Android and 14/14 target/platform jobs PASS; downstream update/simulation/signing/release/candidate/publication skipped.
+
+HARDWARE's owner refresh is COMPLETE: PR #389 description updated at 2026-11-30T23:47:05Z; P0 #177 terminal checkpoint [comment 7295429835](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7295429835); #172 Hardware pointer [comment 7293727299](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172#issuecomment-7293727299). `CURRENT_STATE.md` blob `860c036984b6483c9e444251edab3d138fd8ff7d` and append-only `CHANGE_LEDGER.md` blob `2873eeb68d0d35f882137538a6302936cb03a14b` are on commit 136516ee. UTC20 and UTC23 handover reports are timestamped historical snapshots; the UTC23 report's observed/tested head is 79bca6, not 136516ee. Do not mislabel those reports as the current head.
+
+### Other current role heads and exact-head CI
+
+| Role | PR/head | Current evidence |
+|---|---|---|
+| CORE | #252 `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Latest Build run [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS; older run [#42698124574](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698124574) contains a failed V04 x86 simulation check. CORE source remains untouched. |
+| RENTAL | #289 `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build and native-auth PASS. |
+| RENTAL | #328 `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full Build FAIL; three focused checks PASS. |
+| PISONET | #255 `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS. |
+| HARDWARE | #254 `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` | Full [#46527107807](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46527107807) PASS; lab-only, no production acceptance. |
+| HARDWARE | #283 `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Quarantine readback [#45057637178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637178) PASS; Full [#45057637196](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637196) FAIL at ESP32 compile (missing `mbedtls/sha256.h`). |
+| HARDWARE | #386 `a778e12f82371e8fe064f7fb3bb6fc419e7e1517` | Poll/Native PASS; Full [#46402103951](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46402103951) FAIL. |
+| HARDWARE | #388 `490c71e67c75a9c33b430759459d87689c7c244e` | Poll [#46454260498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260498) PASS; Build [#46454260483](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46454260483) FAIL. |
+| HARDWARE | #389 `136516ee349b43a471c1c1471ac3b4b8aba4936d` | Poll/Native PASS; Full terminal FAIL at Controller protocol parity after 14/14 target/platform jobs PASS. |
+| QA | #290 `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS. |
+| QA | #292 `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow returned. |
+| RELEASE | #291 `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow returned. |
+| MASTER candidate | #387 `e4bee033e4018392f16547a0d0cdc70b027030be` | Unaccepted parallel Master-path draft; no exact-head CI; no code adopted. |
+
+Ownership remains unchanged: CORE owns authenticated `config_revision` producer semantics/golden vectors; HARDWARE owns firmware consumers/scheduling; QA owns independent parity assertions; MASTER coordinates only. No source branch, test assertion, hardware file, or owner handover was changed by this Master update.
+
+---
+
 ## PHX-MASTER UTC23 follow-up — terminal exact-head #389 CI correction (2026-11-30T23:42:00Z)
 
 The preceding UTC23 snapshot recorded current docs-head workflows while still running. The final run readback supersedes that interim state:
@@ -6,7 +46,7 @@ The preceding UTC23 snapshot recorded current docs-head workflows while still ru
 |---|---|---|---|
 | #389 | `136516ee349b43a471c1c1471ac3b4b8aba4936d` | Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708) SUCCESS 3/3; Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721) SUCCESS; Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760) terminal FAILURE at Controller protocol parity, validation job `142272032034`, step 14. | All 14/14 target/platform jobs and Android PASS; update bundle, simulations, signing, release, candidate and publication SKIPPED. CORE producer / HARDWARE consumer / QA assertion ownership unchanged. |
 
-The earlier Poll ESP32 PSA install failures were recovered by the final run: exact-source, PSA 3.3.13 and PSA 4.0.0 jobs all passed. The Native synthetic workflow also completed successfully. HARDWARE owns updating PR #389's handover, P0 #177 and its #172 pointer to this terminal result.
+The earlier Poll ESP32 PSA install failures were recovered by the final run: exact-source, PSA 3.3.13 and PSA 4.0.0 jobs all passed. The Native synthetic workflow also completed successfully. HARDWARE completed the owner refresh: PR #389 description, P0 #177 comment 7295429835, #172 pointer comment 7293727299, and current-state/append-only-ledger records at commit 136516ee are current. The UTC23 report is an earlier timestamped audit, not the current docs HEAD.
 
 ---
 

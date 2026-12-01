@@ -1,3 +1,13 @@
+## 7.46 — HARDWARE #389 owner refresh confirmed; parity remains blocked (2026-12-01T00:34:59Z)
+
+HARDWARE has completed the terminal-result refresh that §7.45 requested. PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) is OPEN / DRAFT / UNMERGED at docs HEAD `136516ee349b43a471c1c1471ac3b4b8aba4936d`; Poll [#46538854708](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854708) PASS 3/3, Native [#46538854721](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854721) PASS, and Full [#46538854760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46538854760) terminal FAIL at Controller protocol parity (validation job `142272032034`, step 14), with Android and 14/14 target/platform jobs PASS and downstream update/simulation/signing/release/publication skipped.
+
+Owner-controlled status is now current: PR #389 description updated 2026-11-30T23:47:05Z; P0 #177 [comment 7295429835](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7295429835); #172 Hardware pointer [comment 7293727299](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/172#issuecomment-7293727299). Current `CURRENT_STATE.md` and `CHANGE_LEDGER.md` are in commit 136516ee. The UTC23 handover report records its earlier 23:36 observation/tested parent 79bca6 and remains historical.
+
+The interface contract is NOT resolved: candidate ESP32/ESP8266 sketches lack `config_revision`; QA requires it at `tests/controllers.sh:21`. CORE owns authenticated producer semantics/golden vectors; HARDWARE owns consumers/scheduling; QA owns independent assertions. No dummy field or weakened assertion. The first-pulse schedule remains SIMULATED; physical GPIO/pulse/electrical acceptance, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED. Coin/relay remain DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+
+---
+
 ## 7.45 — HARDWARE #389 terminal docs-head Full result (2026-11-30T23:42:00Z)
 
 The current PR #389 docs head `136516ee349b43a471c1c1471ac3b4b8aba4936d` has now completed all three exact-head workflows:
