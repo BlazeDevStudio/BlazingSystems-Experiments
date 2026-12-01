@@ -1,3 +1,12 @@
+## PHX-MASTER UTC11 — source-grounded continuation and exact migration recheck (2026-12-01T11:54:37.365Z)
+
+Master started at 6dc84d825812fac5d3cf0f847ae155e423811a13; PR #288 remains OPEN / DRAFT / UNMERGED. HARDWARE #392 is now at 1eae219c73e0e3ef003577060f30b91f46b5be3f. Poll #46639346151 passed 3/3 and executed the real bounded capture queue host harness for ESP8266/ESP32 (five scenarios each). Native #46639346125 was CANCELLED. Full #46639346474 was CANCELLED with two failures: ESP8266 firmware packaging pulled the host-only coin_pulse_capture_host_test.cpp into the Arduino sketch and failed to resolve CoinPulseCapture.h; validation step 14 failed Controller protocol parity. The current PR body and P0 #177 pointer are stale. Idle first-pulse remains deny/discard; candidate sketches lack config_revision.
+
+COE #26 was rechecked at exact source pin 6d4c9b487af4d768c4d7627654d119417fcc6e00 and destination head b382d233ff06c8791b1028bed3c617cc7b670d12: untruncated source tree 2,391 entries / 1,845 blobs; destination 286 / 207. Runtime rows 61/61 match exact blobs and modes, but row statuses are 46 identical + 15 derived while summary says 47 + 14. Source tests 149; destination tests 19; 15 derived listed vs 14 map rows; voucher test destination-only and unmapped; run_focus and member_txn_journal map hashes stale; 145 source tests lack disposition. Content-based license comparison finds jsqr and Tabler blobs missing, while QRCode and TailAdmin blobs exist at runtime vendor paths. Route coverage is 102/205; 103 paths remain outside explicit route targets. Intake source pin is 1,854 ahead / 22 behind manifest source_ref and 1,854 ahead / 23 behind current main. Five COE workflows remain CANCELLED. No staging occurred.
+
+The earlier Master notes that reversed GitHub compare direction are superseded by this exact compare. Full evidence and exact owner actions: PHX_MASTER_UTC11_20261201_HW392_HOST_CAPTURE_PACKAGE_COLLISION_AND_COE26_EXACT_TREE_AUDIT.md.
+
+---
 ## PHX-MASTER UTC10 — source-grounded audit update (2026-12-01T10:37Z)
 
 HARDWARE #392 at exact head `9a203a449d5d42092a92b2bbc80bcf469f72afb6` now has Poll #46627588770 PASS 3/3 (including the timestamp-preserving capture contract), Native #46627588758 PASS, and Full #46627588761 FAIL at the mandatory handover freshness gate. All 14/14 target/platform builds passed; the Full validation and downstream release stages were skipped. The current Full run did not reach controller parity. The handover log identifies last checkpoint commit `d51fbb2270ce189f289ee7d12332215e488d8ea8`.

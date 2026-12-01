@@ -1,3 +1,13 @@
+## PHX-MASTER UTC11 — current #392 host test and COE exact-tree audit (2026-12-01T11:54:37.365Z)
+
+- [UTC11 full audit](PHX_MASTER_UTC11_20261201_HW392_HOST_CAPTURE_PACKAGE_COLLISION_AND_COE26_EXACT_TREE_AUDIT.md).
+- HARDWARE #392 exact head 1eae219c73e0e3ef003577060f30b91f46b5be3f: Poll #46639346151 PASS 3/3; actual queue host test executed 5 scenarios each for ESP8266/ESP32. Native #46639346125 CANCELLED. Full #46639346474 CANCELLED with ESP8266 host-test packaging collision and Controller parity failure; no 14/14 target claim.
+- The host test is in the packaged sketch folder and is copied into the Arduino build, where the firmware compile fails to resolve CoinPulseCapture.h. HARDWARE must relocate the host test outside the sketch input tree and rerun exact-head CI.
+- Idle first-pulse remains deny/discard; candidate sketches lack QA-required config_revision. CORE owns producer semantics; QA owns independent parity.
+- COE #26 remains FROZEN / NO STAGING. Fresh exact-tree audit: runtime 61/61 blob/mode matches but 46/15 row statuses conflict with 47/14 summary; 15 derived tests vs 14 map rows; voucher test unmapped; two stale hashes; 145/149 source tests undispositioned; jsqr/Tabler license blobs missing; 102/205 paths routed and 103 uncovered. Intake source pin is 1,854 ahead / 22 behind manifest and 1,854 ahead / 23 behind current main. Five workflows CANCELLED.
+- PR #288 starting head 6dc84d825812fac5d3cf0f847ae155e423811a13; 330/330 changed paths under coordination/phoenix. Registry v11/newer corrections NOT_RECOVERED; no Drive read connector. Cleanup #266 OPEN / 0-of-7; PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC10 — idle-poll capture disposition and COE #26 exact provenance audit (2026-12-01T10:37Z)
 
 - [UTC10 full audit](PHX_MASTER_UTC10_20261201_IDLE_POLL_DISCARD_AND_COE26_EXACT_PROVENANCE_AUDIT.md).

@@ -1,3 +1,21 @@
+## PHX-MASTER UTC11 — first-pulse host queue and migration admission matrix (2026-12-01T11:54:37.365Z)
+
+| Component | Current evidence | Disposition |
+|---|---|---|
+| HARDWARE #392 Poll | #46639346151 PASS 3/3; actual queue host harness 5/5 scenarios per MCU | CI VERIFIED / HOST ONLY |
+| HARDWARE #392 Native | #46639346125 CANCELLED | NO RESULT |
+| HARDWARE #392 Full | #46639346474 CANCELLED; ESP8266 packaged host .cpp fails include; validation step 14 Controller parity fails | FULL BLOCKED |
+| Host test placement | Host .cpp resides in sketch directory and is copied into firmware package | OWNER FIX REQUIRED |
+| Idle first-pulse | Idle synchronous poll denies before/after; consumer discards captured events while !insertMode; model credits 0 | NOT AN ADMISSION FIX |
+| Controller parity | Candidate sketches have zero config_revision; main has one each; QA fixture requires field | CORE + QA OPEN |
+| COE #26 runtime | 61/61 source/destination blob/mode rows match; 46/15 row statuses conflict with 47/14 summary | PROVENANCE PARTIAL |
+| COE #26 tests | 149 source tests; 4 mapped originals; 15 derived listed vs 14 map rows; voucher unmapped; 2 stale hashes; 145 source tests undispositioned | INTAKE INCOMPLETE |
+| COE #26 licenses | jsqr and Tabler blobs absent; QRCode and TailAdmin blobs present under runtime paths | LEGAL REVIEW OPEN |
+| COE #26 routes | 102/205 paths under explicit targets; 103 uncovered; broad Rental not copy-permitted; Shared unrouted | FROZEN / NO STAGING |
+| COE #26 CI | Five exact-head workflows CANCELLED | NO CI ACCEPTANCE |
+| Production gates | Independent signer/witness, anti-rollback, crash-atomic state, reversible migration, QA/native acceptance, 150 power cuts, 30-device/24-hour soak | NO-GO |
+
+---
 ## PHX-MASTER UTC10 — first-pulse and COE admission matrix (2026-12-01T10:37Z)
 
 | Component | Current evidence | Disposition |

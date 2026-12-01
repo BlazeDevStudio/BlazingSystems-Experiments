@@ -1,3 +1,25 @@
+## PHX-MASTER UTC11 — live heads, CI and owner-routing refresh (2026-12-01T11:54:37.365Z)
+
+**Live refs:** Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859; Master 6dc84d825812fac5d3cf0f847ae155e423811a13; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12. Manifest e4db324315a1b3543fec17a148fbf960170fcb29: 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null.
+
+| Role / PR | Exact head | Exact-head CI |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS; CORE untouched |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full #45622918468 FAIL; API21/23, native-auth and APK identity focused checks PASS |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical COM/adapter NOT TESTED |
+| HARDWARE #389 | 32547c0ca8d5d64894df95423edcbd19878528f6 | Poll #46611649964 + Native #46611649801 PASS; Full #46611650243 FAIL |
+| HARDWARE #390 | ede0ae2bdfc44197f193a14d875d7beac179cfa3 | Native #46587190311 PASS; Poll #46587190341 + Full #46587190287 FAIL |
+| HARDWARE #392 | 1eae219c73e0e3ef003577060f30b91f46b5be3f | Poll #46639346151 PASS 3/3 incl. real queue host harness (5 scenarios/board); Native #46639346125 CANCELLED; Full #46639346474 CANCELLED with ESP8266 package collision and Controller parity failure |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic #43633486963 PASS |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head workflow; base old Master b1ca02e2... |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head workflow |
+
+HARDWARE #392's latest PR body still claims head d235340; P0 #177 latest comment still says 78325 / CI_RUNNING. Owner refresh required. Exact details: PHX_MASTER_UTC11_20261201_HW392_HOST_CAPTURE_PACKAGE_COLLISION_AND_COE26_EXACT_TREE_AUDIT.md. COE #26 remains FROZEN / NO STAGING; 61/61 runtime blob/mode matches, 46/15 row statuses conflict with 47/14 summary, 15 derived tests vs 14 map rows, voucher test unmapped, two stale hashes, 145/149 source tests undispositioned, two PisoWiFi license blobs absent, and 103/205 changed paths outside explicit routes. Intake pin is 1,854 commits ahead / 22 behind manifest ref and 1,854 ahead / 23 behind current main. Five destination workflows CANCELLED.
+
+CORE remains owner-reserved and untouched. The surfaced separate active hourly task is PHX-HARDWARE; the exact named CORE continuation was not surfaced by title in this inventory. No subsystem source branch changed by MASTER.
+
+---
 ## PHX-MASTER UTC10 — live exact-head role/CI refresh (2026-12-01T10:37Z)
 
 **Live refs:** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; Master starting head `74c25a8984303acd69f81a4152cbcd45eab3c9b7`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Manifest `e4db324315a1b3543fec17a148fbf960170fcb29` remains 11 routes / DRAFT_REVIEW_ONLY / Master target null.

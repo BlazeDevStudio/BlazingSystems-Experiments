@@ -1,3 +1,29 @@
+## 7.53 — host capture queue is tested, but packaging and admission remain blocked (2026-12-01T11:54:37.365Z)
+
+**Scope:** Master review of exact HARDWARE #392 head 1eae219c73e0e3ef003577060f30b91f46b5be3f. No Hardware, CORE, QA, or COE source branch is modified by MASTER.
+
+### Verified improvement
+
+- HARDWARE added coin_pulse_capture_host_test.cpp and narrow Arduino/FreeRTOS stubs, compiling the actual CoinPulseCapture.h queue class for ESP8266 and ESP32.
+- Exact-head Poll #46639346151 passed 3/3. Exact-source job 142614121814 executed five scenarios on each board: timestamped two-burst drain, deferred edge across drain critical section, wrap-safe debounce, 20-entry/21st-edge overflow, and insufficient drain capacity.
+- The test gives useful host evidence for the actual queue implementation; the interrupt stubs do not prove target scheduler timing or electrical behavior.
+
+### Packaging collision
+
+The host-only .cpp is stored under experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/, which is the firmware sketch input directory. The Full workflow packages that directory to dist/esp8266/source/BlazePwifiVendo/; Arduino then compiles the host test and fails at its include of CoinPulseCapture.h because that header is not in the packaged sketch's include path. Full run #46639346474 ESP8266 job 142614445483 records this failure. Keep host tests outside the firmware packaging boundary, or obtain the packaging tool owner's review for an explicit exclusion. HARDWARE owns moving its test harness and updating its workflow path/filter; MASTER does not edit the subsystem.
+
+### Current CI and safety disposition
+
+- Poll #46639346151: PASS 3/3.
+- Native #46639346125: CANCELLED.
+- Full #46639346474: CANCELLED with ESP8266 packaging failure and validation job 142614445637 failing Controller protocol parity at step 14. Do not transfer the earlier 14/14 target result from head 78325 to this head.
+- Candidate sketches lack config_revision; CORE owns authenticated producer semantics/golden vectors, QA owns independent assertions, HARDWARE owns consumers.
+- Idle synchronous poll remains deny-only and captured edges are discarded while insertMode=false; the single-edge model requires credited=0. Timestamped capture is not paid first-pulse admission.
+- Keep coin and relay denied. Physical GPIO/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, anti-rollback, reversible v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED or NOT ACCEPTED.
+
+**Disposition:** HOST QUEUE TEST CI VERIFIED / FIRMWARE PACKAGING FAIL / CONTROLLER PARITY FAIL / IDLE FIRST-PULSE NOT ADMITTED / HARDWARE ACCEPTED NO / PRODUCTION NO-GO.
+
+---
 ## 7.47 — first-pulse source gap and split HARDWARE stack disposition (2026-12-01T05:38Z)
 
 **Live refs (re-read this activation):** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting HEAD `f9fd89fb2a2ad84335a89edab92bd9474b8e6661`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`. Master PR #288 is OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 322 changed paths, all under `coordination/phoenix/`.
