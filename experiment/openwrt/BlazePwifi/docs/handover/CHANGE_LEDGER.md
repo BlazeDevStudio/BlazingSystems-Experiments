@@ -4322,3 +4322,18 @@ BLAZE-COMMS/1 checkpoint:
 - **Rollback / impact:** no firmware runtime or payment behavior changed; no rollback action required for this docs checkpoint. Test-lab source commits fd0fd2ed and bd716955 remain isolated on the Hardware branch.
 - **NEXT ACTION:** CORE/QA resolve the contract/parity, MASTER records architecture and stack decision, then HARDWARE implements only the reviewed design and reruns exact-head failure-injection and Full CI. Keep coin/relay denied.
 
+
+
+---
+
+## PHX-HW-ISR-POINTER-DECLARATOR-GUARD-20261201T04Z-001 — 2026-12-01T04:10Z
+
+- **Role / scope:** PHX-HARDWARE; host/source ISR marker guard only. No firmware runtime, shared API, finance, journal schema, signer, witness, or COE destination changes.
+- **Test-first RED:** commit `53e7b538a9ecb77adf49ed6057e349586c92ce77`; Poll #46573671613 exact-source job `142390713431` failed as intended because a pointer-to-volatile declaration was accepted as scalar coin ISR state.
+- **Correction:** commit `911b24f5b066268e8bd7235e47ccb37d0342421c`; `_VOLATILE_SCALAR_DECL` now excludes pointer declarators and documents that `volatile T *p` does not make the pointer object volatile.
+- **Exact-head Poll:** #46573790139 — exact-source job `142391105512` PASS; ESP32 PSA 3.3.13 job `142391105873` PASS; PSA 4.0.0 job `142391105864` PASS.
+- **Native:** #46573790129 job `142391163336` PASS.
+- **Mutation evidence:** inert coin ISR decoys 8/8 per board (16/16 total); valid markers 6/6; non-coin decoys 6/6; deny-only 8/8; poll-window 14/14; six-case first-pulse boundary matrix PASS with `MODEL_ONLY=1`.
+- **Safety / blockers:** coin/relay DENIED; first-pulse SIMULATED only; physical GPIO/pulse/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay, independent QA/release signoff NOT ACCEPTED.
+- **Next:** inspect synchronized docs-head Full; CORE/QA resolve authenticated `config_revision` parity; MASTER coordinates first-pulse architecture and canonical #239/#254 stack.
+
