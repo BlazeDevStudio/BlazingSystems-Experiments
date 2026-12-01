@@ -32,7 +32,7 @@ def functions(source: str, label: str) -> set[str]:
 def imports_from(source: str, label: str, module: str) -> set[str]:
     tree = ast.parse(source, filename=label)
     names = set()
-    for node in tree.body:
+    for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and node.module == module:
             names.update(alias.name for alias in node.names)
     return names
@@ -42,7 +42,7 @@ def imported_modules(source: str, label: str) -> set[str]:
     tree = ast.parse(source, filename=label)
     return {
         alias.name
-        for node in tree.body
+        for node in ast.walk(tree)
         if isinstance(node, ast.Import)
         for alias in node.names
     }
