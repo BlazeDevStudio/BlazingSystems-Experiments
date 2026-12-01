@@ -140,3 +140,25 @@ The Hardware owner advanced #395 after the first snapshot. Current PR head is \`
 - New Full [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) was run-level IN PROGRESS at readback. Controller parity validation failed; ESP32 core installation failed with upstream HTTP 500 for \`esp32:esp32c3-libs@4.0.0\`; Android passed; 13/14 target jobs passed. Downstream update/simulation/signing/publication jobs were skipped.
 - PR #395 description remains stale relative to docs head \`0776e22\` and latest Poll/Full run IDs; Hardware owns the refresh.
 - This is not a firmware compile failure claim and does not establish hardware acceptance.
+
+
+## 10. Later UTC19 terminal Full re-read — 2026-12-01T20:01:30Z
+
+This section supersedes the earlier in-progress readback in §9. The exact run [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) for PR #395 docs HEAD `0776e22c6a5f2191cedfc5d5753640f77f648750` is now COMPLETED / FAILURE (attempt 2):
+- Poll [#46730958341](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958341) PASS 3/3.
+- Full validation job `142945241123` fails step 14, Controller protocol parity.
+- All 14/14 target/platform jobs are terminal SUCCESS. The earlier transient ESP32 package HTTP 500 did not persist in the terminal attempt.
+- Downstream update bundle, simulations, signing handoff, prerelease, release and publication jobs are SKIPPED after validation failure.
+- No Native synthetic journal run exists at this exact #395 head. Physical GPIO/electrical acceptance was not performed.
+
+### Exact parity source check
+
+At PR #395 head, `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` is identical to main and requires `config_revision` in both candidate sketches. The candidate ESP8266 blob `fb3adec70a518521971545691e9857055da87391` and ESP32 blob `653a3a58ecb7b5c68bb3a0124601230b30a03fb3` have zero occurrences; all preceding grep patterns pass. Main's corresponding blobs `bfb94920eb0a189ca01d52e5443954fa133f5423` and `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each have one occurrence. The first missing lexical check is the ESP8266 `config_revision` grep. This is source inspection, not a local execution of the test script.
+
+QA owns the deny-only parity assertion correction; CORE owns the future authenticated revision producer contract. Do not add placeholder fields or enable positive remote admission to satisfy the inherited lexical check. HARDWARE owns refreshing PR #395's stale body/handover to docs `0776e22c`, source/test `ad92c98c`, Poll #46730958341 and terminal Full #46730958350.
+
+### #394 base reconciliation
+
+PR #394 head remains `e7392f47040bf16bfee1668c7eafd081afad7cdf`. Its PR metadata base SHA is `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74`, while its base branch ref currently resolves to #393 head `da107d04c9606e420624e1b5e9bce22b8ad7389d`; PR reports mergeable=false. This is a Hardware-owner reconciliation request only. Master did not retarget or restack it.
+
+The COE #26 route recount remains 102/205 explicit non-broad target matches and 103 uncovered. Manifest source pin f4e8a891 differs from live Experiments main 6be5d19b; destination pin b382d233 matches current PR #26. FROZEN / NO STAGING. No source, destination, subsystem or financial files were changed.

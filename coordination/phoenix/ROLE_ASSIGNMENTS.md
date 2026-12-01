@@ -1,3 +1,36 @@
+## PHX-MASTER UTC19 terminal reconciliation — 2026-12-01T20:01:30Z
+
+Live refs re-read: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 foundation `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master `phoenix/master-coordination@c06f9b4718ab7a81e663394d75558265fb4d36ee`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+
+PR #288 remains OPEN / DRAFT / UNMERGED, head `c06f9b47`, base `main@f4e8a891` while live main is `6be5d19b`; 343 changed paths, all under `coordination/phoenix/`. No rebase or retarget.
+
+| Role / PR | Exact current head | Exact-head CI readback |
+|---|---|---|
+| CORE #252 | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE remains untouched |
+| RENTAL #289 | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 + native-auth #43653329235 PASS |
+| RENTAL #328 | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Full #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS |
+| PISONET #255 | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE #389 | `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll #46611649964 + Native #46611649801 PASS; Full #46611650243 FAIL |
+| HARDWARE #392 | `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e` | Poll #46649965241 + Native #46649965291 PASS; Full #46649965459 FAIL |
+| HARDWARE #393 | `da107d04c9606e420624e1b5e9bce22b8ad7389d` | Poll #46698887372 + Native #46698887817 PASS; Full #46698887322 FAIL Controller parity after 14/14 targets |
+| HARDWARE #394 | `e7392f47040bf16bfee1668c7eafd081afad7cdf` | Poll #46673625253 PASS; Full #46673624995 FAIL; PR metadata base SHA `4ea9fe92` differs from current base-branch ref `da107d04`; mergeable=false, owner reconciliation required |
+| HARDWARE #395 | docs `0776e22c6a5f2191cedfc5d5753640f77f648750`; source/test `ad92c98cb351932d59a4e8334028a03fdcfdde0d` | Poll #46730958341 PASS 3/3; Full #46730958350 terminal FAIL at Controller parity; all 14/14 target/platform jobs PASS; downstream update/simulation/sign/release/publication skipped |
+| QA #290 | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM lab NOT INVOKED |
+| QA #292 | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE #291 | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned |
+
+### Terminal #395 parity result
+
+The previous UTC19 readback called Full #46730958350 IN PROGRESS and noted an ESP32 package HTTP 500 / 13-of-14 target jobs. That was not terminal. The run is now COMPLETED / FAILURE: validation job `142945241123` fails step 14, **Controller protocol parity**; all 14/14 target/platform jobs are successful. The ESP32 HTTP 500 did not persist in the terminal attempt. This is not a firmware compile failure.
+
+Source inspection of the exact run tree found `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` (identical to main) lexically requires `config_revision` in both sketches. At PR #395 head, ESP8266 blob `fb3adec70a518521971545691e9857055da87391` and ESP32 blob `653a3a58ecb7b5c68bb3a0124601230b30a03fb3` each contain zero occurrences; all preceding loop patterns pass. Main's respective sketch blobs each contain one occurrence. The first missing lexical assertion is therefore the ESP8266 `config_revision` grep. This is a source-derived test/contract mismatch, not an executed local test. QA owns the deny-only semantic assertion correction; CORE owns any future authenticated revision producer contract. Do not add a placeholder field or enable remote admission to satisfy the grep.
+
+HARDWARE owns refreshing PR #395's stale description/handover to docs head `0776e22c`, source/test `ad92c98c`, Poll #46730958341 and terminal Full #46730958350. HARDWARE also owns reconciling #394's base metadata. Master changed no Hardware, QA or CORE source.
+
+COE #26 remains FROZEN / NO STAGING: 205 changed paths, 102 explicit non-broad destination routes, 103 uncovered; manifest source pin `f4e8a891` differs from live main `6be5d19b`, destination pin matches PR #26 head. Cleanup #266 remains OPEN / 0-of-7. Private registry v11/newer corrections remain NOT_RECOVERED. **PRODUCTION NO-GO.**
+
+---
+
 ## PHX-MASTER UTC18 — exact live refs, owner PRs and CI (2026-12-01T18:36:31Z)
 
 Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 audit foundation `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `phoenix/master-coordination@a34762f695001808f79c9a3394e2774768ad0e82`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.

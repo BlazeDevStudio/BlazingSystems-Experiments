@@ -3653,3 +3653,21 @@ A differing pin is a **review-required source snapshot**, not an automatic instr
 At the UTC19 audit, the COE manifest source_ref `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` differs from live Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; destination_candidate_sha `b382d233ff06c8791b1028bed3c617cc7b670d12` matches current COE PR #26 head. The source mismatch is not silently rewritten: preserve the pinned candidate and require explicit owner provenance review before any migration proposal.
 
 This pin check is independent of route coverage, exact Git blob/mode equality, licensing, import completeness, test identity, or exact-head CI. Passing it cannot authorize file movement, merge, release or production admission.
+
+
+## 7.64 — Deny-only candidate controller parity must not require an unimplemented positive revision field (2026-12-01T20:01:30Z)
+
+**Owners:** PHX-QA owns the parity test semantics; PHX-CORE owns the authenticated revision producer contract; PHX-HARDWARE owns the sketches; PHX-MASTER owns this cross-role interface contract and coordination.
+
+At HARDWARE PR #395 head `0776e22c6a5f2191cedfc5d5753640f77f648750`, the exact Full run [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) completed with validation job `142945241123` failing at step 14, Controller protocol parity. All 14/14 target/platform jobs passed; later update, simulation, signing, release and publication jobs were skipped.
+
+Source-grounded reason:
+- `experiment/openwrt/BlazePwifi/tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` is byte-identical to the current main version and contains `grep -q 'config_revision' "$f"` in its loop over both sketches.
+- The candidate ESP8266 sketch blob `fb3adec70a518521971545691e9857055da87391` and ESP32 sketch blob `653a3a58ecb7b5c68bb3a0124601230b30a03fb3` contain no `config_revision` occurrence. Every preceding lexical token check in that loop is present in both candidate sketches.
+- Main's corresponding ESP8266 blob `bfb94920eb0a189ca01d52e5443954fa133f5423` and ESP32 blob `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0` each contain one occurrence. This shows the inherited lexical test expects the positive mainline implementation while the candidate is a separate deny-only review state.
+
+The first missing assertion in the test's loop is the ESP8266 `config_revision` grep. This is a source/tree explanation of the CI failure, not a separate local execution of `controllers.sh`. Do not add a placeholder `config_revision`, weaken signature checks, enable remote coin/relay admission, or treat the Full run as a firmware compile failure.
+
+**Required owner action:** QA should replace the lexical positive-presence assertion with source-linked tests for the candidate's explicitly deny-only contract and preserve negative/no-side-effect behavior. CORE must separately define and implement the authenticated revision producer plus golden vectors before a positive revision contract is admitted. HARDWARE should not change the candidate to satisfy a stale lexical grep without the shared contract and independent QA.
+
+**Disposition:** Controller parity BLOCKED / QA+CORE owner action; #395 target builds PASS; native journal and physical acceptance NOT RUN; production NO-GO.

@@ -1,3 +1,21 @@
+## PHX-MASTER UTC19 terminal reconciliation — 2026-12-01T20:01:30Z
+
+| Component | Exact evidence | Disposition |
+|---|---|---|
+| Master | `phoenix/master-coordination@c06f9b4718ab7a81e663394d75558265fb4d36ee`; PR #288 base f4e8a891 vs live main 6be5d19b | OPEN / DRAFT / UNMERGED; coordination-only |
+| HARDWARE #395 | docs 0776e22c; source/test ad92c98c; parent #393@da107d04 | Poll #46730958341 PASS 3/3; Full #46730958350 terminal FAIL at Controller parity; 14/14 target/platform jobs PASS |
+| #395 parity cause | `controllers.sh` blob 53a7af25 requires `config_revision`; candidate ESP8266/ESP32 blobs fb3adec7 / 653a3a58 have zero occurrences; main has one each | QA-owned deny-only semantic assertion mismatch; CORE owns future authenticated revision producer; no placeholder or remote admission |
+| HARDWARE #395 ownership | 11 changed paths, no firmware `.ino` / `.h` source | Hardware owns PR description/handover refresh; Master review only |
+| HARDWARE #394 | head e7392f47; PR metadata base SHA 4ea9fe92, current base branch ref da107d04; mergeable=false | Owner reconciliation required; no automatic retarget/restack |
+| COE #26 | main a6513ab4; PR head b382d233; 205 changed paths | FROZEN / NO STAGING |
+| COE #26 route admission | 11-route manifest e4db3243; 102/205 explicit non-broad target matches; 103 uncovered; source pin stale, destination pin matches | No staging; per-file provenance/licensing/test/CI review still required |
+| Cleanup #266 | Seven role tracks; zero accepted | OPEN / 0-of-7 |
+| Production gates | Independent witness, crash-atomic finance, reversible migration, QA/native acceptance, 150 real power cuts, 30-device/24-hour soak | NO-GO |
+
+No subsystem source or COE destination path changed. The #395 terminal Full failure is a QA-owned parity assertion, not a target firmware build failure; all target/platform jobs passed. Physical acceptance remains NOT TESTED.
+
+---
+
 ## PHX-MASTER UTC18 — exact-head integration matrix (2026-12-01T18:36:31Z)
 
 | Component | Exact evidence | Disposition |
