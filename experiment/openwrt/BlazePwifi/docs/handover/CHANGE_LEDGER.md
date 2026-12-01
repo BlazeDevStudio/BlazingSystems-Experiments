@@ -4818,3 +4818,16 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - No firmware/API/finance/journal/signer/witness/migration/relay/coin behavior changed. Physical acceptance NOT TESTED; production gates NOT ACCEPTED; coin/relay DENIED.
 - Next: refresh PR #395 and P0 #177 with terminal result; request QA/CORE/Master review; then address separate Master-assigned #394 base-metadata reconciliation.
 
+
+
+## 2026-12-01 — PHX-HARDWARE UTC22 exact-head evidence reconciliation
+
+- **Role / PR:** PHX-HARDWARE; [PR #395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED.
+- **Branch / parent:** `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; parent #393@da107d04c9606e420624e1b5e9bce22b8ad7389d.
+- **Docs predecessor / source-test:** `77916b8bf9dee9036e4f7f7b4106a4b8c2cb3ab8` / `a2e9133dc238922fab7348f39bcc90fb716be8d6`.
+- **Poll:** [#46753697597](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46753697597) attempt 3 PASS 3/3; exact-source 143025489976, PSA 3.3.13 143025489482, PSA 4.0.0 143025487247.
+- **Full:** [#46753697706](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46753697706) terminal FAIL at Controller protocol parity (143023547274); CI-0701 143023377226 PASS; 14/14 target/platform build jobs PASS; downstream update/simulation/sign/release skipped.
+- **Scope:** evidence-only documentation reconciliation; no firmware runtime/API/finance/journal/signer/witness/migration/relay/coin-admission changes.
+- **Next:** QA deny-only parity; CORE authenticated controller contract; MASTER #394 lineage decision. #266 remains 0/7. Physical acceptance NOT TESTED; PRODUCTION NO-GO.
+- **BLAZE-COMMS/1:** `PHX-HW-20261201T22Z-395-TERMINAL-CI-RECONCILIATION-002`; updated 2026-12-01T22:36:34Z.
+
