@@ -340,7 +340,10 @@ def main() -> int:
         compile_anchor
         + "\n    launch_code = first_alias\n"
         + "    first_alias = second_alias\n"
-        + "    second_alias = exec\n"
+        + "    second_alias = third_alias\n"
+        + "    third_alias = fourth_alias\n"
+        + "    fourth_alias = fifth_alias\n"
+        + "    fifth_alias = exec\n"
         + "    launch_code(\"import subprocess; subprocess.Popen(['true'])\")",
         1,
     )
