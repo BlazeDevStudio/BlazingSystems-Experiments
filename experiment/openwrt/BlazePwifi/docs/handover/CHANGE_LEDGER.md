@@ -4212,3 +4212,11 @@ A preceding Full run #46472834755 failed the mandatory handover freshness gate b
 - Candidate ESP8266/ESP32 have zero config_revision; main has one each; QA fixture requires the field. CORE producer / QA assertion ownership unchanged; no dummy field or weakened assertion.
 - #239 Phase-A deny; #254 Full PASS lab-only; #283 Full FAIL missing mbedtls/sha256.h; no canonical stack selected.
 - No firmware/runtime/API/NVS/finance/signer/witness/migration/COE destination change. Coin/relay DENIED. Physical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+
+## 2026-12-01 UTC01 — first-pulse interrupt marker lexer guard
+
+- Hardware-owned poll_window_deferral_lab.py exact-substring detector could miss valid C++ interrupt calls with whitespace/newlines before (. Test-first RED commit 0e998837767e6372960a61f31779cd094671147a; exact-source job 142314331860 failed as intended on attachInterrupt-space.
+- Fix commit 4c468305523ef32c6a2b21ee73bd68185c1e915b uses a whitespace/newline-tolerant regex on masked executable source and injects three formatting variants plus comment/string decoys on both boards.
+- Push Poll #46551211776 PASS 3/3; PR Poll #46551219833 PASS 3/3; Native #46551219919 PASS. Both exact-source jobs report interrupt-marker mutations rejected 6/6; existing deny-only 8/8 and poll-window 14/14 mutations pass.
+- Full #46551211786 passed CI-0701 but failed the mandatory handover-freshness gate before downstream validation because this was the source-first commit. The docs-synchronized exact-head Full run is required; no parity result is inferred from the pre-sync run.
+- No firmware runtime/API/NVS/finance/signer/witness/migration/COE destination changed. Coin/relay DENIED. Pulse model SIMULATED only; physical acceptance and 150 power cuts / 30-device 24-hour soak NOT TESTED; production NO-GO.

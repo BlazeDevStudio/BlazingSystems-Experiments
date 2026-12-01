@@ -1,3 +1,21 @@
+<!-- PHX-HW-20261201T01Z-INTERRUPT-MARKER-LEXER-GUARD:START -->
+> **PHX-HARDWARE UTC01 — first-pulse source guard false-negative fixed (test-first).** PR #389 remains OPEN / DRAFT / UNMERGED. Source/test branch phoenix/hw-poll-window-deferral-20261201-utc16; base #388 490c71e67c75a9c33b430759459d87689c7c244e.
+>
+> - **Proven defect:** assert_first_pulse_gap_source() searched exact strings such as attachInterrupt(. Valid C++ calls formatted as attachInterrupt ( or attachInterruptArg followed by a newline and ( escaped detection, allowing the host lab to keep reporting the idle-poll gap after an interrupt capture path had been introduced.
+> - **Test-first RED:** commit 0e998837767e6372960a61f31779cd094671147a; Push Poll #46551083210, exact-source job 142314331860 FAILED as intended with interrupt marker mutation accepted: attachInterrupt-space.
+> - **Fix:** commit 4c468305523ef32c6a2b21ee73bd68185c1e915b replaces exact-substring detection with a whitespace/newline-tolerant regex over mask_non_code(source) and adds three formatting mutations plus comment/string decoys. No firmware runtime, GPIO, API, NVS or payment behavior changed.
+> - Push Poll #46551211776: PASS 3/3; exact-source 142314764964, PSA 3.3.13 142314765284, PSA 4.0.0 142314765299.
+> - PR Poll #46551219833: PASS 3/3; exact-source 142314792998, PSA 3.3.13 142314793123, PSA 4.0.0 142314792568.
+> - Both exact-source jobs emitted FIRST_PULSE_INTERRUPT_MARKER_MUTATIONS_REJECTED cases=6; each board rejected all three whitespace/newline forms and ignored comment/string decoys. Existing deny-only 8/8 and poll-window 14/14 mutations also passed.
+> - Native Synthetic Journal #46551219919, job 142314811092: PASS.
+>
+> **Full Build pre-sync:** #46551211786 passed CI-0701 but failed the mandatory handover-freshness gate before downstream validation; target jobs were still running at this report's creation. This was the expected source-first/docs-second red gate, not a controller-parity result. A synchronized docs commit triggers the final exact-head Full run.
+>
+> **Classification:** interrupt-marker regression guard CI VERIFIED; idle-poll pulse matrix remains SIMULATED only; physical GPIO/pulse/relay/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay remain DENIED. HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+>
+> No changes to CORE-owned producer semantics, QA-owned assertions, #239/#254/#283 stack selection, finance, signer, witness, migration, COE destination, physical devices or production state. No merge, force-push, flash, reset, payment, release tag, deployment or cutover.
+<!-- PHX-HW-20261201T01Z-INTERRUPT-MARKER-LEXER-GUARD:END -->
+
 <!-- PHX-HW-20261201T00Z-IDLE-POLL-PULSE-MATRIX:START -->
 > **PHX-HARDWARE UTC00 — terminal idle-poll pulse boundary matrix (tested docs HEAD `8e31330ae6b2d269e168adc7e63a6b4016bf3d53`).** PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED. Test-only commit `f7c19c677bbbae9ae8a332deb72e86f5a06cffa1`; runtime guard `95ca6c7d737f5b313b0698fa3117cfb675ccb6c0`.
 >
