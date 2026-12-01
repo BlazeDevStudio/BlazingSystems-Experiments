@@ -1,3 +1,21 @@
+<!-- PHX-HW-20261201T07Z-SETUP-ISR-REACHABILITY:START -->
+## PHX-HARDWARE UTC07 — setup-only ISR registration guard CI VERIFIED
+
+- PR #389 branch `phoenix/hw-poll-window-deferral-20261201-utc16`; source/test fix `2d44a2484225477bc7653b4fb417a3541dc659ae`; parent #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
+- RED [Poll #46598694493](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598694493), exact-source `142474159575`: failed on the valid ISR registered only in unreachable `phxProbe()`.
+- Fix: scanner now accepts registrations only from `setup()`; callback definition and loop-consumed volatile scalar state are still required. Positive and inert registration fixtures now exercise the actual setup body.
+- GREEN [Poll #46598780817](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598780817): exact-source `142474455461` PASS; PSA 3.3.13 `142475501774` PASS; PSA 4.0.0 retry `142475454904` PASS after HTTP 618; 3/3 PASS after retry. Native [#46598780865](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46598780865) job `142474565919` PASS.
+- Failure injection: inert decoys 11/board (22 total) ignored; valid markers 6/6 rejected; non-coin decoys 6/6 ignored; deny-only 8/8 and poll-window 14/14 rejected.
+- Pre-handover Full #46598780900 failed handover freshness; exact docs-head Full must be rerun after this synchronization. No terminal Full result is claimed for that attempt.
+- No production sketch/runtime or shared API changed. First-pulse SIMULATED only; physical acceptance and 150 power cuts / 30-device-24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- CORE owns authenticated `config_revision` contract/golden vectors; QA owns independent parity; MASTER owns first-pulse architecture and #239/#254 stack selection. #239 Phase-A deny; #254 lab-only legacy-base; #283 parallel/unmerged. #266 0/7; #31/#32/#34/#43 OPEN; COE #26 FROZEN / NO STAGING; Drive registry v11 NOT RECOVERED.
+- **Next exact action:** CORE/QA/Master publish the reviewed contract/architecture; HARDWARE implements only the approved first-pulse design and reruns exact-head CI.
+
+[UTC07 narrow handover](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/blob/7f977885ed730e9bb3e5ebb9881ccb8813982f6b/experiment/openwrt/BlazePwifi/docs/handover/2026-12-01-hw-setup-only-isr-guard-utc07.md)
+<!-- PHX-HW-20261201T07Z-SETUP-ISR-REACHABILITY:END -->
+
+---
+
 <!-- PHX-HW-20261201T05Z-LEDGER-FRESHNESS-389:START -->
 ## PHX-HARDWARE UTC05 — BLOCKED after terminal exact-docs-head Full
 
