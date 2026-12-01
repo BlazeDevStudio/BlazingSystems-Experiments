@@ -1,3 +1,13 @@
+## PHX-MASTER UTC15 — 2026-12-01T15:40Z current live state
+
+HARDWARE #393 exact head `2eb05f4f6fd782a8d835685e271eff74fc0ac582` contains the raw decimal GPIO parsing and board-role guard. Poll #46678620061 fails only at the ESP32 test-oracle ordering assertion: the lab searches for `saveConfig()`, but source calls `saveConfig(candidate)`, so its persistence index is -1. Source inspection confirms the role guard and HTTP-400 return precede Wi-Fi verification and persistence. Native #46678620203 PASS; Full #46678620218 fails mandatory handover freshness and ESP32 package install HTTP 618. HARDWARE owns its test correction, handover refresh and reruns; MASTER does not change subsystem files.
+
+HARDWARE #394 is a separate cleanup child at `e7392f47040bf16bfee1668c7eafd081afad7cdf`, based on former #393@4ea9fe. It is diverged from current #393 by 4 ahead / 5 behind. Poll 3/3 PASS; Full fails QA-owned Controller parity after freshness and 14/14 targets. No automatic restack.
+
+COE #26 remains FROZEN / NO STAGING: 205 candidate paths, 102 explicit route matches, 103 uncovered; runtime blob/mode 61/61; 46/15 actual vs 47/14 intake statuses; test disposition, stale hashes, missing jsQR/Tabler licenses and five cancelled workflows unresolved. Private Drive registry v11/newer corrections NOT_RECOVERED; cleanup #266 OPEN / 0-of-7; production remains NO-GO.
+
+---
+
 ## PHX-MASTER UTC14 — exact #393 pin-width review and verifier defect (2026-12-01T14:34Z)
 
 The current #393 capture header validates negative pins/null handlers/negative interrupt mappings but does not reject values above UINT8_MAX or the board-specific range before digitalPinToInterrupt/attachInterrupt. ESP32 attachInterrupt accepts uint8_t, so 256 can narrow to GPIO0. ESP8266 portal input is assigned to uint8_t config fields before raw validation, so 256 can wrap to 0. Both #393 setup paths call configureRuntimePins before capture begin. Existing #357/#358 guards are on different bases and are references only. Master selects #389 → #392 → #393 as the first-pulse review spine, not a production stack; Hardware must consolidate the approved pin policy in #393 and QA must test before narrowing and side effects.

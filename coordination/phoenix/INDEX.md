@@ -1,3 +1,13 @@
+## PHX-MASTER UTC15 — 2026-12-01T15:40Z current live state
+
+- [UTC15 full report](PHX_MASTER_UTC15_20261201_HW393_PIN_GUARD_ORACLE_FALSE_NEGATIVE_AND_COE26_REVALIDATION.md).
+- HARDWARE #393@2eb05f4: raw GPIO guard is source-present; Poll #46678620061 fails the ESP32 persistence-order test oracle because the lab searches for `saveConfig()` while source calls `saveConfig(candidate)`. Native #46678620203 PASS; Full #46678620218 fails handover freshness and ESP32 install HTTP 618.
+- HARDWARE #394@e7392f is based on former #393@4ea9fe and diverged from current #393 by 4 ahead / 5 behind. Poll 3/3 PASS; Full fails Controller parity. No auto-restack.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicitly routed, 103 uncovered; 61/61 runtime rows match but intake/test/license discrepancies and five cancelled workflows remain.
+- Registry v11/newer corrections NOT_RECOVERED; cleanup #266 OPEN / 0-of-7; subsystem source ownership preserved; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC14 — #393 pin-width decision and route-verifier syntax repair (2026-12-01T14:34Z)
 
 - [UTC14 full report](PHX_MASTER_UTC14_20261201_HW393_PIN_WIDTH_STACK_DECISION_AND_VERIFIER_FIX.md).
