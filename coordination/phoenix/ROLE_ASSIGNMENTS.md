@@ -1,3 +1,20 @@
+## PHX-MASTER UTC11 late refresh — HARDWARE #392 exact head and CI (2026-12-01T11:59:46.590Z)
+
+HARDWARE #392 current PR/docs head is **1627ead697190051ea0ec262c92d336a2726d0fb**, stacked on #389@32547c0ca8d5d64894df95423edcbd19878528f6. Host source/workflow head 5bd2cc53341a46fee148e524ee24fc648799a56f moved the host harness outside the Arduino sketch tree to experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host_test.cpp; workflow path now points there and no longer includes the sketch-local path. Prior exact head 541e4c Full proved the ESP8266 package compile and 14/14 target matrix passed, but Controller protocol parity failed. Do not transfer that Full result to 1627.
+
+| #392 exact-head workflow | Run | Result |
+|---|---:|---|
+| Poll | #46641132814 | PASS 3/3 |
+| Native | #46641132903 | PASS |
+| Full | #46641132806 | PENDING / no jobs exposed |
+
+Current PR #392 body is stale at d235340f...; P0 #177 has the owner refresh at 1627ead6. HARDWARE must refresh its own PR body and wait for current Full terminal evidence. Candidate sketches still lack config_revision; CORE producer contract and QA parity remain open. Idle first-pulse remains deny/discard.
+
+All other role PR heads/CI and COE #26 exact-tree findings are unchanged from the UTC11 main audit below; CORE, RENTAL, PISONET, HARDWARE, QA and RELEASE source branches remain outside Master write scope.
+
+[UTC11 late refresh report](PHX_MASTER_UTC11_LATE_REFRESH_20261201_HW392_HOST_HARNESS_RELOCATION.md).
+
+---
 ## PHX-MASTER UTC11 — live heads, CI and owner-routing refresh (2026-12-01T11:54:37.365Z)
 
 **Live refs:** Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859; Master 6dc84d825812fac5d3cf0f847ae155e423811a13; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12. Manifest e4db324315a1b3543fec17a148fbf960170fcb29: 11 routes, DRAFT_REVIEW_ONLY, PHX-MASTER target null.

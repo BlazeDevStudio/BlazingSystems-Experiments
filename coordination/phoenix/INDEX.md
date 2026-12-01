@@ -1,3 +1,12 @@
+## PHX-MASTER UTC11 late refresh — host-test relocation and latest CI (2026-12-01T11:59:46.590Z)
+
+- [Late refresh report](PHX_MASTER_UTC11_LATE_REFRESH_20261201_HW392_HOST_HARNESS_RELOCATION.md).
+- HARDWARE #392 exact head 1627ead697190051ea0ec262c92d336a2726d0fb; host harness relocated outside sketch packaging tree to tests/host; workflow path corrected.
+- Current exact-head Poll #46641132814 PASS 3/3; Native #46641132903 PASS; Full #46641132806 PENDING. Do not transfer prior Full at 541e4c (14/14 targets pass but controller parity fails) to 1627.
+- Controller config_revision and idle first-pulse admission remain unresolved. COE #26 remains FROZEN / NO STAGING with the exact-tree gaps recorded in the preceding UTC11 report.
+- PR #288 remains DRAFT / UNMERGED. Cleanup #266 OPEN / 0-of-7; registry v11/newer corrections NOT_RECOVERED; PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC11 — current #392 host test and COE exact-tree audit (2026-12-01T11:54:37.365Z)
 
 - [UTC11 full audit](PHX_MASTER_UTC11_20261201_HW392_HOST_CAPTURE_PACKAGE_COLLISION_AND_COE26_EXACT_TREE_AUDIT.md).

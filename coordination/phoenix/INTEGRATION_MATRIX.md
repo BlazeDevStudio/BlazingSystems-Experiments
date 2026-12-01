@@ -1,3 +1,18 @@
+## PHX-MASTER UTC11 late refresh — exact HARDWARE #392 head 1627ead6 (2026-12-01T11:59:46.590Z)
+
+| Component | Current evidence | Disposition |
+|---|---|---|
+| Host harness placement | Moved to tests/host outside sketch directories; workflow path updated | SOURCE-CORRECTED |
+| HARDWARE #392 Poll | #46641132814 PASS 3/3 | CI VERIFIED |
+| HARDWARE #392 Native | #46641132903 PASS | SYNTHETIC PASS |
+| HARDWARE #392 Full | #46641132806 pending; no jobs exposed | PENDING |
+| Prior Full @541e4c | 14/14 target builds PASS incl. ESP8266 package; Controller parity FAIL | PRIOR-HEAD ONLY |
+| config_revision | Candidate sketches still lack field; CORE producer/QA parity open | BLOCKED |
+| Idle first-pulse | Captured idle deny-only events still discarded | NOT ADMITTED |
+| COE #26 | Exact tree audit unchanged; five workflows CANCELLED | FROZEN / NO STAGING |
+| Production | All independent safety and physical gates remain unverified | NO-GO |
+
+---
 ## PHX-MASTER UTC11 — first-pulse host queue and migration admission matrix (2026-12-01T11:54:37.365Z)
 
 | Component | Current evidence | Disposition |

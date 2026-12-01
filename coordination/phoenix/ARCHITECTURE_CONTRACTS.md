@@ -1,3 +1,29 @@
+## 7.54 — host-test packaging collision corrected; current Full must finish on current head (2026-12-01T11:59:46.590Z)
+
+**Exact HARDWARE head:** 1627ead697190051ea0ec262c92d336a2726d0fb. MASTER does not modify Hardware source.
+
+### Host test relocation
+
+The previous head placed coin_pulse_capture_host_test.cpp inside the ESP8266 Arduino sketch directory. Full run #46639346474 exposed the packaging collision. HARDWARE moved the harness to experiment/openwrt/BlazePwifi/tests/host/ and updated the Poll workflow path/include roots. Current host file blob is 5450f808454d2b29692f361912d39a5058e383f9; workflow blob is 3a9037a517c6638dad74cbcf0547cf8ec361b8d5. The path is outside the sketch directories.
+
+At prior exact head 541e4c, Full #46639896675 had ESP8266 compile PASS and 14/14 target/platform jobs PASS, confirming the packaging collision fix at that head. It still failed Controller protocol parity. Do not transfer that result to current head 1627.
+
+### Current exact-head evidence
+
+- Poll #46641132814: PASS 3/3.
+- Native #46641132903: PASS.
+- Full #46641132806: PENDING, no jobs exposed at readback. Wait for its own terminal result.
+- The current PR #392 body remains stale at d235340f...; HARDWARE owns refreshing it. P0 #177 has been updated with the current head and CI state.
+
+### Remaining architecture blockers
+
+- Candidate sketches still lack config_revision; CORE owns authenticated producer semantics/golden vectors and QA owns independent parity.
+- Idle synchronous poll remains deny-only; captured events are discarded while insertMode=false. Timestamped capture is not first-pulse admission.
+- Keep coin/relay denied. Physical GPIO/electrical acceptance, 150 power cuts, 30-device/24-hour soak, protected signer/witness, anti-rollback, reversible v1-to-v2 migration, durable accounting/replay and independent release signoff remain NOT TESTED or NOT ACCEPTED.
+
+**Disposition:** HOST QUEUE TEST CI VERIFIED / PACKAGING FIX SOURCE-PRESENT / CURRENT POLL + NATIVE PASS / CURRENT FULL PENDING / CONTROLLER PARITY OPEN / IDLE FIRST-PULSE NOT ADMITTED / PRODUCTION NO-GO.
+
+---
 ## 7.53 — host capture queue is tested, but packaging and admission remain blocked (2026-12-01T11:54:37.365Z)
 
 **Scope:** Master review of exact HARDWARE #392 head 1eae219c73e0e3ef003577060f30b91f46b5be3f. No Hardware, CORE, QA, or COE source branch is modified by MASTER.

@@ -1,3 +1,10 @@
+## PHX-MASTER UTC11 late refresh — latest HARDWARE head (2026-12-01T11:59:46.590Z)
+
+HARDWARE #392 advanced to 1627ead697190051ea0ec262c92d336a2726d0fb. The host harness was moved outside the Arduino sketch directory to tests/host and the Poll workflow path updated. Exact-head Poll #46641132814 PASS 3/3 and Native #46641132903 PASS. Full #46641132806 remains PENDING with no jobs exposed at readback. The preceding exact head 541e4c passed all 14/14 target/platform jobs, including the ESP8266 packaging compile, but failed Controller protocol parity; that result is not transferred to 1627. The current #392 PR body still names d235340f... and needs owner refresh. Idle first-pulse admission and config_revision parity remain unresolved.
+
+COE #26 remains FROZEN / NO STAGING with exact source/destination provenance and legal/test/route gaps recorded in the preceding UTC11 report. No source or destination migration was performed.
+
+---
 ## PHX-MASTER UTC11 — source-grounded continuation and exact migration recheck (2026-12-01T11:54:37.365Z)
 
 Master started at 6dc84d825812fac5d3cf0f847ae155e423811a13; PR #288 remains OPEN / DRAFT / UNMERGED. HARDWARE #392 is now at 1eae219c73e0e3ef003577060f30b91f46b5be3f. Poll #46639346151 passed 3/3 and executed the real bounded capture queue host harness for ESP8266/ESP32 (five scenarios each). Native #46639346125 was CANCELLED. Full #46639346474 was CANCELLED with two failures: ESP8266 firmware packaging pulled the host-only coin_pulse_capture_host_test.cpp into the Arduino sketch and failed to resolve CoinPulseCapture.h; validation step 14 failed Controller protocol parity. The current PR body and P0 #177 pointer are stale. Idle first-pulse remains deny/discard; candidate sketches lack config_revision.
