@@ -640,3 +640,20 @@ HARDWARE advanced PR #389 after the previous readback. Current PR/docs HEAD is `
 
 This correction supersedes the preceding in-hour note that c9433a2 Build was merely pending/cancelled as the latest PR head. It does not claim the 3e440cb Full workflow completed.
 
+
+
+---
+
+## PHX-MASTER UTC04 final in-hour correction — HARDWARE #389 docs-head Full terminal result (2026-12-01T04:57:28.783Z)
+
+The synchronized docs-head workflow has now completed. At current #389 PR/docs HEAD `3e440cb56786cf7ad035b7a8d59bbdcfa0d27509`:
+
+- Poll [#46578914333](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578914333) PASS.
+- Native [#46578914336](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578914336) PASS.
+- Full/Build [#46578914360](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46578914360) is now **TERMINAL FAILURE**. Validation job `142408436970` failed at step 3, Mandatory handover freshness gate. The exact log says `CHANGE_LEDGER.md` is older than source/workflow changes and last checkpoint commit remains `068399dd31e3cb58df49a93337818dad8e4c0761`. HARDWARE must append the exact current handover/CI evidence to its canonical ledger and rerun Full.
+- All **14/14** ESP8266, ESP32, Android, Ruijie, Orange Pi and x86_64 target/platform jobs completed PASS. Update bundle, simulations, signer handoff and release/publication jobs were skipped after the freshness gate.
+- This is a terminal Full workflow failure at freshness, **not** a Controller protocol parity result: step 14 was skipped. Do not report a parity failure at 3e440cb. The known `config_revision` source/QA mismatch remains an unresolved source audit lead; the current run did not reach that assertion.
+- This supersedes the preceding in-hour note that the docs-head workflow was still IN_PROGRESS. The earlier c9433a2 pre-handover Build #46578225872 remains CANCELLED and is not the docs-head result.
+
+HARDWARE owns the missing `CHANGE_LEDGER.md` update, PR #389 description refresh and P0 #177 pointer refresh. MASTER did not edit Hardware-owned files or issues. Coin/relay DENIED; first-pulse SIMULATED; physical acceptance NOT TESTED; PRODUCTION NO-GO.
+
