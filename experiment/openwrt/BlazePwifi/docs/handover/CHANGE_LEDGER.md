@@ -4390,3 +4390,13 @@ BLAZE-COMMS/1 checkpoint:
 - **Relationship to prior Full:** #46581121493 at docs HEAD `1e7bb2b` also passed freshness and failed parity with 14/14 targets PASS. This later run is the exact current docs-head terminal result.
 - **Safety / impact:** no new firmware runtime, shared API, finance, journal/NVS schema, signer, witness, migration, COE destination, GPIO, live payment or device-state change. The earlier poll-window deferral remains deny-only and does not close the idle first-pulse gap. Physical GPIO/pulse/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
 - **NEXT ACTION:** CORE publishes authenticated versioned `config_revision` semantics/golden vectors; QA independently reconciles parity; MASTER records first-pulse architecture and canonical #239/#254 stack; HARDWARE implements only the reviewed design and reruns exact-head failure injection/Full.
+
+
+## PHX-HARDWARE UTC06 FIRST-PULSE ISR CAPTURE — test-first checkpoint
+
+- **Role:** PHX-HARDWARE · **PR:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/391 · **Branch:** `phoenix/hw-first-pulse-capture-20261201-utc06`
+- **Parent:** PR #389 at `65af8f4592ba58477f39088e96421a51c3563ab4`.
+- **source/test SHA:** `e90fecc3078e0f4e30f95e4d88b32ffe02a53b0b`.
+- Added source-contract assertions requiring the ESP8266 `LegacyPendingRecord` declaration before the ISR callback (Arduino prototype-order compatibility) and a shared fail-closed capture helper that clears storage readiness, latches pending state, immediately invokes `denyRemoteControl()`, and records a loop-side reason.
+- Added failure-injection mutations for queue overflow, pending-capacity exhaustion, target mismatch, and pending-journal persistence failure. The current firmware implementation has not yet been updated in this test-first checkpoint; an exact-head RED result is expected after handover synchronization.
+- Existing admission remains deny-only. No authenticated controller API, positive coin credit, relay enablement, finance, journal schema, signer, witness, migration, or COE destination change. Physical GPIO, electrical, power-cut and soak acceptance remain NOT TESTED.

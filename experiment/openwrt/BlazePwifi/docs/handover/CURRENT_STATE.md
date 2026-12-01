@@ -1674,3 +1674,12 @@ PR [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389)
 - No firmware/runtime/API/finance/NVS/signer/witness/migration/COE destination change. Coin/relay DENIED. Idle first-pulse gap SIMULATED only; physical acceptance NOT TESTED.
 
 **Classification:** Poll/Native + 14/14 target builds CI VERIFIED; Full integration FAIL; HARDWARE ACCEPTED NO; PRODUCTION READY NO. Next: CORE contract/golden vectors, QA parity, MASTER architecture decision, then Hardware implementation after review.
+
+## PHX-HARDWARE UTC06 FIRST-PULSE ISR CAPTURE — test-first checkpoint
+
+- **Role:** PHX-HARDWARE · **PR:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/391 · **Branch:** `phoenix/hw-first-pulse-capture-20261201-utc06`
+- **Parent:** PR #389 at `65af8f4592ba58477f39088e96421a51c3563ab4`.
+- **source/test SHA:** `e90fecc3078e0f4e30f95e4d88b32ffe02a53b0b`.
+- Added source-contract assertions requiring the ESP8266 `LegacyPendingRecord` declaration before the ISR callback (Arduino prototype-order compatibility) and a shared fail-closed capture helper that clears storage readiness, latches pending state, immediately invokes `denyRemoteControl()`, and records a loop-side reason.
+- Added failure-injection mutations for queue overflow, pending-capacity exhaustion, target mismatch, and pending-journal persistence failure. The current firmware implementation has not yet been updated in this test-first checkpoint; an exact-head RED result is expected after handover synchronization.
+- Existing admission remains deny-only. No authenticated controller API, positive coin credit, relay enablement, finance, journal schema, signer, witness, migration, or COE destination change. Physical GPIO, electrical, power-cut and soak acceptance remain NOT TESTED.

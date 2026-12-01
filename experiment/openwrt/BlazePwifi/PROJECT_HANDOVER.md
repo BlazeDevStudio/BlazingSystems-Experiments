@@ -1555,3 +1555,12 @@ See [UTC20 exact-head handover](docs/handover/2026-12-01-hw-full-terminal-reconc
 - First-pulse model SIMULATED only; coin/relay DENIED. Physical pulse/relay/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED. Signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO.
 
 **Next exact action:** CORE publishes authenticated `config_revision` semantics/golden vectors; QA independently reconciles parity; MASTER coordinates first-pulse architecture and canonical stack; HARDWARE implements only after review and reruns exact-head CI/failure injection.
+
+## PHX-HARDWARE UTC06 FIRST-PULSE ISR CAPTURE — test-first checkpoint
+
+- **Role:** PHX-HARDWARE · **PR:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/391 · **Branch:** `phoenix/hw-first-pulse-capture-20261201-utc06`
+- **Parent:** PR #389 at `65af8f4592ba58477f39088e96421a51c3563ab4`.
+- **source/test SHA:** `e90fecc3078e0f4e30f95e4d88b32ffe02a53b0b`.
+- Added source-contract assertions requiring the ESP8266 `LegacyPendingRecord` declaration before the ISR callback (Arduino prototype-order compatibility) and a shared fail-closed capture helper that clears storage readiness, latches pending state, immediately invokes `denyRemoteControl()`, and records a loop-side reason.
+- Added failure-injection mutations for queue overflow, pending-capacity exhaustion, target mismatch, and pending-journal persistence failure. The current firmware implementation has not yet been updated in this test-first checkpoint; an exact-head RED result is expected after handover synchronization.
+- Existing admission remains deny-only. No authenticated controller API, positive coin credit, relay enablement, finance, journal schema, signer, witness, migration, or COE destination change. Physical GPIO, electrical, power-cut and soak acceptance remain NOT TESTED.
