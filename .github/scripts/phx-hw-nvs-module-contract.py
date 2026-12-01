@@ -16,6 +16,7 @@ RUNNER_IMPORTS = {
     "expect_rejected",
     "reject",
     "simulate_reboot_after",
+    "validate_boot_config_persistence",
     "validate_source",
 }
 CONTRACT_FUNCTIONS = {
@@ -25,6 +26,7 @@ CONTRACT_FUNCTIONS = {
     "validate_source",
     "classify",
     "simulate_reboot_after",
+    "validate_boot_config_persistence",
     "expect_rejected",
     "reject",
 }

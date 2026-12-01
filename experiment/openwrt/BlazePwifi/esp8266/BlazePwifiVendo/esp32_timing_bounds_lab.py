@@ -19,7 +19,7 @@ SKETCH = ROOT / "esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino"
 def validate_source(source: str) -> str:
     try:
         helper = extract_function(source, "uint16_t boundedTimingMs(")
-        load_config = extract_function(source, "void loadConfig()")
+        load_config = extract_function(source, "bool loadConfig()")
     except AssertionError as exc:
         raise AssertionError(f"ESP32_TIMING_BOUNDS_FAIL: {exc}") from exc
 
@@ -362,7 +362,7 @@ def main() -> None:
     required_debounce = (
         'cfg.coinDebounceMs=boundedTimingMs(prefs.getUInt("debounce",40),1,2000);'
     )
-    load_config = extract_function(source, "void loadConfig()")
+    load_config = extract_function(source, "bool loadConfig()")
     direct_cast_mutation = load_config.replace(
         required_debounce,
         'cfg.coinDebounceMs=(uint16_t)prefs.getUInt("debounce",40);',
@@ -581,21 +581,20 @@ def main() -> None:
 
     validate_boot_fail_closed_contract(source)
     setup = extract_function(source, "void setup()")
-    deny_anchor = r"  denyRemoteControl\(\);\r?\n  setupPortal\(\); connectSta\(\);"
-    removed_deny, removed_count = re.subn(deny_anchor, "  setupPortal(); connectSta();", setup, count=1)
-    if removed_count != 1:
+    removed_deny = setup.replace("  denyRemoteControl();", "", 1)
+    if removed_deny == setup:
         raise AssertionError("ESP32_BOOT_DENY_FAIL: removal mutation anchor missing")
     expect_rejected(
         lambda: validate_boot_fail_closed_contract(source.replace(setup, removed_deny, 1)),
         "BOOT_DENY_REMOVED",
     )
-    late_deny, late_count = re.subn(
-        deny_anchor,
+    late_deny = setup.replace("  denyRemoteControl();", "", 1)
+    late_deny = late_deny.replace(
+        "  setupPortal(); connectSta();",
         "  setupPortal(); connectSta();\n  denyRemoteControl();",
-        setup,
-        count=1,
+        1,
     )
-    if late_count != 1:
+    if late_deny == setup:
         raise AssertionError("ESP32_BOOT_DENY_FAIL: late-deny mutation anchor missing")
     expect_rejected(
         lambda: validate_boot_fail_closed_contract(source.replace(setup, late_deny, 1)),
