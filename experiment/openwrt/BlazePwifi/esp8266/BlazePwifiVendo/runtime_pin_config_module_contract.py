@@ -475,7 +475,7 @@ def main() -> int:
         expect_rejected(label, mutated_runner, mutated_source, mutated_host, mutated_mutations)
 
     print("RUNTIME_GPIO_MODULE_BOUNDARY_PASS source=1 harness=1 mutations=1 runner=thin")
-    print("RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=16")
+    print(f"RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases={len(mutations)}")
     return 0
 
 
