@@ -123,7 +123,7 @@ def validate_boot_config_persistence(source: str, load_config: str) -> None:
             body = mask_non_code(extract_function(source, signature))
         except AssertionError as exc:
             reject(str(exc))
-        if not re.match(r"\s*" + guard, body):
+        if not re.search(r"\{\s*" + guard, body):
             reject(f"{label} must deny startup when configuration storage is unavailable")
 
     try:
