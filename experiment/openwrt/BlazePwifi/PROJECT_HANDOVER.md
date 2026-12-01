@@ -1,3 +1,21 @@
+<!-- PHX-HW-20261201T21Z-POSIX-API-GUARD:START -->
+## PHX-HARDWARE UTC21 — POSIX low-level process APIs denied in runtime GPIO host lab
+
+- **Role / PR:** PHX-HARDWARE; [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED, child of [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393).
+- **Branch:** `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base #393@ `da107d04c9606e420624e1b5e9bce22b8ad7389d`; source/test SHA `a2e9133dc238922fab7348f39bcc90fb716be8d6`; documentation predecessor `731c0d4eed4dfccbaf66f6766449436863e798af`.
+- **Defect:** the AST guard rejected common subprocess, os, sys, multiprocessing, pty, asyncio, ctypes and concurrent-process imports, but allowed Python's built-in `posix` and CPython `_posixsubprocess` modules. The former exposes `system` and `fork`; the latter exposes low-level fork/exec functionality.
+- **Test-first RED:** test-only commit `83587bbee4dd7eb0a501bfab3bf9806c92e61164`; Poll [#46750701051](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46750701051), exact-source job `143012681097`, failed at the new module-boundary mutation as intended.
+- **Fix:** source/test commit `a2e9133dc238922fab7348f39bcc90fb716be8d6` adds `posix` and `_posixsubprocess` to the forbidden import roots. Three AST-only mutations cover `posix.system`, `posix.fork` and `_posixsubprocess.fork_exec`; the snippets are parsed, never executed.
+- **Source-head Poll:** [#46750809782](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46750809782) COMPLETED SUCCESS 3/3 — exact-source job `143013073865`, ESP32 PSA 3.3.13 `143013075560`, ESP32 PSA 4.0.0 `143013074676` all PASS.
+- **Docs-predecessor Poll:** [#46750996178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46750996178) exact-source `143013759989` PASS and PSA 3.3.13 `143013760425` PASS; PSA 4.0.0 `143013760631` still running at last readback. PR Poll [#46751009612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751009612) exact-source `143013813007` PASS and PSA 3.3.13 `143013812456` PASS; PSA 4.0.0 `143013812933` still running.
+- **Docs-predecessor Full:** [#46751009597](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751009597) CI-0701 job `143013984918` PASS; validation job `143014263897` failed at mandatory handover freshness because the source/test SHA was not yet recorded in these canonical handovers. Target builds were still running at last readback; no terminal target matrix or controller-parity result is claimed.
+- **Scope:** no firmware sketch/header, shared controller API, CGI, journal, finance, signer, witness, migration, relay or coin-admission behavior changed. No device flashing/reset, live money or production state was touched.
+- **Readiness:** source-head host-lab regression CI VERIFIED; docs-predecessor Poll partially verified pending PSA 4.0.0 terminal result; Full integration remains BLOCKED pending a docs-fresh run and QA/CORE controller parity. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next exact action:** rerun docs-head Full after this canonical handover and append-only ledger refresh; keep controller parity with QA/CORE and request independent Master/QA review.
+
+Updated UTC: 2026-12-01T21:43:00Z
+<!-- PHX-HW-20261201T21Z-POSIX-API-GUARD:END -->
+
 <!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:START -->
 ## CURRENT STATUS — PHX-HARDWARE UTC14 pin-width/stack audit
 

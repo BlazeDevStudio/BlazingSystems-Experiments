@@ -4782,3 +4782,17 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 
 > PR #395 remains OPEN / DRAFT / UNMERGED. Source/test `ad92c98cb351932d59a4e8334028a03fdcfdde0d`; prior docs head `0776e22c6a5f2191cedfc5d5753640f77f648750`. Poll [46730958341](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958341) PASS 3/3 (exact-source + ESP32 PSA 3.3.13/4.0.0). Full [46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) terminal FAILURE at Controller protocol parity (job `142945241123`); all 14/14 target/platform builds PASS after ESP32 retry `142945237378`; CI-0701 docs-sync PASS. Downstream update/simulation/sign/release/publication skipped. QA owns deny-only parity correction; CORE owns authenticated config-revision producer/golden vectors. No firmware sketch/header or runtime behavior changed. Native journal NOT RUN; physical acceptance NOT TESTED; coin/relay DENIED; production NO-GO. Registry v11 NOT RECOVERED (no Drive read connector); v5 not substituted. This append preserves the previous ledger bytes exactly.
 
+
+## 2026-12-01 — PHX-HARDWARE UTC21 POSIX process API boundary
+
+- Role/PR: PHX-HARDWARE; #395 OPEN / DRAFT / UNMERGED, child of #393.
+- Branch: `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base #393@ `da107d04c9606e420624e1b5e9bce22b8ad7389d`; source/test `a2e9133dc238922fab7348f39bcc90fb716be8d6`; docs predecessor `731c0d4eed4dfccbaf66f6766449436863e798af`.
+- Defect: runtime GPIO host-lab AST guard allowed Python `posix` and CPython `_posixsubprocess` imports, bypassing the bounded process-runner contract.
+- Test-first RED: `83587bbee4dd7eb0a501bfab3bf9806c92e61164`; Poll #46750701051 exact-source job `143012681097` failed at the module-boundary mutation as intended.
+- Fix: `a2e9133dc238922fab7348f39bcc90fb716be8d6`; three AST-only mutations cover `posix.system`, `posix.fork` and `_posixsubprocess.fork_exec`.
+- Source-head Poll #46750809782 PASS 3/3: exact-source `143013073865`, PSA 3.3.13 `143013075560`, PSA 4.0.0 `143013074676`.
+- Docs-predecessor Poll #46750996178 / #46751009612: exact-source and PSA 3.3.13 PASS; PSA 4.0.0 still running at last readback.
+- Docs-predecessor Full #46751009597: CI-0701 PASS; validation `143014263897` failed mandatory handover freshness because this source SHA was not yet in canonical handovers. Target jobs were still running; no terminal matrix/parity result.
+- No firmware, API, financial, journal, signer, witness, migration, relay or coin-admission behavior changed. Physical acceptance NOT TESTED; protected signer/witness, migration, durable accounting/replay and independent QA/release NOT ACCEPTED. Coin/relay DENIED; production NO-GO.
+- Next: rerun docs-head Full after this canonical docs/ledger refresh; preserve QA/CORE controller-parity ownership.
+
