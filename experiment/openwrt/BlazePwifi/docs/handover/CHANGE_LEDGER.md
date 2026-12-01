@@ -4485,3 +4485,39 @@ Recorded: 2026-12-01T11:48Z
 - Exact-head GitHub runs for the corrected `5bd2cc5` code head had not yet become visible at the time of this addendum. No corrected Full result is claimed.
 
 **Next exact action:** obtain terminal Poll/Native/Full for the corrected code and synchronized docs head; confirm the ESP8266 package no longer contains host test files and that controller parity remains a separate CORE/QA gate.
+
+
+## PHX-HARDWARE UTC11 terminal exact-head CI reconciliation
+
+Recorded: 2026-12-01T11:55Z
+
+- **Role:** PHX-HARDWARE. **PR:** [#392](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/392), OPEN / DRAFT / UNMERGED. **Branch:** `phoenix/hw-first-pulse-capture-restack-20261201-utc09`. **Tested docs HEAD:** `541e4cbb170474fb093017d9a534411d3a498e97`. **Host harness/workflow source HEAD:** `5bd2cc53341a46fee148e524ee24fc648799a56f`. **Base:** #389@`32547c0ca8d5d64894df95423edcbd19878528f6`.
+
+### Terminal CI evidence at tested docs HEAD
+
+- Poll [#46639896713](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46639896713): **PASS 3/3**. Exact-source job `142615993266` PASS; ESP32 PSA 3.3.13 targeted retry `142618515136` PASS after initial upstream HTTP 618; ESP32 PSA 4.0.0 job `142615992712` PASS.
+- Native [#46639896567](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46639896567): **PASS**, job `142616221141`.
+- Full [#46639896675](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46639896675): **FAIL** at controller protocol parity, validation job `142616566188`. Mandatory handover freshness, CI-0701 and early validation checks pass. **14/14 target/platform jobs PASS**, including ESP8266, ESP32, Android, Ruijie, x86_64 and Orange Pi variants. Update bundle, V04 simulations, signing and publication are skipped after parity failure.
+
+### Exact parity blocker
+
+- ESP8266 candidate blob `dbb146f805aec8a017d329d49ccf95d84015a24e`: 0 `config_revision` occurrences; current main blob `bfb94920eb0a189ca01d52e5443954fa133f5423`: 1.
+- ESP32 candidate blob `2e07bfa161f6ad7eef86d9cfe767fdde14ad1de1`: 0; current main blob `117c6e937e8f12f3890ace2ae23b3a23ff1c3df0`: 1.
+- CORE owns authenticated producer semantics/golden vectors; QA owns independent parity. HARDWARE did not add a placeholder or weaken the assertion.
+
+### Host queue test and failure correction
+
+- The exact-source Poll job passed the actual C++ `CoinPulseCapture.h` host execution for both ESP8266 and ESP32: five scenarios each (2+2 timestamped burst preservation; edge arriving during drain delivered in the next batch; wrap-safe debounce; 20-entry capacity/21st-edge overflow; insufficient drain capacity reports overflow).
+- Local strict compile passed for both board macros; local unlock-before-copy and unlock-before-reset mutations were rejected 4/4 across both boards.
+- The first Full attempt failed because the host `.cpp` was placed in an Arduino sketch directory and entered the ESP8266 package. It was moved to `experiment/openwrt/BlazePwifi/tests/host/`; the corrected Full ESP8266 compile passed. No firmware or packaging logic was weakened.
+
+### Readiness and next action
+
+- **CI VERIFIED:** Poll 3/3, Native, and 14/14 target/platform builds at tested docs HEAD 541e4cbb; Full integration remains failed at controller parity.
+- **SIMULATED:** blocked-poll timing/group models; host C++ queue test uses deterministic stubs, not target electrical conditions.
+- **NOT TESTED:** physical coin GPIO/electrical pulse recovery, 150 power cuts, 30 devices / 24-hour soak.
+- **NOT ACCEPTED:** protected signer/witness and anti-rollback, v1-to-v2 migration, durable accounting/replay, independent QA/release signoff.
+- Coin and relay remain DENIED. PRODUCTION NO-GO.
+- **Next exact action:** CORE publishes the authenticated `config_revision` contract/golden vectors; QA independently verifies parity; HARDWARE then implements only the approved producer/consumer contract and re-runs exact-head Full.
+
+This reconciliation is documentation-only relative to the tested source/test head; the resulting docs HEAD requires its own exact-head workflow readback.
