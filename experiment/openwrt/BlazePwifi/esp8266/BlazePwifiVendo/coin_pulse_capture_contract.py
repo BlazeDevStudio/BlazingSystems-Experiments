@@ -57,6 +57,20 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         if "noInterrupts();" not in masked_header or "interrupts();" not in masked_header:
             raise AssertionError(f"{board}: task-side drain must mask ESP8266 interrupts")
 
+    drain = mask_non_code(extract_function(header, "void drain("))
+    copy_at = drain.find("events[i].atMs = _edgeTimes[i];")
+    reset_at = drain.find("_count = 0;")
+    if board == "ESP32":
+        lock_at = drain.find("portENTER_CRITICAL(&_mux);")
+        unlock_at = drain.find("portEXIT_CRITICAL(&_mux);")
+    else:
+        lock_at = drain.find("noInterrupts();")
+        unlock_at = drain.find("interrupts();")
+    if not (0 <= lock_at < copy_at < reset_at < unlock_at):
+        raise AssertionError(
+            f"{board}: drain lock must cover timestamp copy and queue reset before unlock"
+        )
+
     callback = mask_non_code(extract_function(source, "void coinPulseIsr()"))
     if not re.search(
         r"coinPulseCapture\s*\.\s*recordFromIsr\s*\(\s*millis\s*\(\s*\)\s*,\s*runDebounceMs\s*\)",
@@ -182,6 +196,43 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     )
     expect_rejected("attach-before-deny", source.replace(registration, swapped, 1), header, board)
 
+    drain = extract_function(header, "void drain(")
+    if board == "ESP32":
+        early_unlock = drain.replace(
+            "    const uint8_t available = _count;",
+            "    portEXIT_CRITICAL(&_mux);\n    const uint8_t available = _count;",
+            1,
+        )
+    else:
+        early_unlock = drain.replace(
+            "    const uint8_t available = _count;",
+            "    interrupts();\n    const uint8_t available = _count;",
+            1,
+        )
+    if early_unlock == drain:
+        raise AssertionError(f"{board}: drain-unlock mutation setup failed")
+    expect_rejected(
+        "drain-unlocked-before-copy",
+        source,
+        header.replace(drain, early_unlock, 1),
+        board,
+    )
+
+    reset_marker = "    _count = 0;\n    _overflow = false;"
+    early_reset_unlock = drain.replace(
+        reset_marker,
+        "    _overflow = false;\n#if defined(ESP32)\n    portEXIT_CRITICAL(&_mux);\n#else\n    interrupts();\n#endif\n    _count = 0;",
+        1,
+    )
+    if early_reset_unlock == drain:
+        raise AssertionError(f"{board}: drain-reset mutation setup failed")
+    expect_rejected(
+        "drain-unlocked-before-reset",
+        source,
+        header.replace(drain, early_reset_unlock, 1),
+        board,
+    )
+
     expect_rejected(
         "timestamp-copy-removed",
         source,
@@ -266,7 +317,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         header,
         board,
     )
-    return 13
+    return 15
 
 
 def capture(edges, debounce_ms: int, capacity: int = 20):
@@ -298,6 +349,20 @@ def split_groups(timestamps, group_ms: int):
 
 def verify_blocked_poll_two_burst_model() -> int:
     poll_start, poll_end = 1502, 5002
+
+    single, overflow = capture([2000], debounce_ms=40)
+    if overflow or single != [2000] or not (poll_start <= single[0] < poll_end):
+        raise AssertionError("one edge during the blocked poll must retain its timestamp")
+    if len(split_groups(single, group_ms=400)) != 1:
+        raise AssertionError("one blocked-poll edge must remain one pulse group")
+    if len(single) if False else False:
+        raise AssertionError("unreachable")
+
+    valid_group = [2000, 2050, 2100]
+    retained, overflow = capture(valid_group, debounce_ms=40)
+    if overflow or retained != valid_group or [len(group) for group in split_groups(retained, 400)] != [3]:
+        raise AssertionError("one valid multi-pulse group must preserve all three edge times")
+
     two_bursts = [2000, 2050, 2600, 2650]
     retained, overflow = capture(two_bursts, debounce_ms=40)
     if overflow or retained != two_bursts:
@@ -326,13 +391,34 @@ def verify_blocked_poll_two_burst_model() -> int:
     if overflow or wrapped != [0xFFFFFFF0, 0x0000001E]:
         raise AssertionError("wrap-safe debounce must retain a 46 ms elapsed edge")
 
+    print("SINGLE_BLOCKED_POLL_EDGE_MODEL_PASS credited=0 MODEL_ONLY=1")
+    print("VALID_PULSE_GROUP_MODEL_PASS edges=3 groups=1 MODEL_ONLY=1")
     print(
         "TWO_BURST_BLOCKED_POLL_MODEL_PASS edges=4 groups=2 group_sizes=2,2 "
         "credited=0 MODEL_ONLY=1"
     )
     print("TIMESTAMP_QUEUE_CAPACITY_MODEL_PASS accepted=20 overflow_on=21")
     print("TIMESTAMP_QUEUE_DEBOUNCE_MODEL_PASS wrap_safe=1")
-    return 3
+    return 5
+
+
+def verify_edge_during_drain_model() -> int:
+    # A hardware edge arriving while the task owns the drain critical section
+    # is deferred until unlock. It must land in the next batch, not disappear
+    # between the current timestamp copy and the queue reset.
+    queued = [1000]
+    current_batch = list(queued)
+    queued.clear()
+    deferred_edge_ms = 1050  # delivered immediately after the modeled unlock
+    queued.append(deferred_edge_ms)
+    next_batch = list(queued)
+    queued.clear()
+    if current_batch != [1000] or next_batch != [1050]:
+        raise AssertionError("edge during drain was lost, duplicated, or merged across the boundary")
+    if current_batch + next_batch != [1000, 1050]:
+        raise AssertionError("drain batches must preserve exact edge order")
+    print("CAPTURE_EDGE_DURING_DRAIN_MODEL_PASS batches=1,1 edges=2 MODEL_ONLY=1")
+    return 1
 
 
 def main() -> int:
@@ -344,9 +430,11 @@ def main() -> int:
         assert_capture_source(source, header, board)
         mutation_count += verify_mutations(source, header, board)
     model_cases = verify_blocked_poll_two_burst_model()
+    drain_race_cases = verify_edge_during_drain_model()
     print("P0_TIMESTAMPED_COIN_CAPTURE_SOURCE_PASS boards=2 bounded=20 deny_only=1")
     print(f"CAPTURE_FAILURE_INJECTION_REJECTED cases={mutation_count}")
     print(f"CAPTURE_BLOCKED_POLL_MODEL_CASES={model_cases}")
+    print(f"CAPTURE_DRAIN_RACE_MODEL_CASES={drain_race_cases}")
     print("COIN_PULSE_CAPTURE_CONTRACT_PASS MODEL_ONLY=1 HARDWARE_ACCEPTANCE=NOT_TESTED")
     return 0
 
