@@ -5672,3 +5672,14 @@ Master branch at start: `phoenix/master-coordination@fa0774e65f727b8aaf738d3ddad
 - Private registry v11/newer corrections remain NOT_RECOVERED: no Drive read connector and no exact-title Library copy. No older registry substituted.
 
 **Disposition:** Master-only coordination/tooling change; PR #288 stays OPEN / DRAFT / UNMERGED; COE #26 remains frozen; no source migration, merge, release, flash, secret provisioning, payment operation, physical test or customer cutover. PRODUCTION NO-GO.
+
+
+### UTC19 post-readback delta — 2026-12-01T19:55:00.059Z
+
+HARDWARE continued its owner-controlled #395 branch after the first Master snapshot. The current PR head is now \`0776e22c6a5f2191cedfc5d5753640f77f648750\` (docs-only commit, parent \`568fc873026179a71084629c31dafb2b91133719\`); source/test commit remains \`ad92c98cb351932d59a4e8334028a03fdcfdde0d\`. Base remains #393@\`da107d04c9606e420624e1b5e9bce22b8ad7389d\`.
+
+- Latest docs-head Poll [#46730958341](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958341) PASS 3/3 (exact-source, ESP32 PSA 3.3.13, ESP32 PSA 4.0.0).
+- Prior Full [#46729952157](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729952157) is now terminal FAIL at Controller protocol parity after **14/14 target/platform jobs PASS**.
+- Newer Full [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) remained run-level IN PROGRESS at this readback, although all visible jobs had completed: Controller protocol parity FAIL; ESP32 core installation FAIL because upstream returned HTTP 500 for \`esp32:esp32c3-libs@4.0.0\`; Android PASS; the other 12 target jobs PASS (13/14 target jobs successful overall). Downstream update/simulation/signing/publication jobs were skipped. Do not treat this run as Full acceptance.
+- PR #395 description still records the previous docs/source head and does not yet mention docs head \`0776e22\` or Poll/Full \`46730958341\`/\`46730958350\`; HARDWARE owns this description update.
+- No firmware or product behavior changed in the docs-only commit. Physical GPIO/electrical acceptance, native journal, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.

@@ -129,3 +129,14 @@ The PR #395 description still referenced older source/docs SHAs and earlier queu
 **PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory.
 
 No merge, release, flash, secret provisioning, real payment operation, physical test, financial migration or customer cutover occurred.
+
+
+## 9. Later UTC19 Hardware re-read — 2026-12-01T19:55:00.059Z
+
+The Hardware owner advanced #395 after the first snapshot. Current PR head is \`0776e22c6a5f2191cedfc5d5753640f77f648750\` (docs-only, parent \`568fc873026179a71084629c31dafb2b91133719\`); source/test commit remains \`ad92c98cb351932d59a4e8334028a03fdcfdde0d\`.
+
+- Latest Poll [#46730958341](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958341) PASS 3/3.
+- Prior Full [#46729952157](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729952157) terminal FAIL at Controller parity after 14/14 target/platform jobs passed.
+- New Full [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) was run-level IN PROGRESS at readback. Controller parity validation failed; ESP32 core installation failed with upstream HTTP 500 for \`esp32:esp32c3-libs@4.0.0\`; Android passed; 13/14 target jobs passed. Downstream update/simulation/signing/publication jobs were skipped.
+- PR #395 description remains stale relative to docs head \`0776e22\` and latest Poll/Full run IDs; Hardware owns the refresh.
+- This is not a firmware compile failure claim and does not establish hardware acceptance.
