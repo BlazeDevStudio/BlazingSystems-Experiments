@@ -15,11 +15,10 @@ SKETCHES = {
     "ESP8266": BLAZEPWIFI / "esp8266/BlazePwifiVendo/BlazePwifiVendo.ino",
     "ESP32": BLAZEPWIFI / "esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino",
 }
-
-
-INTERRUPT_CAPTURE_CALL = re.compile(
-    r"\b(?:attachInterruptArg|attachInterrupt|gpio_isr_handler_add)\s*\("
-)
+HEADERS = {
+    "ESP8266": BLAZEPWIFI / "esp8266/BlazePwifiVendo/CoinPulseCapture.h",
+    "ESP32": BLAZEPWIFI / "esp32/BlazePwifiVendo32/CoinPulseCapture.h",
+}
 
 
 def _matching_paren(source: str, opening: int) -> int:
@@ -32,123 +31,6 @@ def _matching_paren(source: str, opening: int) -> int:
             if depth == 0:
                 return index
     raise AssertionError("unbalanced if condition")
-
-
-def _call_arguments(source: str, call_start: int) -> list[str]:
-    """Split a masked C/C++ call at top-level commas."""
-    opening = source.find("(", call_start)
-    if opening < 0:
-        raise AssertionError("interrupt call has no opening parenthesis")
-    closing = _matching_paren(source, opening)
-    arguments = []
-    start = opening + 1
-    depth = 0
-    for index in range(opening + 1, closing):
-        char = source[index]
-        if char in "([{":
-            depth += 1
-        elif char in ")]}":
-            depth -= 1
-        elif char == "," and depth == 0:
-            arguments.append(source[start:index].strip())
-            start = index + 1
-    tail = source[start:closing].strip()
-    if tail or arguments:
-        arguments.append(tail)
-    return arguments
-
-
-def _extract_callback_body(masked_source: str, callback_expression: str):
-    """Find a named callback definition; prototypes and calls are not bodies."""
-    callback = re.fullmatch(r"\s*&?\s*([A-Za-z_]\w*)\s*", callback_expression)
-    if callback is None:
-        return None
-    name = callback.group(1)
-    pattern = re.compile(rf"\b{re.escape(name)}\s*\(")
-    for match in pattern.finditer(masked_source):
-        opening = masked_source.find("(", match.start())
-        closing = _matching_paren(masked_source, opening)
-        cursor = closing + 1
-        while cursor < len(masked_source) and masked_source[cursor].isspace():
-            cursor += 1
-        brace = masked_source.find("{", cursor)
-        semicolon = masked_source.find(";", cursor)
-        if brace >= 0 and (semicolon < 0 or brace < semicolon):
-            return extract_braced(masked_source, brace)
-    return None
-
-
-# Deliberately scalar-only: in `volatile T *p`, volatile qualifies the pointee,
-# not the pointer object. Pointer declarators must not satisfy this ISR-state guard.
-_VOLATILE_SCALAR_DECL = re.compile(
-    r"(?:\b(?:static|extern|inline)\s+)*\bvolatile\s+"
-    r"(?:(?:unsigned|signed)\s+)?"
-    r"(?:bool|char|short|int|long|uint(?:8|16|32|64)_t|int(?:8|16|32|64)_t)"
-    r"\s+([A-Za-z_]\w*)\b"
-)
-
-
-def _top_level_volatile_state_names(masked_source: str) -> set[str]:
-    """Collect simple global volatile scalar state, not locals inside functions."""
-    names = set()
-    depth = 0
-    index = 0
-    while index < len(masked_source):
-        if depth == 0:
-            declaration = _VOLATILE_SCALAR_DECL.match(masked_source, index)
-            if declaration:
-                names.add(declaration.group(1))
-                index = declaration.end()
-                continue
-        char = masked_source[index]
-        if char == "{":
-            depth += 1
-        elif char == "}":
-            depth = max(0, depth - 1)
-        index += 1
-    return names
-
-
-def _has_coin_interrupt_capture(masked_source: str) -> bool:
-    """Require a coin-pin ISR to publish volatile state that loop() consumes.
-
-    Registration alone is insufficient: an empty ISR, an output-only callback,
-    a non-volatile counter, a prototype, or an unconsumed flag does not close
-    the first-sample gap. This conservative host guard recognizes direct
-    writes to simple global volatile scalar state; the loop must observe that
-    state in a control-flow condition and clear/consume it in the same branch.
-    Diagnostic-only reads do not close the first-pulse gap. Indirect helper or
-    atomic implementations remain conservatively unrecognized until tested.
-    """
-    coin_pin = re.compile(r"\b(?:runCoinPin|cfg\s*\.\s*coinPin)\b")
-    volatile_names = _top_level_volatile_state_names(masked_source)
-    if not volatile_names:
-        return False
-    loop = extract_function(masked_source, "void loop()")
-    masked_loop = mask_non_code(loop)
-    for call in INTERRUPT_CAPTURE_CALL.finditer(masked_source):
-        arguments = _call_arguments(masked_source, call.start())
-        if len(arguments) < 2 or not coin_pin.search(arguments[0]):
-            continue
-        callback_body = _extract_callback_body(masked_source, arguments[1])
-        if callback_body is None:
-            continue
-        masked_callback = mask_non_code(callback_body)
-        for name in volatile_names:
-            write = re.search(
-                rf"(?:\+\+\s*{re.escape(name)}\b|\b{re.escape(name)}\s*\+\+|"
-                rf"\b{re.escape(name)}\s*\+=\s*(?!(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
-                rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b)|"
-                rf"\b{re.escape(name)}\s*\|=\s*(?!(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
-                rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b)|"
-                rf"\b{re.escape(name)}\s*=\s*(?!(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
-                rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b))",
-                masked_callback,
-            )
-            if write and _loop_consumes_volatile_state(masked_loop, name):
-                return True
-    return False
-
 
 
 def _if_blocks(loop: str):
@@ -235,9 +117,9 @@ def assert_poll_window_guard(source: str, board: str) -> None:
     interval = re.search(r"\bmillis\s*\(\s*\)\s*-\s*lastPoll\s*>\s*1500\b", masked_loop)
     if not interval:
         raise AssertionError(f"{board}: poll must retain the exact >1500 ms due boundary")
-    sample = re.search(r"\bdigitalRead\s*\(\s*runCoinPin\s*\)", masked_loop)
-    if not sample or sample.start() <= poll.end():
-        raise AssertionError(f"{board}: coin sample must remain after the guarded poll block")
+    drains = [match.start() for match in re.finditer(r"\bprocessCapturedCoinPulses\s*\(\s*\)", masked_loop)]
+    if not any(position > poll.end() for position in drains):
+        raise AssertionError(f"{board}: captured pulses must be drained after the blocking poll")
     if not re.search(r"\bdelay\s*\(\s*2\s*\)", masked_loop):
         raise AssertionError(f"{board}: expected existing 2 ms loop yield is missing")
 
@@ -367,88 +249,183 @@ def simulate_loop_schedule(poll_guard, *, connected: bool, insert_mode: bool,
 
 
 
-def _with_coin_capture_probe(source: str, registration: str) -> str:
-    """Build a source-only fixture with a real loop-consumed volatile counter."""
-    prepared = "volatile uint32_t coinPulseCount=0;\n" + source
-    loop = extract_function(prepared, "void loop()")
-    loop_with_read = loop.replace(
-        "{",
-        "{\n  if (coinPulseCount > 0) { coinPulseCount = 0; }\n",
+def assert_first_pulse_gap_source(source: str, header: str, board: str) -> None:
+    """Require a bounded, loop-drained coin ISR queue on each real sketch."""
+    raw = source
+    masked_source = mask_non_code(source)
+    masked_header = mask_non_code(header)
+
+    if '#include "CoinPulseCapture.h"' not in raw:
+        raise AssertionError(f"{board}: sketch must include CoinPulseCapture.h")
+    if not re.search(r"\bCoinPulseCapture\s+coinPulseCapture\s*;", masked_source):
+        raise AssertionError(f"{board}: sketch must own one capture queue")
+    if not re.search(r"enum\s*\{\s*kMaxPulses\s*=\s*20\s*\}", masked_header):
+        raise AssertionError(f"{board}: ISR queue must have the bounded 20-pulse capacity")
+    if not re.search(r"if\s*\(\s*_count\s*>=\s*kMaxPulses\s*\)\s*_overflow\s*=\s*true\s*;", masked_header):
+        raise AssertionError(f"{board}: queue overflow must be explicit")
+    if not re.search(r"nowMs\s*-\s*_lastEdgeMs", masked_header) or "debounceMs" not in masked_header:
+        raise AssertionError(f"{board}: ISR edge debounce must use wrap-safe unsigned time")
+    if board == "ESP32":
+        for token in ("portENTER_CRITICAL_ISR", "portEXIT_CRITICAL_ISR", "portENTER_CRITICAL", "portEXIT_CRITICAL"):
+            if token not in masked_header:
+                raise AssertionError(f"{board}: queue access must use the same ISR/task portMUX")
+    else:
+        if "noInterrupts();" not in masked_header or "interrupts();" not in masked_header:
+            raise AssertionError(f"{board}: queue drain must mask ESP8266 interrupts")
+
+    callback = mask_non_code(extract_function(source, "void coinPulseIsr()"))
+    if not re.search(
+        r"coinPulseCapture\s*\.\s*recordFromIsr\s*\(\s*millis\s*\(\s*\)\s*,\s*runDebounceMs\s*\)",
+        callback,
+    ):
+        raise AssertionError(f"{board}: coin ISR must only publish timestamped edge state")
+    if re.search(
+        r"\b(?:Serial|digitalWrite|pinMode|post|String|malloc|calloc|realloc|new|WiFi|HTTPClient|LittleFS|Preferences|psa_)\b",
+        callback,
+    ):
+        raise AssertionError(f"{board}: ISR callback contains a forbidden side effect")
+
+    setup = mask_non_code(extract_function(source, "void setup()"))
+    configure_at = setup.find("configureRuntimePins(")
+    attach_at = setup.find("coinPulseCapture.begin(")
+    connect_at = setup.find("connectSta(")
+    if not (0 <= configure_at < attach_at < connect_at):
+        raise AssertionError(f"{board}: attach coin ISR after pin setup and before network waits")
+    if not re.search(
+        r"coinPulseCapture\.begin\s*\(\s*runCoinPin\s*,\s*runCoinActiveLow\s*\?\s*FALLING\s*:\s*RISING\s*,\s*coinPulseIsr\s*\)",
+        setup,
+    ):
+        raise AssertionError(f"{board}: attach only the configured active coin edge")
+
+    processor = mask_non_code(extract_function(source, "void processCapturedCoinPulses()"))
+    if not re.search(r"coinPulseCapture\s*\.\s*drain\s*\(", processor):
+        raise AssertionError(f"{board}: loop-side processor must drain the ISR queue")
+    overflow = re.search(r"if\s*\(\s*overflow\s*\)\s*\{([^}]*)\}", processor, re.S)
+    if overflow is None or not re.search(r"fsReady\s*=\s*false\s*;", overflow.group(1)) or not re.search(
+        r"pendingReady\s*=\s*true\s*;", overflow.group(1)
+    ):
+        raise AssertionError(f"{board}: overflow must latch a fail-closed session state")
+    if not re.search(r"if\s*\(\s*!insertMode\s*\|\|\s*!fsReady\s*\|\|\s*!activeTarget\.length\s*\(\s*\)\s*\|\|\s*pendingReady\s*\)", processor):
+        raise AssertionError(f"{board}: captured edges must be discarded while admission is denied")
+    if not re.search(r"captured\s*>\s*\(\s*20\s*-\s*pendingPulses\s*\)", processor):
+        raise AssertionError(f"{board}: pending pulse limit must fail closed rather than truncate")
+    if not re.search(r"savePending\s*\(\s*\)", processor):
+        raise AssertionError(f"{board}: admitted capture must persist through the existing pending journal")
+
+    loop = mask_non_code(extract_function(source, "void loop()"))
+    if re.search(r"digitalRead\s*\(\s*runCoinPin\s*\)", loop):
+        raise AssertionError(f"{board}: direct loop sampling must not be the only pulse capture path")
+    if not re.search(r"processCapturedCoinPulses\s*\(\s*\)\s*;\s*web\.handleClient\s*\(", loop):
+        raise AssertionError(f"{board}: drain captured pulses before potentially blocking web handling")
+    poll = _poll_calls(loop)
+    if len(poll) != 1:
+        raise AssertionError(f"{board}: expected exactly one guarded synchronous poll call")
+    if not re.search(
+        r"\(void\)\s*post\s*\(\s*\"poll\"\s*\)\s*;\s*denyRemoteControl\s*\(\s*\)\s*;\s*processCapturedCoinPulses\s*\(\s*\)",
+        loop,
+        re.S,
+    ):
+        raise AssertionError(f"{board}: drain the ISR queue immediately after the blocking poll")
+    if not re.search(r"processCapturedCoinPulses\s*\(\s*\)\s*;", loop):
+        raise AssertionError(f"{board}: loop must consume captured pulse state")
+
+
+def verify_capture_mutations(source: str, header: str, board: str) -> int:
+    def reject(label: str, mutant_source: str, mutant_header: str = header) -> None:
+        try:
+            assert_first_pulse_gap_source(mutant_source, mutant_header, board)
+        except AssertionError:
+            return
+        raise AssertionError(f"{board} {label}: unsafe capture mutation was accepted")
+
+    registration = "coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);"
+    reject("missing-interrupt-registration", source.replace(registration, "// capture registration removed", 1))
+    reject("both-edges-counted", source.replace(registration, "coinPulseCapture.begin(runCoinPin, CHANGE, coinPulseIsr);", 1))
+
+    callback = extract_function(source, "void coinPulseIsr()")
+    callback_without_record = callback.replace(
+        "coinPulseCapture.recordFromIsr(millis(), runDebounceMs);", "(void)millis();", 1
+    )
+    reject("empty-capture-callback", source.replace(callback, callback_without_record, 1))
+    callback_with_side_effect = callback.replace(
+        "coinPulseCapture.recordFromIsr(millis(), runDebounceMs);",
+        "coinPulseCapture.recordFromIsr(millis(), runDebounceMs); Serial.println(\"unsafe ISR\");",
         1,
     )
-    if loop_with_read == loop:
-        raise AssertionError("coin capture fixture could not add loop-visible state")
-    prepared = prepared.replace(loop, loop_with_read, 1)
-    return (
-        prepared
-        + "\nvoid coinIsr() { coinPulseCount++; }\n"
-        + "void phxProbe() { " + registration + " }\n"
+    reject("blocking-or-logging-isr", source.replace(callback, callback_with_side_effect, 1))
+
+    reject(
+        "missing-pre-web-drain",
+        source.replace("processCapturedCoinPulses();\n  web.handleClient();", "web.handleClient();", 1),
+    )
+    reject(
+        "missing-post-poll-drain",
+        source.replace(
+            '(void)post("poll");\n      denyRemoteControl();\n      processCapturedCoinPulses();',
+            '(void)post("poll");\n      denyRemoteControl();',
+            1,
+        ),
     )
 
-
-def verify_interrupt_capture_marker_mutations(source: str, board: str) -> tuple[int, int]:
-    """Recognize real loop-visible coin capture across valid API formatting."""
-    probes = (
-        ("attachInterrupt-space", "attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);"),
-        ("attachInterruptArg-newline", "attachInterruptArg\n(digitalPinToInterrupt(runCoinPin), coinIsr, nullptr, CHANGE);"),
-        ("gpio-isr-newline", "gpio_isr_handler_add\n((gpio_num_t)runCoinPin, coinIsr, nullptr);"),
+    processor = extract_function(source, "void processCapturedCoinPulses()")
+    weakened = processor.replace(
+        "fsReady=false; pendingReady=true;",
+        "fsReady=true; pendingReady=false;",
+        1,
     )
-    for label, registration in probes:
-        mutant = _with_coin_capture_probe(source, registration)
-        try:
-            assert_first_pulse_gap_source(mutant, board)
-        except AssertionError as error:
-            if "coin interrupt capture path changed" not in str(error):
-                raise
-        else:
-            raise AssertionError(f"{board}: valid coin capture mutation not recognized: {label}")
+    reject("overflow-not-fail-closed", source.replace(processor, weakened, 1))
+    reject("unbounded-pulse-capacity", source, header.replace("kMaxPulses = 20", "kMaxPulses = 21", 1))
+    return 8
 
-    # An interrupt attached to a different pin is not coin capture.
-    non_coin_decoys = (
-        ("status-pin-attachInterrupt", "void phxProbe() { attachInterrupt(digitalPinToInterrupt(statusPin), statusIsr, CHANGE); }"),
-        ("status-pin-attachInterruptArg", "void phxProbe() { attachInterruptArg(digitalPinToInterrupt(statusPin), statusIsr, nullptr, CHANGE); }"),
-        ("status-pin-gpio-isr", "void phxProbe() { gpio_isr_handler_add((gpio_num_t)statusPin, statusIsr, nullptr); }"),
+
+def verify_capture_queue_schedule_model() -> int:
+    """Synthetic model: an ISR records edges while loop() is blocked in HTTP."""
+    capacity = 20
+
+    def capture(edges, debounce_ms):
+        count = 0
+        overflow = False
+        last_edge = None
+        for edge in edges:
+            edge &= 0xFFFFFFFF
+            if last_edge is not None and ((edge - last_edge) & 0xFFFFFFFF) <= debounce_ms:
+                continue
+            last_edge = edge
+            if count >= capacity:
+                overflow = True
+            else:
+                count += 1
+        return count, overflow
+
+    poll_start, poll_end = 1502, 5002
+    during_poll = [2000]
+    count, overflow = capture(during_poll, 40)
+    if not (poll_start <= during_poll[0] < poll_end) or count != 1 or overflow:
+        raise AssertionError("single edge during synchronous poll was not retained by the ISR model")
+
+    twenty_pulses = [2000 + (index * 50) for index in range(20)]
+    count, overflow = capture(twenty_pulses, 40)
+    if count != 20 or overflow:
+        raise AssertionError("20-pulse group must fit the bounded ISR queue")
+
+    twenty_one_pulses = [2000 + (index * 50) for index in range(21)]
+    count, overflow = capture(twenty_one_pulses, 40)
+    if count != 20 or not overflow:
+        raise AssertionError("21st pulse must signal overflow instead of silently truncating")
+
+    count, overflow = capture([1000, 1030, 1080], 40)
+    if count != 2 or overflow:
+        raise AssertionError("debounce must reject a 30 ms duplicate and retain the 50 ms edge")
+
+    count, overflow = capture([0xFFFFFFF0, 0x0000001E], 40)
+    if count != 2 or overflow:
+        raise AssertionError("debounce elapsed time must remain correct across millis rollover")
+
+    print(
+        "P0_ISR_CAPTURE_QUEUE_MODEL_PASS cases=5 captured_during_block=1 "
+        "max_group=20 overflow_fail_closed=1 MODEL_ONLY=1"
     )
-    for label, probe in non_coin_decoys:
-        decoy = source + "\n" + probe + "\n"
-        try:
-            assert_first_pulse_gap_source(decoy, board)
-        except AssertionError as error:
-            raise AssertionError(
-                f"{board}: non-coin interrupt was misclassified as coin capture: {label}"
-            ) from error
-
-    # Comments and string literals are not executable capture paths.
-    decoy = source + '\n// attachInterrupt (digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE);\n'
-    decoy += 'const char *note = "gpio_isr_handler_add ((gpio_num_t)runCoinPin";\n'
-    assert_first_pulse_gap_source(decoy, board)
-    return len(probes), len(non_coin_decoys)
-
-
-
-def assert_first_pulse_gap_source(source: str, board: str) -> None:
-    """Confirm the idle blocking-poll path still precedes the first coin sample.
-
-    This is a gap characterization, not an acceptance assertion: no interrupt
-    is attached to the configured coin input, so a pulse beginning while the
-    synchronous poll blocks cannot be sampled by loop(). Unrelated pin ISRs do
-    not satisfy coin capture.
-    """
-    masked_source = mask_non_code(source)
-    if _has_coin_interrupt_capture(masked_source):
-        raise AssertionError(
-            f"{board}: coin interrupt capture path changed; re-evaluate first-pulse model"
-        )
-
-    loop = extract_function(source, "void loop()")
-    calls = _poll_calls(loop)
-    masked_loop = mask_non_code(loop)
-    sample_position = masked_loop.find("digitalRead(runCoinPin)")
-    if len(calls) != 1 or sample_position < 0 or sample_position <= calls[0].end():
-        raise AssertionError(
-            f"{board}: expected the synchronous poll to precede the first loop coin sample"
-        )
-
+    return 5
 
 
 def assert_deny_only_poll_preflight(source: str, board: str) -> None:
@@ -701,9 +678,9 @@ def verify_schedule_model() -> tuple[int, int]:
         raise AssertionError("idle poll must retain the modeled synchronous block")
     verify_idle_poll_pulse_boundary_matrix()
     print(
-        "P0_FIRST_PULSE_IDLE_RAW_SAMPLE_GAP_REPRODUCED "
+        "P0_FIRST_PULSE_RAW_SAMPLE_GAP_BASELINE "
         "pulse_start_ms=2000 pulse_width_ms=40 poll_block_ms=3500 "
-        "samples=0 polls=1 MODEL_ONLY=1 COIN_ADMISSION=DENIED"
+        "samples=0 polls=1 ISR_QUEUE_CAPTURE_REQUIRED=1 MODEL_ONLY=1 COIN_ADMISSION=DENIED"
     )
 
     reference_samples, reference_polls = simulate_loop_schedule(
@@ -749,163 +726,37 @@ def verify_schedule_model() -> tuple[int, int]:
     return pulse_width_ms // period_ms, duration_ms // period_ms
 
 
-def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
-    """A pin registration alone is not a pulse-capture path.
-
-    The callback must publish loop-visible pulse state that the loop consumes.
-    Negative fixtures cover empty/output-only handlers, non-volatile or
-    unconsumed counters, diagnostic-only reads, declaration-only prototypes,
-    and reset-only writes.
-    """
-    probes = (
-        ("empty-handler", "void coinIsr() {}"),
-        ("status-output-only", "void coinIsr() { digitalWrite(statusPin, HIGH); }"),
-        ("nonvolatile-counter", "uint32_t coinPulseCount=0; void coinIsr() { coinPulseCount++; }"),
-        ("volatile-counter-not-consumed", "volatile uint32_t coinPulseCount=0; void coinIsr() { coinPulseCount++; }"),
-        ("prototype-only", "void coinIsr();"),
-    )
-    for label, handler in probes:
-        mutant = (
-            source + "\n" + handler + "\n"
-            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
-        )
-        try:
-            assert_first_pulse_gap_source(mutant, board)
-        except AssertionError as error:
-            if "coin interrupt capture path changed" in str(error):
-                raise AssertionError(
-                    f"{board}: inert coin-pin ISR was misclassified as capture: {label}"
-                ) from error
-            raise
-
-    reset_only_probes = (
-        ("counter-reset-only", "volatile uint32_t coinPulseCount=0;",
-         "void coinIsr() { coinPulseCount=0; }", "coinPulseCount > 0"),
-        ("flag-cleared-only", "volatile bool coinPulsePending=false;",
-         "void coinIsr() { coinPulsePending=false; }", "coinPulsePending"),
-    )
-    for label, declaration, handler, loop_condition in reset_only_probes:
-        prepared = declaration + "\n" + source
-        loop = extract_function(prepared, "void loop()")
-        loop_with_read = loop.replace(
-            "{",
-            "{\n  if (" + loop_condition + ") { }\n",
-            1,
-        )
-        if loop_with_read == loop:
-            raise AssertionError(f"{board}: reset-only fixture could not add loop read: {label}")
-        prepared = prepared.replace(loop, loop_with_read, 1)
-        mutant = (
-            prepared + "\n" + handler + "\n"
-            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
-        )
-        try:
-            assert_first_pulse_gap_source(mutant, board)
-        except AssertionError as error:
-            if "coin interrupt capture path changed" in str(error):
-                raise AssertionError(
-                    f"{board}: reset-only coin-pin ISR was misclassified as capture: {label}"
-                ) from error
-            raise
-
-    # A diagnostic read is not event consumption. The loop must make a
-    # control-flow decision and clear/consume the captured state in that branch.
-    consumption_decoys = (
-        ("diagnostic-only-read", "Serial.println(coinPulseCount);"),
-        ("condition-without-disposition",
-         'if (coinPulseCount > 0) { Serial.println("coin pulse observed"); }'),
-    )
-    for label, loop_statement in consumption_decoys:
-        prepared = "volatile uint32_t coinPulseCount=0;\n" + source
-        loop = extract_function(prepared, "void loop()")
-        loop_with_decoy = loop.replace(
-            "{",
-            "{\n  " + loop_statement + "\n",
-            1,
-        )
-        if loop_with_decoy == loop:
-            raise AssertionError(f"{board}: consumption decoy could not add loop read: {label}")
-        prepared = prepared.replace(loop, loop_with_decoy, 1)
-        mutant = (
-            prepared + "\nvoid coinIsr() { coinPulseCount++; }\n"
-            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
-        )
-        try:
-            assert_first_pulse_gap_source(mutant, board)
-        except AssertionError as error:
-            if "coin interrupt capture path changed" in str(error):
-                raise AssertionError(
-                    f"{board}: non-consuming coin ISR read was misclassified as capture: {label}"
-                ) from error
-            raise
-
-    # A pointer-to-volatile declaration does not make the pointer object volatile.
-    # It must not be mistaken for a scalar ISR counter by the source guard.
-    pointer_prepared = (
-        "uint32_t sampleValue=0;\n"
-        "volatile uint32_t *coinPulsePtr=nullptr;\n"
-        + source
-    )
-    pointer_loop = extract_function(pointer_prepared, "void loop()")
-    pointer_loop_with_read = pointer_loop.replace(
-        "{",
-        "{\n  if (coinPulsePtr != nullptr) { sampleValue = *coinPulsePtr; }\n",
-        1,
-    )
-    if pointer_loop_with_read == pointer_loop:
-        raise AssertionError(f"{board}: pointer decoy could not add loop read")
-    pointer_prepared = pointer_prepared.replace(pointer_loop, pointer_loop_with_read, 1)
-    pointer_decoy = (
-        pointer_prepared
-        + "\nvoid coinIsr() { coinPulsePtr = &sampleValue; }\n"
-        + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
-    )
-    try:
-        assert_first_pulse_gap_source(pointer_decoy, board)
-    except AssertionError as error:
-        if "coin interrupt capture path changed" in str(error):
-            raise AssertionError(
-                f"{board}: pointer-to-volatile decoy was misclassified as scalar coin capture"
-            ) from error
-        raise
-
-    total = len(probes) + len(reset_only_probes) + len(consumption_decoys) + 1
-    print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED {board} cases={total}")
-    return total
-
-
-
 def main() -> int:
     mutation_count = 0
     deny_mutation_count = 0
-    interrupt_mutation_count = 0
-    non_coin_interrupt_decoy_count = 0
-    inert_coin_isr_decoy_count = 0
+    capture_mutation_count = 0
     deadline_mutation_count = 0
+
     for board, path in SKETCHES.items():
         source = path.read_text(encoding="utf-8")
+        header_path = HEADERS[board]
+        header = header_path.read_text(encoding="utf-8") if header_path.exists() else ""
+
         assert_poll_window_guard(source, board)
-        assert_first_pulse_gap_source(source, board)
-        rejected, ignored = verify_interrupt_capture_marker_mutations(source, board)
-        interrupt_mutation_count += rejected
-        non_coin_interrupt_decoy_count += ignored
-        inert_coin_isr_decoy_count += verify_inert_coin_interrupt_decoys(source, board)
+        assert_first_pulse_gap_source(source, header, board)
+        capture_mutation_count += verify_capture_mutations(source, header, board)
         deadline_mutation_count += verify_poll_deadline_refresh_mutations(source, board)
         assert_deny_only_poll_preflight(source, board)
         mutation_count += verify_mutations(source, board)
         deny_mutation_count += verify_deny_only_poll_mutations(source, board)
 
-    print("P0_FIRST_PULSE_GAP_SOURCE_CONFIRMED boards=2 sample_after_poll=1 interrupt_capture=absent")
-    print(f"FIRST_PULSE_INTERRUPT_MARKER_MUTATIONS_REJECTED cases={interrupt_mutation_count}")
-    print(f"FIRST_PULSE_NON_COIN_INTERRUPT_DECOYS_IGNORED cases={non_coin_interrupt_decoy_count}")
-    print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED cases={inert_coin_isr_decoy_count}")
-    print(f"POLL_DEADLINE_REFRESH_MUTATIONS_REJECTED cases={deadline_mutation_count}")
+    capture_model_cases = verify_capture_queue_schedule_model()
     observed, loop_ticks = verify_schedule_model()
+
+    print("P0_FIRST_PULSE_CAPTURE_SOURCE_PASS boards=2 queue=bounded deny_only=1")
+    print(f"FIRST_PULSE_CAPTURE_MUTATIONS_REJECTED cases={capture_mutation_count}")
+    print(f"POLL_DEADLINE_REFRESH_MUTATIONS_REJECTED cases={deadline_mutation_count}")
     print("POLL_WINDOW_DEFERRAL_SOURCE_PASS boards=2")
     print("POLL_DENY_ONLY_PREFLIGHT_SOURCE_PASS boards=2")
     print(f"POLL_DENY_ONLY_PREFLIGHT_MUTATIONS_REJECTED cases={deny_mutation_count}")
     print(f"POLL_WINDOW_DEFERRAL_MUTATIONS_REJECTED cases={mutation_count}")
     print(f"POLL_WINDOW_ACTIVE_SAMPLE_MODEL_PASS period_ms=2 pulse_ms=40 observed_samples={observed} loop_ticks={loop_ticks}")
+    print(f"P0_ISR_CAPTURE_QUEUE_MODEL_CASES={capture_model_cases}")
     print("POLL_WINDOW_PENDING_EVIDENCE_DEFERS_POLL_PASS cases=2")
     print("POLL_WINDOW_DEFERRAL_LAB_PASS MODEL_ONLY=1 HARDWARE_ACCEPTANCE=NOT_TESTED")
     return 0
