@@ -34,6 +34,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
       - 'experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py'
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-01-hw-coin-capture-contract-module-split-utc14.md'
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md'

@@ -2007,3 +2007,12 @@ Recorded: 2026-12-01T12:50Z
 - No firmware/source code changed after 7d06a168; this terminal update is documentation-only. Poll [#46662151303](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46662151303) remains 3/3 PASS and Native [#46662151506](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46662151506) PASS at 7d06.
 - Task-local result: interrupt attachment hardening is **CI VERIFIED**, not HARDWARE ACCEPTED. Coin/relay DENIED. Physical GPIO/electrical acceptance, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
 - Next exact action: CORE publishes authenticated controller producer semantics and golden vectors; QA independently validates parity; MASTER confirms canonical stack; HARDWARE implements only the approved consumer contract.
+
+
+## PHX-HARDWARE UTC14 — current exact task
+
+**Task:** `PHX-HW-COIN-CAPTURE-MODULE-BOUNDARY-20261201T14Z-001` · **PR:** [#394](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/394) OPEN / DRAFT / UNMERGED · **Branch:** `phoenix/hw-coin-capture-contract-modules-20261201-utc14` · **Source SHA:** `ae4c44e9b40d39a9ef3a0ebf5a33c00ffd6a9294`.
+
+The 546-line coin capture lab is split into source-contract checks, deterministic runtime models, and a thin CLI runner. The original source/model function bodies and CLI main body are preserved; six AST boundary mutations are rejected. RED Poll exact-source #46671728332 job 142728480337 failed as intended; GREEN push Poll #46671883410 job 142729042358 and PR Poll #46672044655 job 142729615297 passed exact-source, including the existing 46 source mutations and actual C++ queue host execution for ESP8266/ESP32. PSA 3.3.13 push job 142729041673 passed; remaining PSA and Full terminal results were pending at this checkpoint.
+
+No production sketch, shared API, finance, journal, signer, witness, migration, or COE path changed. Pin-width guard awaits MASTER's canonical stack decision; controller parity remains CORE/QA-owned. Coin/relay DENIED. Physical GPIO/electrical, 150 power cuts, 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
