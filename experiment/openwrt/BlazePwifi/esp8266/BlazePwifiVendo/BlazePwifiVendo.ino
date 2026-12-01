@@ -43,6 +43,16 @@ struct Config {
   uint8_t coinActiveLow;
 };
 
+struct LegacyPendingRecord {
+  uint32_t magic;
+  uint8_t pulses;
+  char nonce[17];
+  char target[33];
+  uint32_t checksum;
+};
+const uint32_t LEGACY_PENDING_MAGIC=0x42504331;
+
+
 Config cfg;
 ESP8266WebServer web(80);
 const uint32_t MAGIC_V1=0x42505731;
@@ -63,14 +73,6 @@ BLAZE_COIN_CAPTURE_ISR_ATTR void coinPulseIsr() {
   coinPulseCapture.recordFromIsr(millis(), runDebounceMs);
 }
 
-struct LegacyPendingRecord {
-  uint32_t magic;
-  uint8_t pulses;
-  char nonce[17];
-  char target[33];
-  uint32_t checksum;
-};
-const uint32_t LEGACY_PENDING_MAGIC=0x42504331;
 BpPendingSequence pendingSequenceState;
 
 String hexDigest(const String &s){
@@ -293,6 +295,13 @@ void denyRemoteControl(){
   applyOutputs();
 }
 
+void failClosedCoinCapture(const char *reason) {
+  fsReady=false;
+  pendingReady=true;
+  denyRemoteControl();
+  Serial.println(reason);
+}
+
 void startSetupAp(){
   if(!setupApName.length()) setupApName="BlazePwifi-Vendo-"+String(ESP.getChipId(),HEX);
   WiFi.mode(WIFI_AP_STA); WiFi.softAP(setupApName.c_str(),cfg.apPass); setupApOn=true; configuredApSince=millis();
@@ -364,8 +373,7 @@ void processCapturedCoinPulses() {
   bool overflow = false;
   coinPulseCapture.drain(&captured, &overflow);
   if (overflow) {
-    fsReady=false; pendingReady=true;
-    Serial.println("CRITICAL: coin pulse ISR queue overflow; admission disabled for this boot.");
+    failClosedCoinCapture("CRITICAL: coin pulse ISR queue overflow; admission disabled for this boot.");
     return;
   }
   if (!captured) return;
@@ -374,8 +382,7 @@ void processCapturedCoinPulses() {
     return;
   }
   if (pendingPulses > 20 || captured > (20 - pendingPulses)) {
-    fsReady=false; pendingReady=true;
-    Serial.println("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");
+    failClosedCoinCapture("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");
     return;
   }
   for (uint8_t i=0; i<captured; ++i) {
@@ -384,15 +391,13 @@ void processCapturedCoinPulses() {
       pendingTarget=activeTarget;
     }
     if (pendingTarget != activeTarget) {
-      fsReady=false; pendingReady=true;
-      Serial.println("CRITICAL: captured pulse target changed; admission disabled.");
+      failClosedCoinCapture("CRITICAL: captured pulse target changed; admission disabled.");
       return;
     }
     ++pendingPulses;
     lastEdge=millis();
     if (!savePending()) {
-      fsReady=false; pendingReady=true;
-      Serial.println("CRITICAL: failed to persist captured coin pulse; relay disabled.");
+      failClosedCoinCapture("CRITICAL: failed to persist captured coin pulse; relay disabled.");
       return;
     }
   }

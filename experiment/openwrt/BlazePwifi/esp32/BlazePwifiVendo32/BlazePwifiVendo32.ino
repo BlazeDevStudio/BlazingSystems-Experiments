@@ -294,6 +294,13 @@ void denyRemoteControl(){
   applyOutputs();
 }
 
+void failClosedCoinCapture(const char *reason) {
+  fsReady=false;
+  pendingReady=true;
+  denyRemoteControl();
+  Serial.println(reason);
+}
+
 void startSetupAp(){
   if(setupApName.isEmpty()) setupApName="BlazePwifi-Vendo32-"+String((uint32_t)(ESP.getEfuseMac() & 0xffffffffULL),HEX);
   WiFi.mode(WIFI_AP_STA); WiFi.softAP(setupApName.c_str(),cfg.apPass.c_str()); setupApOn=true; configuredApSince=millis();
@@ -370,8 +377,7 @@ void processCapturedCoinPulses() {
   bool overflow = false;
   coinPulseCapture.drain(&captured, &overflow);
   if (overflow) {
-    fsReady=false; pendingReady=true;
-    Serial.println("CRITICAL: coin pulse ISR queue overflow; admission disabled for this boot.");
+    failClosedCoinCapture("CRITICAL: coin pulse ISR queue overflow; admission disabled for this boot.");
     return;
   }
   if (!captured) return;
@@ -380,8 +386,7 @@ void processCapturedCoinPulses() {
     return;
   }
   if (pendingPulses > 20 || captured > (20 - pendingPulses)) {
-    fsReady=false; pendingReady=true;
-    Serial.println("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");
+    failClosedCoinCapture("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");
     return;
   }
   for (uint8_t i=0; i<captured; ++i) {
@@ -390,15 +395,13 @@ void processCapturedCoinPulses() {
       pendingTarget=activeTarget;
     }
     if (pendingTarget != activeTarget) {
-      fsReady=false; pendingReady=true;
-      Serial.println("CRITICAL: captured pulse target changed; admission disabled.");
+      failClosedCoinCapture("CRITICAL: captured pulse target changed; admission disabled.");
       return;
     }
     ++pendingPulses;
     lastEdge=millis();
     if (!savePending()) {
-      fsReady=false; pendingReady=true;
-      Serial.println("CRITICAL: failed to persist captured coin pulse; relay disabled.");
+      failClosedCoinCapture("CRITICAL: failed to persist captured coin pulse; relay disabled.");
       return;
     }
   }
