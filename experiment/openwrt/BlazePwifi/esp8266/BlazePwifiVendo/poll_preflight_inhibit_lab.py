@@ -536,10 +536,17 @@ def verify_board(name: str, path: Path):
     # must be rejected, not hidden by the first guarded site.
     poll_matches = _poll_call_matches(loop)
     poll_at = poll_matches[0].start() if poll_matches else -1
-    sample_at = mask_non_code(loop).find("digitalRead(runCoinPin)", poll_at)
-    if poll_at < 0 or sample_at < 0:
+    masked_loop = mask_non_code(loop)
+    after_poll_anchor = masked_loop.find("digitalRead(runCoinPin)", poll_at)
+    if after_poll_anchor < 0 and poll_at >= 0:
+        # ISR-capture sketches have no loop digitalRead. Place the unguarded
+        # request after the guarded poll block and before pending processing.
+        pending_match = re.search(r"\\bif\\s*\\(\\s*pendingPulses\\s*&&", masked_loop[poll_at:])
+        if pending_match is not None:
+            after_poll_anchor = poll_at + pending_match.start()
+    if poll_at < 0 or after_poll_anchor < 0:
         raise AssertionError(f"{name}: cannot place unguarded second-poll mutation")
-    mutated_loop = loop[:sample_at] + '    post("poll");\n    ' + loop[sample_at:]
+    mutated_loop = loop[:after_poll_anchor] + '    post("poll");\\n    ' + loop[after_poll_anchor:]
     try:
         poll_guard_locations(mutated_loop)
     except AssertionError:
