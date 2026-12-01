@@ -67,3 +67,15 @@ The focused Poll workflow now runs the module-boundary contract before the runti
 - **Next exact action:** rerun Poll/Full on this docs successor, confirm freshness/HND-0700, and record the QA-owned controller-parity outcome. Request independent QA review; keep #395 DRAFT and unmerged.
 
 Updated UTC: 2026-12-01T17:53:52.192Z
+
+
+## PHX-HARDWARE UTC18 follow-up — terminal docs-head Full evidence
+
+- **Source/test HEAD:** `ab537704ddaed1fe0bb49a10ec9d9dd0e1314cd0`; prior docs head `f19d9167b220a3976f87dc510111465007cd7879`; PR #395 remains OPEN / DRAFT / UNMERGED, child of #393 at `da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- **Focused Poll:** docs-head [#46708528331](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46708528331) PASS 3/3. Exact-source job confirms module boundary PASS, 8 module-bypass mutations rejected, and shared process-runner timeout/process-tree failure injections PASS. Handover sync and append-only ledger checks PASS.
+- **Full:** docs-head [#46708528485](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46708528485), terminal attempt 3. Mandatory handover freshness, HND-0700, CI-0701, static and pre-parity validation PASS. QA-owned Controller protocol parity step 14 FAILS. All 14/14 target/platform jobs PASS after targeted retries: ESP32 and ESP8266 core installation initially hit transient HTTP 618, then their retry jobs completed compile/build successfully; Android and all OpenWrt target jobs PASS. Update bundle, simulations, production signing handoff, release and publication stages were skipped.
+- **Native synthetic journal:** NOT RUN; no journal or financial behavior changed.
+- **Interpretation:** this is CI VERIFIED for host-side runtime GPIO lab structure/process bounds and target build matrix only. The parity failure remains a separate QA/CORE contract blocker; do not weaken deny-default or add an unapproved signature. Physical UART/electrical behavior, 150 controlled power cuts, 30-device/24-hour soak, protected signer/witness, migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED. Coin and relay remain DENIED; PRODUCTION NO-GO.
+- **Next exact action:** next activation revalidates the latest branch/PR heads and Full evidence; QA/CORE must resolve Controller protocol parity under Master coordination. Keep PR #395 DRAFT and unmerged.
+
+Updated UTC: 2026-12-01T18:02:09.006Z
