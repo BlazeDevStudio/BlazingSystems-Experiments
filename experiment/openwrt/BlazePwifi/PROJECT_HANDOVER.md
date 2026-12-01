@@ -2074,3 +2074,54 @@ The production correction is in `036e74a4271b3fecb4538f5cf97588f565b70d6e`; foll
 PR #394 remains a separate cleanup child based on former #393@4ea9fe; it is not automatically restacked. PRs #239, #254 and #283 remain separate open/unmerged stacks and were not modified. Cleanup #266 remains open / 0-of-7; COE #26 remains FROZEN / NO STAGING. The private Drive registry v11 was not available through the exposed connectors; Library search did not recover the canonical v11 file, and no older snapshot was substituted.
 
 **Next exact action:** QA replaces the lexical parity check with an independently reviewed deny-only semantic contract; CORE publishes authenticated revision semantics/golden vectors; MASTER refreshes the role/integration matrix. HARDWARE keeps #393 DRAFT and does not insert a placeholder field or take ownership of those contracts. No merge, rebase, force-push, flash, reset, live payment, migration, signing, release tag, deployment or cutover occurred.
+
+
+---
+
+## PHX-HARDWARE UTC17 — ESP32 UART0 runtime-pin reservation
+
+**Recorded:** 2026-12-01T17:02Z  
+**Master source:** [UTC16 ESP32 UART0 reservation report](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/blob/37558258b4468195f9aa75e4663ff6bfa32a7d92/coordination/phoenix/PHX_MASTER_UTC16_20261201_HW393_ESP32_UART0_RESERVATION_AND_COE26_REVALIDATION.md)  
+**Master-assigned task ID:** not supplied; recorded as `null` in BLAZE-COMMS/1  
+**Related completed task:** PHX-HW-GPIO-PRE-NARROWING-GUARD-20261201T15Z-001  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393) — OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-first-pulse-capture-restack-20261201-utc13-irq-attach-guard`  
+**Exact source/test HEAD:** `75f42049b76948ed47ccb256fc68d9ca88b12cab`  
+**Base:** #392@ `c108f2c536eeeb2d14f08f92dfc0b2697e06dc8e`
+
+### Implemented source correction
+
+Master identified that ESP32 `Serial.begin(115200)` uses default UART0 TX=GPIO1 and RX=GPIO3, while the runtime-role validator and direct capture guard did not reserve either pin. Hardware now:
+
+- Rejects GPIO1 and GPIO3 in `validRuntimePins` for every ESP32 coin, relay and LED role.
+- Rejects GPIO1 and GPIO3 in `CoinPulseCapture::isSupportedCoinPin` before `digitalPinToInterrupt` or interrupt attachment.
+- Preserves the existing GPIO2 LED-only default exception; does not remap `Serial.begin`, enable coin/relay, or change controller/finance APIs.
+- Leaves the existing ESP8266 UART0 restrictions intact and adds exact per-pin mutation checks for both board headers.
+
+Source correction commit: `b626b8fbf0975d4d266768b6c40d66bdcc0fbbaa`. Test-first commit: `08e34f2193e72a71603ebe014ea8978334090eb1`. Test-contract corrections: `55d9584db68d2ecfc1e6cf6991d19f90b88f0619` and `75f42049b76948ed47ccb256fc68d9ca88b12cab`.
+
+### Test-first and regression coverage
+
+- Test-first RED at `08e34f2`: Poll exact-source job `142818575789` failed at the capture source-contract gate because ESP32 GPIO1/GPIO3 exclusions were absent. The runtime-role, direct-begin and no-side-effect cases were added before the firmware guard.
+- The first source-fix run exposed a false-positive mutation matcher: substring `pin != 1` also matched `pin != 15`. The matcher now uses exact word-boundary regexes and mutation-tests GPIO1 and GPIO3 separately on both ESP8266 and ESP32.
+- `runtime_pin_config_lab.py` tests GPIO1/GPIO3 in all six ESP32 role positions, removes the combined UART0 role guard as a mutation, and compiles the actual `configureRuntimePins` function with GPIO/pinMode counters; every invalid UART0 tuple must return with zero effects.
+- `coin_pulse_capture_contract.py` requires exact GPIO1/GPIO3 exclusions and mutation-tests removal of each capture guard on both boards.
+- `coin_pulse_capture_host_test.cpp` includes GPIO1/GPIO3 in the invalid ESP32 pin set; direct `begin()` must reject before interrupt mapping/attachment.
+- The default ESP32 tuple (coin 27, relay 26, LED 2) remains accepted; no coin/relay actuation is enabled.
+
+### Exact-head evidence at `75f42049b76948ed47ccb256fc68d9ca88b12cab`
+
+- Poll [#46697743199](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46697743199): **PASS 3/3** — exact-source job `142822365429`, ESP32 PSA 3.3.13 job `142822364907`, ESP32 PSA 4.0.0 job `142822365339`.
+- Native synthetic journal [#46697743289](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46697743289): **PASS**, job `142822472575`.
+- Full [#46697743151](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46697743151): CI-0701 **PASS**; validation stops at mandatory handover freshness because this source/test HEAD had not yet been recorded; target/platform matrix **14/14 PASS**. Controller parity was not reached in this run. The prior docs-head Full [#46695204187](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46695204187) had freshness/HND-0700 PASS and failed the separate QA-owned Controller protocol parity step 14, with 14/14 target builds PASS.
+
+### Classification and boundaries
+
+- ESP32 UART0 runtime-role and direct-capture exclusion: **CI VERIFIED / HOST ONLY** at `75f42049b76948ed47ccb256fc68d9ca88b12cab`.
+- ESP32 PSA 3.3.13 and 4.0.0 compatibility: **CI VERIFIED**; native synthetic journal: **CI VERIFIED**; target/platform build matrix: **14/14 CI VERIFIED**.
+- Full current-head integration: **NOT VERIFIED** until handover freshness is rerun at the docs successor; previous docs-head parity remains a QA-owned blocker. QA independent verification of UART0 roles/capture is **PENDING**.
+- Physical UART0 serial-line, relay/LED electrical pulse/recovery and device behavior: **NOT TESTED**. 150 controlled power cuts and 30-device/24-hour soak: **NOT TESTED**. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent release signoff: **NOT ACCEPTED**.
+- Coin and relay remain **DENIED**. HARDWARE ACCEPTED: **NO**. PRODUCTION READY: **NO-GO**.
+
+**Next exact action:** rerun Poll/Native/Full on this handover successor; confirm mandatory freshness/HND-0700 passes and Full reaches the QA-owned parity gate; request independent QA source-linked and compiled negative verification of GPIO1/GPIO3. Keep #393 DRAFT; do not merge, flash, reset, migrate, sign, tag, deploy or cut over.
