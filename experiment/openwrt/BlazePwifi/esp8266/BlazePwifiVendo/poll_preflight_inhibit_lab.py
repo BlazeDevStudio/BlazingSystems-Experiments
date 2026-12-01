@@ -369,11 +369,11 @@ def verify_capture_drain_after_poll_mutation(name: str, source: str) -> None:
     if "processCapturedCoinPulses" not in masked_loop:
         return  # Legacy loop-sampling sketches retain the digitalRead check above.
 
-    poll = re.search(r'\\(void\\)\\s*post\\s*\\(\\s*"poll"\\s*\\)\\s*;', masked_loop)
+    poll = re.search(r'\(void\)\s*post\s*\(\s*"poll"\s*\)\s*;', masked_loop)
     if poll is None:
         raise AssertionError(f"{name}: cannot locate poll call for capture-drain mutation")
     drain = re.search(
-        r"\\bprocessCapturedCoinPulses\\s*\\(\\s*\\)\\s*;",
+        r"\bprocessCapturedCoinPulses\s*\(\s*\)\s*;",
         masked_loop[poll.end():],
     )
     if drain is None:
