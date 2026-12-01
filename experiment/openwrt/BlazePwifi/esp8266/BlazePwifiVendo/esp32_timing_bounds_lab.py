@@ -581,17 +581,24 @@ def main() -> None:
 
     validate_boot_fail_closed_contract(source)
     setup = extract_function(source, "void setup()")
-    deny_anchor = r"  denyRemoteControl\(\);\r?\n  setupPortal\(\); connectSta\(\);"
-    removed_deny, removed_count = re.subn(deny_anchor, "  setupPortal(); connectSta();", setup, count=1)
+    deny_anchor = re.compile(
+        r"  denyRemoteControl\(\);\r?\n"
+        r"(?P<capture>  coinPulseCapture\.begin\([^;]*\);\r?\n)?"
+        r"  setupPortal\(\); connectSta\(\);"
+    )
+    removed_deny, removed_count = deny_anchor.subn(
+        lambda match: f"{match.group('capture') or ''}  setupPortal(); connectSta();",
+        setup,
+        count=1,
+    )
     if removed_count != 1:
         raise AssertionError("ESP32_BOOT_DENY_FAIL: removal mutation anchor missing")
     expect_rejected(
         lambda: validate_boot_fail_closed_contract(source.replace(setup, removed_deny, 1)),
         "BOOT_DENY_REMOVED",
     )
-    late_deny, late_count = re.subn(
-        deny_anchor,
-        "  setupPortal(); connectSta();\n  denyRemoteControl();",
+    late_deny, late_count = deny_anchor.subn(
+        lambda match: f"{match.group('capture') or ''}  setupPortal(); connectSta();\n  denyRemoteControl();",
         setup,
         count=1,
     )
