@@ -1,3 +1,14 @@
+## PHX-MASTER UTC01 latest in-hour correction — HARDWARE #389 handover docs refreshed at 3d4f75fc (2026-12-01T01:59:34.256Z)
+
+The live HARDWARE PR #389 advanced to docs HEAD `3d4f75fc48c1cc4d44d760a540ccd41ed0412ee4`, commit `docs(hw): reconcile coin-pin interrupt guard evidence`, parent `3ccfaa8eeda50508e90181fef749fc3f79749a79`. It changes only four Hardware-owned handover files: `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`, `docs/handover/2026-12-01-hw-interrupt-marker-lexer-guard-utc01.md`, `docs/handover/CHANGE_LEDGER.md`, and `docs/handover/CURRENT_STATE.md`. MASTER did not edit them. The exact `PROJECT_HANDOVER.md` blob is `181114d6025c7b5661b9a8021afa99f4c9df41ed`; its new UTC01 section records the coin-pin matcher false-positive, corrected source commit `3ccfaa8e`, exact-source Poll/Native evidence, and explicitly says the pre-sync Full failed because the docs refresh had not yet occurred.
+
+Exact-head CI at `3d4f75fc`:
+- Native [#46557468645](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557468645): PASS.
+- Poll [#46557468678](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557468678): IN PROGRESS.
+- Full [#46557468860](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46557468860): IN PROGRESS.
+No exact-head Poll/Full conclusion is claimed. Previous `3ccfaa8e` Poll/Native PASS and Full cancellation at handover freshness are historical, not transferable. The new docs should address the specific `PROJECT_HANDOVER.md` freshness failure, but only the new exact-head Full can verify that. At readback, PR #389 description still cites `e455d1f` and P0 #177 still cites `58bd980`; HARDWARE owns refreshing those pointers after exact-head CI.
+
+---
 ## PHX-MASTER UTC01 latest in-hour correction — HARDWARE #389 advanced to 3ccfaa8e (2026-12-01T01:56:12.490Z)
 
 The live HARDWARE PR #389 head advanced again after the 14ca1c35 audit. Current exact HEAD is `3ccfaa8eeda50508e90181fef749fc3f79749a79`, parent `14ca1c3543c9a62c999f557092de44c6ff91d4b9`, commit `fix(hw): correct coin-pin matcher escaping`. Its only changed path remains the Hardware-owned `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py`; MASTER made no Hardware source change.
