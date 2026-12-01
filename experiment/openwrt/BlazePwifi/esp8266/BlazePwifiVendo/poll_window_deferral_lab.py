@@ -728,9 +728,9 @@ def verify_schedule_model() -> tuple[int, int]:
 def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
     """A pin registration alone is not a pulse-capture path.
 
-    The callback must actually publish loop-visible pulse state. These
-    negative fixtures catch empty, output-only, non-volatile and unused
-    counters, plus a declaration without a definition.
+    The callback must actually publish loop-visible pulse state. Negative
+    fixtures cover empty/output-only handlers, non-volatile or unconsumed
+    counters, declaration-only prototypes, and reset-only writes.
     """
     probes = (
         ("empty-handler", "void coinIsr() {}"),
@@ -752,8 +752,40 @@ def verify_inert_coin_interrupt_decoys(source: str, board: str) -> int:
                     f"{board}: inert coin-pin ISR was misclassified as capture: {label}"
                 ) from error
             raise
-    print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED {board} cases={len(probes)}")
-    return len(probes)
+
+    reset_only_probes = (
+        ("counter-reset-only", "volatile uint32_t coinPulseCount=0;",
+         "void coinIsr() { coinPulseCount=0; }", "coinPulseCount > 0"),
+        ("flag-cleared-only", "volatile bool coinPulsePending=false;",
+         "void coinIsr() { coinPulsePending=false; }", "coinPulsePending"),
+    )
+    for label, declaration, handler, loop_condition in reset_only_probes:
+        prepared = declaration + "\n" + source
+        loop = extract_function(prepared, "void loop()")
+        loop_with_read = loop.replace(
+            "{",
+            "{\n  if (" + loop_condition + ") { }\n",
+            1,
+        )
+        if loop_with_read == loop:
+            raise AssertionError(f"{board}: reset-only fixture could not add loop read: {label}")
+        prepared = prepared.replace(loop, loop_with_read, 1)
+        mutant = (
+            prepared + "\n" + handler + "\n"
+            + "void phxProbe() { attachInterrupt(digitalPinToInterrupt(runCoinPin), coinIsr, CHANGE); }\n"
+        )
+        try:
+            assert_first_pulse_gap_source(mutant, board)
+        except AssertionError as error:
+            if "coin interrupt capture path changed" in str(error):
+                raise AssertionError(
+                    f"{board}: reset-only coin-pin ISR was misclassified as capture: {label}"
+                ) from error
+            raise
+
+    total = len(probes) + len(reset_only_probes)
+    print(f"FIRST_PULSE_INERT_COIN_ISR_DECOYS_IGNORED {board} cases={total}")
+    return total
 
 
 
