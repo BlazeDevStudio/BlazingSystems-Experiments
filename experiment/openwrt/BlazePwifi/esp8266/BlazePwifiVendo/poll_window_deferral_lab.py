@@ -137,7 +137,7 @@ def verify_poll_deadline_refresh_mutations(source: str, board: str) -> int:
         raise AssertionError(f"{board}: expected one poll call for deadline mutation setup")
 
     masked_loop = mask_non_code(loop)
-    update_pattern = re.compile(r"\\blastPoll\\s*=\\s*millis\\s*\\(\\s*\\)\\s*;")
+    update_pattern = re.compile(r"\blastPoll\s*=\s*millis\s*\(\s*\)\s*;")
     updates = [
         match for match in update_pattern.finditer(masked_loop)
         if match.start() > polls[0].end()
@@ -152,7 +152,7 @@ def verify_poll_deadline_refresh_mutations(source: str, board: str) -> int:
     missing_refresh = source.replace(loop, without_refresh, 1)
     refreshed_before_poll = (
         without_refresh[:polls[0].start()]
-        + "lastPoll=millis();\\n"
+        + "lastPoll=millis();\n"
         + without_refresh[polls[0].start():]
     )
     early_refresh = source.replace(loop, refreshed_before_poll, 1)
@@ -172,6 +172,7 @@ def verify_poll_deadline_refresh_mutations(source: str, board: str) -> int:
             f"{board}: unsafe poll deadline mutation accepted: {label}"
         )
     return len(mutations)
+
 
 def should_poll(connected: bool, due: bool, insert_mode: bool,
                 pending_pulses: int, pending_ready: bool) -> bool:
