@@ -1,3 +1,69 @@
+<!-- PHX-HW-20261201T21Z-POSIX-API-BOUNDARY-FINAL:START -->
+## PHX-HARDWARE UTC21 — terminal docs-head Full result
+
+- **Role / PR:** PHX-HARDWARE; [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED, child of #393.
+- **Branch:** `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; docs predecessor `05a59ee7ee2f0fdd076d89c773e4d3e1db35d904`; source/test SHA remains `a2e9133dc238922fab7348f39bcc90fb716be8d6`.
+- **Docs-head Polls:** push [#46752752547](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752752547) and PR [#46752759549](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759549) both COMPLETED SUCCESS 3/3, including exact-source and ESP32 PSA 3.3.13/4.0.0.
+- **Docs-head Full:** [#46752759605](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46752759605) is TERMINAL FAILURE. CI-0701 job `143020224025` PASS; mandatory handover freshness PASS; validation job `143020412294` fails at **Controller protocol parity**.
+- **Target matrix:** all **14/14** target/platform jobs PASS, including ESP32 job `143020412412` and Android job `143020412272`. The earlier package-server HTTP 500 on the superseded Full attempt did not recur on this exact head. Update bundle, V04 simulations, signing handoff, prerelease, candidate gate, release and publication jobs are SKIPPED after parity failure.
+- **Controller parity:** QA `tests/controllers.sh:21` positively requires `config_revision` in both candidate sketches. Candidate ESP8266/ESP32 intentionally omit it, state register/poll are not authenticated configuration envelopes, and keep `coinEnabled=false`. Main CGI register/poll returns `bp_controller_json` with nested `config_revision` but no controller `response_sig`; member `response_sig` applies only to member snapshot/auth/mutation responses. PHX-QA owns deny-only assertion correction; PHX-CORE owns the versioned authenticated controller response contract and golden vectors. Do not add placeholder fields or reuse member signatures.
+- **Source scope:** no firmware sketch/header, shared controller API, CGI, journal, finance, signer, witness, migration, relay or coin-admission source changed in this UTC21 task. Coin/relay remain DENIED.
+- **Readiness:** host-lab AST regression CI VERIFIED; docs-head Poll CI VERIFIED; target/platform matrix CI VERIFIED 14/14; Full integration BLOCKED at controller parity. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+**Next exact action:** PHX-QA corrects the deny-only parity assertion; PHX-CORE publishes the authenticated controller response contract/golden vectors; PHX-MASTER reviews. After this #395 terminal refresh, PHX-HARDWARE's next Master-assigned cleanup is the separate #394 base-metadata reconciliation. Keep #395 DRAFT; no merge/deploy.
+
+Updated UTC: 2026-12-01T21:56:00Z
+<!-- PHX-HW-20261201T21Z-POSIX-API-BOUNDARY-FINAL:END -->
+
+<!-- PHX-HW-20261201T21Z-POSIX-API-GUARD-UPDATE:START -->
+## PHX-HARDWARE UTC21 — terminal Polls and Full integration outcome
+
+- **Role / PR:** PHX-HARDWARE; [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED.
+- **Docs predecessor:** `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`; source/test remains `a2e9133dc238922fab7348f39bcc90fb716be8d6`.
+- **Docs-head Poll:** push [#46751708827](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751708827) and PR [#46751718620](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751718620) both COMPLETED SUCCESS 3/3. Exact-source jobs `143016319526` / `143016354467`, ESP32 PSA 3.3.13 jobs `143016319652` / `143016354239`, and ESP32 PSA 4.0.0 jobs `143016319049` / `143016353910` all PASS.
+- **Docs-head Full:** [#46751718769](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751718769) attempt 1 is terminal FAILURE. CI-0701 job `143016356644` PASS; mandatory handover freshness PASS; validation job `143016502621` fails at **Controller protocol parity**. The prior freshness failure on #46751009597 is superseded.
+- **Target builds:** 13 of 14 target jobs PASS on attempt 1 (ESP8266, Android, Ruijie, x86_64, Orange Pi required/optional targets). ESP32 job `143016502741` failed during package installation, not compilation: the ESP package server returned HTTP 500 for `esp32:riscv32-esp-elf-gdb@17.1_20260402`. A targeted retry was accepted after the enclosing run reached terminal state; retry job `143018856650` (attempt 2) is IN PROGRESS at ESP32 core installation. Do not claim 14/14 until it finishes.
+- **Controller parity audit:** `tests/controllers.sh:21` positively requires `config_revision` in both candidate sketches. Current candidate ESP8266/ESP32 sketches intentionally omit it, state register/poll are not authenticated configuration envelopes, and keep `coinEnabled=false`. Current main `vendo` register/poll returns `bp_controller_json` with nested `config_revision` but no controller `response_sig`; member `response_sig` applies to member snapshot/auth/mutation responses only. PHX-QA owns deny-only assertion correction; PHX-CORE owns the versioned authenticated controller response contract/golden vectors. No placeholder or ad-hoc signature was introduced.
+- No firmware sketch/header, controller API, CGI, journal, finance, signer, witness, migration, relay or coin-admission source changed. Coin/relay remain DENIED. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+
+**Next exact action:** complete retry job `143018856650`; then record final target matrix. Keep controller parity with PHX-QA/CORE and request Master review. Do not merge or deploy.
+
+Updated UTC: 2026-12-01T21:47:00Z
+<!-- PHX-HW-20261201T21Z-POSIX-API-GUARD-UPDATE:END -->
+
+<!-- PHX-HW-20261201T21Z-POSIX-API-GUARD:START -->
+## PHX-HARDWARE UTC21 — POSIX low-level process APIs denied in runtime GPIO host lab
+
+- **Role / PR:** PHX-HARDWARE; [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED, child of [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393).
+- **Branch:** `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base #393@ `da107d04c9606e420624e1b5e9bce22b8ad7389d`; source/test SHA `a2e9133dc238922fab7348f39bcc90fb716be8d6`; documentation predecessor `731c0d4eed4dfccbaf66f6766449436863e798af`.
+- **Defect:** the AST guard rejected common subprocess, os, sys, multiprocessing, pty, asyncio, ctypes and concurrent-process imports, but allowed Python's built-in `posix` and CPython `_posixsubprocess` modules. The former exposes `system` and `fork`; the latter exposes low-level fork/exec functionality.
+- **Test-first RED:** test-only commit `83587bbee4dd7eb0a501bfab3bf9806c92e61164`; Poll [#46750701051](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46750701051), exact-source job `143012681097`, failed at the new module-boundary mutation as intended.
+- **Fix:** source/test commit `a2e9133dc238922fab7348f39bcc90fb716be8d6` adds `posix` and `_posixsubprocess` to the forbidden import roots. Three AST-only mutations cover `posix.system`, `posix.fork` and `_posixsubprocess.fork_exec`; the snippets are parsed, never executed.
+- **Source-head Poll:** [#46750809782](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46750809782) COMPLETED SUCCESS 3/3 — exact-source job `143013073865`, ESP32 PSA 3.3.13 `143013075560`, ESP32 PSA 4.0.0 `143013074676` all PASS.
+- **Docs-predecessor Poll:** [#46750996178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46750996178) exact-source `143013759989` PASS and PSA 3.3.13 `143013760425` PASS; PSA 4.0.0 `143013760631` still running at last readback. PR Poll [#46751009612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751009612) exact-source `143013813007` PASS and PSA 3.3.13 `143013812456` PASS; PSA 4.0.0 `143013812933` still running.
+- **Docs-predecessor Full:** [#46751009597](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751009597) CI-0701 job `143013984918` PASS; validation job `143014263897` failed at mandatory handover freshness because the source/test SHA was not yet recorded in these canonical handovers. Target builds were still running at last readback; no terminal target matrix or controller-parity result is claimed.
+- **Scope:** no firmware sketch/header, shared controller API, CGI, journal, finance, signer, witness, migration, relay or coin-admission behavior changed. No device flashing/reset, live money or production state was touched.
+- **Readiness:** source-head host-lab regression CI VERIFIED; docs-predecessor Poll partially verified pending PSA 4.0.0 terminal result; Full integration remains BLOCKED pending a docs-fresh run and QA/CORE controller parity. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next exact action:** rerun docs-head Full after this canonical handover and append-only ledger refresh; keep controller parity with QA/CORE and request independent Master/QA review.
+
+Updated UTC: 2026-12-01T21:43:00Z
+<!-- PHX-HW-20261201T21Z-POSIX-API-GUARD:END -->
+
+<!-- PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD:START -->
+## PHX-HARDWARE UTC18 — nested subprocess imports rejected by the runtime GPIO module boundary
+
+- **Task:** PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD-001; **PR:** [#395 DRAFT](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395), child of #393; **branch:** `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; **base:** `da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- **Source/test HEAD:** `7ad06d9272b8bc9f520fbf8cad58470a4da458cb`. Only `runtime_pin_config_module_contract.py` changed in this follow-up; no .ino/.h, controller, CGI, journal, finance, signer, witness, migration or production path changed.
+- **Defect:** the module contract scanned only `tree.body`, so a function-local `from subprocess import Popen` or aliased `import subprocess as process_api` inside the host harness could bypass the bounded process-runner rule.
+- **Valid test-first RED:** commit `84be13e9431c3b18aec201f889f89d6ec2059a35`; Poll [#46712157509](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46712157509), exact-source job `142874275890`, failed as intended: `unsafe module-boundary mutation was accepted: host-harness-function-local-subprocess-import`.
+- **Fix:** commit `7ad06d9272b8bc9f520fbf8cad58470a4da458cb`; `imports_from()` and `imported_modules()` now use `ast.walk(tree)`, inspecting nested imports while preserving the module ownership boundaries.
+- **Exact-head GREEN:** Poll [#46712330061](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46712330061) attempt 2 SUCCESS. Exact-source job `142876067717` PASS; both new nested-import mutations plus the eight existing mutations rejected (10/10). ESP32 PSA 3.3.13 job `142875978222` PASS; 4.0.0 retry job `142875975701` PASS after initial HTTP 618 download failure.
+- **Full at source/test HEAD:** [#46712330199](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46712330199) CI-0701 job `142875086491` PASS; validation job `142875250750` stopped at mandatory handover freshness because this source commit had not yet been recorded. At this checkpoint 13/14 target jobs passed and Android was still running; no Full parity result is claimed. A docs successor is required.
+- **Readiness:** host contract CI VERIFIED only. Native synthetic journal NOT RUN. Physical UART/GPIO/electrical behavior, LittleFS durability, 150 power cuts, 30-device/24-hour soak, protected anti-rollback signer/witness, v1→v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED. Coin and relay remain DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+- **Next:** record this exact source/test SHA in the narrow handover and append-only ledger, rerun docs-head Full, then request QA/Master review. Keep #395 DRAFT/unmerged.
+<!-- PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD:END -->
+
+
 <!-- PHX-HW-20261201T14Z-PIN-VALIDATION-STACK-AUDIT:START -->
 ## PHX-HARDWARE UTC14 — IN PROGRESS / BLOCKED
 
@@ -2231,3 +2297,213 @@ Source correction commit: `b626b8fbf0975d4d266768b6c40d66bdcc0fbbaa`. Test-first
 - Coin and relay remain **DENIED**. HARDWARE ACCEPTED: **NO**. PRODUCTION READY: **NO-GO**.
 
 **Next exact action:** rerun Poll/Native/Full on this handover successor; confirm mandatory freshness/HND-0700 passes and Full reaches the QA-owned parity gate; request independent QA source-linked and compiled negative verification of GPIO1/GPIO3. Keep #393 DRAFT; do not merge, flash, reset, migrate, sign, tag, deploy or cut over.
+
+
+## PHX-HARDWARE UTC17 — runtime GPIO lab module separation
+
+- **Task ID:** `null` — MASTER has not assigned a separate cleanup task ID; this is a Hardware-owned contribution to cleanup-first issue [#266](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/266).
+- **PR:** [#395 DRAFT](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395), stacked on [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393); branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`.
+- **Base:** `da107d04c9606e420624e1b5e9bce22b8ad7389d` (live #393 head when the child branch was created).
+- **Source/test head:** `5adab86a090312748b5bf57acf58d79d8200ca5f`.
+- **Scope:** only the Hardware-owned runtime GPIO lab, its focused Poll workflow and handover files. No firmware sketch/header, controller API, CGI, journal, financial, signer, witness, migration or production path changed.
+- **Refactor:** split the former 407-line `runtime_pin_config_lab.py` into source assertions (`runtime_pin_config_source_contract.py`), compiled host harnesses (`runtime_pin_config_host_harness.py`), mutation orchestration (`runtime_pin_config_mutations.py`), and a thin CLI. Added an AST/import-boundary contract with seven deliberate structural mutations. The CLI now has exactly one `__main__` guard.
+- **Preservation check:** `require`, `assert_source_contract`, `harness`, `configure_harness`, `compile_and_run`, and `expect_rejected` function bodies compare byte-for-byte with the pre-split lab. `verify_board` only receives its header path as an explicit argument; `main` only passes `HEADERS[board]`. No firmware behavior was changed.
+
+### Test-first and exact-head CI
+
+- RED at `4be8db11a83c5733c5c7da5c7e2220d47b03ffdc`: [Poll #46701278552](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46701278552), exact-source job `142835172282`, failed as expected because the three destination modules did not yet exist.
+- A second structural RED at `495e92764983b2901e68545ad9c4eaecbbcb06b9`: [Poll #46702022999](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46702022999), exact-source job `142837860214`, caught a duplicate CLI main guard introduced during the split. The guard was removed before the final head.
+- Final focused Poll at `5adab86a090312748b5bf57acf58d79d8200ca5f`: [#46702216160](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46702216160) **PASS 3/3** — exact-source `142839858640`, ESP32 PSA 3.3.13 `142839965270`, ESP32 PSA 4.0.0 `142839856796`.
+- Exact-source log: `RUNTIME_GPIO_MODULE_BOUNDARY_PASS`; seven module-boundary mutations rejected; ESP8266 and ESP32 runtime GPIO policy/failure-injection suites passed; source-extracted capture host tests passed (10 ESP8266 / 8 ESP32 scenarios). Output explicitly reports `RUNTIME_GPIO_CONFIG_SIMULATED_ONLY=1` and does not claim physical acceptance.
+- Full at the same source/test head: [#46702216156](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46702216156) — CI-0701 sync proof PASS; target/platform matrix **14/14 PASS**; validation stopped at the mandatory handover-freshness gate because this source/test head had not yet been recorded. The docs successor must rerun Full and reach the existing controller-parity gate.
+- Native synthetic journal workflow: **NOT RUN** for this lab-only change; no journal or financial behavior changed.
+
+### Revalidated adjacent blockers — audit only
+
+- #239 Phase-A deny, #254 ControllerAuthV1Lab and parallel #283 remain OPEN / DRAFT / UNMERGED; no branch was rebased, merged or edited here. #394 remains a separate diverged cleanup child and was not rewritten.
+- At live #283 head `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30`, each sketch has one definition-only `quarantinePending()`; append failure returns before `clearPending()`, but there is no active quarantine callsite. The original unconditional-clear pattern is absent in this source snapshot; a reachable, durable LittleFS lifecycle and power-loss acceptance are still NOT TESTED.
+- At current main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`, register/ping, poll and coin responses do not carry the controller `response_sig` contract expected by the newer consumer checks. Signatures on member endpoints are a different domain. This is a PHX-CORE/PHX-QA/MASTER contract blocker; Hardware did not invent a signature or weaken default-deny.
+- #172 remains the control plane; #177 is the Hardware task issue; #266 cleanup acceptance remains incomplete. Safety #34, financial #31/#32 and witness #43 remain separate release gates. Coin and relay remain DENIED.
+
+### Status and next action
+
+- Runtime GPIO lab structure and focused CI: **CI VERIFIED** at the source/test head above.
+- Hardware electrical behavior, UART serial-line behavior, LittleFS torn-write recovery, 150 controlled power cuts, and 30-device/24-hour soak: **NOT TESTED**.
+- Protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay, independent QA and release signoff: **NOT ACCEPTED**.
+- **HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.** Keep #395 DRAFT and unmerged.
+- **Next exact action:** rerun Full on this documentation successor, confirm handover freshness passes and record the resulting QA-owned controller-parity outcome; request independent QA review of the module-boundary guard and MASTER confirmation of the #395 child stack.
+
+Updated UTC: 2026-12-01T17:28:34.238Z
+
+
+### Append-only ledger recovery (2026-12-01T17:30:25.348Z)
+
+- The first documentation successor `67933b8b7a19b0f7bd5c8a6c3ff07cf8783b335f` failed the exact-base append-only check: CI reported a 1,273,263-byte base ledger and a 402-byte candidate. The large-file content fetch had returned an empty body, so the first attempt did not preserve the historical prefix.
+- Restored the exact base blob `5d41f3a745c8f336d09981aa7502ce14b8acc59c` (full 1.27 MB text) and appended one PHX-HARDWARE record. No prior ledger entries were intentionally removed. The next Poll/Full run must prove `CHANGE_LEDGER_APPEND_ONLY_PASS` against base `da107d04c9606e420624e1b5e9bce22b8ad7389d` before this documentation correction is considered verified.
+
+
+## PHX-HARDWARE UTC17 follow-up — bounded runtime GPIO host execution
+
+- **PR #395:** OPEN / DRAFT / UNMERGED, child of #393; branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; parent base #393@da107d04c9606e420624e1b5e9bce22b8ad7389d.
+- **Source/test HEAD:** `ab537704ddaed1fe0bb49a10ec9d9dd0e1314cd0`. No firmware sketch/header, controller API, CGI, journal, accounting, signer, witness, migration or production behavior changed.
+- **Concrete cleanup:** `runtime_pin_config_host_harness.py` now calls the shared `firmware_lab_process.run_with_timeout` runner for compiler and harness execution, preserving C++11 and enforcing the shared 30-second compile / 5-second harness limits. Direct unbounded `subprocess.run` use was removed.
+- **Regression guard:** `runtime_pin_config_module_contract.py` requires the shared bounded-runner import and rejects a bypass mutation; structural failure-injection count is now 8. `firmware_lab_process_regressions.py` is executable directly and the focused Poll workflow runs its timeout/process-tree failure-injection suite.
+- **Corrective iteration:** initial source/test commit `26aad2ef634262015130c8fde6c30bc096f52cce` failed the module-contract job because the mutation fixture encoded its import anchor incorrectly; the fixture was corrected in `ab537704ddaed1fe0bb49a10ec9d9dd0e1314cd0`. This was a test-fixture defect, not a firmware behavior change.
+- **Exact source/test CI:** push Poll [#46707402318](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46707402318) PASS 3/3 at `ab537704ddaed1fe0bb49a10ec9d9dd0e1314cd0`: exact-source job `142857219099`, ESP32 PSA 4.0.0 `142857219671`, ESP32 PSA 3.3.13 `142857219947`. Exact-source log includes compile/harness timeout injection, output-tail bound, real timeout partial-tail, descendant-pipe timeout/closed-pipe, process-group permission, non-POSIX fail-closed and nonpositive-timeout rejection; module contract reports 8 mutations rejected.
+- PR Poll [#46707416780](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46707416780) attempt 2: exact-source PASS; ESP32 3.3.13 package installation hit transient HTTP 618; 4.0.0 retry was still running at this record. The same exact SHA has the successful push Poll 3/3 above.
+- Full source-head [#46707416473](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46707416473): CI-0701 PASS and 14/14 target/platform jobs PASS; validation stopped at mandatory handover freshness because this source/test SHA had not yet been recorded. This documentation successor is intended to clear that freshness gate; a new Full result is still required.
+- Native synthetic journal workflow: NOT RUN; this test-harness-only change does not touch journal/financial behavior.
+- **Status:** host harness timeout/process-tree behavior and module-boundary regression are CI VERIFIED at the source/test SHA. Physical UART/electrical behavior, 150 controlled power cuts, 30-device/24-hour soak, protected witness/signer, reversible v1-to-v2 migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED. Coin and relay remain DENIED; PRODUCTION NO-GO.
+- **Next exact action:** rerun Poll/Full on this docs successor, confirm freshness/HND-0700, and record the QA-owned controller-parity outcome. Request independent QA review; keep #395 DRAFT and unmerged.
+
+Updated UTC: 2026-12-01T17:53:52.192Z
+
+## NEXT EXACT ACTION
+Rerun Full on the current documentation successor, confirm the handover freshness and HND-0700 gates, record the QA-owned controller-parity result, and request independent QA review. Keep coin/relay denied; no merge, flash, migration, signing, release or cutover.
+
+
+## PHX-HARDWARE UTC18 follow-up — terminal docs-head Full evidence
+
+- **Source/test HEAD:** `ab537704ddaed1fe0bb49a10ec9d9dd0e1314cd0`; prior docs head `f19d9167b220a3976f87dc510111465007cd7879`; PR #395 remains OPEN / DRAFT / UNMERGED, child of #393 at `da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- **Focused Poll:** docs-head [#46708528331](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46708528331) PASS 3/3. Exact-source job confirms module boundary PASS, 8 module-bypass mutations rejected, and shared process-runner timeout/process-tree failure injections PASS. Handover sync and append-only ledger checks PASS.
+- **Full:** docs-head [#46708528485](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46708528485), terminal attempt 3. Mandatory handover freshness, HND-0700, CI-0701, static and pre-parity validation PASS. QA-owned Controller protocol parity step 14 FAILS. All 14/14 target/platform jobs PASS after targeted retries: ESP32 and ESP8266 core installation initially hit transient HTTP 618, then their retry jobs completed compile/build successfully; Android and all OpenWrt target jobs PASS. Update bundle, simulations, production signing handoff, release and publication stages were skipped.
+- **Native synthetic journal:** NOT RUN; no journal or financial behavior changed.
+- **Interpretation:** this is CI VERIFIED for host-side runtime GPIO lab structure/process bounds and target build matrix only. The parity failure remains a separate QA/CORE contract blocker; do not weaken deny-default or add an unapproved signature. Physical UART/electrical behavior, 150 controlled power cuts, 30-device/24-hour soak, protected signer/witness, migration, durable accounting/replay and independent release signoff remain NOT TESTED / NOT ACCEPTED. Coin and relay remain DENIED; PRODUCTION NO-GO.
+- **Next exact action:** next activation revalidates the latest branch/PR heads and Full evidence; QA/CORE must resolve Controller protocol parity under Master coordination. Keep PR #395 DRAFT and unmerged.
+
+Updated UTC: 2026-12-01T18:02:09.006Z
+
+## NEXT EXACT ACTION
+QA/CORE resolve the Controller protocol parity contract under Master coordination; the next Hardware activation revalidates current heads and CI. Keep coin/relay denied; no merge, flash, migration, signing, release or cutover.
+
+
+## PHX-HARDWARE UTC18 follow-up — dynamic-import bypasses denied in bounded runner contract
+
+- **Task:** `PHX-HW-20261201T18Z-NESTED-SUBPROCESS-IMPORT-GUARD-001` (continuation of the existing Hardware-owned cleanup contribution; no separate MASTER task ID).
+- **PR:** [#395 DRAFT](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395), stacked on [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393); branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base #393@`da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- **Source/test HEAD:** `cba4c34f91a5b6713f8aeaa60dde927465892bca`; test-only RED `034ff95fc2acd9a9d60cc05dea0094af36de34bf`.
+- **Proven bypass:** the prior AST contract rejected static and nested `subprocess` imports, but accepted dynamic access through `__import__`, `importlib.import_module`, aliased `builtins.__import__`, indirect `getattr` lookup, and `eval`. These forms could evade the shared bounded process-tree runner.
+- **Test-first RED:** Poll [#46720285222](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46720285222), exact-source job `142903518076`, failed as intended on `host-harness-dynamic-builtin-import`.
+- **Fix:** `uses_dynamic_import_api()` walks the host-harness AST and rejects imports from `builtins`/`importlib`, direct `__import__`/`eval`, `import_module`/attribute import calls, and `getattr` lookups of those APIs. The six dynamic-import/evaluation mutations plus the ten prior module-boundary mutations are now rejected. No firmware `.ino`/`.h`, controller API, CGI, journal, finance, signer, witness, migration, or production behavior changed.
+- **Exact-head GREEN:** Poll [#46720567546](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46720567546) PASS 3/3. Exact-source job `142904518735` PASS with `RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=16`; ESP32 PSA 4.0.0 job `142904518082` PASS; ESP32 PSA 3.3.13 job `142904518448` PASS.
+- **Readiness:** host-side module-boundary and process-runner checks are CI VERIFIED only. Full docs-head parity remains a separate QA/CORE blocker. Native synthetic journal NOT RUN; physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts, 30-device/24-hour soak NOT TESTED; protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay, and independent QA/release signoff NOT ACCEPTED. Coin/relay remain DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+- **Next:** complete the docs-head Poll/Full readback, request PHX-QA review of the 16 mutation cases, and keep #395 DRAFT/unmerged.
+
+Updated UTC: 2026-12-01T18:58:59.816Z
+
+
+## PHX-HARDWARE UTC19 terminal Full reconciliation — docs head b437de0
+
+- **Exact source/test:** `cba4c34f91a5b6713f8aeaa60dde927465892bca`; **exact docs head tested:** `b437de0ff4d1bc29a7f13e2e28848c3aeff86f5a`; PR #395 remains OPEN / DRAFT / UNMERGED, child of #393.
+- **Focused Poll:** docs-head [#46721113498](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46721113498) PASS 3/3: exact-source job `142906498566`, ESP32 PSA 4.0.0 `142906498885`, PSA 3.3.13 `142906499002`. Append-only ledger verification PASS (base 1,273,263 bytes; candidate 1,276,700; appended 3,437); `HANDOVER_SYNC_PASS`.
+- **Full:** docs-head [#46721113465](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46721113465) terminal **FAIL**. CI-0701 docs-only sync job `142907983734` PASS; validation job `142908150991` passes mandatory handover freshness, HND-0700 and preceding checks, then fails at step 14, **Controller protocol parity**. This is the separate QA/CORE contract blocker; Hardware did not weaken it or add placeholder fields.
+- **Target matrix:** 14/14 PASS, including ESP8266 `142908151070`, ESP32 `142908151088`, Android `142908151097`; all remaining OpenWrt target jobs also PASS. Update bundle, V04 simulations, signing and release/publication stages remain SKIPPED after parity failure.
+- **Hardware scope:** source/test `cba4c34f...` adds only the AST dynamic-import/evaluation boundary guard and six failure injections. No firmware `.ino`/`.h`, controller API, CGI, journal, finance, signer, witness, migration, or production behavior changed. Native synthetic journal NOT RUN; physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next:** PHX-QA independently reviews the 16 module-boundary mutations and bounded-runner tests; PHX-CORE/QA resolve Controller protocol parity under PHX-MASTER; Master reviews this one Hardware cleanup contribution under #266. Keep #395 DRAFT/unmerged.
+
+Updated UTC: 2026-12-01T19:05:58.125Z
+
+
+### UTC19 follow-on — bounded host-runner dynamic execution guard
+
+- **Role/ownership:** PHX-HARDWARE only; this remains a Hardware-owned host-lab contract change under cleanup-first issue [#266](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/266). PR [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) remains DRAFT / UNMERGED, child of #393.
+- **Source/test HEAD:** \`4f989ae6ba52f9d612e6e3d73899ad004f3b97be\`; branch \`phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17\`; base #393@ \`da107d04c9606e420624e1b5e9bce22b8ad7389d\`.
+- **Defect:** the prior AST boundary guard rejected static subprocess imports, importlib and direct \`__import__\` / \`eval\`, but still accepted direct \`exec\`, \`compile(...)\` + \`exec\`, and aliases of dynamic builtins. These could execute subprocess work without the shared bounded process runner.
+- **Fix:** \`uses_dynamic_import_api()\` now rejects \`builtins\` / \`importlib\` roots, direct dynamic import/evaluation APIs (\`__import__\`, \`eval\`, \`exec\`, \`compile\`, \`getattr\`, \`globals\`, \`locals\`, \`vars\`), \`__builtins__\` access, attribute import APIs, and assignments that alias those builtins. Alias creation is rejected outright to keep the contract deterministic and human-debuggable; no alias-depth heuristic remains.
+- **Test-first RED:** test-only commit \`ee5144f85bb290c7e72330e666db0f8dbcee72e2\`; Poll [#46724357764](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46724357764), exact-source job \`142918086188\`, failed as intended on \`host-harness-dynamic-exec-import\`.
+- **Exact-head GREEN:** Poll [#46725633765](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46725633765) PASS 3/3 at this source/test HEAD: exact-source \`142922689432\`, ESP32 PSA 3.3.13 \`142922689941\`, ESP32 PSA 4.0.0 \`142922690112\`. Exact-source output records 24/24 module-boundary mutations rejected, ESP8266/ESP32 runtime GPIO policy checks PASS, and both board failure-injection suites PASS.
+- **Ledger/handover guard:** \`CHANGE_LEDGER_APPEND_ONLY_PASS\` — base 1,273,263 bytes, candidate 1,277,440 bytes, appended 4,177 bytes; \`HANDOVER_SYNC_PASS\`. The ledger is left byte-for-byte unchanged in this follow-on so its historical prefix is preserved.
+- **Full build at pre-handover-update HEAD:** [#46725633723](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46725633723), CI-0701 job \`142922892453\` PASS; validation job \`142923086501\` failed at the mandatory handover freshness gate because this Project Handover update had not yet landed. Target jobs were still running at this readback; this is not a Controller protocol parity result. A docs-head Full rerun is required.
+- **Scope/safety:** no firmware \`.ino\` / \`.h\`, controller API, CGI, journal, accounting, finance, signer, witness, migration, relay, coin-admission or production behavior changed. Coin/relay remain DENIED. Native synthetic journal NOT RUN. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. HARDWARE ACCEPTED: NO; PRODUCTION READY: NO-GO.
+- **Next:** rerun Full on the refreshed docs head; PHX-QA independently reviews the 24 mutation cases; PHX-CORE / QA resolve Controller protocol parity under PHX-MASTER; Master reviews this single Hardware cleanup contribution under #266. Keep #395 DRAFT / UNMERGED.
+
+Updated UTC: 2026-12-01T19:25:31.918Z
+
+
+### UTC19 Full reconciliation — append-only ledger checkpoint
+
+- **Source/test:** \`4f989ae6ba52f9d612e6e3d73899ad004f3b97be\`; **docs head tested:** \`42c40b7ea9bf8bd09d3e71befad5fe86620501f7\`; **new ledger blob:** \`d0e8a9d45d67116416fbc7828494735b85605b7d\`.
+- **Full docs-head result:** [#46726200725](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46726200725) terminal FAIL at mandatory handover freshness job \`142925120838\`, which identified \`CHANGE_LEDGER.md\` as the stale checkpoint (last checkpoint commit \`963b25abb0ccbbfa9e2cc958b235fe820f970988\`). CI-0701 job \`142924940427\` PASS. The 14/14 target/platform build jobs all completed PASS: Android \`142925120786\`, ESP8266 \`142925120984\`, ESP32 \`142925121000\`, Orange Pi Zero \`142925121119\`, Ruijie \`142925121155\`, Orange Pi Zero2 \`142925121201\`, Zero2W \`142925121218\`, One Plus \`142925121276\`, One \`142925121282\`, x86_64 \`142925121287\`, PC \`142925121290\`, PC Plus \`142925121303\`, PC2 \`142925121317\`, Zero3 \`142925121499\`. Controller parity and downstream update/simulation/sign/release gates were skipped by the freshness failure; this run is not a parity result.
+- **Ledger correction:** appended one record to \`CHANGE_LEDGER.md\` using the exact existing blob bytes; the preflight re-created the original blob SHA \`dd46cdc8f079d1ca37a5382fa81e536b696f598d\` exactly before appending. No historical prefix was rewritten.
+- **Drive provenance:** \`BLAZE_PROJECT_REGISTRY_v11_20261027.json\` could not be read because no Google Drive connector is exposed in this run and the exact-title Library search did not find it. No older registry was substituted.
+- **Next:** rerun Full on the new ledger-updated docs head. If freshness passes, resolve any remaining QA-owned Controller protocol parity failure with PHX-CORE/QA; Master reviews this single Hardware cleanup contribution under #266. Keep #395 DRAFT / UNMERGED.
+
+Updated UTC: 2026-12-01T19:29:45.758Z
+
+
+### UTC19 terminal Full reconciliation — parity blocker
+
+This supersedes the in-progress target count recorded above.
+
+- **Full docs-head:** [#46727009249](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46727009249) is terminal **FAIL** at Controller protocol parity, step 14 / job \`142927840461\`. Mandatory handover freshness and HND-0700 pass; CI-0701 job \`142927691326\` passes. The target/platform matrix is now **14/14 PASS**, including Android job \`142927840295\`; the earlier 13/14 line was captured before Android completed. Update-bundle, simulations, signing, prerelease and release/candidate jobs remain skipped because parity failed.
+- **Poll:** [#46727008648](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46727008648) remains PASS 3/3 at source/test \`4f989ae6ba52f9d612e6e3d73899ad004f3b97be\`; exact-source \`142927688004\`, PSA 3.3.13 \`142927688511\`, PSA 4.0.0 \`142927689009\`. Exact-source: 24/24 module-boundary mutations rejected, both board policy checks and both board failure-injection suites PASS.
+- **Current-main contract audit:** sketches \`bfb94920eb0a189ca01d52e5443954fa133f5423\` (ESP8266) and \`117c6e937e8f12f3890ace2ae23b3a23ff1c3df0\` (ESP32) have no \`response_sig\`; CGI \`2e3a1430d08cc6606429a042df3b5848f53c7267\` emits signatures for member endpoints, not register/ping, poll or coin. This matches the unresolved #283 audit comment \`6883020442\`. No ad-hoc signature or weakened deny-default was introduced.
+- **#283 quarantine audit:** current head \`4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30\` still has only a definition of \`quarantinePending()\` in each sketch and no active callsite; durable LittleFS quarantine lifecycle/power-loss recovery is not accepted.
+- **Ledger:** appended this terminal Full result as one new record; prior blob \`d0e8a9d45d67116416fbc7828494735b85605b7d\` was re-created exactly before append, preserving the full historical prefix. New ledger blob \`4f0f3e2b1fc2453bddbd85bb6068d4f9e01acc0e\`.
+- **Scope/safety:** no firmware \`.ino\`/\`.h\`, controller API, CGI, journal, finance, signer, witness, migration, relay, coin admission or COE code changed. Native synthetic journal NOT RUN. Physical GPIO/electrical acceptance, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next:** PHX-CORE publishes the versioned register/poll/coin response contract and golden vectors; PHX-QA reconciles parity with fail-closed tests; PHX-MASTER reviews this one Hardware contribution under #266. PHX-HARDWARE re-audits only after the shared contract is approved. Keep #395 DRAFT / UNMERGED.
+
+Updated UTC: 2026-12-01T19:34:25.783Z
+
+## PHX-HARDWARE UTC19 — unbounded host process APIs denied
+
+- **Role/PR:** PHX-HARDWARE; [#395 DRAFT](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395), child of [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393); branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; base #393@da107d04c9606e420624e1b5e9bce22b8ad7389d.
+- **Source/test HEAD:** `ad92c98cb351932d59a4e8334028a03fdcfdde0d`; test-first RED `8df45d4527cadcffb4f1a1c7fcd12aa158804e03`.
+- **Proven bypass:** the host-harness AST contract rejected subprocess imports and dynamic evaluation but accepted unbounded process APIs via `os.system`, `os.popen`, `os.spawnv`, `sys.modules`, `multiprocessing.Process`, `pty.spawn`, `asyncio.create_subprocess_exec`, `ctypes.CDLL`, and `concurrent.futures.ProcessPoolExecutor`.
+- **Test-first RED:** Poll [#46729042118](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729042118), exact-source job `142934983574`, failed as intended at `host-harness-os-system-process-launch`.
+- **Fix:** `uses_unbounded_execution_api()` now rejects imports from `os`, `sys`, `multiprocessing`, `pty`, `asyncio`, `ctypes` and `concurrent`, while retaining builtins/importlib/dynamic-evaluation rejection. Only the Hardware-owned host-lab contract changed; no firmware sketch/header or runtime behavior changed.
+- **Exact-head GREEN:** Poll [#46729231277](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729231277) PASS 3/3. Exact-source job `142935691027` PASS; all **33/33** module-boundary mutations rejected. ESP32 PSA 3.3.13 job `142935690963` PASS; ESP32 PSA 4.0.0 job `142935690371` PASS. Bounded-process failure injections and ESP8266/ESP32 runtime GPIO policy/failure-injection suites also PASS.
+- **Source-head Full:** [#46729231462](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729231462) validation job `142936021323` failed the mandatory handover-freshness gate because this source/test SHA had not yet been recorded. A docs-successor Full is required; this is not a controller-parity result.
+- **Safety/readiness:** Native synthetic journal NOT RUN. Physical GPIO/electrical behavior, LittleFS power-loss recovery, 150 controlled power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin and relay remain DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next:** PHX-QA independently reviews the new 9 process-API mutations; PHX-MASTER reviews #395 under cleanup #266; PHX-CORE publishes the approved register/poll/coin response contract and golden vectors. Hardware reruns Full on the documentation successor and re-audits shared APIs only after approval.
+
+Updated UTC: 2026-12-01T19:44:00Z
+
+### UTC19 docs-head Full terminal — controller parity remains blocked
+
+- **Exact docs-head Full:** [#46729952157](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729952157) at `568fc873026179a71084629c31dafb2b91133719` is terminal **FAIL** at Controller protocol parity, validation job `142938406656` (step 14). Mandatory handover freshness, HND-0700, CI-0701, and preceding validation steps PASS. The target/platform matrix is **14/14 PASS**: ESP8266, ESP32, Android, Ruijie, x86_64, Orange Pi Zero 3/One/PC and optional Zero2, Zero2W, Zero, One Plus, PC Plus, PC2 targets. Update bundle, v0.4 simulations, signing handoff, prerelease and release/candidate jobs are skipped after parity failure.
+- **Exact docs-head Poll:** [#46729952130](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729952130) PASS 3/3 at source/test `ad92c98cb351932d59a4e8334028a03fdcfdde0d`; exact-source job `142938245839`, ESP32 PSA 3.3.13 job `142938246449`, PSA 4.0.0 job `142938246455`. The exact-source job records 33/33 module-boundary mutations rejected, `CHANGE_LEDGER_APPEND_ONLY_PASS` (base 1,273,263 bytes; candidate 1,280,611 bytes; append 7,348 bytes) and `HANDOVER_SYNC_PASS`.
+- This terminal docs-head Full supersedes the earlier source-head Full [#46729231462](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46729231462), which failed the mandatory freshness gate before the documentation successor was committed. The docs-head Full now passes freshness and reaches the independent controller-parity blocker.
+- **Current-main protocol audit:** register/poll/coin still do not expose the `response_sig` shape expected by the parallel Hardware consumer; member endpoint signatures do not establish register/poll response authentication. Keep the unresolved [#283 audit comment](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/283#issuecomment-6883020442) with PHX-CORE/PHX-QA; do not add an ad-hoc signature or weaken deny-default.
+- **Parallel Hardware revalidation:** #239 remains Phase-A deny at `d83b715b116185107737fef721c2eece8feebf39`; #254 remains DRAFT at `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` with its latest Full validation and 14-target matrix PASS but production signing/release jobs skipped; #283 remains DRAFT at `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30`, its ESP32 build fails because `mbedtls/sha256.h` is unavailable, and `quarantinePending()` remains definition-only in both sketches (no active callsite).
+- **Coordination/readiness:** Master PR #288 remains DRAFT; cleanup #266 remains OPEN / 0-of-7 accepted. COE main is `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE PR #26 remains DRAFT / FROZEN / NO STAGING. Private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` was not accessible: no Google Drive connector was exposed and the exact-name Library listing/search did not find it across 1,222 items; the older v5 registry was not substituted.
+- **Safety:** no firmware `.ino`/`.h`, shared controller API, CGI, journal, finance, signer, witness, migration, relay or coin-admission code changed. Native synthetic journal NOT RUN. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 controlled power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **Next exact action:** PHX-CORE publishes the approved versioned register/poll/coin response contract and golden vectors; PHX-QA reconciles Controller protocol parity on the same SHA; PHX-MASTER reviews #395 under #266. PHX-HARDWARE keeps #395 DRAFT / UNMERGED and re-audits shared consumers only after approval.
+
+Updated UTC: 2026-12-01T19:49:30Z
+
+<!-- PHX-HW-20261201T20Z-395-TERMINAL-CI-RECONCILIATION:START -->
+## PHX-HARDWARE UTC20 — #395 terminal CI and handover reconciliation
+
+Updated 2026-12-01T20:42:01Z. This entry supersedes the UTC19 statement that the ESP32 retry was still running.
+
+- **Role / task:** PHX-HARDWARE; Master-directed refresh of the Hardware-owned #395 PR description and handover, as one contribution to cleanup-first #266. No separate task ID was assigned.
+- **Repository:** `BlazeDevStudio/BlazingSystems-Experiments`; default `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`. Owner rename to `BlazeDevStudio` verified from the live repository API.
+- **PR:** [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED; branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; child of [#393](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/393) at base `da107d04c9606e420624e1b5e9bce22b8ad7389d`.
+- **Source/test SHA:** `ad92c98cb351932d59a4e8334028a03fdcfdde0d`. **Prior docs head being reconciled:** `0776e22c6a5f2191cedfc5d5753640f77f648750`. This work changes handovers only; no firmware runtime or controller contract is changed.
+- **Poll:** [#46730958341](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958341) COMPLETED SUCCESS, 3/3: exact-source job `142941840401`, ESP32 PSA 3.3.13 job `142941840835`, and ESP32 PSA 4.0.0 job `142941840956`.
+- **Full:** [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) COMPLETED FAILURE, attempt 2. Validation job `142945241123` fails at **Controller protocol parity**. All **14/14 target/platform build jobs PASS**, including ESP32 retry `142945237378`, ESP8266 `142945240216`, Android `142945239630`, Ruijie and Orange Pi/x86 targets. CI-0701 docs-sync job `142945308298` PASS. Update bundle, simulations, signing handoff, prerelease, release and publication jobs are SKIPPED after parity failure. This is not a firmware compile failure.
+- **Parity ownership:** inherited `tests/controllers.sh` requires `config_revision` in both candidate sketches; the candidate sketches do not yet contain the authenticated producer field. QA owns deny-only semantic test correction; CORE owns the versioned authenticated register/poll/coin producer contract and golden vectors. Do not add placeholder fields, invent signatures, or enable positive admission.
+- **Other live Hardware stacks:** #239 `d83b715b116185107737fef721c2eece8feebf39` remains Phase-A deny; #254 `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94` remains lab-only DRAFT; #283 `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` remains parallel DRAFT. #394 head `e7392f47040bf16bfee1668c7eafd081afad7cdf` still reports base metadata `4ea9fe9233f8a7ee51cece32b1dd779a0bba9e74` while its base branch now resolves to #393 `da107d04c9606e420624e1b5e9bce22b8ad7389d`; mergeable=false. No retarget/rebase was performed.
+- **Governance:** #172 control plane remains open; cleanup #266 remains OPEN / 0-of-7. #31/#32/#34/#43 remain P0 blockers. COE main remains `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 remains DRAFT / FROZEN / NO STAGING at `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- **Evidence classification:** host-lab boundary and focused Poll CI VERIFIED; target/platform build matrix CI VERIFIED. Native synthetic journal NOT RUN. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, anti-rollback, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay remain DENIED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+- **Private registry:** `BLAZE_PROJECT_REGISTRY_v11_20261027.json` remains NOT RECOVERED. No Google Drive read connector was available; exact-title Library search did not find v11. Historical v5 was not substituted.
+- **Next exact Hardware action:** owner-only reconciliation of #394's stale base metadata after a fresh ancestry check, preserving its branch history; do not retarget/rebase/force-push without an exact safe ancestry proof. Shared parity remains with QA/CORE.
+
+BLAZE-COMMS/1 checkpoint: `PHX-HW-20261201T20Z-395-TERMINAL-CI-RECONCILIATION-001`; status IN_PROGRESS pending a new docs-successor Poll/Full.
+
+Updated UTC: 2026-12-01T20:42:01Z
+<!-- PHX-HW-20261201T20Z-395-TERMINAL-CI-RECONCILIATION:END -->
+
+
+## PHX-HARDWARE UTC23 — runpy/code dynamic execution guard (2026-12-01T23:47:00Z)
+
+- **Owned scope:** `runtime_pin_config_module_contract.py` only. The host-lab AST boundary now rejects `runpy` and `code` imports because `runpy.run_module/run_path` and `code.InteractiveInterpreter` can execute source without direct `eval`/`exec` calls in the host harness.
+- **Test-first RED:** test-only commit `e133bd193349ccdf7352dc56d3f2f4872bc66ed9`; Poll [#46772732131](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772732131), exact-source job `143090184715`, failed as intended at `host-harness-runpy-dynamic-module-execution`. The 36 pre-existing mutations were rejected before the new bypass was reached.
+- **Fix:** `4297f82c6bbc520ab5cda00403e2af52f6104bc2` adds `runpy` and `code` to the forbidden execution roots. AST-only failure-injection logs show `host-harness-runpy-dynamic-module-execution` and `host-harness-code-interpreter-execution` both rejected; total `RUNTIME_GPIO_MODULE_FAILURE_INJECTION_REJECTED cases=38`.
+- **Exact-source GREEN:** push Poll [#46772818128](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772818128), job `143090480098`, PASS; PR Poll [#46772827596](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772827596), job `143090512693`, PASS.
+- **ESP32 compatibility at this checkpoint:** push jobs `143090480126` (PSA 4.0.0) and `143090480243` (PSA 3.3.13), and PR jobs `143090512729` / `143090512254`, were IN PROGRESS at last readback; no terminal result is claimed here.
+- **Full integration:** push Full [#46772818155](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46772818155), validation job `143090731763`, stopped at the mandatory handover freshness gate because this source commit was newer than `PROJECT_HANDOVER.md`. This commit refreshes the live record. Target jobs were still running; no final target count is transferred. Controller parity did not run in that attempt.
+- **Safety boundary:** no firmware sketch/header, ISR behavior, controller API, coin/relay admission, journal, finance, signer, witness, migration, release, or COE path changed. This is host-lab static-contract evidence only.
+- **Classification:** host-lab AST contract CI VERIFIED at exact source SHA; physical hardware NOT TESTED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+
