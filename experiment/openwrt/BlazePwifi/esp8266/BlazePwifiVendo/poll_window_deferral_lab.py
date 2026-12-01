@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Source-linked guard for deferring the blocking poll outside coin/pending windows.
+"""Source-linked guard for bounded ISR coin-edge capture and poll deferral.
 
-This host lab verifies both real loop bodies and injects missing-guard mutations.
-The 2 ms / 40 ms schedule is synthetic; it is not GPIO timing or hardware acceptance.
+The host queue model and mutation tests are synthetic; they are not GPIO timing,
+electrical acceptance, durable queue proof, or permission to credit coins.
 """
 from pathlib import Path
 import re
@@ -44,27 +44,7 @@ def _if_blocks(loop: str):
         block = extract_braced(loop, brace)
         yield masked[opening + 1:closing], brace, brace + len(block), block
 
-
-def _loop_consumes_volatile_state(masked_loop: str, name: str) -> bool:
-    """Require a control-flow read and explicit scalar clear in the same branch.
-
-    This intentionally narrow contract rejects diagnostic-only reads and
-    conditions that merely observe a pulse without consuming the captured state.
-    Atomic/helper-based consumers remain fail-closed until separately modeled.
-    """
-    escaped = re.escape(name)
-    clear = re.compile(
-        rf"\b{escaped}\s*=\s*(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
-        rf"0[bB]0+(?:[uUlL]*)|false|LOW)\b"
-    )
-    for condition, _, _, block in _if_blocks(masked_loop):
-        if not re.search(rf"\b{escaped}\b", condition):
-            continue
-        if clear.search(block):
-            return True
-    return False
-
-
+ 
 def _poll_calls(loop: str):
     masked = mask_non_code(loop)
     pattern = re.compile(r'\bpost\s*\(\s*"poll"\s*\)')
