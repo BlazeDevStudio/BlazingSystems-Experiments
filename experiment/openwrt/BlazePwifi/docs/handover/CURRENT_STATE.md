@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261201T21Z-POSIX-API-GUARD-UPDATE:START -->
+## PHX-HARDWARE UTC21 — terminal Polls and Full integration outcome
+
+- **Role / PR:** PHX-HARDWARE; [#395](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/395) OPEN / DRAFT / UNMERGED.
+- **Docs predecessor:** `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`; source/test remains `a2e9133dc238922fab7348f39bcc90fb716be8d6`.
+- **Docs-head Poll:** push [#46751708827](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751708827) and PR [#46751718620](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751718620) both COMPLETED SUCCESS 3/3. Exact-source jobs `143016319526` / `143016354467`, ESP32 PSA 3.3.13 jobs `143016319652` / `143016354239`, and ESP32 PSA 4.0.0 jobs `143016319049` / `143016353910` all PASS.
+- **Docs-head Full:** [#46751718769](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46751718769) attempt 1 is terminal FAILURE. CI-0701 job `143016356644` PASS; mandatory handover freshness PASS; validation job `143016502621` fails at **Controller protocol parity**. The prior freshness failure on #46751009597 is superseded.
+- **Target builds:** 13 of 14 target jobs PASS on attempt 1 (ESP8266, Android, Ruijie, x86_64, Orange Pi required/optional targets). ESP32 job `143016502741` failed during package installation, not compilation: the ESP package server returned HTTP 500 for `esp32:riscv32-esp-elf-gdb@17.1_20260402`. A targeted retry was accepted after the enclosing run reached terminal state; retry job `143018856650` (attempt 2) is IN PROGRESS at ESP32 core installation. Do not claim 14/14 until it finishes.
+- **Controller parity audit:** `tests/controllers.sh:21` positively requires `config_revision` in both candidate sketches. Current candidate ESP8266/ESP32 sketches intentionally omit it, state register/poll are not authenticated configuration envelopes, and keep `coinEnabled=false`. Current main `vendo` register/poll returns `bp_controller_json` with nested `config_revision` but no controller `response_sig`; member `response_sig` applies to member snapshot/auth/mutation responses only. PHX-QA owns deny-only assertion correction; PHX-CORE owns the versioned authenticated controller response contract/golden vectors. No placeholder or ad-hoc signature was introduced.
+- No firmware sketch/header, controller API, CGI, journal, finance, signer, witness, migration, relay or coin-admission source changed. Coin/relay remain DENIED. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 power cuts and 30-device/24-hour soak NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+
+**Next exact action:** complete retry job `143018856650`; then record final target matrix. Keep controller parity with PHX-QA/CORE and request Master review. Do not merge or deploy.
+
+Updated UTC: 2026-12-01T21:47:00Z
+<!-- PHX-HW-20261201T21Z-POSIX-API-GUARD-UPDATE:END -->
+
 <!-- PHX-HW-20261201T21Z-POSIX-API-GUARD:START -->
 ## PHX-HARDWARE UTC21 — POSIX low-level process APIs denied in runtime GPIO host lab
 

@@ -4796,3 +4796,14 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - No firmware, API, financial, journal, signer, witness, migration, relay or coin-admission behavior changed. Physical acceptance NOT TESTED; protected signer/witness, migration, durable accounting/replay and independent QA/release NOT ACCEPTED. Coin/relay DENIED; production NO-GO.
 - Next: rerun docs-head Full after this canonical docs/ledger refresh; preserve QA/CORE controller-parity ownership.
 
+
+## 2026-12-01 — PHX-HARDWARE UTC21 docs-head Poll and Full revalidation
+
+- Branch `phoenix/hw-first-pulse-capture-restack-runtime-pin-modules-20261201-utc17`; source/test `a2e9133dc238922fab7348f39bcc90fb716be8d6`; docs predecessor `76f33e01e7fb30828ba0d0fdfc8829efc386ab4b`.
+- Docs-head push Poll #46751708827 and PR Poll #46751718620 COMPLETED SUCCESS 3/3, including exact-source and ESP32 PSA 3.3.13/4.0.0.
+- Full #46751718769 attempt 1 terminal FAILURE: CI-0701 PASS, mandatory handover freshness PASS, validation `143016502621` fails Controller protocol parity.
+- Target jobs: 13/14 PASS. ESP32 job `143016502741` failed package installation with HTTP 500 for `esp32:riscv32-esp-elf-gdb@17.1_20260402`; targeted attempt-2 retry `143018856650` is IN PROGRESS at ESP32 core installation. No 14/14 claim.
+- Parity audit: candidate sketches intentionally omit config_revision and deny coin; `tests/controllers.sh:21` has a stale positive grep. Main controller register/poll has nested config_revision but no controller response_sig; member response_sig is separate. QA owns deny-only assertion; CORE owns signed controller contract.
+- No firmware/API/finance/journal/signer/witness/migration/relay/coin behavior changed. Physical acceptance NOT TESTED; production gates NOT ACCEPTED; coin/relay DENIED.
+- Next: finish ESP32 retry; preserve QA/CORE ownership; keep PR #395 DRAFT and production NO-GO.
+
