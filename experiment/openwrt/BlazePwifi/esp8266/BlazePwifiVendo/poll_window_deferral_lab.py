@@ -218,8 +218,8 @@ def _has_unconditional_scalar_clear(block: str, name: str) -> bool:
     """Accept only a direct clear statement, not one nested under another condition."""
     escaped = re.escape(name)
     clear = re.compile(
-        rf"\\s*{escaped}\\s*=\\s*(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
-        rf"0[bB]0+(?:[uUlL]*)|false|LOW)\\s*;\\s*"
+        rf"\s*{escaped}\s*=\s*(?:0+(?:[uUlL]*)|0[xX]0+(?:[uUlL]*)|"
+        rf"0[bB]0+(?:[uUlL]*)|false|LOW)\s*;\s*"
     )
     return any(clear.fullmatch(statement) for statement in _top_level_statements(block))
 
@@ -232,11 +232,12 @@ def _loop_consumes_volatile_state(masked_loop: str, name: str) -> bool:
     helper-based consumers remain fail-closed until separately modeled.
     """
     for condition, _, _, block in _if_blocks(masked_loop):
-        if not re.search(rf"\\b{re.escape(name)}\\b", condition):
+        if not re.search(rf"\b{re.escape(name)}\b", condition):
             continue
         if _has_unconditional_scalar_clear(block, name):
             return True
     return False
+
 
 def _poll_calls(loop: str):
     masked = mask_non_code(loop)
