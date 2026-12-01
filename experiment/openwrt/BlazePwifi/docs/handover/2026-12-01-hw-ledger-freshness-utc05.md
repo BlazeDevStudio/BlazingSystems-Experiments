@@ -38,3 +38,12 @@ QA fixture `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6
 
 ## Next exact action
 CORE publishes the authenticated versioned `config_revision` producer contract and golden vectors; QA independently reconciles parity; MASTER records the first-pulse architecture and canonical #239/#254 stack; HARDWARE implements only the reviewed design and reruns exact-head failure injection and Full CI.
+
+
+## Final exact-docs-head Full terminal — 2026-12-01 UTC05
+
+- Tested docs HEAD: `727eafbc35b2bbb5ba727574b29cf835c57a7a9c`; source/test SHA: `c9433a2fff9344bb5106960f2b9e6c6b117387c1`.
+- Push Poll [#46581841663](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581841663) PASS 3/3; PR Poll [#46581852108](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581852108) PASS 3/3; Native [#46581852025](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581852025) job `142418098865` PASS.
+- Full [#46581852011](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46581852011) terminal FAILURE at validation job `142418182912`. CI-0701 and mandatory handover freshness PASS; Controller protocol parity FAIL; all 14/14 firmware/platform target jobs PASS; 13 conditional/downstream jobs SKIPPED.
+- QA fixture requires `config_revision`; candidate ESP8266/ESP32 have zero occurrences while current main has one each. CORE producer semantics and QA parity remain the owners' blockers.
+- Coin/relay DENIED; first-pulse SIMULATED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.

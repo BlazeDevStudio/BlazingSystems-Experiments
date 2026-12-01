@@ -1,18 +1,20 @@
 <!-- PHX-HW-20261201T05Z-LEDGER-FRESHNESS-389:START -->
-## PHX-HARDWARE UTC05 — BLOCKED after exact-head Full parity gate
+## PHX-HARDWARE UTC05 — BLOCKED after terminal exact-docs-head Full
 
-- **Work item:** `PHX-HARDWARE-20261201T05Z-LEDGER-FRESHNESS-389-001` plus terminal result `PHX-HARDWARE-20261201T05Z-FULL-TERMINAL-389-001`.
-- **Intent / scope:** restore the canonical append-only ledger checkpoint that blocked Full handover freshness, then complete the exact-head Full run. No firmware runtime or shared API change in this activation.
+- **Work items:** `PHX-HARDWARE-20261201T05Z-LEDGER-FRESHNESS-389-001`; `PHX-HARDWARE-20261201T05Z-FULL-TERMINAL-389-001`; `PHX-HARDWARE-20261201T05Z-FULL-727EAF-TERMINAL-001`.
 - **Repository / branch / PR:** `BlazeDevStudio/BlazingSystems-Experiments` / `phoenix/hw-poll-window-deferral-20261201-utc16` / [#389](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/389) OPEN / DRAFT / UNMERGED; base #388@`490c71e67c75a9c33b430759459d87689c7c244e`.
-- **Source/test SHA:** `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; ledger freshness append checkpoint `1e7bb2b5ac1139bdef8182a7085fb726adeaa862`.
-- **Focused evidence:** Push Poll #46581113822 PASS 3/3; PR Poll #46581121446 PASS 3/3; Native #46581121484 job 142415646912 PASS.
-- **Full evidence:** #46581121493 exact docs HEAD 1e7bb2b; validation job 142415745251. Mandatory handover freshness PASS. Controller protocol parity FAIL at `tests/controllers.sh`; all 14/14 firmware/platform target jobs PASS. Downstream update, simulations, signer, candidate and release stages skipped.
-- **Confirmed contract mismatch:** QA fixture blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires `config_revision` at line 21. Candidate ESP8266/ESP32 have 0 occurrences; current main each has 1. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity. No placeholder field or weakened assertion.
-- **Ledger preservation:** the prior 1,210,870-character prefix was preserved byte-for-byte; the UTC05 source/test and Full terminal results were appended. The prior unreadable-ledger note is historical and superseded by this checkpoint.
-- **Rollback / hazards:** docs-only changes; append a correction if needed, never rewrite history. Keep coin/relay fail-closed. First-pulse remains SIMULATED; physical GPIO/pulse/electrical acceptance NOT TESTED; 150 cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release NOT ACCEPTED.
-- **NEXT EXACT ACTION:** CORE publishes the authenticated versioned `config_revision` producer contract/golden vectors; QA independently verifies parity; MASTER records the first-pulse architecture and canonical #239/#254 stack; HARDWARE implements only the reviewed design and reruns exact-head Poll/Native/Full.
+- **Current docs HEAD:** `727eafbc35b2bbb5ba727574b29cf835c57a7a9c`; **source/test SHA:** `c9433a2fff9344bb5106960f2b9e6c6b117387c1`; canonical ledger freshness append `1e7bb2b5ac1139bdef8182a7085fb726adeaa862`.
+- **Push Poll:** #46581841663 PASS 3/3 (exact-source 142418064793; PSA 4.0.0 142418064605; PSA 3.3.13 142418064882).
+- **PR Poll:** #46581852108 PASS 3/3 (exact-source 142418098546; PSA 3.3.13 142418098756; PSA 4.0.0 142418098922). **Native:** #46581852025 job 142418098865 PASS.
+- **Full:** #46581852011, exact docs HEAD 727eaf; validation job 142418182912. CI-0701 and mandatory handover freshness PASS; Controller protocol parity FAIL. All 14/14 firmware/platform target jobs PASS; 13 downstream/conditional jobs SKIPPED.
+- **Parity:** QA fixture blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires `config_revision` at line 21. Candidate ESP8266/ESP32 have 0 occurrences; current main each has 1. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity. No placeholder or weakened assertion.
+- **Ledger:** exact prior prefix preserved byte-for-byte; UTC05 freshness and terminal Full results appended. The earlier note that the ledger could not be read is superseded.
+- **Safety:** poll deferral remains deny-only; idle first-pulse gap SIMULATED only; physical GPIO/pulse/electrical acceptance NOT TESTED; 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, migration, durable accounting/replay and independent QA/release NOT ACCEPTED. Coin/relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION READY NO.
+- **NEXT EXACT ACTION:** CORE publishes authenticated versioned `config_revision` producer semantics/golden vectors; QA independently reconciles parity; MASTER records first-pulse architecture and canonical #239/#254 stack; HARDWARE implements only the reviewed design and reruns exact-head Poll/Native/Full.
 
 <!-- PHX-HW-20261201T05Z-LEDGER-FRESHNESS-389:END -->
+
+
 
 <!-- PHX-HW-20261201T04Z-ISR-LOOP-CONSUMPTION-GUARD:START -->
 ## PHX-HARDWARE UTC04 — source guard corrected; Full blocked by ledger freshness
