@@ -49,7 +49,7 @@ def imported_modules(source: str, label: str) -> set[str]:
 
 
 def uses_dynamic_import_api(source: str, label: str) -> bool:
-    """Reject dynamic imports/evaluation that can evade the bounded runner boundary."""
+    """Reject dynamic imports/evaluation and aliases that bypass bounded execution."""
     tree = ast.parse(source, filename=label)
     dynamic_roots = {"builtins", "importlib"}
     dynamic_call_names = {
@@ -62,44 +62,6 @@ def uses_dynamic_import_api(source: str, label: str) -> bool:
         "locals",
         "vars",
     }
-    aliases = set()
-
-    def assigned_names(target: ast.AST) -> set[str]:
-        if isinstance(target, ast.Name):
-            return {target.id}
-        if isinstance(target, (ast.Tuple, ast.List)):
-            names = set()
-            for item in target.elts:
-                names.update(assigned_names(item))
-            return names
-        return set()
-
-    # Resolve simple and chained aliases of dynamic builtins before checking calls.
-    for _ in range(len(tree.body) + 1):
-        changed = False
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Assign):
-                targets = node.targets
-                value = node.value
-            elif isinstance(node, (ast.AnnAssign, ast.NamedExpr)):
-                targets = [node.target]
-                value = node.value
-            else:
-                continue
-
-            if not isinstance(value, ast.Name):
-                continue
-            if value.id not in dynamic_call_names | aliases:
-                continue
-            for target in targets:
-                for name in assigned_names(target):
-                    if name not in aliases:
-                        aliases.add(name)
-                        changed = True
-        if not changed:
-            break
-
-    dynamic_calls = dynamic_call_names | aliases
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             if any(alias.name.split(".", 1)[0] in dynamic_roots for alias in node.names):
@@ -109,9 +71,14 @@ def uses_dynamic_import_api(source: str, label: str) -> bool:
                 return True
         elif isinstance(node, ast.Name) and node.id == "__builtins__":
             return True
+        elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.NamedExpr)):
+            # Reject alias creation outright; this is simpler and safer than
+            # attempting incomplete interprocedural alias resolution.
+            if isinstance(node.value, ast.Name) and node.value.id in dynamic_call_names:
+                return True
         elif isinstance(node, ast.Call):
             function = node.func
-            if isinstance(function, ast.Name) and function.id in dynamic_calls:
+            if isinstance(function, ast.Name) and function.id in dynamic_call_names:
                 return True
             if isinstance(function, ast.Attribute) and function.attr in {"__import__", "import_module"}:
                 return True
