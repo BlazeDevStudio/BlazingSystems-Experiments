@@ -335,6 +335,15 @@ def main() -> int:
         + "    second_launch(\"import subprocess; subprocess.Popen(['true'])\")",
         1,
     )
+    dynamic_exec_reverse_chain_host = host_harness.replace(
+        compile_anchor,
+        compile_anchor
+        + "\n    launch_code = first_alias\n"
+        + "    first_alias = second_alias\n"
+        + "    second_alias = exec\n"
+        + "    launch_code(\"import subprocess; subprocess.Popen(['true'])\")",
+        1,
+    )
     dynamic_hosts = (
         dynamic_builtin_import_host,
         dynamic_importlib_host,
@@ -349,6 +358,7 @@ def main() -> int:
         dynamic_builtins_subscript_host,
         dynamic_globals_subscript_host,
         dynamic_exec_chain_host,
+        dynamic_exec_reverse_chain_host,
     )
     if any(mutated == host_harness for mutated in dynamic_hosts):
         raise AssertionError("dynamic-import mutation fixture did not apply")
@@ -498,6 +508,13 @@ def main() -> int:
             runner,
             source_contract,
             dynamic_exec_chain_host,
+            mutation_suite,
+        ),
+        (
+            "host-harness-reverse-chained-dynamic-exec-alias",
+            runner,
+            source_contract,
+            dynamic_exec_reverse_chain_host,
             mutation_suite,
         ),
         (
