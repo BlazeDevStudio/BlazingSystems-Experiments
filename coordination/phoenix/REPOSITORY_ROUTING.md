@@ -1,3 +1,19 @@
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:HW400-POSTCHECK:START -->
+## UTC19 post-checkpoint — HARDWARE #400 current-head terminal CI (2026-12-02T19:56Z)
+
+Current #400 HEAD advanced again to `cff36e7607e07ae03223f672f15f6133c3c41e08`. Exact-head evidence:
+
+- Poll [#46957586362](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46957586362): PASS 3/3. Exact-source job `143736144463` passed the new C++ quarantine append failure-injection harness for ESP8266 and ESP32, along with the existing source contracts.
+- Poll duplicate push run [#46957572771](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46957572771): PASS 3/3.
+- Native [#46957586421](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46957586421): PASS / synthetic LAB ONLY.
+- Full [#46957586367](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46957586367): terminal FAIL at Controller protocol parity step 14, validation job `143736323246`; all 14/14 target/platform jobs PASS; downstream update/simulation/signing/candidate/release jobs skipped.
+
+This supersedes the earlier UTC19 note that #400 was at `4cff69ae` with Poll in progress and Full queued. The current PR #400 description and latest issue #177 checkpoint still name predecessor `f5243158`; HARDWARE owns updating its own records. MASTER did not edit #400, #177 or Hardware source.
+
+Coin admission and relay remain DENIED. The host C++ filesystem harness is simulated evidence, not LittleFS/power-loss or physical acceptance.
+
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:HW400-POSTCHECK:END -->
+
 <!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:ROUTING:START -->
 ## UTC19 exact refs and migration routing hold — 2026-12-02T19:37Z
 
