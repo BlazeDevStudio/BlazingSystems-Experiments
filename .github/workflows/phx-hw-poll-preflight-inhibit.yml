@@ -19,6 +19,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_source_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_models.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-coin-pulse-contract-module-separation-utc00.md'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_module_contract.py'
@@ -89,6 +90,8 @@ jobs:
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
       - name: Verify synchronous poll defers during active coin windows and pending journal
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py
+      - name: Verify deny-only controller transport and pending evidence retention
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py
       - name: Verify coin pulse capture lab module ownership boundaries
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_module_contract.py
       - name: Verify timestamp-preserving bounded coin ISR capture and blocked-poll bursts
