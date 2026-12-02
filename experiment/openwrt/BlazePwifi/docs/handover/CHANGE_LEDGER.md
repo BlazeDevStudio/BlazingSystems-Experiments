@@ -5203,3 +5203,14 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Rollback:** revert the bounded test-contract commits on this role branch only; no force-push, merge, base update, deployment or flash.
 - **Dependencies:** PHX-MASTER owns stack sequencing; PHX-CORE owns authenticated controller producer/golden vectors; PHX-QA owns independent semantic review.
 - **NEXT ACTION:** verify exact-head Poll on the docs-synchronized commit; expected 13/13 controller-deny mutations per board (26 total) and green PSA compatibility; then inspect Native lab-only and Full controller parity/14-target evidence. Do not weaken parity.
+
+
+## 2026-12-02 23:31 Asia/Manila — PHX-HW disabled pending-clear side-effect guard / P1 — Poll verified
+
+- **Status:** scoped Poll CI verified; Native/Full pending. **Priority:** P1 — deny-only financial disposition safety.
+- **Test-first RED:** [Poll #46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910), exact-source `143585178041` FAILED as intended with `unsafe mutation was accepted: clear-helper-side-effect-before-deny-return`; PSA 4.0.0 `143585178773` and PSA 3.3.13 `143585178870` PASS.
+- **Fix commits:** `fd88199ad1372f07d64a9934d7982906ed99f6dc` plus regex correction `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`; test-first commit `feb7e98728ece3b82f7de5179815b24b9635c920`.
+- **Exact-head Poll:** [#46916729270](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916729270) on PR head `eb14965239f2c29c66586a5d0616da0ced01d335`: PASS 3/3 — exact-source `143586662059`, ESP32 PSA 4.0.0 `143586662561`, ESP32 PSA 3.3.13 `143586662739`. Exact-source rejects the new side-effect-before-return and weakened-return mutations on both boards; total deny-controller mutations rejected=26 (13 per board).
+- **Paths:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py`; canonical handovers.
+- **Behavior / risk:** no runtime `.ino/.h`, transport, controller API, coin admission, relay, finance, journal, replay, signer, witness or migration behavior changed. Coin/relay remain DENIED.
+- **NEXT ACTION:** record exact-head Native and Full terminal results after the next documentation synchronization; preserve controller parity failure if still present.
