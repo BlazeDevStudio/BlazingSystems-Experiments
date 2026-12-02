@@ -1,3 +1,30 @@
+## UTC13 live role and exact-head CI snapshot — 2026-12-02T13:33:24Z
+
+This section supersedes prior role rows only where the exact PR head/run below differs. Master scope remains coordination-only.
+
+| Role | PR / exact head | Exact-head CI and owner boundary |
+|---|---|---|
+| PHX-MASTER | #288 / start HEAD `b1441115ecab340465b18da36d3b465828d10eb2` | OPEN / DRAFT / UNMERGED at audit start; base main@`f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. No Master Actions run returned. |
+| PHX-CORE | #252 / `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) PASS. CORE retains authenticated controller-response producer and golden-vector ownership; MASTER did not edit CORE. |
+| PHX-RENTAL | #289 / `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) and native-auth [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) PASS. |
+| PHX-RENTAL | #328 / `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAIL; focused API [#45622918364], native-auth [#45622918551], APK identity [#45622918340] PASS. |
+| PHX-PISONET | #255 / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) PASS; physical COM NOT TESTED. |
+| PHX-HARDWARE | #400 / docs `2308d4e90b3badf8e644ff7212cbf0685466c43b`, source/test `de5bf5ff7277db9b36c0836533f9353e8c028126` | Poll [#46890850428](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850428) PASS 3/3; Native [#46890850414](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850414) PASS / SIMULATED LAB ONLY; Full [#46890850654](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850654) FAIL at `tests/controllers.sh`, validation job `143494442456`, step 14. CI-0701 and handover freshness pass; all 14/14 target/platform jobs pass. |
+| PHX-HARDWARE | #254 / `aeade756a10894e1d653be2584190bbf9a4388f2` | Full [#46876319967](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319967): 26 success, 0 failed, 4 skipped; synthetic compatibility/auth only. |
+| PHX-HARDWARE | #283 / `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Build [#45057637196](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637196) FAIL; quarantine append/readback [#45057637178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637178) PASS. |
+| PHX-HARDWARE | #389 / `32547c0ca8d5d64894df95423edcbd19878528f6` | Poll [#46611649964](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46611649964) PASS; Native [#46611649801](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46611649801) PASS / LAB ONLY; build [#46611650243](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46611650243) FAIL. |
+| PHX-QA | #290 / `5c29d15994cee1279058f1eca12f2a3180704292` | Synthetic Release [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) PASS; native COM NOT INVOKED. |
+| PHX-QA | #292 / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run returned; stale base `b1ca02e2087f3b1a7169ceab9c34e52646e700df`; QA owns refresh/retest. |
+| PHX-RELEASE | #291 / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned; mergeable=false. |
+
+The latest #400 Full run is current-head evidence: it passes handover freshness and all target builds, then fails the legacy controller parity script. Earlier Full outcomes are historical, not substitutes for this exact run. P0 #177 remains OPEN; CORE/QA/HARDWARE ownership is unchanged. Coin and relay remain DENIED.
+
+CORE was not touched. Automation inventory showed another enabled task titled `Blaze Hourly Production Development`; the exact title `Blaze Production Continuation` was not present in the returned list. No CORE work or automation changes were made.
+
+Cleanup #266 remains OPEN; MASTER acceptance is still 0-of-7. Physical COM/GPIO, power-cut, native acceptance and soak evidence remain NOT TESTED.
+
+---
+
 ## UTC12 post-checkpoint correction — live HARDWARE #400 head (2026-12-02T12:57:10Z)
 
 This section supersedes only the HARDWARE #400 row in the 12:35Z UTC12 snapshot below. The live PR and branch both now resolve to `161f956b0362022af3e81e6f6f34d4e54ae4bb0c`; the prior `92353667...` snapshot is historical.
