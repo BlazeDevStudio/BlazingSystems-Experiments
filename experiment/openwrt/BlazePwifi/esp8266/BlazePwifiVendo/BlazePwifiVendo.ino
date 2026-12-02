@@ -50,6 +50,7 @@ const uint32_t MAGIC=0x42505732;
 
 bool insertMode=false;
 bool controllerEnabled=true, coinEnabled=true, relayEnabled=true, ledEnabled=true, setupApOn=false;
+static constexpr bool kControllerReceiptDispositionEnabled=false; // CORE/QA event-bound receipt contract not yet approved.
 bool runCoinActiveLow=true, runRelayActiveHigh=true, runLedActiveHigh=true;
 uint32_t lastPoll=0, lastEdge=0, lastSend=0, configuredApSince=0;
 uint8_t pendingPulses=0;
@@ -301,6 +302,10 @@ String signedBody(const String& action,const String& pulses,const String& target
 }
 
 String post(const String& action,const String& pulses="0",const String& target="",const String& forcedNonce=""){
+  // Discovery-only transport until CORE/QA approve event-bound receipt/disposition.
+  if(strcmp(action.c_str(),"register")!=0 && strcmp(action.c_str(),"poll")!=0){
+    return "";
+  }
   if(WiFi.status()!=WL_CONNECTED) return "";
   WiFiClient client; HTTPClient h;
   String url="http://"+String(cfg.server)+":4455/cgi-bin/vendo";
@@ -398,6 +403,9 @@ void connectSta(){
 }
 
 bool clearPending(bool committed){
+  if(!kControllerReceiptDispositionEnabled){
+    return false;
+  }
   BpPendingSequence next=pendingSequenceState;
   int ok=committed?bp_pending_sequence_commit(&next):bp_pending_sequence_abandon(&next);
   if(!ok || !persistPendingSequence(next)){
@@ -515,7 +523,7 @@ void loop(){
   }
 
   // Preserved pending evidence is not authorization to submit or credit it.
-  if(controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
+  if(kControllerReceiptDispositionEnabled && controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
     String r=post("coin",String(pendingPulses),pendingTarget,pendingNonce);
     lastSend=millis();
     if(r.indexOf("\"ok\":true")>=0){

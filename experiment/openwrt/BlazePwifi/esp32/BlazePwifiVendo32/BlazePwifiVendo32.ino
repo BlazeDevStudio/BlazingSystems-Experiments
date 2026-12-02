@@ -39,6 +39,7 @@ Preferences prefs;
 WebServer web(80);
 bool insertMode=false, pendingReady=false, fsReady=false;
 bool controllerEnabled=true, coinEnabled=true, relayEnabled=true, ledEnabled=true, setupApOn=false;
+static constexpr bool kControllerReceiptDispositionEnabled=false; // CORE/QA event-bound receipt contract not yet approved.
 bool runCoinActiveLow=true, runRelayActiveHigh=true, runLedActiveHigh=true;
 uint32_t lastPoll=0, lastEdge=0, lastSend=0, configuredApSince=0;
 uint8_t pendingPulses=0;
@@ -176,6 +177,9 @@ bool loadPending(){
 }
 
 bool clearPending(bool committed){
+  if(!kControllerReceiptDispositionEnabled){
+    return false;
+  }
   BpPendingSequence next=pendingSequenceState;
   int ok=committed?bp_pending_sequence_commit(&next):bp_pending_sequence_abandon(&next);
   if(!ok || !persistPendingSequence(next)){
@@ -296,6 +300,10 @@ String signedBody(const String &action,const String &pulses,const String &target
 }
 
 String post(const String &action,const String &pulses="0",const String &target="",const String &forcedNonce=""){
+  // Discovery-only transport until CORE/QA approve event-bound receipt/disposition.
+  if(strcmp(action.c_str(),"register")!=0 && strcmp(action.c_str(),"poll")!=0){
+    return "";
+  }
   if(WiFi.status()!=WL_CONNECTED) return "";
   const String body=signedBody(action,pulses,target,forcedNonce);
   if(body.isEmpty()) return "";
@@ -518,7 +526,7 @@ void loop(){
 
   if(pendingPulses && !pendingReady && millis()-lastEdge>runPulseGroupMs){ pendingReady=true; lastSend=0; applyOutputs(); }
   // Preserved pending evidence is not authorization to submit or credit it.
-  if(controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
+  if(kControllerReceiptDispositionEnabled && controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
     String r=post("coin",String(pendingPulses),pendingTarget,pendingNonce); lastSend=millis();
     if(r.indexOf("\"ok\":true")>=0){ clearPending(true); applyOutputs(); }
     else if(r.indexOf("coin window expired")>=0 || r.indexOf("coin target mismatch")>=0 ||
