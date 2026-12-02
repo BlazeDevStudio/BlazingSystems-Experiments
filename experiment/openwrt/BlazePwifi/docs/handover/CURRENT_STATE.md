@@ -1,3 +1,33 @@
+<!-- PHX-HW-20261202T02Z-DENIED-PULSE-RETURN-GUARD-001:START -->
+## PHX-HARDWARE UTC02 — denied-pulse fallthrough regression guard
+
+**Status: IN PROGRESS / PR #397 DRAFT / UNMERGED**  
+**Branch:** `phoenix/hw-first-pulse-capture-restack-denied-pulse-latch-20261202-utc01`  
+**Current source/test head:** `a1fe2414f2b7520521738408b10b1b273a2b6f35`  
+**Parent:** #396 at `460cb25bab8f39df06cbc823be48a92c19dc3710`
+
+### Finding and bounded change
+The existing ESP8266/ESP32 denied-admission branch already calls `failClosedCoinCapture()` and returns. The source contract only required the helper call, however, so a mutation that removed the return was accepted and could permit fallthrough into later pending-pulse processing. This is a **regression-test gap**, not a newly discovered live firmware defect.
+
+- Test-first RED commit: `09c93cb445233f04cd5ae11d10da2a51d8fcb0d9`.
+- RED Poll [#46793021748](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793021748), exact-source job `143159986422`: expected failure, `unsafe capture mutation was accepted: denied-pulse-fallthrough-after-fail-closed`.
+- Guard fix commit: `a1fe2414f2b7520521738408b10b1b273a2b6f35`. The source contract now requires the denied branch to call `failClosedCoinCapture()` and execute `return;` before the block ends. The mutation harness removes that return and expects rejection; count is now 25 per board.
+- Exact-source output on the fix head: `CAPTURE_FAILURE_INJECTION_REJECTED cases=50`; blocked-poll model 5 cases; drain-race model 1 case; `COIN_PULSE_CAPTURE_CONTRACT_PASS MODEL_ONLY=1 HARDWARE_ACCEPTANCE=NOT_TESTED`.
+- Push Poll [#46793134903](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793134903): exact-source job `143160383746` PASS; PSA 3.3.13 `143160383372` PASS; PSA 4.0.0 `143160383733` PASS.
+- PR Poll [#46793140569](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793140569): exact-source `143160403570`, PSA 3.3.13 `143160404073`, PSA 4.0.0 `143160403867`; **3/3 PASS**.
+- Full pre-handover runs: push [#46793135168](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793135168), validation job `143160583566`, and PR [#46793140609](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793140609), validation job `143160653347`, both failed mandatory handover freshness at step 3 because this source/test SHA had not yet been recorded. Target jobs were not terminal at readback; no target matrix result is claimed.
+- Previous c87a0a58 Full [#46791571240](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46791571240) failed at QA-owned Controller parity after 14/14 target builds, but that is predecessor evidence and is **not transferred** to the new source head. Native synthetic gate was not rerun on this source head.
+
+### Scope, safety and process correction
+Only `coin_pulse_capture_source_contract.py` and `coin_pulse_capture_mutations.py` changed in this task. The two firmware sketches already contain the required return and were not modified. No controller API, journal, durable quarantine, finance, signer, witness, migration, relay-enable or positive coin-admission behavior changed. Coin/relay remain DENIED; serial diagnostics remain non-durable; physical acceptance remains NOT TESTED.
+
+Process correction: the initial test-only RED commit preceded the required IN-PROGRESS handover marker. This checkpoint records that sequencing deviation retrospectively; no runtime firmware or financial state was changed. Subsequent work follows marker-first change control.
+
+### Next exact action
+This documentation-sync commit must be followed by a fresh exact-head Poll and Full. Verify handover freshness first, then record the terminal Full result. PHX-QA/CORE review remains required; keep #397 DRAFT/unmerged.
+
+<!-- PHX-HW-20261202T02Z-DENIED-PULSE-RETURN-GUARD-001:END -->
+
 <!-- PHX-HW-20261202T01Z-DENIED-PULSE-LATCH-001:START -->
 ## PHX-HARDWARE UTC01 — unexpected pulse while admission is denied
 
