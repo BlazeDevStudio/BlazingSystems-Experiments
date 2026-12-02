@@ -5452,3 +5452,48 @@ GPIO16/17 remain module-specific on PSRAM variants and require per-target qualif
 
 ---
 
+
+## 2026-12-03 06:58 Asia/Manila — PHX-HARDWARE UTC22 final 14-of-14 target matrix
+
+# CURRENT STATUS — PHX-HARDWARE UTC22 final GPIO correction and CI disposition
+
+**Role:** PHX-HARDWARE  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400) OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05  
+**Source/test SHA:** ccb9a2665d55836c151c043ddba38c512fe0720d  
+**Tested docs HEAD:** 84326b445b64bf2ee281e10fd57504dad038cffb  
+**Parent:** #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff
+
+## Source correction
+
+The standard ESP32 GPIO domain is non-contiguous. Espressif documents GPIO0–19, 21–23, 25–27, 32–39; GPIO20 is package-specific to PICO-V3. GPIO34–39 are input-only and lack software pull-ups. Previous 0..33 checks admitted unbonded 20, 24 and 28–31.
+
+- ESP32 coin capture checks bonded GPIOs and retains flash/UART0/strap and INPUT_PULLUP exclusions.
+- ESP32 runtime coin/relay/LED roles use `isOriginalEsp32Gpio()` as their single domain/range authority before side effects.
+- C++ host test exhaustively checks -1..40 on ESP8266/ESP32; counts 21 / 19.
+- Runtime GPIO host harness compiles extracted helper and rejects package-hole and input-only domain-widening mutations across all roles.
+- ESP8266 behavior, controller API, finance, coin/relay authority, journal, replay, signer, witness and migration unchanged.
+
+## Final exact-head evidence
+
+- Push Poll [#46988921704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988921704): 3/3 PASS.
+- PR Poll [#46988927284](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927284): 3/3 PASS.
+- Latest docs-only successor push Poll [#46989426695](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46989426695): 3/3 PASS (exact-source, PSA 3.3.13, PSA 4.0.0).
+- Latest docs-only successor PR Poll [#46989431147](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46989431147): 3/3 PASS.
+- Native [#46989431062](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46989431062): PASS / SIMULATED LAB ONLY.
+- Exact-source logs: capture host PASS ESP8266 21 / ESP32 19; quarantine append host PASS 15 scenarios per board; missing-flush/close mutations rejected; runtime GPIO policy PASS both boards; package-hole 20/24/28–31 and input-only 34–39 widening mutations rejected; ESP32 NVS/timing/output/PSA checks PASS.
+- Full/build [#46989431233](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46989431233): handover freshness step 3 PASS, HND-0700 step 5 PASS, CI-0701 step 6 PASS. Controller protocol parity step 14 FAIL (validation job `143852275810`). All 14/14 target jobs PASS: ESP32, ESP8266, Android, x86_64, Ruijie, Orange Pi PC, PC2, One, One Plus, PC Plus, Zero, Zero2, Zero2W, Zero3. Downstream accounting/replay, update bundle, signing, candidate and release jobs skipped because parity failed. This is target-build CI, not hardware acceptance.
+
+## Governance / blockers
+
+CORE owns authenticated controller register/poll response contract and canonical signed bytes/golden vectors; QA owns independent parity review; MASTER coordinates. Do not synthesize `config_revision` or `response_sig`, and do not weaken `tests/controllers.sh`. Cleanup-first #266 remains 0/7. Financial #31/#32, safety #34 and witness #43 remain open.
+
+Private Library search found `BLAZE_PRODUCTION_CHECKPOINT_20261109_v2.json`, which identifies the prior canonical registry pointer as `BLAZE_PROJECT_REGISTRY_v11_20261027.json` with 55 projects as of 2026-10-27. The actual v11 file was not retrieved; do not treat the checkpoint as a substitute. Direct Google Drive read capability was not exposed.
+
+GPIO16/17 remain module-specific on PSRAM variants and require per-target qualification. No physical probing/flashing, device reset, live money, coin/relay enable, production migration or deployment. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+**Next:** preserve controller parity failure and await CORE/QA contract approval before consumer API work. Keep #400 DRAFT/unmerged; coin/relay denied.
+
+---
+
