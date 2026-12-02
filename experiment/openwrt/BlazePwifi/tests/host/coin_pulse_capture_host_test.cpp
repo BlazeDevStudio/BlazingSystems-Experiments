@@ -649,9 +649,9 @@ int main() {
   testNullDrainCountPointerPreservesQueue();
   testNullDrainOverflowPointerPreservesQueue();
 #if defined(ESP8266)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=20");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=21");
 #elif defined(ESP32)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=18");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=19");
 #else
   std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=14");
 #endif
