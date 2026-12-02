@@ -1,3 +1,20 @@
+<!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:START -->
+# PHX-HARDWARE UTC15 — quarantine result call-site contract (SCOPED CI VERIFIED / FULL DOC SYNC / PRODUCTION NO-GO)
+
+- **Role / work item:** PHX-HARDWARE / PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001; no Master numeric assignment.
+- **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Test-first commits:** `b769ea708091ed28f8a7a506c555dfddb5019200`, `b81df5cc88e0de448e16ea98746c93adc2b9c288`.
+- **Source-contract fix:** `ca5391882457121700e5679e07e2675c202d6a9d`; requires false-result handling at all seven quarantine disposition branches.
+- **Expected RED:** Poll #46910810612 / exact-source `143565388797` accepted the inverted queue-overflow condition, so the test-first run failed as intended.
+- **Exact-source Poll:** [#46911107584](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107584) PASS 3/3 at `ca5391882457121700e5679e07e2675c202d6a9d`; exact-source `143566469630`, PSA 3.3.13 `143566470049`, PSA 4.0.0 `143566470224`. 122 capture mutations rejected; all seven new result inversions rejected on both boards.
+- **Native:** [#46911107672](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107672), job `143566569037`, PASS / SIMULATED / LAB ONLY.
+- **Pre-sync Full:** [#46911107655](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107655), CI-0701 PASS; validation `143566782449` failed only at mandatory handover freshness because source commits postdated checkpoint `958ef2e...`. A post-sync exact-head Full is required.
+- **No runtime .ino/.h change.** Coin admission and relay remain DENIED. Hardware acceptance and production readiness remain NO-GO.
+- **NEXT:** run exact-head Poll/Native/Full after this synchronization; preserve controller parity failure pending CORE contract and QA review.
+
+<!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:END -->
+
 <!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:START -->
 # PHX-HARDWARE UTC14 — quarantine append/ack return guard (SCOPED CI VERIFIED / FULL FRESHNESS REPAIR PENDING / PRODUCTION NO-GO)
 
