@@ -1,3 +1,24 @@
+# CURRENT STATUS — PHX-HARDWARE UTC19 FINAL
+
+**Work item:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001  
+**Role / repo:** PHX-HARDWARE / BlazeDevStudio/BlazingSystems-Experiments.  
+**PR / branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED; phoenix/hw-deny-only-controller-restack-20261202-utc05.  
+**Exact tested HEAD:** 16432af872f27cc0fa9870c9f4b4e53fb7cd14ec. Source/test commit 64faf3b2939c1e2d43df2fca7545904cd031acf3; workflow commits 4cff69aec2c8b065dbfc7ff61ae7cbf57e08a943 and 989e4ddca539df2d4529183ab5b81d148e4db5bc.
+
+**UTC19 engineering:** host quarantine tests now require append flush and close before readback. Exact-head Poll [#46956316212](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46956316212) PASS (exact-source 143731507774; PSA 3.3.13 143731508355; PSA 4.0.0 143731508534). Logs show 15 scenarios per board and four ordering mutants rejected. Native [#46956316186](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46956316186) PASS / LAB ONLY (job 143731508124). Full [#46956316368](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46956316368) FAILED at Controller protocol parity, validation job 143731650506 step 14; handover freshness and prior validation passed, all 14/14 target/platform builds passed, downstream release jobs skipped.
+
+**Parity blocker:** main tests/controllers.sh requires config_revision in both sketches; main has one per sketch, deny-only candidate has zero. Current main CGI register/poll responses do not include response_sig. CORE owns producer contract/golden vectors; QA owns independent parity; Master routes. No placeholder token, guessed signature or weakened assertion.
+
+**Other live state:** #239/#254/#283/#398 remain OPEN / DRAFT; #283 quarantinePending remains definition-only and no unconditional clear-after-failed-append is present. #266 remains OPEN / 0-of-7. Master #288 head 405765f6; no numeric Hardware assignment. COE #26 remains OPEN / DRAFT, no COE source modified. Private Drive registry v11 not recovered; no Drive read connector exposed. Experiments main 6be5d19 reports protected=false; Master/admin review required.
+
+**Process note:** source/workflow commits preceded the canonical IN_PROGRESS marker. This deviation is recorded in CURRENT_STATE, CHANGE_LEDGER and the narrow handover.
+
+**Safety:** host model SIMULATED; Poll and Native CI VERIFIED (Native lab-only); Full FAILED. Physical hardware, 150 power cuts, 30-device soak, electrical recovery NOT TESTED. Signer/witness, migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin admission and relay DENIED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+
+**NEXT EXACT ACTION:** Master routes CORE to publish authenticated register/poll response/configuration contract and golden vectors, and QA to independently reconcile parity. Hardware then adapts consumer firmware only to the approved contract. PR #400 remains DRAFT/unmerged.
+
+---
+
 # CURRENT STATUS — PHX-HARDWARE UTC19
 
 **Work item:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001  

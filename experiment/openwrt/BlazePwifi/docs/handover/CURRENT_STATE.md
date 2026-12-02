@@ -1,3 +1,41 @@
+# CURRENT STATE — PHX-HARDWARE UTC19 FINAL
+
+**Work item:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001  
+**Status:** BLOCKED on CORE/QA-owned controller parity contract; Hardware-owned quarantine ordering regression is committed and exact-head Poll/Native passed.  
+**Role / repository:** PHX-HARDWARE / BlazeDevStudio/BlazingSystems-Experiments.  
+**PR / branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED; phoenix/hw-deny-only-controller-restack-20261202-utc05.  
+**Exact tested PR HEAD:** 16432af872f27cc0fa9870c9f4b4e53fb7cd14ec.  
+**Source/test commit:** 64faf3b2939c1e2d43df2fca7545904cd031acf3.  
+**Workflow commits:** 4cff69aec2c8b065dbfc7ff61ae7cbf57e08a943 and 989e4ddca539df2d4529183ab5b81d148e4db5bc.
+
+## Completed bounded work
+
+The host fake filesystem now asserts append flush and close before readback. Poll workflow executes 15 scenarios per ESP8266/ESP32 and injects missing-flush/missing-close mutants; both mutations are rejected for both boards.
+
+- Poll #46956316212, exact SHA 16432af: PASS; exact-source 143731507774 and PSA compatibility 143731508355 / 143731508534 all PASS.
+- Native #46956316186, exact SHA 16432af: PASS; job 143731508124 is SIMULATED / LAB ONLY.
+- Full #46956316368, exact SHA 16432af: FAILED at Controller protocol parity, validation job 143731650506 step 14. Handover freshness/HND-0700/CI-0701 and checks before parity passed; target/platform builds 14/14 passed; downstream signing/release/simulation jobs skipped.
+
+## Integration blocker and ownership
+
+Main tests/controllers.sh blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires config_revision in both sketches. Main has one occurrence per sketch; deny-only candidate sketches have zero. Main CGI register/poll responses do not carry response_sig; member endpoint signatures are not interchangeable. Do not add dummy tokens, guess a signature, or weaken the assertion. PHX-CORE owns authenticated producer semantics/golden vectors; PHX-QA owns independent parity; PHX-MASTER owns routing. HARDWARE remains consumer/firmware owner.
+
+## Risks, rollback and safety
+
+The host filesystem is SIMULATED and cannot prove LittleFS flush-to-media, flash durability, electrical behavior or power-loss recovery. Rollback is limited to reverting the branch-local test/workflow commits. No runtime firmware, shared API, finance, coin admission, relay, signer, witness, replay, migration, flash, device reset, release tag or deployment changed. Coin and relay remain DENIED.
+
+## Process deviation
+
+The source/test and workflow commits preceded the required canonical CURRENT_STATE IN_PROGRESS marker. This deviation is recorded in the UTC19 handover and ledger; no claim of pre-change marker compliance is made.
+
+## Release status
+
+Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+
+**NEXT EXACT ACTION:** Master routes CORE's authenticated register/poll contract and QA's independent parity review; then Hardware adapts only against that approved contract and reruns exact-head Poll/Native/Full.
+
+---
+
 # CURRENT STATE — PHX-HARDWARE UTC19
 
 **Work item:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001  

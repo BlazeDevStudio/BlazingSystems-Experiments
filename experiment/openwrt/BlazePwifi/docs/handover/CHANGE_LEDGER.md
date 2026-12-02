@@ -5298,3 +5298,19 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Process deviation:** canonical CURRENT_STATE IN_PROGRESS marker was not written before the source commits; this deviation is recorded and corrected in this checkpoint. Do not claim the required pre-change sequence was followed.
 - **Rollback:** revert only the branch-local host-test/workflow commits if the ordering assertion is invalid; no production state or device change exists.
 - **NEXT ACTION:** complete Poll compatibility legs; run Native and post-sync Full on final docs SHA; preserve parity failure and request CORE/QA review.
+
+
+## 2026-12-03 03:58 Asia/Manila — PHX-HARDWARE UTC19 quarantine ordering exact-head results / P2
+
+- **ID / status:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001; validated test contract / integration BLOCKED on CORE/QA-owned controller parity. No numeric Master assignment; task_id=null.
+- **Role / branch / PR:** PHX-HARDWARE, phoenix/hw-deny-only-controller-restack-20261202-utc05, PR #400 OPEN / DRAFT / UNMERGED; exact tested head 16432af872f27cc0fa9870c9f4b4e53fb7cd14ec.
+- **Source/workflow commits:** host test 64faf3b2939c1e2d43df2fca7545904cd031acf3; mutation workflow 4cff69aec2c8b065dbfc7ff61ae7cbf57e08a943; newline-anchor correction 989e4ddca539df2d4529183ab5b81d148e4db5bc.
+- **Change:** FakeFile records append flush/close; FakeFs records readback-open order; new scenario requires flush+close before readback. Poll workflow compiles 15 scenarios per ESP8266/ESP32 and removes flush/close in temporary header overlays; each mutant must fail.
+- **Exact CI:** Poll #46956316212 on 16432af PASS; exact-source 143731507774 PASS; PSA 3.3.13 143731508355 PASS; PSA 4.0.0 143731508534 PASS. Logs show 15 host scenarios per board and four ordering mutants rejected. Native #46956316186 on 16432af PASS; job 143731508124, LAB ONLY. Full #46956316368 on 16432af terminal FAILURE; validation job 143731650506 step 14 Controller protocol parity. Handover freshness, HND-0700, CI-0701 and preceding validations PASS; all 14/14 target/platform builds PASS; downstream update/simulation/signing/candidate/release jobs skipped.
+- **Parity diagnosis:** tests/controllers.sh blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires config_revision; main ESP8266/ESP32 each contain one, candidate deny-only sketches contain zero. Main CGI blob 2e3a1430d08cc6606429a042df3b5848f53c7267 does not emit response_sig in register/poll; member endpoint signatures are separate. No dummy field/signature or weakened check.
+- **Ownership:** PHX-CORE owns authenticated producer contract/golden vectors; PHX-QA owns independent parity; PHX-MASTER routes. HARDWARE did not modify shared controller API or another role's source.
+- **Other blockers:** #266 0/7; #34 physical acceptance; #31/#32 durable accounting and rental crash consistency; #43 independent witness. #283 audit shows no active quarantinePending callsite; original unconditional-clear-on-append-failure pattern absent, but lifecycle and physical durability unaccepted. COE #26 remains frozen/open draft; no COE source changed.
+- **Process deviation:** source/workflow commits preceded canonical CURRENT_STATE IN_PROGRESS marker; recorded and corrected in this checkpoint. No claim of pre-change marker compliance.
+- **Hazards / rollback:** host filesystem SIMULATED, not LittleFS durability. Revert only branch-local test/workflow commits. No runtime firmware, coin/relay, financial, signer, witness, replay, migration, physical flash/reset, release or deployment behavior changed. Coin/relay DENIED.
+- **NEXT ACTION:** Master routes CORE and QA parity review; Hardware waits for approved contract, then implements consumer-side adaptation and reruns exact-head Poll/Native/Full.
+
