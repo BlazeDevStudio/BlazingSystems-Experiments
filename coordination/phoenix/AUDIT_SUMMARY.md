@@ -1,3 +1,15 @@
+## PHX-MASTER UTC05 — current run summary (2026-12-02T05:47:47Z)
+
+- Master start HEAD d8917bd3e11361c72059f841bc7a1d9434c52cc2; exact default/development refs re-read: main 6be5d19b, legacy development aad3aade, active v0.6 2fbd2475; COE main a6513ab4; COE #26 b382d233.
+- HARDWARE #400 is a fresh deny-only child of #398@cbe8e2f at d76aa4ce. Poll #46819133318 PASS 3/3; Native synthetic #46819133392 PASS. Full #46819133364 remains workflow IN_PROGRESS; validation job 143248328027 fails Controller parity step 14, all 14/14 target/platform jobs pass, downstream stages skipped.
+- #399 remains stale/diverged 10/9 against current #398; #400 does not rewrite or force-push #399. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity; HARDWARE owns ESP consumers and its PR body.
+- Other role CI: CORE #252 PASS; RENTAL #289 PASS; RENTAL #328 build FAIL with focused API/native-auth/APK identity PASS; PISONET #255 Windows Release PASS, physical COM NOT TESTED; QA #290 synthetic PASS, native COM NOT INVOKED; QA #292 and RELEASE #291 have no exact-head runs returned.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit routes, 103 uncovered, 0 ambiguous; 61 intake rows 46/15 conflict with 47/14 summary; historical source pin and destination branch mismatch; five workflows CANCELLED.
+- Cleanup #266 OPEN / 0-of-7. Private Drive v11/newer corrections NOT_RECOVERED; no Google Drive read connector; Nov 9 Library checkpoint is not the canonical registry. Previous branch-protection metadata reported protected=false; administrator re-verification remains required.
+- Master local suite NOT RUN; no Master Actions result returned. No subsystem source or COE destination file modified. Strict NO CODEX. **PRODUCTION NO-GO**.
+
+---
+
 ## PHX-MASTER UTC04 — current run summary (2026-12-02T04:50:45Z)
 
 - Master coordination remains on phoenix/master-coordination@4e5bf41acbfb71fde811885ee43b25c947b7ef3d before this update; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891, 351 paths all under coordination/phoenix/.
