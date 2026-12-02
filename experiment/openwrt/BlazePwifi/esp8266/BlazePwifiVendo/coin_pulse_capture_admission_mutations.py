@@ -23,12 +23,12 @@ def verify_admission_mutations(source: str, header: str, board: str, tracked_exp
     fail_closed_calls = (
         ("overflow-not-fail-closed", 'failClosedCoinCapture("CRITICAL: ISR queue overflow recorded in quarantine; coin admission disabled for manual reconciliation.");'),
         ("pending-ready-not-fail-closed", 'failClosedCoinCapture("CRITICAL: pulse arrived while a prior event awaits reconciliation; new edges quarantined; no credit.");'),
-        ("denied-pulse-not-fail-closed", 'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; durable quarantine recorded; no credit.");'),
+        ("denied-pulse-not-fail-closed", 'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; local diagnostic record written; no credit.");'),
         ("multiple-groups-not-fail-closed", 'failClosedCoinCapture("CRITICAL: multiple pulse groups arrived before reconciliation; all captured edges quarantined.");'),
         ("pending-capacity-not-fail-closed", 'failClosedCoinCapture("CRITICAL: captured pulses exceed pending capacity; quarantine recorded; no credit.");'),
         ("target-mismatch-not-fail-closed", 'failClosedCoinCapture("CRITICAL: captured pulse target changed; quarantine recorded; admission disabled.");'),
         ("journal-write-not-fail-closed", 'failClosedCoinCapture("CRITICAL: pending journal write failed; captured edges quarantined; manual reconciliation required.");'),
-        ("queue-ack-not-fail-closed", 'failClosedCoinCapture("CRITICAL: durable pending journal committed but ISR queue acknowledgement failed; no dispatch; manual reconciliation required.");'),
+        ("queue-ack-not-fail-closed", 'failClosedCoinCapture("CRITICAL: pending journal write returned success but ISR queue acknowledgement failed; no dispatch; manual reconciliation required.");'),
     )
     for label, call in fail_closed_calls:
         if call not in source:
