@@ -1,6 +1,6 @@
 # PHX-HARDWARE UTC10 — capture mutation module separation
 
-**Status:** IN PROGRESS — pre-source checkpoint only. No source changes or test results are claimed.
+**Status:** SOURCE REFACTOR COMMITTED — exact-head CI pending.
 
 - Role: PHX-HARDWARE
 - Task ID: null (self-selected, bounded Hardware-owned cleanup-first task)
@@ -14,7 +14,7 @@
 
 The current `coin_pulse_capture_mutations.py` combines three distinct failure domains in one 346-line function: capture setup/ISR lifecycle, queue drain/timestamp preservation, and admission/fail-closed behavior. The queue's host runtime and source contract already have focused modules. This task makes the mutation harness follow the same human-debuggable boundaries without changing its public runner API or the firmware.
 
-## Planned change
+## Implemented change
 
 1. Move setup/pin/ISR mutations into `coin_pulse_capture_lifecycle_mutations.py`.
 2. Move drain/capacity/overflow/timestamp mutations into `coin_pulse_capture_drain_mutations.py`.
@@ -30,6 +30,6 @@ No runtime `.ino/.h`, controller API/schema, coin admission, relay, finance, jou
 
 Exact-head Poll must pass module-boundary validation, all existing source mutations for ESP8266/ESP32, host queue tests, and ESP32 PSA 3.3.13/4.0.0 builds. Native synthetic remains SIMULATED. Full's known controller parity blocker remains separately reported. Rollback is a normal revert of the isolated module-split commit.
 
-## Next exact action
+## Exact validation pending
 
-Complete the split, update the role-owned handover/ledger in the same source checkpoint, and run exact-head Poll, Native, and Full workflows.
+Run exact-head Poll, Native, and Full workflows. Expected invariants: coordinator returns the exact rejected-mutation count; module contract rejects missing modules and cross-module imports; no runtime firmware or behavior changed.

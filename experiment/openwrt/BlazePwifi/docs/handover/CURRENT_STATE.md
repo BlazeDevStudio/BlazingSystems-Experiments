@@ -1,4 +1,19 @@
 <!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:START -->
+## PHX-HARDWARE UTC10 — capture mutation harness module separation (CI PENDING)
+
+- **Task ID:** null — self-selected Hardware-owned cleanup-first task; no Master numeric assignment.
+- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
+- **Source/test commit:** current branch source-refactor commit; exact SHA to be recorded after readback.
+- **Change:** 346-line mutation function split into lifecycle/setup, drain/timestamp, and admission/fail-closed modules; thin coordinator retains the public runner API and dynamic rejection counter.
+- **Tests:** exact-head Poll/Native/Full pending. Existing source mutations and host tests remain mandatory; no result is inferred from a prior head.
+- **Safety:** no runtime firmware, API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed.
+- **Known blocker:** Full controller parity remains CORE/QA-owned; no placeholder revision/signature will be added.
+- **NEXT EXACT ACTION:** inspect exact-head Poll/Native/Full results, fix only any Hardware-owned module regression, and update this checkpoint with exact job IDs.
+
+<!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:END -->
+
+<!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:START -->
 ## PHX-HARDWARE UTC10 — capture mutation module separation (IN PROGRESS)
 
 - **Task ID:** null — self-selected, Hardware-owned cleanup-first task; no Master numeric assignment.

@@ -4917,3 +4917,17 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 
 
 [2026-12-02T09:59:12Z] PHX-HARDWARE | PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001 | PR #400 DRAFT; branch phoenix/hw-deny-only-controller-restack-20261202-utc05; tested docs head b2e9275f139cc1b2fb0a06844dce146316c72322; source/test head 57604efd65589a39eb6a80c888628c921f55a13b | Poll #46856280087 3/3 PASS (exact source 143373561392; PSA3.3.13 143373561826; PSA4.0.0 143373562163); mutation summary=80 and actual lines=80 (40/board); host 16/14; model cases 5+1 | Native #46856280319 job 143373670843 PASS LAB ONLY | Full #46856280152 terminal FAIL at controller parity step 14, validate 143374157831; CI-0701 143373725636 PASS; 14/14 target jobs PASS | no runtime/API/coin/relay/finance/journal/migration/signer/witness change; physical acceptance NOT TESTED; coin/relay DENIED | NEXT: CORE/QA/Master resolve controller response contract/parity; Hardware waits for approved consumer semantics.
+
+## 2026-12-02 — PHX-HW-UTC10 capture mutation module separation
+
+- **ID / scope:** PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001; Hardware-owned coin-pulse capture test harness structure.
+- **Status:** committed_untested; **priority:** P2 maintainability / regression isolation.
+- **Why:** one 346-line mutation function combined setup/ISR lifecycle, queue-drain/timestamp behavior, and admission/fail-closed behavior, making failures harder to localize.
+- **Paths:** experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py; new lifecycle, drain and admission mutation modules; experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_module_contract.py; .github/workflows/phx-hw-poll-preflight-inhibit.yml; UTC10 narrow handover.
+- **Branch / base:** phoenix/hw-deny-only-controller-restack-20261202-utc05 / #398@cbe8e2f91178982865333366b93dbff1088003fb.
+- **Commit:** this source-refactor commit (exact SHA recorded in PR history; no runtime firmware changed).
+- **Tests:** exact-head Poll/Native/Full pending; do not infer success from earlier UTC09 runs. Existing failure injections remain source-linked and counted through the coordinator callback.
+- **Rollback / migration:** revert the isolated module-split commit; no runtime migration, device state or artifact change.
+- **Blockers / dependencies:** Full controller parity remains CORE/QA-owned; Master coordinates shared contract. No API change.
+- **NEXT ACTION:** inspect exact-head CI; if module boundary and all capture mutations pass, record job IDs and retain PR #400 as Draft.
+

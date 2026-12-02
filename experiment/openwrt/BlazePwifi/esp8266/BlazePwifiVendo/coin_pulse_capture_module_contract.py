@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Structural boundary for the timestamped coin-capture lab modules."""
+
 import ast
 from pathlib import Path
 
@@ -8,6 +9,9 @@ MODULES = {
     "runner": ROOT / "coin_pulse_capture_contract.py",
     "source_contract": ROOT / "coin_pulse_capture_source_contract.py",
     "mutations": ROOT / "coin_pulse_capture_mutations.py",
+    "lifecycle_mutations": ROOT / "coin_pulse_capture_lifecycle_mutations.py",
+    "drain_mutations": ROOT / "coin_pulse_capture_drain_mutations.py",
+    "admission_mutations": ROOT / "coin_pulse_capture_admission_mutations.py",
     "fail_closed_mutations": ROOT / "coin_pulse_capture_fail_closed_mutations.py",
     "models": ROOT / "coin_pulse_capture_models.py",
 }
@@ -15,6 +19,9 @@ EXPECTED_FUNCTIONS = {
     "runner": {"main"},
     "source_contract": {"assert_capture_source"},
     "mutations": {"expect_rejected", "verify_mutations"},
+    "lifecycle_mutations": {"verify_lifecycle_mutations"},
+    "drain_mutations": {"verify_drain_mutations"},
+    "admission_mutations": {"verify_admission_mutations"},
     "fail_closed_mutations": {"verify_fail_closed_return_mutations"},
     "models": {
         "capture",
@@ -43,6 +50,18 @@ def imports_from(source: str, label: str, module: str) -> set[str]:
     return names
 
 
+def require_imports(sources: dict[str, str], label: str, module: str, expected: set[str]) -> None:
+    actual = imports_from(sources[label], MODULES[label].name, module)
+    if actual != expected:
+        raise AssertionError(f"{label} imports from {module}: expected {expected!r}, got {actual!r}")
+
+
+def reject_imports(sources: dict[str, str], label: str, modules: tuple[str, ...]) -> None:
+    for module in modules:
+        if imports_from(sources[label], MODULES[label].name, module):
+            raise AssertionError(f"{label} must not depend on {module}")
+
+
 def validate_boundary(sources: dict[str, str]) -> None:
     actual = {
         label: top_level_functions(sources[label], path.name)
@@ -51,88 +70,55 @@ def validate_boundary(sources: dict[str, str]) -> None:
     if actual != EXPECTED_FUNCTIONS:
         raise AssertionError(f"coin capture function ownership changed: {actual!r}")
 
-    if imports_from(
-        sources["source_contract"],
-        MODULES["source_contract"].name,
-        "firmware_source_extract",
-    ) != {"extract_function", "mask_non_code"}:
-        raise AssertionError("source-contract module must own firmware source extraction")
+    require_imports(sources, "source_contract", "firmware_source_extract", {"extract_function", "mask_non_code"})
+    require_imports(sources, "mutations", "coin_pulse_capture_source_contract", {"assert_capture_source"})
+    require_imports(sources, "mutations", "coin_pulse_capture_lifecycle_mutations", {"verify_lifecycle_mutations"})
+    require_imports(sources, "mutations", "coin_pulse_capture_drain_mutations", {"verify_drain_mutations"})
+    require_imports(sources, "mutations", "coin_pulse_capture_admission_mutations", {"verify_admission_mutations"})
 
-    if imports_from(
-        sources["mutations"],
-        MODULES["mutations"].name,
-        "coin_pulse_capture_source_contract",
-    ) != {"assert_capture_source"}:
-        raise AssertionError("mutation module must delegate source assertions")
-
-    if imports_from(
-        sources["mutations"],
-        MODULES["mutations"].name,
-        "firmware_source_extract",
-    ) != {"extract_function"}:
-        raise AssertionError("mutation module must use the shared source extractor directly")
-
-    if imports_from(
-        sources["mutations"],
-        MODULES["mutations"].name,
-        "coin_pulse_capture_fail_closed_mutations",
-    ) != {"verify_fail_closed_return_mutations"}:
-        raise AssertionError("mutation coordinator must delegate return-removal injections")
-
-    if imports_from(
-        sources["fail_closed_mutations"],
-        MODULES["fail_closed_mutations"].name,
-        "firmware_source_extract",
-    ) != {"extract_function"}:
-        raise AssertionError("fail-closed mutation module must use the shared source extractor")
-
-    if any(
-        imports_from(
-            sources["fail_closed_mutations"],
-            MODULES["fail_closed_mutations"].name,
-            module,
-        )
-        for module in (
+    for label in ("lifecycle_mutations", "drain_mutations"):
+        require_imports(sources, label, "firmware_source_extract", {"extract_function"})
+        reject_imports(sources, label, (
             "coin_pulse_capture_mutations",
             "coin_pulse_capture_source_contract",
             "coin_pulse_capture_models",
-        )
-    ):
-        raise AssertionError("fail-closed mutation module must not depend on its coordinator or sibling labs")
+            "coin_pulse_capture_fail_closed_mutations",
+        ))
 
-    if imports_from(
-        sources["runner"],
-        MODULES["runner"].name,
-        "coin_pulse_capture_source_contract",
-    ) != {"assert_capture_source"}:
-        raise AssertionError("CLI runner must delegate source checks")
-
-    if imports_from(
-        sources["runner"],
-        MODULES["runner"].name,
+    require_imports(sources, "admission_mutations", "firmware_source_extract", {"extract_function"})
+    require_imports(
+        sources,
+        "admission_mutations",
+        "coin_pulse_capture_fail_closed_mutations",
+        {"verify_fail_closed_return_mutations"},
+    )
+    reject_imports(sources, "admission_mutations", (
         "coin_pulse_capture_mutations",
-    ) != {"verify_mutations"}:
-        raise AssertionError("CLI runner must delegate failure injections")
-
-    if imports_from(
-        sources["runner"],
-        MODULES["runner"].name,
+        "coin_pulse_capture_source_contract",
         "coin_pulse_capture_models",
-    ) != {
+    ))
+
+    require_imports(sources, "fail_closed_mutations", "firmware_source_extract", {"extract_function"})
+    reject_imports(sources, "fail_closed_mutations", (
+        "coin_pulse_capture_mutations",
+        "coin_pulse_capture_source_contract",
+        "coin_pulse_capture_models",
+        "coin_pulse_capture_lifecycle_mutations",
+        "coin_pulse_capture_drain_mutations",
+        "coin_pulse_capture_admission_mutations",
+    ))
+
+    require_imports(sources, "runner", "coin_pulse_capture_source_contract", {"assert_capture_source"})
+    require_imports(sources, "runner", "coin_pulse_capture_mutations", {"verify_mutations"})
+    require_imports(sources, "runner", "coin_pulse_capture_models", {
         "verify_blocked_poll_two_burst_model",
         "verify_edge_during_drain_model",
-    }:
-        raise AssertionError("CLI runner must delegate deterministic models")
-
-    if any(
-        imports_from(sources["models"], MODULES["models"].name, module)
-        for module in (
-            "coin_pulse_capture_source_contract",
-            "coin_pulse_capture_mutations",
-            "firmware_source_extract",
-        )
-    ):
-        raise AssertionError("pure model module must not depend on source or mutation modules")
+    })
+    reject_imports(sources, "models", (
+        "coin_pulse_capture_source_contract",
+        "coin_pulse_capture_mutations",
+        "firmware_source_extract",
+    ))
 
 
 def main() -> int:
@@ -145,7 +131,10 @@ def main() -> int:
         for label, path in MODULES.items()
     }
     validate_boundary(sources)
-    print("COIN_PULSE_CAPTURE_MODULE_BOUNDARY_PASS source=1 mutations=1 fail_closed=1 models=1 runner=thin")
+    print(
+        "COIN_PULSE_CAPTURE_MODULE_BOUNDARY_PASS "
+        "source=1 lifecycle=1 drain=1 admission=1 fail_closed=1 models=1 runner=thin"
+    )
     return 0
 
 

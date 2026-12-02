@@ -1,3 +1,18 @@
+<!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:PROJECT:START -->
+# PHX-HARDWARE UTC10 — capture mutation harness module separation (CI PENDING)
+
+- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
+- **Starting HEAD:** 8280708d9b278f28e8a80ca550f2253a29ef7ad1.
+- **Task ID:** null — self-selected Hardware-owned cleanup-first task.
+- **Change:** split the previous 346-line mutation coordinator into lifecycle/setup, queue-drain, and admission/fail-closed modules. The public verify_mutations(source, header, board) API and dynamic rejection counter remain.
+- **Contract:** module boundary now requires explicit one-way imports; runner remains thin; pure models remain isolated. Poll path filters include all three new modules.
+- **Scope:** Python source-linked tests, module contract, workflow path filters, and Hardware handovers only. No runtime .ino/.h, API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed.
+- **Status:** SOURCE REFACTOR COMMITTED; exact-head CI PENDING.
+- **Next:** run Poll/Native/Full and reconcile exact job IDs and controller parity failure.
+
+<!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:PROJECT:END -->
+
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:PROJECT:START -->
 # PHX-HARDWARE UTC09 — overflow-latch regression (CI VERIFIED / FULL BLOCKED)
 
