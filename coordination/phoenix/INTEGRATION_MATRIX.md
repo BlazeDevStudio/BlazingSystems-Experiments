@@ -1,3 +1,31 @@
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:MATRIX:START -->
+## UTC17 integration matrix — exact pinned-source COE #26
+
+### COE #26 — FROZEN / NO STAGING
+
+Source: Experiments commit `6d4c9b487af4d768c4d7627654d119417fcc6e00`, project tree 1,445 blobs; rootfs tree `f4a923aa...` and tests tree `7e3b16f2...` match the intake. Destination: COE candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`, Pisowifi subtree 95 blobs. Recursive tree responses were non-truncated.
+
+| Check | Result |
+|---|---:|
+| Runtime intake rows verified against actual source + destination blob/mode | 61 / 61 |
+| Row-derived runtime classification | 46 identical / 15 derived |
+| Summary classification | 47 / 14 — stale by one each |
+| Source / destination tests | 149 / 19 |
+| Same relative test path / exact blob+mode | 4 / 2 |
+| Different same-path tests | 2 (`config.sh`, `integration.sh`) |
+| Source-only / destination-only tests | 145 / 15 |
+| Source / destination LICENSE/NOTICE | 9 / 4 |
+| Exact mapped license/notice blobs / missing source paths | 4 / 5 |
+
+Missing legal artifacts: `android/BlazeRentalLauncher/LICENSE`, `android/BlazeRentalLauncher/assets/license.html`, `tests/vendor/jsqr-1.4.0/LICENSE`, `ui/vendor/qrcode/LICENSE`, `ui/vendor/tabler/LICENSE`.
+
+Route manifest `e4db324...`: 9 eligible selective/reimplementation routes, one manual-only broad Rental route, one coordination-only MASTER route. Of 205 changed paths: 102 eligible-covered, 96 unmatched, 7 manual-only, 12 also matching the broad manual prefix while already covered by a specific eligible route, 0 eligible ambiguities. Thus 103 paths are not eligible for copy (96 unmatched + 7 manual-only); broad Rental prefix is not copy-safe.
+
+COE main contains only 3 entries (`README.md`, `Pisonet/`, `Pisonet/README.md`). All five candidate workflows are CANCELLED: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632).
+
+No staging, copy, move, overwrite, cherry-pick, source-pin rewrite, destination write or shop-install approval. PR #26 remains OPEN / DRAFT / UNMERGED / FROZEN.
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:MATRIX:END -->
+
 ## UTC15 final Full terminal correction — 2026-12-02T15:49:07.062Z
 
 This correction supersedes the prior note that current docs-head Full was still in progress.
