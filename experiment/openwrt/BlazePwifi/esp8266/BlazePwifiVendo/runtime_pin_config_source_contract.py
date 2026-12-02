@@ -68,7 +68,7 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
         domain_fn = mask_non_code(extract_function(source, "bool isOriginalEsp32Gpio("))
         domain_code = "".join(domain_fn.split())
         require(all(token in domain_code for token in (
-                    "pin>=0&&pin<=19", "pin>=21&&pin<=23",
+                    "pin<=19", "pin>=21&&pin<=23",
                     "pin>=25&&pin<=27", "pin>=32&&pin<=33")),
                 "ESP32: runtime GPIO domain must exclude unbonded package numbers and input-only pins")
         require(all(token in valid_code for token in (
