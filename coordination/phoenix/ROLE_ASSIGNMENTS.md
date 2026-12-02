@@ -1,3 +1,14 @@
+## PHX-MASTER UTC05 post-checkpoint correction — HARDWARE #400 terminal matrix (2026-12-02T05:52:50Z)
+
+- HARDWARE #400 advanced by one handover-only commit from d76aa4ce to current docs head 0b350bbf35c306f7d261cc77c063aa5321d3c193; base remains #398@cbe8e2f91178982865333366b93dbff1088003fb. Exact compare: 1 ahead / 0 behind, four handover documents changed, no firmware/test source changed.
+- Current-head Poll #46819708208 PASS 3/3 (exact-source 143250089055, PSA 3.3.13 143250088712, PSA 4.0.0 143250089373); Native synthetic #46819708457 PASS (LAB ONLY); Full #46819708461 terminal FAIL at Controller protocol parity, validation job 143250174312 step 14, after 14/14 target/platform jobs PASS. Handover freshness, HND-0700 and CI-0701 pass; downstream update/simulation/sign/release/publication stages skipped.
+- HARDWARE closed #399 without merge and retitled it SUPERSEDED/restacked in #400. #399 head 9ca28219 remains historical; no old CI transferred. #400 is the only current Hardware deny-only child of #398.
+- HARDWARE's latest #400 PR body still says 12/14 target jobs pending; issue #177 comment 7336376267 says 13/14. Both are stale against the completed 14/14 target matrix. HARDWARE owns refreshing those records in place.
+- Deny-only source contract remains unchanged: receipt/disposition authority false; register/poll only; pending clear denied; dormant coin/clear callsites retained behind the false gate; coin/relay denied. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity; HARDWARE owns consumer and handover.
+- COE #26 remains FROZEN / NO STAGING: 102/205 routes, 103 uncovered, 0 ambiguous; intake detail 46/15 vs 47/14; five workflows CANCELLED. Cleanup #266 OPEN / 0-of-7. Private Drive v11/newer corrections NOT_RECOVERED. Strict NO CODEX; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC05 — current role heads, HARDWARE #400 restack and COE #26 (2026-12-02T05:47:47Z)
 
 - Exact refs re-read: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start d8917bd3e11361c72059f841bc7a1d9434c52cc2; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12.
