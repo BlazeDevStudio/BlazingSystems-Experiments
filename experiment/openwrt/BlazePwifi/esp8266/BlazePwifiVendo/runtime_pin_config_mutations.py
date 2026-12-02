@@ -89,12 +89,12 @@ def verify_board(board: str, path: Path, header_path: Path) -> None:
 
     digit_mutation = parse_fn.replace("if(*cursor<'0'||*cursor>'9') return false;", "if(false) return false;", 1)
     require(digit_mutation != parse_fn, f"{board}: digit-parser mutation anchor missing")
-    compile_and_run(harness(digit_mutation, valid_fn, board), False, f"{board} nonnumeric-parser mutation")
+    compile_and_run(harness(digit_mutation, valid_fn, board, domain_fn), False, f"{board} nonnumeric-parser mutation")
 
     overflow_guard = "if(parsed>maximum/10 || (parsed==maximum/10 && digit>maximum%10)) return false;"
     overflow_mutation = parse_fn.replace(overflow_guard, "if(false && maximum<0) return false;", 1)
     require(overflow_mutation != parse_fn, f"{board}: decimal-overflow mutation anchor missing")
-    compile_and_run(harness(overflow_mutation, valid_fn, board), False, f"{board} decimal-overflow mutation")
+    compile_and_run(harness(overflow_mutation, valid_fn, board, domain_fn), False, f"{board} decimal-overflow mutation")
     print(f"RUNTIME_GPIO_MUTATION_REJECTED {board} decimal-overflow-guard-removed")
 
     header_begin = extract_function(header, "static bool isSupportedCoinPin(")
@@ -119,7 +119,7 @@ def verify_board(board: str, path: Path, header_path: Path) -> None:
         )
         strap_mutation = valid_fn.replace(strap_guard, "", 1)
         require(strap_mutation != valid_fn, "ESP32: boot-strap mutation anchor missing")
-        expect_rejected(parse_fn, valid_fn, board, "boot-strap-guard-removed", strap_mutation)
+        expect_rejected(parse_fn, valid_fn, board, "boot-strap-guard-removed", strap_mutation, domain_fn)
         output_mutation = valid_fn.replace("relayPin>33", "relayPin>39", 1)
         require(output_mutation != valid_fn, "ESP32: output-capability mutation anchor missing")
         expect_rejected(parse_fn, valid_fn, board, "input-only-relay-guard-removed", output_mutation, domain_fn)
