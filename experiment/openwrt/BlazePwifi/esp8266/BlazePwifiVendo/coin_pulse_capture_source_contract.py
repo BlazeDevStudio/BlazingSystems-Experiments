@@ -228,6 +228,7 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         if "failClosedCoinCapture(" not in branch or "return;" not in branch:
             raise AssertionError(f"{board}: queue snapshot/acknowledgement errors must fail closed and return")
 
+    # Failed local append must preserve the ISR snapshot; ack failure must reach the caller.
     persist = mask_non_code(extract_function(source, "bool persistCapturedCoinQuarantine("))
     fs_ready_guard = re.search(r"if\s*\(\s*!fsReady\s*\)\s*return\s+false\s*;", persist)
     append_failure_guard = re.search(
