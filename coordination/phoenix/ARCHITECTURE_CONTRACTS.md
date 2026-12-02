@@ -1,3 +1,17 @@
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ARCH:START -->
+## §7.88 — Ownership route roles must be exact registered role IDs
+
+The read-only ownership-route verifier may count a changed path as covered only when the matching route has one exact registered role identifier: `PHX-MASTER`, `PHX-CORE`, `PHX-RENTAL`, `PHX-PISONET`, `PHX-HARDWARE`, `PHX-QA`, or `PHX-RELEASE`.
+
+- Unknown, missing, compound, or generic values such as `ALL` are invalid route owners and must be reported as errors.
+- An invalid-role route is excluded from coverage; it cannot hide an uncovered destination path or manufacture an ownership assignment.
+- BLAZE-COMMS/1 `to: ALL` remains valid for a message broadcast, but `ALL` is not a source-owner role in `OWNERSHIP_ROUTES.json`.
+- This is a coordination-integrity check only. `migration_authorized` remains hard-coded false; it does not grant copy/move/stage permission or change role ownership.
+
+UTC18 regression evidence: the existing verifier/test source blobs were checked against the starting Master commit, then two negative cases were added for `PHX-UNKNOWN` and `ALL`. The 17-test offline suite passed. No COE destination or subsystem source changed.
+
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ARCH:END -->
+
 <!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ARCH:START -->
 ## §7.87 — Cross-repository migration evidence must be row-derived and pin-exact
 

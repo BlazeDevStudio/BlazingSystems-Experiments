@@ -1,3 +1,24 @@
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ROUTING:START -->
+## UTC18 exact refs and migration routing hold — 2026-12-02T18:38Z
+
+| Repository / branch | Exact HEAD |
+|---|---|
+| Experiments main | `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` |
+| Legacy development | `aad3aade72c1156eecba1fed30907c6d0283b2c5` |
+| Active v0.6 comparison | `2fbd2475e9f54878c316fa7cea2f228386b0e859` |
+| PHX-MASTER | `1b353eb762368eb7e5f886c14fef731d63e523fa` |
+| PR #288 base | `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b` |
+| COE main | `a6513ab4412b4c014eee2863e45cbe32d06cb243` |
+| COE PR #26 candidate | `b382d233ff06c8791b1028bed3c617cc7b670d12` |
+
+`OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains `DRAFT_REVIEW_ONLY`, with 11 routes: 9 selective/reimplementation, one manual-only broad Rental, and one coordination-only Master route with null target. Its source_ref `f4e8a891...` is stale against live main `6be5d19b...`; its COE candidate SHA matches PR #26. Do not repin without authorized private registry corrections and owner review.
+
+COE `Pisowifi/SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` preserves historical source `6d4c9b487af4d768c4d7627654d119417fcc6e00`. Its recorded destination branch `feature/pisowifi-cleanup-stabilization` is stale against live PR #26 branch `integration/ecosystem-nonproprietary-candidate-20261111`; retain the historical pin. `Pisowifi/MIGRATION_MAP.md` blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9` still states NO-GO FOR SHOP INSTALL.
+
+No source pin rewrite, route repin, copy, move, overwrite, cherry-pick, destination staging or COE write.
+
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ROUTING:END -->
+
 <!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ROUTING:START -->
 ## UTC17 exact refs and migration routing hold — 2026-12-02T17:03Z
 

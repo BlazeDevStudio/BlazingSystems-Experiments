@@ -1,3 +1,34 @@
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:MATRIX:START -->
+## UTC18 — exact COE #26 tree, intake, test, license and CI reconciliation
+
+Source: Experiments commit `6d4c9b487af4d768c4d7627654d119417fcc6e00`, project tree `9b0ec594cb5d2bfe62d09d4a7fb9a254b9ffad3f`. Destination: COE candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`, tree `8a7d4cf81d7227118b876c1138dd2da12345fefa`. Both recursive tree responses were non-truncated.
+
+| Check | Exact result |
+|---|---:|
+| Source / destination project blobs | 1,445 / 95 |
+| Same relative path, blob and mode | 49 |
+| Same path, different blob or mode | 18 |
+| Source-only / destination-only project paths | 1,378 / 28 |
+| Runtime intake rows verified against source+destination blob/mode | 61 / 61 |
+| Row-derived runtime classification | 46 byte-identical / 15 derived |
+| SOURCE_INTAKE summary | 47 / 14 — stale by one each |
+| Source / destination test files | 149 / 19 |
+| Exact test path/blob/mode | 2 |
+| Different same-path tests | 2 (`config.sh`, `integration.sh`) |
+| Source-only / destination-only tests | 145 / 15 |
+| Source / destination LICENSE/NOTICE paths | 9 / 4 |
+| Exact mapped legal artifacts / missing source artifacts | 4 / 5 |
+
+Missing legal paths: `android/BlazeRentalLauncher/LICENSE`, `android/BlazeRentalLauncher/assets/license.html`, `tests/vendor/jsqr-1.4.0/LICENSE`, `ui/vendor/qrcode/LICENSE`, `ui/vendor/tabler/LICENSE`.
+
+The 205 PR #26 changed paths match 9 eligible routes: 102 eligible-covered, 96 unmatched, 7 manual-only, 12 overlaps with the broad manual Rental prefix while already covered by a specific route, and 0 ambiguous eligible matches. The 7 manual-only paths are not copy-permitted.
+
+All five exact-candidate workflows are terminal CANCELLED: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632). Combined status is empty.
+
+**Disposition: COE #26 FROZEN / NO STAGING.**
+
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:MATRIX:END -->
+
 <!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:MATRIX:START -->
 ## UTC17 integration matrix — exact pinned-source COE #26
 

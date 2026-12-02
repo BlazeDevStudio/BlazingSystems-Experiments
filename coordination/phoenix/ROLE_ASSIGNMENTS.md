@@ -1,3 +1,25 @@
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ROLE:START -->
+## UTC18 live role and exact-head CI — 2026-12-02T18:38:46Z
+
+Master start HEAD `1b353eb762368eb7e5f886c14fef731d63e523fa`; PR #288 remains OPEN / DRAFT / UNMERGED on `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. Current main is `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; exact compare is one unrelated commit (`promp CallerID`, +943 lines). No rebase/retarget.
+
+| Role | PR / exact head | Exact-head evidence |
+|---|---|---|
+| CORE | #252 / `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build PASS [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210). CORE retains authenticated producer/golden-vector ownership; MASTER did not touch CORE. |
+| RENTAL | #289 / `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build PASS [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229); native-auth PASS [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235). |
+| RENTAL | #328 / `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Main Build FAIL [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468); focused API/auth/APK checks PASS [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340). |
+| PISONET | #255 / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release PASS [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704); physical COM NOT TESTED. |
+| HARDWARE | #254 / `aeade756a10894e1d653be2584190bbf9a4388f2` | Build, Mbed TLS, native synthetic journal and controller-header checks PASS [#46876319967](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319967), [#46876319693](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319693), [#46876319729](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319729), [#46876320015](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876320015); Native LAB ONLY. |
+| HARDWARE | #283 / `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Build FAIL [#45057637196](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637196); quarantine readback PASS [#45057637178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637178). Helper has no active callsite. |
+| HARDWARE | #400 / `dbb0994ff66b575387149c5496a8c095d27c5c69` | Current-head workflow inventory and combined status are empty. Historical Full [#46927913400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46927913400) on source/test SHA `595daf75` failed handover freshness at step 3 after 14/14 target builds passed; Controller parity was skipped. Not current-head evidence. |
+| QA | #290 / `5c29d15994cee1279058f1eca12f2a3180704292` | Synthetic Release PASS [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963); native COM NOT INVOKED. |
+| QA | #292 / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run; base `b1ca02e2` stale vs current Master `1b353eb7`. QA owns refresh/retest. |
+| RELEASE | #291 / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned. |
+
+The visible active automation inventory contains `Blaze Hourly Production Development`, whose own prompt assigns PHX-HARDWARE. The exact title `Blaze Production Continuation` was not present in the visible active inventory. CORE remains owner-reserved and untouched.
+
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ROLE:END -->
+
 <!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ROLE:START -->
 ## UTC17 live role and exact-head CI — 2026-12-02T17:03Z
 

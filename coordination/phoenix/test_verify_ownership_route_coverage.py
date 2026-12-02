@@ -42,4 +42,17 @@ class Tests(unittest.TestCase):
  def test_invalid_live_pin_is_rejected(self):
   s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"],source_head="not-a-sha")
   self.assertEqual(s["source_head_status"],"INVALID_INPUT"); self.assertTrue(any("source_head must" in x for x in e))
+ def test_unknown_role_is_rejected_and_cannot_cover(self):
+  m=copy.deepcopy(M); m["routes"].append({"role":"PHX-UNKNOWN","target":"Unknown/","kind":"selective-review"})
+  s,e=verify(m,["Unknown/file"])
+  self.assertEqual(s["uncovered_count"],1)
+  self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("registered Phoenix role" in x for x in e))
+  self.assertFalse(s["migration_authorized"])
+ def test_all_is_not_an_owner_route(self):
+  m=copy.deepcopy(M); m["routes"].append({"role":"ALL","target":"Shared/","kind":"selective-review"})
+  s,e=verify(m,["Shared/file"])
+  self.assertEqual(s["uncovered_count"],1)
+  self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("registered Phoenix role" in x for x in e))
 if __name__=="__main__": unittest.main()

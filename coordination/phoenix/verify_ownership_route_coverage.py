@@ -7,6 +7,10 @@ from pathlib import Path
 from typing import Any, Optional
 
 _HEX_SHA1 = set("0123456789abcdef")
+_ALLOWED_ROLES = frozenset({
+    "PHX-MASTER", "PHX-CORE", "PHX-RENTAL", "PHX-PISONET",
+    "PHX-HARDWARE", "PHX-QA", "PHX-RELEASE",
+})
 
 def valid_sha1(value: object) -> bool:
     return isinstance(value, str) and len(value) == 40 and all(char in _HEX_SHA1 for char in value)
@@ -27,6 +31,10 @@ def verify(manifest: object, changed: object, *, source_head: Optional[str] = No
     routes=[]
     for i,r in enumerate(raw):
         if not isinstance(r,dict): errors.append(f"routes[{i}] must be an object"); continue
+        role=r.get("role")
+        if not isinstance(role,str) or role not in _ALLOWED_ROLES:
+            errors.append(f"routes[{i}] role is not a registered Phoenix role")
+            continue
         t=r.get("target")
         if t is None or t=="": continue
         if not safe_path(t,True): errors.append(f"routes[{i}] target unsafe"); continue

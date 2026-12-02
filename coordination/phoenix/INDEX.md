@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:INDEX:START -->
+## UTC18 — 2026-12-02T18:38Z
+
+[PHX-MASTER UTC18 — ownership-route exact-role validation, live role CI and COE #26 exact-tree recheck](PHX_MASTER_UTC18_20261202_OWNERSHIP_ROUTE_ROLE_VALIDATION_COE26_EXACT_TREE_AND_LIVE_CI_AUDIT.md) — fail-closed route-role validation added (17/17 offline tests pass); exact COE trees, intake, tests, licenses and cancelled CI rechecked; #400 current head has no exact-head CI. COE #26 remains FROZEN; PR #288 draft; production NO-GO.
+
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:INDEX:START -->
 ## UTC17 — 2026-12-02T17:03Z
 

@@ -1,3 +1,21 @@
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:SUMMARY:START -->
+## UTC18 — ownership-route validator hardening and live integration state
+
+**State:** Master coordination improvement; PR #288 draft; COE #26 FROZEN / NO STAGING; cleanup #266 OPEN / Master inventory incomplete; PRODUCTION NO-GO.
+
+- Re-read #172, #266, exact branch refs, PR #288, role routing, role PRs/CI, COE main/PR #26, AGENTS.md, Cloud Artifact Policy and Storage Recovery Handover.
+- Added exact registered-role validation to the read-only ownership-route verifier. Invalid or generic labels such as `PHX-UNKNOWN` or `ALL` cannot count as owner routes. Two negative regression tests added; migration authorization remains false.
+- Offline unittest execution: 17 PASS; original source/test Git blob identities were verified before patching. Local test, not GitHub Actions.
+- COE exact-tree audit: 61/61 intake rows verified; 46/15 actual vs 47/14 stale summary; tests 149/19; five missing source legal artifacts; 103 paths not eligible for copy; five candidate workflows cancelled.
+- HARDWARE #400 current head `dbb0994f` has no exact-head Actions or combined status.
+- Private Drive registry v11/newer corrections NOT_RECOVERED. Complete Library listing (1,422 items) contains v3-v7, no v11; no Google Drive read connector is exposed. No older snapshot substituted.
+- Cleanup #266 remains OPEN / 0-of-7. Branch-protection API returns 403; administrator verification required.
+- Master exact-start-SHA Actions and combined status are empty. Physical GPIO/COM, power-cut and soak tests NOT RUN. Local git clone blocked by GitHub DNS.
+
+Next: HARDWARE exact-head Poll/Native/Full; CORE authenticated controller response/golden vectors; QA #292 refresh and independent parity; COE owner correct summary/routes/tests/licenses; registry custodian provide v11; MASTER continue #266 inventory.
+
+<!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:SUMMARY:END -->
+
 <!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:SUMMARY:START -->
 ## UTC17 — pinned migration and live role CI
 
