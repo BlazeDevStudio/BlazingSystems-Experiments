@@ -340,6 +340,6 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     )
 
     fail_closed_return_mutations = verify_fail_closed_return_mutations(
-        source, header, board, expect_rejected
+        source, header, board, tracked_expect_rejected
     )
     return rejected
