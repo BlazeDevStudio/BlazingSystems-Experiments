@@ -1,3 +1,18 @@
+## PHX-MASTER UTC07 — status and blockers (2026-12-02T07:55:21.075Z)
+
+**Role boundary:** coordination/phoenix, architecture/interface contracts, cross-repository provenance and integration matrices only. No subsystem source branch changed. Strict NO CODEX.
+
+- Master started at 8129ba2a9e382fdc40dcc43f1f2d7c613f537a91; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Live main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5 is exactly one unrelated commit ahead: promp CallerID (943 added lines). No rebase/retarget.
+- Legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 2fbd2475e9f54878c316fa7cea2f228386b0e859; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243.
+- Cleanup #266 OPEN / 0-of-7. Financial #31/#32, acceptance #34 and witness #43 remain OPEN.
+- Branch metadata protected=false for Experiments main, legacy development, active v0.6 and COE main; both rulesets arrays empty. Classic protection details returned 403; effective Master branch protection NOT VERIFIED.
+- Private Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer corrections NOT RECOVERED. No Google Drive read connector exposed; Library title search did not find v11. Older snapshots not substituted. Public Cloud Artifact Policy and Cloud Storage Handover were read from BlazeDevStudio/BlazingSystems.
+- No AGENTS.md found in COE candidate tree. Experiments AGENTS.md read at active Master ref.
+- Separate PR #387 remains OPEN/DRAFT on phoenix/master-intake-json-integrity-20261129, based on old Master base abb998b13e210b0829bcb1e12c329abc90cc84c5; its description calls it a Codex review submission. It was not used, cherry-picked, rebased or modified.
+- Automation inventory surfaced enabled PHX-HARDWARE task Blaze Hourly Production Development; exact title Blaze Production Continuation was not present. CORE remains reserved; no CORE work started.
+- 17/17 local read-only source/metadata assertions PASS. These are connector-side assertions, not the repository test suite. Master suite NOT RUN; no Master Actions run returned.
+
+**PRODUCTION NO-GO:** protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified.
 ## PHX-MASTER UTC06 — status and blockers (2026-12-02T06:35:58Z)
 
 **Master role:** coordination/phoenix, architecture/interface contracts, provenance and integration matrices only. No subsystem source branches changed. Strict NO CODEX.

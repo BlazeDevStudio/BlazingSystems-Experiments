@@ -1,3 +1,17 @@
+## 7.77 — bounded coin-pulse drain output validity and retry contract
+
+**PHX-MASTER UTC07 (2026-12-02T07:55:21.075Z) — source-grounded contract note from HARDWARE #400.**
+
+Both ESP8266 and ESP32 CoinPulseCapture::drain implementations expose the same output-validity contract:
+
+1. A null count or overflow status pointer returns before acquiring the board queue lock; queued timestamps are not consumed.
+2. If capacity is smaller than the queued count, or the queue is non-empty and the event buffer is null, return count=0 and overflow=true while preserving the internal queue count and overflow latch.
+3. Only a valid full copy transfers timestamps and then clears the queue/latch. A valid retry can recover the same timestamps.
+4. This is volatile in-memory queue preservation only. It is not durable financial state, persistent quarantine, receipt idempotency, replay protection or power-loss recovery.
+
+Source blobs: ESP8266 header beef7c3efc798f89444fb5708b863aa7f7b186c2; ESP32 header 31b07e336f1b3ba1f3caa96c97490d7610ea0128; source contract 3a511dc8bc91913eb50969194f8edd50b09991ed; host test 6ea4b9b12139bcfb67fa07efea643fbe4d8a59bb; mutation harness 1a533b2ed6f46e3dd3f11f94039bdff09f5058d1.
+
+Exact Poll #46835255365: 76/76 capture mutations rejected (38 per board); ESP8266 15 host scenarios / ESP32 13; model marked MODEL_ONLY. Native #46835255431 is LAB ONLY. Full #46835255001 fails Controller protocol parity. Coin and relay remain DENIED; physical GPIO, power-cut and soak acceptance NOT TESTED.
 ## 7.76 — UTC06 controller deny boundary and migration provenance (2026-12-02T06:35:58Z)
 
 HARDWARE #400 current docs head `f7dc0ea2ee5b8c04c79a0d4169df2052a5593863` retains the deny-only controller consumer gate. Poll is register/poll-only; receipt/disposition authority remains disabled; pending clear remains guarded; coin/relay remain denied. Exact Full run #46823891889 fails Controller protocol parity after 14/14 target/platform builds pass. The main `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`, absent from both candidate sketches. CORE owns the authenticated producer contract/golden vectors, QA owns independent parity, and HARDWARE owns consumer firmware. No placeholder field or parity weakening is authorized by this coordination record.

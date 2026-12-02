@@ -1,3 +1,13 @@
+## PHX-MASTER UTC07 — source/destination provenance and storage gate (2026-12-02T07:55:21.075Z)
+
+- Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 2fbd2475e9f54878c316fa7cea2f228386b0e859; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243.
+- OWNERSHIP_ROUTES.json blob e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY: 11 route records, 9 eligible selective-review routes, one manual-file-mapping route, one coordination-only route; PHX-MASTER target null.
+- Manifest source pin f4e8a891aed8af86d5fd315d28750a0ac3a7372b is stale against live main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5. Destination candidate b382d233ff06c8791b1028bed3c617cc7b670d12 matches COE PR #26.
+- SOURCE_INTAKE blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f still pins historical source 6d4c9b487af4d768c4d7627654d119417fcc6e00 and stale destination branch feature/pisowifi-cleanup-stabilization, while live PR branch is integration/ecosystem-nonproprietary-candidate-20261111. Detailed rows are 46 exact / 15 derived; summary says 47 / 14.
+- Coverage 102/205; 103 uncovered; 19 broad manual-prefix matches, 12 overlap specific eligible routes and 7 manual-only. Source test tree 38 files vs destination 19. Fifteen derived tests remain 11 NOT_RUN / 4 PENDING_CI_RUN.
+- Project LICENSE and representative portal JSON match exact Git blobs. This does not prove complete import, full vendor-license compatibility or runtime equivalence. Vendor LICENSE/NOTICE files are present; full legal review remains incomplete.
+- Five candidate workflows remain CANCELLED. No staging, copy, move, overwrite, retarget, cherry-pick, route repin or destination write.
+- Private Drive registry v11/newer corrections NOT_RECOVERED; no Drive read connector. No older registry substituted and no private content disclosed.
 ## PHX-MASTER UTC06 — route and storage gate (2026-12-02T06:35:58Z)
 
 - Live route manifest blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains `DRAFT_REVIEW_ONLY`; PHX-MASTER source is `coordination/phoenix/`, destination target is null.

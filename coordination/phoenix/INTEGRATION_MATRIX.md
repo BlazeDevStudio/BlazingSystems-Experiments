@@ -1,3 +1,22 @@
+## PHX-MASTER UTC07 — current integration matrix (2026-12-02T07:55:21.075Z)
+
+### HARDWARE #400
+
+- Current PR head c87ceb656cbf4ab0f8bd08762368075bcce7d836; base #398@cbe8e2f91178982865333366b93dbff1088003fb. Source/test head 32ab0441e565d95dfb624cd756664f0e607a5fbd; latest handover/docs commit c87ceb65.
+- Runtime fix dc2302d01045988016925b7b9fea3bd8ea128b4d preserves queued timestamps on undersized/null event output. Both board headers also return before locking when count or overflow status pointers are null.
+- Poll [#46835255365](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46835255365) PASS 3/3; exact-source job 143301987871 records 76 capture mutations rejected (38 per board), host scenarios ESP8266 15 / ESP32 13, and MODEL_ONLY bounded capture model.
+- Native synthetic [#46835255431](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46835255431) PASS / LAB ONLY. Full [#46835255001](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46835255001) FAIL at Controller protocol parity step 14; all 14/14 target jobs passed.
+- Candidate ESP8266 and ESP32 sketches have zero config_revision occurrences; unchanged controller test blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 requires config_revision. The parity contract remains unresolved.
+- Hardware handover says 72/72 mutations; exact Poll logs show 76. PR #400 body still points to f7dc instead of c87ceb65. Hardware owns the correction. #399 is CLOSED without merge and superseded.
+
+### COE #26 — frozen
+
+- COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; PR #26 OPEN / DRAFT at b382d233ff06c8791b1028bed3c617cc7b670d12.
+- Route manifest e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY; source pin f4e8a891aed8af86d5fd315d28750a0ac3a7372b is stale vs Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; destination pin matches PR #26.
+- Recomputed coverage: 102/205 eligible paths; 103 uncovered. Nineteen paths match a broad manual prefix, 12 overlap specific eligible routes and 7 are manual-only.
+- SOURCE_INTAKE blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f: 61 runtime rows detailed 46 exact / 15 derived; summary says 47/14. Four original test identities; 15 additional derived tests remain 11 NOT_RUN / 4 PENDING_CI_RUN.
+- Current source test tree 38 files vs candidate 19. Project LICENSE and representative portal JSON match by exact Git blob; these spot checks do not establish full import or licensing acceptance. Five candidate workflows remain CANCELLED.
+- No staging, copy, move, overwrite, rebase, cherry-pick, route repin or destination write.
 ## PHX-MASTER UTC06 — exact-head integration reconciliation (2026-12-02T06:35:58Z)
 
 ### HARDWARE #400
