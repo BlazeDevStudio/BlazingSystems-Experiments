@@ -16,7 +16,19 @@ def expect_rejected(label: str, source: str, header: str, board: str) -> None:
 
 
 def verify_mutations(source: str, header: str, board: str) -> int:
-    expect_rejected(
+    rejected = 0
+
+    def tracked_expect_rejected(
+        label: str,
+        mutated_source: str,
+        mutated_header: str,
+        target_board: str,
+    ) -> None:
+        nonlocal rejected
+        expect_rejected(label, mutated_source, mutated_header, target_board)
+        rejected += 1
+
+    tracked_expect_rejected(
         "begin-does-not-return-status",
         source,
         header.replace("bool begin(", "void begin(", 1),
@@ -29,38 +41,38 @@ def verify_mutations(source: str, header: str, board: str) -> int:
             uart_mutation = supported_pin_fn.replace(marker, "", 1)
             if uart_mutation == supported_pin_fn:
                 raise AssertionError(f"ESP32: UART0 GPIO{gpio} capture mutation anchor missing")
-            expect_rejected(
+            tracked_expect_rejected(
                 f"begin-accepts-UART0-GPIO{gpio}",
                 source,
                 header.replace(supported_pin_fn, uart_mutation, 1),
                 board,
             )
     negative_pin_mutation = supported_pin_fn.replace("pin >= 0", "pin >= -1", 1)
-    expect_rejected(
+    tracked_expect_rejected(
         "begin-accepts-negative-pin",
         source,
         header.replace(supported_pin_fn, negative_pin_mutation, 1),
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "begin-accepts-unmapped-interrupt",
         source,
         header.replace("if (interrupt < 0)", "if (interrupt >= 0)", 1),
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "begin-accepts-null-handler",
         source,
         header.replace("if (!isSupportedCoinPin(pin) || handler == nullptr)", "if (!isSupportedCoinPin(pin) || false)", 1),
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "begin-allows-reinitialization",
         source,
         header.replace("if (_attached) return false;", "if (false) return false;", 1),
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "begin-resets-queue-before-reinitialization-guard",
         source,
         header.replace("if (_attached) return false;", "_count = 0;\n    if (_attached) return false;", 1),
@@ -78,7 +90,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         "coinPulseCapture.begin(runCoinPin, runCoinActiveLow ? FALLING : RISING, coinPulseIsr);",
         1,
     )
-    expect_rejected("interrupt-attach-result-ignored", ignored_attach_result, header, board)
+    tracked_expect_rejected("interrupt-attach-result-ignored", ignored_attach_result, header, board)
 
     callback = extract_function(source, "void coinPulseIsr()")
     noisy_callback = callback.replace(
@@ -86,7 +98,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         'coinPulseCapture.recordFromIsr(millis(), runDebounceMs); Serial.println("unsafe ISR");',
         1,
     )
-    expect_rejected("ISR-side-effect", source.replace(callback, noisy_callback, 1), header, board)
+    tracked_expect_rejected("ISR-side-effect", source.replace(callback, noisy_callback, 1), header, board)
 
     registration = (
         "denyRemoteControl();\n"
@@ -104,19 +116,19 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         "  }\n"
         "  denyRemoteControl();"
     )
-    expect_rejected("attach-before-deny", source.replace(registration, swapped, 1), header, board)
+    tracked_expect_rejected("attach-before-deny", source.replace(registration, swapped, 1), header, board)
 
     drain = extract_function(header, "void drain(")
     status_guard = "if (count == nullptr || overflow == nullptr) return;"
     if status_guard not in drain:
         raise AssertionError(f"{board}: null status-pointer guard mutation anchor missing")
-    expect_rejected(
+    tracked_expect_rejected(
         "drain-null-status-pointer-guard-removed",
         source,
         header.replace(drain, drain.replace(status_guard, "", 1), 1),
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "drain-null-status-pointer-guard-weakened",
         source,
         header.replace(
@@ -129,7 +141,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     output_guard = "if (available > capacity || (available > 0 && events == nullptr)) {"
     if output_guard not in drain:
         raise AssertionError(f"{board}: invalid-output preservation guard mutation anchor missing")
-    expect_rejected(
+    tracked_expect_rejected(
         "drain-output-capacity-guard-removed",
         source,
         header.replace(drain, drain.replace(output_guard, "if (false) {", 1), 1),
@@ -142,7 +154,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     )
     if invalid_output_reset == drain:
         raise AssertionError(f"{board}: invalid-output reset mutation setup failed")
-    expect_rejected(
+    tracked_expect_rejected(
         "drain-consumes-queue-on-invalid-output",
         source,
         header.replace(drain, invalid_output_reset, 1),
@@ -155,7 +167,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     )
     if invalid_overflow_reset == drain:
         raise AssertionError(f"{board}: invalid-output overflow reset mutation setup failed")
-    expect_rejected(
+    tracked_expect_rejected(
         "drain-clears-overflow-latch-on-invalid-output",
         source,
         header.replace(drain, invalid_overflow_reset, 1),
@@ -169,7 +181,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     )
     if early_overflow_reset == drain:
         raise AssertionError(f"{board}: early overflow reset mutation setup failed")
-    expect_rejected(
+    tracked_expect_rejected(
         "drain-clears-overflow-before-output-copy",
         source,
         header.replace(drain, early_overflow_reset, 1),
@@ -189,7 +201,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         )
     if early_unlock == drain:
         raise AssertionError(f"{board}: drain-unlock mutation setup failed")
-    expect_rejected(
+    tracked_expect_rejected(
         "drain-unlocked-before-copy",
         source,
         header.replace(drain, early_unlock, 1),
@@ -204,38 +216,38 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     )
     if early_reset_unlock == drain:
         raise AssertionError(f"{board}: drain-reset mutation setup failed")
-    expect_rejected(
+    tracked_expect_rejected(
         "drain-unlocked-before-reset",
         source,
         header.replace(drain, early_reset_unlock, 1),
         board,
     )
 
-    expect_rejected(
+    tracked_expect_rejected(
         "timestamp-copy-removed",
         source,
         header.replace("events[i].atMs = _edgeTimes[i];", "events[i].atMs = 0;", 1),
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "timestamp-not-used-for-grouping",
         source.replace("events[i].atMs - previous", "millis() - previous", 1),
         header,
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "timestamp-not-used-for-lastEdge",
         source.replace("lastEdge=events[i].atMs;", "lastEdge=millis();", 1),
         header,
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "burst-boundary-merged",
         source.replace("if (groups > 1)", "if (groups > 2)", 1),
         header,
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "overflow-truncated",
         source,
         header.replace(
@@ -245,7 +257,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         ),
         board,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "unbounded-capacity",
         source,
         header.replace("kMaxPulses = 20", "kMaxPulses = 21", 1),
@@ -263,7 +275,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     )
     if missing_post_deny == source:
         raise AssertionError(f"{board}: blocked-poll post-deny mutation anchor missing")
-    expect_rejected("blocked-poll-post-deny-removed", missing_post_deny, header, board)
+    tracked_expect_rejected("blocked-poll-post-deny-removed", missing_post_deny, header, board)
 
     fail_closed_calls = (
         (
@@ -287,13 +299,13 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         if call not in source:
             raise AssertionError(f"{board}: missing failure-injection anchor: {label}")
         mutated = source.replace(call, 'Serial.println("missing fail-closed action");', 1)
-        expect_rejected(label, mutated, header, board)
+        tracked_expect_rejected(label, mutated, header, board)
 
     helper = extract_function(source, "void failClosedCoinCapture(const char *reason)")
     weakened = helper.replace("denyRemoteControl();", "(void)reason;", 1)
     if weakened == helper:
         raise AssertionError(f"{board}: deny-helper mutation setup failed")
-    expect_rejected(
+    tracked_expect_rejected(
         "failure-helper-does-not-deny-outputs",
         source.replace(helper, weakened, 1),
         header,
@@ -302,7 +314,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     denied_pulse_latch = 'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");'
     if denied_pulse_latch not in source:
         raise AssertionError(f"{board}: denied-pulse fail-closed mutation anchor missing")
-    expect_rejected(
+    tracked_expect_rejected(
         "denied-pulse-not-fail-closed",
         source.replace(denied_pulse_latch, 'Serial.println("missing denied-pulse latch");', 1),
         header,
@@ -320,7 +332,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");',
         1,
     )
-    expect_rejected(
+    tracked_expect_rejected(
         "denied-pulse-fallthrough-after-fail-closed",
         denied_pulse_fallthrough,
         header,
@@ -330,4 +342,4 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     fail_closed_return_mutations = verify_fail_closed_return_mutations(
         source, header, board, expect_rejected
     )
-    return 31 + fail_closed_return_mutations
+    return rejected
