@@ -128,3 +128,64 @@ The per-board fail-closed/return mutation floor increased from 11 to 18. No runt
 - Private Drive registry v11 bytes remain NOT RETRIEVED; no Google Drive read connector is exposed. No historical substitute was used.
 
 **NEXT EXACT ACTION:** complete canonical handover synchronization and verify exact-head Poll/Native/Full; preserve the controller parity failure and request CORE/QA coordination. Do not merge, flash, reset, migrate, tag or deploy.
+
+
+---
+
+# PHX-HARDWARE UTC15 — exact-head CI reconciliation
+
+**Current disposition:** scoped Hardware Poll CI VERIFIED 3/3; Native SIMULATED / LAB ONLY; Full terminal FAILURE at controller protocol parity with 14/14 target/platform jobs PASS; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+## Exact tested head
+
+- PR #400 tested docs/head: `8c768badd196462057185b1c7e2517eb948cac8e`
+- Source/test commit: `ca5391882457121700e5679e07e2675c202d6a9d`
+- Base PR #398: `cbe8e2f91178982865333366b93dbff1088003fb`
+
+## Exact-head workflows
+
+- Poll [#46911738221](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738221): PASS 3/3.
+  - Exact-source `143568724971`
+  - ESP32 PSA 3.3.13 `143568723998`
+  - ESP32 PSA 4.0.0 `143568724724`
+  - Log: 122 capture mutation rejections; seven new quarantine-result inversions rejected on both boards; host scenarios ESP8266=20 / ESP32=18; blocked-poll=5; drain-race=1; quarantine contract boards=2/mutations=9.
+- Native [#46911738514](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738514), job `143568757980`: PASS — SIMULATED / LAB ONLY.
+- Full [#46911738422](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738422):
+  - CI-0701 job `143568738784`: PASS.
+  - Mandatory handover freshness: PASS.
+  - HND-0700: PASS.
+  - Static validation, v0.3 foundation, admin security, config API and template gallery: PASS.
+  - Controller protocol parity: FAILED, validation job `143568956841`, step 14.
+  - All 14/14 target/platform jobs: PASS:
+    | Target | Job |
+    |---|---:|
+    | Android | `143568956460` |
+    | ESP32 | `143568956679` |
+    | ESP8266 | `143568956740` |
+    | Ruijie | `143568957156` |
+    | x86_64 | `143568957168` |
+    | Orange Pi Zero 3 | `143568957138` |
+    | Orange Pi One | `143568957230` |
+    | Orange Pi PC | `143568957326` |
+    | Orange Pi PC Plus | `143568957016` |
+    | Orange Pi PC2 | `143568957198` |
+    | Orange Pi Zero | `143568957235` |
+    | Orange Pi Zero 2 | `143568957148` |
+    | Orange Pi Zero 2W | `143568957178` |
+    | Orange Pi One Plus | `143568957140` |
+  - Update bundle, v0.4 simulations, production signing, candidate gate, prerelease and release publication: SKIPPED after parity failure.
+
+## Shared blocker and ownership
+
+The live main controller parity script still requires `config_revision`. Main ESP8266 and ESP32 sketches each contain one; the current deny-only candidate sketches contain zero. The current main register/poll producer does not expose an approved controller `response_sig`. This is not authority to add a dummy revision, invent a signature, reuse member signatures or weaken assertions.
+
+- CORE: authenticated register/poll producer, canonical signed bytes, revision/freshness, device/owner/window binding, protected freshness and golden vectors.
+- QA: independent semantic parity and negative/deny-only review.
+- MASTER: cross-role sequencing and release decision.
+- HARDWARE: firmware consumer only after the shared contract is approved.
+
+## Production boundary
+
+No runtime `.ino/.h`, API, coin admission, relay, finance, replay, signer, witness, migration, device or production state changed. Coin and relay remain DENIED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. The exact private Drive registry v11 remains NOT RETRIEVED; no Google Drive read connector is exposed.
+
+**NEXT EXACT ACTION:** CORE publishes the approved register/poll response contract and golden vectors; QA independently reviews it; HARDWARE then implements only the approved consumer and reruns exact-head tests. No merge, flash, reset, migration, release tagging or deployment.
