@@ -1,3 +1,35 @@
+## PHX-MASTER UTC05 — current Hardware stack and COE #26 route/CI state (2026-12-02T05:47:47Z)
+
+| Integration surface | Exact current ref | Evidence | Disposition |
+|---|---|---|---|
+| Experiments main | 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5 | Default branch head re-read | Source authority |
+| Legacy development | aad3aade72c1156eecba1fed30907c6d0283b2c5 | blazepwifi-v0.5.3-development | Historical/legacy |
+| Active v0.6 | 2fbd2475e9f54878c316fa7cea2f228386b0e859 | blazepwifi-v0.6.0-audit-foundation | Development; not production |
+| Master coordination | d8917bd3e11361c72059f841bc7a1d9434c52cc2 | Starting head before this update | Master-only branch |
+| COE main | a6513ab4412b4c014eee2863e45cbe32d06cb243 | Default branch head re-read | Structure-only |
+| COE #26 | b382d233ff06c8791b1028bed3c617cc7b670d12 | 205 changed paths | FROZEN / NO STAGING |
+| HARDWARE #398 | cbe8e2f91178982865333366b93dbff1088003fb | Poll PASS; Full Controller parity FAIL after 14/14 targets PASS | Parent |
+| HARDWARE #399 | 9ca2821975a9d4ac417069120bd307a918249115 | Based on stale #398@3ec0f6; 10/9 diverged | Stale child; owner review |
+| HARDWARE #400 | d76aa4ce2310a665c8a215c67ecd97ce68199fc7 | Fresh child of #398@cbe8e2f; Poll 3/3 PASS; Native synthetic PASS; Full validation parity FAIL, 14/14 targets PASS | Current deny-only restack |
+
+### HARDWARE #400 exact-head CI
+
+- Poll #46819133318: exact-source job 143248162348 PASS; PSA 3.3.13 job 143248162034 PASS; PSA 4.0.0 job 143248162350 PASS.
+- Native synthetic #46819133392 PASS (synthetic only).
+- Full #46819133364 remains IN_PROGRESS as a workflow. Validation job 143248328027 completed FAILURE at Controller protocol parity, step 14; handover freshness, HND-0700 and CI-0701 passed; 14/14 target/platform jobs completed PASS; downstream update/simulation/sign/release/publication stages skipped.
+- The deny-only consumer gate remains closed: register/poll only, receipt/disposition authority false, pending clear returns false, pending evidence held, no remote configuration or positive coin/relay admission. Physical acceptance NOT TESTED.
+
+### COE #26 current route/intake check
+
+- Manifest blob e4db324315a1b3543fec17a148fbf960170fcb29: 11 routes, DRAFT_REVIEW_ONLY, Master target null.
+- Exact 205 changed paths: 102 explicit non-broad matches, 103 uncovered, 0 ambiguous.
+- SOURCE_INTAKE blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f: 61 detailed rows recompute 46 byte-identical / 15 derived; aggregate says 47/14.
+- Historical source pin 6d4c9b48 and destination branch feature/pisowifi-cleanup-stabilization do not match live main/current PR branch identities.
+- Five candidate workflows #43096752563, #43096752800, #43096752557, #43096752609 and #43096752632 remain CANCELLED.
+- No full import/test/license inventory was rerun in this activation; no destination staging or writes.
+
+---
+
 ## PHX-MASTER UTC02 in-hour correction — HARDWARE #397 docs head 843b96d3 (2026-12-02T02:40:49Z)
 
 HARDWARE #397 now points to docs head `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`, source/test head `a1fe2414f2b7520521738408b10b1b273a2b6f35`, based on #396 `460cb25bab8f39df06cbc823be48a92c19dc3710`. The exact predecessor compare `e662b4b3669b13325f57808d1f27710059f6a89f...843b96d3c5dadf8e8b3bc0b6edfacc3207595454` is 2 commits ahead / 0 behind and changes only the two Hardware handover documents `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-denied-pulse-fail-closed-utc01.md` and `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md`; no firmware or test source path changed.
