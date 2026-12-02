@@ -2666,3 +2666,23 @@ IN_PROGRESS — pre-source handover committed before firmware/test edits. No sou
 - Update bundle and V04 browser/Orange Pi/x86/Ruijie/ESP simulations were skipped after validation failure. Production signing/candidate/release/publication was not run.
 - Stale PR #399 was closed without merge; fresh current-parent restack is PR #400, still DRAFT / OPEN / UNMERGED. No force-push or rebase was used.
 - Blockers: CORE authenticated register/poll response contract and golden vectors; QA independent controller parity resolution; Android target build completion; physical GPIO/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+
+### PHX-HARDWARE UTC05 — terminal target-matrix correction (2026-12-02T05:55Z)
+
+This append-only correction supersedes the interim **13/14** and **12/14** observations for exact docs head `0b350bbf35c306f7d261cc77c063aa5321d3c193`. The prior checkpoint was written while Android and Orange Pi Zero were still running; both later completed successfully.
+
+- PR [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400) remains OPEN / DRAFT / UNMERGED; branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+- Exact-head Poll [#46819708208](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46819708208): **3/3 PASS** — exact-source `143250089055`, ESP32 PSA 3.3.13 `143250088712`, ESP32 PSA 4.0.0 `143250089373`.
+- Native synthetic [#46819708457](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46819708457), job `143250089588`: PASS, explicitly LAB ONLY.
+- Full/Build [#46819708461](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46819708461): terminal **FAIL** at Controller protocol parity, validation job `143250174312`, step 14. Handover freshness, HND-0700 and CI-0701 passed.
+- The Full target/platform matrix is terminal **14/14 PASS**:
+  - ESP8266 `143250174224`; Android `143250174256`; ESP32 `143250174305`.
+  - Orange Pi PC `143250174332`; Zero 2 `143250174336`; One `143250174349`; PC Plus `143250174377`; PC2 `143250174406`; Zero 2W `143250174433`; Zero 3 `143250174477`; One Plus `143250174479`; x86_64 `143250174497`; Zero `143250174515`; Ruijie `143250174546`.
+- Update bundle, V04 simulations, Android emulator, production signing, candidate, prerelease, release and publication remained SKIPPED after the parity failure. No Full success is claimed.
+- The shared blocker is unchanged: CORE owns authenticated register/poll/coin producer semantics and golden vectors; QA owns independent controller parity assertions; HARDWARE owns the firmware consumers. No placeholder `config_revision`, invented `response_sig`, member-signature substitution or weakened assertion was added.
+- This correction is based only on terminal results for head `0b350bbf`; no CI result is transferred to a later documentation-only commit.
+
+**Acceptance remains:** source contract CI VERIFIED; target matrix CI VERIFIED; native synthetic SIMULATED/LAB ONLY; physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Coin/relay DENIED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+**Next exact action:** CORE publishes the authenticated controller response contract and golden vectors; QA independently resolves the parity fixture; HARDWARE reruns exact-head Poll/Full only after that shared contract is approved.
