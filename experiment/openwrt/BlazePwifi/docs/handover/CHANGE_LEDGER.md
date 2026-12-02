@@ -5245,3 +5245,13 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - Exact-head CI: immediate post-push reads returned no push/pull_request run and no combined status for 358de16815dd5c2830b1b734469b68ea134757c8; Poll / Native / Full NOT TESTED on this SHA. No workflow-dispatch action is exposed.
 - Scope/safety: workflow only; no runtime .ino/.h, controller/API, coin, relay, finance, persistence, replay, signer, witness, migration or release behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
 - Next: recheck exact-head Actions after propagation; if absent, obtain an authorized manual Poll run, then Native and Full. Keep PR #400 DRAFT/unmerged.
+
+
+## 2026-12-03 01:4x Asia/Manila — PHX-HARDWARE UTC17 base workflow path-filter correction / P1
+
+- Parent #398 workflow commit: 482b48deaeaabcda6b798ea63a2e0ee2e9d2faff; parent branch head advanced from cbe8e2f91178982865333366b93dbff1088003fb.
+- Parent Poll workflow now includes controller_deny_source_contract.py and the UTC16/UTC17 handover paths under pull_request.paths, plus the deny-only controller branch family under push.branches.
+- Exact parent workflow blob readback: 76acbbfc53caf5560d74d4fcf0ef648b2002190b; all three required paths present.
+- Child #400 pre-follow-up head: 2d6cc376db8b4a35b6b0652c10079ce1898c53b0; this docs-only successor is intended to generate a new pull_request synchronize event using the corrected base workflow.
+- Exact-head Poll/Native/Full: NOT TESTED pending actual Actions runs; no CI pass claimed.
+- No runtime firmware, API, coin, relay, finance, persistence, replay, signer, witness, migration or release behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.

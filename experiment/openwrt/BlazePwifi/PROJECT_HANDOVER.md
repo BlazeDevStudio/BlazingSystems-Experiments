@@ -3230,3 +3230,13 @@ The post-checkpoint Full run is the authoritative next integration result. Its e
 - Immediate post-push Actions read: no run/status was returned yet for 358de16815dd5c2830b1b734469b68ea134757c8; Poll / Native / Full remain NOT TESTED on this SHA until exact-head run records are returned. No workflow-dispatch operation is exposed by the connected GitHub toolset.
 - Safety: no runtime .ino/.h, controller API, coin admission, relay, finance, persistence, replay, signer, witness, migration or release behavior changed. Coin admission and relay remain DENIED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED: NO; PRODUCTION READY: NO-GO.
 - Next: recheck exact-head Poll after scheduler propagation; then verify Native and Full if triggered. If still absent, request an authorized manual Actions run. Keep #400 DRAFT/unmerged.
+
+
+## PHX-HARDWARE UTC17 follow-up — base workflow path-filter correction
+
+- Parent Hardware PR #398 remains OPEN / DRAFT / UNMERGED; its branch advanced from cbe8e2f91178982865333366b93dbff1088003fb to 482b48deaeaabcda6b798ea63a2e0ee2e9d2faff.
+- The parent Poll workflow now includes the controller deny source contract and UTC16/UTC17 handover paths in pull_request.paths, plus the deny-only controller branch family in push.branches.
+- Parent branch file readback: workflow blob 76acbbfc53caf5560d74d4fcf0ef648b2002190b; controller source and both narrow handover paths verified present.
+- Child #400 was at 2d6cc376db8b4a35b6b0652c10079ce1898c53b0 before this follow-up. This docs-only commit is intended to create a new pull_request synchronize event against the corrected base workflow.
+- No exact-head Poll/Native/Full run or combined status has yet been returned for the UTC17 source/doc commits. No CI pass is claimed.
+- No runtime firmware/API/financial/relay behavior changed; coin/relay remain DENIED; physical acceptance NOT TESTED; production NO-GO.

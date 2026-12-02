@@ -40,3 +40,12 @@ HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
 
 Next exact action: recheck Actions for the new branch push; if absent, request an authorized manual Poll run on the latest exact head, then run Native and Full. Keep #400 DRAFT/unmerged.
 <!-- PHX-HW-20261202T17Z-POLL-PUSH-BRANCH-TRIGGER-001:END -->
+
+
+## Parent workflow path-filter correction — UTC17 follow-up
+
+The first branch-only push-glob correction did not start a run: the workflow file is not present on Experiments main, and the live branch run inventory still showed no Poll/Native/Full run for the UTC17 commits. The actual pull_request workflow is loaded from the base branch. Parent Hardware PR #398 therefore received commit 482b48deaeaabcda6b798ea63a2e0ee2e9d2faff, which adds the controller_deny_source_contract.py path plus the UTC16/UTC17 narrow handovers to pull_request.paths and carries the same branch glob in push.branches.
+
+Readback verified the parent branch now serves workflow blob 76acbbfc53caf5560d74d4fcf0ef648b2002190b with all three paths present. PR #400 metadata still reported the previous base_sha cbe8e2f91178982865333366b93dbff1088003fb at this read, so this is explicitly a branch-file readback, not a claim that GitHub refreshed every PR metadata field. This follow-up commit synchronizes the child branch to produce a new PR event against the corrected base workflow.
+
+No runtime firmware, API, coin, relay, finance, persistence, replay, signer, witness, migration or release behavior changed. Exact-head Poll/Native/Full remain NOT TESTED until actual Actions runs are returned.
