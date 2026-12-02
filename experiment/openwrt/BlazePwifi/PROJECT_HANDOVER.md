@@ -1,18 +1,17 @@
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:PROJECT:START -->
 # PHX-HARDWARE UTC09 — overflow-latch regression (COMMITTED_UNTESTED)
 
-**Status:** COMMITTED_UNTESTED on current source/test head `c0c9b96eeede29e72e307dbc260619826307faef`; no CI result is claimed for this head.  
+**Current source/test head:** `57604efd65589a39eb6a80c888628c921f55a13b`  
 **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.  
-**Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`  
-**Base:** #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+**Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
 
-Hardware-owned regression work combines a full 20-entry queue and latched overflow with an undersized drain and full retry. The source contract requires output copy → queue reset → overflow reset → unlock. Two new mutations test invalid-output overflow clearing and premature overflow reset. The host harness reports ESP8266 16 / ESP32 14 scenarios.
+The host harness now covers overflow-latch retention after a rejected undersized drain and successful full retry (ESP8266 16 / ESP32 14). The source contract enforces copy → queue reset → overflow reset → unlock ordering. Two new failure injections target clearing the overflow latch on invalid output and moving reset before the copy.
 
-The first exact-source log at `f1ff5df` contained 80 rejection lines (40 per board) while its aggregate summary reported 76. This was a manual counter defect, now corrected in `c0c9b96` by incrementing the count after each successful mutation rejection. Fresh CI on `c0c9b96` is pending.
+A second reporting defect was found: the first dynamic counter wrapper did not receive the callback-driven fail-closed return mutations. The latest source commit routes that helper through the same counter, so every successful rejection should contribute to the aggregate. Prior 80-line logs with summary 76/66 are historical failures of the count implementation, not current proof.
 
-No runtime firmware, controller/API, coin admission, relay, financial, journal, migration, signer or witness behavior changed. Coin/relay remain DENIED. Physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+Fresh exact-head Poll, Native and Full are NOT RUN yet. No runtime firmware, controller/API, coin admission, relay, financial, journal, migration, signer or witness behavior changed. Coin/relay remain DENIED. Physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
 
-Next: exact-head Poll, Native and Full on `c0c9b96`; confirm the summary is 80 and the exact log contains 80 lines.
+Next: run exact-head Poll/Native/Full and compare aggregate mutation count with actual log lines.
 
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:PROJECT:END -->
 

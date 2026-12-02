@@ -1,14 +1,15 @@
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:START -->
-## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (IN PROGRESS)
+## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (COMMITTED_UNTESTED)
 
 - **Task ID:** null — self-selected Hardware-owned reversible regression hardening; no Master numeric assignment.
 - **PR/branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
-- **Current docs head:** `0d66658430563e7754253fd6884851bd8bd759fe`; source/test commits `ed0bd5a1` and `c0c9b96e`.
-- **Host tests:** ESP8266 16 / ESP32 14 PASS in exact-source job `143371656977`.
-- **Failure injections:** actual log contains 80 rejection lines (40/board), including both new overflow-latch mutations. The aggregate summary says 66 because seven fail-closed-return mutations per board are passed the original callback rather than the new counting wrapper.
-- **Next bounded correction:** pass `tracked_expect_rejected` into `verify_fail_closed_return_mutations` so the aggregate counts those seven callback-driven mutations too; rerun Poll and require summary=80, log lines=80.
-- **Other CI:** Native synthetic run `46855729180` PASS / LAB ONLY. Poll exact-source and PSA 3.3.13 PASS; PSA 4.0.0 still running at last readback. Full validation job `143372042463` fails at controller parity; target matrix still running.
+- **Source/test commits:** `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4` (host/source-contract/mutations), `c0c9b96eeede29e72e307dbc260619826307faef` (dynamic counter), `57604efd65589a39eb6a80c888628c921f55a13b` (route all helper mutations through counter).
+- **Current source/test HEAD:** `57604efd65589a39eb6a80c888628c921f55a13b`; docs sync pending.
+- **Changes:** host test combines full queue + overflow latch + rejected capacity-19 drain + successful full retry; source contract enforces copy → queue reset → overflow reset → unlock; two new mutations cover invalid-output clearing and pre-copy reset.
+- **Count correction:** dynamic counter now wraps direct mutations and the fail-closed-return helper callback. Previous f1ff/c0c9 runs showed 80 actual rejection lines but summaries 76/66; no count result is transferred to this new head.
+- **Tests on 57604:** NOT RUN yet. Poll/Native/Full pending.
 - **Safety:** no runtime .ino/.h, controller/API, coin admission, relay, journal, finance, migration, signer or witness behavior changed. Coin/relay remain DENIED; physical acceptance NOT TESTED.
+- **Next exact action:** synchronize this source commit, rerun exact-head Poll/Native/Full, and verify summary count equals actual mutation lines.
 
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:END -->
 

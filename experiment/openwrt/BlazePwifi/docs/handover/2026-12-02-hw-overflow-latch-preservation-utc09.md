@@ -53,3 +53,10 @@ The first exact-source run on docs head f1ff5df had 80 actual CAPTURE_MUTATION_R
 - Prior exact-source job: 143369115974 PASS on f1ff5df; 80 log lines / summary 76. This evidence is not transferred to c0c9b96.
 - Current c0c9b96 Poll/Native/Full: NOT RUN at this handover point.
 - Next: rerun all exact-head jobs and verify aggregate count and actual log line count agree.
+
+
+## UTC09 callback-count correction
+
+The first dynamic wrapper counted direct mutation callsites but did not count the seven fail-closed-return mutations per board because verify_fail_closed_return_mutations was still passed the original expect_rejected callback. Commit 57604efd65589a39eb6a80c888628c921f55a13b passes tracked_expect_rejected into that helper, so the count should include both direct and helper-generated rejections. This commit has not yet been tested; prior aggregate counts 76 and 66 are explicitly superseded as count-implementation defects, while their actual log lines (80) remain historical.
+
+Next: run exact-head Poll, Native and Full on the post-handover docs head and require aggregate count = actual rejection lines = 80.
