@@ -215,7 +215,10 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         call = f'persistCapturedCoinQuarantine(events, captured, {overflow_value}, overflowEpoch, "{reason}")'
         if call not in branch:
             raise AssertionError(f"{board}: {reason} must persist raw timestamps before fail-closed")
-        if branch.index(call) > branch.index("failClosedCoinCapture("):
+        fail_closed_at = branch.find("failClosedCoinCapture(")
+        if fail_closed_at < 0:
+            raise AssertionError(f"{board}: {reason} must fail closed after quarantine")
+        if branch.index(call) > fail_closed_at:
             raise AssertionError(f"{board}: {reason} must append quarantine before latching fail-closed")
         if "return;" not in branch:
             raise AssertionError(f"{board}: {reason} branch must return without credit processing")
