@@ -436,8 +436,9 @@ void processCapturedCoinPulses() {
     return;
   }
   if (!insertMode || !fsReady || !activeTarget.length()) {
-    Serial.printf("Coin pulse edges captured while admission denied: edges=%u groups=%u; not credited.\n",
+    Serial.printf("CRITICAL: coin pulse captured while admission denied: edges=%u groups=%u; no credit; manual reconciliation required.\n",
                   (unsigned)captured, (unsigned)groups);
+    failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");
     return;
   }
   if (groups > 1) {
