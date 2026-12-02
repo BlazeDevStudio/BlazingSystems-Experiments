@@ -5264,3 +5264,13 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - Child #400 head before this docs sync: 80f0e87cdcb67b8357ad8e892217404a035cc1a5. This handover-only commit advances the PR head after base refresh to request a new synchronize event against the corrected workflow.
 - Exact-head Poll/Native/Full: NOT TESTED until new Actions run records are returned.
 - No runtime firmware/API/coin/relay/finance/persistence/replay/signer/witness/migration/release behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## 2026-12-03 01:5x Asia/Manila — PHX-HARDWARE UTC17 Full-build evidence correction
+
+- Full build [#46927913400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46927913400) ran on source/test SHA 595daf75cb5d7f34627e068752586886c1f2bfab (not current child HEAD).
+- Terminal FAILURE: validation job 143628257265, step 3 Mandatory handover freshness gate. Log: source/workflow changes newer than PROJECT_HANDOVER.md; last checkpoint 4c62ad2d0b71c06edbb8a929b5dbecb130823425.
+- CI-0701 job 143628121980 PASS. Target/platform builds 14/14 PASS: ESP8266 143628257255, Android 143628257263, ESP32 143628257301, remaining OpenWrt/platform jobs 143628257307–143628257438.
+- Controller protocol parity and downstream simulations/bundle/signing/release were SKIPPED because freshness failed first. This is not a parity result and not a Full pass.
+- The run predates handover synchronization commits 2d6cc376, 80f0e87c and 2aa7f574. Current child HEAD remains NOT TESTED by Poll/Native/Full.
+- No runtime firmware/API/coin/relay/finance/persistence/replay/signer/witness/migration/release behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.

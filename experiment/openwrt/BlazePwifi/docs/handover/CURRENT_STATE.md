@@ -3262,3 +3262,10 @@ Verify the post-handover Full workflow on this commit. If freshness passes, pres
 GitHub PR #400 metadata has now refreshed to base #398 head 482b48deaeaabcda6b798ea63a2e0ee2e9d2faff while keeping the same base branch name. This supersedes the earlier note that the PR base metadata was stale. Parent #398 remains OPEN / DRAFT / UNMERGED. The current child branch head before this documentation sync is 80f0e87cdcb67b8357ad8e892217404a035cc1a5.
 
 The parent workflow readback includes the controller deny source path and UTC16/UTC17 handover paths in pull_request.paths. This final docs-only commit advances the child PR head after the base refresh so the synchronize event can evaluate the corrected base workflow. Exact-head Poll/Native/Full are still NOT TESTED until run records for the new head appear. Do not infer CI from this PR metadata refresh.
+
+
+## Post-checkpoint Full-build evidence correction — source/test SHA 595daf75
+
+A later run-inventory read found Full build [#46927913400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46927913400) on push SHA 595daf75cb5d7f34627e068752586886c1f2bfab (the UTC16 source/test fix commit, not the current child head). It is a terminal FAILURE at validation job 143628257265, step 3 “Mandatory handover freshness gate”. The exact log says source/workflow changes were newer than PROJECT_HANDOVER.md and identifies the last checkpoint commit as 4c62ad2d0b71c06edbb8a929b5dbecb130823425. CI-0701 docs-only sync job 143628121980 passed. All 14 target jobs passed (ESP8266 143628257255; Android 143628257263; ESP32 143628257301; 11 OpenWrt/platform jobs 143628257307 through 143628257438). Controller protocol parity was SKIPPED because validation stopped at handover freshness; downstream simulations, bundle, signing and release jobs were skipped.
+
+This run predates the UTC16/UTC17 handover synchronization commits 2d6cc376, 80f0e87c and 2aa7f574. It is evidence of the stale-handover gate working fail-closed, not a pass for current HEAD and not a controller-parity result. Current child HEAD remains NOT TESTED by Poll/Native/Full. No exact-head CI pass is claimed.
