@@ -1,3 +1,9 @@
+## Latest UTC14 correction — 2026-12-02T14:30Z
+
+The existing [UTC14 controller-auth / COE provenance report](PHX_MASTER_UTC14_20261202_CONTROLLER_AUTH_V1_BOUNDARY_COE26_LIVE_PIN_AND_TEST_RECONCILIATION.md) now includes a post-checkpoint correction: HARDWARE #400 Full #46901335313 is terminal FAIL at Controller protocol parity step 14, with 14/14 target jobs complete SUCCESS; COE #26 remains frozen with 103 uncovered routes, intake 46/15 vs 47/14, 149/19 test-tree blobs and six missing license artifacts. No staging or production authorization.
+
+---
+
 ## UTC13 post-checkpoint correction — current HARDWARE #400 head
 
 - #400 advanced after the first UTC13 snapshot to handover-only HEAD `a561bcd7f2b1470417a1284d222af2b78effd3ae`; source/test remains `de5bf5ff7277db9b36c0836533f9353e8c028126`.
