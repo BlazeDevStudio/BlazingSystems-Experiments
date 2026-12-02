@@ -14,6 +14,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/CoinPulseQuarantine.h'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_quarantine_contract.py'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-denied-pulse-quarantine-utc12.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-quarantine-ack-return-guard-utc14.md'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/CoinPulseCapture.h'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'

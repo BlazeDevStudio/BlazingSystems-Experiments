@@ -30,6 +30,7 @@ REQUIRED_WORKFLOW_INPUTS = set(MODULES.values()) | {
     ROOT.parents[1] / "esp8266/BlazePwifiVendo/CoinPulseQuarantine.h",
     ROOT.parents[1] / "esp32/BlazePwifiVendo32/CoinPulseQuarantine.h",
     ROOT.parents[1] / "docs/handover/2026-12-02-hw-denied-pulse-quarantine-utc12.md",
+    ROOT.parents[1] / "docs/handover/2026-12-02-hw-quarantine-ack-return-guard-utc14.md",
     ROOT.parents[1] / "tests/host/coin_pulse_capture_host_test.cpp",
     WORKFLOW_PATH,
 }

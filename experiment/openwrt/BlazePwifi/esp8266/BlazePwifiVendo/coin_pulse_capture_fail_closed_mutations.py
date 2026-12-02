@@ -76,7 +76,7 @@ def verify_fail_closed_return_mutations(source: str, header: str, board: str, ex
     ack_return = "return coinPulseCapture.acknowledge(captured, overflowEpoch);"
     ignored_ack = persist.replace(
         ack_return,
-        "coinPulseCapture.acknowledge(captured, overflowEpoch);\\n  return true;",
+        "coinPulseCapture.acknowledge(captured, overflowEpoch);\n  return true;",
         1,
     )
     if ignored_ack == persist:

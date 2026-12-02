@@ -229,8 +229,24 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
             raise AssertionError(f"{board}: queue snapshot/acknowledgement errors must fail closed and return")
 
     persist = mask_non_code(extract_function(source, "bool persistCapturedCoinQuarantine("))
-    if not (persist.find("blaze_coin_quarantine::append(") < persist.find("coinPulseCapture.acknowledge(")):
-        raise AssertionError(f"{board}: quarantine queue acknowledgement must follow append/readback success")
+    fs_ready_guard = re.search(r"if\s*\(\s*!fsReady\s*\)\s*return\s+false\s*;", persist)
+    append_failure_guard = re.search(
+        r"if\s*\(\s*!blaze_coin_quarantine::append\s*\(\s*LittleFS\s*,\s*events\s*,\s*captured\s*,\s*overflow\s*,\s*coinQuarantineDeviceId\s*\(\s*\)\s*,\s*reason\s*\)\s*\)\s*return\s+false\s*;",
+        persist,
+        re.S,
+    )
+    acknowledgement_return = re.search(
+        r"return\s+coinPulseCapture\.acknowledge\s*\(\s*captured\s*,\s*overflowEpoch\s*\)\s*;",
+        persist,
+    )
+    if fs_ready_guard is None:
+        raise AssertionError(f"{board}: quarantine persistence must reject unavailable filesystem before append")
+    if append_failure_guard is None:
+        raise AssertionError(f"{board}: failed quarantine append must return false before queue acknowledgement")
+    if acknowledgement_return is None:
+        raise AssertionError(f"{board}: quarantine persistence must propagate queue acknowledgement failure")
+    if not (fs_ready_guard.start() < append_failure_guard.start() < acknowledgement_return.start()):
+        raise AssertionError(f"{board}: filesystem guard, append failure guard and queue acknowledgement must remain ordered")
     fail_closed = mask_non_code(extract_function(source, "void failClosedCoinCapture(const char *reason)"))
     for token, label in (
         ("pendingReady=true;", "pending fail-closed latch"),
