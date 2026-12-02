@@ -2559,3 +2559,16 @@ Updated UTC: 2026-12-01T20:42:01Z
 - No runtime firmware or shared API change occurred in this reconciliation. Coin/relay remain DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
 - Full exact evidence: [narrow UTC04 handover](experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-failclosed-capture-terminal-ci-utc04.md) and [PR #398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/398).
 <!-- PHX-HW-20261202T04Z-FAILCLOSED-POLL-ANDROID-RECONCILIATION-001:END -->
+
+<!-- PHX-HW-20261202T04Z-FAILCLOSED-MUTATION-MODULE-SEPARATION-002:START -->
+## PHX-HARDWARE UTC04 — fail-closed return mutation module separation
+
+- Role: PHX-HARDWARE. PR #398 remains OPEN / DRAFT / UNMERGED, child of #397 at base `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`. Source/test commit before this handover: `a8023368bdec7b8014553901a0b978e5681f91e9`.
+- Refactor: extracted the seven-branch immediate-return mutation group into `coin_pulse_capture_fail_closed_mutations.py`; `coin_pulse_capture_mutations.py` delegates to it while retaining pin/ISR/queue/denied-pulse mutations; `coin_pulse_capture_module_contract.py` now owns the new module and checks its function/import boundary. The module is intentionally independent of the coordinator, source-contract and model modules.
+- Exact-source Poll [#46811949327](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46811949327), job `143224114101`: **PASS**. Module-boundary step 8 and full capture-contract step 9 passed. Logs report **64/64** failure mutations rejected, five blocked-poll model cases, one drain-race model case, and bounded queue host tests PASS (ESP8266 10 scenarios; ESP32 8 scenarios).
+- ESP32 PSA compatibility jobs `143224114243` (4.0.0) and `143224114362` (3.3.13) were still running at last readback; no terminal result is claimed.
+- Full [#46811949486](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46811949486) validation job `143224250834` failed at mandatory handover freshness step 3 because the three source files were newer than this canonical record. This is the intended freshness guard, not a Controller-parity result. Target jobs were still running; no final target count is claimed. Re-run Full after this handover commit.
+- No firmware `.ino`/`.h`, controller API, financial schema, pending journal, signer, witness, migration, relay-enable or positive coin-admission behavior changed. Coin/relay remain DENIED. Models and host tests are not physical hardware acceptance.
+
+**Next:** re-read the exact docs-head Poll/Full after this commit; keep the PR draft; request independent QA review of the module boundary. Physical acceptance remains NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+<!-- PHX-HW-20261202T04Z-FAILCLOSED-MUTATION-MODULE-SEPARATION-002:END -->
