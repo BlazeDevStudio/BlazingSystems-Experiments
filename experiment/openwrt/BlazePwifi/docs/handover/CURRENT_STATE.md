@@ -1,3 +1,103 @@
+## 2026-12-02 UTC11 — PHX-HW-20261202T11Z-CONTROLLERAUTH-PUSH-TRIGGER
+
+- **PR:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), OPEN / DRAFT / UNMERGED; branch phoenix/hardware-core252-deny-consumer-20261030.
+- **Starting HEAD:** 31dcb4e2ff3cc913ce2614535bbe551514f0ae06.
+- **CI change:** focused ControllerAuth workflow now triggers on pushes to phoenix/hardware-core252-deny-consumer-* as well as pull requests, covering the version-guard script and workflow file. Explicit workflow token permission is contents: read.
+- **Reason:** the previous connected GitHub branch update generated a push workflow but no PR-synchronize run, leaving the new 5-case allowlist guard without exact-head focused evidence.
+- **Full at record time:** [#46875566540](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46875566540) had mandatory handover freshness and Controller parity PASS; 13/14 target jobs complete, Android in progress. No terminal result inferred.
+- **Scope:** CI trigger only; no runtime sketch, HMAC, API, coin/relay, finance, signer, witness, migration or production behavior changed.
+- **Next exact action:** verify focused run on the new HEAD and terminal Full/Native status; then update this handover with exact results.
+
+## 2026-12-02 UTC11 — PHX-HW-20261202T11Z-CONTROLLERAUTH-VERSION-GUARD-001
+
+- **PR:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), OPEN / DRAFT / UNMERGED; branch `phoenix/hardware-core252-deny-consumer-20261030`; base #239@`d83b715b116185107737fef721c2eece8feebf39`.
+- **Source/test head before this co-commit:** `1df6a0e169a98a879e3783297255722fb2f4b8b5`.
+- **Change:** negative/positive preprocessor contract for `ControllerAuthV1Lab.h`: Mbed TLS 2.x/3.x accepted; unversioned, 1.x and 4.x rejected by explicit guard. Focused workflow now executes this check and path-filters the script.
+- **Initial exact CI:** controller focused #46874896091 job 143438393708 PASS (header 5/5, version negative cases 3/3); SHA compatibility #46874896175 job 143438395101 PASS (Mbed TLS 2/3 vectors and PSA4 failure injection).
+- **Full:** #46874896215 validation job 143438508942 failed at mandatory handover freshness because this source/workflow change was not yet in canonical handovers. The gate correctly blocked downstream validation. Canonical handovers are updated in the current co-commit; new exact-head Full must verify them.
+- **Native synthetic:** #46874896208 was IN_PROGRESS at this record; terminal status not inferred.
+- **Scope:** no runtime sketch, controller API, HMAC adapter, coin/relay, finance, signer, witness, migration, physical hardware or release behavior changed. SHA-256 PSA4 compatibility does not imply HMAC/ControllerAuthV1Lab PSA4 support.
+- **Next exact action:** read the new exact-head focused/SHA/Native/Full runs; if Full freshness passes, preserve its terminal status and leave #254 pending Master stack selection and QA review.
+
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — FULL CI TERMINAL SUCCESS
+
+- **PR / branch:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, OPEN / DRAFT / UNMERGED; base #239@`d83b715b116185107737fef721c2eece8feebf39`.
+- **Current docs HEAD before this terminal record:** `4584b248af4ee1ec09f231eb2b15ab9df161fd4b`; source/test SHA `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`.
+- **Implementation:** ESP32 sketch `hexDigest()` delegates to `Sha256Compat.h`; Mbed TLS 2/3 uses `mbedtls_sha256_*_ret`; Mbed TLS 4 uses PSA `psa_crypto_init` + `psa_hash_compute`. Error returns fail closed. This is not HMAC or ControllerAuthV1Lab support.
+- **Focused:** SHA256 #46525325513 job 142224681344 PASS; ControllerAuth #46525325734 job 142224679969 PASS; Native synthetic journal #46525325702 job 142224680358 PASS.
+- **Full docs-head:** [#46525316031](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46525316031) terminal SUCCESS. CI-0701 job 142224647357 PASS; mandatory handover freshness / validation job 142224787623 PASS; Android build 142228674675 PASS; update bundle 142228596999 PASS; 13 firmware targets plus Android 14/14 PASS; all v0.4 browser, ESP8266, ESP32, Orange Pi, Ruijie, x86 and Android emulator simulations PASS.
+- **ESP32 transient recovery:** first install job 142224787491 failed before compile with HTTP 618; retry job 142228592108 PASS, installed core, compiled the sketch and uploaded artifact ID 15429892273. Compile reports 1,007,957 bytes flash (76%) and 50,552 bytes RAM (15%).
+- **Production stages:** import signed APK, production signing handoff, candidate gate, release publish and prerelease publish remain SKIPPED. This is CI verification, not a release.
+- **Tested docs head:** Full run used `f7ca7214911842af0222726168a0c8e5eb214698`; current docs-only successor `4584b248af4ee1ec09f231eb2b15ab9df161fd4b` contains progress-only handover updates. Source/test SHA unchanged.
+- **Governance blocker:** current Master role matrix at `41a511e80f7e271f44e54e581d9bb63aad89c81d` omits #254; prior coordination comment 7054460979 records explicit stack selection pending. Do not retarget, rebase or merge until Master selects #254 child placement versus moving this SHA-only fix to #239.
+- **Safety:** no HMAC/response-auth, shared API, CORE producer contract, coin/relay/GPIO, finance, witness, migration, flash, reset, real payment or deployment changes. Coin admission remains DENIED. Hardware acceptance NOT TESTED; production NO-GO.
+
+## NEXT EXACT ACTION
+
+Await PHX-MASTER's explicit stack-selection decision for #254 versus #239 and PHX-QA review of the focused failure-injection tests. Keep all drafts unmerged and all coin/relay admission denied. The next hardware acceptance work still requires noncustomer physical testing and the independent release gates.
+
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — FULL DOCS-HEAD RUN IN PROGRESS
+
+- **PR / branch / docs HEAD:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, `f7ca7214911842af0222726168a0c8e5eb214698`; source/test SHA `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`.
+- **Focused exact-head:** SHA256 #46525325513 job 142224681344 PASS; ControllerAuth #46525325734 job 142224679969 PASS; Native #46525325702 job 142224680358 PASS.
+- **Full docs-head:** [#46525316031](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46525316031) remains IN PROGRESS. CI-0701 job 142224647357 PASS; mandatory handover freshness and fail-closed regression PASS; validation job 142224787623 PASS (all 128 validation steps); Android build job 142224787381 PASS; update bundle job 142226485337 PASS; 13/14 target/platform jobs PASS. ESP32 job 142224787491 failed before compilation at `esp32:mkspiffs@0.2.3` download with HTTP 618. v0.4 x86 simulation and Android emulator are still running; v0.4 ESP simulation is skipped due the ESP32 install failure; release/signing/publication remain skipped.
+- **Retry:** rerunning only ESP32 job 142224787491 was rejected with HTTP 403 because the workflow run is still running. Wait for terminal state, then retry that job only. Prior exact source run #46524437815 at source SHA 20d28b had 14/14 target jobs PASS including ESP32 compile.
+- **Governance:** Master branch `41a511e80f7e271f44e54e581d9bb63aad89c81d` does not select #254; previous #254 coordination comment 7054460979 says explicit stack selection is pending. Keep #254 DRAFT; do not retarget/rebase/merge.
+- **Safety:** SHA adapter only; no HMAC/auth, CORE contract, protocol, coin/relay/GPIO, finance, witness or migration change. `kCoinAdmissionEnabled=false`; ControllerAuthV1Lab admission helpers remain false. Hardware NOT TESTED; PRODUCTION NO-GO.
+
+## NEXT EXACT ACTION
+
+After Full #46525316031 reaches terminal state, rerun only ESP32 job 142224787491 because its failure occurred before compilation (HTTP 618). Record the terminal Full result. Await PHX-MASTER's explicit decision whether this SHA-only compatibility fix belongs in #254 or should move to #239. No merge or hardware acceptance.
+
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — BLOCKED PENDING MASTER STACK SELECTION
+
+- **PR/branch:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, OPEN / DRAFT / UNMERGED; base #239@d83b715b116185107737fef721c2eece8feebf39.
+- **Source/test SHA:** `20d28b5b039ff9ad6486e0bb6c120831c23f3d72`; preflight SHA `f555ad16347846bdb81d7fd081a7ebd423968497`.
+- **Change:** isolated sketch SHA-256-to-hex helper; Mbed TLS 2/3 legacy SHA256, Mbed TLS 4 PSA Crypto. No HMAC, response authentication, producer contract, request schema, coin/relay, GPIO, finance, witness or migration changes.
+- **Exact evidence:** focused [#46524452596](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46524452596) PASS (Mbed TLS 2/3 vectors, PSA4 init/hash/length failure injection, deny guards); Native [#46524452533](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46524452533) PASS; ControllerAuth focused [#46524452298](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46524452298) PASS. Full [#46524437815](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46524437815) terminal FAIL at handover freshness because the ledger lacked a dated `## 2026-` entry; target/platform jobs 14/14 PASS including ESP32 and Android. Duplicate PR Full #46524452668 had the same handover failure plus transient core-install failures.
+- **Safety:** `kCoinAdmissionEnabled=false`; ControllerAuthV1Lab admission helpers remain false. No flash/reset/signing/real money/migration/deployment.
+- **Governance blocker:** current Master role matrix selects #386/#388/#389 and omits #254; prior #254 conversation says explicit stack selection is pending. Do not retarget, rebase or merge until Master decides.
+- **Next exact action:** Master selects #254 child-stack placement versus moving the SHA-only fix to #239; then re-run Full at the synchronized docs head and request QA review.
+
+## NEXT EXACT ACTION
+
+Await PHX-MASTER's explicit stack selection for the SHA-only ESP32 compatibility change on #254. Do not change the PR base or merge it. After selection, verify parent/child HEADs again, run exact-head Full and obtain QA review. Keep all admission paths denied.
+
+## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT (IN PROGRESS)
+
+- **Owner:** PHX-HARDWARE. **Branch:** `phoenix/hardware-core252-deny-consumer-20261030`. **PR:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), stacked on deny-only [#239](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/239).
+- **Proven trigger:** exact-head Full [#44683629491](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44683629491), ESP32 job `136114495267`, failed at `BlazePwifiVendo32.ino:6` because Arduino ESP32 core 4.0.0 no longer ships `mbedtls/sha256.h`. The same Full run's validation job `136114495289` failed because CHANGE_LEDGER lacked the required dated `## 2026-` entry.
+- **Intent:** isolate the existing SHA-256-to-hex primitive behind a small ESP32 compatibility header. Use legacy Mbed TLS SHA-256 for Mbed TLS 2/3 and PSA Crypto for Mbed TLS 4; do not change digest bytes, request fields, protocol semantics, GPIO, pending journal, coin/relay admission, or CORE's producer contract.
+- **Tests planned:** actual host Mbed TLS SHA-256 known vectors; PSA-4 compile/test-double failure injection for init failure, hash failure and wrong output length; exact-source focused workflow; exact-head Full Arduino target matrix and mandatory handover gate.
+- **Safety invariant:** `kCoinAdmissionEnabled=false` and the ControllerAuthV1Lab admission helpers remain deny-only. No HMAC/ControllerAuthV1Lab Mbed TLS-4 adapter is introduced by this task.
+- **Rollback:** revert only the new compatibility header, sketch include/call-site and its focused tests/workflow; keep PR #254 and parent #239 open and unmerged. No flash, device reset, signing, migration, live coin or relay operation.
+
+<!-- PHX-HW-20261120-MBEDTLS4-RESULT:START -->
+> **PHX-HARDWARE UTC04 terminal Full result — PR #254 docs head `82e436dd77c5c62e838fd5dc2bbb789458f60201`; PRODUCTION NO-GO.**
+> Exact Full [#44673076995](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44673076995) completed **FAILURE**. Validation job `136078545528` PASS, including mandatory handover freshness, controller protocol parity and the full source/host validation suite. ESP8266 job `136078545345` PASS. ESP32 job `136078545445` FAIL: Arduino core `esp32:esp32@4.0.0` cannot find `mbedtls/sha256.h` included at line 6 of the inherited `BlazePwifiVendo32.ino`. Other platform builds and v0.4 simulations completed PASS; ESP32 simulation, signing and publishing remained skipped. This is not a Full pass.
+> The failure is in the inherited application sketch, not the new non-actuating `ControllerAuthV1Lab.h` guard. The helper still rejects Mbed TLS 4; it does not implement PSA Crypto and is not included by the sketch.
+> Current separate Hardware candidate #327 head `bcd7757663ae6c1227b4fed65ad8a9674a35bd31` contains an ESP32 Mbed TLS selector (PSA Crypto on major 4, legacy API on major 3) and its exact Full run [#44671436863](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44671436863) has ESP32 job `136073095730` PASS, but validation job `136073095789` FAILS at the QA-owned stale positive `Missing poll signature check`. #327 is referenced by the Master architecture audit but remains absent from the current active-PR table in `ROLE_ASSIGNMENTS.md`; no cherry-pick or stack change was made.
+> **Coordination required:** PHX-MASTER must reconcile #239/#254/#283 with #327 and update the canonical active stack. PHX-RELEASE owns exact Arduino core pinning/reproducibility; PHX-HARDWARE owns any approved PSA firmware port; PHX-QA owns the stale positive poll fixture and independent version-matrix tests; PHX-CORE owns shared response/receipt contracts. No workflow, application sketch, test-owned path, API, finance, key, or COE source was edited in this task.
+> No hardware, live money, flashing, migration, signing, deployment or release was performed.
+<!-- PHX-HW-20261120-MBEDTLS4-RESULT:END -->
+
+<!-- PHX-HW-20261120-MBEDTLS4-BOUNDARY:START -->
+> **PHX-HARDWARE / ControllerAuthV1Lab compatibility fence — 2026-11-20 UTC04 — DRAFT #254 / Phase A DENY / PRODUCTION NO-GO.**
+> Source commit [`66aa3f13f4cc0c5a89fafa76328a900969ff3563`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/66aa3f13f4cc0c5a89fafa76328a900969ff3563) on `phoenix/hardware-core252-deny-consumer-20261030`, stacked on #239 at `d83b715b116185107737fef721c2eece8feebf39`. The lab header now bounds `hex64` scanning to 65 bytes and rejects unknown/Mbed TLS 4 majors before legacy SHA-256 includes; the maintainer guide documents the Mbed TLS 2.x/3.x-only boundary. No application intake, GPIO, relay, coin, wire format, CORE API, keys or financial state changed.
+> Focused [#44672761914](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44672761914), job `136077345950`: **SUCCESS**, actual header compiled against Ubuntu `libmbedtls-dev 2.28.8`; 5/5 synthetic deny cases PASS. Local ASan failure-injection: Mbed TLS 3 stub allowlist + bounded 65-byte `hex64` cases 4/4 PASS; synthetic Mbed TLS 4 include fixture rejected with the intended compile-time diagnostic. These local checks are SIMULATED, not target compilation.
+> Full [#44672762223](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44672762223) validation job `136077426038`: **FAILED** at the mandatory handover freshness gate because source/workflow changes were newer than `PROJECT_HANDOVER.md` (last checkpoint `4054fbccd9b2a4ad0e5fe7cfca5a27aa629eed84`). Target build jobs were still running at the checkpoint; no Full PASS is claimed. Re-run after this documentation successor.
+> This is a compatibility guard for a non-actuating lab primitive, not an Mbed TLS 4 PSA implementation. The helper remains unwired and Phase A coin/relay admission remains DENY. No physical hardware, signer/witness, customer data, live money, flashing, migration, signing or release action was performed.
+> Narrow handover: [2026-11-20-hw-controller-auth-mbedtls-major-guard.md](docs/handover/2026-11-20-hw-controller-auth-mbedtls-major-guard.md).
+<!-- PHX-HW-20261120-MBEDTLS4-BOUNDARY:END -->
+
+<!-- PHX-HW-20261115-CLEANUP-CI:START -->
+> **PHX-HARDWARE / LAB CLEANUP — 2026-11-15 Asia/Manila — PRODUCTION/HARDWARE NO-GO.**
+> Repo `BlazeDevStudio/BlazingSystems-Experiments`, DRAFT [PR #254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254) (stacked on DRAFT #239) source commit [`3692ddf889470da8a002e9a16bf0ac2f37f1a9d0`](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/3692ddf889470da8a002e9a16bf0ac2f37f1a9d0) changed only the ESP32 non-actuating lab authentication header and a maintainer guide. Centralized canonical lowercase SHA256/HMAC hex rendering into `encode_sha256_hex`, removed unused `stdio.h`, documented strict parser/cold-reboot witness prerequisites; no ESP application, relay, hardware, financial or money-admission behavior modified. Coin/relay remain Phase A DENY. Code review still required.
+> **Exact source CI:** [Focused native run #43632185889](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43632185889), job `132561036351`, **COMPLETED SUCCESS** with compiled real header and mbedTLS, **5/5 synthetic checks PASS** and Phase A deny guard PASS. [Full BlazePwifi run #43632185933](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43632185933) **COMPLETED FAILURE** at validate job `132561072221` mandatory handover freshness gate: both source/header and new maintainer guide post-dated all three canonical handovers; ESP32 and ESP8266 Arduino jobs themselves SUCCESS, other build jobs success; downstream validations skipped. This is now a genuine after-source documentation checkpoint, not suppression/modification of gate. Re-run full CI on this docs-only successor exact head; do not claim GREEN in advance.
+> **Cross-branch review:** parallel [DRAFT #283](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/283) modifies both ESP sketches against `main`, not the fail-closed #239/#254 stack. [Audit comment](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/283#issuecomment-6883020442) shows unconditional pending-event clearing after unsuccessful LittleFS quarantine append and `response_sig` expectations incompatible with current backend register/poll; require CORE/QA/MASTER producer-consumer contract and storage failure injection. No cross-branch merge undertaken.
+> **NEXT:** verify fresh exact-head handover-gated Full validation; request independent QA of #254 and #283; preserve fail-closed behavior, protected antirollback, reversible migration, physical #34 power-cut/soak, ledger #31/#32 and witness #43 release NO-GO.
+<!-- PHX-HW-20261115-CLEANUP-CI:END -->
+
 <!-- PHX-HW-CI-20261029:START -->
 > **PHX-HARDWARE PHASE A / SOFTWARE VALIDATED / HARDWARE & PRODUCTION NO-GO — 2026-10-29.** Isolated [DRAFT #239](https://github.com/BlazingSystems/BlazingSystems-Experiments/pull/239), exact source/test/workflow head `b97a1d7a3fbc70337d148f546f5fb79cb900567f` stacked on DRAFT #193 / #179, NOT merged into shared development `6d4c9b487af4d768c4d7627654d119417fcc6e00`. [Full GitHub Actions #40814977888](https://github.com/BlazingSystems/BlazingSystems-Experiments/actions/runs/40814977888) **COMPLETED SUCCESS** (all jobs), including mandatory handover, Arduino ESP8266 **SUCCESS**, Arduino ESP32 **SUCCESS**, original #179 poll source-extracted tests **2/2 PASS**, target-output host controls **14/14 PASS per board**, reconfiguration/config-admission host controls **17/17 PASS per board**, v0.4 ESP simulated binary audit ESP8266 & ESP32 **SUCCESS**, where job logs explicitly report `phase_a_denied` with the compiled endpoint optimized out. [Native #40814977612](https://github.com/BlazingSystems/BlazingSystems-Experiments/actions/runs/40814977612) **COMPLETED SUCCESS**.
 > **Artifact provenance (exact source head):** ESP8266 package ID `12872550155` SHA256 `789a9f23664df26581ecc21c05a70bbdccde715d179049ab82b8373021225275` size 2,131,778 bytes; ESP32 package ID `12871644251` SHA256 `983286f2873ac7f0c518f25551b5f581b1dceaeccd3f0f3d80e1bd126a79e784` size 14,197,826 bytes. GitHub upload ZIP digests are not physical flash proof. Existing historical red runs were corrected, not erased.
@@ -682,3 +782,59 @@
 > **COIN-20261021 LOGO REVIEW FAILURE — 2026-10-21 Asia/Manila, UNCOMMITTED:** Independent review reproduced a valid APK URL containing the literal branding marker being rewritten into image data because logo substitution ran after user URL insertion. New logo source is not accepted yet. Add URL-preservation RED and move logo substitution before inserting user-controlled values, then recheck all setup tests. Original three fixes at `b9d988a0df1570445ac2820f83e91e4f5891e98f` are exact-HEAD verified: Full #39492236306 and #39492187314, Windows #39492236189 all completed success. Owner additionally authorized R281 standalone tests; SSH read-only board query confirms Notion R281/OpenWrt 24.10.8. Browser inspection of `/rental` is blocked by the router's untrusted certificate; no warning bypass, config change, firmware write or paid operation performed. Credentials are not recorded in repository evidence. NEXT: repair proven logo interpolation bug, finish read-only installed-source inventory, push synchronized source and run fresh CI.
 
 > **COIN-20261021 OWNER ZIP SOURCE — IN PROGRESS, 2026-10-21 Asia/Manila:** Owner identified `branding/Logo-V2/Logo-V2-Branding-Package.zip` as the asset source. Use its exact `Logo-V2/ASSETS/logo-on-dark-from-board.png` (278x175, SHA-256 `c4e61f370a1a9541722f4fcee522cec8d20c3c9e2917fc1a32286f4870193690`; archive SHA-256 `8cd0d32f8023e7d8259a268f9bdbb6c7b3dfdf55d7ba2a205fd39f800bfa22b9`) instead of the larger original board. Keep bytes unchanged, display logo panel through viewport excluding packaged caption/white stripe, embed PNG offline and retain valid marker-containing URLs. Prior local logo source `977ec3fd90cf83ee589e82671c181ca41ed463c9` is superseded by this explicit source instruction and is not CI-proven. NEXT: switch to ZIP asset, rerun setup/branding tests, synchronize all handovers before push. R281 permission also permits isolated temporary entropy routine smoke tests in RAM only; installed service and persistent configuration remain untouched, no power-cut or release acceptance implied.
+
+## PHX-HW-J 2026-10-30 — focused native C++ firmware header contract (LAB / NO-GO)
+- Draft PR #254 from #239; synthetic actual C++ header test `tests/v060_controller_auth_header_native.cpp` commit `2e7b9a87055bc1ea0f61f6926b871027104a9d5f`; focused mbedTLS GitHub Actions workflow `.github/workflows/phx-hw-controller-auth-focused.yml` commit `7686fa21f537351a5167b13449eb97feeaeb877f`. Checks real `ControllerAuthV1Lab.h` signed DENY positive, corrupt signature, different device/nonce, invalid signature/key and raw policy digest mismatch. CORE PR #252 wire canonical unchanged; Phase A no admission. Exact-head run `40911692725` initially QUEUED, never claim green without checking. No native wire parser, protected reboot highwater, keys, physical trials, flashing, merge or production authority.
+
+## 2026-11-17 UTC04 — PHX-HARDWARE exact-head cleanup verification and handover-gate correction
+
+**Scope:** DRAFT PR #254, stacked on DRAFT #239. This entry supersedes the prior instruction to re-run Full on the 2026-11-14 docs-only successor.
+
+### Verified successful source/validation head
+
+The source cleanup commit is `3692ddf889470da8a002e9a16bf0ac2f37f1a9d0`. Its docs-only successor `16de37a7f3a86e1ec7dbc424b6b2f43227421eee` changed only the three canonical handovers; compare confirms no firmware/header/test source changes.
+
+- Focused [#43633345474](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633345474), job `132564650975`, **SUCCESS** at exact SHA `16de37a`. The actual ESP32 lab header compiled with mbedTLS; 5/5 synthetic DENY cases passed (signed-but-denied, tampered signature, wrong device, wrong nonce, invalid signature/empty key).
+- Full [#43633345561](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633345561), **COMPLETED SUCCESS** at exact SHA `16de37a`. Validation `132564700241`, ESP32 `132564700182`, ESP8266 `132564700146`, Android, all returned target build jobs, the v0.4 simulation matrix and update bundle succeeded. Signing and publication jobs were skipped.
+
+### Subsequent handover-gate RED retained
+
+This UTC04 activation updated the hardware maintainer guide and added a narrow verification handover in commit `877d3ea19e466f03e098fce552922188049cce62`. The ensuing exact-head Full run [#44019660976](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44019660976) failed validation job `133825903970` at the mandatory handover freshness gate because `PROJECT_HANDOVER.md` still predated those two hardware-owned documentation files. This is a documentation freshness failure, not a reported ESP target compilation failure. It is preserved, not waived.
+
+The current commit updates `PROJECT_HANDOVER.md`, `CURRENT_STATE.md`, and `CHANGE_LEDGER.md` after the guide and narrow handover so the same gate can be re-run without bypass. Exact-head Full validation remains pending until the next run completes.
+
+**Classification:** the non-actuating header cleanup and its 5/5 native synthetic tests are **CI VERIFIED** at `16de37a`; this is not application integration or hardware acceptance. No protected key/witness, physical coin/relay, electrical pulse, 150 power-cut, 30-device soak, production signing, release or deployment evidence is created by these host/CI checks. Phase A remains DENY.
+
+<!-- PHX-HW-LENGTH-AWARE-SPANS-20261120:START -->
+## 2026-11-20 UTC05 — ControllerAuthV1Lab parser-span memory-safety correction
+
+**Scope:** PHX-HARDWARE-owned non-actuating ESP32 lab helper under DRAFT #254. No application sketch, CORE producer, wire contract, coin admission, GPIO, relay, finance, signer, or shared schema changed.
+
+### Test-first evidence
+- Sanitizer workflow wiring commit: `6cf18b913a72090df728f7030ef07c41aae95c1e`.
+- Test-first RED commit: `26fae74219c505e5c9119ca4ca33de0eac039183`.
+- Exact focused run [#44682886902](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44682886902), job `136110238848`: **FAILED AS EXPECTED**. UBSan/AddressSanitizer reported a stack-buffer-overflow at `ControllerAuthV1Lab.h:28`, reading byte 65 while validating a parser-owned 64-byte non-NUL-terminated digest span. The failure is retained as RED evidence.
+
+### Implementation
+- Source/test/maintainer-guide commit: `45f5c27db23e423acaf94d2522634536d734b4d2`.
+- `hex64` now requires an explicit byte length and validates exactly 64 lowercase-hex bytes without scanning for a terminator.
+- `matches_policy_digest` now receives the digest length.
+- `verify_mac` now receives both canonical-message length and signature length; it no longer calls `strlen` on parser-owned canonical input.
+- Native tests cover exact 64-byte nonterminated digest spans, short/long/uppercase/null inputs, raw nonterminated canonical/signature spans, tampered signature, wrong device/nonce, empty key, digest mismatch, and deterministic lowercase digest rendering.
+- Focused compile now enables AddressSanitizer and UndefinedBehaviorSanitizer.
+- Both `may_admit_coin_even_if_mac_valid()` and `may_energize_relay_even_if_mac_valid()` remain hard-coded `false`.
+
+### Current CI at documentation checkpoint
+- Exact-source focused run [#44683172568](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44683172568): **IN PROGRESS**.
+- Full BlazePwifi runs [#44683172700](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44683172700) and [#44683165768](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44683165768): **PENDING**. No Full PASS is claimed.
+
+**Classification:** test-first RED is CI-observed; implementation is awaiting exact-head focused CI. This remains LAB ONLY / NOT HARDWARE ACCEPTED / PRODUCTION NO-GO. No physical hardware, coin acceptor, live money, flashing, migration, signing, merge, or deployment was performed.
+<!-- PHX-HW-LENGTH-AWARE-SPANS-20261120:END -->
+
+### UTC05 exact-head follow-up — canonical handover freshness successor
+
+- Narrow handover successor: `b541db182c2bba9d7b8cec17147e4d9cf0050577`.
+- Focused exact-source [run 44683293103](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44683293103), job `136111544480`: **SUCCESS** at source/docs anchor `9657280284ef8490f8c87408e2825fb071fc5da3`; ASan/UBSan enabled; all 5 synthetic header cases and Phase A deny guard passed.
+- Full [run 44683292995](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/44683292995), validation job `136112096462`: **FAILED** the mandatory handover freshness gate because the canonical handovers had been committed before the narrow handover file. ESP8266 target job `136112096417` passed; other target/Android jobs were still running at the last read. This is not Full PASS and not a source/test failure.
+- The three canonical handovers are now updated **after** the narrow handover to make the next exact-head freshness evaluation meaningful. No firmware source or runtime behavior changed in this documentation successor.
+- Status: focused header **CI VERIFIED**; Full build **NOT VERIFIED**; hardware **NOT TESTED**; production **NO-GO**.

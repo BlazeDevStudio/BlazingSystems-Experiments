@@ -1,0 +1,54 @@
+name: PHX HW SHA256 Mbed TLS 2-4 compatibility
+on:
+  pull_request:
+    paths:
+      - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/Sha256Compat.h'
+      - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino'
+      - 'experiment/openwrt/BlazePwifi/tests/v060_sha256_compat_native.cpp'
+      - 'experiment/openwrt/BlazePwifi/tests/v060_sha256_compat_psa4.cpp'
+      - 'experiment/openwrt/BlazePwifi/tests/fixtures/psa4/**'
+      - '.github/workflows/phx-hw-sha256-compat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phx-hw-sha256-compat-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sha256-compat:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact source
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Install host Mbed TLS for the actual 2.x/3.x adapter path
+        run: sudo apt-get update && sudo apt-get install -y libmbedtls-dev
+      - name: Compile and execute actual Mbed TLS SHA-256 vectors under sanitizers
+        run: |
+          set -eu
+          g++ -std=c++17 -Wall -Wextra -Werror -O1 -g \
+            -fsanitize=address,undefined -fno-omit-frame-pointer \
+            experiment/openwrt/BlazePwifi/tests/v060_sha256_compat_native.cpp \
+            -o /tmp/phx-sha256-native -lmbedtls -lmbedcrypto -lmbedx509
+          /tmp/phx-sha256-native
+      - name: Compile PSA 4 adapter contract with injected failures
+        run: |
+          set -eu
+          g++ -std=c++17 -Wall -Wextra -Werror -O1 -g \
+            -fsanitize=address,undefined -fno-omit-frame-pointer \
+            -I experiment/openwrt/BlazePwifi/tests/fixtures/psa4 \
+            experiment/openwrt/BlazePwifi/tests/v060_sha256_compat_psa4.cpp \
+            -o /tmp/phx-sha256-psa4
+          /tmp/phx-sha256-psa4
+      - name: Preserve deny-only controller boundary
+        run: |
+          grep -Fq '#include "Sha256Compat.h"' experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino
+          ! grep -Fq '#include <mbedtls/sha256.h>' experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino
+          grep -Fq 'static constexpr bool kCoinAdmissionEnabled=false;' experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino
+          grep -Fq 'may_admit_coin_even_if_mac_valid() { return false; }' experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/ControllerAuthV1Lab.h
+          grep -Fq 'may_energize_relay_even_if_mac_valid() { return false; }' experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/ControllerAuthV1Lab.h

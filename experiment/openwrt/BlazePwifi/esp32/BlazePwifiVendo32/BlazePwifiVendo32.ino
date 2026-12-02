@@ -3,7 +3,7 @@
 #include <HTTPClient.h>
 #include <Preferences.h>
 #include <LittleFS.h>
-#include <mbedtls/sha256.h>
+#include "Sha256Compat.h"
 #include <esp_system.h>
 #include <v060_pending_sequence.h>
 
@@ -40,15 +40,9 @@ uint16_t runDebounceMs=40, runPulseGroupMs=400;
 String activeTarget, pendingTarget, pendingNonce, setupApName;
 
 String hexDigest(const String &s){
-  unsigned char out[32]; char buf[65];
-  mbedtls_sha256_context c;
-  mbedtls_sha256_init(&c);
-  mbedtls_sha256_starts(&c,0);
-  mbedtls_sha256_update(&c,(const unsigned char*)s.c_str(),s.length());
-  mbedtls_sha256_finish(&c,out);
-  mbedtls_sha256_free(&c);
-  for(int i=0;i<32;i++) sprintf(buf+i*2,"%02x",out[i]);
-  buf[64]=0; return String(buf);
+  char buf[65];
+  if(!phx_sha256_compat::hex(reinterpret_cast<const uint8_t*>(s.c_str()),s.length(),buf)) return "";
+  return String(buf);
 }
 
 String freshNonce(){
