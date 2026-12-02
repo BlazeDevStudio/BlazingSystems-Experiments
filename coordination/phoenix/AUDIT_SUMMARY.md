@@ -1,3 +1,18 @@
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:SUMMARY:START -->
+## UTC17 — pinned migration and live role CI
+
+**State:** Master audit VERIFIED; PR #288 DRAFT; COE #26 FROZEN / NO STAGING; cleanup #266 OPEN / Master inventory incomplete; PRODUCTION NO-GO.
+
+- Re-read #172, #266, exact main/development/v0.6/Master/COE refs, PR #288, role routing, role PRs/CI, COE #26, AGENTS.md, Cloud Artifact Policy and Storage Handover.
+- COE exact pins: 61/61 runtime rows match source/destination blobs and modes; summary 47/14 conflicts with row-derived 46/15; tests 149/19; five source legal paths missing; 103 paths not eligible for copy (96 unmatched + 7 manual-only). No staging.
+- HARDWARE #400 current head `abcde86f` has no exact-head CI; prior parity failure is historical at an older head. Hardware owns handover/PR corrections.
+- Active non-Master automation inventory identifies `Blaze Hourly Production Development` as PHX-HARDWARE. Exact title `Blaze Production Continuation` was not returned; CORE remains reserved and untouched.
+- Private Drive registry v11/newer corrections NOT_RECOVERED. Library inventory (1,422 items, 8 pages) contains v3-v7 only; no Google Drive read connector. No older snapshot substituted; no private data/IDs published.
+- Master Actions at start HEAD: no run returned. Master test suite NOT RUN. Read-only tree/blob/mode assertions executed; they are not repo CI. Physical GPIO/COM, power cuts, soak and hardware acceptance NOT RUN.
+
+Next: HARDWARE exact-head CI + own handover correction; CORE authenticated register/poll contract; QA #292 refresh + independent parity; COE owner correct summary/routes/tests/licenses; registry custodian provide v11; MASTER continue #266 canonical/duplicate/dead-code inventory.
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:SUMMARY:END -->
+
 ## UTC15 final Full terminal correction — 2026-12-02T15:49:07.062Z
 
 This correction supersedes the prior note that current docs-head Full was still in progress.
