@@ -1,3 +1,22 @@
+## UTC12 role/ownership and exact CI snapshot — 2026-12-02T12:35Z
+
+| Role | Current PR / exact head | Current evidence and owner action |
+|---|---|---|
+| PHX-MASTER | #288 / `d379479931a5d54147f207251196b5c065b4bd9b` at audit start | Coordination-only docs/report. No subsystem source or destination edits. |
+| PHX-CORE | #252 / `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS. CORE retains authenticated controller response/golden-vector ownership; untouched by MASTER. |
+| PHX-RENTAL | #289 / `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 and native-auth #43653329235 PASS. |
+| PHX-RENTAL | #328 / `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; focused API/auth/identity runs PASS. |
+| PHX-PISONET | #255 / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED. |
+| PHX-HARDWARE | #400 / `92353667d9356ca45f5d0a0ecb9bba10e258f613` | Poll #46881880545 FAIL at timestamp-copy mutation; Native #46881879591 LAB PASS; Full #46881879617 FAIL at Controller parity. Owner must scope mutation to drain(), reconcile quarantine wording and update stale PR/issue checkpoint. |
+| PHX-HARDWARE | #254 / `aeade756a10894e1d653be2584190bbf9a4388f2` | Full #46876319967: 26 successful, 0 failed, 4 skipped. Synthetic auth/compatibility evidence only; not production signing. |
+| PHX-QA | #290 / `5c29d15994cee1279058f1eca12f2a3180704292` | Synthetic Release #43633486963 PASS; native COM NOT INVOKED. |
+| PHX-QA | #292 / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run; stale base/current verifier refresh and independent parity review required. |
+| PHX-RELEASE | #291 / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned; mergeable=false. |
+
+Role boundaries remain unchanged. The active `Blaze Hourly Production Development` automation is PHX-HARDWARE. The exact title `Blaze Production Continuation` was not found in the current automation inventory; MASTER did no CORE work.
+
+---
+
 ## PHX-MASTER UTC11 — live role heads and exact-head CI (2026-12-02T11:46:14Z)
 
 | Role | PR / exact head | Exact-head CI and boundary |
