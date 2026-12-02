@@ -12,3 +12,10 @@
 - **Native synthetic journal:** [#46874896208](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46874896208) was still in progress at the time of this entry; do not infer its terminal result.
 - **Status:** focused initial version guard CI VERIFIED (3 negative cases); updated allowlist 5-case run pending. Full target integration NOT VERIFIED on the updated head. Hardware acceptance NOT TESTED; production NO-GO.
 
+
+
+## UTC11 follow-up — exact push-triggered focused verification
+
+The focused workflow now runs on pushes to phoenix/hardware-core252-deny-consumer-* as well as pull requests. The GitHub branch update emitted a push run but did not produce a PR-synchronize run for the first guard commit, so the push trigger ensures the five-case allowlist/rejection test is executed at the exact branch HEAD. This changes CI triggering only; no firmware/runtime/API behavior changes.
+
+At this record, Full run #46875566540 on 31dcb4e2ff3cc913ce2614535bbe551514f0ae06 had passed mandatory handover freshness and Controller protocol parity; 13/14 target jobs were complete and Android remained in progress. Terminal Full status is not inferred here.

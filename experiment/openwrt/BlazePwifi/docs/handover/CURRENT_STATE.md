@@ -1,3 +1,13 @@
+## 2026-12-02 UTC11 — PHX-HW-20261202T11Z-CONTROLLERAUTH-PUSH-TRIGGER
+
+- **PR:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), OPEN / DRAFT / UNMERGED; branch phoenix/hardware-core252-deny-consumer-20261030.
+- **Starting HEAD:** 31dcb4e2ff3cc913ce2614535bbe551514f0ae06.
+- **CI change:** focused ControllerAuth workflow now triggers on pushes to phoenix/hardware-core252-deny-consumer-* as well as pull requests, covering the version-guard script and workflow file. Explicit workflow token permission is contents: read.
+- **Reason:** the previous connected GitHub branch update generated a push workflow but no PR-synchronize run, leaving the new 5-case allowlist guard without exact-head focused evidence.
+- **Full at record time:** [#46875566540](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46875566540) had mandatory handover freshness and Controller parity PASS; 13/14 target jobs complete, Android in progress. No terminal result inferred.
+- **Scope:** CI trigger only; no runtime sketch, HMAC, API, coin/relay, finance, signer, witness, migration or production behavior changed.
+- **Next exact action:** verify focused run on the new HEAD and terminal Full/Native status; then update this handover with exact results.
+
 ## 2026-12-02 UTC11 — PHX-HW-20261202T11Z-CONTROLLERAUTH-VERSION-GUARD-001
 
 - **PR:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), OPEN / DRAFT / UNMERGED; branch `phoenix/hardware-core252-deny-consumer-20261030`; base #239@`d83b715b116185107737fef721c2eece8feebf39`.

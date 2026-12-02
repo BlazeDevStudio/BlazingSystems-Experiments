@@ -64,3 +64,10 @@
 - **Native synthetic:** [#46874896208](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46874896208) was in progress at this entry; no terminal claim.
 - **Safety:** test-only guard coverage; no firmware runtime, protocol, coin, relay, finance, witness, migration, signer, flash, reset or release changes. Coin/relay DENIED; hardware NOT TESTED; production NO-GO.
 
+
+
+## 2026-12-02 UTC11 — PHX-HW-20261202T11Z-CONTROLLERAUTH-PUSH-TRIGGER
+
+- Updated .github/workflows/phx-hw-controller-auth-focused.yml to run on push to phoenix/hardware-core252-deny-consumer-* and pull_request for the same four source/workflow paths; explicit permissions: contents: read.
+- Reason: GitHub API branch update produced push CI but no PR-synchronize event for the previous exact-head version-guard change. Push trigger provides focused exact-head execution for the five-case allowlist test.
+- This is CI plumbing only. No firmware runtime or security/financial authority changed. Full #46875566540 at starting SHA 31dcb4e2ff3cc913ce2614535bbe551514f0ae06 had handover freshness and Controller parity PASS, 13/14 targets complete and Android in progress; terminal status pending.

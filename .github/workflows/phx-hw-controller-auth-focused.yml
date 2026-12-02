@@ -1,5 +1,13 @@
 name: PHX HW controller header focused
 on:
+  push:
+    branches:
+      - 'phoenix/hardware-core252-deny-consumer-*'
+    paths:
+      - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/ControllerAuthV1Lab.h'
+      - 'experiment/openwrt/BlazePwifi/tests/v060_controller_auth_header_native.cpp'
+      - 'experiment/openwrt/BlazePwifi/tests/v060_controller_auth_version_guard.sh'
+      - '.github/workflows/phx-hw-controller-auth-focused.yml'
   pull_request:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/ControllerAuthV1Lab.h'
@@ -7,6 +15,10 @@ on:
       - 'experiment/openwrt/BlazePwifi/tests/v060_controller_auth_version_guard.sh'
       - '.github/workflows/phx-hw-controller-auth-focused.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   header-native:
     runs-on: ubuntu-24.04
