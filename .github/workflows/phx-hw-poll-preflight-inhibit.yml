@@ -136,7 +136,7 @@ jobs:
           source = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
           destination = pathlib.Path(sys.argv[2])
           mutation = sys.argv[3]
-          needle = "  output.flush();\\n" if mutation == "missing-flush" else "  output.close();\\n"
+          needle = "  output.flush();\n" if mutation == "missing-flush" else "  output.close();\n"
           if source.count(needle) != 1:
               raise SystemExit(f"expected exactly one {mutation} anchor")
           destination.write_text(source.replace(needle, "", 1), encoding="utf-8")
