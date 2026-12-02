@@ -5274,3 +5274,12 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - Controller protocol parity and downstream simulations/bundle/signing/release were SKIPPED because freshness failed first. This is not a parity result and not a Full pass.
 - The run predates handover synchronization commits 2d6cc376, 80f0e87c and 2aa7f574. Current child HEAD remains NOT TESTED by Poll/Native/Full.
 - No runtime firmware/API/coin/relay/finance/persistence/replay/signer/witness/migration/release behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+## 2026-12-02 UTC18 — quarantine append host failure-injection coverage
+
+- PHX-HARDWARE / PHX-HW-20261202T18Z-QUARANTINE-APPEND-HOST-FAILURE-001 / PR #400 OPEN-DRAFT-UNMERGED; branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
+- Added `tests/host/coin_pulse_quarantine_host_test.cpp` (source/test commit `cb9d7bfef8d22ce5c604909fa6e920e38884ef42`) and Poll workflow compile/run step (workflow commit `f8274fb9956f66a5df0cdf428783eba99a6608d8`).
+- The C++ fake-FS harness calls the actual templated `CoinPulseQuarantine.h::append()`; local g++ strict-warning compile/run PASS: 14 scenarios each for ESP8266 and ESP32. Host-only SIMULATED; not LittleFS or hardware acceptance.
+- Prior Poll #46934967862 PASS 3/3 on SHA `dbb0994ff66b575387149c5496a8c095d27c5c69` predates this harness. New exact-head Poll is pending; Native/Full not run on the new change.
+- No runtime firmware, API, coin/relay admission, finance, signer, witness, migration or release behavior changed. Coin/relay remain DENIED; physical acceptance NOT TESTED; production NO-GO.
+
