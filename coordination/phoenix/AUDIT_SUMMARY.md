@@ -1,3 +1,20 @@
+## PHX-MASTER UTC02 — exact-head denied-pulse CI, role ownership and COE route revalidation (2026-12-02T02:18:09Z)
+
+- Master parent `1dc2261fecf988a75855d45b58f8fa85e223cdca`; Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- PR #288 OPEN / DRAFT / UNMERGED at starting head 1dc2261, base f4e8a891 (one unrelated commit behind live main), 349 changed paths all under `coordination/phoenix/`. No rebase/retarget/merge.
+- HARDWARE #397 docs head `e662b4b3...`, source/test head `a1fe2414...`, base #396@460cb25. Poll #46793514450 PASS 3/3; Native synthetic #46793514353 PASS; Full #46793514372 terminal FAIL at Controller parity step 14 after 14/14 target builds PASS. The PR body still reports 10/14; HARDWARE owns correcting it. QA/CORE own parity.
+- Denied pulse guard source/test now requires `failClosedCoinCapture(...); return;` before pending/credit logic. This latch is in-memory/current-boot only, not durable accounting or quarantine. Coin/relay remain DENIED.
+- Current role CI: CORE #252 PASS / #248 FAIL; RENTAL #289 build+native-auth PASS / #328 build FAIL while API21/23, native-auth and APK identity PASS; PISONET #238/#255 Windows Release PASS (physical COM NOT TESTED); QA #290 synthetic PASS (native COM NOT INVOKED) / #292 no exact run; RELEASE #291 no exact run. HARDWARE #239/#254 pass their listed checks; #393/#395/#396 Full failures remain; #394 no exact run.
+- COE #26 route coverage recomputed at exact candidate: 102/205 covered, 103 uncovered, 0 ambiguous. Manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null; source pin stale, destination pin matches. Intake 61 rows are 46 identical / 15 derived while aggregate says 47/14; source admission/full CI/hardware/release flags false. Five exact-head workflows CANCELLED. No staging.
+- Focused Master route verifier: 15/15 local Python unittest PASS on exact fetched Git blobs. Full Master suite/Actions NOT RUN.
+- Experiments main, legacy development, active v0.6 and Master branch metadata return protected=false; rulesets empty. Cleanup #266 OPEN / 0-of-7.
+- Public cloud artifact policy and recovery handover read from BlazeDevStudio/BlazingSystems main. Private Drive registry v11/newer corrections NOT_RECOVERED; no Google Drive read connector. No older snapshot substituted or disclosed.
+- CORE and all subsystem source branches untouched. Strict NO CODEX. **PRODUCTION NO-GO.**
+
+[UTC02 full report](PHX_MASTER_UTC02_20261202_HW397_DENIED_PULSE_GUARD_AND_COE26_ROUTE_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC00 — current-head revalidation (2026-12-02T00:39:18Z)
 
 - Master branch starting head `cd0cf87a546120a4f95fbca745209440903ce3be`; exact default/development/v0.6 and COE refs re-read. PR #288 OPEN / DRAFT / UNMERGED; no rebase/retarget.

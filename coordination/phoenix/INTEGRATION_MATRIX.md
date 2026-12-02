@@ -1,3 +1,33 @@
+## PHX-MASTER UTC02 — exact route coverage, intake mismatch and no-staging revalidation (2026-12-02T02:18:09Z)
+
+| Exact ref | SHA |
+|---|---|
+| Experiments main | `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` |
+| COE main | `a6513ab4412b4c014eee2863e45cbe32d06cb243` |
+| COE PR #26 candidate | `b382d233ff06c8791b1028bed3c617cc7b670d12` |
+| Master route manifest blob | `e4db324315a1b3543fec17a148fbf960170fcb29` |
+| COE `Pisowifi/SOURCE_INTAKE.json` blob | `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` |
+| COE `Pisowifi/MIGRATION_MAP.md` blob | `b54fc15d83bc2269de03db8aadd0e76259fd13d9` |
+
+The unchanged 11-route manifest remains `DRAFT_REVIEW_ONLY`; PHX-MASTER target is `null`. Its source pin `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` DIFFERS from live Experiments main; its destination candidate pin MATCHES PR #26. Recomputed against the exact current 205-file PR #26 changed-path list: **102 covered / 103 uncovered / 0 ambiguous (49.76%)**. Uncovered top-level counts: `.github` 4, `.gitignore` 1, Hardware 2, Pisowifi 55, Rental 7, Shared 19, docs 9, tools 6.
+
+### Intake identity and contradiction
+
+- Intake schema 8 pins historical source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00` and destination branch `feature/pisowifi-cleanup-stabilization`; current PR #26 is branch `integration/ecosystem-nonproprietary-candidate-20261111` at `b382d233ff06c8791b1028bed3c617cc7b670d12`. These are different source/destination identities.
+- The 61 detailed runtime rows recompute to **46 byte-identical / 15 derived**, while the intake aggregate says 47 / 14. The intake flags source admission, full CI, hardware testing and release authorization all false.
+- The migration plan's 95% software-readiness statement is not admission evidence and does not override those false flags or the NO-GO header.
+- The last complete live-main source/destination tree comparison at the unchanged refs counted 2,341 source entries and 286 destination entries, with the route-level exact/derived/missing differences and test/license gaps recorded in the UTC00 exact-tree report. That full blob enumeration was not repeated in this tick; no source or destination ref changed.
+- Carried forward from that same exact-head audit: source tests 149 vs destination 19, 145 source tests without destination identity/disposition; test-map omissions/stale hashes remain. Five license/notice paths remain unresolved, including Android Launcher LICENSE/assets notice, QRCode and Tabler notices, and repository NOTICE provenance. No license clearance is inferred.
+- All five exact-head COE workflows remain CANCELLED: [Rental #43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [Hardware #43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [PisoWiFi #43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [case guard #43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [Pisonet #43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632).
+
+**Disposition:** COE #26 remains FROZEN / NO STAGING. No route repin, copy, move, cherry-pick, overwrite, staging, migration, license admission or destination write. The COE owner must reconcile exact source pins, all uncovered paths, test identities, license/notice provenance and exact-head CI before proposing any destination change.
+
+### HARDWARE #397 interface gate
+
+Current docs head `e662b4b3...`; source/test head `a1fe2414...`. Exact-head Poll #46793514450 PASS 3/3; Native synthetic #46793514353 PASS; Full #46793514372 terminal FAIL at Controller parity after 14/14 target builds PASS. The Full failure is not physical acceptance or production readiness. The PR description's 10/14 count is stale; HARDWARE owns its correction.
+
+---
+
 ## PHX-MASTER UTC00 — current-main route provenance and no-staging gate (2026-12-02T00:39:18Z)
 
 | Exact ref | SHA |

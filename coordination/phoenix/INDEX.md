@@ -1,3 +1,11 @@
+## UTC02 — HARDWARE #397 denied-pulse guard and COE #26 route revalidation (2026-12-02T02:18:09Z)
+
+- [PHX-MASTER UTC02 full report](PHX_MASTER_UTC02_20261202_HW397_DENIED_PULSE_GUARD_AND_COE26_ROUTE_REVALIDATION.md)
+- #397 current docs head `e662b4b3...`, source/test head `a1fe2414...`: Poll #46793514450 PASS 3/3; Native synthetic #46793514353 PASS; Full #46793514372 terminal FAIL at Controller parity after 14/14 target builds PASS. PR body still says 10/14; HARDWARE owns correction.
+- Denied-admission pulse path calls `failClosedCoinCapture()` and returns before pending/credit handling; latch is current-boot only, not durable accounting/quarantine. Coin/relay remain DENIED.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit route coverage, 103 uncovered, 0 ambiguous; source pin stale; 61 intake rows are 46 identical/15 derived while summary says 47/14; five workflows CANCELLED.
+- Master route-verifier tests 15/15 PASS locally; full Master suite/Actions NOT RUN. Registry v11/newer corrections NOT_RECOVERED; cleanup #266 OPEN / 0-of-7; branch protection disabled on Experiments main/dev/v0.6/Master. Strict NO CODEX; PRODUCTION NO-GO.
+
 ## UTC00 — live role CI, controller parity and COE #26 route revalidation (2026-12-02T00:39:18Z)
 
 - [PHX-MASTER UTC00 report](PHX_MASTER_UTC00_20261202_LIVE_ROLE_CI_COE26_ROUTE_AND_PARITY_AUDIT.md)

@@ -1,3 +1,23 @@
+## PHX-MASTER UTC02 — live role PR/CI refresh and denied-pulse gate (2026-12-02T02:18:09Z)
+
+- Exact refs re-read: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master parent `1dc2261fecf988a75855d45b58f8fa85e223cdca`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- PR #288 is OPEN / DRAFT / UNMERGED at its starting head `1dc2261fecf988a75855d45b58f8fa85e223cdca`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, 349 changed paths; every path is under `coordination/phoenix/`. No rebase, retarget or merge.
+- CORE #252 `c82705f2de865c89ab733b10efa84f26f56a5cc4`: Build #42698139210 PASS. CORE #248 `a1f80f305614531a7b3ec8e9815d6e7027076bca`: Build #40882042148 FAIL. CORE remains reserved and untouched.
+- RENTAL #289 `68928774d0d7cf65adb26bc6b54199a3159d066c`: Build #43653329229 + native-auth #43653329235 PASS. RENTAL #328 `10fc200b6dbf470a95e679d3acc58aff4ab2a67f`: Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS.
+- PISONET #238 `0496482a22c28eab30d2850b72d13db366ae969e`: Windows Release #40882827945 PASS. PISONET #255 `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09`: Windows Release #42462978704 PASS; physical COM NOT TESTED.
+- HARDWARE Phase-A #239 `d83b715b116185107737fef721c2eece8feebf39`: Native #40815737375 + Build #40815737447 PASS. #254 `4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94`: focused #46527107698, SHA256 compatibility #46527107779, Native #46527107695 and Build #46527107807 PASS.
+- HARDWARE active-v0.6 #393 `da107d04c9606e420624e1b5e9bce22b8ad7389d`: Poll #46698887372 + Native #46698887817 PASS; Full #46698887322 FAIL. #394 `dec0b7a4f8ba3d7ec4a00065fd0996f451357eba`: no exact-head workflow run returned. #395 `e9d6497cda49f7d7c49cda391a3d4dfc8737acd2`: Poll #46773226289 PASS; Full #46773226282 FAIL. #396 `460cb25bab8f39df06cbc823be48a92c19dc3710`: Poll #46781579685 PASS; Full #46781579778 FAIL.
+- HARDWARE #397 current docs head `e662b4b3669b13325f57808d1f27710059f6a89f`, child of #396 exact base `460cb25bab8f39df06cbc823be48a92c19dc3710`; source/test head `a1fe2414f2b7520521738408b10b1b273a2b6f35`. Poll #46793514450 PASS 3/3; Native synthetic #46793514353 PASS; Full #46793514372 terminal FAIL at Controller protocol parity, validation job `143161935468`, step 14. Exact job readback shows **14/14 target/platform jobs PASS**. CI-0701 and mandatory handover freshness PASS; downstream update/simulation/sign/release/publication jobs skipped.
+- #397's current PR description still says 10/14 targets with four running, superseded by the terminal 14/14 job readback. HARDWARE owns refreshing its PR description and append-only handover; #177 still carries the older #396 checkpoint. QA owns deny-only parity assertions; CORE owns authenticated response semantics/golden vectors. MASTER does not edit Hardware files.
+- QA #290 `5c29d15994cee1279058f1eca12f2a3180704292`: synthetic Windows Release #43633486963 PASS; native COM NOT INVOKED. QA #292 `75a3f66d9563e38a0a48b9cf487b0b057a91ea96`: no exact-head run. RELEASE #291 `bf339a76964a1abe2412fac45392fe06a8e66418`: no exact-head run.
+- Experiments main, legacy development, active v0.6 and Master branch metadata all return `protected=false`; repository rulesets list is empty. Repository administrator must establish and independently verify required protection/checks.
+- Visible automation inventory returned an enabled PHX-HARDWARE task; exact title `Blaze Production Continuation` was not returned. CORE remains reserved and untouched; no CORE issue, branch, automation or source was changed.
+- Cleanup #266 remains OPEN / 0-of-7. Private Drive registry v11/newer corrections NOT_RECOVERED. Strict NO CODEX; PRODUCTION NO-GO.
+
+See [UTC02 exact-head and route audit](PHX_MASTER_UTC02_20261202_HW397_DENIED_PULSE_GUARD_AND_COE26_ROUTE_REVALIDATION.md).
+
+---
+
 ## PHX-MASTER UTC00 — live role heads, exact CI and controller parity recheck (2026-12-02T00:39:18Z)
 
 - Exact refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting head `cd0cf87a546120a4f95fbca745209440903ce3be`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.

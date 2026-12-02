@@ -1,3 +1,34 @@
+## 7.70 — denied-admission captured pulse must latch outputs off and return before pending/credit processing (2026-12-02T02:18:09Z)
+
+**Scope:** PHX-MASTER interface contract only. No Hardware source, QA assertion, CORE producer, financial schema or owner branch is modified by this section.
+
+At HARDWARE PR #397 docs head `e662b4b3669b13325f57808d1f27710059f6a89f` and source/test head `a1fe2414f2b7520521738408b10b1b273a2b6f35`, both ESP8266 and ESP32 implementations of `processCapturedCoinPulses()` use the same deny-first guard:
+
+```cpp
+if (!insertMode || !fsReady || !activeTarget.length()) {
+    failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");
+    return;
+}
+```
+
+The source/test contract requires the fail-closed call **and** the immediate return. That return is material: the denied event must not fall through into pending-pulse accumulation, journal preparation, or any credit path. Queue overflow, unresolved prior event, multiple pulse groups, capacity, target/session mismatch and persistence failure also remain fail-closed conditions.
+
+Exact source identities:
+- ESP8266 sketch blob `979f5620dc360c3f705a8892b125ff4c8a00c01f`.
+- ESP32 sketch blob `35f98c19d7661e2e8684b8036a5d36acf6e250c6`.
+- Source contract test blob `5e21732bccccfbea033ed71fe95cd9a3d38767a9`.
+- Mutation test blob `e4be754d9713096ba5e5fa732b2abd2b8bf234bf`.
+
+`failClosedCoinCapture()` currently sets in-memory `fsReady=false` and `pendingReady=true`, denies remote control/outputs, and emits a Serial diagnostic. This is a **current-boot-only, non-durable latch**. It is not a durable quarantine record, replay-resistant journal, receipt, independent witness or accounting event; reboot cannot reconstruct the lost in-memory latch from a durable record. Serial output is not durable evidence. Manual reconciliation remains required; no credit is granted.
+
+Exact docs-head CI: Poll [#46793514450](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514450) PASS 3/3; Native synthetic [#46793514353](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514353) PASS; Full [#46793514372](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514372) terminal FAIL at Controller protocol parity (validation job `143161935468`, step 14). Exact job readback shows 14/14 target/platform builds PASS; handover freshness and CI-0701 PASS; downstream update/simulation/sign/release/publication skipped. Current #397 PR body still says 10/14 targets with four running; HARDWARE owns the terminal 14/14 correction.
+
+The separate QA parity test `tests/controllers.sh` still requires `config_revision`; the current ESP8266 and ESP32 sketch blobs each contain zero occurrences. Do not add a dummy field or weaken the assertion. CORE owns the authenticated controller response contract and golden vectors; QA owns independent deny-only parity assertions; HARDWARE owns firmware consumers and handovers; MASTER owns only this cross-role contract and integration sequencing.
+
+Coin/relay remain DENIED. No positive admission, durable quarantine, new API, financial schema, signer, anti-rollback witness, migration, physical acceptance or release authorization is established. Physical GPIO/electrical acceptance, LittleFS power-loss recovery, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED. **PRODUCTION NO-GO.**
+
+---
+
 ## 7.69 — terminal #395 Full parity failure after all target builds pass (2026-12-01T21:58:30.208Z)
 
 ## PHX-MASTER UTC21 terminal correction — HARDWARE #395 latest docs head (2026-12-01T21:58:30.208Z)
