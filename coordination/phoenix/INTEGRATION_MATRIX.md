@@ -1,3 +1,23 @@
+## PHX-MASTER UTC05 post-checkpoint correction — current HARDWARE head and terminal Full result (2026-12-02T05:52:50Z)
+
+| Integration surface | Exact current ref | Current evidence | Disposition |
+|---|---|---|---|
+| HARDWARE #398 | cbe8e2f91178982865333366b93dbff1088003fb | Parent; Full Controller parity failure after 14/14 target builds | Parent |
+| HARDWARE #399 | 9ca2821975a9d4ac417069120bd307a918249115 | CLOSED without merge; retitled SUPERSEDED/restacked in #400 | Historical only |
+| HARDWARE #400 | 0b350bbf35c306f7d261cc77c063aa5321d3c193 | Fresh child of #398@cbe8e2f; latest docs-only handover commit from d76aa4ce; no source/test change in that commit | Current deny-only child |
+
+Current #400 exact-head CI:
+- Poll #46819708208 PASS 3/3: exact-source 143250089055, PSA 3.3.13 143250088712, PSA 4.0.0 143250089373.
+- Native synthetic #46819708457 PASS, LAB ONLY.
+- Full #46819708461 terminal FAIL at Controller protocol parity, validation job 143250174312 step 14. All 14/14 target/platform jobs PASS. Handover freshness, HND-0700 and CI-0701 pass; downstream update/simulation/sign/release/publication stages skipped.
+- PR #400 body and issue #177 comment 7336376267 still report incomplete 12/14 or 13/14 target matrices; Hardware owner must refresh both to 14/14 and preserve the parity failure.
+
+#399 is closed; no rebase, force-push or merge occurred. Current deny-only gate remains closed for coin/relay. CORE/QA own producer/parity; HARDWARE owns consumer and handover.
+
+COE #26 remains unchanged and FROZEN / NO STAGING: 102/205 explicit routes, 103 uncovered, 0 ambiguous; intake detail 46/15 vs 47/14; five exact-head workflows CANCELLED. No destination writes.
+
+---
+
 ## PHX-MASTER UTC05 — current Hardware stack and COE #26 route/CI state (2026-12-02T05:47:47Z)
 
 | Integration surface | Exact current ref | Evidence | Disposition |
