@@ -2,9 +2,12 @@
 """Structural boundary for the timestamped coin-capture lab modules."""
 
 import ast
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+REPO_ROOT = ROOT.parents[4]
+WORKFLOW_PATH = REPO_ROOT / ".github/workflows/phx-hw-poll-preflight-inhibit.yml"
 MODULES = {
     "runner": ROOT / "coin_pulse_capture_contract.py",
     "source_contract": ROOT / "coin_pulse_capture_source_contract.py",
@@ -15,6 +18,18 @@ MODULES = {
     "fail_closed_mutations": ROOT / "coin_pulse_capture_fail_closed_mutations.py",
     "models": ROOT / "coin_pulse_capture_models.py",
 }
+
+REQUIRED_WORKFLOW_INPUTS = set(MODULES.values()) | {
+    Path(__file__).resolve(),
+    ROOT / "firmware_source_extract.py",
+    ROOT.parents[1] / "esp8266/BlazePwifiVendo/BlazePwifiVendo.ino",
+    ROOT.parents[1] / "esp8266/BlazePwifiVendo/CoinPulseCapture.h",
+    ROOT.parents[1] / "esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino",
+    ROOT.parents[1] / "esp32/BlazePwifiVendo32/CoinPulseCapture.h",
+    ROOT.parents[1] / "tests/host/coin_pulse_capture_host_test.cpp",
+    WORKFLOW_PATH,
+}
+
 EXPECTED_FUNCTIONS = {
     "runner": {"main"},
     "source_contract": {"assert_capture_source"},
@@ -121,6 +136,38 @@ def validate_boundary(sources: dict[str, str]) -> None:
     ))
 
 
+def required_workflow_paths() -> set[str]:
+    return {path.relative_to(REPO_ROOT).as_posix() for path in REQUIRED_WORKFLOW_INPUTS}
+
+
+def validate_workflow_path_coverage(workflow_text: str) -> None:
+    actual = set(re.findall(r"^[ \\t]*-[ \\t]*'([^']+)'[ \\t]*$", workflow_text, re.M))
+    missing = sorted(required_workflow_paths() - actual)
+    if missing:
+        raise AssertionError(
+            "Poll workflow path filter omits required coin-capture inputs: " + ", ".join(missing)
+        )
+
+
+def verify_workflow_path_failure_injections(workflow_text: str) -> int:
+    paths = sorted(required_workflow_paths())
+    for path in paths:
+        mutated, count = re.subn(
+            r"(?m)^[ \\t]*-[ \\t]*'" + re.escape(path) + r"'[ \\t]*$",
+            "",
+            workflow_text,
+            count=1,
+        )
+        if count != 1:
+            raise AssertionError(f"workflow path failure-injection anchor missing: {path}")
+        try:
+            validate_workflow_path_coverage(mutated)
+        except AssertionError:
+            continue
+        raise AssertionError(f"workflow path omission was not detected: {path}")
+    return len(paths)
+
+
 def main() -> int:
     missing = [label for label, path in MODULES.items() if not path.is_file()]
     if missing:
@@ -131,6 +178,10 @@ def main() -> int:
         for label, path in MODULES.items()
     }
     validate_boundary(sources)
+    workflow_text = WORKFLOW_PATH.read_text(encoding="utf-8")
+    validate_workflow_path_coverage(workflow_text)
+    path_mutations = verify_workflow_path_failure_injections(workflow_text)
+    print(f"POLL_PATH_FILTER_COVERAGE_PASS required={len(required_workflow_paths())} failure_injections={path_mutations}")
     print(
         "COIN_PULSE_CAPTURE_MODULE_BOUNDARY_PASS "
         "source=1 lifecycle=1 drain=1 admission=1 fail_closed=1 models=1 runner=thin"
