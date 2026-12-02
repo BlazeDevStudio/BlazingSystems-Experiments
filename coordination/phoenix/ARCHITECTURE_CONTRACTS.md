@@ -3838,3 +3838,21 @@ The failing script is unchanged from Experiments main: `tests/controllers.sh` bl
 
 **Ownership:** PHX-CORE owns authenticated register/poll/coin response semantics and golden vectors; PHX-QA owns independent semantic/deny-only assertions; PHX-HARDWARE owns firmware consumers and its PR/handovers; PHX-MASTER records the cross-role interface boundary only. Do not add a placeholder field or weaken the assertion. The current-boot fail-closed latch is not a durable quarantine record or replay-safe financial evidence. Coin/relay remain DENIED; physical acceptance NOT TESTED; production NO-GO.
 
+
+
+## 7.75 — HARDWARE #400 holds controller receipt/disposition authority closed (2026-12-02T05:47:47Z)
+
+HARDWARE PR #400 at docs head d76aa4ce2310a665c8a215c67ecd97ce68199fc7 is a fresh child of #398@cbe8e2f. The current consumer implementation is a deny-only gate, not source removal:
+
+- Both ESP8266 and ESP32 define kControllerReceiptDispositionEnabled=false until CORE/QA approve the event-bound receipt/disposition contract.
+- post() permits register and poll only, with the action allowlist before Wi-Fi/HTTP side effects.
+- clearPending() returns false before pending-sequence commit/abandon while authority is disabled.
+- The pending coin branch, dormant post("coin") callsite and pending-clear callsites remain behind the disabled gate; pending evidence is retained rather than disposed.
+- Poll response is discarded; no unauthenticated remote configuration is applied. denyRemoteControl forces controller/coin/relay/LED/insert-mode off and clears active target.
+- Hardware source contract blob 4a8cf36db3e4f74f2deacbcf4d8284750b83a007 checks the above source boundary and rejects 22 deny-only mutations across two boards.
+
+Exact-head CI: Poll #46819133318 PASS 3/3; Native synthetic #46819133392 PASS; Full #46819133364 has validation job 143248328027 failed at Controller protocol parity step 14, while 14/14 target/platform builds pass and the workflow remains IN_PROGRESS. These are source/CI/host results only, not physical acceptance.
+
+The #400 title correctly describes a hold/deny-only gate. HARDWARE owns refreshing the PR body to the latest Full job state and retaining the distinction between current-boot deny behavior and durable financial evidence. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity assertions; HARDWARE owns the consumer. Do not add placeholder config_revision/response_sig fields, weaken parity, or enable coin/relay admission.
+
+Coin/relay remain DENIED. Physical GPIO/electrical acceptance, LittleFS power-loss, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED. PRODUCTION NO-GO.
