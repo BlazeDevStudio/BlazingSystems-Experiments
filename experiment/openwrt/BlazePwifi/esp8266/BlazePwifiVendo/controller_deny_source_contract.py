@@ -63,7 +63,7 @@ def assert_deny_only_controller(source: str, board: str) -> None:
     if clear_end < 0 or not re.search(r"\breturn\s+false\s*;", clear_code[clear_gate.start():clear_end]):
         raise AssertionError(f"{board}: pending clear helper must return false while authority is disabled")
     guard_body = clear_code[clear_gate.end():clear_end]
-    if re.sub(r"\\s+", "", guard_body) != "returnfalse;":
+    if re.sub(r"\s+", "", guard_body) != "returnfalse;":
         raise AssertionError(f"{board}: disabled pending-clear guard must have no sequence or persistence side effects")
     for token in ("bp_pending_sequence_commit", "bp_pending_sequence_abandon"):
         if token not in clear_code[clear_end:]:
