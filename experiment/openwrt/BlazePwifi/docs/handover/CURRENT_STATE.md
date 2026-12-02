@@ -1,3 +1,20 @@
+<!-- PHX-HW-20261202T12Z-SNAPSHOT-TIMESTAMP-MUTATION-001:START -->
+## PHX-HARDWARE UTC12 — snapshot timestamp mutation target correction (IN PROGRESS)
+
+- **Task ID:** null — self-selected Hardware-owned test-contract correction; no numeric Master assignment.
+- **PR / branch:** #400 OPEN / DRAFT / UNMERGED; `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
+- **Starting PR HEAD:** `92353667d9356ca45f5d0a0ecb9bba10e258f613`.
+- **Observed failure:** Hardware Poll #46881880545, exact-source job 143462792698 failed because the `timestamp-copy-removed` injection modified the first timestamp copy (now in `snapshot()`) while the contract only required the legacy `drain()` copy; the mutation therefore escaped.
+- **Intent:** make the source contract require timestamp copying specifically inside the non-destructive `snapshot()` path and retarget the mutation to that exact function, without changing firmware behavior.
+- **Owned paths:** `coin_pulse_capture_source_contract.py`, `coin_pulse_capture_drain_mutations.py`, Hardware-owned handovers only.
+- **Hazards:** this is test-contract code around coin evidence preservation; do not weaken checks, alter controller APIs, enable coin/relay, or claim flash durability.
+- **Success proof:** exact-head Poll must reject the snapshot timestamp-removal mutation and proceed through quarantine contract and host tests; Full remains separately subject to controller parity.
+- **Failure proof:** any escaped mutation, source-contract false pass, or exact-head Poll failure leaves this item FAILED/BLOCKED.
+- **Rollback:** revert only the two test-contract file changes; no device or runtime state changes are involved.
+- **Status:** IN_PROGRESS; no fix or passing result claimed yet.
+
+<!-- PHX-HW-20261202T12Z-SNAPSHOT-TIMESTAMP-MUTATION-001:END -->
+
 <!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:STATE:START -->
 ## PHX-HARDWARE UTC11 — idle synchronous-poll first-edge regression (CI VERIFIED / FULL BLOCKED)
 
