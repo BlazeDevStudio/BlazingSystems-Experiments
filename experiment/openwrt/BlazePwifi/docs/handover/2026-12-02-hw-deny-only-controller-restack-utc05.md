@@ -56,3 +56,14 @@ IN_PROGRESS — pre-source handover committed before firmware/test edits. No sou
 - ESP32 PSA 3.3.13 and 4.0.0 jobs were still installing cores at the time of this checkpoint; no terminal result is claimed.
 - Exact current #398 source baselines were read back: ESP8266 blob `979f5620dc360c3f705a8892b125ff4c8a00c01f`; ESP32 blob `35f98c19d7661e2e8684b8036a5d36acf6e250c6`. They match the Master UTC04 candidate pins.
 - Next: port the deny-only source gate to both sketches, preserving the disabled authority, register/poll-only HTTP allowlist, and pending evidence hold; then rerun Poll/Native/Full.
+
+## Firmware deny-only source port committed — exact-head validation pending
+
+- Firmware source commit: `beaf4f28f96ac0995a380468b72f5b36651c2966`.
+- ESP8266 sketch blob: `f53e10982269c926c71898738531ecd6083bf208`.
+- ESP32 sketch blob: `667d8b54421e3fc1133ce15445c4967bf872c948`.
+- Both sketches now set `kControllerReceiptDispositionEnabled=false`; `post()` returns before Wi-Fi/HTTP unless action is `register` or `poll`; `clearPending()` returns false before sequence commit/abandon while disposition authority is disabled; pending coin dispatch remains behind the disabled authority gate.
+- This is deny-only gating, not literal removal of the dormant `post("coin")` and pending disposition callsites. The PR title/body must remain precise.
+- No CORE/QA-owned tests, API/schema, finance, journal, migration, signer, witness, positive coin/relay admission or physical operation changed.
+- Test-first RED remains exact to prior test-only head `05c7ae4002534b01513fffd9d80910ea49cfdd0b`: Poll #46818910934 exact-source job 143247400258 failed at the expected missing-authority assertion. Do not transfer the old-head result to the source-fix head.
+- Exact-head Poll/Native/Full and target-build results for `beaf4f28` are pending; no GREEN result is claimed yet.
