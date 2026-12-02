@@ -1,3 +1,10 @@
+## Latest audit — PHX-MASTER UTC12 (2026-12-02)
+
+- [PHX_MASTER_UTC12_20261202_HW400_QUARANTINE_MUTATION_AND_COE26_REVALIDATION.md](PHX_MASTER_UTC12_20261202_HW400_QUARANTINE_MUTATION_AND_COE26_REVALIDATION.md) — exact-head HARDWARE #400 mutation false-negative and quarantine durability boundary; COE #26 route/test/license provenance revalidation; role CI and governance blockers. **No subsystem source or COE destination changed.**
+
+
+---
+
 ## PHX-MASTER UTC11 — first-edge P0 reconciliation and COE #26 gate (2026-12-02 11:46 UTC)
 
 - [Full UTC11 report](PHX_MASTER_UTC11_20261202_HW400_FIRST_EDGE_P0_RECONCILIATION_COE26_GATE.md)
