@@ -4837,3 +4837,12 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - Fix: `4297f82c6bbc520ab5cda00403e2af52f6104bc2`; Poll #46772818128 exact-source 143090480098 and PR Poll #46772827596 exact-source 143090512693 PASS; 38/38 AST-only module-boundary mutations rejected, including runpy and code interpreter cases.
 - ESP32 PSA 3.3.13/4.0.0 compatibility jobs were IN PROGRESS at checkpoint; no result claimed. Full push #46772818155 stopped at stale PROJECT_HANDOVER freshness; this append-only successor refreshes the live handover. Full target matrix terminal result NOT YET VERIFIED.
 - Scope is the host-lab Python AST contract only; no firmware runtime or payment authority changed. Physical acceptance NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.
+
+
+## 2026-12-02T00:45Z — PHX-HARDWARE coin pulse capture lab module separation
+- Test-first RED: `877e9c373df1f113cf122c682cc00bd8a57c1a86`; Poll #46780717292 exact-source job 143117885634 failed as expected because the new source/mutation/model modules did not yet exist.
+- Source GREEN: `23096c26d6d7215b3f70f18d3d8f9e4b1c4700c3`; Poll #46780897878 PASS 3/3: exact-source 143118507282, ESP32 PSA 3.3.13 143118507491, ESP32 PSA 4.0.0 143118507655. The module boundary passed; 46/46 source mutations rejected; 5 blocked-poll model cases and 1 drain-race model case passed.
+- Full #46780897861 failed only the mandatory handover freshness gate at validation job 143118769745 because this source commit preceded this documentation successor. Controller parity did not run; no target matrix result is transferred from that attempt.
+- Parent #395 Full #46773226282 is terminal FAIL at Controller protocol parity after Android retry 143093666561 PASS and 14/14 target/platform jobs PASS. PR #395 description updated; PR remains DRAFT / UNMERGED.
+- Scope is host-lab module separation only; no firmware runtime/API/coin/relay/payment authority changed. Physical acceptance NOT TESTED; coin/relay DENIED; PRODUCTION NO-GO.
+- BLAZE-COMMS/1: `PHX-HW-20261202T00Z-COIN-CAPTURE-MODULE-SEPARATION-001`.

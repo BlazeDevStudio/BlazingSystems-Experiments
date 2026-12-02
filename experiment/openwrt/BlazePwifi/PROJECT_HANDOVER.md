@@ -2396,3 +2396,37 @@ Updated UTC: 2026-12-01T20:42:01Z
 - **Safety boundary:** no firmware sketch/header, ISR behavior, controller API, coin/relay admission, journal, finance, signer, witness, migration, release, or COE path changed. This is host-lab static-contract evidence only.
 - **Classification:** host-lab AST contract CI VERIFIED at exact source SHA; physical hardware NOT TESTED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
 
+
+
+## PHX-HARDWARE UTC00 — coin pulse capture lab module separation (2026-12-02T00:45:00Z)
+
+- **Task:** split the 577-line timestamped coin-capture lab contract into source-contract, failure-injection, deterministic-model, and thin CLI runner modules. This is a human-debuggability cleanup; no firmware behavior changed.
+- **Branch / base:** `phoenix/hw-first-pulse-capture-restack-modules-20261202-utc00`, child of Hardware PR #395 at `e9d6497cda49f7d7c49cda391a3d4dfc8737acd2`; source commit `23096c26d6d7215b3f70f18d3d8f9e4b1c4700c3`.
+- **Test-first RED:** `877e9c373df1f113cf122c682cc00bd8a57c1a86`; Poll [#46780717292](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46780717292), exact-source job `143117885634`, expected failure at module-boundary step 8: `coin capture lab modules missing: source_contract, mutations, models`.
+- **GREEN source:** `23096c26d6d7215b3f70f18d3d8f9e4b1c4700c3`; Poll [#46780897878](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46780897878) completed PASS 3/3: exact-source `143118507282`, ESP32 PSA 3.3.13 `143118507491`, PSA 4.0.0 `143118507655`. Exact-source logs: `COIN_PULSE_CAPTURE_MODULE_BOUNDARY_PASS source=1 mutations=1 models=1 runner=thin`; `CAPTURE_FAILURE_INJECTION_REJECTED cases=46`; `CAPTURE_BLOCKED_POLL_MODEL_CASES=5`; `CAPTURE_DRAIN_RACE_MODEL_CASES=1`; `COIN_PULSE_CAPTURE_CONTRACT_PASS MODEL_ONLY=1 HARDWARE_ACCEPTANCE=NOT_TESTED`.
+- **Full source-head attempt:** [#46780897861](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46780897861), validation job `143118769745`, failed the mandatory handover freshness gate because these canonical handovers predated the source commit. Controller parity did not run in that attempt. A docs successor now records the source SHA; exact docs-head Full must be rechecked.
+- **Parent #395 terminal correction:** PR #395 remains DRAFT / UNMERGED at docs HEAD `e9d6497cda49f7d7c49cda391a3d4dfc8737acd2`. Poll [#46773226289](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46773226289) PASS 3/3. Full [#46773226282](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46773226282) remains failed at Controller protocol parity (validation `143092190258`, step 14), but Android retry `143093666561` succeeded and all 14/14 target/platform jobs passed. PR #395 description now records that terminal result.
+- **Changed source paths:** `coin_pulse_capture_contract.py` is now the CLI entrypoint; new `coin_pulse_capture_source_contract.py`, `coin_pulse_capture_mutations.py`, and `coin_pulse_capture_models.py`; new AST module ownership test and Poll workflow path/step are in the test-first predecessor.
+- **Safety:** no `.ino`/`.h`, ISR, controller API, journal, accounting, finance, signer, witness, migration, relay, or coin-admission behavior changed. All failure injections are AST/source checks or deterministic models. Coin and relay remain DENIED.
+- **Classification:** host-lab contract CI VERIFIED; hardware behavior SIMULATED / NOT TESTED; physical electrical acceptance NOT TESTED; HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+
+### BLAZE-COMMS/1
+```json
+{
+  "protocol": "BLAZE-COMMS/1",
+  "message_id": "PHX-HW-20261202T00Z-COIN-CAPTURE-MODULE-SEPARATION-001",
+  "from": "PHX-HARDWARE",
+  "to": ["PHX-MASTER", "PHX-QA", "PHX-CORE"],
+  "type": "PROGRESS",
+  "priority": "P1",
+  "task_id": null,
+  "branch": "phoenix/hw-first-pulse-capture-restack-modules-20261202-utc00",
+  "base_sha": "e9d6497cda49f7d7c49cda391a3d4dfc8737acd2",
+  "scope": ["experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py", "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_source_contract.py", "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py", "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_models.py", ".github/workflows/phx-hw-poll-preflight-inhibit.yml"],
+  "status": "IN_PROGRESS",
+  "evidence": ["https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/877e9c373df1f113cf122c682cc00bd8a57c1a86", "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/23096c26d6d7215b3f70f18d3d8f9e4b1c4700c3", "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46780717292", "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46780897878", "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46780897861"],
+  "blockers": ["Exact docs-head Full rerun pending after handover freshness correction", "Controller protocol parity remains QA/CORE-owned", "PR #394 lineage disposition remains MASTER-owned", "Private Drive registry v11 not recovered"],
+  "next_action": "Re-run exact docs-head Full and create/reuse a DRAFT child PR for this module split; request QA review of the structural boundary without changing the controller contract.",
+  "updated_utc": "2026-12-02T00:45:00Z"
+}
+```
