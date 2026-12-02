@@ -122,3 +122,17 @@ This supersedes the prior post-check for current #400 status while preserving th
 - Build/Full [#46988927355](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927355): QUEUED. No terminal Full result or physical acceptance.
 
 **Current interpretation:** source/test Poll PASS 3/3; Native synthetic LAB PASS; docs-head Poll rerun in progress; Full/Build queued. Controller parity, independent QA, native hardware acceptance and all production financial gates remain unresolved.
+
+
+## Final exact-head post-check — HARDWARE #400 Controller parity remains blocked (2026-12-02T22:53:35Z)
+
+This supersedes prior UTC22 #400 snapshots for current status; earlier exact-source failures and fixes remain historical.
+
+- Current PR docs/handover head: `84326b445b64bf2ee281e10fd57504dad038cffb`; the latest commit adds the narrow ESP32 bonded-GPIO handover file only.
+- Source/test SHA: `ccb9a2665d55836c151c043ddba38c512fe0720d`.
+- Exact-source Poll [#46988877464](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988877464): PASS 3/3.
+- Native synthetic [#46988927354](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927354): PASS / SIMULATED LAB ONLY.
+- Full/Build [#46988927355](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927355): terminal FAIL in validation job `143850448648` at `tests/controllers.sh` / Controller protocol parity (step 14). Handover freshness and CI-0701 passed; ESP8266 and ESP32 target builds passed; several remaining target jobs were cancelled after validation failure. Downstream update bundle, simulations, signing, candidate and release were skipped.
+- New docs-head reruns at `84326b445b64...`: Poll [#46989431062](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46989431062) IN_PROGRESS; Native [#46989431147](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46989431147) IN_PROGRESS; Build/Full [#46989431233](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46989431233) QUEUED. No terminal exact-docs-head conclusion yet.
+
+**Current interpretation:** source/test Poll PASS 3/3 and synthetic Native LAB PASS; source/test Full terminal FAIL at CORE/QA-owned controller parity; latest docs-head workflows are still running/queued. This is not hardware acceptance. CORE must publish the authenticated register/poll contract and golden vectors; QA must independently resolve parity. HARDWARE owns its branch and handover; MASTER did not edit Hardware paths.
