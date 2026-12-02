@@ -5,6 +5,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+WORKFLOW_PATH = ROOT.parents[2] / ".github/workflows/phx-hw-poll-preflight-inhibit.yml"
+EXPECTED_WORKFLOW_STEP = "Verify bounded local diagnostic append/readback and queue acknowledgement ordering"
+LEGACY_WORKFLOW_STEP = "Verify durable denied-pulse quarantine and queue acknowledgement ordering"
+
+
 BOARD_FILES = (
     (
         ROOT / "esp8266/BlazePwifiVendo/BlazePwifiVendo.ino",
@@ -119,6 +124,19 @@ def verify_one(sketch: str, capture_header: str, quarantine_header: str) -> None
     assert append_order == tuple(sorted(append_order)), "append must close and check its write before readback"
 
 
+def verify_workflow_wording(workflow: str) -> None:
+    assert workflow.count(EXPECTED_WORKFLOW_STEP) == 1, "workflow step must describe bounded local diagnostic append/readback"
+    assert LEGACY_WORKFLOW_STEP not in workflow, "workflow must not claim durable denied-pulse quarantine"
+
+
+def must_reject_workflow(label: str, workflow: str) -> None:
+    try:
+        verify_workflow_wording(workflow)
+    except AssertionError:
+        return
+    raise AssertionError(f"workflow failure injection escaped: {label}")
+
+
 def must_reject(label: str, sketch: str, capture_header: str, quarantine_header: str) -> None:
     try:
         verify_one(sketch, capture_header, quarantine_header)
@@ -137,6 +155,11 @@ def main() -> None:
         loaded.append((sketch, capture, quarantine))
 
     assert loaded[0][2] == loaded[1][2], "board quarantine helpers drifted"
+
+    workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
+    verify_workflow_wording(workflow)
+    mutated_workflow = workflow.replace(EXPECTED_WORKFLOW_STEP, LEGACY_WORKFLOW_STEP, 1)
+    must_reject_workflow("durable workflow label restored", mutated_workflow)
 
     sketch, capture, quarantine = loaded[0]
     missing_append = sketch.replace(
@@ -200,7 +223,7 @@ def main() -> None:
     )
     must_reject("pending journal write mislabelled as durable", false_pending_claim, capture, quarantine)
 
-    print("COIN_PULSE_QUARANTINE_CONTRACT_PASS boards=2 mutations=8")
+    print("COIN_PULSE_QUARANTINE_CONTRACT_PASS boards=2 mutations=9")
 
 
 if __name__ == "__main__":
