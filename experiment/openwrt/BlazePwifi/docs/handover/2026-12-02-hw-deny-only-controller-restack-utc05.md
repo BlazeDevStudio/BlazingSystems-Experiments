@@ -100,3 +100,45 @@ This append-only correction supersedes the interim **13/14** and **12/14** obser
 **Acceptance remains:** source contract CI VERIFIED; target matrix CI VERIFIED; native synthetic SIMULATED/LAB ONLY; physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Coin/relay DENIED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
 
 **Next exact action:** CORE publishes the authenticated controller response contract and golden vectors; QA independently resolves the parity fixture; HARDWARE reruns exact-head Poll/Full only after that shared contract is approved.
+
+
+## PHX-HARDWARE UTC06 — terminal exact-head evidence (2026-12-02T06:04Z)
+
+**Tested docs head:** `66deb51de84be1dd45d60cb97c2545046095e4bd`  
+**Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`  
+**Base:** PR #398@`cbe8e2f91178982865333366b93dbff1088003fb`  
+**Firmware source commit:** `beaf4f28f96ac0995a380468b72f5b36651c2966`  
+**Test-only RED:** `05c7ae4002534b01513fffd9d80910ea49cfdd0b`
+
+### Exact-head workflows
+
+- Hardware Poll / poll-intake-inhibit [#46821243609](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46821243609): **3/3 PASS** — exact-source job `143255239854`; ESP32 PSA 4.0.0 job `143255240202`; ESP32 PSA 3.3.13 job `143255240264`.
+- Native synthetic journal gate [#46821243542](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46821243542), job `143255239909`: PASS, **LAB ONLY**. It does not establish physical durability or production payment authority.
+- BlazePwifi build / Full [#46821243638](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46821243638): **terminal FAILURE** at validation job `143255321230`, step 14, `tests/controllers.sh` (exit 1). CI-0701 docs-only sync proof job `143255240740` PASS. Mandatory handover freshness, HND-0700 and earlier validation steps PASS.
+
+The Full target/platform matrix is terminal **14/14 PASS** on this exact docs head:
+- Orange Pi PC `143255321255`; Android `143255321263`; ESP32 `143255321276`; Orange Pi Zero 3 `143255321279`; ESP8266 `143255321305`.
+- Orange Pi Zero 2W `143255321352`; x86_64 `143255321357`; Orange Pi One `143255321358`; Orange Pi PC Plus `143255321410`; Orange Pi PC2 `143255321433`.
+- Orange Pi One Plus `143255321487`; Ruijie `143255321500`; Orange Pi Zero 2 `143255321512`; Orange Pi Zero `143255321639`.
+
+Update bundle, V04 simulations, signing, candidate, prerelease, release and publication stages were skipped after controller parity failed. No Full success is claimed.
+
+### Current parity audit (read-only)
+
+- Current candidate ESP8266 blob `f53e10982269c926c71898738531ecd6083bf208` and ESP32 blob `667d8b54421e3fc1133ce15445c4967bf872c948` each contain **zero** `config_revision` occurrences.
+- Main QA script `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` explicitly requires `config_revision`.
+- The Full log shows that this unchanged script exits 1 at step 14. The current source mismatch is independently confirmed by exact-file readback.
+- The producer-side authenticated `response_sig` contract for register/poll remains unapproved. CORE owns producer semantics/golden vectors; QA owns independent parity assertions; HARDWARE owns the firmware consumer. No placeholder, member-signature substitution or assertion weakening was introduced.
+
+### Scope and acceptance
+
+This docs-head successor does not change firmware source, API/schema, financial state, journal, migration, signer, witness, relay or positive coin admission. The source remains a deny-only gate: coin and relay DENIED.
+
+- Source contract / Poll: CI VERIFIED.
+- Native synthetic: SIMULATED / LAB ONLY.
+- Target/platform compilation: CI VERIFIED, 14/14.
+- Controller parity: FAILED.
+- Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts and 30-device/24-hour soak: NOT TESTED.
+- HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+**Next exact action:** CORE publishes the authenticated register/poll response contract and golden vectors; QA independently resolves the parity fixture; HARDWARE reruns exact-head Poll/Full after that shared contract is approved.
