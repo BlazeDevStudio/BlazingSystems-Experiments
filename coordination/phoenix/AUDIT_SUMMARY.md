@@ -1,3 +1,16 @@
+## UTC15 final disposition — 2026-12-02T15:41Z
+
+**MASTER coordination-only; integration BLOCKED; COE #26 FROZEN / NO STAGING; cleanup #266 OPEN / 0-of-7; PRODUCTION NO-GO.**
+
+- Master branch audit start HEAD: `8d6e078647ffc5b2963f1020582726e419163702`; PR #288 remains OPEN / DRAFT / UNMERGED on base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. No Master Actions run returned for that exact start SHA.
+- HARDWARE #400 current HEAD `a3d9c4c0cadbda2985585383f3c06bd08cc27dc8`: Poll #46917320922 PASS 3/3; Native #46917320952 PASS / LAB ONLY; Full #46917320731 still IN_PROGRESS at last read, with validation job 143589116197 failed at Controller protocol parity step 14 and target matrix not yet fully terminal. HARDWARE owns updating its PR description and issue #177 from the stale 354bc772 reference.
+- COE #26 remains FROZEN / NO STAGING: 102/205 routes covered, 103 uncovered; 61 runtime intake rows verify against exact trees as 46 identical / 15 derived while summary says 47/14; source tests 149 vs destination 19; 5 license/notice paths missing; 5 candidate workflows CANCELLED.
+- Cleanup #266 remains 0-of-7; the complete canonical/duplicate/dead-code inventory is not finished.
+- Private Drive registry v11 and newer corrections NOT_RECOVERED. No Drive read connector was available and no older snapshot was substituted.
+- Branch metadata reports protection disabled for Experiments main/development/v0.6/Master and COE main; repository rulesets list is empty. Administrator verification required.
+
+Full exact evidence: [UTC15 report](PHX_MASTER_UTC15_20261202_HW400_CLEAR_SIDE_EFFECT_GUARD_AND_COE26_EXACT_SOURCE_INTAKE_AUDIT.md). No subsystem source, COE destination, owner handover, payment state, secret or hardware was modified.
+
 ## UTC14 final disposition — 2026-12-02T14:30Z
 
 **MASTER coordination-only; integration BLOCKED; COE #26 FROZEN / NO STAGING; cleanup #266 OPEN / 0-of-7; PRODUCTION NO-GO.**

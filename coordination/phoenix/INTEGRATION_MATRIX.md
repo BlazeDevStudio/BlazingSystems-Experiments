@@ -1,3 +1,23 @@
+## UTC15 exact integration and COE provenance correction — 2026-12-02T15:41Z
+
+### HARDWARE #400 current head
+- PR/branch HEAD `a3d9c4c0cadbda2985585383f3c06bd08cc27dc8`; source/test correction `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+- Current-head Poll [#46917320922](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320922) PASS 3/3; Native [#46917320952](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320952) PASS / LAB ONLY.
+- Full [#46917320731](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320731) remains IN_PROGRESS at last read. Validation job `143589116197` failed at step 14, Controller protocol parity. Handover freshness, HND-0700, CI-0701 and preceding static/config/template steps passed; target matrix jobs were not all terminal. Do not describe the overall Full run as terminal yet.
+- Test-first expected RED [#46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910) demonstrated that the prior source contract accepted a side effect inserted inside the disabled pending-clear guard. The corrected guard requires normalized body `returnfalse;` and adds side-effect-before-return / weakened-return mutations. This is a source-contract coverage correction, not a confirmed runtime financial mutation.
+- PR #400 description and issue #177 latest checkpoint still cite old HEAD `354bc772...`; HARDWARE owns both updates.
+
+### COE #26 exact source/candidate review — NO STAGING
+- Candidate branch/HEAD: `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12`; changed paths 205. COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243` has only three tree entries (README and Pisonet README structure), not a completed product import.
+- `OWNERSHIP_ROUTES.json`: 102/205 explicitly covered, 103 uncovered, 0 ambiguous. The broad Rental prefix remains manual-file-mapping-only.
+- Exact pinned source subtree `experiment/openwrt/BlazePwifi/` at `6d4c9b48...`: 1,445 blobs; candidate `Pisowifi/`: 95 blobs. Shared relative paths 67; identical blob+mode 49; different blob or mode 18; source-only 1,378; destination-only 28. These are full subtree counts, not the 61-row runtime intake subset.
+- `SOURCE_INTAKE.json` has 61 runtime rows. All 61 source/destination blob pins and Git modes match their exact trees. Actual rows are 46 byte-identical / 15 derived; manifest summary still claims 47/14. This is a summary-count discrepancy, not a row-level SHA mismatch.
+- Exact `tests/` subtree: source 149 blobs vs destination 19; 2 exact path/blob/mode matches; 2 same-path differences (`tests/config.sh`, `tests/integration.sh`); 145 source-only; 15 destination-only.
+- Source LICENSE/NOTICE inventory 9; candidate 4. Missing candidate paths: `android/BlazeRentalLauncher/LICENSE`, `android/BlazeRentalLauncher/assets/license.html`, `tests/vendor/jsqr-1.4.0/LICENSE`, `ui/vendor/qrcode/LICENSE`, `ui/vendor/tabler/LICENSE`.
+- Five exact candidate workflows remain CANCELLED: [#43096752563](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752563), [#43096752800](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752800), [#43096752557](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752557), [#43096752609](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752609), [#43096752632](https://github.com/BlazeDevStudio/CoinOperatedEcosystem/actions/runs/43096752632).
+
+All COE evidence remains review-only. No copy, move, overwrite, cherry-pick, staging, source-pin rewrite or destination write occurred. COE #26 remains FROZEN / NO-GO FOR SHOP INSTALL.
+
 ## UTC14 post-checkpoint integration correction — 2026-12-02T14:30Z
 
 ### HARDWARE #400 current exact head
