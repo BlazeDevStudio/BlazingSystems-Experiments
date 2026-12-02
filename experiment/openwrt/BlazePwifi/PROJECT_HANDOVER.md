@@ -2937,9 +2937,18 @@ The post-checkpoint Full run is the authoritative next integration result. Its e
 
 ## PHX-HARDWARE UTC12 — durable denied-pulse quarantine (candidate, fail-closed)
 
-- Source commit under review: `090e97703c0d94535378eb3fdcbedf880a72bf10` on the existing Hardware DRAFT stack #400. The source commit adds non-destructive ISR queue snapshot/prefix acknowledgement with overflow epochs and a bounded `/quarantine.log` append/readback helper for denied or ambiguous raw pulse batches.
+- Source commit under review: `090e97703c0d94535378eb3fdcbedf880a72bf10` on the existing Hardware DRAFT stack #400. The source commit adds non-destructive ISR queue snapshot/prefix acknowledgement with overflow epochs and a bounded `/coin-pulse-quarantine-v1.log` append/readback helper for denied or ambiguous raw pulse batches.
 - Normal pending-journal handling now acknowledges only the snapshot prefix after `savePending()` succeeds. Denied/ambiguous batches are acknowledged only after exact append readback; a failed append leaves the queue intact in RAM, latches processing off, marks storage unavailable, and keeps coin/relay denied.
 - Quarantine records contain device identifier, byte offset, captured millisecond timestamps, overflow flag and fixed reason code. Prefix CRC, newline framing, 32 KiB cap, exact write length and byte-for-byte readback are checked. This is local diagnostic evidence only; it is not a signed receipt, accounting entry, replay authority, fsync guarantee or power-cut acceptance.
 - First exact-head Poll run `46880018432` failed in the existing `coin_pulse_capture_source_contract.py`: its overflow regex still expected the old latch block and did not recognize the new overflow-epoch increment. The Full run `46880018355` reached validation but failed the mandatory handover freshness gate because this source change had not yet been followed by a live handover update. These are recorded failures, not passes.
 - Follow-up commit updates the source contract and failure-injection mutation patterns for overflow epochs/snapshot acknowledgement, adds a dedicated quarantine source contract and host failure injections, and synchronizes the live handovers. Exact-head revalidation is required after that commit.
 - No positive receipt disposition, coin credit, relay enable, finance, replay, controller API, migration, signer or production state was changed. Physical GPIO, LittleFS power-loss, electrical pulse and hardware acceptance remain NOT TESTED.
+
+
+## PHX-HARDWARE UTC12 follow-up — path and contract reconciliation
+
+- The candidate quarantine path is now `/coin-pulse-quarantine-v1.log`, deliberately distinct from the parallel PR #283 helper's `/quarantine.log`; this avoids sharing an incompatible local record format across open stacks.
+- The second exact-head Poll run `46880725848` failed in `coin_pulse_capture_module_contract.py` because the workflow contained a duplicate ESP32 `CoinPulseCapture.h` path, so the omission mutation was not detected. The follow-up removes the duplicate and adds the new quarantine headers/contract/handover to the required path-coverage set.
+- Native synthetic journal run `46880725879` passed. Full build run `46880716818` passed the mandatory handover freshness gate and static/security checks, then failed the independent Controller protocol parity gate. Target jobs were still running at the time of this checkpoint; no full target-matrix pass is claimed.
+- The earlier Poll failure at `46880018432` remains recorded: the old source contract did not recognize the new overflow epoch. The follow-up source contract and mutation harness were updated; the next exact-head Poll run must prove them.
+- The firmware remains deny-only. No credit, receipt, relay enable, finance, replay, migration, signer, physical flash, power-cut or hardware acceptance is authorized.

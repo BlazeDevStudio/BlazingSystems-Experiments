@@ -435,10 +435,10 @@ class FakeQuarantineFs {
   bool appendCompleted=false;
 
   bool exists(const char *path) const {
-    return std::strcmp(path, "/quarantine.log")==0 && existsFlag;
+    return std::strcmp(path, "/coin-pulse-quarantine-v1.log")==0 && existsFlag;
   }
   FakeQuarantineFile open(const char *path, const char *mode) {
-    if (std::strcmp(path, "/quarantine.log")!=0) return FakeQuarantineFile(this,false,false);
+    if (std::strcmp(path, "/coin-pulse-quarantine-v1.log")!=0) return FakeQuarantineFile(this,false,false);
     if (mode[0]=='a') {
       if (failAppendOpen) return FakeQuarantineFile(this,false,true);
       return FakeQuarantineFile(this,true,true);

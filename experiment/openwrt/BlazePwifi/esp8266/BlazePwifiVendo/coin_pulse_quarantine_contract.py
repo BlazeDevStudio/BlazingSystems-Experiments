@@ -81,6 +81,8 @@ def verify_one(sketch: str, capture_header: str, quarantine_header: str) -> None
     assert "_overflowEpoch" in capture_header
     assert "if (_overflowEpoch == observedOverflowEpoch) _overflow = false;" in capture_header
 
+    assert '"/coin-pulse-quarantine-v1.log"' in quarantine_header
+    assert '"/quarantine.log"' not in quarantine_header
     assert "fingerprintPrefix(" in quarantine_header
     assert "verifyAppend(" in quarantine_header
     assert "kMaxLogBytes" in quarantine_header

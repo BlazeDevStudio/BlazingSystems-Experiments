@@ -36,3 +36,13 @@ This is a local firmware evidence-preservation change only. It does not implemen
 ## Next exact action
 
 Re-run exact-head Poll and Full workflows after the follow-up contract/handover commit. Fix only proven failures, then request independent PHX-QA review. Keep PR #400 DRAFT and do not merge, flash, credit or enable relays.
+
+
+## Follow-up reconciliation
+
+- The local diagnostic file is `/coin-pulse-quarantine-v1.log`, intentionally distinct from PR #283's `/quarantine.log` to prevent incompatible formats from sharing one file.
+- Follow-up source/contract commit: `97f1333f7a208bf99b3edfbc58524981032e7768`.
+- Poll run [46880725848](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46880725848) failed in the module path-coverage mutation because the workflow listed the ESP32 capture header twice. This is a test-harness/path-filter defect, not a firmware acceptance result.
+- Native run [46880725879](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46880725879) passed.
+- Full run [46880716818](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46880716818) passed handover freshness and static/security checks but failed Controller protocol parity; target matrix was still in progress. No target-matrix pass is claimed.
+- Next action: remove the duplicate path, include the quarantine files in the workflow path-coverage contract, then rerun Poll/Full at the new exact head. Keep PR #400 DRAFT and all admission denied.

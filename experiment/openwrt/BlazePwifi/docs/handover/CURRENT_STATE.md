@@ -3028,3 +3028,11 @@ Verify the post-handover Full workflow on this commit. If freshness passes, pres
 - This is host scheduling evidence only. The issue #177 P0 narrative still references older PR #389; current #400 source must be independently reviewed before that narrative is revised.
 - No runtime firmware/API/coin/relay/financial state change. Physical pulse/electrical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
 - Narrow handover: `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-idle-poll-first-edge-host-regression-utc11.md`.
+
+## PHX-HARDWARE UTC12 follow-up — path and contract reconciliation
+
+- The candidate quarantine path is now `/coin-pulse-quarantine-v1.log`, deliberately distinct from the parallel PR #283 helper's `/quarantine.log`; this avoids sharing an incompatible local record format across open stacks.
+- The second exact-head Poll run `46880725848` failed in `coin_pulse_capture_module_contract.py` because the workflow contained a duplicate ESP32 `CoinPulseCapture.h` path, so the omission mutation was not detected. The follow-up removes the duplicate and adds the new quarantine headers/contract/handover to the required path-coverage set.
+- Native synthetic journal run `46880725879` passed. Full build run `46880716818` passed the mandatory handover freshness gate and static/security checks, then failed the independent Controller protocol parity gate. Target jobs were still running at the time of this checkpoint; no full target-matrix pass is claimed.
+- The earlier Poll failure at `46880018432` remains recorded: the old source contract did not recognize the new overflow epoch. The follow-up source contract and mutation harness were updated; the next exact-head Poll run must prove them.
+- The firmware remains deny-only. No credit, receipt, relay enable, finance, replay, migration, signer, physical flash, power-cut or hardware acceptance is authorized.

@@ -32,8 +32,8 @@ template <typename Fs>
 bool fingerprintPrefix(Fs &fs, size_t &length, uint32_t &fingerprint) {
   length=0;
   fingerprint=0;
-  if (!fs.exists("/quarantine.log")) return true;
-  auto prior=fs.open("/quarantine.log","r");
+  if (!fs.exists("/coin-pulse-quarantine-v1.log")) return true;
+  auto prior=fs.open("/coin-pulse-quarantine-v1.log","r");
   if (!prior) return false;
   length=prior.size();
   if (length > kMaxLogBytes) { prior.close(); return false; }
@@ -55,7 +55,7 @@ bool fingerprintPrefix(Fs &fs, size_t &length, uint32_t &fingerprint) {
 template <typename Fs>
 bool verifyAppend(Fs &fs, size_t before, uint32_t beforeFingerprint,
                   const char *record, size_t length) {
-  auto verify=fs.open("/quarantine.log","r");
+  auto verify=fs.open("/coin-pulse-quarantine-v1.log","r");
   if (!verify) return false;
   const size_t after=verify.size();
   if (after != before + length) { verify.close(); return false; }
@@ -114,7 +114,7 @@ bool append(Fs &fs, const CoinPulseEvent *events, uint8_t count, bool overflow,
   const size_t length=static_cast<size_t>(used);
   if (before > kMaxLogBytes || length > kMaxLogBytes-before) return false;
 
-  auto output=fs.open("/quarantine.log","a");
+  auto output=fs.open("/coin-pulse-quarantine-v1.log","a");
   if (!output) return false;
   const size_t written=output.write(reinterpret_cast<const uint8_t *>(record),length);
   output.flush();

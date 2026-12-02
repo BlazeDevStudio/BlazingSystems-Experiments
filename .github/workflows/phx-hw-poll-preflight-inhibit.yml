@@ -10,7 +10,6 @@ on:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/CoinPulseCapture.h'
-      - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/CoinPulseCapture.h'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/CoinPulseQuarantine.h'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/CoinPulseQuarantine.h'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_quarantine_contract.py'
