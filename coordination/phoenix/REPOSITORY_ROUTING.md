@@ -1,3 +1,25 @@
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ROUTING:START -->
+## UTC17 exact refs and migration routing hold — 2026-12-02T17:03Z
+
+| Repository / branch | Exact HEAD |
+|---|---|
+| Experiments main | `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` |
+| Legacy development | `aad3aade72c1156eecba1fed30907c6d0283b2c5` |
+| Active v0.6 comparison | `2fbd2475e9f54878c316fa7cea2f228386b0e859` |
+| PHX-MASTER | `ff5629c973ee0d17991d53bc4f35003fee2d9198` at audit start |
+| PR #288 base | `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b` |
+| COE main | `a6513ab4412b4c014eee2863e45cbe32d06cb243` |
+| COE PR #26 candidate | `b382d233ff06c8791b1028bed3c617cc7b670d12` |
+
+PR #288 base is one unrelated commit behind live main (`promp CallerID`, +943 lines); no rebase/retarget. PR #288 has 367 paths, all under `coordination/phoenix/`.
+
+`OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains `DRAFT_REVIEW_ONLY`, 11 routes, PHX-MASTER target null. Its source_ref `f4e8a891...` is stale vs live main `6be5d19b...`; candidate pin `b382d233...` matches #26. Do not repin without private registry corrections and owner review.
+
+COE `SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` pins historical source `6d4c9b48...`, with rootfs/tests tree SHAs verified. Its destination branch `feature/pisowifi-cleanup-stabilization` is stale vs live candidate `integration/ecosystem-nonproprietary-candidate-20261111`. Preserve the historical source pin; do not silently repin.
+
+Branch metadata reports `protected=false` for Experiments main, legacy development, active v0.6 and COE main. Effective protection needs administrator verification. COE AGENTS.md returns 404 on main and candidate.
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ROUTING:END -->
+
 ## UTC15 exact live refs and routing hold — 2026-12-02T15:41Z
 
 | Repository / branch | Exact HEAD |
