@@ -35,6 +35,7 @@ class CoinPulseCapture {
   CoinPulseCapture()
       : _count(0),
         _overflow(false),
+        _overflowEpoch(0),
         _lastAcceptedMs(0),
         _hasLastAccepted(false),
         _attached(false) {}
@@ -47,6 +48,7 @@ class CoinPulseCapture {
     if (interrupt < 0) return false;
     _count = 0;
     _overflow = false;
+    _overflowEpoch = 0;
     _lastAcceptedMs = 0;
     _hasLastAccepted = false;
     attachInterrupt(interrupt, handler, edgeMode);
@@ -63,6 +65,7 @@ class CoinPulseCapture {
       _hasLastAccepted = true;
       if (_count >= kMaxPulses) {
         _overflow = true;
+        ++_overflowEpoch;
       } else {
         _edgeTimes[_count++] = nowMs;
       }
@@ -70,6 +73,69 @@ class CoinPulseCapture {
 #if defined(ESP32)
     portEXIT_CRITICAL_ISR(&_mux);
 #endif
+  }
+
+
+  // Non-destructive snapshot for callers that must persist evidence before
+  // removing it from the ISR queue. Events arriving during persistence remain
+  // queued after acknowledge().
+  bool snapshot(CoinPulseEvent *events, uint8_t capacity, uint8_t *count,
+                bool *overflow, uint32_t *overflowEpoch) {
+    if (count == nullptr || overflow == nullptr || overflowEpoch == nullptr) return false;
+#if defined(ESP32)
+    portENTER_CRITICAL(&_mux);
+#else
+    noInterrupts();
+#endif
+    const uint8_t available = _count;
+    if (available > capacity || (available > 0 && events == nullptr)) {
+      *count = 0;
+      *overflow = true;
+      *overflowEpoch = _overflowEpoch;
+#if defined(ESP32)
+      portEXIT_CRITICAL(&_mux);
+#else
+      interrupts();
+#endif
+      return false;
+    }
+    for (uint8_t i = 0; i < available; ++i) events[i].atMs = _edgeTimes[i];
+    *count = available;
+    *overflow = _overflow;
+    *overflowEpoch = _overflowEpoch;
+#if defined(ESP32)
+    portEXIT_CRITICAL(&_mux);
+#else
+    interrupts();
+#endif
+    return true;
+  }
+
+  // Remove only the snapshotted prefix. New ISR edges remain queued.
+  // Clear overflow only if no newer overflow occurred during persistence.
+  bool acknowledge(uint8_t count, uint32_t observedOverflowEpoch) {
+#if defined(ESP32)
+    portENTER_CRITICAL(&_mux);
+#else
+    noInterrupts();
+#endif
+    if (count > _count) {
+#if defined(ESP32)
+      portEXIT_CRITICAL(&_mux);
+#else
+      interrupts();
+#endif
+      return false;
+    }
+    for (uint8_t i = count; i < _count; ++i) _edgeTimes[i - count] = _edgeTimes[i];
+    _count = static_cast<uint8_t>(_count - count);
+    if (_overflowEpoch == observedOverflowEpoch) _overflow = false;
+#if defined(ESP32)
+    portEXIT_CRITICAL(&_mux);
+#else
+    interrupts();
+#endif
+    return true;
   }
 
   void drain(CoinPulseEvent *events, uint8_t capacity, uint8_t *count, bool *overflow) {
@@ -104,6 +170,7 @@ class CoinPulseCapture {
  private:
   volatile uint8_t _count;
   volatile bool _overflow;
+  volatile uint32_t _overflowEpoch;
   volatile uint32_t _lastAcceptedMs;
   volatile bool _hasLastAccepted;
   uint32_t _edgeTimes[kMaxPulses];

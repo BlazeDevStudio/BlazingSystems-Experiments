@@ -1,8 +1,10 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 
 #include <CoinPulseCapture.h>
+#include <CoinPulseQuarantine.h>
 
 uint32_t blaze_test_now_ms = 0;
 void (*blaze_test_handler)() = nullptr;
@@ -400,8 +402,190 @@ static void testNullDrainOverflowPointerPreservesQueue() {
   assert(recovered[1].atMs == 4050);
 }
 
+
+
+#include <string>
+
+class FakeQuarantineFs;
+class FakeQuarantineFile {
+ public:
+  FakeQuarantineFile(FakeQuarantineFs *fs, bool valid, bool appendMode)
+      : fs_(fs), valid_(valid), appendMode_(appendMode), pos_(0) {}
+  explicit operator bool() const { return valid_; }
+  size_t size() const;
+  int available() const;
+  int read();
+  size_t write(const uint8_t *data, size_t length);
+  void flush() {}
+  void close() {}
+ private:
+  FakeQuarantineFs *fs_;
+  bool valid_;
+  bool appendMode_;
+  size_t pos_;
+};
+
+class FakeQuarantineFs {
+ public:
+  std::string data;
+  bool existsFlag=false;
+  bool failAppendOpen=false;
+  bool shortWrite=false;
+  bool corruptReadback=false;
+  bool appendCompleted=false;
+
+  bool exists(const char *path) const {
+    return std::strcmp(path, "/quarantine.log")==0 && existsFlag;
+  }
+  FakeQuarantineFile open(const char *path, const char *mode) {
+    if (std::strcmp(path, "/quarantine.log")!=0) return FakeQuarantineFile(this,false,false);
+    if (mode[0]=='a') {
+      if (failAppendOpen) return FakeQuarantineFile(this,false,true);
+      return FakeQuarantineFile(this,true,true);
+    }
+    if (mode[0]=='r') {
+      if (corruptReadback && appendCompleted && data.size()>1) {
+        data[data.size()-2]=static_cast<char>(data[data.size()-2]^1);
+        corruptReadback=false;
+      }
+      return FakeQuarantineFile(this,true,false);
+    }
+    return FakeQuarantineFile(this,false,false);
+  }
+};
+
+size_t FakeQuarantineFile::size() const { return fs_->data.size(); }
+int FakeQuarantineFile::available() const {
+  return static_cast<int>(fs_->data.size()-pos_);
+}
+int FakeQuarantineFile::read() {
+  if (pos_>=fs_->data.size()) return -1;
+  return static_cast<unsigned char>(fs_->data[pos_++]);
+}
+size_t FakeQuarantineFile::write(const uint8_t *data, size_t length) {
+  if (!valid_ || !appendMode_) return 0;
+  size_t count=length;
+  if (fs_->shortWrite && count>0) --count;
+  fs_->data.append(reinterpret_cast<const char *>(data),count);
+  fs_->existsFlag=true;
+  fs_->appendCompleted=true;
+  return count;
+}
+
+static void testSnapshotRetainsEdgesUntilAcknowledged() {
+#if defined(ESP8266)
+  const int pin=4;
+#elif defined(ESP32)
+  const int pin=27;
+#endif
+  CoinPulseCapture capture;
+  assert(capture.begin(pin,1,onProbeEdge));
+  capture.recordFromIsr(1000,kDebounceMs);
+  capture.recordFromIsr(1050,kDebounceMs);
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses]={};
+  uint8_t count=0;
+  bool overflow=false;
+  uint32_t epoch=0;
+  assert(capture.snapshot(events,CoinPulseCapture::kMaxPulses,&count,&overflow,&epoch));
+  assert(count==2 && !overflow && epoch==0);
+  assert(events[0].atMs==1000 && events[1].atMs==1050);
+
+  capture.recordFromIsr(1100,kDebounceMs);
+  assert(capture.acknowledge(count,epoch));
+  count=0; overflow=true; epoch=0;
+  assert(capture.snapshot(events,CoinPulseCapture::kMaxPulses,&count,&overflow,&epoch));
+  assert(count==1 && !overflow && events[0].atMs==1100);
+}
+
+static void testOverflowEpochSurvivesOverflowDuringPersistence() {
+#if defined(ESP8266)
+  const int pin=4;
+#elif defined(ESP32)
+  const int pin=27;
+#endif
+  CoinPulseCapture capture;
+  assert(capture.begin(pin,1,onProbeEdge));
+  for (uint32_t i=0;i<21;++i) capture.recordFromIsr(1000U+i*50U,kDebounceMs);
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses]={};
+  uint8_t count=0;
+  bool overflow=false;
+  uint32_t epoch=0;
+  assert(capture.snapshot(events,CoinPulseCapture::kMaxPulses,&count,&overflow,&epoch));
+  assert(count==CoinPulseCapture::kMaxPulses && overflow && epoch==1);
+
+  capture.recordFromIsr(3000,kDebounceMs); // A second edge is dropped while the first snapshot is being persisted.
+  assert(capture.acknowledge(count,epoch));
+  count=99; overflow=false; epoch=0;
+  assert(capture.snapshot(events,CoinPulseCapture::kMaxPulses,&count,&overflow,&epoch));
+  assert(count==0 && overflow && epoch==2);
+  assert(capture.acknowledge(0,epoch));
+  assert(capture.snapshot(events,CoinPulseCapture::kMaxPulses,&count,&overflow,&epoch));
+  assert(count==0 && !overflow);
+}
+
+static void testQuarantineAppendReadbackAndOffsets() {
+  FakeQuarantineFs fs;
+  fs.data="seed\n"; fs.existsFlag=true;
+  CoinPulseEvent events[2]={{101},{202}};
+  assert(blaze_coin_quarantine::append(fs,events,2,false,0x123456789ABCDEF0ULL,"ADMISSION_DENIED"));
+  assert(fs.data.compare(0,5,"seed\n")==0);
+  assert(fs.data.find("PHXQ1|OFFSET=5|DEVICE=123456789ABCDEF0|COUNT=2|OVERFLOW=0|TIMES=101,202|REASON=ADMISSION_DENIED\n")!=std::string::npos);
+  const size_t firstSize=fs.data.size();
+  assert(blaze_coin_quarantine::append(fs,events,1,false,0x123456789ABCDEF0ULL,"PENDING_WRITE_FAILED"));
+  assert(fs.data.find("PHXQ1|OFFSET="+std::to_string(firstSize)+"|")!=std::string::npos);
+}
+
+static void testOverflowOnlyQuarantineRecord() {
+  FakeQuarantineFs fs;
+  assert(blaze_coin_quarantine::append(fs,nullptr,0,true,0x1234ULL,"QUEUE_OVERFLOW"));
+  assert(fs.data.find("COUNT=0|OVERFLOW=1|TIMES=|REASON=QUEUE_OVERFLOW\n")!=std::string::npos);
+}
+
+static void testQuarantineShortWriteLeavesUnappendableTail() {
+  FakeQuarantineFs fs;
+  fs.shortWrite=true;
+  CoinPulseEvent event[1]={{500}};
+  assert(!blaze_coin_quarantine::append(fs,event,1,false,0x1234ULL,"ADMISSION_DENIED"));
+  fs.shortWrite=false;
+  assert(!blaze_coin_quarantine::append(fs,event,1,false,0x1234ULL,"ADMISSION_DENIED"));
+}
+
+static void testQuarantineReadbackMismatchFailsClosed() {
+  FakeQuarantineFs fs;
+  fs.corruptReadback=true;
+  CoinPulseEvent event[1]={{500}};
+  assert(!blaze_coin_quarantine::append(fs,event,1,false,0x1234ULL,"ADMISSION_DENIED"));
+}
+
+static void testQuarantineOpenFailureAndCapacityFailClosed() {
+  FakeQuarantineFs unavailable;
+  unavailable.failAppendOpen=true;
+  CoinPulseEvent event[1]={{500}};
+  assert(!blaze_coin_quarantine::append(unavailable,event,1,false,0x1234ULL,"ADMISSION_DENIED"));
+
+  FakeQuarantineFs full;
+  full.data.assign(32768,'x');
+  full.data.back()='\n';
+  full.existsFlag=true;
+  assert(!blaze_coin_quarantine::append(full,event,1,false,0x1234ULL,"ADMISSION_DENIED"));
+}
+
+static void testQuarantineRejectsUnsafeReason() {
+  FakeQuarantineFs fs;
+  CoinPulseEvent event[1]={{500}};
+  assert(!blaze_coin_quarantine::append(fs,event,1,false,0x1234ULL,"BAD|REASON"));
+}
+
 int main() {
   testBeginRejectsInvalidPin();
+  testSnapshotRetainsEdgesUntilAcknowledged();
+  testOverflowEpochSurvivesOverflowDuringPersistence();
+  testQuarantineAppendReadbackAndOffsets();
+  testOverflowOnlyQuarantineRecord();
+  testQuarantineShortWriteLeavesUnappendableTail();
+  testQuarantineReadbackMismatchFailsClosed();
+  testQuarantineOpenFailureAndCapacityFailClosed();
+  testQuarantineRejectsUnsafeReason();
   testBeginRejectsNullHandler();
   testBeginRejectsBoardInvalidPinsBeforeMapping();
   testInvalidReattachPreservesQueuedEdge();
