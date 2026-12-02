@@ -153,3 +153,41 @@ No staging, copy, move, overwrite, cherry-pick, route repin or destination write
 **PRODUCTION NO-GO** remains mandatory until independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates have independently verified evidence.
 
 No subsystem source, COE destination, hardware, financial state, signing, release, payment or production artifact was changed by MASTER.
+
+
+---
+
+## UTC12 post-checkpoint correction — HARDWARE #400 advanced to 161f956b (2026-12-02T12:57:10Z)
+
+This in-hour correction supersedes the #400 state recorded in the 12:35Z report above. The live Hardware PR and branch now agree on `161f956b0362022af3e81e6f6f34d4e54ae4bb0c`; #400 remains OPEN / DRAFT / UNMERGED, based on #398 at `cbe8e2f91178982865333366b93dbff1088003fb`.
+
+### Actual Hardware-owned delta and exact-head CI
+
+The new commit message is `test(hw): assert missing fail-closed branch explicitly`. Its only changed path is `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_source_contract.py`; it now explicitly rejects a missing `failClosedCoinCapture()` call before comparing its position with the quarantine persistence call. MASTER did not edit this test or any Hardware-owned source.
+
+| Run | Result | Exact job |
+|---|---|---|
+| [Poll #46885627245](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46885627245) | **PASS 3/3** | exact-source `143475901098`; PSA 4.0.0 `143475901707`; PSA 3.3.13 `143475901788` |
+| [Native #46885627040](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46885627040) | **PASS — SIMULATED / LAB ONLY** | `143475930370` |
+| [Full #46885627169](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46885627169) | **FAIL — mandatory handover freshness** | validation `143476071818` |
+
+The Full validation log shows `tests/handover_gate.sh` failed before Controller parity. It reports that source/workflow changes are newer than `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`, whose last checkpoint is `92353667d9356ca45f5d0a0ecb9bba10e258f613`. The two paths named by the gate are `coin_pulse_capture_drain_mutations.py` and `coin_pulse_capture_source_contract.py`. All 14/14 target/platform jobs passed in parallel, but the overall Full workflow is not green and downstream simulation/signing/candidate/release stages were skipped.
+
+**Important result boundary:** this current Full run does not test Controller parity because handover freshness failed first. The predecessor Full #46881879617 at `92353667...` did fail Controller parity; that predecessor result must not be represented as a current-head result. The current #400 PR description still reports the UTC11 docs head `312a2f87`, the current `PROJECT_HANDOVER.md` still starts with UTC11 evidence, and issue #177 was last updated at 11:26Z. These are Hardware-owned records. HARDWARE must update the canonical handover, PR body and #177 checkpoint in place, then rerun Full against the resulting exact head. MASTER did not edit them.
+
+### Unchanged role and migration boundaries
+
+Current other role heads and CI were re-read: CORE #252 `c82705f2...` build PASS; RENTAL #289 `68928774...` build/native-auth PASS; RENTAL #328 `10fc200b...` build FAIL with focused API/auth/identity PASS; PISONET #255 `d01fd164...` Windows Release PASS / physical COM NOT TESTED; HARDWARE #254 `aeade756...` Full #46876319967 26 success / 0 failed / 4 skipped (synthetic compatibility/auth only); QA #290 `5c29d159...` synthetic PASS / native COM NOT INVOKED; QA #292 `75a3f66d...` no exact-head run / stale base; RELEASE #291 `bf339a76...` no exact-head run / mergeable=false. CORE remained untouched.
+
+COE #26 remains OPEN / DRAFT / UNMERGED and FROZEN / NO STAGING at `b382d233ff06c8791b1028bed3c617cc7b670d12` on COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`: 205 candidate paths, 102 covered / 103 uncovered / 0 ambiguous; intake detail 46 identical / 15 derived vs summary 47 / 14; source test tree 149 blobs vs destination 19; five source LICENSE/NOTICE paths absent; five workflows CANCELLED. No destination write or staging occurred.
+
+The private Drive registry v11/newer corrections remain NOT RECOVERED. Library search found older v3-v7 snapshots only; none was substituted. The Google Drive connector is not exposed in this runtime, so the registry gate remains BLOCKED. Effective branch protection remains administrator-unverified. Cleanup #266 remains OPEN / 0-of-7.
+
+### Next exact owner actions
+
+1. HARDWARE updates `PROJECT_HANDOVER.md`, PR #400 description and issue #177 in place, recording head `161f956b...` and the three exact workflow outcomes; rerun Full at the resulting head.
+2. CORE/QA/HARDWARE continue the authenticated Controller response contract and independent parity work; do not infer parity from a Full run that failed handover freshness.
+3. COE owner resolves route/test/license/intake discrepancies before staging.
+4. Registry custodian supplies authorized v11/newer corrections; repository administrator verifies effective branch protection.
+
+No subsystem source, COE destination, hardware, financial state, signing, release, payment, physical test or migration was changed or performed by MASTER. **PRODUCTION NO-GO remains.**

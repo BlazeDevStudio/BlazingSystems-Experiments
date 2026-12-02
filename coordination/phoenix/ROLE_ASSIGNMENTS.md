@@ -1,3 +1,32 @@
+## UTC12 post-checkpoint correction — live HARDWARE #400 head (2026-12-02T12:57:10Z)
+
+This section supersedes only the HARDWARE #400 row in the 12:35Z UTC12 snapshot below. The live PR and branch both now resolve to `161f956b0362022af3e81e6f6f34d4e54ae4bb0c`; the prior `92353667...` snapshot is historical.
+
+| Role | Current PR / exact head | Exact-head evidence |
+|---|---|---|
+| PHX-MASTER | #288 / parent `43e6f55d35ad6a063bb7b5d262760d28ba694069` at correction start | This correction changes only `coordination/phoenix/`; PR remains OPEN / DRAFT / UNMERGED. |
+| PHX-CORE | #252 / `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS. CORE retains authenticated controller response/golden-vector ownership; MASTER did not edit CORE. |
+| PHX-RENTAL | #289 / `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 and native-auth #43653329235 PASS. |
+| PHX-RENTAL | #328 / `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PHX-PISONET | #255 / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED. |
+| PHX-HARDWARE | #400 / `161f956b0362022af3e81e6f6f34d4e54ae4bb0c` | Poll #46885627245 PASS 3/3; Native #46885627040 PASS / SIMULATED LAB ONLY; Full #46885627169 FAIL at mandatory handover freshness. All 14/14 target/platform jobs passed, but the overall Full workflow is NOT green. |
+| PHX-HARDWARE | #254 / `aeade756a10894e1d653be2584190bbf9a4388f2` | Full #46876319967: 26 success, 0 failed, 4 skipped; synthetic compatibility/auth evidence only. |
+| PHX-QA | #290 / `5c29d15994cee1279058f1eca12f2a3180704292` | Synthetic Release #43633486963 PASS; native COM NOT INVOKED. |
+| PHX-QA | #292 / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run; stale base `b1ca02e2087f3b1a7169ceab9c34e52646e700df`; QA owns refresh/retest. |
+| PHX-RELEASE | #291 / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned; mergeable=false. |
+
+### HARDWARE #400 exact correction
+
+- New commit `161f956b0362022af3e81e6f6f34d4e54ae4bb0c` changes only `coin_pulse_capture_source_contract.py`, making the missing `failClosedCoinCapture()` branch assertion explicit.
+- Poll [#46885627245](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46885627245): PASS 3/3; exact-source job `143475901098`, ESP32 PSA 4.0.0 job `143475901707`, ESP32 PSA 3.3.13 job `143475901788`.
+- Native [#46885627040](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46885627040): job `143475930370` PASS — SIMULATED / LAB ONLY.
+- Full [#46885627169](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46885627169): `validate` job `143476071818` FAILS at `tests/handover_gate.sh` before Controller parity. The log says source/workflow changes are newer than `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`; last recorded checkpoint commit is `92353667d9356ca45f5d0a0ecb9bba10e258f613`. The two reported paths are `coin_pulse_capture_drain_mutations.py` and `coin_pulse_capture_source_contract.py`. The 14/14 target jobs passed in parallel; downstream simulations, signing, candidate and release jobs were skipped.
+- Therefore this Full run does **not** establish whether Controller parity passes or fails at `161f956b`. The predecessor Full #46881879617 at `92353667` did fail Controller parity; do not carry that result forward as a current-head result.
+- The current #400 PR body still identifies the UTC11 docs head `312a2f87`, and the current `PROJECT_HANDOVER.md` still identifies the UTC11 source/test commit. Issue #177's last update remains 11:26Z. HARDWARE owns updating its handover, PR body and issue #177 checkpoint in place, then rerunning Full at the resulting exact head. MASTER did not edit Hardware-owned records or files.
+
+CORE/QA/HARDWARE ownership is unchanged. Coin and relay remain DENIED. No physical GPIO, LittleFS power-loss, 150 power cuts or 30-device/24-hour soak evidence is claimed.
+
+---
 ## UTC12 role/ownership and exact CI snapshot — 2026-12-02T12:35Z
 
 | Role | Current PR / exact head | Current evidence and owner action |

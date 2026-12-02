@@ -1,3 +1,15 @@
+## UTC12 post-checkpoint exact-head correction — 2026-12-02T12:57:10Z
+
+- Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master branch at correction start `43e6f55d35ad6a063bb7b5d262760d28ba694069`.
+- COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE PR #26 candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- HARDWARE #400 has advanced from the UTC12 snapshot `92353667...` to exact head `161f956b0362022af3e81e6f6f34d4e54ae4bb0c`.
+- Current #400 Poll #46885627245 PASS 3/3; Native #46885627040 PASS / LAB ONLY; Full #46885627169 FAIL at mandatory handover freshness in validation job `143476071818`. The log names stale `PROJECT_HANDOVER.md` checkpoint `92353667...` and newer `coin_pulse_capture_drain_mutations.py` plus `coin_pulse_capture_source_contract.py`. All 14/14 target/platform jobs pass, but Controller parity was not reached on this current Full run. The predecessor #46881879617 at `92353667...` failed parity; that result is not current-head evidence.
+- The current #400 PR body still reports docs head `312a2f87`; its `PROJECT_HANDOVER.md` remains UTC11. HARDWARE owns the handover/PR/#177 update and next Full rerun. MASTER did not modify Hardware-owned paths.
+- Other role heads/CI remain as in the 12:35Z table: CORE #252 build PASS; RENTAL #289 build/native-auth PASS; RENTAL #328 build FAIL with focused API/auth/identity PASS; PISONET #255 Windows Release PASS, physical COM untested; HARDWARE #254 Full PASS 26/0/4 skipped (lab only); QA #290 synthetic PASS/native COM not invoked; QA #292 no exact-head run/stale base; RELEASE #291 no exact-head run/mergeable=false.
+- COE #26 remains OPEN/DRAFT/UNMERGED and FROZEN / NO STAGING: 205 paths, 102/205 explicitly routed, 103 uncovered, 0 ambiguous; intake 46 identical/15 derived vs summary 47/14; source test tree 149 blobs vs destination 19; five source LICENSE/NOTICE paths absent; five candidate workflows CANCELLED. No destination staging or writes.
+- Private Drive registry v11/newer corrections remain NOT RECOVERED; Library search surfaced only older v3-v7 snapshots, which were not substituted. Effective branch protection remains administrator-unverified. Cleanup #266 remains OPEN / 0-of-7.
+
+---
 ## UTC12 exact-head integration snapshot — 2026-12-02T12:35Z
 
 - Experiments refs: main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `d379479931a5d54147f207251196b5c065b4bd9b`. COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
