@@ -1,3 +1,13 @@
+## PHX-MASTER UTC05 post-checkpoint correction — #400 terminal Full matrix (2026-12-02T05:52:50Z)
+
+- Current HARDWARE #400 head 0b350bbf35c306f7d261cc77c063aa5321d3c193, base #398@cbe8e2f. One handover-only commit after d76aa4ce; four handover docs changed, no source/test change.
+- Current Poll #46819708208 PASS 3/3; Native synthetic #46819708457 PASS LAB ONLY; Full #46819708461 terminal FAIL at Controller parity step 14 after 14/14 target/platform builds PASS. Handover freshness/HND-0700/CI-0701 PASS; downstream gates skipped.
+- HARDWARE closed #399 without merge and marked it superseded in #400. The current stack is #400 only.
+- #400 PR body and issue #177 comment 7336376267 still understate the target matrix (12/14 and 13/14 respectively); Hardware owner refresh required.
+- COE #26 remains frozen with 102/205 routes, 103 uncovered, 0 ambiguous; intake 46/15 vs 47/14; five cancelled workflows. Cleanup #266 0/7; private registry v11/newer corrections unavailable. Master local tests NOT RUN; no Master Actions run returned. Strict NO CODEX; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC05 — current run summary (2026-12-02T05:47:47Z)
 
 - Master start HEAD d8917bd3e11361c72059f841bc7a1d9434c52cc2; exact default/development refs re-read: main 6be5d19b, legacy development aad3aade, active v0.6 2fbd2475; COE main a6513ab4; COE #26 b382d233.
