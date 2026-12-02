@@ -1,3 +1,24 @@
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ROLE:START -->
+## UTC17 live role and exact-head CI — 2026-12-02T17:03Z
+
+PHX-MASTER start HEAD `ff5629c973ee0d17991d53bc4f35003fee2d9198`; PR #288 remains OPEN / DRAFT / UNMERGED on base `main@f4e8a891...`. Live main is one unrelated commit ahead (`promp CallerID`, +943 lines); no rebase/retarget.
+
+| Role | PR / exact head | Exact-head evidence |
+|---|---|---|
+| CORE | #252 / `c82705f2` | Build PASS [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210); CORE owns authenticated producer/golden vectors. |
+| RENTAL | #289 / `68928774` | Build + native-auth PASS [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229), [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235). |
+| RENTAL | #328 / `10fc200b` | Build FAIL [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468); focused API/auth/APK identity PASS [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340). |
+| PISONET | #255 / `d01fd164` | Windows Release PASS [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704); physical COM NOT TESTED. |
+| HARDWARE | #254 / `aeade756` | Build/SHA/native synthetic/header checks PASS [#46876319967](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319967), [#46876319693](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319693), [#46876319729](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319729), [#46876320015](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876320015); Native LAB ONLY. |
+| HARDWARE | #283 / `4dd0b01b` | Build FAIL [#45057637196](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637196); quarantine readback PASS [#45057637178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637178). Helper has no active callsite; not end-to-end proof. |
+| HARDWARE | #400 / `abcde86f` | Source-contract fix `595daf75`, workflow commit `d0cbd0b8`, current head `abcde86f`: NO exact-head Actions runs. #177 comment [#7352390491](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7352390491) says CI NOT RUN. Earlier Full parity failure at `4c62ad2` is historical. |
+| QA | #290 / `5c29d159` | Synthetic Release PASS [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963); native COM NOT INVOKED. |
+| QA | #292 / `75a3f66d` | No exact-head run; base `b1ca02e2` stale vs current Master `ff5629c9`; QA owns refresh/retest. |
+| RELEASE | #291 / `bf339a76` | No exact-head run; mergeable=false. |
+
+**HARDWARE owner action, not performed by MASTER:** #400 current head is `abcde86f`, but its UTC16 handover still says current HEAD `d0cbd0b8`; #400 PR body references #254 at `4bc1011a`, while live #254 is `aeade756`. HARDWARE must refresh its own records and run exact-head Poll, Native and Full. MASTER did not edit #400, #177 or Hardware source.
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ROLE:END -->
+
 ## UTC15 final Full terminal correction — 2026-12-02T15:49:07.062Z
 
 This correction supersedes the prior note that current docs-head Full was still in progress.
