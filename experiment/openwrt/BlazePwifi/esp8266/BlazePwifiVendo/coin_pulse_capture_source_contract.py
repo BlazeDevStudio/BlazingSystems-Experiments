@@ -170,8 +170,8 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         if not re.search(pattern, processor, re.S):
             raise AssertionError(f"{board}: {label} must fail closed")
 
-    // The fail-closed helper latches outputs but does not unwind this processor.
-    // Require every guarded branch to return before later pulse-state mutations.
+    # The fail-closed helper latches outputs but does not unwind this processor.
+    # Require every guarded branch to return before later pulse-state mutations.
     fail_closed_calls = list(re.finditer(r"\bfailClosedCoinCapture\s*\(", processor))
     if not fail_closed_calls:
         raise AssertionError(f"{board}: capture processor has no fail-closed branches")
