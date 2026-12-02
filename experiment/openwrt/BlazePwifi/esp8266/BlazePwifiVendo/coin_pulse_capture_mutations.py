@@ -234,4 +234,14 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         header,
         board,
     )
+    denied_pulse_latch = 'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");'
+    if denied_pulse_latch not in source:
+        raise AssertionError(f"{board}: denied-pulse fail-closed mutation anchor missing")
+    expect_rejected(
+        "denied-pulse-not-fail-closed",
+        source.replace(denied_pulse_latch, 'Serial.println("missing denied-pulse latch");', 1),
+        header,
+        board,
+    )
+
     return 23
