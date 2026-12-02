@@ -215,7 +215,24 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         call = f'persistCapturedCoinQuarantine(events, captured, {overflow_value}, overflowEpoch, "{reason}")'
         if call not in branch:
             raise AssertionError(f"{board}: {reason} must persist raw timestamps before fail-closed")
-        fail_closed_at = branch.find("failClosedCoinCapture(")
+
+        # The boolean result is part of the fail-closed contract. A false result
+        # means the local diagnostic append or queue acknowledgement failed, so
+        # the storage-fault path must run. Only a true result may use the
+        # successful-local-diagnostic path; neither path authorizes coin credit.
+        condition = f"if (!{call})"
+        if condition not in branch:
+            raise AssertionError(f"{board}: {reason} must branch on a false quarantine result")
+        failure_block = block_after(branch, condition)
+        if "failClosedCoinCaptureStorage(" not in failure_block:
+            raise AssertionError(f"{board}: {reason} false quarantine result must latch the storage fault")
+        else_at = branch.find("else", branch.find(condition) + len(condition))
+        if else_at < 0:
+            raise AssertionError(f"{board}: {reason} must distinguish successful local diagnostic append")
+        success_block = block_after(branch[else_at:], "else")
+        if "failClosedCoinCapture(" not in success_block:
+            raise AssertionError(f"{board}: {reason} successful local diagnostic path must remain coin-denied")
+        fail_closed_at = branch.find("failClosedCoinCaptureStorage(")
         if fail_closed_at < 0:
             raise AssertionError(f"{board}: {reason} must fail closed after quarantine")
         if branch.index(call) > fail_closed_at:
