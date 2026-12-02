@@ -5067,3 +5067,18 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Full evidence:** PR #46894616143 validation 143507847916 and push #46894860788 validation 143508701544 failed mandatory handover freshness step 3; target jobs were incomplete at inspection. No full matrix claim.
 - **Status:** committed_untested pending a fresh exact-head Poll/Native/Full after this documentation synchronization. No physical or customer state touched. Rollback is revert of the isolated wording/test commits.
 - **NEXT ACTION:** verify the new docs-head Poll 3/3 and Full freshness; record controller parity independently. Do not merge, flash, credit or enable relays.
+
+
+## 2026-12-02 21:53 Asia/Manila — PHX-HW-20261202T13Z-QUARANTINE-DIAGNOSTIC-TERMINOLOGY-001 / P1 / ci_verified_scoped_full_blocked
+
+- **Branch / PR:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`, #400 OPEN/DRAFT/UNMERGED; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Source/test HEAD:** `a10131db00bb66353b3bb86bb5a7321746840c53`; **docs-tested HEAD:** `a561bcd7f2b1470417a1284d222af2b78effd3ae`.
+- **Change:** both board sketches accurately label the bounded LittleFS quarantine as a local diagnostic record and the pending journal as a write that returned success; no runtime control flow changed. Source contract rejects three false durability claims and has 8 mutations. Fail-closed mutation anchors were updated to match the new log strings.
+- **Expected RED:** Poll #46894371463 / exact-source 143506672738 failed on the original `durably quarantined` wording.
+- **Intermediate failed attempt:** Poll #46894615841 / exact-source 143507531854 failed step 10 on stale mutation anchor; corrected in `a10131db00bb66353b3bb86bb5a7321746840c53`.
+- **Final scoped Poll:** #46895470376 3/3 PASS (exact-source 143510537496, PSA 3.3.13 143510537375, PSA 4.0.0 143510536918). Logs: 104 capture mutation rejections; quarantine contract 2 boards / 8 mutations; 20 ESP8266 / 18 ESP32 host scenarios; blocked-poll model 5; drain-race model 1.
+- **Native:** #46895470568 job 143510538191 PASS — SIMULATED/LAB ONLY.
+- **Full:** #46895470720 terminal failure at controller parity step 14 / validation 143510878777; CI-0701, freshness and steps 1–13 PASS; target matrix 14/14 PASS. This is not a production release result.
+- **Blockers:** CORE authenticated register/poll response contract and golden vectors; QA independent parity; physical GPIO/electrical and LittleFS power-loss acceptance; 150 power cuts; 30-device/24-hour soak; protected signer/witness; v1-to-v2 migration; durable accounting/replay; independent QA/release approval. #266 remains OPEN 0/7.
+- **Status:** scoped Hardware wording/test work CI_VERIFIED; Full integration FAILED; physical acceptance NOT_TESTED; PRODUCTION NO-GO. No device I/O, live money, merge, migration, release or deployment.
+- **NEXT ACTION:** CORE/QA/Master resolve the shared controller response contract. Hardware must not invent `config_revision` or `response_sig`.

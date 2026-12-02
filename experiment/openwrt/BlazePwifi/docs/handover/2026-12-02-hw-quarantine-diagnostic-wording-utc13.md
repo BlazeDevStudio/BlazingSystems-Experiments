@@ -32,7 +32,9 @@ No control flow, queue ordering, acknowledgement, pending-sequence, admission, r
 - Native synthetic [#46894616087](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46894616087), job `143507533199`: PASS — SIMULATED / LAB ONLY.
 - Full PR [#46894616143](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46894616143), validation job `143507847916`: freshness step 3 failed because code was newer than the previous canonical handover.
 - Full push [#46894860788](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46894860788), validation job `143508701544`: same freshness failure; target jobs were still running at inspection. No complete target matrix claimed.
-- Fresh docs-head Poll/Native/Full are triggered by this handover synchronization; their exact results must be read back before any CI VERIFIED claim.
+- Final docs-head Poll [#46895470376](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470376): 3/3 PASS; exact-source 143510537496, PSA 3.3.13 143510537375, PSA 4.0.0 143510536918. Contract log: 2 boards / 8 quarantine mutations; 104 capture mutations; host 20/18.
+- Native [#46895470568](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470568), job 143510538191: PASS — SIMULATED / LAB ONLY.
+- Full [#46895470720](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470720): handover freshness and validation steps 1–13 PASS; controller parity step 14 FAILED in job 143510878777; all 14/14 target/platform jobs PASS. Full is terminal failure; downstream signing/simulation/candidate/release skipped.
 
 ## Safety and readiness
 
