@@ -65,6 +65,16 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
         coin_max, output_max = 16, 16
         defaults = ("cfg.coinPin=4;", "cfg.insertLedPin=14;", "cfg.relayPin=5;")
     else:
+        domain_fn = mask_non_code(extract_function(source, "bool isOriginalEsp32Gpio("))
+        domain_code = "".join(domain_fn.split())
+        require(all(token in domain_code for token in (
+                    "pin>=0&&pin<=19", "pin>=21&&pin<=23",
+                    "pin>=25&&pin<=27", "pin>=32&&pin<=33")),
+                "ESP32: runtime GPIO domain must exclude unbonded package numbers and input-only pins")
+        require(all(token in valid_code for token in (
+                    "!isOriginalEsp32Gpio(coinPin)", "!isOriginalEsp32Gpio(relayPin)",
+                    "!isOriginalEsp32Gpio(ledPin)")),
+                "ESP32: every runtime GPIO role must pass the bonded output-capable domain")
         require("coinPin>33" in valid_code and "relayPin>33" in valid_code and "ledPin>33" in valid_code,
                 "ESP32: GPIO roles must use pull-up-capable/output-capable GPIO 0..33")
         strap_guard = "coinPin==0||coinPin==2||coinPin==5||coinPin==12||coinPin==15||relayPin==0||relayPin==2||relayPin==5||relayPin==12||relayPin==15||ledPin==0||ledPin==5||ledPin==12||ledPin==15"
