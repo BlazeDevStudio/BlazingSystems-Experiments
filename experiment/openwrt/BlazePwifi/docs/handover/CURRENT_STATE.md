@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:START -->
+# PHX-HARDWARE UTC15 — quarantine result call-site contract (IN PROGRESS)
+
+- **Local work item:** PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001 (not a Master numeric assignment; task_id remains null).
+- **Role / repository / PR:** PHX-HARDWARE / BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch / starting HEAD:** `phoenix/hw-deny-only-controller-restack-20261202-utc05` @ `958ef2e2e3d1a8ee55dc6a536b3c195ff5f12020`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Intent:** close a proven source-contract gap: seven firmware call-sites invoke `persistCapturedCoinQuarantine(...)`, but the current contract checks only call presence/order and does not assert that a false return selects the storage-failure branch. Add one deterministic inversion failure injection per disposition branch, then require the exact negative-result condition and branch-specific fail-closed handling.
+- **Affected surfaces:** Hardware-owned ESP8266 firmware test modules under `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/`; canonical Hardware handovers only. No QA-owned `tests/controllers.sh`, CORE API, or other role files.
+- **Hazards / guardrails:** test-contract-only; do not change runtime `.ino/.h`, controller schema, coin admission, relay, finance, replay, signer, witness or migration. Coin and relay remain DENIED. No flash, reset, live money, merge, release or deployment.
+- **Success proof:** expected-red Poll rejects at least one inverted call-site condition on the old contract; corrected contract rejects all seven inversions on both board sketches; exact-head Poll/Native/Full results recorded separately. Native remains SIMULATED / LAB ONLY; Full controller parity may remain blocked.
+- **Failure proof:** if an inversion mutation is accepted, Poll must fail and the work remains IN_PROGRESS until the contract is corrected. If workflow does not run at the exact SHA, report NOT RUN rather than infer success.
+- **Rollback:** revert only this test-contract work with a new commit on this isolated branch; never force-push or alter the #398 parent. Preserve all historical handover and ledger entries.
+- **Next:** commit the inversion mutations first and obtain an expected-red exact-head Poll before tightening the source contract.
+
+<!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:END -->
+
 <!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:START -->
 # PHX-HARDWARE UTC14 — quarantine append/ack return guard (SCOPED CI VERIFIED / FULL FRESHNESS REPAIR PENDING / PRODUCTION NO-GO)
 
