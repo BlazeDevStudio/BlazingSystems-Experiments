@@ -1,21 +1,23 @@
 <!-- PHX-HW-20261202T12Z-SNAPSHOT-TIMESTAMP-MUTATION-001:START -->
-## PHX-HARDWARE UTC12 — snapshot timestamp mutation target correction (IN PROGRESS)
+## PHX-HARDWARE UTC12 — capture snapshot and fail-closed mutation contract correction (IN PROGRESS)
 
 - **Task ID:** null — self-selected Hardware-owned test-contract correction; no numeric Master assignment.
 - **PR / branch:** #400 OPEN / DRAFT / UNMERGED; `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
-- **Current PR HEAD:** `f2a2cda7e3d297bca67ee1232bcccdd837e8e9b3`; source/test commit after the initial correction.
-- **Original failure:** Poll #46881880545, exact-source job 143462792698, showed the `timestamp-copy-removed` mutation edited the first timestamp copy in `snapshot()` while the contract only asserted the legacy `drain()` copy; the mutation escaped.
-- **First correction attempt:** commit `f2a2cda7e3d297bca67ee1232bcccdd837e8e9b3` added snapshot-specific source assertions and separate snapshot/drain mutations. Poll #46884798539 exact-source job 143472993259 then FAILED in the new assertion with `NameError: unlock_token is not defined`; the quarantine contract and C++ host tests were skipped.
-- **Intent now:** define the board-specific snapshot unlock token, keep the timestamp-copy assertions scoped to `snapshot()`, and rerun exact-head Poll. No firmware runtime change is intended.
-- **Owned paths:** `coin_pulse_capture_source_contract.py`, `coin_pulse_capture_drain_mutations.py`, Hardware-owned handovers only.
-- **Hazards:** do not weaken the contract, alter controller APIs, enable coin/relay, or claim LittleFS flash durability.
-- **Success proof:** exact-head Poll rejects both snapshot and drain timestamp-removal mutations, then completes quarantine contract and both-board host queue tests.
-- **Failure proof:** any escaped mutation, assertion error, or exact-head Poll failure leaves this task FAILED/BLOCKED.
-- **Rollback:** revert only the test-contract changes; no device or runtime state is affected.
-- **Status:** IN_PROGRESS; no fix or passing result claimed.
-- **Next exact action:** set `unlock_token` from ESP32/ESP8266 board semantics, commit, then inspect exact-source and PSA job logs.
+- **Current PR HEAD:** `5cfeda3b7837684f67fcfe17a0dca7fc1f8c16ab`.
+- **Original defect:** Poll #46881880545 exact-source job 143462792698 showed `timestamp-copy-removed` changed the first timestamp copy in `snapshot()` while the source contract only asserted the legacy `drain()` copy.
+- **Correction 1:** source contract now requires the timestamp copy inside `snapshot()`; mutation module now separately injects snapshot-copy and drain-copy removal. Poll #46885057919 exact-source job 143473914730 confirmed both new mutations are rejected on ESP8266, but then FAILED in an existing fail-closed mutation because the source contract used `branch.index("failClosedCoinCapture(")`; removing the expected call raised uncaught `ValueError` rather than the `AssertionError` caught by the mutation runner.
+- **Correction 2 now in progress:** explicitly detect a missing fail-closed call and raise an intentional `AssertionError`, preserving the fail-closed mutation's rejection semantics.
+- **Scope:** only `coin_pulse_capture_source_contract.py` test logic plus Hardware-owned handovers; no runtime firmware/API change.
+- **Hazards:** do not weaken branch ordering, quarantine-before-ack, or deny-only assertions. Coin and relay remain DENIED.
+- **Success proof:** exact-head Poll must reject the fail-closed mutation as an expected assertion and proceed to quarantine contract and both-board host queue tests.
+- **Failure proof:** any escaped mutation, uncaught exception, or exact-head Poll failure leaves this task FAILED/BLOCKED.
+- **Rollback:** revert only the source-contract test change; no device or runtime state is affected.
+- **Status:** IN_PROGRESS; no passing result claimed.
+- **Next exact action:** replace the unchecked `.index()` with an explicit missing-call assertion, commit, then inspect exact-source and PSA job logs.
 
 <!-- PHX-HW-20261202T12Z-SNAPSHOT-TIMESTAMP-MUTATION-001:END -->
+
+
 
 
 
