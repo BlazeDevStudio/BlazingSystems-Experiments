@@ -1,3 +1,25 @@
+## UTC14 post-checkpoint exact role/CI correction — 2026-12-02T14:30Z
+
+This section supersedes older role rows where exact current refs or run conclusions differ. MASTER remains coordination-only.
+
+| Role | PR / exact head | Exact-head evidence and boundary |
+|---|---|---|
+| PHX-MASTER | #288 / `e86439d8dc2e3635353326f8ff214b9d5c0d5d85` at audit start | OPEN / DRAFT / UNMERGED; base main@`f4e8a891aed8af86d5fd315d28750a0ac3a7372b`; 366 changed paths, all under coordination/phoenix. |
+| PHX-CORE | #252 / `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210) SUCCESS. CORE owns authenticated controller producer and golden vectors. |
+| PHX-RENTAL | #289 / `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229) and native-auth [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235) SUCCESS. |
+| PHX-RENTAL | #328 / `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468) FAILURE; focused API/auth/identity runs [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340) SUCCESS. |
+| PHX-PISONET | #255 / `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704) SUCCESS; physical COM NOT TESTED. |
+| PHX-HARDWARE | #254 / `aeade756a10894e1d653be2584190bbf9a4388f2` | Full [#46876319967](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319967) SUCCESS; synthetic/lab evidence only. |
+| PHX-HARDWARE | #283 / `4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30` | Build [#45057637196](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637196) FAILURE; quarantine append/readback [#45057637178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637178) SUCCESS. |
+| PHX-HARDWARE | #400 / `e17685709f77adb483b02b142db7b923927b4857` | Poll [#46901335008](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46901335008) SUCCESS; Native [#46901335374](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46901335374) SUCCESS / LAB ONLY; Full [#46901335313](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46901335313) terminal FAILURE at controller parity step 14, validation job 143531822589; 14/14 target jobs SUCCESS including Android. |
+| PHX-QA | #290 / `5c29d15994cee1279058f1eca12f2a3180704292` | Synthetic Release [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963) SUCCESS; native COM NOT INVOKED. |
+| PHX-QA | #292 / `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run returned. |
+| PHX-RELEASE | #291 / `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned. |
+
+HARDWARE owns the #400 PR description and issue #177 checkpoint correction. CORE, QA, PISONET, RENTAL and RELEASE ownership remains unchanged. No subsystem branch was modified by MASTER.
+
+---
+
 ## UTC13 post-checkpoint correction — HARDWARE #400 handover-only successor (2026-12-02T13:52Z)
 
 This correction supersedes the #400 HEAD and Full-run fields in the earlier UTC13 snapshot above.
