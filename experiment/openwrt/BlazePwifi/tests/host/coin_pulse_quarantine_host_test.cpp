@@ -19,8 +19,8 @@ class FakeFile {
   int read();
   int available() const;
   size_t write(const uint8_t *bytes, size_t length);
-  void flush() {}
-  void close() { valid_ = false; }
+  void flush();
+  void close();
 
  private:
   FakeFs *fs_;
@@ -43,6 +43,10 @@ class FakeFs {
   bool failReadbackNext = false;
   int failReadAt = -1;
   int corruptReadAt = -1;
+  bool appendStarted = false;
+  bool lastAppendFlushed = false;
+  bool lastAppendClosed = false;
+  bool readbackOpenedAfterFlushAndClose = false;
 
   bool exists(const char *path) const {
     return std::strcmp(path, kPath) == 0 && fileExists;
@@ -51,6 +55,9 @@ class FakeFs {
   FakeFile open(const char *path, const char *mode) {
     if (std::strcmp(path, kPath) != 0) return FakeFile();
     if (mode[0] == 'r') {
+      if (appendStarted) {
+        readbackOpenedAfterFlushAndClose = lastAppendFlushed && lastAppendClosed;
+      }
       if (failNextReadOpen) {
         failNextReadOpen = false;
         return FakeFile();
@@ -58,6 +65,10 @@ class FakeFs {
       return FakeFile(this, fileExists, false);
     }
     if (mode[0] == 'a') {
+      appendStarted = true;
+      lastAppendFlushed = false;
+      lastAppendClosed = false;
+      readbackOpenedAfterFlushAndClose = false;
       if (failAppendOpen) {
         failAppendOpen = false;
         return FakeFile();
@@ -71,6 +82,15 @@ class FakeFs {
 
 size_t FakeFile::size() const {
   return valid_ ? fs_->data.size() : 0;
+}
+
+void FakeFile::flush() {
+  if (valid_ && append_) fs_->lastAppendFlushed = true;
+}
+
+void FakeFile::close() {
+  if (valid_ && append_) fs_->lastAppendClosed = true;
+  valid_ = false;
 }
 
 int FakeFile::read() {
@@ -136,6 +156,15 @@ static void testValidAppendAndOffset() {
   const std::string secondPrefix = "PHXQ1|OFFSET=" + std::to_string(firstLength) + "|";
   assert(fs.data.compare(firstLength, secondPrefix.size(), secondPrefix) == 0);
   assert(fs.data.back() == '\n');
+}
+
+static void testFlushAndClosePrecedeReadback() {
+  FakeFs fs;
+  const CoinPulseEvent event[] = {{1000}};
+  assert(append(fs, event, 1, false, "ADMISSION_DENIED"));
+  assert(fs.lastAppendFlushed);
+  assert(fs.lastAppendClosed);
+  assert(fs.readbackOpenedAfterFlushAndClose);
 }
 
 static void testZeroCountOverflowRecord() {
@@ -259,6 +288,7 @@ int main() {
 #error "Host quarantine contract requires an ESP8266 or ESP32 board selection"
 #endif
   testValidAppendAndOffset();
+  testFlushAndClosePrecedeReadback();
   testZeroCountOverflowRecord();
   testInvalidInputsAreRejected();
   testAppendOpenFailure();
@@ -272,6 +302,6 @@ int main() {
   testTornExistingTailRejected();
   testLogCapacityRejectedWithoutMutation();
   testUnreadableExistingPrefixRejected();
-  std::cout << "COIN_PULSE_QUARANTINE_HOST_PASS board=" << board << " scenarios=14\n";
+  std::cout << "COIN_PULSE_QUARANTINE_HOST_PASS board=" << board << " scenarios=15\n";
   return 0;
 }
