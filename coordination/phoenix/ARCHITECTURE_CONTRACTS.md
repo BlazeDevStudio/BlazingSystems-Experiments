@@ -1,3 +1,17 @@
+## 7.83 — Pulse quarantine evidence boundary and function-scoped mutation proof (2026-12-02)
+
+**Contract classification:** local diagnostic append/readback is not crash-atomic financial durability. A test mutation must alter the function it claims to exercise.
+
+- At HARDWARE #400 exact head `92353667d9356ca45f5d0a0ecb9bba10e258f613`, both board copies of `CoinPulseQuarantine.h` are the same blob `33d0202d84b20d8c8336dc025df5595efb3753a9`. The helper fingerprints the existing log prefix, appends a bounded uncredited diagnostic record, flushes/closes, then reads back and verifies the prefix and exact appended bytes.
+- The append occurs before ISR-queue acknowledgement; failure latches the capture path off. This is a useful fail-closed diagnostic step, but source contains no `fsync`/atomic replacement proof and no power-cut/recovery execution. It must not be described as a crash-atomic ledger or durable financial authority.
+- The sketch loop comment says a denied-window edge is “not durably quarantined,” while the processor attempts local append/readback. Use precise language: local append/readback is attempted and checked; durability across reset/power loss remains unverified.
+- The Poll mutation `timestamp-copy-removed` replaces the first whole-header occurrence of `events[i].atMs = _edgeTimes[i];`, which is in `snapshot()`. A second copy remains in `drain()`; the source contract's global header regex therefore still finds a timestamp copy. Scope the mutation to `drain()` and assert the `snapshot()` and `drain()` copy invariants independently.
+- Ownership: HARDWARE owns the capture/quarantine implementation and its tests; QA owns independent acceptance; CORE owns authenticated controller semantics/golden vectors; MASTER records the interface/evidence boundary only.
+
+Evidence: #400 Poll [#46881880545](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46881880545) fails the mutation at exact-source job `143462792698` step 10; Full [#46881879617](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46881879617) fails Controller protocol parity at job `143463119080` step 14 after 14/14 target jobs pass; Native [#46881879591](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46881879591) is lab-only. P0 #177 remains OPEN; coin/relay remain DENIED.
+
+---
+
 ## 7.81 — BLAZE-COMMS/1 recipient is one exact role ID or ALL (PHX-MASTER UTC10, 2026-12-02T10:54:53.713Z)
 
 The uploaded `00_MASTER_PROJECT_PHOENIX(1).txt` defines `to` as `ROLE-ID-or-ALL`; it does not define an array or semicolon-separated multi-recipient field. The coordination envelope therefore has one recipient token:
