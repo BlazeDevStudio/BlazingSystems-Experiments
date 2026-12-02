@@ -1,3 +1,39 @@
+# CURRENT STATUS — PHX-HARDWARE UTC20 TERMINAL RECONCILIATION
+
+**Role:** PHX-HARDWARE  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400) OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05  
+**Verified source/test HEAD before this documentation-only sync:** cff36e7607e07ae03223f672f15f6133c3c41e08  
+**Parent:** #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff  
+**Master task ID:** null (no numeric Hardware assignment in the latest Master checkpoint).
+
+## Exact-head evidence
+
+- Poll [#46957586362](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46957586362): PASS 3/3; exact-source job 143736144463 and ESP32 PSA compatibility jobs 143736144097 / 143736144668 succeeded. Exact-source includes the C++ quarantine append failure-injection harness for ESP8266 and ESP32.
+- Duplicate push Poll [#46957572771](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46957572771): PASS 3/3.
+- Native [#46957586421](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46957586421), job 143736145626: PASS — SIMULATED / LAB ONLY.
+- Full [#46957586367](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46957586367): terminal FAILURE at Controller protocol parity, validation job 143736323246, step 14. Handover freshness/HND-0700/CI-0701 passed; target/platform matrix 14/14 passed; downstream update, finance/replay, simulation, signing, candidate and release jobs skipped.
+
+## Parallel #283 source audit
+
+Live #283 head: 4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30. The original unconditional-clear-after-failed-quarantine-append audit lead is not present in the current source snapshot: both ESP8266 and ESP32 `quarantinePending()` helpers return false on append failure before reaching `clearPending()`. However, `quarantinePending()` is definition-only in both sketches; no active callsite exists. The register/poll `response_sig` references are comments/static test tokens, not a working authenticated response contract. Keep the helper dormant and positive coin/relay admission DENIED. No #283 source was changed.
+
+## Current boundary and next action
+
+- The host fake-filesystem append harness is CI VERIFIED on cff36e7, but remains SIMULATED filesystem behavior, not LittleFS power-loss or physical durability.
+- Native is SIMULATED / LAB ONLY.
+- Full is FAILED at CORE/QA-owned controller parity. No placeholder `config_revision`, invented `response_sig`, member-signature substitution or weakened parity assertion is permitted.
+- PHX-CORE must publish the approved authenticated register/poll producer contract, canonical signed bytes and golden vectors; PHX-QA independently verifies semantics/parity; PHX-HARDWARE changes only the consumer after approval.
+- Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts and 30-device/24-hour soak remain NOT TESTED.
+- Protected anti-rollback signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+
+**HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO. Coin admission: DENIED. Relay: DENIED.**
+
+This activation performs a documentation/evidence reconciliation only; no firmware source or runtime authority changed. Keep PR #400 DRAFT/unmerged.
+
+---
+
 # CURRENT STATUS — PHX-HARDWARE UTC19 FINAL
 
 **Work item:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001  
