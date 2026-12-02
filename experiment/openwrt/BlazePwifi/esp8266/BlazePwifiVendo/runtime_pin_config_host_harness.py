@@ -10,7 +10,7 @@ from firmware_lab_process import (
 )
 
 
-def harness(parse_fn: str, valid_fn: str, board: str) -> str:
+def harness(parse_fn: str, valid_fn: str, board: str, domain_fn: str = "") -> str:
     if board == "ESP8266":
         cases = r"""
     if (!validRuntimePins(4,5,14)) return 10;
@@ -41,6 +41,14 @@ def harness(parse_fn: str, valid_fn: str, board: str) -> str:
     if (validRuntimePins(27,0,33) || validRuntimePins(27,2,33) || validRuntimePins(27,5,33) || validRuntimePins(27,12,33) || validRuntimePins(27,15,33)) return 18;
     if (validRuntimePins(27,26,0) || validRuntimePins(27,26,5) || validRuntimePins(27,26,12) || validRuntimePins(27,26,15)) return 19;
     if (validRuntimePins(1,26,2) || validRuntimePins(3,26,2)) return 20;
+    if (validRuntimePins(20,26,2) || validRuntimePins(24,26,2) || validRuntimePins(28,26,2) ||
+        validRuntimePins(29,26,2) || validRuntimePins(30,26,2) || validRuntimePins(31,26,2)) return 27;
+    if (validRuntimePins(27,20,2) || validRuntimePins(27,24,2) || validRuntimePins(27,28,2) ||
+        validRuntimePins(27,29,2) || validRuntimePins(27,30,2) || validRuntimePins(27,31,2)) return 28;
+    if (validRuntimePins(27,26,20) || validRuntimePins(27,26,24) || validRuntimePins(27,26,28) ||
+        validRuntimePins(27,26,29) || validRuntimePins(27,26,30) || validRuntimePins(27,26,31)) return 29;
+    if (!validRuntimePins(4,26,2) || !validRuntimePins(13,26,2) || !validRuntimePins(16,26,2) ||
+        !validRuntimePins(21,26,2) || !validRuntimePins(25,26,2) || !validRuntimePins(32,26,2)) return 30;
     if (validRuntimePins(27,1,2) || validRuntimePins(27,3,2)) return 21;
     if (validRuntimePins(27,26,1) || validRuntimePins(27,26,3)) return 22;
 """
@@ -72,7 +80,7 @@ int main() {
 
 
 
-def configure_harness(valid_fn: str, configure_fn: str) -> str:
+def configure_harness(valid_fn: str, configure_fn: str, domain_fn: str = "") -> str:
     return r"""
 #include <iostream>
 struct SerialStub { void println(const char *message) { (void)message; } };
