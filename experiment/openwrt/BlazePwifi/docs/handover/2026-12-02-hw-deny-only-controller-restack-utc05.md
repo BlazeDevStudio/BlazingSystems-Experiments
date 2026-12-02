@@ -157,3 +157,18 @@ This correction supersedes the earlier in-progress target count above for exact 
 - The current candidate source still has no `config_revision` in either sketch; the unchanged main controller parity test requires it. CORE producer contract and QA parity remain external blockers; Hardware did not invent a field or weaken the assertion.
 
 **Current docs-head acceptance:** Full integration FAILED at Controller parity; target/platform compilation CI VERIFIED 14/14; Poll and Native evidence remain on prior docs head `66deb51` only. Coin/relay DENIED. Physical GPIO/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+
+### PHX-HARDWARE UTC06 — terminal correction for docs head 784d941 (2026-12-02T06:18:56Z)
+
+This correction supersedes the earlier in-progress 12/14 observation above for exact docs head `784d941d11d085c28b416d9a57d99959fbc94e56`. It does not change firmware or test source.
+
+- Hardware Poll [#46823320814](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46823320814): **3/3 PASS** — exact-source `143262137546`; ESP32 PSA 3.3.13 `143262137548`; ESP32 PSA 4.0.0 `143262137180`.
+- Native synthetic [#46823320840](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46823320840), job `143262138018`: PASS, **LAB ONLY**.
+- Full/Build [#46823321065](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46823321065): terminal **FAILURE**. CI-0701 job `143262139260` PASS. Validation job `143262218042` failed at step 14, `tests/controllers.sh`. Mandatory handover freshness, HND-0700 and earlier validation passed.
+- Target/platform matrix completed **14/14 PASS** on this exact docs head:
+  - ESP8266 `143262218079`; ESP32 `143262218124`; Android `143262218099`.
+  - Orange Pi One `143262218087`; Ruijie `143262218123`; Zero 2 `143262218163`; Zero `143262218171`; PC2 `143262218178`; Zero 2W `143262218186`; x86_64 `143262218219`; Zero 3 `143262218238`; PC Plus `143262218241`; One Plus `143262218302`; PC `143262218345`.
+- Update bundle, V04 simulations, Android emulator, production signing, candidate, prerelease, release and publication stages were skipped after parity failure. No Full success is claimed.
+
+**Current docs-head acceptance:** Poll CI VERIFIED 3/3; Native synthetic SIMULATED/LAB ONLY; target/platform compilation CI VERIFIED 14/14; controller parity FAILED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Coin/relay DENIED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
