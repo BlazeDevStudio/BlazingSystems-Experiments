@@ -1,3 +1,10 @@
+## Latest PHX-MASTER checkpoint — 2026-12-02T13:33:24Z
+
+- [UTC13 — current HARDWARE #400 Full parity result, COE #26 exact test/license provenance and role CI](PHX_MASTER_UTC13_20261202_HW400_CURRENT_FULL_PARITY_AND_COE26_TEST_LICENSE_RECONCILIATION.md). Master coordination only; PR #288 remains draft; COE #26 frozen; cleanup #266 0-of-7; production NO-GO.
+
+
+---
+
 ## Latest audit — PHX-MASTER UTC12 (2026-12-02)
 
 - [PHX_MASTER_UTC12_20261202_HW400_QUARANTINE_MUTATION_AND_COE26_REVALIDATION.md](PHX_MASTER_UTC12_20261202_HW400_QUARANTINE_MUTATION_AND_COE26_REVALIDATION.md) — exact-head HARDWARE #400 mutation false-negative and quarantine durability boundary; COE #26 route/test/license provenance revalidation; role CI and governance blockers. **No subsystem source or COE destination changed.**
