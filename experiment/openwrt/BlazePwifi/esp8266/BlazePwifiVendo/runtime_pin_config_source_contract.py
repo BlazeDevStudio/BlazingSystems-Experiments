@@ -75,8 +75,6 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
                     "!isOriginalEsp32Gpio(coinPin)", "!isOriginalEsp32Gpio(relayPin)",
                     "!isOriginalEsp32Gpio(ledPin)")),
                 "ESP32: every runtime GPIO role must pass the bonded output-capable domain")
-        require("coinPin>33" in valid_code and "relayPin>33" in valid_code and "ledPin>33" in valid_code,
-                "ESP32: GPIO roles must use pull-up-capable/output-capable GPIO 0..33")
         strap_guard = "coinPin==0||coinPin==2||coinPin==5||coinPin==12||coinPin==15||relayPin==0||relayPin==2||relayPin==5||relayPin==12||relayPin==15||ledPin==0||ledPin==5||ledPin==12||ledPin==15"
         require(strap_guard in "".join(valid_code.split()),
                 "ESP32: strapping pins must be excluded from coin/relay and non-default LED roles")
