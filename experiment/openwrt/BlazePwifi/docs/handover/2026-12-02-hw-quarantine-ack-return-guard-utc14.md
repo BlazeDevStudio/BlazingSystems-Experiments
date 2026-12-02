@@ -66,3 +66,65 @@ At `2b66b67adc1b8037260f0bdd1481fa1fb62f9152`:
 - Exact private Drive registry v11 bytes remain NOT RETRIEVED; no Google Drive connector was exposed. No substitute or promotion was used.
 
 **NEXT EXACT ACTION:** run exact-head Poll/Native/Full on the canonical docs synchronization head, verify Full handover freshness, then preserve the controller parity blocker and coordinate CORE/QA/Master. No merge, flash, device reset, migration, release tagging or deployment.
+
+
+---
+
+# PHX-HARDWARE UTC15 — quarantine result call-site contract regression
+
+**Disposition:** scoped Poll CI VERIFIED 3/3; Native SIMULATED / LAB ONLY; pre-sync Full blocked by expected handover freshness failure; production NO-GO. PR #400 remains OPEN / DRAFT / UNMERGED.
+
+## Identity and exact changes
+
+- Repository: `BlazeDevStudio/BlazingSystems-Experiments`
+- PR: [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400)
+- Branch: `phoenix/hw-deny-only-controller-restack-20261202-utc05`
+- Starting docs head: `958ef2e2e3d1a8ee55dc6a536b3c195ff5f12020`
+- IN_PROGRESS marker: `b4204e998638658df106c570b226ed541f5482e9`
+- Test-first mutation commit: `b769ea708091ed28f8a7a506c555dfddb5019200`
+- Per-board threshold commit: `b81df5cc88e0de448e16ea98746c93adc2b9c288`
+- Source-contract fix: `ca5391882457121700e5679e07e2675c202d6a9d`
+
+The previous source contract required that each disposition branch call `persistCapturedCoinQuarantine(...)` before fail-closed handling, but did not require that its boolean result be checked. A mutation that inverted `if (!persistCapturedCoinQuarantine(...))` to `if (persistCapturedCoinQuarantine(...))` was accepted.
+
+The test-first mutation module now injects that inversion independently at all seven disposition branches:
+1. queue overflow;
+2. pending awaiting disposition;
+3. admission denied;
+4. multiple groups;
+5. pending capacity;
+6. target changed;
+7. pending journal write failed.
+
+The source contract now requires:
+- the exact false-result condition;
+- `failClosedCoinCaptureStorage()` in the false branch;
+- the still coin-denied `failClosedCoinCapture()` path only in the successful local-diagnostic branch;
+- branch return before any credit processing.
+
+The per-board fail-closed/return mutation floor increased from 11 to 18. No runtime `.ino/.h` file changed.
+
+## Test-first and exact-source evidence
+
+- Expected RED: Poll [#46910810612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46910810612), exact-source job `143565388797`, FAILED as intended with `unsafe capture mutation was accepted: quarantine-result-inverted-queue_overflow`.
+- Fixed exact-head Poll: [#46911107584](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107584), PASS 3/3 at source SHA `ca5391882457121700e5679e07e2675c202d6a9d`.
+  - Exact-source job `143566469630`: PASS.
+  - ESP32 PSA 3.3.13 job `143566470049`: PASS.
+  - ESP32 PSA 4.0.0 job `143566470224`: PASS.
+  - Exact log: 122 capture mutation rejections total; all seven new result inversions rejected on both ESP8266 and ESP32.
+  - Host scenarios ESP8266=20 / ESP32=18; blocked-poll model cases=5; drain-race model cases=1; quarantine contract boards=2 / mutations=9.
+- Native [#46911107672](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107672), job `143566569037`: PASS — SIMULATED / LAB ONLY.
+- Pre-sync Full [#46911107655](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107655): CI-0701 job `143566527606` PASS; validation job `143566782449` FAILED at Mandatory handover freshness because the canonical checkpoint still ended at `958ef2e...` before source commits `b769ea7...`, `b81df5c...`, and `ca53918...`. This is an expected freshness failure. No controller parity or target-matrix result is claimed from this pre-sync run.
+
+## Safety, ownership and next action
+
+- No runtime firmware, controller/API, coin admission, relay, finance, replay, signer, witness, migration, device, production or release behavior changed.
+- PHX-CORE retains authenticated register/poll producer, canonical signed bytes, revision/freshness and golden vectors.
+- PHX-QA retains independent controller parity and critical financial/crypto review.
+- PHX-MASTER retains cross-role sequencing and release authority.
+- Coin admission and relay remain DENIED.
+- Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+- Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED.
+- Private Drive registry v11 bytes remain NOT RETRIEVED; no Google Drive read connector is exposed. No historical substitute was used.
+
+**NEXT EXACT ACTION:** complete canonical handover synchronization and verify exact-head Poll/Native/Full; preserve the controller parity failure and request CORE/QA coordination. Do not merge, flash, reset, migrate, tag or deploy.
