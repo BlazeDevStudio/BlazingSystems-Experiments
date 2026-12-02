@@ -6,6 +6,7 @@ on:
       - 'phoenix/hw-esp32-nvs-partial-commit-*'
       - 'phoenix/hw-poll-window-deferral-*'
       - 'phoenix/hw-first-pulse-capture-restack-*'
+      - 'phoenix/hw-deny-only-controller-restack-*'
   pull_request:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
@@ -16,6 +17,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_module_contract.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_source_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_models.py'
@@ -42,6 +44,8 @@ on:
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-deny-target-comment-spoof-utc16.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-poll-push-trigger-repair-utc17.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-01-hw-runtime-gpio-lab-module-separation-utc17.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-11-30-hw-process-runner-regression-module-separation-utc03.md'
