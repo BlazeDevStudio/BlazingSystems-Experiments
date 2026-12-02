@@ -1,0 +1,46 @@
+# PHX-HARDWARE UTC22 — standard ESP32 bonded GPIO validation
+
+**Status:** Source/test change committed; exact-head Actions verification PENDING. Hardware acceptance NOT TESTED. Production NO-GO.
+
+## Finding
+
+The standard ESP32 GPIO domain is not a continuous 0..33 range. Espressif documents GPIO0–19, 21–23, 25–27 and 32–39; GPIO20 is package-specific to ESP32-PICO-V3. GPIO34–39 are input-only and do not provide software pull-ups, so they are not eligible for this INPUT_PULLUP coin input. The previous upper-bound-only checks admitted package holes 20, 24 and 28–31 as runtime roles.
+
+References:
+- Espressif ESP-IDF GPIO guide: https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32/api-reference/peripherals/gpio.html
+- ESP32 Technical Reference Manual, GPIO domain: https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf#page=114
+
+## Bounded change
+
+Repository: `BlazeDevStudio/BlazingSystems-Experiments`
+Role branch: `phoenix/hw-deny-only-controller-restack-20261202-utc05`
+Parent PR: #398 at `482b48deaeaabcda6b798ea63a2e0ee2e9d2faff`
+Child PR: #400 (OPEN / DRAFT / UNMERGED)
+
+Commits:
+- Test-first invalid-pin list: `9c2a35f361cabd8708d83a9fdd1198c00dd0beff`
+- ESP32 coin-capture pin-domain guard: `b5094b9816fe8b70a1f4a052fe2bfa7e3f210cd9`
+- ESP32 runtime GPIO role-domain guard: `2be1ee93a4155efa555bd712e484b3b23d9a9db9`
+- Source-contract enforcement: `ee20ebb08c2ba48927b42e03d1d589f7b8d263ea`
+- Exhaustive host pin-map test: `a887b65344c2466aad9eadfd4eafd54c6af79eec`
+
+Changes:
+1. `CoinPulseCapture::isSupportedCoinPin()` now checks the standard ESP32 bonded GPIO set and excludes input-only 34–39 for INPUT_PULLUP.
+2. `validRuntimePins()` now requires coin, relay and LED pins to belong to the standard ESP32 output-capable bonded GPIO set before any GPIO write or pinMode.
+3. The source contract verifies the explicit domain and all three role checks.
+4. The existing C++ host harness now exhaustively checks every integer pin -1..40 against the expected ESP8266 and ESP32 coin-input allowlists, and the invalid-pin begin test includes 20, 24 and 28–31.
+
+No ESP8266 runtime behavior changed. Existing default ESP32 pins (coin 27, LED 2, relay 26) are preserved. No controller API, coin admission, relay enable, financial state, journal, signer, witness, migration or release behavior was changed. The firmware remains deny-only.
+
+## Verification
+
+- Test-first RED Actions: NOT OBSERVED. The GitHub connector returned no push or pull_request workflow runs for the test-only commit `9c2a35f...`; no workflow-dispatch action is available.
+- Final exact-head Poll/Native/Full: NOT RUN / NOT OBSERVED at handover creation.
+- Host C++ compilation: NOT RUN in this runtime.
+- Required next verification: exact-head Poll must compile and execute `coin_pulse_capture_host_test.cpp` for both ESP8266 and ESP32, then inspect source-contract and runtime-pin lab steps. Do not call this CI VERIFIED until run/job logs name the final source SHA.
+
+## Safety and acceptance
+
+This is a source-level board-domain correction, not proof of a specific ESP32 module's exposed header wiring. GPIO16/17 can be module-reserved on some PSRAM variants; those module-specific restrictions still require per-target qualification. No physical pin probing or flashing was performed. Physical GPIO, electrical pulse, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+**Next exact action:** verify exact final branch HEAD and obtain Poll/Native/Full Actions results; if Actions did not trigger, Master/maintainer must provide an authorized workflow run. Keep #400 DRAFT and coin/relay denied.
