@@ -1,3 +1,15 @@
+## PHX-MASTER UTC04 — current run summary (2026-12-02T04:50:45Z)
+
+- Master coordination remains on phoenix/master-coordination@4e5bf41acbfb71fde811885ee43b25c947b7ef3d before this update; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891, 351 paths all under coordination/phoenix/.
+- HARDWARE #398 advanced to docs head cbe8e2f (source/test a8023368); exact Polls PASS 3/3, Full terminal FAIL at Controller parity step 14 after 14/14 target/platform builds pass. Current handover freshness passes.
+- HARDWARE #399 remains at 9ca282, based on #398's old 3ec0f6 head; current #398 is cbe8e2f, and the branches are diverged 10/9. #399's source is deny-only gating, not literal removal of the dormant coin call/clear code; description correction or code/test cleanup belongs to HARDWARE.
+- COE #26 remains FROZEN / NO STAGING: 102/205 non-broad route coverage, 103 uncovered, 0 ambiguous; source_ref stale; 61 intake rows 46/15 conflict with 47/14 summary; five candidate workflows CANCELLED.
+- Cleanup #266 OPEN / 0-of-7. Latest recorded branch metadata reports protected=false on Experiments main/development/v0.6/Master and COE main; rulesets empty; detailed protection endpoints 403. Repository administrator verification required.
+- Private Drive registry v11/newer corrections NOT_RECOVERED; no Drive read connector. No older snapshot substituted. CORE remains reserved and untouched; separate enabled PHX-HARDWARE automation remains owner of Hardware branch work.
+- Local Master suite NOT RUN; ordinary git ls-remote failed DNS resolution. Master GitHub Actions for the prior head returned no runs. Strict NO CODEX. **PRODUCTION NO-GO**.
+
+---
+
 ## PHX-MASTER UTC03 — current run summary (2026-12-02T03:40:16Z)
 
 - Master parent: `7f9ed6e30896482aabfa756aaab79b1db59247b5`; current PR #288 remains OPEN / DRAFT / UNMERGED, base `main@f4e8a891`, 351 changed paths all under `coordination/phoenix/`; Master CI/status checks returned no runs/statuses.
