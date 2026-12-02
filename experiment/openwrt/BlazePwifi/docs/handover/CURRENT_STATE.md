@@ -1,5 +1,5 @@
 <!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:START -->
-# PHX-HARDWARE UTC15 — quarantine result call-site contract (IN PROGRESS)
+# PHX-HARDWARE UTC15 — quarantine result call-site contract (EXPECTED RED REPRODUCED / FIX IN PROGRESS)
 
 - **Local work item:** PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001 (not a Master numeric assignment; task_id remains null).
 - **Role / repository / PR:** PHX-HARDWARE / BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
@@ -11,7 +11,8 @@
 - **Failure proof:** if an inversion mutation is accepted, Poll must fail and the work remains IN_PROGRESS until the contract is corrected. If workflow does not run at the exact SHA, report NOT RUN rather than infer success.
 - **Rollback:** revert only this test-contract work with a new commit on this isolated branch; never force-push or alter the #398 parent. Preserve all historical handover and ledger entries.
 - **Test-first mutation commits:** `b769ea708091ed28f8a7a506c555dfddb5019200` adds seven independent false-result inversion mutations; `b81df5cc88e0de448e16ea98746c93adc2b9c288` raises the per-board required mutation count from 11 to 18. The source contract has not yet been tightened. Expected-red exact-head Poll is pending.
-- **Next:** inspect the exact-head Poll for the first accepted inverted condition; then tighten the source contract and rerun all seven inversions on both boards.
+- **Expected RED:** Poll [#46910810612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46910810612), exact-source job `143565388797`, FAILED as intended at `quarantine-result-inverted-queue_overflow`; the old contract accepted the inverted `if (persistCapturedCoinQuarantine(...))` condition. The two ESP32 PSA jobs were still running at the last read and are not counted as passed.
+- **Next:** tighten the source contract to require the exact negative-result condition and the distinct storage-failure/success-failure branches for all seven dispositions, then rerun Poll on both board sketches.
 
 <!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:END -->
 
