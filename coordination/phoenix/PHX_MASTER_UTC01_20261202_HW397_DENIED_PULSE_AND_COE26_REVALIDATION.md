@@ -110,3 +110,15 @@ CORE was not edited, rebased, reassigned or tested by MASTER.
 7. **PHX-MASTER:** continue cleanup-first ownership/duplicate inventory and cross-repo provenance; do not take subsystem source ownership.
 
 **No merge, release, flash, secret provisioning, real payment operation, physical test, financial migration or customer cutover occurred. PRODUCTION NO-GO.**
+
+
+## Post-checkpoint correction — HARDWARE #397 documentation-synchronized head (2026-12-02T01:56:29.671Z)
+
+The earlier UTC01 snapshot at #397 head `533fbef32ac936bfe971f3e7e63c56248e60e196` is superseded for current CI only. HARDWARE advanced #397 by one documentation-only commit to current head `71344c17222984c9456711626d44e7b39cde57bf`, still based on exact #396 head `460cb25bab8f39df06cbc823be48a92c19dc3710`. The one-commit compare adds/updates four canonical handover paths; it changes no firmware or test source. The earlier Full failure at mandatory handover freshness is superseded: the new docs-head Full now passes freshness and fails later at Controller protocol parity.
+
+- Current Poll [#46790394221](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46790394221): **PASS 3/3** — exact-source job `143151061074`, ESP32 PSA 3.3.13 `143151061033`, PSA 4.0.0 `143151060624`.
+- Current Native synthetic [#46790394207](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46790394207): **PASS**, job `143151061132`; synthetic only, not hardware acceptance.
+- Current docs-head Full [#46790394219](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46790394219): still IN_PROGRESS at last read. CI-0701 `143151061484` PASS; mandatory handover freshness step 3 PASS; validation job `143151140124` FAIL at Controller protocol parity step 14. ESP8266 job `143151140043` PASS, ESP32 job `143151140116` PASS, Android job `143151140097` still IN_PROGRESS. Do not claim a terminal Full result or final target matrix.
+- PR #397 description still says GREEN Poll pending and does not record the docs-head CI. HARDWARE owns refreshing its PR body and appending terminal Full evidence to its canonical handover after the run completes. No durable quarantine record is created; the deny-only latch remains non-durable and not accounting evidence.
+
+This does not change CORE/QA/HARDWARE ownership, the COE #26 freeze, route counts, or production NO-GO.

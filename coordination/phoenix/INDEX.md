@@ -3230,3 +3230,8 @@ Latest Master coordination refresh: existing [UTC12 report](PHX_MASTER_UTC12_202
 - [PHX-MASTER UTC01 — #395/#396/#397 exact-head lineage, denied-pulse durability boundary and COE #26 no-staging revalidation](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md)
 - #397 current Full validation failed mandatory handover freshness; Poll remains in progress and Native synthetic gate passed. No terminal target matrix claimed.
 - #396 Full fails inherited Controller parity; QA/CORE ownership preserved. COE #26 remains FROZEN / NO STAGING. Strict NO CODEX; PRODUCTION NO-GO.
+
+
+### UTC01 correction — HARDWARE #397 docs-head CI
+
+The #397 head advanced to `71344c17222984c9456711626d44e7b39cde57bf`; Poll and Native synthetic pass, Full passes handover freshness but fails Controller parity step 14. The Full run remains in progress; no final target matrix is claimed. See [UTC01 audit and correction](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).

@@ -3778,3 +3778,8 @@ Do not add a placeholder revision field, weaken the deny-only assertion, or enab
 The PR explicitly creates **no durable quarantine record**. Therefore the boot latch and serial line are not replay-safe accounting evidence and cannot reconstruct the event after reboot. Treat this as fail-closed runtime containment only; physical/operator reconciliation remains required. Do not use it to authorize credit, admission, relay enable, migration or production acceptance.
 
 **Owner gates:** HARDWARE must update canonical handovers and finish exact-head CI freshness; QA must independently review the denied-pulse mutation and no-credit/no-ACK negative path; CORE must confirm the shared authenticated controller contract is unchanged. MASTER records the boundary only and does not edit Hardware source/handovers. See [UTC01 exact-head audit](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).
+
+
+## 7.71 — #397 docs-head freshness is fixed; Controller parity remains blocked (UTC01)
+
+At HARDWARE #397 current head `71344c17222984c9456711626d44e7b39cde57bf`, the documentation-only successor adds canonical handover paths. Exact-head Poll #46790394221 PASS 3/3 and Native synthetic #46790394207 PASS. Full #46790394219 passes mandatory handover freshness but fails the QA/CORE-owned Controller protocol parity step 14; ESP8266 and ESP32 target jobs passed, Android remained in progress at last read. This is not a terminal Full matrix. The denied-pulse latch remains current-boot-only with no durable quarantine. HARDWARE owns the PR body/handover terminal correction; QA owns parity review; CORE owns authenticated producer semantics. See [UTC01 report](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).
