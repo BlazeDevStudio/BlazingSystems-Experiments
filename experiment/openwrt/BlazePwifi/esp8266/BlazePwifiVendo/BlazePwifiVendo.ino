@@ -436,8 +436,9 @@ void processCapturedCoinPulses() {
     return;
   }
   if (!insertMode || !fsReady || !activeTarget.length()) {
-    Serial.printf("Coin pulse edges captured while admission denied: edges=%u groups=%u; not credited.\n",
+    Serial.printf("CRITICAL: coin pulse captured while admission denied: edges=%u groups=%u; no credit; manual reconciliation required.\n",
                   (unsigned)captured, (unsigned)groups);
+    failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");
     return;
   }
   if (groups > 1) {
@@ -496,7 +497,7 @@ void loop(){
 
   if(WiFi.status()==WL_CONNECTED && millis()-lastPoll>1500){
     // The idle poll is synchronous. Keep outputs denied before and after it.
-    // The ISR retains timestamps while blocked; the loop discards them under deny.
+    // A denied-window edge latches OFF; it is never credited and is not durably quarantined.
     if(!insertMode && pendingPulses==0 && !pendingReady){
       wifiFailures=0;
       denyRemoteControl();

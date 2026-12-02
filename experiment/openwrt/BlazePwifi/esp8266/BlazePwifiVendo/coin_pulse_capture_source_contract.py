@@ -138,11 +138,13 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     ):
         raise AssertionError(f"{board}: a pulse during an unresolved pending event must fail closed")
     if not re.search(
-        r"if\s*\(\s*!\s*insertMode\s*\|\|\s*!\s*fsReady\s*\|\|\s*!\s*activeTarget\.length\s*\(\s*\)\s*\)\s*\{[^{}]*return\s*;",
+        r"if\s*\(\s*!\s*insertMode\s*\|\|\s*!\s*fsReady\s*\|\|\s*!\s*activeTarget\.length\s*\(\s*\)\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\([^)]*\)\s*;\s*return\s*;\s*\}",
         processor,
         re.S,
     ):
-        raise AssertionError(f"{board}: events captured while admission is denied must be discarded")
+        raise AssertionError(
+            f"{board}: denied-admission pulses must fail closed and return before pending/credit processing"
+        )
     if not re.search(r"events\s*\[\s*i\s*\]\s*\.\s*atMs\s*-\s*previous", processor):
         raise AssertionError(f"{board}: group boundaries must be computed from each captured timestamp")
     if not re.search(r"lastEdge\s*=\s*events\s*\[\s*i\s*\]\s*\.\s*atMs\s*;", processor):
