@@ -87,6 +87,10 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
         defaults = ("cfg.coinPin=27;", "cfg.insertLedPin=2;", "cfg.relayPin=26;")
         require(all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 5", "pin != 12", "pin != 15")),
                 "ESP32: CoinPulseCapture.begin must reject flash/UART0/strapping/out-of-range coin pins")
+        supported_code = "".join(supported_pin.split())
+        require(all(token in supported_code for token in (
+                    "pin<=19", "pin>=21&&pin<=23", "pin>=25&&pin<=27", "pin>=32&&pin<=33")),
+                "ESP32: coin capture must use the standard bonded GPIO set, excluding package holes")
         require(re.search(r"\bpin\s*!=\s*1\b", supported_pin) is not None and
                 re.search(r"\bpin\s*!=\s*3\b", supported_pin) is not None,
                 "ESP32: CoinPulseCapture.begin must reserve exact UART0 GPIO1/GPIO3 pins")
