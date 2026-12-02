@@ -1,3 +1,18 @@
+<!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:START -->
+# PHX-HARDWARE UTC15 — disabled pending-disposition side-effect guard (IN PROGRESS)
+
+- **Role / work item:** PHX-HARDWARE / `PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001`; no numeric Master assignment (`task_id=null`).
+- **Repository / PR:** `BlazeDevStudio/BlazingSystems-Experiments` / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch / starting HEAD:** `phoenix/hw-deny-only-controller-restack-20261202-utc05` / `354bc77288e40c9bbcf850829ae016e1e797c4f4`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Intent:** strengthen the deny-only `clearPending()` source contract so the disabled receipt-disposition guard cannot execute a pending-sequence commit, abandon, or persistence side effect before returning false.
+- **Affected surfaces:** `controller_deny_source_contract.py`; canonical Hardware handovers only. No firmware runtime/API/ledger/relay behavior is authorized to change.
+- **Hazards:** a weakened guard could mutate pending financial state while controller receipt authority is disabled. This task adds only source-contract checks and negative mutations; coin admission and relay must remain DENIED.
+- **Proof plan:** first add a mutation that injects `bp_pending_sequence_abandon(&pendingSequenceState)` inside the disabled guard and confirm the current contract rejects it (expected RED). Then enforce a side-effect-free guard body and rerun exact-head Hardware Poll. Preserve Full parity failure as a separate blocker.
+- **Rollback:** revert only the task commits on this isolated draft branch; do not force-push, merge, change base, or alter runtime firmware.
+- **NEXT:** commit the test-first mutation, inspect the expected exact-source failure, then add the narrow guard-body assertion and rerun Poll/Native/Full.
+
+<!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:END -->
+
 <!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:START -->
 # PHX-HARDWARE UTC15 — quarantine result call-site contract (SCOPED CI VERIFIED / FULL PARITY FAILED / PRODUCTION NO-GO)
 
