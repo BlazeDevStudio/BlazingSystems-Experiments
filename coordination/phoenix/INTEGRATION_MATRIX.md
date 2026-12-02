@@ -1,3 +1,20 @@
+## UTC14 post-checkpoint integration correction — 2026-12-02T14:30Z
+
+### HARDWARE #400 current exact head
+- Docs head `e17685709f77adb483b02b142db7b923927b4857`; current source/test commit `674d35e7fb6bb9d396e9ebf5436144b5da0d2683`; the latest successor compared with `3fec947118855c35119f8ac959307076ec28670d` is two commits ahead and changes four handover/ledger files only.
+- Poll #46901335008 SUCCESS; Native #46901335374 SUCCESS / LAB ONLY; Full #46901335313 terminal FAILURE at Controller protocol parity, validation job 143531822589, step 14.
+- All 14/14 target/platform jobs completed SUCCESS, including Android. This supersedes the earlier 13/14 / Android-in-progress snapshot. Downstream release/signing jobs were skipped.
+- The latest failure is not handover freshness; preceding freshness, HND-0700 and CI-0701 checks passed. HARDWARE must update its own PR #400 description and issue #177 checkpoint in place.
+
+### COE #26 exact candidate recheck
+- Candidate HEAD `b382d233ff06c8791b1028bed3c617cc7b670d12`; 205 changed paths; eligible route coverage 102, uncovered 103, manual-file-mapping-only Rental prefix matches 19, ambiguous 0.
+- `SOURCE_INTAKE.json` has 61 rows: actual 46 byte-identical / 15 derived; summary 47 / 14 (two count mismatches).
+- Pinned test tree comparison remains 149 source blobs / 19 destination blobs: 2 exact, 2 same-path differences, 145 source-only, 15 destination-only.
+- Six source license/notice artifacts have no corresponding mapped destination path/blob: Android Launcher3 LICENSE + assets/license.html; R281 rental qrcode-LICENSE; jsqr vendor LICENSE; UI qrcode LICENSE; UI Tabler LICENSE. All six source files were fetched; mapped candidate reads returned 404.
+- Candidate workflows remain CANCELLED; `MIGRATION_MAP.md` says NO-GO FOR SHOP INSTALL. No staging or destination writes.
+
+---
+
 ## UTC13 post-checkpoint correction — HARDWARE #400 handover-only successor (2026-12-02T13:52Z)
 
 This correction supersedes the #400 HEAD and Full-run fields in the earlier UTC13 snapshot above.
