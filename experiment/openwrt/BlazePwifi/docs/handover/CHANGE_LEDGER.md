@@ -5161,3 +5161,31 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Pre-sync Full:** [#46911107655](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107655), CI-0701 `143566527606` PASS; validation `143566782449` FAILED at mandatory handover freshness because the canonical checkpoint still ended at `958ef2e2e3d1a8ee55dc6a536b3c195ff5f12020` before the three source/test commits. This failure is expected and does not establish parity status or target-matrix acceptance.
 - **State:** scoped_ci_verified / full_docs_sync_required. No `.ino/.h`, API, coin/relay, finance/replay, signer/witness, migration, device, production or release behavior changed. Coin and relay remain DENIED.
 - **NEXT:** sync CURRENT_STATE, PROJECT_HANDOVER, CHANGE_LEDGER and the Hardware narrow handover; then verify new exact-head Poll/Native/Full. Preserve controller parity failure until CORE contract and QA review are approved.
+
+
+## 2026-12-02 15:14Z — PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001 / P1 / scoped_ci_verified_full_parity_failed
+
+- **Branch / PR:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`, #400 OPEN/DRAFT/UNMERGED; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Test-first RED:** Poll #46910810612 / exact-source `143565388797` FAILED as intended because the prior source contract accepted `quarantine-result-inverted-queue_overflow`.
+- **Source/test commits:** `b769ea708091ed28f8a7a506c555dfddb5019200` added seven per-disposition inversion mutations; `b81df5cc88e0de448e16ea98746c93adc2b9c288` raised the per-board floor 11→18; `ca5391882457121700e5679e07e2675c202d6a9d` added the exact false-result and branch-specific fail-closed assertions.
+- **Exact-head Poll:** [#46911738221](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738221) at `8c768badd196462057185b1c7e2517eb948cac8e`: 3/3 PASS — exact-source `143568724971`, PSA 3.3.13 `143568723998`, PSA 4.0.0 `143568724724`. Log: 122 capture mutation rejections; seven result inversions rejected on each board; host scenarios 20/18; blocked-poll=5; drain-race=1; quarantine contract boards=2/mutations=9.
+- **Exact-head Native:** [#46911738514](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738514), job `143568757980`, PASS / SIMULATED / LAB ONLY.
+- **Exact-head Full:** [#46911738422](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738422): CI-0701 `143568738784` PASS; handover freshness, HND-0700 and preceding static/security/API/template checks PASS; validation `143568956841` FAILED at Controller protocol parity, step 14. All 14/14 target jobs PASS:
+  - Android `143568956460`
+  - ESP32 `143568956679`
+  - ESP8266 `143568956740`
+  - Ruijie `143568957156`
+  - x86_64 `143568957168`
+  - Orange Pi Zero 3 `143568957138`
+  - Orange Pi One `143568957230`
+  - Orange Pi PC `143568957326`
+  - Orange Pi PC Plus `143568957016`
+  - Orange Pi PC2 `143568957198`
+  - Orange Pi Zero `143568957235`
+  - Orange Pi Zero 2 `143568957148`
+  - Orange Pi Zero 2W `143568957178`
+  - Orange Pi One Plus `143568957140`
+- **Parity basis:** main `tests/controllers.sh` requires `config_revision`; main sketches each contain one; candidate sketches each contain zero. Main register/poll still lacks an approved controller `response_sig` producer. This is a shared contract blocker; do not add dummy fields, invent signatures or weaken assertions.
+- **Scope / safety:** no runtime `.ino/.h`, API, coin/relay, finance/replay, signer/witness, migration, device, production or release behavior changed. Coin and relay remain DENIED.
+- **State:** scoped_ci_verified / full_controller_parity_failed / target_matrix_ci_verified_14_of_14 / production_no_go.
+- **NEXT:** CORE publishes the approved authenticated register/poll contract and golden vectors; QA independently verifies semantic parity; HARDWARE consumes only the approved contract. Keep #400 DRAFT/unmerged.
