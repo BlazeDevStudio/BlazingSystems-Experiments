@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261202T03Z-DENY-ONLY-COIN-DISPATCH:START -->
+## PHX-HARDWARE UTC03 — current deny-only controller state
+
+- **PR:** [#399](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/399), DRAFT / UNMERGED; child of #398.
+- **Branch:** `phoenix/hw-first-pulse-capture-restack-deny-only-coin-dispatch-20261202-utc03`
+- **Source/test HEAD:** `df437a105a16ce06ee1fd17ac496a5f532284244` (firmware source change `a7ef162f6f0a8c6c1376f7873a286ba5d98cb9c1`).
+- **CI VERIFIED:** Push Poll #46806298744 3/3; PR Poll #46806290893 3/3; native synthetic #46806298714 PASS.
+- **Build/Full:** docs-head attempts #46806290877 and #46806298746 correctly stopped at mandatory handover freshness; rerun after this checkpoint. No Full controller-parity result is claimed for those runs.
+- **Safety:** register/poll transport only; receipt/disposition compile-time gate false; pending clear returns false; coin and relay remain DENIED.
+- **Hardware:** electrical pulse/recovery, power cuts and soak remain NOT TESTED. HARDWARE ACCEPTED = NO; PRODUCTION READY = NO-GO.
+
+## NEXT EXACT ACTION
+PHX-CORE publishes the event-bound authenticated receipt/disposition contract and golden vectors; PHX-QA independently reviews the deny-only consumer and sequence contract. PHX-HARDWARE keeps the gate false and does not re-enable positive coin POST or pending clear until both approvals are documented.
+<!-- PHX-HW-20261202T03Z-DENY-ONLY-COIN-DISPATCH:END -->
+
+
 <!-- PHX-HW-20261202T02Z-FAILCLOSED-CAPTURE-RETURNS:START -->
 ## PHX-HARDWARE UTC02 — every fail-closed capture branch returns
 

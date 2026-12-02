@@ -21,6 +21,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_models.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-coin-pulse-contract-module-separation-utc00.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-deny-only-coin-dispatch-utc03.md'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_module_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_source_contract.py'
