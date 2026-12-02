@@ -1,3 +1,14 @@
+<!-- PHX-MASTER-20261202T23Z-ROUTE-SOURCE-PIN-REFRESH-001:ROUTING:START -->
+## UTC23 — source pin refreshed after exact one-commit main comparison
+
+Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master #288 pre-report head `39d7b3a720bc29985f41b4ed36add48ca0f38d10`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+
+Master-owned `OWNERSHIP_ROUTES.json` source_ref now pins to current Experiments main. Exact compare from prior pin `f4e8a891...` to main reports one commit, only added root file `promp CallerID` (+943 lines), no existing path/blob/mode changes. Route count 11, status remains DRAFT_REVIEW_ONLY, Master target null, COE candidate pin unchanged. This is metadata-only; no route is copy-authorized.
+
+COE candidate recursive tree remains non-truncated at 207 blobs; source main tree has 1,765 blobs. Exact mapped path/blob/mode comparison shows major incompleteness (full route matrix in UTC23 report). COE #26 remains FROZEN / NO STAGING. Master PR base remains `f4e8a891...`; no rebase/retarget.
+
+<!-- PHX-MASTER-20261202T23Z-ROUTE-SOURCE-PIN-REFRESH-001:ROUTING:END -->
+
 <!-- PHX-MASTER-20261202T22Z-HW400-MUTATION-REGRESSION-AND-LIVE-CI-001:ROUTING:START -->
 ## UTC22 — verified branch pins and migration-routing hold
 
