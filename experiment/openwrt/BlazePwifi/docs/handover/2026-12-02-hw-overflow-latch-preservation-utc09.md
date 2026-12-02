@@ -44,3 +44,12 @@ No .ino or .h runtime file changed. No controller API, config_revision, response
 
 Run Poll, Native and Full on the post-handover exact PR head. If Full fails at Controller protocol parity, retain that as a shared CORE/QA blocker and do not alter the shared contract. Keep #400 DRAFT and unmerged.
 
+
+
+## UTC09 count reconciliation — dynamic mutation accounting
+
+The first exact-source run on docs head f1ff5df had 80 actual CAPTURE_MUTATION_REJECTED log lines (40 per board) and host tests 16/14, but the aggregate summary still printed 76. The old return value in verify_mutations was a manually maintained constant and had not been adjusted for all emitted mutations. The correction commit c0c9b96 replaces that constant with a local tracked_expect_rejected wrapper: it increments only after expect_rejected succeeds and returns the observed count. This makes the aggregate derived from executed rejections rather than a second hand-maintained number.
+
+- Prior exact-source job: 143369115974 PASS on f1ff5df; 80 log lines / summary 76. This evidence is not transferred to c0c9b96.
+- Current c0c9b96 Poll/Native/Full: NOT RUN at this handover point.
+- Next: rerun all exact-head jobs and verify aggregate count and actual log line count agree.

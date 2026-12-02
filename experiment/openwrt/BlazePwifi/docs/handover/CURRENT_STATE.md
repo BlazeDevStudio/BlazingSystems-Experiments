@@ -1,16 +1,16 @@
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:START -->
-## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (IN PROGRESS)
+## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (COMMITTED_UNTESTED)
 
 - **Task ID:** null — self-selected Hardware-owned reversible regression hardening; no Master numeric assignment.
 - **PR/branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
-- **Source/test commit:** `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4`; docs head `f1ff5dfbac957180cd04904632047c584df4ea8e`.
-- **Changes:** host regression combines 21 edges / 20-entry queue, rejected capacity-19 drain, and full retry; source contract enforces timestamp copy → queue reset → overflow reset → unlock; two overflow-latch mutations added.
-- **Exact-source Poll job:** `143369115974` PASS. Actual log contains **80** CAPTURE_MUTATION_REJECTED lines: 40 ESP8266 + 40 ESP32; host tests ESP8266 16 / ESP32 14.
-- **Evidence discrepancy discovered:** the runner's aggregate line says `CAPTURE_FAILURE_INJECTION_REJECTED cases=76`, despite 80 actual rejection lines. The mutation helper returns a manually maintained constant. This is a reporting/counting defect, not a rejected mutation or source failure.
-- **Next bounded correction:** replace the hard-coded mutation return total with a local counter incremented only after each successful rejection; rerun exact-source Poll to reconcile aggregate=80 with 80 log lines.
-- **Other tests:** ESP32 PSA jobs, Native and Full are still pending at last readback.
+- **Source/test commits:** host/source-contract/mutation commit `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4`; dynamic mutation-counter correction `c0c9b96eeede29e72e307dbc260619826307faef`.
+- **Finding:** rejected undersized drain must preserve queued timestamps and a pre-existing overflow latch; host coverage now exercises the combined condition.
+- **Changes:** host test verifies 21 edges/20-slot queue, rejected capacity-19 drain, then full retry with all timestamps and overflow still latched. Source contract requires copy → queue reset → overflow reset → unlock. Two mutations clear overflow on invalid output or before copy. Host scenarios ESP8266 16 / ESP32 14.
+- **Count reconciliation:** the first exact-source log on f1ff contained 80 rejection lines (40/board) but the summary printed 76 because the mutation helper returned a manual constant. The helper now counts each successful rejected mutation dynamically; no test result is transferred to the new commit.
+- **Tests on c0c9:** NOT RUN yet. Exact-head Poll/Native/Full pending.
 - **Safety:** no runtime .ino/.h, controller/API, coin admission, relay, pending journal, finance, migration, signer or witness behavior changed. Coin/relay remain DENIED. Physical acceptance NOT TESTED.
 - **Rollback:** revert only this isolated test/contract work; no merge, flash or deployment.
+- **Next exact action:** run exact-head Poll, Native and Full after this synchronization; require aggregate mutation count to equal actual rejection lines.
 
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:END -->
 
