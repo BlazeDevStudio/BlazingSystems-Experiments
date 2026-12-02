@@ -142,3 +142,18 @@ This docs-head successor does not change firmware source, API/schema, financial 
 - HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
 
 **Next exact action:** CORE publishes the authenticated register/poll response contract and golden vectors; QA independently resolves the parity fixture; HARDWARE reruns exact-head Poll/Full after that shared contract is approved.
+
+
+### PHX-HARDWARE UTC06 — terminal correction for docs head d007b80 (2026-12-02T06:14:57Z)
+
+This correction supersedes the earlier in-progress target count above for exact docs head `d007b80a9124202c8b983e89fbf9ee4b1f63f9a4`. It does not change firmware or tests.
+
+- Full/Build [#46822788440](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46822788440) is now terminal **FAILURE**. CI-0701 docs-only proof job `143260379875` PASS. Validation job `143260477676` terminal FAIL at step 14, `tests/controllers.sh` exit 1, after handover freshness, HND-0700, CI-0701 and preceding static/security/config/template checks passed.
+- The target/platform matrix is terminal **14/14 PASS** on this exact head:
+  - ESP32 `143260477553`; Android `143260477615`; ESP8266 `143260477640`.
+  - Orange Pi PC `143260477720`; Orange Pi Zero 3 `143260477732`; x86_64 `143260477747`; Ruijie `143260477749`; Orange Pi One `143260477781`.
+  - Orange Pi Zero 2 `143260477901`; Orange Pi Zero `143260477905`; Orange Pi PC Plus `143260477943`; Orange Pi Zero 2W `143260477972`; Orange Pi One Plus `143260478024`; Orange Pi PC2 `143260478103`.
+- Update bundle, V04 simulations, Android emulator, production signing, candidate, prerelease, release and publication stages remained SKIPPED after parity failure. No Full success is claimed.
+- The current candidate source still has no `config_revision` in either sketch; the unchanged main controller parity test requires it. CORE producer contract and QA parity remain external blockers; Hardware did not invent a field or weaken the assertion.
+
+**Current docs-head acceptance:** Full integration FAILED at Controller parity; target/platform compilation CI VERIFIED 14/14; Poll and Native evidence remain on prior docs head `66deb51` only. Coin/relay DENIED. Physical GPIO/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
