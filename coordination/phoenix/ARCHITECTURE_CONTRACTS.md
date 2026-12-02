@@ -1,3 +1,12 @@
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ARCH:START -->
+## §7.90 — Shared PR paths require ancestry and blob-level reconciliation
+
+A path appearing in multiple open role PRs is not, by itself, proof of a duplicate or a canonical file. Before resolving overlap, compare each exact PR head's Git blob and mode, inspect PR base/ancestry, identify the owning role, and preserve append-only handover history. Divergent blobs remain owner-specific candidates until the owner and affected reviewers reconcile them. MASTER records and coordinates; MASTER does not overwrite subsystem files, choose a firmware implementation, or merge stacked PRs by path name alone.
+
+UTC20 inventory: 12 role PRs contain 198 path occurrences / 163 unique paths / 10 shared path names. Exact blob checks found 9 distinct PROJECT_HANDOVER.md blobs across 9 PRs, 9 distinct CHANGE_LEDGER.md blobs across 9 PRs, and 7 distinct CURRENT_STATE.md blobs across 7 PRs. Firmware sketch, shared workflow, Pisonet test and Rental debugging-file collisions are also divergent. No canonical source was selected and no subsystem file was changed.
+
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ARCH:END -->
+
 <!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:ARCH:START -->
 ## §7.89 — Ownership routes must validate repository-relative source paths
 
