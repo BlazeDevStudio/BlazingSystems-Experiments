@@ -8,12 +8,14 @@ MODULES = {
     "runner": ROOT / "coin_pulse_capture_contract.py",
     "source_contract": ROOT / "coin_pulse_capture_source_contract.py",
     "mutations": ROOT / "coin_pulse_capture_mutations.py",
+    "fail_closed_mutations": ROOT / "coin_pulse_capture_fail_closed_mutations.py",
     "models": ROOT / "coin_pulse_capture_models.py",
 }
 EXPECTED_FUNCTIONS = {
     "runner": {"main"},
     "source_contract": {"assert_capture_source"},
     "mutations": {"expect_rejected", "verify_mutations"},
+    "fail_closed_mutations": {"verify_fail_closed_return_mutations"},
     "models": {
         "capture",
         "split_groups",
@@ -71,6 +73,34 @@ def validate_boundary(sources: dict[str, str]) -> None:
         raise AssertionError("mutation module must use the shared source extractor directly")
 
     if imports_from(
+        sources["mutations"],
+        MODULES["mutations"].name,
+        "coin_pulse_capture_fail_closed_mutations",
+    ) != {"verify_fail_closed_return_mutations"}:
+        raise AssertionError("mutation coordinator must delegate return-removal injections")
+
+    if imports_from(
+        sources["fail_closed_mutations"],
+        MODULES["fail_closed_mutations"].name,
+        "firmware_source_extract",
+    ) != {"extract_function"}:
+        raise AssertionError("fail-closed mutation module must use the shared source extractor")
+
+    if any(
+        imports_from(
+            sources["fail_closed_mutations"],
+            MODULES["fail_closed_mutations"].name,
+            module,
+        )
+        for module in (
+            "coin_pulse_capture_mutations",
+            "coin_pulse_capture_source_contract",
+            "coin_pulse_capture_models",
+        )
+    ):
+        raise AssertionError("fail-closed mutation module must not depend on its coordinator or sibling labs")
+
+    if imports_from(
         sources["runner"],
         MODULES["runner"].name,
         "coin_pulse_capture_source_contract",
@@ -115,7 +145,7 @@ def main() -> int:
         for label, path in MODULES.items()
     }
     validate_boundary(sources)
-    print("COIN_PULSE_CAPTURE_MODULE_BOUNDARY_PASS source=1 mutations=1 models=1 runner=thin")
+    print("COIN_PULSE_CAPTURE_MODULE_BOUNDARY_PASS source=1 mutations=1 fail_closed=1 models=1 runner=thin")
     return 0
 
 
