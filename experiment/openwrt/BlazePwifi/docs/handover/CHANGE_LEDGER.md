@@ -5214,3 +5214,16 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Paths:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py`; canonical handovers.
 - **Behavior / risk:** no runtime `.ino/.h`, transport, controller API, coin admission, relay, finance, journal, replay, signer, witness or migration behavior changed. Coin/relay remain DENIED.
 - **NEXT ACTION:** record exact-head Native and Full terminal results after the next documentation synchronization; preserve controller parity failure if still present.
+
+
+## 2026-12-02 23:31 Asia/Manila — PHX-HW disabled pending-clear side-effect guard / P1 — terminal evidence
+
+- **Status:** validated for scoped deny-only source contract; Full integration blocked. **Priority:** P1 — pending financial disposition safety.
+- **Source/test commits:** test-first RED `feb7e98728ece3b82f7de5179815b24b9635c920`; contract fix `fd88199ad1372f07d64a9934d7982906ed99f6dc`; regex correction `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+- **Exact-head Poll:** [#46917320922](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320922), SHA `a3d9c4c0cadbda2985585383f3c06bd08cc27dc8), PASS 3/3 — exact-source `143588827345`; ESP32 PSA 4.0.0 `143588827909`; ESP32 PSA 3.3.13 `143588827931`. Exact-source: controller-deny mutations 26 (13 per board); capture mutations 122; blocked-poll model 5; drain-race model 1; host queue scenarios ESP8266=20 / ESP32=18; quarantine contract boards=2/mutations=9.
+- **Exact-head Native:** [#46917320952](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320952), job `143588863233`, PASS — SIMULATED / LAB ONLY.
+- **Exact-head Full:** [#46917320731](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320731), terminal FAILURE at Controller protocol parity step 14, validation job `143589116197`. Handover freshness, HND-0700 and CI-0701 passed; target/platform matrix 14/14 PASS (Android `143589115873`, ESP32 `143589115909`, x86_64 `143589115986`, Ruijie `143589116017`, Orange Pi and ESP8266 jobs recorded in the run). Downstream update bundle, V04 simulations, signing, candidate and release jobs skipped.
+- **Parity source proof:** main `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; main ESP8266 and ESP32 sketches each have one; candidate sketches have zero. No parity weakening or fabricated response fields.
+- **Paths:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py` and Hardware-owned handovers only.
+- **Behavior / risk:** no runtime `.ino/.h`, controller API, coin, relay, finance, journal, replay, signer, witness or migration behavior changed. Coin admission and relay remain DENIED. Physical GPIO/power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **NEXT ACTION:** CORE supplies the approved fully bound register/poll response contract and golden vectors; QA independently reconciles parity; Hardware changes the consumer only after approval.
