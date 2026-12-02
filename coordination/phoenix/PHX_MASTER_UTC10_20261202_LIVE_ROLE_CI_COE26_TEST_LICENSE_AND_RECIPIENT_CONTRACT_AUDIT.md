@@ -121,3 +121,17 @@ The current #400 branch moved again after the initial UTC10 snapshot. Exact PR a
 - PR #400's top description snapshot still names `cb4dc0`; HARDWARE owns correcting that after the current Full run. MASTER did not edit the Hardware PR or source branch.
 
 This addendum supersedes the initial UTC10 report's statement that d01ac821 Full was still in progress; its actual terminal result is the handover-freshness failure above.
+
+
+## UTC10 final HARDWARE #400 Full result (2026-12-02T11:02:40.452Z)
+
+The current #400 branch is `0970b4e536bd7cd8568a26706d20240bc3e81fb6`, a handover-only correction to `CURRENT_STATE.md` and `CHANGE_LEDGER.md`; no runtime firmware/source changed.
+
+- Poll [#46866665214](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46866665214): PASS 3/3.
+- Native [#46866665212](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46866665212): PASS / SIMULATED LAB ONLY.
+- Full/build [#46866665383](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46866665383): terminal FAILURE at Controller protocol parity, validation job `143409873074`, step 14. Exact job readback confirms **14/14 target/platform jobs PASS**.
+- The immediately preceding 634ffe8 Full [#46865978738](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865978738) failed at Mandatory handover freshness because `CURRENT_STATE.md` still pointed to 148e0a. The 0970b4e5 handover correction clears freshness and reaches the controller parity check.
+- Controller parity remains the active blocker. The last Full confirms the same step-14 failure; CORE owns authenticated producer semantics/golden vectors, QA owns independent parity assertions, and HARDWARE owns firmware consumers. No placeholder revision/signature or weakened assertion was introduced.
+- The top summary in PR #400 still points to cb4dc0 and is awaiting a Hardware-owned in-place correction. MASTER did not modify PR #400 or any Hardware source.
+
+This supersedes the preceding UTC10 note that the current Full was still in progress.

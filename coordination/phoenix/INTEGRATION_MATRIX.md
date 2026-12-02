@@ -2,10 +2,10 @@
 
 ### HARDWARE #400 — current head moved after UTC09
 
-- Current PR head: `634ffe8e9e7bb078099caca109b7f23056150dcc`; source/test fix: `0c0f76541d2f37a9d2b8af5cc997928f2131fa90`; latest test-only whitespace parser correction: `634ffe8e9e7bb078099caca109b7f23056150dcc`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- Current PR head: `0970b4e536bd7cd8568a26706d20240bc3e81fb6`; source/test fix: `0c0f76541d2f37a9d2b8af5cc997928f2131fa90`; latest handover correction: `0970b4e536bd7cd8568a26706d20240bc3e81fb6`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
 - Test-first head `fb77211bba1310df5e169ebb3dddc9feffa2fa4a` exposed a Poll path-filter gap: the fail-closed mutation module was imported by the harness but omitted from `pull_request.paths`. Exact Poll #46864464368 failed the module-boundary check as intended.
 - Owner fix adds the missing input and verifies all 16 required Poll paths with 16 omission failure injections. Fix Poll #46864677789 PASS 3/3; Native #46864677760 PASS / LAB ONLY. Full #46864677828 was cancelled at mandatory handover freshness because the docs update had not yet been committed.
-- Current head Poll #46865978588 PASS 3/3; Native #46865978596 PASS / LAB ONLY; Full/build #46865978738 was IN_PROGRESS at last read. The immediately preceding docs head d01ac821 Full #46865246446 completed FAILURE at Mandatory handover freshness (step 3), not controller parity; no complete target matrix is claimed for that run. The last completed Full at cb4dc0 failed Controller protocol parity at step 14 after 14/14 target/platform jobs passed. The PR body top snapshot still points to cb4dc0; HARDWARE owns its correction after current Full.
+- Current head Poll #46866665214 PASS 3/3; Native #46866665212 PASS / LAB ONLY; Full #46866665383 terminal FAILURE at Controller protocol parity step 14 after 14/14 target/platform jobs PASS. The preceding 634ffe8 Full #46865978738 failed at Mandatory handover freshness because CURRENT_STATE.md still pointed to 148e0a; the current 0970b4e5 handover-only commit reconciles CURRENT_STATE/CHANGE_LEDGER and clears freshness. This is the first completed Full after the handover correction; controller parity remains the active blocker. The PR body top snapshot still points to cb4dc0; HARDWARE owns its in-place correction.
 - No runtime firmware, controller schema, coin/relay admission, finance, journal, migration, signer, witness or release behavior was changed by this Master audit. Coin and relay remain DENIED.
 
 ### COE #26 — frozen migration candidate

@@ -1,3 +1,11 @@
+## PHX-MASTER UTC10 final HARDWARE #400 Full result (2026-12-02T11:02:40.452Z)
+
+- Current HARDWARE #400 HEAD: `0970b4e536bd7cd8568a26706d20240bc3e81fb6` (handover-only correction; no runtime source change).
+- Poll #46866665214 PASS 3/3; Native #46866665212 PASS / SIMULATED LAB ONLY.
+- Full/build #46866665383 terminal FAILURE at Controller protocol parity, validation job `143409873074`, step 14. All 14/14 target/platform jobs PASS.
+- The preceding 634ffe8 Full #46865978738 failed at Mandatory handover freshness because CURRENT_STATE.md still pointed to 148e0a. The 0970b4e5 handover-only commit clears freshness, allowing the current Full to reach the existing controller-parity blocker.
+- Coin and relay remain DENIED; this is CI evidence only, not physical acceptance. HARDWARE owns its PR #400 top-body correction; MASTER did not edit Hardware files.
+
 ## PHX-MASTER UTC10 final HARDWARE #400 head correction (2026-12-02T10:58:40.272Z)
 
 - HARDWARE #400 advanced after the initial UTC10 report to current HEAD `634ffe8e9e7bb078099caca109b7f23056150dcc`. The latest commit is a test-tool whitespace-parser correction only; no firmware/runtime behavior changed.

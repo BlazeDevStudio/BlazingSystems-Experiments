@@ -3312,3 +3312,8 @@ Current #397 head `c87a0a58564a35fdcfd4dcdaa62f440a7604df0c`: Poll and Native sy
 ### UTC10 final HARDWARE #400 readback correction (2026-12-02T10:58:40.272Z)
 
 The current #400 head is `634ffe8e9e7bb078099caca109b7f23056150dcc`: Poll #46865978588 PASS 3/3, Native #46865978596 PASS / LAB ONLY, Full/build #46865978738 IN_PROGRESS at last read. The previous d01ac821 Full #46865246446 failed at mandatory handover freshness, not controller parity. See the final-head correction addendum in the UTC10 report.
+
+
+### UTC10 final HARDWARE #400 Full result (2026-12-02T11:02:40.452Z)
+
+Current #400 HEAD `0970b4e536bd7cd8568a26706d20240bc3e81fb6`: Poll #46866665214 PASS 3/3; Native #46866665212 PASS / LAB ONLY; Full #46866665383 terminal FAIL at Controller protocol parity after 14/14 target/platform jobs PASS. The previous 634ffe8 Full failed handover freshness; the latest handover correction clears that gate. See the final readback addendum in the UTC10 report.
