@@ -65,8 +65,16 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
         coin_max, output_max = 16, 16
         defaults = ("cfg.coinPin=4;", "cfg.insertLedPin=14;", "cfg.relayPin=5;")
     else:
-        require("coinPin>33" in valid_code and "relayPin>33" in valid_code and "ledPin>33" in valid_code,
-                "ESP32: GPIO roles must use pull-up-capable/output-capable GPIO 0..33")
+        domain_fn = mask_non_code(extract_function(source, "bool isOriginalEsp32Gpio("))
+        domain_code = "".join(domain_fn.split())
+        require(all(token in domain_code for token in (
+                    "pin<=19", "pin>=21&&pin<=23",
+                    "pin>=25&&pin<=27", "pin>=32&&pin<=33")),
+                "ESP32: runtime GPIO domain must exclude unbonded package numbers and input-only pins")
+        require(all(token in valid_code for token in (
+                    "!isOriginalEsp32Gpio(coinPin)", "!isOriginalEsp32Gpio(relayPin)",
+                    "!isOriginalEsp32Gpio(ledPin)")),
+                "ESP32: every runtime GPIO role must pass the bonded output-capable domain")
         strap_guard = "coinPin==0||coinPin==2||coinPin==5||coinPin==12||coinPin==15||relayPin==0||relayPin==2||relayPin==5||relayPin==12||relayPin==15||ledPin==0||ledPin==5||ledPin==12||ledPin==15"
         require(strap_guard in "".join(valid_code.split()),
                 "ESP32: strapping pins must be excluded from coin/relay and non-default LED roles")
@@ -77,6 +85,10 @@ def assert_source_contract(board: str, source: str, header: str) -> tuple[str, s
         defaults = ("cfg.coinPin=27;", "cfg.insertLedPin=2;", "cfg.relayPin=26;")
         require(all(token in supported_pin for token in ("pin >= 0", "pin <= 33", "pin >= 6", "pin <= 11", "pin != 5", "pin != 12", "pin != 15")),
                 "ESP32: CoinPulseCapture.begin must reject flash/UART0/strapping/out-of-range coin pins")
+        supported_code = "".join(supported_pin.split())
+        require(all(token in supported_code for token in (
+                    "pin<=19", "pin>=21&&pin<=23", "pin>=25&&pin<=27", "pin>=32&&pin<=33")),
+                "ESP32: coin capture must use the standard bonded GPIO set, excluding package holes")
         require(re.search(r"\bpin\s*!=\s*1\b", supported_pin) is not None and
                 re.search(r"\bpin\s*!=\s*3\b", supported_pin) is not None,
                 "ESP32: CoinPulseCapture.begin must reserve exact UART0 GPIO1/GPIO3 pins")

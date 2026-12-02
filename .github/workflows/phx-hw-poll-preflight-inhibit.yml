@@ -11,6 +11,13 @@ on:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/CoinPulseCapture.h'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/CoinPulseQuarantine.h'
+      - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/CoinPulseQuarantine.h'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_quarantine_contract.py'
+      - 'experiment/openwrt/BlazePwifi/tests/host/coin_pulse_quarantine_host_test.cpp'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-quarantine-append-host-failure-injection-utc18.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-denied-pulse-quarantine-utc12.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-quarantine-ack-return-guard-utc14.md'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino'
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/CoinPulseCapture.h'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py'
@@ -20,8 +27,15 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_source_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_lifecycle_mutations.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_drain_mutations.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_admission_mutations.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_fail_closed_mutations.py'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-capture-mutation-module-split-utc10.md'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_models.py'
+      - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py'
       - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-coin-pulse-contract-module-separation-utc00.md'
+      - 'experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-deny-only-controller-restack-utc05.md'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_module_contract.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/runtime_pin_config_source_contract.py'
@@ -41,6 +55,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
       - 'experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py'
+      # Self-path keeps workflow path-filter edits runnable when the base filter is narrower.
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
@@ -93,10 +108,55 @@ jobs:
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_preflight_inhibit_lab.py
       - name: Verify synchronous poll defers during active coin windows and pending journal
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/poll_window_deferral_lab.py
+      - name: Verify deny-only controller transport and pending evidence retention
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py
       - name: Verify coin pulse capture lab module ownership boundaries
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_module_contract.py
       - name: Verify timestamp-preserving bounded coin ISR capture and blocked-poll bursts
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py
+      - name: Verify bounded local diagnostic append/readback and queue acknowledgement ordering
+        run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_quarantine_contract.py
+      - name: Compile and exercise quarantine append failures for ESP8266 and ESP32
+        run: |
+          set -eu
+          ROOT=experiment/openwrt/BlazePwifi
+          HOST="$ROOT/tests/host"
+          STUBS="$HOST/coin_pulse_capture_host/stubs"
+          TEST="$HOST/coin_pulse_quarantine_host_test.cpp"
+          ESP8266_HEADERS="$ROOT/esp8266/BlazePwifiVendo"
+          ESP32_HEADERS="$ROOT/esp32/BlazePwifiVendo32"
+          TMP="$(mktemp -d)"
+          trap 'rm -rf "$TMP"' EXIT
+          for BOARD in ESP8266 ESP32; do
+            if [ "$BOARD" = ESP8266 ]; then HEADER_DIR="$ESP8266_HEADERS"; else HEADER_DIR="$ESP32_HEADERS"; fi
+            g++ -std=c++11 -Wall -Wextra -Werror -pedantic -D"$BOARD" -I"$STUBS" -I"$HEADER_DIR" "$TEST" -o "$TMP/quarantine-$BOARD"
+            "$TMP/quarantine-$BOARD"
+            for MUTATION in missing-flush missing-close; do
+              MUTANT_DIR="$TMP/$BOARD-$MUTATION"
+              mkdir -p "$MUTANT_DIR"
+              python3 - "$HEADER_DIR/CoinPulseQuarantine.h" "$MUTANT_DIR/CoinPulseQuarantine.h" "$MUTATION" <<'PY'
+          import pathlib, sys
+          source = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+          destination = pathlib.Path(sys.argv[2])
+          mutation = sys.argv[3]
+          needle = "  output.flush();\n" if mutation == "missing-flush" else "  output.close();\n"
+          if source.count(needle) != 1:
+              raise SystemExit(f"expected exactly one {mutation} anchor")
+          destination.write_text(source.replace(needle, "", 1), encoding="utf-8")
+          PY
+              g++ -std=c++11 -Wall -Wextra -Werror -pedantic -D"$BOARD" -I"$MUTANT_DIR" -I"$STUBS" -I"$HEADER_DIR" "$TEST" -o "$TMP/quarantine-$BOARD-$MUTATION"
+              ulimit -c 0 || true
+              set +e
+              "$TMP/quarantine-$BOARD-$MUTATION" >/dev/null 2>&1
+              MUTATION_STATUS=$?
+              set -e
+              if [ "$MUTATION_STATUS" -eq 0 ]; then
+                echo "quarantine ordering mutation unexpectedly accepted: $BOARD $MUTATION" >&2
+                exit 1
+              fi
+              echo "COIN_PULSE_QUARANTINE_ORDER_MUTATION_REJECTED board=$BOARD mutation=$MUTATION"
+            done
+          done
       - name: Compile and execute the actual bounded capture queue for ESP8266 and ESP32
         run: |
           set -eu

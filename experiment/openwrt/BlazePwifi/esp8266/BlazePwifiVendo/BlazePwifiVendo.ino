@@ -6,6 +6,7 @@
 #include <bearssl/bearssl_hash.h>
 #include <v060_pending_sequence.h>
 #include "CoinPulseCapture.h"
+#include "CoinPulseQuarantine.h"
 #ifdef writeLogical
 #error "GPIO writer macro override: writeLogical must remain a function"
 #endif
@@ -50,6 +51,7 @@ const uint32_t MAGIC=0x42505732;
 
 bool insertMode=false;
 bool controllerEnabled=true, coinEnabled=true, relayEnabled=true, ledEnabled=true, setupApOn=false;
+static constexpr bool kControllerReceiptDispositionEnabled=false; // CORE/QA event-bound receipt contract not yet approved.
 bool runCoinActiveLow=true, runRelayActiveHigh=true, runLedActiveHigh=true;
 uint32_t lastPoll=0, lastEdge=0, lastSend=0, configuredApSince=0;
 uint8_t pendingPulses=0;
@@ -58,6 +60,7 @@ int runCoinPin=4, runLedPin=14, runRelayPin=5, maxWifiRetries=6, wifiFailures=0,
 uint16_t runDebounceMs=40, runPulseGroupMs=400;
 String activeTarget, pendingTarget, pendingNonce, setupApName;
 CoinPulseCapture coinPulseCapture;
+bool coinCapturePersistenceFault=false;
 
 struct LegacyPendingRecord {
   uint32_t magic;
@@ -301,6 +304,10 @@ String signedBody(const String& action,const String& pulses,const String& target
 }
 
 String post(const String& action,const String& pulses="0",const String& target="",const String& forcedNonce=""){
+  // Discovery-only transport until CORE/QA approve event-bound receipt/disposition.
+  if(strcmp(action.c_str(),"register")!=0 && strcmp(action.c_str(),"poll")!=0){
+    return "";
+  }
   if(WiFi.status()!=WL_CONNECTED) return "";
   WiFiClient client; HTTPClient h;
   String url="http://"+String(cfg.server)+":4455/cgi-bin/vendo";
@@ -329,11 +336,33 @@ void denyRemoteControl(){
   applyOutputs();
 }
 
+uint64_t coinQuarantineDeviceId() {
+#if defined(ESP32)
+  return static_cast<uint64_t>(ESP.getEfuseMac());
+#else
+  return static_cast<uint64_t>(ESP.getChipId());
+#endif
+}
+
+bool persistCapturedCoinQuarantine(const CoinPulseEvent *events, uint8_t captured,
+                                   bool overflow, uint32_t overflowEpoch,
+                                   const char *reason) {
+  if (!fsReady) return false;
+  if (!blaze_coin_quarantine::append(LittleFS, events, captured, overflow,
+                                     coinQuarantineDeviceId(), reason)) return false;
+  return coinPulseCapture.acknowledge(captured, overflowEpoch);
+}
+
 void failClosedCoinCapture(const char *reason) {
-  fsReady=false;
   pendingReady=true;
   denyRemoteControl();
   Serial.println(reason);
+}
+
+void failClosedCoinCaptureStorage(const char *reason) {
+  fsReady=false;
+  coinCapturePersistenceFault=true;
+  failClosedCoinCapture(reason);
 }
 
 void startSetupAp(){
@@ -398,6 +427,9 @@ void connectSta(){
 }
 
 bool clearPending(bool committed){
+  if(!kControllerReceiptDispositionEnabled){
+    return false;
+  }
   BpPendingSequence next=pendingSequenceState;
   int ok=committed?bp_pending_sequence_commit(&next):bp_pending_sequence_abandon(&next);
   if(!ok || !persistPendingSequence(next)){
@@ -410,15 +442,28 @@ bool clearPending(bool committed){
 }
 
 void processCapturedCoinPulses() {
+  if (coinCapturePersistenceFault) return;
+
   CoinPulseEvent events[CoinPulseCapture::kMaxPulses];
   uint8_t captured=0;
   bool overflow=false;
-  coinPulseCapture.drain(events, CoinPulseCapture::kMaxPulses, &captured, &overflow);
-  if (overflow) {
-    failClosedCoinCapture("CRITICAL: coin pulse ISR queue overflow; admission disabled for this boot.");
+  uint32_t overflowEpoch=0;
+  if (!coinPulseCapture.snapshot(events, CoinPulseCapture::kMaxPulses,
+                                 &captured, &overflow, &overflowEpoch)) {
+    coinCapturePersistenceFault=true;
+    failClosedCoinCapture("CRITICAL: coin pulse queue snapshot failed; events retained in RAM; admission disabled.");
     return;
   }
-  if (!captured) return;
+  if (!captured && !overflow) return;
+
+  if (overflow) {
+    if (!persistCapturedCoinQuarantine(events, captured, true, overflowEpoch, "QUEUE_OVERFLOW")) {
+      failClosedCoinCaptureStorage("CRITICAL: overflow quarantine append/readback failed; ISR evidence remains queued; relay disabled.");
+    } else {
+      failClosedCoinCapture("CRITICAL: ISR queue overflow recorded in quarantine; coin admission disabled for manual reconciliation.");
+    }
+    return;
+  }
 
   uint8_t groups = pendingPulses ? 1 : 0;
   uint32_t previous = lastEdge;
@@ -429,41 +474,83 @@ void processCapturedCoinPulses() {
     havePrevious=true;
   }
 
-  // A new edge while an older event awaits disposition is ambiguous. Keep the
-  // existing journal untouched and latch intake OFF instead of silently dropping it.
+  // Denied/ambiguous pulses are appended to the bounded local diagnostic log
+  // and byte-checked before their RAM queue prefix is acknowledged. This is
+  // not a controller receipt or flash power-loss guarantee. A failed append
+  // leaves the ISR queue untouched.
   if (pendingReady) {
-    failClosedCoinCapture("CRITICAL: pulse arrived while a prior coin event awaits reconciliation; admission disabled.");
+    if (!persistCapturedCoinQuarantine(events, captured, false, overflowEpoch, "PENDING_AWAITING_DISPOSITION")) {
+      failClosedCoinCaptureStorage("CRITICAL: pending-disposition quarantine failed; captured edges remain queued; relay disabled.");
+    } else {
+      failClosedCoinCapture("CRITICAL: pulse arrived while a prior event awaits reconciliation; new edges quarantined; no credit.");
+    }
     return;
   }
   if (!insertMode || !fsReady || !activeTarget.length()) {
-    Serial.printf("CRITICAL: coin pulse captured while admission denied: edges=%u groups=%u; no credit; manual reconciliation required.\n",
-                  (unsigned)captured, (unsigned)groups);
-    failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");
+    if (!persistCapturedCoinQuarantine(events, captured, false, overflowEpoch, "ADMISSION_DENIED")) {
+      failClosedCoinCaptureStorage("CRITICAL: denied-pulse quarantine failed; captured edges remain queued; no credit.");
+    } else {
+      failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; local diagnostic record written; no credit.");
+    }
     return;
   }
   if (groups > 1) {
-    failClosedCoinCapture("CRITICAL: multiple pulse groups arrived before prior journal reconciliation; admission disabled.");
+    if (!persistCapturedCoinQuarantine(events, captured, false, overflowEpoch, "MULTIPLE_GROUPS")) {
+      failClosedCoinCaptureStorage("CRITICAL: multi-group quarantine failed; captured edges remain queued; no credit.");
+    } else {
+      failClosedCoinCapture("CRITICAL: multiple pulse groups arrived before reconciliation; all captured edges quarantined.");
+    }
     return;
   }
   if (pendingPulses > 20 || captured > (20 - pendingPulses)) {
-    failClosedCoinCapture("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");
+    if (!persistCapturedCoinQuarantine(events, captured, false, overflowEpoch, "PENDING_CAPACITY")) {
+      failClosedCoinCaptureStorage("CRITICAL: capacity quarantine failed; captured edges remain queued; no credit.");
+    } else {
+      failClosedCoinCapture("CRITICAL: captured pulses exceed pending capacity; quarantine recorded; no credit.");
+    }
     return;
   }
-  for (uint8_t i=0; i<captured; ++i) {
-    if (pendingPulses == 0) {
-      pendingNonce=freshNonce();
-      pendingTarget=activeTarget;
+
+  const uint8_t previousPendingPulses=pendingPulses;
+  const String previousPendingNonce=pendingNonce;
+  const String previousPendingTarget=pendingTarget;
+  const uint32_t previousLastEdge=lastEdge;
+  if (pendingPulses == 0) {
+    pendingNonce=freshNonce();
+    pendingTarget=activeTarget;
+  }
+  if (pendingTarget != activeTarget) {
+    pendingPulses=previousPendingPulses;
+    pendingNonce=previousPendingNonce;
+    pendingTarget=previousPendingTarget;
+    lastEdge=previousLastEdge;
+    if (!persistCapturedCoinQuarantine(events, captured, false, overflowEpoch, "TARGET_CHANGED")) {
+      failClosedCoinCaptureStorage("CRITICAL: target-change quarantine failed; captured edges remain queued; no credit.");
+    } else {
+      failClosedCoinCapture("CRITICAL: captured pulse target changed; quarantine recorded; admission disabled.");
     }
-    if (pendingTarget != activeTarget) {
-      failClosedCoinCapture("CRITICAL: captured pulse target changed; admission disabled.");
-      return;
+    return;
+  }
+
+  pendingPulses=static_cast<uint8_t>(previousPendingPulses + captured);
+  lastEdge=events[captured-1].atMs;
+  if (!savePending()) {
+    pendingPulses=previousPendingPulses;
+    pendingNonce=previousPendingNonce;
+    pendingTarget=previousPendingTarget;
+    lastEdge=previousLastEdge;
+    if (!persistCapturedCoinQuarantine(events, captured, false, overflowEpoch, "PENDING_WRITE_FAILED")) {
+      failClosedCoinCaptureStorage("CRITICAL: pending journal and quarantine writes failed; captured edges remain queued; relay disabled.");
+    } else {
+      failClosedCoinCapture("CRITICAL: pending journal write failed; captured edges quarantined; manual reconciliation required.");
     }
-    ++pendingPulses;
-    lastEdge=events[i].atMs;
-    if (!savePending()) {
-      failClosedCoinCapture("CRITICAL: failed to persist captured coin pulse; relay disabled.");
-      return;
-    }
+    return;
+  }
+
+  if (!coinPulseCapture.acknowledge(captured, overflowEpoch)) {
+    coinCapturePersistenceFault=true;
+    failClosedCoinCapture("CRITICAL: pending journal write returned success but ISR queue acknowledgement failed; no dispatch; manual reconciliation required.");
+    return;
   }
 }
 
@@ -497,7 +584,7 @@ void loop(){
 
   if(WiFi.status()==WL_CONNECTED && millis()-lastPoll>1500){
     // The idle poll is synchronous. Keep outputs denied before and after it.
-    // A denied-window edge latches OFF; it is never credited and is not durably quarantined.
+    // A denied-window edge latches OFF; it is never credited and is not written to the local diagnostic log.
     if(!insertMode && pendingPulses==0 && !pendingReady){
       wifiFailures=0;
       denyRemoteControl();
@@ -515,7 +602,7 @@ void loop(){
   }
 
   // Preserved pending evidence is not authorization to submit or credit it.
-  if(controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
+  if(kControllerReceiptDispositionEnabled && controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
     String r=post("coin",String(pendingPulses),pendingTarget,pendingNonce);
     lastSend=millis();
     if(r.indexOf("\"ok\":true")>=0){
