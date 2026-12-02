@@ -1,7 +1,7 @@
-<!-- PHX-MASTER-20261202T22Z-HW400-MUTATION-REGRESSION-AND-LIVE-CI-001:INDEX:START -->
-## UTC22 — 2026-12-02T22:45Z
+<!-- PHX-MASTER-20261202T22Z-HW400-POSTCHECK-001:INDEX:START -->
+## UTC22 post-check — 2026-12-02T22:48Z
 
-[PHX-MASTER UTC22 — live role CI and HARDWARE #400 mutation-regression audit](PHX_MASTER_UTC22_20261202_LIVE_ROLE_CI_AND_HW400_MUTATION_REGRESSION_AUDIT.md) — exact role PR heads refreshed; #400 latest docs head `086db5d0`, source/test `85b68c2f`, ESP32 input-only-relay mutation survived exact-source Poll; new docs-head Poll/Native/Build queued; COE route manifest direct retrieval blocked; private registry v11 not recovered; #266 remains 0-of-7; production NO-GO.
+HARDWARE #400 post-check: docs head `67bfaf6f`, source/test `f0b76603`; exact-source Poll PASS, Native synthetic LAB PASS, Full/Build nonterminal. See [UTC22 audit and post-check](PHX_MASTER_UTC22_20261202_LIVE_ROLE_CI_AND_HW400_MUTATION_REGRESSION_AUDIT.md#post-check-correction--hardware-400-owner-fix-and-exact-head-ci-2026-12-02t224808z).
 
-<!-- PHX-MASTER-20261202T22Z-HW400-MUTATION-REGRESSION-AND-LIVE-CI-001:INDEX:END -->
+<!-- PHX-MASTER-20261202T22Z-HW400-POSTCHECK-001:INDEX:END -->
 

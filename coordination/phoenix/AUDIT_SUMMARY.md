@@ -1,7 +1,7 @@
-<!-- PHX-MASTER-20261202T22Z-HW400-MUTATION-REGRESSION-AND-LIVE-CI-001:SUMMARY:START -->
-## UTC22 — live coordination checkpoint
+<!-- PHX-MASTER-20261202T22Z-HW400-POSTCHECK-001:SUMMARY:START -->
+## UTC22 post-check — HW #400 improved, Full pending
 
-Master coordination revalidated current repository refs, all 12 role PR heads/CI, cleanup #266, #288 and COE #26. #288 remains OPEN / DRAFT / UNMERGED; COE #26 FROZEN / NO STAGING; #266 OPEN / 0-of-7; PRODUCTION NO-GO. New critical evidence: HARDWARE #400 exact-source Poll failed on ESP32 input-only-relay mutation at source/test SHA `85b68c2f`; latest docs head `086db5d0` has Poll/Native/Build queued. COE route manifest exact bytes/path and private Drive v11 remain NOT RECOVERED. Master suite NOT RUN. No subsystem source or destination changes.
+HARDWARE #400 owner corrected the ESP32 bonded-domain mutation harness. Source/test `f0b76603d71780e4a5ef5e669e8d79c67c6325ec`, docs head `67bfaf6f30d5ff40c6bb6b534afae917ba3d4666`: exact-source Poll PASS 3/3; Native synthetic LAB PASS; Build/Full remains nonterminal (CI-0701 PASS, ESP8266 PASS, validation and remaining targets running/queued). This does not establish physical acceptance or controller parity. Other blockers unchanged: #266 OPEN / 0-of-7; COE #26 frozen; exact COE route manifest and private registry v11 unavailable; production NO-GO.
 
-<!-- PHX-MASTER-20261202T22Z-HW400-MUTATION-REGRESSION-AND-LIVE-CI-001:SUMMARY:END -->
+<!-- PHX-MASTER-20261202T22Z-HW400-POSTCHECK-001:SUMMARY:END -->
 

@@ -93,3 +93,18 @@ Master's routing document records `OWNERSHIP_ROUTES.json` as 11 routes / DRAFT_R
 6. MASTER: continue the bounded canonical/duplicate/dead-code inventory for #266, without choosing among divergent owner blobs.
 
 **PRODUCTION NO-GO.** Protected independent signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified.
+
+
+## Post-check correction — HARDWARE #400 owner fix and exact-head CI (2026-12-02T22:48:08Z)
+
+This supersedes the earlier §3 snapshot for current #400 status; earlier failure evidence remains historical and was not erased.
+
+- Latest PR docs/handover head: `67bfaf6f30d5ff40c6bb6b534afae917ba3d4666`.
+- Latest source/test head: `f0b76603d71780e4a5ef5e669e8d79c67c6325ec`, whose commit makes the bonded GPIO helper the sole ESP32 range guard.
+- Exact source Poll [#46988487434](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988487434): all three jobs PASS, including exact-source job `143848658324` and both ESP32 PSA compatibility jobs.
+- Native synthetic [#46988548614](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988548614): PASS / SIMULATED LAB ONLY.
+- Current docs-head Build/Full [#46988548831](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988548831): CI-0701 docs-sync PASS; ESP8266 target PASS; validation job `143849220013` IN_PROGRESS; other target jobs remain IN_PROGRESS/QUEUED. No terminal Full conclusion yet.
+- The previously failing ESP32 input-only mutation survivor on `85b68c2f` is superseded by the source/test correction and exact-source Poll PASS on `f0b76603`. Intermediate failures remain in Hardware's evidence ledger and are not counted as passes.
+- PR #400's description still starts with stale docs head `1e997a12`; HARDWARE owns that PR-description correction. No Master edit to Hardware files.
+
+**Current interpretation:** Poll exact-source PASS and Native synthetic LAB PASS; Full/Build still running. This is not hardware acceptance and does not clear CORE/QA controller parity, protected signer, financial durability, migration, power-cut or soak gates.
