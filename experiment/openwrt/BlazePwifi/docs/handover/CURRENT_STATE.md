@@ -1,17 +1,19 @@
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:START -->
-## PHX-HARDWARE UTC13 — quarantine prefix/read failure regression (CI VERIFIED / FULL HANDOVER SYNC REQUIRED)
+## PHX-HARDWARE UTC13 — quarantine prefix/read-failure regression (FOCUSED CI VERIFIED / FULL PARITY BLOCKED)
 
-- **Task ID:** null; self-selected Hardware-owned test hardening, no numeric Master assignment.
+- **Task ID:** null; self-selected Hardware-owned test hardening; no numeric Master assignment.
 - **PR:** #400 OPEN / DRAFT / UNMERGED. Branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`, base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Starting HEAD:** `161f956b0362022af3e81e6f6f34d4e54ae4bb0c`. **Source/test HEAD:** `de5bf5ff7277db9b36c0836533f9353e8c028126`.
-- **Change:** host fake-filesystem tests now inject a prefix read failure and an existing unterminated/torn tail; both must refuse append and preserve the existing bytes. Host scenarios: ESP8266 20 / ESP32 18. The quarantine source contract now enforces the torn-tail guard, prefix fingerprint, exact readback comparison, complete readback, short-write rejection and append/flush/close/check/readback ordering. Four new source mutations raise the quarantine contract total from 2 to 6.
-- **Poll #46888998686:** 3/3 PASS — exact-source `143487668967`, PSA 3.3.13 `143487669478`, PSA 4.0.0 `143487669504`. Exact-source log: 84 capture mutations rejected (42 per board); quarantine contract 6 mutations; host 20/18.
+- **Source/test SHA:** `de5bf5ff7277db9b36c0836533f9353e8c028126`; canonical docs checkpoint before terminal Full: `86e365e09d64a36dc45991e244a3bc356810f4fb`.
+- **Tests added:** fake-filesystem prefix read failure and existing torn-tail refusal, both preserving prior bytes. Host scenarios ESP8266 20 / ESP32 18. Quarantine contract now enforces torn-tail, prefix fingerprint, readback bytes/exhaustion, short-write check and write/flush/close/check/readback order; four new mutations, six total.
+- **Poll #46888998686:** 3/3 PASS; exact-source `143487668967`, PSA3.3.13 `143487669478`, PSA4.0.0 `143487669504`. Logs: 84 capture mutations rejected (42/board), quarantine contract 6 mutations, host 20/18.
 - **Native #46888998648:** job `143487669644` PASS — SIMULATED / LAB ONLY.
-- **Full #46888998574:** validation job `143487806580` failed mandatory handover freshness step 3 because the root PROJECT_HANDOVER checkpoint predates `coin_pulse_capture_drain_mutations.py` and `coin_pulse_capture_source_contract.py`. Target jobs were still running; no target matrix result is claimed. Prior Master Full #46881879617 failed controller parity after 14/14 targets; the current run did not reach parity.
-- **Scope:** tests/contracts only; no runtime firmware, controller API, financial ledger, replay, relay, signer, witness or migration changes.
-- **Limit:** local quarantine is diagnostic and uncredited; no fsync/atomicity/power-loss guarantee. Physical GPIO, LittleFS recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Coin/relay DENIED.
-- **Status:** focused Hardware Poll CI VERIFIED; Native SIMULATED; Full freshness BLOCKED pending handover synchronization; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
-- **NEXT EXACT ACTION:** synchronize PROJECT_HANDOVER, CURRENT_STATE and CHANGE_LEDGER at this source SHA, then rerun exact-head Full. Do not touch controller consumer semantics until CORE publishes the authenticated response contract and QA independently reviews parity.
+- **First Full #46888998574:** freshness failed step 3; all 14/14 target jobs passed, parity not reached.
+- **After docs sync:** Poll #46889759363 3/3 PASS; Native #46889759301 job `143490336615` PASS, LAB ONLY. Full #46889759333 freshness PASS; Controller protocol parity step 14 FAILED in validation job `143490471556`; all 14/14 target/platform jobs PASS, including Android `143490471613`; downstream release/simulation/signing jobs skipped.
+- **Parity audit:** candidate ESP8266/ESP32 sketches have 0 `config_revision` occurrences; current main has 1 each; unchanged `tests/controllers.sh` requires the field. No approved `response_sig` exists in main or candidate. CORE owns producer semantics/golden vectors; QA owns independent assertions; Hardware owns consumer only after approval.
+- **Scope:** test/contract and handovers only; no runtime firmware, API, financial ledger, replay, relay, signer, witness or migration changes.
+- **Limits:** local quarantine is diagnostic only, not crash-atomic or a financial ledger. Physical GPIO, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak NOT TESTED. Coin/relay DENIED.
+- **Status:** focused Poll CI VERIFIED; Native SIMULATED; Full validation FAILED at shared controller parity after freshness passed and 14/14 target builds passed; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+- **NEXT EXACT ACTION:** CORE publishes authenticated register/poll response contract and golden vectors; QA independently reconciles parity; MASTER coordinates; Hardware then implements only approved consumer changes and repeats Poll/Native/Full.
 
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:END -->
 

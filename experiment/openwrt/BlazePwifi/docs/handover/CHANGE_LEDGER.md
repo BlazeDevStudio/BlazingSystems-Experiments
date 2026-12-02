@@ -5030,3 +5030,15 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Full:** #46888998574 validation job 143487806580 failed step 3 mandatory handover freshness; target jobs were still running at inspection. Prior Master Full #46881879617 failed controller parity after 14/14 targets. No current Full or hardware acceptance claim.
 - **Hazards / rollback:** no money, device, firmware runtime, API, relay, migration, signing, witness or release path touched. Revert only the two test/contract files if review finds a false assertion; no device/data rollback.
 - **NEXT ACTION:** synchronize all canonical handovers at this SHA and rerun Full. Keep PR #400 DRAFT/unmerged, coin/relay DENIED, and local quarantine classified as diagnostic only.
+
+
+## 2026-12-02 21:03 Asia/Manila — UTC13 terminal Full parity result
+
+- **Task:** `PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001`; PR #400 OPEN/DRAFT/UNMERGED; source/test SHA `de5bf5ff7277db9b36c0836533f9353e8c028126`; docs-head tested `86e365e09d64a36dc45991e244a3bc356810f4fb`.
+- **Focused Poll:** #46888998686 PASS 3/3 (exact-source 143487668967; PSA3.3.13 143487669478; PSA4.0.0 143487669504). Exact-source: 84 capture mutations rejected (42/board), quarantine contract 6 mutations, host 20 ESP8266 / 18 ESP32.
+- **Native:** #46888998648 job 143487669644 PASS — SIMULATED / LAB ONLY.
+- **Docs-head Poll/Native:** #46889759363 PASS 3/3; #46889759301 job 143490336615 PASS — SIMULATED / LAB ONLY.
+- **Docs-head Full:** #46889759333. Mandatory freshness, HND-0700, CI-0701 and validation steps 1–13 PASS; Controller protocol parity step 14 FAILED in job 143490471556. All 14/14 target/platform jobs PASS, including Android 143490471613. Downstream update bundle, V04 simulations, signing, candidate, prerelease and release jobs skipped. This is not a Full acceptance.
+- **Parity cause:** candidate ESP8266/ESP32 sketches contain no `config_revision`; current main has one each; unchanged `tests/controllers.sh` requires it. Neither main nor candidate exposes an approved `response_sig`. Shared CORE/QA ownership; no placeholder or ad-hoc API was added.
+- **Scope/rollback:** no runtime firmware, controller, finance, replay, relay, signer, witness or migration change. Revert only the host test and source-contract commit if QA finds a false positive. No physical state or customer data touched.
+- **NEXT ACTION:** CORE publishes canonical authenticated register/poll response bytes and golden vectors; QA independently reconciles parity; MASTER coordinates. Hardware implements only the approved consumer, then repeats exact-head Poll/Native/Full. Keep coin/relay denied and PR #400 DRAFT.

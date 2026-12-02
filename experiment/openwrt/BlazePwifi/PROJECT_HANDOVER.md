@@ -1,31 +1,33 @@
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:PROJECT:START -->
-## PHX-HARDWARE UTC13 — quarantine torn-prefix and read-failure regression (CI VERIFIED / FULL HANDOVER REFRESH REQUIRED)
+# PHX-HARDWARE UTC13 — quarantine torn-prefix/read-failure regression (FOCUSED CI VERIFIED / FULL PARITY BLOCKED)
 
-- **Task ID:** null — self-selected Hardware-owned regression hardening; no numeric Master assignment.
-- **Repository / PR:** [BlazeDevStudio/BlazingSystems-Experiments #400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
 - **Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Source/test commit:** `de5bf5ff7277db9b36c0836533f9353e8c028126`; parent `161f956b0362022af3e81e6f6f34d4e54ae4bb0c`.
+- **Source/test commit:** `de5bf5ff7277db9b36c0836533f9353e8c028126`; **docs checkpoint:** `86e365e09d64a36dc45991e244a3bc356810f4fb`.
 
 ### Actual changes
-- `tests/host/coin_pulse_capture_host_test.cpp`: added deterministic fake-filesystem read failure injection; verifies an existing unterminated/torn quarantine tail is rejected without appending; verifies a prefix read failure is rejected without modifying existing bytes. Host totals are ESP8266 **20** scenarios and ESP32 **18**.
-- `esp8266/BlazePwifiVendo/coin_pulse_quarantine_contract.py`: clarified the contract as **bounded local** quarantine, not durable accounting; asserts the torn-tail check, prefix fingerprint, readback byte comparison, readback exhaustion, short-write rejection, and write/flush/close/check/readback order.
-- Added four source-contract failure injections: torn-tail guard removed, short-write guard removed, readback byte comparison removed, and existing-prefix fingerprint check removed. Total source-contract quarantine mutations: **6**.
-- No runtime `.ino/.h`, controller API, accounting, replay, relay, signer, witness, or migration behavior changed.
+- Host fake filesystem can inject a read failure while fingerprinting the existing local quarantine prefix.
+- Added host tests proving an existing unterminated/torn tail and a prefix read failure both reject append and preserve the existing bytes.
+- Quarantine source contract now checks torn-tail refusal, prefix fingerprint, exact readback byte comparison, readback exhaustion, short-write rejection, and write/flush/close/check/readback order.
+- Four new source-contract mutations reject removal of the torn-tail guard, short-write guard, readback byte comparison, and prefix fingerprint comparison. Total quarantine source-contract mutations: **6**.
+- Host scenarios: **20 ESP8266 / 18 ESP32**.
+- No runtime `.ino/.h`, controller API, accounting, replay, relay, signer, witness or migration behavior changed.
 
-### Exact-head evidence — source/test SHA `de5bf5ff7277db9b36c0836533f9353e8c028126`
-- Hardware Poll [#46888998686](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998686): **3/3 PASS** — exact-source job `143487668967`, ESP32 PSA 3.3.13 `143487669478`, ESP32 PSA 4.0.0 `143487669504`.
-- Exact-source log: **84/84** capture mutations rejected (42 per board); quarantine source contract **6 mutations**; compiled host tests **20 ESP8266 / 18 ESP32**.
+### Exact-head CI
+- Hardware Poll [#46888998686](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998686): **3/3 PASS** — exact-source `143487668967`, ESP32 PSA 3.3.13 `143487669478`, PSA 4.0.0 `143487669504`. Exact-source log: **84/84** capture mutations rejected (42 per board), quarantine contract 6 mutations, host 20/18.
 - Native synthetic [#46888998648](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998648), job `143487669644`: PASS — **SIMULATED / LAB ONLY**.
-- Full build [#46888998574](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998574), validation job `143487806580`: FAILED at mandatory handover freshness step 3. The gate identifies `coin_pulse_capture_drain_mutations.py` and `coin_pulse_capture_source_contract.py` as newer than the root `PROJECT_HANDOVER.md` checkpoint `92353667d9356ca45f5d0a0ecb9bba10e258f613`. Target jobs were still running at inspection; no target-matrix pass is claimed for this run.
-- Prior Master exact-Full audit [#46881879617](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46881879617) reached and failed controller protocol parity after 14/14 target builds; current run #46888998574 did not reach parity because handover freshness failed first.
+- The first Full [#46888998574](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998574) validation failed mandatory handover freshness step 3. All 14/14 target jobs later passed; this run did not reach parity.
+- After canonical handover sync at `86e365e`, docs-head Poll [#46889759363](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46889759363) passed **3/3** (exact-source `143490335790`, PSA3.3.13 `143490336184`, PSA4.0.0 `143490336619`); Native [#46889759301](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46889759301), job `143490336615`, PASS — SIMULATED / LAB ONLY.
+- Docs-head Full [#46889759333](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46889759333): mandatory handover freshness step 3 PASS; HND-0700, CI-0701 and validation steps 1–13 PASS; **Controller protocol parity step 14 FAILED** in validation job `143490471556`. All **14/14 target/platform jobs PASS**, including Android `143490471613`. Downstream update bundle, V04 simulations, production signing, candidate gate, prerelease and release publication skipped after parity failure.
+
+### Controller parity boundary
+At exact docs head `86e365e`, current main ESP8266/ESP32 sketches each contain one `config_revision` read; PR #400 candidate sketches contain zero. Unchanged `tests/controllers.sh` requires that token. Neither main nor candidate has an approved `response_sig` field. This is a shared CORE producer-contract / QA assertion dependency; Hardware must not add a placeholder revision or invent a signature.
 
 ### Evidence boundary / safety
-- The quarantine file is an uncredited local diagnostic record. Append/flush/close/readback checks are **not** fsync, atomic replacement, flash power-loss proof, a receipt, a replay authority, or a financial ledger.
-- The new fake-filesystem tests are **SIMULATED**. LittleFS reset/power-loss recovery, physical GPIO/electrical behavior, 150 power cuts, and 30-device/24-hour soak remain **NOT TESTED**.
-- Coin admission and relay activation remain **DENIED**. No physical flash, reset, live money, migration, merge, release, or deployment.
+The quarantine log is a bounded local diagnostic record, not an authoritative receipt, replay store, crash-atomic financial ledger, fsync guarantee or power-loss proof. New fake-filesystem cases are SIMULATED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts, and 30-device/24-hour soak remain NOT TESTED. Coin admission and relay activation remain DENIED. No flash, reset, live money, migration, merge, release or deployment.
 
 ### Next exact action
-Synchronize this source/test SHA into all three canonical handovers, then rerun exact-head Full so it passes freshness and reaches the independent controller parity gate. CORE owns the authenticated register/poll response contract and golden vectors; QA owns independent parity review; Hardware changes no consumer API until approved.
+CORE publishes the authenticated register/poll response contract, canonical signed bytes and golden vectors; QA independently reconciles the parity assertion; MASTER coordinates the stack. Hardware implements only the approved consumer and repeats exact-head Poll/Native/Full. Keep #400 DRAFT and unmerged.
 
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:PROJECT:END -->
 
