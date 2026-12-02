@@ -2952,3 +2952,13 @@ The post-checkpoint Full run is the authoritative next integration result. Its e
 - Native synthetic journal run `46880725879` passed. Full build run `46880716818` passed the mandatory handover freshness gate and static/security checks, then failed the independent Controller protocol parity gate. Target jobs were still running at the time of this checkpoint; no full target-matrix pass is claimed.
 - The earlier Poll failure at `46880018432` remains recorded: the old source contract did not recognize the new overflow epoch. The follow-up source contract and mutation harness were updated; the next exact-head Poll run must prove them.
 - The firmware remains deny-only. No credit, receipt, relay enable, finance, replay, migration, signer, physical flash, power-cut or hardware acceptance is authorized.
+
+
+## PHX-HARDWARE UTC12 follow-up 2 — mutation harness reconciliation
+
+- Source/contract commit under test: `503f17cf409bcccd471f66fd018ae732e377084f`.
+- Poll run `46881220586`: ESP32 PSA 3.3.13 and 4.0.0 jobs PASS; exact-source FAILED in the stale admission mutation harness, which still expected pre-quarantine `failClosedCoinCapture` messages and a return immediately adjacent to the call. The new source contract and module path-coverage checks passed before that failure; host quarantine tests were not reached.
+- Native synthetic journal run `46881220371`: PASS (lab only).
+- Full build run `46881220402`: CI docs-sync job PASS; validation and target jobs were still in progress at this checkpoint. The preceding Full run `46880716818` passed handover freshness but failed Controller protocol parity. No Full workflow or target-matrix pass is claimed.
+- Follow-up updates the admission and fail-closed mutation harnesses to target the new quarantine-before-ack branches and outer fail-closed returns. It does not weaken the deny-only gate.
+- Next exact action: rerun Poll/Full at the new head; verify the new quarantine source contract and host tests execute; inspect every exact-SHA job/log before making any acceptance claim.

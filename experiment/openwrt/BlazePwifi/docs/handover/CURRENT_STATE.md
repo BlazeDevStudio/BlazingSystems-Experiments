@@ -124,11 +124,12 @@ Only Python source-contract/mutation tests, a Python comment, and Hardware hando
 PHX-QA and PHX-CORE resolve the authenticated controller parity contract and golden vectors. PHX-HARDWARE requests independent review of the branch-return invariant and waits for the approved response contract before changing any consumer behavior. Keep #398 DRAFT/unmerged.
 ## NEXT EXACT ACTION
 
-1. Revalidate the follow-up Hardware commit with the exact-source Poll workflow, including the new queue/quarantine host tests and both ESP32 PSA target builds.
-2. Inspect the Full workflow independently; controller register/poll parity remains a separate CORE/QA blocker and must not be patched with guessed signatures.
-3. Request independent PHX-QA review of the quarantine format, failure paths and source/host tests. Keep PR #400 DRAFT and all coin/relay admission denied.
-4. Obtain the private v11 Drive registry through an authenticated Drive read path before claiming registry/provenance synchronization.
-5. Keep physical GPIO, LittleFS power-cut, 150-cut, 30-device/24-hour and electrical recovery gates NOT TESTED until noncustomer hardware evidence exists.
+1. Revalidate the follow-up admission/fail-closed mutation harness on the exact new Hardware head; require the quarantine host tests and source contract to execute.
+2. Inspect the current Full workflow's validation and target jobs; controller register/poll parity remains a separate CORE/QA blocker.
+3. Request independent PHX-QA review of local quarantine semantics, append/readback failure behavior and queue/overflow races.
+4. Keep PR #400 DRAFT, preserve #239/#254/#283 stacks, and keep coin admission/relay denied.
+5. Obtain the private v11 registry through an authenticated Drive read path before claiming registry/provenance synchronization.
+6. Keep physical GPIO, LittleFS power-cut, 150-cut, 30-device/24-hour and electrical recovery gates NOT TESTED until noncustomer evidence exists.
 ## PHX-HARDWARE UTC02 — denied-pulse fallthrough regression guard
 
 **Status: IN PROGRESS / PR #397 DRAFT / UNMERGED**  
@@ -3036,3 +3037,13 @@ Verify the post-handover Full workflow on this commit. If freshness passes, pres
 - Native synthetic journal run `46880725879` passed. Full build run `46880716818` passed the mandatory handover freshness gate and static/security checks, then failed the independent Controller protocol parity gate. Target jobs were still running at the time of this checkpoint; no full target-matrix pass is claimed.
 - The earlier Poll failure at `46880018432` remains recorded: the old source contract did not recognize the new overflow epoch. The follow-up source contract and mutation harness were updated; the next exact-head Poll run must prove them.
 - The firmware remains deny-only. No credit, receipt, relay enable, finance, replay, migration, signer, physical flash, power-cut or hardware acceptance is authorized.
+
+
+## PHX-HARDWARE UTC12 follow-up 2 — mutation harness reconciliation
+
+- Source/contract commit under test: `503f17cf409bcccd471f66fd018ae732e377084f`.
+- Poll run `46881220586`: ESP32 PSA 3.3.13 and 4.0.0 jobs PASS; exact-source FAILED in the stale admission mutation harness, which still expected pre-quarantine `failClosedCoinCapture` messages and a return immediately adjacent to the call. The new source contract and module path-coverage checks passed before that failure; host quarantine tests were not reached.
+- Native synthetic journal run `46881220371`: PASS (lab only).
+- Full build run `46881220402`: CI docs-sync job PASS; validation and target jobs were still in progress at this checkpoint. The preceding Full run `46880716818` passed handover freshness but failed Controller protocol parity. No Full workflow or target-matrix pass is claimed.
+- Follow-up updates the admission and fail-closed mutation harnesses to target the new quarantine-before-ack branches and outer fail-closed returns. It does not weaken the deny-only gate.
+- Next exact action: rerun Poll/Full at the new head; verify the new quarantine source contract and host tests execute; inspect every exact-SHA job/log before making any acceptance claim.

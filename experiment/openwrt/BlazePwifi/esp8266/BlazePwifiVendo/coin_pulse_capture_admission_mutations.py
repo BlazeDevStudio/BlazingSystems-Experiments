@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Failure injections for poll deferral, admission denial, and fail-closed behavior."""
+"""Failure injections for poll deferral, quarantine-before-ack, and deny-only behavior."""
 
 from firmware_source_extract import extract_function
 from coin_pulse_capture_fail_closed_mutations import verify_fail_closed_return_mutations
@@ -21,22 +21,14 @@ def verify_admission_mutations(source: str, header: str, board: str, tracked_exp
     tracked_expect_rejected("blocked-poll-post-deny-removed", missing_post_deny, header, board)
 
     fail_closed_calls = (
-        (
-            "target-mismatch-not-fail-closed",
-            'failClosedCoinCapture("CRITICAL: captured pulse target changed; admission disabled.");',
-        ),
-        (
-            "journal-write-not-fail-closed",
-            'failClosedCoinCapture("CRITICAL: failed to persist captured coin pulse; relay disabled.");',
-        ),
-        (
-            "pending-capacity-not-fail-closed",
-            'failClosedCoinCapture("CRITICAL: captured coin pulses exceed pending event limit; admission disabled.");',
-        ),
-        (
-            "pending-ready-not-fail-closed",
-            'failClosedCoinCapture("CRITICAL: pulse arrived while a prior coin event awaits reconciliation; admission disabled.");',
-        ),
+        ("overflow-not-fail-closed", 'failClosedCoinCapture("CRITICAL: ISR queue overflow recorded in quarantine; coin admission disabled for manual reconciliation.");'),
+        ("pending-ready-not-fail-closed", 'failClosedCoinCapture("CRITICAL: pulse arrived while a prior event awaits reconciliation; new edges quarantined; no credit.");'),
+        ("denied-pulse-not-fail-closed", 'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; durable quarantine recorded; no credit.");'),
+        ("multiple-groups-not-fail-closed", 'failClosedCoinCapture("CRITICAL: multiple pulse groups arrived before reconciliation; all captured edges quarantined.");'),
+        ("pending-capacity-not-fail-closed", 'failClosedCoinCapture("CRITICAL: captured pulses exceed pending capacity; quarantine recorded; no credit.");'),
+        ("target-mismatch-not-fail-closed", 'failClosedCoinCapture("CRITICAL: captured pulse target changed; quarantine recorded; admission disabled.");'),
+        ("journal-write-not-fail-closed", 'failClosedCoinCapture("CRITICAL: pending journal write failed; captured edges quarantined; manual reconciliation required.");'),
+        ("queue-ack-not-fail-closed", 'failClosedCoinCapture("CRITICAL: durable pending journal committed but ISR queue acknowledgement failed; no dispatch; manual reconciliation required.");'),
     )
     for label, call in fail_closed_calls:
         if call not in source:
@@ -54,34 +46,22 @@ def verify_admission_mutations(source: str, header: str, board: str, tracked_exp
         header,
         board,
     )
-    denied_pulse_latch = 'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");'
-    if denied_pulse_latch not in source:
-        raise AssertionError(f"{board}: denied-pulse fail-closed mutation anchor missing")
-    tracked_expect_rejected(
-        "denied-pulse-not-fail-closed",
-        source.replace(denied_pulse_latch, 'Serial.println("missing denied-pulse latch");', 1),
-        header,
-        board,
-    )
 
-    denied_pulse_return = (
-        'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");\n'
-        '    return;'
-    )
-    if denied_pulse_return not in source:
-        raise AssertionError(f"{board}: denied-pulse return mutation anchor missing")
-    denied_pulse_fallthrough = source.replace(
-        denied_pulse_return,
-        'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");',
-        1,
-    )
-    tracked_expect_rejected(
-        "denied-pulse-fallthrough-after-fail-closed",
-        denied_pulse_fallthrough,
-        header,
-        board,
-    )
+    storage_helper = extract_function(source, "void failClosedCoinCaptureStorage(")
+    for label, old, new in (
+        ("storage-fault-does-not-disable-fs", "fsReady=false;", "fsReady=true;"),
+        ("storage-fault-does-not-latch-processor", "coinCapturePersistenceFault=true;", "coinCapturePersistenceFault=false;"),
+    ):
+        weakened_storage = storage_helper.replace(old, new, 1)
+        if weakened_storage == storage_helper:
+            raise AssertionError(f"{board}: storage fail-closed mutation setup failed: {label}")
+        tracked_expect_rejected(
+            label,
+            source.replace(storage_helper, weakened_storage, 1),
+            header,
+            board,
+        )
 
-    fail_closed_return_mutations = verify_fail_closed_return_mutations(
-        source, header, board, tracked_expect_rejected
-    )
+    return_mutations = verify_fail_closed_return_mutations(source, header, board, tracked_expect_rejected)
+    if return_mutations < 9:
+        raise AssertionError(f"{board}: expected snapshot/ack and seven disposition branch return mutations, got {return_mutations}")

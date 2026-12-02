@@ -45,4 +45,14 @@ Re-run exact-head Poll and Full workflows after the follow-up contract/handover 
 - Poll run [46880725848](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46880725848) failed in the module path-coverage mutation because the workflow listed the ESP32 capture header twice. This is a test-harness/path-filter defect, not a firmware acceptance result.
 - Native run [46880725879](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46880725879) passed.
 - Full run [46880716818](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46880716818) passed handover freshness and static/security checks but failed Controller protocol parity; target matrix was still in progress. No target-matrix pass is claimed.
-- Next action: remove the duplicate path, include the quarantine files in the workflow path-coverage contract, then rerun Poll/Full at the new exact head. Keep PR #400 DRAFT and all admission denied.
+- Next action: update the admission/fail-closed mutation harness to cover the new quarantine-before-ack branch structure, then rerun Poll/Full at the new exact head. Keep PR #400 DRAFT and all admission denied.
+
+
+## PHX-HARDWARE UTC12 follow-up 2 — mutation harness reconciliation
+
+- Source/contract commit under test: `503f17cf409bcccd471f66fd018ae732e377084f`.
+- Poll run `46881220586`: ESP32 PSA 3.3.13 and 4.0.0 jobs PASS; exact-source FAILED in the stale admission mutation harness, which still expected pre-quarantine `failClosedCoinCapture` messages and a return immediately adjacent to the call. The new source contract and module path-coverage checks passed before that failure; host quarantine tests were not reached.
+- Native synthetic journal run `46881220371`: PASS (lab only).
+- Full build run `46881220402`: CI docs-sync job PASS; validation and target jobs were still in progress at this checkpoint. The preceding Full run `46880716818` passed handover freshness but failed Controller protocol parity. No Full workflow or target-matrix pass is claimed.
+- Follow-up updates the admission and fail-closed mutation harnesses to target the new quarantine-before-ack branches and outer fail-closed returns. It does not weaken the deny-only gate.
+- Next exact action: rerun Poll/Full at the new head; verify the new quarantine source contract and host tests execute; inspect every exact-SHA job/log before making any acceptance claim.
