@@ -1,3 +1,15 @@
+## 7.86 — exact-head Full terminal failure remains controller parity (PHX-MASTER UTC14 post-checkpoint, 2026-12-02)
+
+A current-head run must not remain labelled “in progress” after its job inventory reaches terminal state.
+
+- HARDWARE #400 current docs head `e17685709f77adb483b02b142db7b923927b4857`: Poll #46901335008 PASS; Native #46901335374 PASS / LAB ONLY; Full #46901335313 terminal FAIL at validation job 143531822589, step 14 `Controller protocol parity`.
+- The Full job inventory now shows all 14/14 target/platform jobs SUCCESS, including Android. This supersedes the earlier 13/14 snapshot. Handover freshness, HND-0700 and CI-0701 passed before the parity assertion. Downstream release/signing jobs were skipped.
+- Main `tests/controllers.sh` still requires literal `config_revision`; the main controller helper emits that field in nested controller JSON, but main Vendo register/poll responses do not provide an approved authenticated controller response envelope. Member-specific response signatures are not controller receipts.
+- CORE's v1 `config_auth` proposal remains LAB-only, hard-codes admission false, lacks immutable device/owner/window-kind binding and independent protected freshness/anti-rollback. It is not consumed by #400 and is not a production contract.
+- Ownership remains CORE producer/golden vectors; QA independent semantic parity; HARDWARE consumer and physical acceptance; MASTER coordination. Do not add dummy fields, invent signatures, reuse member signatures, weaken parity or enable coin/relay admission.
+
+---
+
 ## 7.85 — latest HARDWARE handover-only successor does not clear controller parity (PHX-MASTER UTC13 post-checkpoint, 2026-12-02)
 
 - HARDWARE #400 advanced from docs head `2308d4e90b3badf8e644ff7212cbf0685466c43b` to `a561bcd7f2b1470417a1284d222af2b78effd3ae`. The successor changes five handover/ledger files only; no firmware/runtime source changed. Source/test commit remains `de5bf5ff7277db9b36c0836533f9353e8c028126`.
