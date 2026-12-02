@@ -34,7 +34,7 @@ No ESP8266 runtime behavior changed. Existing default ESP32 pins (coin 27, LED 2
 
 ## Verification
 
-- Test-first RED Actions: NOT OBSERVED. The GitHub connector returned no push or pull_request workflow runs for the test-only commit `9c2a35f...`; no workflow-dispatch action is available.
+- Test-first RED: Poll push [#46986937839](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46986937839) and PR Poll [#46986946476](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46986946476) failed as intended at the C++ host pin test: `begin()` accepted newly listed ESP32 package-hole GPIO values. Exact-source jobs `143843123963` and `143843156501`; the failure is the regression reproduction, not a target build result.
 - Final exact-head Poll/Native/Full: NOT RUN / NOT OBSERVED at handover creation.
 - Host C++ compilation: NOT RUN in this runtime.
 - Required next verification: exact-head Poll must compile and execute `coin_pulse_capture_host_test.cpp` for both ESP8266 and ESP32, then inspect source-contract and runtime-pin lab steps. Do not call this CI VERIFIED until run/job logs name the final source SHA.
@@ -44,3 +44,12 @@ No ESP8266 runtime behavior changed. Existing default ESP32 pins (coin 27, LED 2
 This is a source-level board-domain correction, not proof of a specific ESP32 module's exposed header wiring. GPIO16/17 can be module-reserved on some PSRAM variants; those module-specific restrictions still require per-target qualification. No physical pin probing or flashing was performed. Physical GPIO, electrical pulse, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
 
 **Next exact action:** verify exact final branch HEAD and obtain Poll/Native/Full Actions results; if Actions did not trigger, Master/maintainer must provide an authorized workflow run. Keep #400 DRAFT and coin/relay denied.
+
+## Follow-up harness correction
+
+The first source-contract rerun after the firmware change exposed a mutation-harness interaction: the negative-pin mutation removed the top-level lower-bound guard, but the new bonded-domain predicate duplicated `pin >= 0`, so the mutation remained rejected by the duplicate condition rather than by the guard under test. The bonded-domain expression now omits that duplicate lower bound; the top-level guard remains the single negative-pin authority. The runtime source-contract expectation was updated accordingly.
+
+- Header correction: `811e0d834fe17b4914d79d990ab39dd06485397f`
+- Contract correction: `e0dec71a1a4bbc96007bf61e04ee53e2d565baea`
+- The intermediate Poll failures at `a887b65344c2466aad9eadfd4eafd54c6af79eec` are retained as harness feedback, not a pass.
+- Final exact-head Poll on `e0dec71a1a4bbc96007bf61e04ee53e2d565baea` is NOT YET OBSERVED at this update.
