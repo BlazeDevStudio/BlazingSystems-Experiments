@@ -127,6 +127,7 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         raise AssertionError(f"{board}: snapshot must copy every retained timestamp before persistence")
     snapshot_copy_at = snapshot.find("events[i].atMs = _edgeTimes[i];")
     snapshot_lock_at = snapshot.find(lock_token)
+    unlock_token = "portEXIT_CRITICAL(&_mux);" if board == "ESP32" else "interrupts();"
     snapshot_unlock_at = snapshot.rfind(unlock_token)
     if not (0 <= snapshot_lock_at < snapshot_copy_at < snapshot_unlock_at):
         raise AssertionError(f"{board}: snapshot lock must cover timestamp copy before returning to persistence")
