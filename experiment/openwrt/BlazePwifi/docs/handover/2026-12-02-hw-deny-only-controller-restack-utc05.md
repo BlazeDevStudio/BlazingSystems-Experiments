@@ -47,3 +47,12 @@ IN_PROGRESS — pre-source handover committed before firmware/test edits. No sou
 }
 ```
 <!-- PHX-HW-20261202T05Z-DENY-ONLY-CONTROLLER-RESTACK:END -->
+## Test-first RED — deny-only contract added before firmware
+
+- Test-only commit: 05c7ae4002534b01513fffd9d80910ea49cfdd0b.
+- Exact-head PR Poll: [#46818910934](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46818910934), exact-source job 143247400258.
+- Exact-source step 6, source-extracted poll/startup-deny/GPIO writer regression, failed at `assert_pending_authority_hold()` because the current parent sketch has no `kControllerReceiptDispositionEnabled=false` authority hold. This is the expected RED before the firmware source change; it does not indicate a post-fix failure.
+- Earlier exact-source steps 1–5 passed, including exact checkout and append-only ledger prefix verification (`CHANGE_LEDGER_APPEND_ONLY_PASS`, base bytes 1,304,778; candidate bytes 1,305,297; appended 519).
+- ESP32 PSA 3.3.13 and 4.0.0 jobs were still installing cores at the time of this checkpoint; no terminal result is claimed.
+- Exact current #398 source baselines were read back: ESP8266 blob `979f5620dc360c3f705a8892b125ff4c8a00c01f`; ESP32 blob `35f98c19d7661e2e8684b8036a5d36acf6e250c6`. They match the Master UTC04 candidate pins.
+- Next: port the deny-only source gate to both sketches, preserving the disabled authority, register/poll-only HTTP allowlist, and pending evidence hold; then rerun Poll/Native/Full.
