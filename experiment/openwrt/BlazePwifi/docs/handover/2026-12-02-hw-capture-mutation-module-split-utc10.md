@@ -51,3 +51,35 @@ No runtime .ino/.h, controller/API schema, coin admission, relay, finance, journ
 ## Next exact action
 
 PHX-MASTER coordinates PHX-CORE and PHX-QA on the authenticated register/poll response contract and parity assertions. PHX-HARDWARE then implements only the approved consumer and reruns exact-head Poll and Full CI. Keep PR #400 DRAFT and unmerged.
+
+
+## UTC10 follow-up — Poll path-filter coverage regression
+
+**Activation time:** 2026-12-02T10:xxZ. This is an in-place UTC10 update; no second PHX-HARDWARE hourly checkpoint is being created.
+
+### Proven defect
+
+The capture module contract includes and imports `coin_pulse_capture_fail_closed_mutations.py`, but `.github/workflows/phx-hw-poll-preflight-inhibit.yml` did not include that exact file in its `pull_request.paths` filter. A change limited to the fail-closed mutation module could therefore bypass the focused Poll workflow.
+
+### Test-first reproduction
+
+- Test-first commit: `fb77211bba1310df5e169ebb3dddc9feffa2fa4a`.
+- Expected RED: [Poll #46864464368](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46864464368), exact-source job `143402023518`.
+- Exact diagnostic: `Poll workflow path filter omits required coin-capture inputs: experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_fail_closed_mutations.py`.
+
+### Fix and verified focused result
+
+- Fix commit: `0c0f76541d2f37a9d2b8af5cc997928f2131fa90`.
+- Added the omitted fail-closed mutation module to the Poll PR path filter.
+- Extended `coin_pulse_capture_module_contract.py` to require all 16 capture-lab source/test/workflow inputs in the Poll path filter and failure-inject removal of each required path.
+- [Poll #46864677789](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46864677789): exact-source job `143402776859` PASS; ESP32 PSA 3.3.13 job `143402777380` PASS; ESP32 PSA 4.0.0 job `143402777449` PASS — **3/3 PASS**.
+- Exact-source output: `POLL_PATH_FILTER_COVERAGE_PASS required=16 failure_injections=16`; module boundary PASS; capture mutations 80/80 rejected; ESP8266 host 16 scenarios; ESP32 host 14 scenarios; blocked-poll models 5; drain-race model 1.
+- [Native synthetic #46864677760](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46864677760), job `143402776918`: PASS, **SIMULATED / LAB ONLY**.
+
+### Full-workflow freshness note
+
+[Full/build run #46864677828](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46864677828), validation job `143403083915`, failed at step 3, **Mandatory handover freshness gate**, because this exact handover update had not yet been committed when that run started. Controller parity was skipped in that run; it is not evidence of a new parity result. Target jobs were still running at the time this note was written. A docs-head Full run is required after this update.
+
+### Scope and safety
+
+No runtime `.ino`/`.h`, controller/API contract, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. The fix only closes a CI trigger gap. Coin and relay remain DENIED. No hardware acceptance is inferred from host tests or CI.
