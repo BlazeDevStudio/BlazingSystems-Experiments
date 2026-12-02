@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:ROUTING:START -->
+## UTC21 — verified branch refs and stale route pin
+
+Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; Phoenix development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; Master `8b13d8d76c42214cc1cfab66d031de3aeb10f665`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`. PR #288 base remains `f4e8a891...`, one commit behind live main; no rebase. COE `OWNERSHIP_ROUTES.json` source pin remains stale at `f4e8a891...`, 11 routes / DRAFT_REVIEW_ONLY / Master target null. Do not repin or stage pending registry/owner review.
+
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:ROUTING:END -->
+
 <!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ROUTING:START -->
 ## UTC20 exact refs and routing / cleanup overlap
 

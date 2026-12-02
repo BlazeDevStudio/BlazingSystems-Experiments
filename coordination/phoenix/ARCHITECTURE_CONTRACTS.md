@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:ARCH:START -->
+## §7.91 — CI evidence must identify the tested source SHA separately from docs-only PR heads
+
+A role PR may advance its documentation/handover head without changing the source/test commit that produced an earlier CI result. The integration matrix must record both identities explicitly: (1) current PR branch/docs HEAD and (2) exact source/test/workflow/build-input SHA covered by each run. A result is reusable across a later docs-only commit only after changed-path/diff review proves no source, test, workflow, build input or generated artifact changed. Any such change invalidates inherited CI evidence and requires a fresh exact-head run. A docs-only Poll result does not supersede a terminal Full failure on the underlying source/test SHA. Synthetic LAB/host harness results remain separate from hardware acceptance. This is an evidence-accounting rule only; it grants no merge, release, migration, coin or relay authority.
+
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:ARCH:END -->
+
 <!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ARCH:START -->
 ## §7.90 — Shared PR paths require ancestry and blob-level reconciliation
 

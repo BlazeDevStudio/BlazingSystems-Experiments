@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:INDEX:START -->
+## UTC21 — 2026-12-02T21:39Z
+
+[PHX-MASTER UTC21 — exact-head CI identity and route-staleness audit](PHX_MASTER_UTC21_20261202_EXACT_HEAD_CI_IDENTITY_AND_ROUTE_STALENESS_AUDIT.md) — exact role-head Actions re-query; #400 docs head 1e997a12 / source-test cff36e76 with Poll PASS, Native synthetic LAB PASS, Full terminal parity FAIL after 14/14 target jobs; COE #26 frozen; stale ownership-route source pin recorded; #266 remains 0-of-7; Production NO-GO.
+
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:INDEX:START -->
 ## UTC20 — 2026-12-02T20:05Z
 

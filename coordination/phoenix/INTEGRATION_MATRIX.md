@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:MATRIX:START -->
+## UTC21 — exact-head integration matrix correction
+
+HARDWARE #400 current PR docs head `1e997a12e23d1c8a453411416c90c65e132f5cb1`, source/test SHA `cff36e7607e07ae03223f672f15f6133c3c41e08`. Docs-head Poll #46967594259 PASS 3/3; Native #46967594270 PASS / synthetic LAB only; Full #46967594433 terminal FAIL at Controller protocol parity (job 143773297567, step 14), despite 14/14 target jobs PASS. Downstream jobs skipped. Distinguish docs head from source/test SHA; do not report PR as green. COE #26 frozen; previous exact-tree counts carried forward, not rescanned. Cleanup #266 OPEN / 0-of-7.
+
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:MATRIX:END -->
+
 <!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:MATRIX:START -->
 ## UTC20 — exact-head integration and cleanup path-overlap matrix
 

@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:SUMMARY:START -->
+## UTC21 — coordination checkpoint
+
+PHX-MASTER completed live branch, PR, role CI and migration-route reconciliation. Master HEAD `8b13d8d76c42214cc1cfab66d031de3aeb10f665`; #288 OPEN / DRAFT / UNMERGED; #266 OPEN / 0-of-7; COE #26 FROZEN / NO STAGING; Production NO-GO. Exact role run results, current #400 docs/source SHA split, stale COE route pin and blockers are recorded in the UTC21 report. No subsystem source or destination changes. Master tests NOT RUN.
+
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:SUMMARY:END -->
+
 <!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:SUMMARY:START -->
 ## UTC20 — cleanup-first cross-PR path/blob overlap audit
 

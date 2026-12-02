@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:ROLE:START -->
+## UTC21 — live exact-head role/CI reconciliation
+
+Master branch HEAD `8b13d8d76c42214cc1cfab66d031de3aeb10f665`; PR #288 OPEN / DRAFT / UNMERGED. Current role-head results and exact run URLs are in [the UTC21 audit](PHX_MASTER_UTC21_20261202_EXACT_HEAD_CI_IDENTITY_AND_ROUTE_STALENESS_AUDIT.md). CORE #252 build PASS; RENTAL #289 build/native-auth PASS; RENTAL #328 build FAIL with focused API21/23, native-auth and APK identity PASS; PISONET #255 Windows Release PASS (physical COM untested); HARDWARE #254 focused checks PASS; #283/#383/#395 builds FAIL with their listed focused checks PASS; HARDWARE #400 docs head 1e997a12 / source-test cff36e76: Poll PASS, Native synthetic LAB PASS, Full terminal FAIL at Controller protocol parity after 14/14 target builds; QA #290 synthetic Windows Release PASS; QA #292 and RELEASE #291 have no exact-head runs. No subsystem source ownership changed.
+
+<!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:ROLE:END -->
+
 <!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ROLE:START -->
 ## UTC20 live role heads and cleanup overlap
 
