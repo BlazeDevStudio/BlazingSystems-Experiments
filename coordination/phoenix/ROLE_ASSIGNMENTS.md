@@ -1,3 +1,27 @@
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ROLE:START -->
+## UTC20 live role heads and cleanup overlap
+
+Master start HEAD 297ed88f57a7132528f3bc44b94fa3a31faabadb; PR #288 OPEN / DRAFT / UNMERGED. Exact role PR heads and current-head runs are recorded in PHX_MASTER_UTC20_20261202_ROLE_PR_PATH_OVERLAP_AND_CLEANUP_INVENTORY.md.
+
+| Role | PR | Exact HEAD | Current exact-head result |
+|---|---:|---|---|
+| CORE | #252 | c82705f2 | Build PASS |
+| RENTAL | #289 | 68928774 | Build + native-auth PASS |
+| RENTAL | #328 | 10fc200b | Build FAIL; focused API/auth/APK checks PASS |
+| PISONET | #255 | d01fd164 | Windows Release PASS; physical COM NOT TESTED |
+| HARDWARE | #254 | aeade756 | Build/Mbed TLS/synthetic/header focused checks PASS; lab only |
+| HARDWARE | #283 | 4dd0b01b | Build FAIL; quarantine readback PASS |
+| HARDWARE | #383 | 47dd4c91 | Poll + synthetic Native PASS; build FAIL |
+| HARDWARE | #395 | e9d6497c | Poll PASS; build FAIL; no exact-head Full run returned |
+| HARDWARE | #400 | cff36e76 | Poll + duplicate push Poll PASS; Native synthetic PASS; Full FAIL at Controller parity after 14/14 targets |
+| QA | #290 | 5c29d159 | Windows Release PASS; synthetic, not native COM |
+| QA | #292 | 75a3f66d | No exact-head run; stale base |
+| RELEASE | #291 | bf339a76 | No exact-head run |
+
+#266 remains OPEN / 0-of-7 accepted. CORE remains owner-reserved and untouched. No ownership was reassigned.
+
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ROLE:END -->
+
 <!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:HW400-POSTCHECK:START -->
 ## UTC19 post-checkpoint — HARDWARE #400 current-head terminal CI (2026-12-02T19:56Z)
 
