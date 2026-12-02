@@ -148,3 +148,8 @@ The expected jsQR test-vendor LICENSE path is not present in the current source 
 **PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified.
 
 No merge, rebase, retarget, release, flash, secret provisioning, real payment operation, physical test, financial migration or customer cutover occurred. Strict NO CODEX maintained.
+
+
+## Coordination artifact path correction
+
+The first UTC00 tree-write attempt placed these six new/updated blobs at repository-root paths because the Git tree was rooted at the repository root. A follow-up commit removed all six root entries and placed the same coordination artifacts under `coordination/phoenix/`. The initial commit remains in history; the final branch tree and PR changed-file list are rechecked after the corrective commit. No product or subsystem source path was changed.

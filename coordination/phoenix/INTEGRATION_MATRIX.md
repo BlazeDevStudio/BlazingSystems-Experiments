@@ -1,3 +1,48 @@
+## PHX-MASTER UTC00 — current-main route provenance and no-staging gate (2026-12-02T00:39:18Z)
+
+| Exact ref | SHA |
+|---|---|
+| Experiments main | `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` |
+| COE main | `a6513ab4412b4c014eee2863e45cbe32d06cb243` |
+| COE PR #26 candidate | `b382d233ff06c8791b1028bed3c617cc7b670d12` |
+| Master route manifest blob | `e4db324315a1b3543fec17a148fbf960170fcb29` |
+
+The 11-route manifest remains `DRAFT_REVIEW_ONLY`; source pin `f4e8a891...` DIFFERS from live main, destination candidate pin MATCHES #26. Current changed-path coverage is **102/205 explicit, 103 uncovered, 0 ambiguous**. No route repin or destination staging.
+
+### Current-main exact blob/mode comparison
+
+| Route | Source / destination | Exact | Derived | Missing | Destination-only |
+|---|---:|---:|---:|---:|---:|
+| CORE usr/lib | 15 / 20 | 6 | 9 | 0 | 5 |
+| CORE CGI | 1 / 1 | 0 | 1 | 0 | 0 |
+| RENTAL Android | 983 / 8 | 0 | 0 | 983 | 8 |
+| RENTAL server | 7 / 4 | 0 | 1 | 6 | 3 |
+| PISONET SoftTimer | 32 / 47 | 13 | 11 | 8 | 23 |
+| HARDWARE ESP32 | 3 / 1 | 0 | 1 | 2 | 0 |
+| HARDWARE ESP8266 | 3 / 1 | 0 | 1 | 2 | 0 |
+| QA tests | 38 / 19 | 1 | 3 | 34 | 15 |
+
+Source tree has 2,341 entries; candidate tree 286; neither recursive tree was truncated. These live-main counts are separate from the historical intake source commit `6d4c9b48`.
+
+### Candidate intake, test and license blockers
+
+- Intake source commit `6d4c9b48` and destination branch `feature/pisowifi-cleanup-stabilization` are stale versus current PR #26 branch `integration/ecosystem-nonproprietary-candidate-20261111`.
+- 61 historical runtime rows: 46 byte-identical / 15 derived, while summary says 47/14.
+- Intake flags source admission, full CI, hardware testing and release authorization all false. Migration plan still says G1/G2 resolved and 95% readiness; not accepted as evidence.
+- Five candidate workflows CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632.
+- Four license/notice files are exact matches. Five Phoenix-relevant source files are missing from destination: Android Launcher LICENSE + license.html, UI QRCode LICENSE, UI Tabler LICENSE, and source-root NOTICE.md. Expected jsQR test-vendor LICENSE is absent from current source tree and requires separate pinned dependency/license provenance.
+- No destination file was copied, moved, overwritten, cherry-picked or staged. COE #26 remains FROZEN / NO STAGING.
+
+### HARDWARE controller interface gate
+
+At #395 head `e9d6497c`, the unchanged controller test blob requires `config_revision` in both sketches; current candidate sketch blobs contain none. Poll #46773226289 PASS 3/3; Full #46773226282 fails at Controller parity step 14 after 14/14 target builds PASS. CORE/QA/HARDWARE retain their respective interface/test/consumer ownership. No positive coin or relay admission.
+
+**PRODUCTION NO-GO.** Independent signing/anti-rollback, crash-atomic finance, reversible migration, QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release remain unverified.
+
+[Full UTC00 audit](PHX_MASTER_UTC00_20261202_LIVE_ROLE_CI_COE26_ROUTE_AND_PARITY_AUDIT.md).
+
+---
+
 ## UTC23 — branch protection and current COE/role integration gates (2026-12-01T23:37:45Z)
 
 | Governance target | Live result |

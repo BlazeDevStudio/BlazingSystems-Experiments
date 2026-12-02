@@ -3755,3 +3755,17 @@ Additional exact path overlaps:
 
 **Disposition:** no source branch changed; COE #26 remains FROZEN / NO STAGING; PRODUCTION NO-GO.
 
+
+## 7.70 — controller revision parity remains an unresolved cross-role interface gate (2026-12-02T00:39:18Z)
+
+At HARDWARE PR #395 docs head `e9d6497cda49f7d7c49cda391a3d4dfc8737acd2`, the unchanged `experiment/openwrt/BlazePwifi/tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` is identical to Experiments main. Its ESP8266/ESP32 loop requires `grep -q 'config_revision' "$f"`. The candidate ESP8266 sketch blob `fb3adec70a518521971545691e9857055da87391` and ESP32 sketch blob `653a3a58ecb7b5c68bb3a0124601230b30a03fb3` each contain zero occurrences.
+
+The exact docs-head Poll #46773226289 passes 3/3. Full #46773226282 fails at Controller protocol parity step 14 after 14/14 target/platform builds pass. This is a source-level CI integration failure, not physical acceptance or proof of a complete authenticated protocol. The grep is lexical and must not be treated as semantic protocol verification.
+
+Ownership:
+- PHX-CORE owns the versioned authenticated register/poll/coin response contract and golden vectors.
+- PHX-QA owns independent semantic and deny-only assertion design.
+- PHX-HARDWARE owns consumer implementation and target builds.
+- PHX-MASTER owns only this interface record and cross-role reconciliation.
+
+Do not add a placeholder revision field, weaken the deny-only assertion, or enable coin/relay admission to satisfy CI. Status remains BLOCKED until the actual authenticated contract is implemented and independently verified. Physical/native acceptance and production gates remain separate.

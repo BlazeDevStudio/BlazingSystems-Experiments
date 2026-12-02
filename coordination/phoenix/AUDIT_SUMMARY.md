@@ -1,3 +1,15 @@
+## PHX-MASTER UTC00 — current-head revalidation (2026-12-02T00:39:18Z)
+
+- Master branch starting head `cd0cf87a546120a4f95fbca745209440903ce3be`; exact default/development/v0.6 and COE refs re-read. PR #288 OPEN / DRAFT / UNMERGED; no rebase/retarget.
+- HARDWARE #395 current docs head `e9d6497c`: Poll #46773226289 PASS 3/3; Full #46773226282 fails at Controller parity after 14/14 target builds PASS. Exact test/source blobs show `config_revision` absent from both candidate sketches while unchanged QA script requires it. CORE/QA/HARDWARE ownership preserved.
+- COE #26 current candidate `b382d233`: 102/205 explicit route coverage; 103 uncovered; source pin stale, destination pin matches. Live-main route/blob/test/license comparison recorded; five candidate workflows CANCELLED; FROZEN / NO STAGING.
+- Local exact-blob route-verifier unittest: 15/15 PASS; full Master suite/Actions NOT RUN.
+- Main/dev/v0.6 branch protection disabled; rulesets empty; Master protection NOT CHECKED.
+- Private Drive v11/newer corrections NOT_RECOVERED; no Drive read connector. CORE untouched. Cleanup #266 OPEN / 0-of-7. Strict NO CODEX. **PRODUCTION NO-GO.**
+- [Full report](PHX_MASTER_UTC00_20261202_LIVE_ROLE_CI_COE26_ROUTE_AND_PARITY_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC23 — branch protection, exact-head role CI and COE #26 tree revalidation (2026-12-01T23:37:45Z)
 
 - Master head before this audit: `c7f0b351d6fb4d4126b0fb26e45e4f7b2283dd16`; write scope remained `coordination/phoenix/` only.

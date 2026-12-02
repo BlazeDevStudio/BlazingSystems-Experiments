@@ -1,3 +1,10 @@
+## UTC00 — live role CI, controller parity and COE #26 route revalidation (2026-12-02T00:39:18Z)
+
+- [PHX-MASTER UTC00 report](PHX_MASTER_UTC00_20261202_LIVE_ROLE_CI_COE26_ROUTE_AND_PARITY_AUDIT.md)
+- #395 docs head `e9d6497c`: Poll PASS 3/3; Full fails Controller parity after 14/14 target builds PASS. CORE/QA/HARDWARE boundaries preserved.
+- COE #26 remains FROZEN / NO STAGING: 102/205 routed, 103 uncovered, stale source pin, five cancelled workflows, live-main exact-tree/license/test gaps.
+- Master verifier tests 15/15 PASS locally; full Master suite/Actions NOT RUN. Private registry v11 NOT_RECOVERED. Strict NO CODEX; PRODUCTION NO-GO.
+
 ## UTC23 — branch-protection and exact-tree audit
 
 - [PHX-MASTER UTC23 branch protection, role CI and COE #26 exact-tree revalidation](PHX_MASTER_UTC23_20261202_BRANCH_PROTECTION_ROLE_CI_AND_COE26_EXACT_TREE_REVALIDATION.md)

@@ -1,3 +1,20 @@
+## PHX-MASTER UTC00 — live role heads, exact CI and controller parity recheck (2026-12-02T00:39:18Z)
+
+- Exact refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master starting head `cd0cf87a546120a4f95fbca745209440903ce3be`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- PR #288 remains OPEN / DRAFT / UNMERGED, base `main@f4e8a891` one commit behind live main; starting 347 changed paths all under `coordination/phoenix/`. No rebase or retarget.
+- CORE #252 `c82705f2`: Build #42698139210 PASS; CORE #248 `a1f80f30`: Build #40882042148 FAIL. CORE remains reserved and untouched.
+- RENTAL #289 `68928774`: Build #43653329229 + native-auth #43653329235 PASS. RENTAL #328 `10fc200b`: Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS.
+- PISONET #255 `d01fd164`: Windows Release #42462978704 PASS; physical COM NOT TESTED. QA #290 `5c29d159`: synthetic Windows Release #43633486963 PASS; native COM NOT INVOKED. QA #292 `75a3f66d`: no exact-head run. RELEASE #291 `bf339a76`: no exact-head run; mergeable=false.
+- HARDWARE #395 current docs head `e9d6497cda49f7d7c49cda391a3d4dfc8737acd2`, source/test `4297f82c6bbc520ab5cda00403e2af52f6104bc2`: Poll #46773226289 PASS 3/3; Full #46773226282 fails Controller parity at step 14 after 14/14 target builds pass (Android retry #143093666561 PASS). No firmware `.ino`/`.h` changed in #395.
+- HARDWARE #389/#392/#393: Poll and Native PASS, Full FAIL at exact heads; #394 has no exact-head run, mergeable=false, stale base pin. Full run IDs and exact SHA are in the UTC00 report.
+- Controller parity source check: `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision` in both sketches; current ESP8266/ESP32 candidate blobs have zero occurrences. CORE owns authenticated contract; QA owns deny-only assertion; HARDWARE owns consumers. No placeholder or positive admission.
+- Main, legacy development and active v0.6 return `protected=false`; rulesets empty; main protection endpoint 403; Master protection NOT CHECKED. Admin verification required.
+- Master route-verifier exact blobs: 15/15 local unittest PASS. Full Master suite/Actions NOT RUN. Registry v11/newer corrections NOT_RECOVERED. Strict NO CODEX; PRODUCTION NO-GO.
+
+See [UTC00 exact role/CI, COE route and controller parity audit](PHX_MASTER_UTC00_20261202_LIVE_ROLE_CI_COE26_ROUTE_AND_PARITY_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC23 — exact refs, branch protection and live role PR/CI refresh (2026-12-01T23:37:45Z)
 
 - Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `c7f0b351d6fb4d4126b0fb26e45e4f7b2283dd16`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; COE #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
