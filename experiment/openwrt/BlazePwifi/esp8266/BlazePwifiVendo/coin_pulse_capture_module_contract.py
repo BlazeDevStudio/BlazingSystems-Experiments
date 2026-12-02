@@ -41,7 +41,7 @@ EXPECTED_FUNCTIONS = {
     "lifecycle_mutations": {"verify_lifecycle_mutations"},
     "drain_mutations": {"verify_drain_mutations"},
     "admission_mutations": {"verify_admission_mutations"},
-    "fail_closed_mutations": {"verify_fail_closed_return_mutations"},
+    "fail_closed_mutations": {"verify_fail_closed_return_mutations", "block_after"},
     "models": {
         "capture",
         "split_groups",
