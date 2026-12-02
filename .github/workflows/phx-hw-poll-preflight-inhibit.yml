@@ -51,6 +51,7 @@ on:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/esp32_psa_sha256_contract_lab.py'
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/firmware_source_extract.py'
       - 'experiment/openwrt/BlazePwifi/tools/verify_change_ledger_append_only.py'
+      # Self-path keeps workflow path-filter edits runnable when the base filter is narrower.
       - '.github/workflows/phx-hw-poll-preflight-inhibit.yml'
       - 'experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md'
       - 'experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md'
