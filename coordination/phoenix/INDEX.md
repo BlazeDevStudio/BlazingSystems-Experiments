@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:INDEX:START -->
+## UTC19 — 2026-12-02T19:37Z
+
+[PHX-MASTER UTC19 — source-path provenance validation, COE #26 exact-tree re-audit and HARDWARE #400 CI correction](PHX_MASTER_UTC19_20261202_SOURCE_ROUTE_PATH_VALIDATION_HW400_EXACT_HEAD_COE26_REAUDIT.md) — verifier rejects missing/absolute/traversal source paths (20/20 offline tests pass); COE #26 remains FROZEN / NO STAGING; #400 predecessor Full failed parity after 14/14 targets, current 4cff Poll in progress / Full queued; cleanup #266 incomplete; production NO-GO.
+
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:INDEX:START -->
 ## UTC18 — 2026-12-02T18:38Z
 

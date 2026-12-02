@@ -1,3 +1,25 @@
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:ROLE:START -->
+## UTC19 live role and exact-head CI — 2026-12-02T19:37Z
+
+Master start HEAD `405765f6fd8cf9f4f9b4d7cde50348654e36d90e`; PR #288 OPEN / DRAFT / UNMERGED on `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`.
+
+| Role | PR / exact head | Current evidence |
+|---|---|---|
+| CORE | #252 / `c82705f2` | Build PASS [#42698139210](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42698139210); CORE owns authenticated producer/golden vectors. |
+| RENTAL | #289 / `68928774` | Build + native-auth PASS [#43653329229](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329229), [#43653329235](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43653329235). |
+| RENTAL | #328 / `10fc200b` | Build FAIL [#45622918468](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918468); focused API/auth/APK checks PASS [#45622918364](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918364), [#45622918551](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918551), [#45622918340](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45622918340). |
+| PISONET | #255 / `d01fd164` | Windows Release PASS [#42462978704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/42462978704); physical COM NOT TESTED. |
+| HARDWARE | #254 / `aeade756` | Focused build/SHA/synthetic/header checks PASS [#46876319967](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319967), [#46876319693](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319693), [#46876319729](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876319729), [#46876320015](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46876320015); Native LAB ONLY. |
+| HARDWARE | #283 / `4dd0b01b` | Build FAIL [#45057637196](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637196); quarantine readback PASS [#45057637178](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/45057637178); helper has no active callsite. |
+| HARDWARE | #400 / current `4cff69ae` | Poll [#46955266740](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46955266740) IN_PROGRESS; Full/build [#46955266814](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46955266814) QUEUED; no current-head Native. Predecessor `f5243158`: Poll [#46947733596](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46947733596) PASS 3/3; Native [#46947733632](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46947733632) PASS / synthetic LAB ONLY; Full [#46947733863](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46947733863) terminal FAIL at Controller protocol parity step 14 after 14/14 targets PASS. |
+| QA | #290 / `5c29d159` | Synthetic Release PASS [#43633486963](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/43633486963); native COM NOT INVOKED. |
+| QA | #292 / `75a3f66d` | No exact-head run; stale base; QA owns refresh/retest. |
+| RELEASE | #291 / `bf339a76` | No exact-head run returned. |
+
+HARDWARE advanced #400 from `f5243158` to `4cff69ae`; its PR description and latest #177 checkpoint still name the predecessor. HARDWARE owns its own updates. MASTER did not edit #400/#177 or Hardware source. The visible active non-Master automation is `Blaze Hourly Production Development`, assigned to PHX-HARDWARE. The exact title `Blaze Production Continuation` was not present in the visible active inventory; CORE remains reserved and untouched.
+
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:ROLE:END -->
+
 <!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ROLE:START -->
 ## UTC18 live role and exact-head CI — 2026-12-02T18:38:46Z
 

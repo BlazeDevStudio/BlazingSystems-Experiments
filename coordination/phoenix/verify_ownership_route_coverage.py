@@ -35,6 +35,16 @@ def verify(manifest: object, changed: object, *, source_head: Optional[str] = No
         if not isinstance(role,str) or role not in _ALLOWED_ROLES:
             errors.append(f"routes[{i}] role is not a registered Phoenix role")
             continue
+        source = r.get("source")
+        if source is None:
+            if r.get("kind") != "coordination-only":
+                errors.append(f"routes[{i}] source is missing")
+                continue
+        else:
+            source_prefix = isinstance(source, str) and source.endswith("/")
+            if not safe_path(source, source_prefix):
+                errors.append(f"routes[{i}] source unsafe")
+                continue
         t=r.get("target")
         if t is None or t=="": continue
         if not safe_path(t,True): errors.append(f"routes[{i}] target unsafe"); continue

@@ -1,3 +1,14 @@
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:ARCH:START -->
+## §7.89 — Ownership routes must validate repository-relative source paths
+
+Every non-coordination route must have a safe repository-relative `source` path. Source and non-null target paths reject absolute paths, backslashes, control characters, empty segments, `.` and `..` traversal segments. A malformed source route is reported and excluded from coverage. A coordination-only route may have a null target; any declared source is still validated.
+
+This is a read-only provenance guard. It does not alter route ownership, rewrite pins, or authorize copy, move, cherry-pick, staging, merge, or release. `migration_authorized` remains hard-coded false.
+
+UTC19 regression evidence: three negative cases cover traversal, absolute and missing source paths. The exact offline verifier suite passed 20/20. The live 11-route manifest has no invalid source/target records.
+
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:ARCH:END -->
+
 <!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ARCH:START -->
 ## §7.88 — Ownership route roles must be exact registered role IDs
 

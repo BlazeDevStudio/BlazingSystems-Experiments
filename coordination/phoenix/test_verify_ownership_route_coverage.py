@@ -2,10 +2,10 @@
 import copy, unittest
 from verify_ownership_route_coverage import verify
 M={"status":"DRAFT_REVIEW_ONLY","source_ref":"a"*40,"destination_candidate_sha":"b"*40,"routes":[
- {"role":"PHX-CORE","target":"Pisowifi/runtime/","kind":"selective-review"},
- {"role":"PHX-RELEASE","target":".github/workflows/build.yml","kind":"reimplementation-review"},
- {"role":"PHX-RENTAL","target":"Rental/","kind":"manual-file-mapping-required","copy_permitted":False},
- {"role":"PHX-MASTER","target":None,"kind":"coordination-only"}]}
+ {"role":"PHX-CORE","source":"src/Pisowifi/runtime/","target":"Pisowifi/runtime/","kind":"selective-review"},
+ {"role":"PHX-RELEASE","source":".github/workflows/build.yml","target":".github/workflows/build.yml","kind":"reimplementation-review"},
+ {"role":"PHX-RENTAL","source":"src/Rental/","target":"Rental/","kind":"manual-file-mapping-required","copy_permitted":False},
+ {"role":"PHX-MASTER","source":"coordination/phoenix/","target":None,"kind":"coordination-only"}]}
 class Tests(unittest.TestCase):
  def test_prefix(self):
   s,e=verify(copy.deepcopy(M),["Pisowifi/runtime/a"]); self.assertEqual(e,[]); self.assertEqual(s["covered_count"],1)
@@ -55,4 +55,19 @@ class Tests(unittest.TestCase):
   self.assertEqual(s["uncovered_count"],1)
   self.assertEqual(s["covered_count"],0)
   self.assertTrue(any("registered Phoenix role" in x for x in e))
+ def test_unsafe_source_traversal_is_rejected_and_cannot_cover(self):
+  m=copy.deepcopy(M); m["routes"].append({"role":"PHX-CORE","source":"../outside/","target":"External/","kind":"selective-review"})
+  s,e=verify(m,["External/file"])
+  self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("source unsafe" in x for x in e)); self.assertFalse(s["migration_authorized"])
+ def test_absolute_source_is_rejected_and_cannot_cover(self):
+  m=copy.deepcopy(M); m["routes"].append({"role":"PHX-CORE","source":"/outside/","target":"External/","kind":"selective-review"})
+  s,e=verify(m,["External/file"])
+  self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("source unsafe" in x for x in e))
+ def test_missing_source_is_rejected_and_cannot_cover(self):
+  m=copy.deepcopy(M); m["routes"][0].pop("source")
+  s,e=verify(m,["Pisowifi/runtime/a"])
+  self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("source is missing" in x for x in e))
 if __name__=="__main__": unittest.main()

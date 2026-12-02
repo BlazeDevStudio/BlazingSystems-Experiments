@@ -1,3 +1,31 @@
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:MATRIX:START -->
+## UTC19 — exact COE #26 source/candidate provenance and HARDWARE #400 CI correction
+
+Source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00`, tree `9b0ec594cb5d2bfe62d09d4a7fb9a254b9ffad3f`; destination candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`, tree `8a7d4cf81d7227118b876c1138dd2da12345fefa`. Both recursive trees non-truncated.
+
+| Check | Result |
+|---|---:|
+| Project blobs source/destination | 1,445 / 95 |
+| Exact same path/blob/mode | 49 |
+| Different same-path blobs/modes | 18 |
+| Source-only / destination-only | 1,378 / 28 |
+| Runtime intake rows verified | 61 / 61 |
+| Row-derived identical / derived | 46 / 15 |
+| Manifest summary | 47 / 14 (stale) |
+| Test blobs source/destination | 149 / 19 |
+| Exact test identities / different same-path | 2 / 2 |
+| Source-only / destination-only tests | 145 / 15 |
+| LICENSE/NOTICE source/destination | 9 / 4 |
+| Missing source legal artifacts | 5 |
+
+Missing legal paths: `android/BlazeRentalLauncher/LICENSE`, `android/BlazeRentalLauncher/assets/license.html`, `tests/vendor/jsqr-1.4.0/LICENSE`, `ui/vendor/qrcode/LICENSE`, `ui/vendor/tabler/LICENSE`. All 61 detailed runtime rows match actual Git blobs/modes; only the aggregate summary is wrong.
+
+PR #26 has 205 changed paths: 102 eligible-covered, 96 unmatched, 7 manual-only, 0 ambiguous. Five distinct candidate workflows remain CANCELLED. COE #26 remains FROZEN / NO STAGING.
+
+HARDWARE #400 current HEAD `4cff69aec2c8b065dbfc7ff61ae7cbf57e08a943`. Predecessor `f5243158`: Poll #46947733596 PASS 3/3; Native #46947733632 PASS / synthetic LAB ONLY; Full #46947733863 terminal FAIL at Controller protocol parity step 14 after 14/14 target jobs passed. Current head: Poll #46955266740 IN_PROGRESS; Full/build #46955266814 QUEUED; no Native result. #400 PR body and #177 latest checkpoint still name predecessor; Hardware owner must reconcile.
+
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:MATRIX:END -->
+
 <!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:MATRIX:START -->
 ## UTC18 — exact COE #26 tree, intake, test, license and CI reconciliation
 

@@ -1,3 +1,22 @@
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:ROUTING:START -->
+## UTC19 exact refs and migration routing hold — 2026-12-02T19:37Z
+
+| Repository / branch | Exact HEAD |
+|---|---|
+| Experiments main | `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` |
+| Legacy development | `aad3aade72c1156eecba1fed30907c6d0283b2c5` |
+| Active v0.6 comparison | `2fbd2475e9f54878c316fa7cea2f228386b0e859` |
+| PHX-MASTER start | `405765f6fd8cf9f4f9b4d7cde50348654e36d90e` |
+| PR #288 base | `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b` |
+| COE main | `a6513ab4412b4c014eee2863e45cbe32d06cb243` |
+| COE PR #26 candidate | `b382d233ff06c8791b1028bed3c617cc7b670d12` |
+
+`OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains `DRAFT_REVIEW_ONLY`, 11 routes. All role IDs and non-coordination source paths pass new validation; zero invalid route records. Its source_ref `f4e8a891...` is stale against live main `6be5d19b...`; destination candidate pin matches #26. Do not repin without registry corrections and owner review.
+
+The 205 live PR #26 paths yield 102 eligible-covered, 96 unmatched, 7 manual-only, 0 ambiguous. Manual-only paths are not copy-permitted. COE SOURCE_INTAKE historical source pin remains `6d4c9b48...`; its recorded destination branch is stale vs live candidate branch. No source pin rewrite, route repin, copy, move, overwrite, cherry-pick, staging or COE write.
+
+<!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:ROUTING:END -->
+
 <!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:ROUTING:START -->
 ## UTC18 exact refs and migration routing hold — 2026-12-02T18:38Z
 
