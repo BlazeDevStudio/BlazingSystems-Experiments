@@ -1,3 +1,16 @@
+## UTC13 post-checkpoint correction — HARDWARE #400 handover-only successor (2026-12-02T13:52Z)
+
+This correction supersedes the #400 HEAD and Full-run fields in the earlier UTC13 snapshot above.
+
+- Live PR #400 HEAD is now `a561bcd7f2b1470417a1284d222af2b78effd3ae`, changed-file count 30, still OPEN / DRAFT / UNMERGED on #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+- The new commit is documentation-only: `PROJECT_HANDOVER.md`, UTC12 quarantine handover, UTC13 diagnostic-wording handover, `CHANGE_LEDGER.md`, and `CURRENT_STATE.md`. No firmware/runtime source changed. Source/test commit remains `de5bf5ff7277db9b36c0836533f9353e8c028126`.
+- Latest exact-head Poll [#46895470376](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470376) PASS 3/3; Native [#46895470568](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470568) PASS / LAB ONLY; Full [#46895470720](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470720) FAIL.
+- Full validation job `143510878777`: mandatory handover freshness passes; HND-0700 and CI-0701 pass; all 14/14 target/platform jobs pass; `tests/controllers.sh` exits 1 at step 14. Current Full blocker remains controller parity.
+- The current #400 PR body still says docs HEAD `2308d4e9...`; issue #177's last checkpoint is still 13:24Z and points to that earlier head. HARDWARE owns updating its PR body and issue #177 checkpoint in place. MASTER did not edit Hardware-owned records.
+- No physical GPIO, flash/power-loss, 150 power-cut or 30-device/24-hour acceptance is established.
+
+---
+
 ## UTC13 live readiness snapshot — 2026-12-02T13:33:24Z
 
 **Disposition:** coordination audit complete; PR #288 remains draft; COE #26 remains frozen; PRODUCTION NO-GO.
