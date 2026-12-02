@@ -2873,3 +2873,21 @@ No controller API, config revision, response signature, financial state, journal
 
 **Next exact action:** run exact-head Poll/Native/Full on the post-handover documentation head; keep controller parity blocked pending the CORE authenticated register/poll contract and independent QA approval.
 <!-- PHX-HW-20261202T07Z-CAPTURE-STATUS-POINTER-GUARD-COMPLETE:END -->
+
+
+## 2026-12-02 UTC10 — PHX-HARDWARE Poll path-filter regression guard
+
+**PR #400** remains OPEN / DRAFT / UNMERGED. Branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@\`cbe8e2f91178982865333366b93dbff1088003fb\`.
+
+A source audit found that `coin_pulse_capture_fail_closed_mutations.py` is an imported, executed capture-lab module but was absent from the Poll workflow's `pull_request.paths` filter. A change isolated to that module could therefore miss the focused Hardware Poll workflow.
+
+- Test-first commit: `fb77211bba1310df5e169ebb3dddc9feffa2fa4a`.
+- Expected RED: [Poll #46864464368](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46864464368), exact-source job `143402023518`; failed with the exact missing-path diagnostic.
+- Fix commit: `0c0f76541d2f37a9d2b8af5cc997928f2131fa90`; added the missing module path and a module-contract check for all 16 required capture-lab inputs, with one removal failure injection per path.
+- Docs/handover HEAD before this live summary: `d01ac82176246f42bb298e14ab6136d7fb78dda4`.
+- [Poll #46865246424](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865246424): **3/3 PASS** — exact-source `143404777652`, ESP32 PSA 3.3.13 `143404777543`, PSA 4.0.0 `143404777184`.
+- Exact-source log: `POLL_PATH_FILTER_COVERAGE_PASS required=16 failure_injections=16`; module-boundary PASS; 80/80 capture mutations rejected; ESP8266 host 16 scenarios; ESP32 host 14 scenarios; blocked-poll models 5; drain-race model 1.
+- [Native synthetic #46865246434](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865246434), job `143404778503`: PASS — SIMULATED / LAB ONLY.
+- [Full/build #46865246446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865246446), validation job `143405100763`, failed at step 3, Mandatory handover freshness: the previous `PROJECT_HANDOVER.md` checkpoint predates the Poll path-filter fix. Controller parity was not reached in that run. This appended entry is the live handover correction; a post-handover Full rerun is required.
+
+No runtime firmware, API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Coin and relay remain DENIED. This is CI VERIFIED test/trigger coverage, not hardware acceptance.
