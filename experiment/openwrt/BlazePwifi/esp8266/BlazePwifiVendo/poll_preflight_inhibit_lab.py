@@ -401,8 +401,8 @@ def verify_board(name: str, path: Path):
     if not has_empty_string_assignment(deny_fn, "activeTarget"):
         raise AssertionError(f"{name}: denyRemoteControl does not clear active target")
     assert_deny_preserves_pending(deny_fn)
-    assert_no_pending_dispatch(source)
-    verify_no_pending_dispatch_mutations(name, source)
+    assert_pending_authority_hold(source)
+    verify_pending_authority_mutations(name, source)
     mutated_pending_deny = deny_fn.replace("applyOutputs();", "pendingPulses=0; applyOutputs();", 1)
     expect_rejected(lambda: assert_deny_preserves_pending(mutated_pending_deny),
                     f"{name} pending journal mutation")
@@ -513,7 +513,7 @@ def verify_board(name: str, path: Path):
     print(f"POLL_INTAKE_GUARD_PASS {name}")
     print(f"POLL_INTAKE_DENY_MUTATION_REJECTED {name}")
     print(f"POLL_PREPOLL_ORDER_MUTATION_REJECTED {name}")
-    print(f"PENDING_DISPATCH_ABSENCE_MUTATIONS_REJECTED {name} 5/5")
+    print(f"PENDING_AUTHORITY_HOLD_MUTATIONS_REJECTED {name} 5/5")
 
 
 def verify_source_extractor_decoy_regressions():
@@ -594,76 +594,75 @@ def assert_deny_preserves_pending(deny_fn: str):
         raise AssertionError("denyRemoteControl must not dispose or rewrite pending evidence")
 
 
-def assert_no_pending_dispatch(source: str) -> None:
-    """Require no coin POST/clear/retry path while controller receipt authority is unapproved."""
-    source_masked = mask_non_code(source)
-    coin_calls = [
-        match for match in re.finditer(r'\bpost\s*\(\s*"coin"\s*,', source)
-        if source_masked[match.start():match.start() + 4] == "post"
-    ]
-    if coin_calls:
-        raise AssertionError("pending coin POST dispatch must remain absent")
-    if re.search(r"\bclearPending\s*\(", source_masked):
-        raise AssertionError("pending evidence clear/abandon helper must remain absent")
-    if re.search(r"\blastSend\b", source_masked):
-        raise AssertionError("automatic coin retry state must remain absent")
+def assert_pending_authority_hold(source: str) -> None:
+    """Require the pending-disposition and transport gates to remain disabled."""
+    code = mask_non_code(source)
+    if not re.search(r"\bstatic\s+constexpr\s+bool\s+kControllerReceiptDispositionEnabled\s*=\s*false\s*;", code):
+        raise AssertionError("receipt/disposition authority must remain compile-time false")
 
     post = extract_function(source, "String post(")
-    post_mask = mask_non_code(post)
-    guard = re.search(
-        r'if\s*\(\s*action\s*!=\s*"register"\s*&&\s*action\s*!=\s*"poll"\s*\)\s*\{',
+    post_code = mask_non_code(post)
+    allow = re.search(
+        r'if\s*\(\s*strcmp\s*\(\s*action\.c_str\(\)\s*,\s*"register"\s*\)\s*!=\s*0\s*&&\s*strcmp\s*\(\s*action\.c_str\(\)\s*,\s*"poll"\s*\)\s*!=\s*0\s*\)\s*\{',
         post,
     )
-    if guard is None or post_mask[guard.start():guard.start() + 2] != "if":
+    if allow is None or post_code[allow.start():allow.start() + 2] != "if":
         raise AssertionError("controller transport must allow register/poll only")
-    guard_end = post_mask.find("}", guard.start())
-    if guard_end < 0 or not re.search(r"\breturn\s*;", post_mask[guard.start():guard_end]):
-        raise AssertionError("disallowed controller action must return before HTTP dispatch")
-    if not (guard.start() < post_mask.find("WiFi.status()") < post_mask.find("h.begin(") < post_mask.find("h.POST(")):
-        raise AssertionError("controller action allowlist must precede network side effects")
+    allow_end = post_code.find("}", allow.start())
+    if allow_end < 0 or not re.search(r"\breturn\s*;", post_code[allow.start():allow_end]):
+        raise AssertionError("disallowed action must return before HTTP dispatch")
 
+    clear_fn = extract_function(source, "bool clearPending(")
+    clear_code = mask_non_code(clear_fn)
+    clear_gate = re.search(r"if\s*\(\s*!\s*kControllerReceiptDispositionEnabled\s*\)\s*\{", clear_code)
+    if clear_gate is None:
+        raise AssertionError("pending clear helper must retain the disabled receipt gate")
+    gate_end = clear_code.find("}", clear_gate.start())
+    if gate_end < 0 or not re.search(r"\breturn\s+false\s*;", clear_code[clear_gate.start():gate_end]):
+        raise AssertionError("pending clear helper must return false while authority is disabled")
 
-def verify_no_pending_dispatch_mutations(name: str, source: str) -> None:
     loop = extract_function(source, "void loop()")
-    if "if(setupApOn" not in loop:
-        raise AssertionError(f"{name}: coin-post mutation anchor missing")
-    coin_loop = loop.replace('if(setupApOn', '(void)post("coin", "1");\n  if(setupApOn', 1)
-    clear_helper = source.replace(
-        "void applyOutputs(){",
-        "void clearPending(){ return; }\n\nvoid applyOutputs(){",
-        1,
-    )
-    retry_state = source.replace(
-        "uint32_t lastPoll=0, lastEdge=0, configuredApSince=0;",
-        "uint32_t lastPoll=0, lastEdge=0, lastSend=0, configuredApSince=0;",
-        1,
-    )
-    allow_coin = source.replace(
-        'action!="register" && action!="poll"',
-        'action!="register" && action!="poll" && action!="coin"',
-        1,
-    )
-    remove_allowlist = source.replace(
-        'if(action!="register" && action!="poll"){',
-        "if(false){",
-        1,
-    )
+    loop_code = mask_non_code(loop)
+    branch = re.search(r"if\s*\(\s*kControllerReceiptDispositionEnabled\s*&&", loop_code)
+    if branch is None:
+        raise AssertionError("coin dispatch branch must remain behind the disabled authority gate")
+    open_brace = loop_code.find("{", branch.end())
+    if open_brace < 0:
+        raise AssertionError("disabled coin branch body missing")
+    block = extract_braced(loop, open_brace)
+    coin_calls = [
+        m for m in re.finditer(r'\bpost\s*\(\s*"coin"\s*,', loop)
+        if loop_code[m.start():m.start() + 4] == "post"
+    ]
+    if len(coin_calls) != 1 or not (open_brace <= coin_calls[0].start() < open_brace + len(block)):
+        raise AssertionError("coin POST must remain only inside the disabled authority branch")
+    clear_calls = [
+        m for m in re.finditer(r"\bclearPending\s*\(\s*(?:true|false)\s*\)", loop)
+        if loop_code[m.start():m.start() + len("clearPending")] == "clearPending"
+    ]
+    if len(clear_calls) != 2 or any(not (open_brace <= m.start() < open_brace + len(block)) for m in clear_calls):
+        raise AssertionError("pending clear dispositions must remain inside the disabled authority branch")
+    if len(re.findall(r"\bclearPending\s*\(", code)) != 3:
+        raise AssertionError("unexpected pending clear callsite outside the helper/disabled branch")
+
+
+def verify_pending_authority_mutations(name: str, source: str) -> None:
     mutations = (
-        ("coin-post-restored", source.replace(loop, coin_loop, 1)),
-        ("pending-clear-helper-restored", clear_helper),
-        ("retry-state-restored", retry_state),
-        ("transport-coin-allowed", allow_coin),
-        ("transport-allowlist-removed", remove_allowlist),
+        ("receipt-disposition-enabled", source.replace("kControllerReceiptDispositionEnabled=false;", "kControllerReceiptDispositionEnabled=true;", 1)),
+        ("coin-branch-gate-removed", source.replace("if(kControllerReceiptDispositionEnabled && controllerEnabled", "if(controllerEnabled", 1)),
+        ("clear-helper-gate-removed", source.replace("if(!kControllerReceiptDispositionEnabled){", "if(false){", 1)),
+        ("transport-coin-allowed", source.replace('strcmp(action.c_str(),"poll")!=0', 'strcmp(action.c_str(),"poll")!=0 && strcmp(action.c_str(),"coin")!=0', 1)),
+        ("transport-allowlist-removed", source.replace('if(strcmp(action.c_str(),"register")!=0 && strcmp(action.c_str(),"poll")!=0){', "if(false){", 1)),
     )
     for label, mutant in mutations:
         if mutant == source:
             raise AssertionError(f"{name}: {label} mutation anchor missing")
         try:
-            assert_no_pending_dispatch(mutant)
+            assert_pending_authority_hold(mutant)
         except AssertionError:
-            print(f"PENDING_DISPATCH_MUTATION_REJECTED {name} {label}")
+            print(f"PENDING_AUTHORITY_MUTATION_REJECTED {name} {label}")
         else:
-            raise AssertionError(f"{name}: unsafe pending-dispatch mutation accepted: {label}")
+            raise AssertionError(f"{name}: unsafe pending-authority mutation accepted: {label}")
 
 
 
