@@ -5147,3 +5147,17 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Scope:** tests only; no runtime `.ino/.h`, controller/API, coin/relay, finance, replay, signer, witness, migration, device or production state changed.
 - **State:** expected_red_reproduced / fix in progress. Coin and relay remain DENIED; PRODUCTION NO-GO.
 - **NEXT:** make `coin_pulse_capture_source_contract.py` require `if (!persistCapturedCoinQuarantine(...))`, `failClosedCoinCaptureStorage()` in the false branch, and `failClosedCoinCapture()` in the successful local-diagnostic branch; rerun the seven inversion mutations on ESP8266 and ESP32 with exact-head Poll.
+
+
+## 2026-12-02 15:10Z — PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001 / P1 / scoped_ci_verified_full_docs_sync_required
+
+- **Branch / PR:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`, #400 OPEN/DRAFT/UNMERGED; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **IN_PROGRESS marker:** `b4204e998638658df106c570b226ed541f5482e9`.
+- **Test-first RED:** Poll #46910810612 / exact-source `143565388797` FAILED as intended because the old contract accepted `quarantine-result-inverted-queue_overflow`.
+- **Mutation commits:** `b769ea708091ed28f8a7a506c555dfddb5019200` added seven per-disposition inversion mutations; `b81df5cc88e0de448e16ea98746c93adc2b9c288` raised the per-board minimum from 11 to 18.
+- **Source-contract fix:** `ca5391882457121700e5679e07e2675c202d6a9d` now requires the negative-result condition and distinct storage-fault/successful-local-diagnostic branches at all seven dispositions. No runtime firmware changed.
+- **Exact-head Poll:** [#46911107584](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107584) PASS 3/3 at source SHA `ca5391882457121700e5679e07e2675c202d6a9d`: exact-source `143566469630`, PSA 3.3.13 `143566470049`, PSA 4.0.0 `143566470224`. Exact-source log reports 122 mutation rejections total, including all seven quarantine-result inversions on both boards; host scenarios ESP8266=20 / ESP32=18; blocked-poll=5; drain-race=1; quarantine contract boards=2/mutations=9.
+- **Native:** [#46911107672](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107672), job `143566569037`, PASS / SIMULATED / LAB ONLY.
+- **Pre-sync Full:** [#46911107655](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107655), CI-0701 `143566527606` PASS; validation `143566782449` FAILED at mandatory handover freshness because the canonical checkpoint still ended at `958ef2e2e3d1a8ee55dc6a536b3c195ff5f12020` before the three source/test commits. This failure is expected and does not establish parity status or target-matrix acceptance.
+- **State:** scoped_ci_verified / full_docs_sync_required. No `.ino/.h`, API, coin/relay, finance/replay, signer/witness, migration, device, production or release behavior changed. Coin and relay remain DENIED.
+- **NEXT:** sync CURRENT_STATE, PROJECT_HANDOVER, CHANGE_LEDGER and the Hardware narrow handover; then verify new exact-head Poll/Native/Full. Preserve controller parity failure until CORE contract and QA review are approved.
