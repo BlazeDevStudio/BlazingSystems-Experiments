@@ -120,9 +120,11 @@ def verify_board(board: str, path: Path, header_path: Path) -> None:
         strap_mutation = valid_fn.replace(strap_guard, "", 1)
         require(strap_mutation != valid_fn, "ESP32: boot-strap mutation anchor missing")
         expect_rejected(parse_fn, valid_fn, board, "boot-strap-guard-removed", strap_mutation, domain_fn)
-        output_mutation = valid_fn.replace("relayPin>33", "relayPin>39", 1)
-        require(output_mutation != valid_fn, "ESP32: output-capability mutation anchor missing")
-        expect_rejected(parse_fn, valid_fn, board, "input-only-relay-guard-removed", output_mutation, domain_fn)
+        output_domain_mutation = domain_fn.replace("pin>=32&&pin<=33", "pin>=32&&pin<=39", 1)
+        require(output_domain_mutation != domain_fn, "ESP32: output-capability mutation anchor missing")
+        compile_and_run(harness(parse_fn, valid_fn, board, output_domain_mutation), False,
+                        "ESP32 input-only-relay-guard-removed")
+        print("RUNTIME_GPIO_MUTATION_REJECTED ESP32 input-only-relay-guard-removed")
         for label, needle, widened in (
             ("package-hole-20-accepted", "pin>=0&&pin<=19", "pin>=0&&pin<=20"),
             ("package-hole-24-accepted", "pin>=21&&pin<=23", "pin>=21&&pin<=24"),
