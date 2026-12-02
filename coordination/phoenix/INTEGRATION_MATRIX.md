@@ -914,3 +914,20 @@ The parity failure remains QA/CORE-owned. #397's denied-pulse latch remains curr
 - Five exact-head PR #26 workflows are CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609 and #43096752632. No source/destination blob, license, test identity or full import inventory was re-run in this activation; do not treat route coverage as migration completeness.
 - Decision remains FROZEN / NO STAGING. No copy, move, overwrite, cherry-pick, route repin or destination write.
 
+
+
+## UTC14 exact-head integration matrix — 2026-12-02T14:15Z
+
+| Area | Current evidence | Integration decision |
+|---|---|---|
+| Controller response | CORE #252 v1 config_auth is LAB deny-only; #400 does not consume it; Full validation step 14 fails | BLOCKED; CORE/QA contract approval required |
+| HARDWARE #400 | Poll 3/3 PASS; Native synthetic PASS; Full run in progress with parity validation failure and Android target still running | OPEN / DRAFT; coin and relay DENIED |
+| COE #26 routing | 102/205 covered; 103 uncovered; zero ambiguous | DRAFT_REVIEW_ONLY; no staging |
+| COE #26 source pin | Manifest source_ref f4e8... differs from live main 6be5... | BLOCKED; owner-reviewed repin required |
+| COE #26 intake | 46 identical / 15 derived versus summary 47 / 14 | BLOCKED; owner correction required |
+| COE #26 test tree | 149 source / 19 destination; 145 source-only | BLOCKED; no complete import evidence |
+| COE #26 licensing | 10 source artifacts / 4 destination; 6 missing exact matches | BLOCKED; license review required |
+| COE #26 CI | Zero check-runs on current candidate head; five candidate workflows previously CANCELLED | NOT VERIFIED |
+| Cleanup #266 | OPEN, 0/7 tracks complete | MASTER cleanup IN PROGRESS |
+| Release gates | Protected witness, crash-atomic financial state, reversible migration, independent QA/native acceptance, power cuts and soak unverified | PRODUCTION NO-GO |
+

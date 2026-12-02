@@ -3359,3 +3359,12 @@ CORE remains owner-reserved; no CORE source or automation was changed. Private D
 - COE integration owner retains PR #26 and destination-side correction/staging authority. Route coverage is not permission to copy. No destination writes.
 - No merge, rebase, retarget, release, flash, secret provisioning, payment operation, physical test or financial migration occurred. PRODUCTION NO-GO.
 
+
+
+## UTC14 — COE #26 source-pin, route, test and license provenance (2026-12-02)
+
+OWNERSHIP_ROUTES.json blob e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY. Its source_ref f4e8a891aed8af86d5fd315d28750a0ac3a7372b differs from live Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; its destination candidate pin matches COE PR #26 at b382d233ff06c8791b1028bed3c617cc7b670d12. No silent repin.
+
+The exact PR #26 list has 205 unique paths: 102 covered, 103 uncovered, zero ambiguous, nine eligible routes. SOURCE_INTAKE.json blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f has 61 rows with 46 identical / 15 derived, while summary says 47 / 14. Exact recursive test-tree comparison is 149 source / 19 destination: 2 exact, 2 differing, 145 source-only, 15 destination-only. License inventory is 10 source artifacts / 4 destination artifacts, with six missing exact matches. COE #26 has zero check-runs at current head; five candidate workflows remain CANCELLED.
+
+Destination staging remains prohibited. The COE owner must reconcile pins, route gaps, intake counts, six missing license artifacts and test identities before proposing any move.

@@ -3991,3 +3991,14 @@ Owner routing: CORE owns authenticated controller response semantics/golden vect
 Exact references: #177 remains OPEN; #389 HEAD 32547c0ca8d5d64894df95423edcbd19878528f6; #400 HEAD 312a2f87fde6f6ffbe0d9c6db0e58812c18ded33; Poll #46870298137 PASS 3/3; Native #46870298146 PASS / LAB ONLY; Full #46870298143 fails Controller protocol parity after 14/14 target/platform builds pass. This contract does not authorize coin/relay admission, migration, signing, release or production.
 
 ---
+
+
+## 7.83 — controller-auth v1 is LAB deny-only; lexical config_revision is not semantic parity (PHX-MASTER UTC14, 2026-12-02)
+
+Main tests/controllers.sh blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 checks the literal config_revision at line 21. Main controller helper blob 54bdc59949884bd3e734f8c07ddeb1d7c2cf9848 emits that field in nested controller JSON, while main Vendo CGI blob 2e3a1430d08cc6606429a042df3b5848f53c7267 does not return a controller response_sig for register/poll. Member-specific response signatures are not controller receipts.
+
+At current HARDWARE #400 head 3fec947118855c35119f8ac959307076ec28670d, the unchanged ESP8266/ESP32 blobs bb3198137dc85156c5b6cf9a2292b54419fee900 and ce3e72908105fd97cb7bd9ec41d57ab2bbecec07 contain zero config_revision and zero config_auth/response_sig references. Both keep controller receipt disposition disabled. The current Full run has validation job 143527375101 failing at Controller protocol parity step 14; Android remained in progress, so the overall run was not terminal at last read.
+
+CORE PR #252 proposes a source-level v1 config_auth HMAC using the existing vendo_key, but its own contract explicitly keeps admission_allowed=false, lacks owner/window-kind binding and has no independent protected monotonic freshness witness. Its host cases are synthetic. This proposal is not a production contract and is not consumed by #400.
+
+Ownership remains: CORE owns the authenticated producer and golden vectors; QA independently validates semantic parity and deny-only behavior; HARDWARE implements the consumer only after approval; MASTER records the boundary and coordinates. Do not add placeholder revision fields, invent signatures, substitute member signatures, weaken parity assertions or enable coin/relay admission. See the UTC14 report for exact blobs and runs.

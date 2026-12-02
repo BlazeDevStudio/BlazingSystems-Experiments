@@ -3349,3 +3349,9 @@ The current #400 head is `634ffe8e9e7bb078099caca109b7f23056150dcc`: Poll #46865
 ### UTC10 final HARDWARE #400 Full result (2026-12-02T11:02:40.452Z)
 
 Current #400 HEAD `0970b4e536bd7cd8568a26706d20240bc3e81fb6`: Poll #46866665214 PASS 3/3; Native #46866665212 PASS / LAB ONLY; Full #46866665383 terminal FAIL at Controller protocol parity after 14/14 target/platform jobs PASS. The previous 634ffe8 Full failed handover freshness; the latest handover correction clears that gate. See the final readback addendum in the UTC10 report.
+
+
+## PHX-MASTER UTC14 report — 2026-12-02
+
+[Controller-auth v1 boundary, COE #26 live pins, test-tree and license reconciliation](PHX_MASTER_UTC14_20261202_CONTROLLER_AUTH_V1_BOUNDARY_COE26_LIVE_PIN_AND_TEST_RECONCILIATION.md)
+

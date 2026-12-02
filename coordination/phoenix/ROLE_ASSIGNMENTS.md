@@ -1744,3 +1744,19 @@ HARDWARE advanced #397 one handover-only commit from `5bad42f6e16aeef221e67accf6
 - The current Hardware handover and PR description still stop at the prior `5bad42f6` run and its in-progress 13/14 snapshot. The current `c87a0a58` Full run's terminal 14/14 target result is not yet recorded there. HARDWARE owns the next append-only handover/PR-body correction; MASTER does not edit Hardware files.
 
 The parity failure remains QA/CORE-owned. #397's denied-pulse latch remains current-boot-only and non-durable; no quarantine record, credit, ACK, controller API or financial schema was added. Physical acceptance remains NOT TESTED.
+
+
+## PHX-MASTER UTC14 — exact role heads and current blockers (2026-12-02T14:15Z)
+
+- CORE #252: c82705f2de865c89ab733b10efa84f26f56a5cc4; CORE-G lab #42698124709 PASS and latest build #42698139210 PASS. Controller response-auth v1 remains LAB-only.
+- RENTAL #289: 68928774d0d7cf65adb26bc6b54199a3159d066c; build/native-auth #43653329229 PASS.
+- RENTAL #328: 10fc200b6dbf470a95e679d3acc58aff4ab2a67f; build #45622918468 FAIL; focused API/auth/identity checks PASS.
+- PISONET #255: d01fd1642c105b3b0f6cd3343d1c9b67291f6e09; Windows build #42462978704 PASS; native lab #42462975460 PASS; physical COM NOT TESTED.
+- HARDWARE #254: aeade756a10894e1d653be2584190bbf9a4388f2; Full #46876319967: 26 success / 0 failed / 4 skipped; synthetic only.
+- HARDWARE #283: 4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30; Full #45057637196 FAIL.
+- HARDWARE #400: current head 3fec947118855c35119f8ac959307076ec28670d, 31 changed files, base #398@cbe8e2f91178982865333366b93dbff1088003fb. Poll #46900092332 PASS 3/3; Native #46900092347 PASS / LAB ONLY; Full #46900092575 still in progress with validation job 143527375101 failed at Controller protocol parity step 14 and Android job 143527375040 still in progress. PR body and issue #177 still point to older 717687... evidence; Hardware owns those updates.
+- QA #290: 5c29d15994cee1279058f1eca12f2a3180704292; build/handover #43633486963 PASS; native COM NOT INVOKED.
+- QA #292: 75a3f66d9563e38a0a48b9cf487b0b057a91ea96; no exact-head check-runs.
+- RELEASE #291: bf339a76964a1abe2412fac45392fe06a8e66418; no exact-head check-runs.
+
+CORE and subsystem source branches remain with their owners. No competing CORE task was started. See UTC14 report for detailed evidence.
