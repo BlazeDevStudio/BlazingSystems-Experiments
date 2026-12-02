@@ -4959,3 +4959,11 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - Full #46865978738 validation job 143407551380 failed at step 3, mandatory handover freshness, because CURRENT_STATE.md and CHANGE_LEDGER.md had not yet been refreshed after the source/workflow fix. Controller parity was not reached. This append is the live ledger checkpoint; a post-update Full run is required.
 - No runtime firmware, financial state, controller API, coin/relay admission, journal, migration, signer, witness or release behavior changed.
 - Next: verify Full on the post-handover head; CORE/QA must resolve the shared authenticated register/poll contract before any consumer change.
+
+## 2026-12-02 UTC11 — PHX-HARDWARE idle synchronous-poll first-edge regression
+
+- Added two C++ host scenarios against the actual CoinPulseCapture headers: first edge during modeled blocking poll; two bursts during modeled blocking poll.
+- Added two failure injections per board: remove ISR enqueue; remove interrupt attachment. Expected capture mutation count: 84 total.
+- Host counts: ESP8266 18 / ESP32 16. Exact-head Poll/Native/Full pending.
+- No runtime firmware, API, financial, journal, migration, signer, witness, coin admission or relay behavior changed.
+- Narrow handover: `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-idle-poll-first-edge-host-regression-utc11.md`.

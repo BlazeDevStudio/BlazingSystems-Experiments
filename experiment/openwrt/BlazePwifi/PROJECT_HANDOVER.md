@@ -2907,3 +2907,14 @@ PHX-HARDWARE found that the imported/executed fail-closed mutation module was mi
 - No runtime firmware, controller/API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Coin and relay remain DENIED.
 
 The post-checkpoint Full run is the authoritative next integration result. Its exact terminal result will be recorded in PR #400 and the existing UTC10 GitHub checkpoint in place; no further source or handover commits are planned in this activation.
+
+## PHX-HARDWARE UTC11 — idle synchronous-poll first-edge host regression
+
+- Role: PHX-HARDWARE; task ID null (bounded Hardware-owned regression/coverage task).
+- PR #400 remains OPEN / DRAFT / UNMERGED; branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; parent at start `0970b4e536bd7cd8568a26706d20240bc3e81fb6`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- Added source-linked host cases for the first ISR edge and two timestamped bursts during a modeled synchronous idle poll; host counts become ESP8266 18 / ESP32 16.
+- Added two per-board failure injections: ISR edge not enqueued and interrupt attachment removed; expected capture mutation total 84/84.
+- Narrow handover: `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-idle-poll-first-edge-host-regression-utc11.md`.
+- Exact-head Poll/Native/Full: PENDING at this checkpoint.
+- No runtime .ino/.h, shared API, coin/relay admission, finance, journal, migration, signer or witness behavior changed. Physical GPIO/electrical recovery remains NOT TESTED.
+- Next: read back exact-head CI, update this checkpoint and PR #400; ask QA/Master to reconcile issue #177's older PR #389 pulse-gap narrative with the current #400 ISR candidate. Keep coin/relay DENIED.

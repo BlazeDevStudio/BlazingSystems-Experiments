@@ -68,8 +68,31 @@ def verify_lifecycle_mutations(source: str, header: str, board: str, tracked_exp
         1,
     )
     tracked_expect_rejected("interrupt-attach-result-ignored", ignored_attach_result, header, board)
+    missing_attach = source.replace(setup_failure_block, "", 1)
+    if missing_attach == source:
+        raise AssertionError(f"{board}: interrupt attachment removal mutation setup failed")
+    tracked_expect_rejected(
+        "interrupt-attach-removed",
+        missing_attach,
+        header,
+        board,
+    )
 
     callback = extract_function(source, "void coinPulseIsr()")
+    missing_isr_enqueue = callback.replace(
+        "coinPulseCapture.recordFromIsr(millis(), runDebounceMs);",
+        "(void)millis();",
+        1,
+    )
+    if missing_isr_enqueue == callback:
+        raise AssertionError(f"{board}: ISR enqueue mutation anchor missing")
+    tracked_expect_rejected(
+        "ISR-edge-not-enqueued",
+        source.replace(callback, missing_isr_enqueue, 1),
+        header,
+        board,
+    )
+
     noisy_callback = callback.replace(
         "coinPulseCapture.recordFromIsr(millis(), runDebounceMs);",
         'coinPulseCapture.recordFromIsr(millis(), runDebounceMs); Serial.println("unsafe ISR");',

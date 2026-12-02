@@ -159,6 +159,18 @@ static void testValidReattachDoesNotDiscardQueuedEdge() {
 }
 
 
+static void simulateSynchronousPollInterrupts(const uint32_t *edges, uint8_t edgeCount) {
+  // The loop task is modeled as blocked inside synchronous post("poll").
+  // The registered hardware ISR callback is still invoked at each edge time.
+  bool loopTaskBlocked = true;
+  for (uint8_t i = 0; i < edgeCount; ++i) {
+    assert(loopTaskBlocked);
+    fireEdge(edges[i]);
+  }
+  loopTaskBlocked = false;
+  assert(!loopTaskBlocked);
+}
+
 static void testTimestampedTwoBurstDrain() {
   CoinPulseCapture capture;
   resetCapture(capture);
@@ -172,6 +184,36 @@ static void testTimestampedTwoBurstDrain() {
   assert(!overflow);
   assert(count == 4);
   for (uint8_t i = 0; i < count; ++i) assert(events[i].atMs == expected[i]);
+}
+
+static void testFirstPulseDuringIdleSynchronousPollIsQueued() {
+  CoinPulseCapture capture;
+  resetCapture(capture);
+  const uint32_t duringPoll[] = {2000};
+  simulateSynchronousPollInterrupts(duringPoll, 1);
+
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  capture.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 1);
+  assert(events[0].atMs == 2000);
+}
+
+static void testTwoBurstsDuringIdleSynchronousPollKeepTimestamps() {
+  CoinPulseCapture capture;
+  resetCapture(capture);
+  const uint32_t duringPoll[] = {2000, 2050, 2600, 2650};
+  simulateSynchronousPollInterrupts(duringPoll, 4);
+
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  capture.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 4);
+  for (uint8_t i = 0; i < count; ++i) assert(events[i].atMs == duringPoll[i]);
 }
 
 static void testEdgeArrivingDuringDrainIsDeferred() {
@@ -366,6 +408,8 @@ int main() {
   testValidReattachDoesNotDiscardQueuedEdge();
   testBeginRejectsUnmappedInterruptWithoutAttaching();
   testTimestampedTwoBurstDrain();
+  testFirstPulseDuringIdleSynchronousPollIsQueued();
+  testTwoBurstsDuringIdleSynchronousPollKeepTimestamps();
   testEdgeArrivingDuringDrainIsDeferred();
   testWrapSafeDebounce();
   testQueueOverflowIsLatched();
@@ -375,11 +419,11 @@ int main() {
   testNullDrainCountPointerPreservesQueue();
   testNullDrainOverflowPointerPreservesQueue();
 #if defined(ESP8266)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=16");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=18");
 #elif defined(ESP32)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=14");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=16");
 #else
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=12");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=14");
 #endif
   return 0;
 }

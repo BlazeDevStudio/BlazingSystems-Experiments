@@ -3009,3 +3009,11 @@ No controller API, config revision, response signature, financial state, journal
 ## NEXT EXACT ACTION
 
 Verify the post-handover Full workflow on this commit. If freshness passes, preserve the separate CORE/QA-owned controller parity failure without weakening assertions; wait for CORE's authenticated register/poll contract and QA review before any firmware consumer change. Keep coin and relay DENIED.
+
+## PHX-HARDWARE UTC11 — idle synchronous-poll first-edge regression (CI pending)
+
+- PR #400 remains OPEN / DRAFT / UNMERGED at the Hardware role branch; source/test work adds first-edge and two-burst host cases using the actual ESP8266/ESP32 queue headers.
+- Two new source mutations reject removal of the ISR enqueue call and removal of the interrupt-attach block; exact-head count is pending.
+- This is host scheduling evidence only. The issue #177 P0 narrative still references older PR #389; current #400 source must be independently reviewed before that narrative is revised.
+- No runtime firmware/API/coin/relay/financial state change. Physical pulse/electrical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- Narrow handover: `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-idle-poll-first-edge-host-regression-utc11.md`.
