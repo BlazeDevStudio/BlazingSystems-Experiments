@@ -30,7 +30,7 @@ class CoinPulseCapture {
     // Coin input additionally requires INPUT_PULLUP, so GPIO34-39 are excluded.
     // GPIO20 is package-specific (PICO-V3 only), not part of this target contract.
     const bool bondedInput =
-        (pin >= 0 && pin <= 19) ||
+        (pin <= 19) ||
         (pin >= 21 && pin <= 23) ||
         (pin >= 25 && pin <= 27) ||
         (pin >= 32 && pin <= 33);
