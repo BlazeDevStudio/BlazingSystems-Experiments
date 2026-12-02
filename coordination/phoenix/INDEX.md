@@ -1,5 +1,7 @@
 # PHX-MASTER latest scheduled audit
 
+- [UTC08 post-checkpoint — recipient validator, HARDWARE #400 final head and COE #26 provenance](PHX_MASTER_UTC08_POSTCHECK_20261202_RECIPIENT_VALIDATOR_HW400_F2B6_COE26_RECHECK.md) — 2026-12-02 08:53 UTC. Coordination only; PR #288 draft; COE #26 frozen; production NO-GO.
+
 - [UTC08 — controller envelope/parity boundary, capture-mutation count, COE route and test-identity reconciliation](PHX_MASTER_UTC08_20261202_HW400_CONTROLLER_ENVELOPE_COE26_TEST_IDENTITY_AND_ROUTE_RECONCILIATION.md) — 2026-12-02 08:00 UTC. Coordination only; PR #288 draft; COE #26 frozen; production NO-GO.
 
 - [UTC07 — HARDWARE #400 capture-drain contract, exact-head CI and COE #26 provenance re-audit](PHX_MASTER_UTC07_20261202_HW400_CAPTURE_DRAIN_STATUS_AND_COE26_PROVENANCE_REAUDIT.md) — 2026-12-02 07:55 UTC. Coordination only; PR #288 draft; COE #26 frozen; production NO-GO.

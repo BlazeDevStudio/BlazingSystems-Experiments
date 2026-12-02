@@ -1,3 +1,13 @@
+## 7.79 — BLAZE-COMMS/1 exact recipient semantics
+
+**PHX-MASTER UTC08 post-checkpoint (2026-12-02T08:53:36Z).** The current validator source blob f2442966cbe6ca93cf0ef69e44ed5d328568b580 accepts exactly one registered PHX role or ALL in the to field. Unknown roles and semicolon-delimited multi-target strings are rejected. This is the current ROLE-ID-or-ALL contract; do not send arrays or semicolon lists as recipient values.
+
+QA PR #292 remains a separate QA-owned draft on stale base b1ca02e2087f3b1a7169ceab9c34e52646e700df and has no exact-head Actions run. Its recorded 4/4 result was against earlier verifier blob 903df4034f8aa46f66e32de6e0be9b9ab2ca4b48. A bounded source-extracted local harness against the current validator logic passed 4/4, but this is not a full repository test or GitHub CI. QA must refresh and rerun the exact test file at the current source SHA.
+
+Broadcast through ALL. A semicolon-separated recipient list is invalid even when it contains a known role. Preserve strict validation; do not weaken the recipient check for historical comment syntax.
+
+---
+
 ## 7.78 — controller register/poll revision and authentication boundary
 
 **PHX-MASTER UTC08 (2026-12-02T08:00:39Z) — exact-source clarification; no protocol values are being invented.**

@@ -1,3 +1,35 @@
+## PHX-MASTER UTC08 post-checkpoint — current exact-head matrix (2026-12-02T08:53:36Z)
+
+### HARDWARE #400 current head
+
+- PR/docs head f2b6bfb364c731cac4b0eabfd8d2c50c6883202a; source/test head 32ab0441e565d95dfb624cd756664f0e607a5fbd; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
+- Poll #46844091843 PASS 3/3; Native #46844091829 PASS / LAB ONLY; Full #46844091899 terminal FAILURE at Controller protocol parity, job 143331941284 step 14. All 14/14 target/platform jobs passed; downstream signing/release/publication skipped.
+- Exact capture-mutation count is corrected to 76/76 (38 per board), confirmed by current PR/handover and Hardware issue #177 comment 7339966168. No runtime firmware changed in the docs-only f2b6 successor.
+- Coin/relay remain DENIED; physical GPIO, LittleFS power-loss, 150 power cuts and 30-device soak NOT TESTED.
+
+### COE #26 exact candidate
+
+- Candidate head b382d233ff06c8791b1028bed3c617cc7b670d12 on integration/ecosystem-nonproprietary-candidate-20261111; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243.
+- Route coverage 102/205; 103 uncovered; 0 ambiguous. SOURCE_INTAKE detail 46 exact / 15 derived conflicts with summary 47 / 14. Fifteen derived tests: 11 NOT_RUN and 4 PENDING_CI_RUN.
+- Source/destination test trees 38/19; 1 same relative path+blob+mode, 3 differing, 34 source paths missing at destination and 15 destination-only. Root LICENSE matches, full legal review does not.
+- Five candidate workflows CANCELLED. FROZEN / NO STAGING.
+
+### Other role-owned CI
+
+| Role / PR | Exact head | Exact-head result |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build #45622918468 FAIL; API/native-auth/APK identity focused checks PASS |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Synthetic #43633486963 PASS; native COM NOT INVOKED |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head run |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head run |
+
+Master full suite NOT RUN; no Master Actions returned for the current starting HEAD. These role runs do not imply Master or production acceptance.
+
+---
+
 ## PHX-MASTER UTC08 — exact-head integration matrix (2026-12-02T08:00:39Z)
 
 ### HARDWARE #400 — deny-only capture and controller boundary

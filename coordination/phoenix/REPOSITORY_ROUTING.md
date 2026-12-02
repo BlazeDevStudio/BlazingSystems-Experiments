@@ -1,3 +1,15 @@
+## PHX-MASTER UTC08 post-checkpoint — branch and migration provenance (2026-12-02T08:53:36Z)
+
+- Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; development branch blazepwifi-v0.5.3-development @ aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 branch blazepwifi-v0.6.0-audit-foundation @ 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start 096430af0af8612bb0d759652f9bb8fd5619f4c0; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243.
+- PR #288 remains OPEN / DRAFT / UNMERGED on phoenix/master-coordination, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Main is one unrelated commit ahead (promp CallerID, 943 lines). No rebase/retarget.
+- OWNERSHIP_ROUTES.json blob e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY with 11 routes; MASTER source coordination/phoenix/ and target null. Its source_ref f4e8a891 is stale against live main 6be5d19b. Destination candidate SHA b382d233 matches COE PR #26.
+- COE #26 candidate has 205 paths; 102 explicitly routed, 103 uncovered, 0 ambiguous. SOURCE_INTAKE blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f pins historical source 6d4c9b48 and stale destination branch feature/pisowifi-cleanup-stabilization. Detailed runtime rows are 46 exact / 15 derived while summary says 47 / 14. No staging, copy, move, overwrite or route repin.
+- Source/destination test tree identity is 38 vs 19; one same path/blob/mode, three differing, 34 source paths absent and 15 destination-only. Root project LICENSE blob matches; full vendor/subproject legal review and import completeness remain unaccepted. Five candidate workflows CANCELLED.
+- Private Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer corrections remain NOT_RECOVERED. No Google Drive read connector; no older snapshot substituted and no private registry content or IDs disclosed.
+- Experiments and COE branch metadata report protected=false; rulesets are empty and detailed protection endpoints return 403. Effective branch protection remains unverified pending administrator confirmation.
+
+---
+
 ## PHX-MASTER UTC08 — source/destination provenance and storage gate (2026-12-02T08:00:39Z)
 
 - Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start 67a7c228d57043e2f97ca0afd319640b09d2e2a4; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243.
