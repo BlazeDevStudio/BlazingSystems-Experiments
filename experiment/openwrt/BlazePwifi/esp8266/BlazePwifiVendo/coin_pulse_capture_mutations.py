@@ -244,4 +244,22 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         board,
     )
 
+    denied_pulse_return = (
+        'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");\n'
+        '    return;'
+    )
+    if denied_pulse_return not in source:
+        raise AssertionError(f"{board}: denied-pulse return mutation anchor missing")
+    denied_pulse_fallthrough = source.replace(
+        denied_pulse_return,
+        'failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; no credit; manual reconciliation required.");',
+        1,
+    )
+    expect_rejected(
+        "denied-pulse-fallthrough-after-fail-closed",
+        denied_pulse_fallthrough,
+        header,
+        board,
+    )
+
     return 24
