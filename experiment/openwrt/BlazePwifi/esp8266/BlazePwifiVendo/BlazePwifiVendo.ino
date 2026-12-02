@@ -51,7 +51,7 @@ const uint32_t MAGIC=0x42505732;
 bool insertMode=false;
 bool controllerEnabled=true, coinEnabled=true, relayEnabled=true, ledEnabled=true, setupApOn=false;
 bool runCoinActiveLow=true, runRelayActiveHigh=true, runLedActiveHigh=true;
-uint32_t lastPoll=0, lastEdge=0, lastSend=0, configuredApSince=0;
+uint32_t lastPoll=0, lastEdge=0, configuredApSince=0;
 uint8_t pendingPulses=0;
 bool pendingReady=false, fsReady=false;
 int runCoinPin=4, runLedPin=14, runRelayPin=5, maxWifiRetries=6, wifiFailures=0, remoteRevision=0;
@@ -176,7 +176,7 @@ bool loadPending(){
   }
   pendingSequenceState=r;
   pendingPulses=r.pulses; pendingNonce=String(r.nonce); pendingTarget=String(r.target);
-  pendingReady=r.sequence!=0; lastSend=0;
+  pendingReady=r.sequence!=0; 
   if(strcmp(chosen,"/pending.dat")!=0){
     LittleFS.remove("/pending.dat"); LittleFS.rename(chosen,"/pending.dat");
   }
@@ -301,6 +301,10 @@ String signedBody(const String& action,const String& pulses,const String& target
 }
 
 String post(const String& action,const String& pulses="0",const String& target="",const String& forcedNonce=""){
+  if(action!="register" && action!="poll"){
+    Serial.println("Denied controller POST action; event-bound authenticated receipt/disposition contract is not approved.");
+    return "";
+  }
   if(WiFi.status()!=WL_CONNECTED) return "";
   WiFiClient client; HTTPClient h;
   String url="http://"+String(cfg.server)+":4455/cgi-bin/vendo";
@@ -397,17 +401,6 @@ void connectSta(){
     denyRemoteControl();}
 }
 
-bool clearPending(bool committed){
-  BpPendingSequence next=pendingSequenceState;
-  int ok=committed?bp_pending_sequence_commit(&next):bp_pending_sequence_abandon(&next);
-  if(!ok || !persistPendingSequence(next)){
-    fsReady=false; pendingReady=true;
-    Serial.println("CRITICAL: sequence acknowledgment state failed; coin relay disabled.");
-    return false;
-  }
-  pendingPulses=0; pendingReady=false; pendingNonce=""; pendingTarget=""; lastSend=0;
-  return true;
-}
 
 void processCapturedCoinPulses() {
   CoinPulseEvent events[CoinPulseCapture::kMaxPulses];
@@ -510,23 +503,13 @@ void loop(){
 
   if(pendingPulses && !pendingReady && millis()-lastEdge>runPulseGroupMs){
     pendingReady=true;
-    lastSend=0;
+    
     applyOutputs();
   }
 
-  // Preserved pending evidence is not authorization to submit or credit it.
-  if(controllerEnabled && coinEnabled && insertMode && pendingPulses && pendingReady && WiFi.status()==WL_CONNECTED && (lastSend==0 || millis()-lastSend>900)){
-    String r=post("coin",String(pendingPulses),pendingTarget,pendingNonce);
-    lastSend=millis();
-    if(r.indexOf("\"ok\":true")>=0){
-      clearPending(true);
-      applyOutputs();
-    } else if(r.indexOf("coin window expired")>=0 || r.indexOf("coin target mismatch")>=0 ||
-              r.indexOf("no active coin window")>=0 || r.indexOf("another vendo selected")>=0){
-      clearPending(false);
-      applyOutputs();
-    }
-  }
+  // Pending journal evidence remains held. No coin POST, retry, ACK, clear,
+  // or quarantine transition is authorized until CORE publishes the event-bound
+  // receipt/disposition contract and QA verifies independent positive/negative vectors.
 
   if(setupApOn && strlen(cfg.ssid) && WiFi.status()==WL_CONNECTED && millis()-configuredApSince>600000UL){
     WiFi.softAPdisconnect(true);setupApOn=false;
