@@ -60,6 +60,19 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         masked_header,
     ):
         raise AssertionError(f"{board}: drain API must return timestamped events, not only a count")
+
+    drain = mask_non_code(extract_function(header, "void drain("))
+    if not re.search(
+        r"if\s*\(\s*available\s*>\s*capacity\s*\|\|\s*\(\s*available\s*>\s*0\s*&&\s*events\s*==\s*nullptr\s*\)\s*\)\s*\{\s*\*count\s*=\s*0\s*;\s*\*overflow\s*=\s*true\s*;\s*\}\s*else\s*\{",
+        drain,
+        re.S,
+    ):
+        raise AssertionError(f"{board}: invalid drain output must fail closed without consuming queued events")
+    drain_else = drain.find("} else {")
+    if drain_else < 0 or "_count = 0;" in drain[:drain_else] or "_overflow = false;" in drain[:drain_else]:
+        raise AssertionError(f"{board}: queue reset must occur only after a complete output copy")
+    if drain.find("_count = 0;", drain_else) < 0 or drain.find("_overflow = false;", drain_else) < 0:
+        raise AssertionError(f"{board}: successful drain must reset queue and overflow state after copying")
     if not re.search(r"events\s*\[\s*i\s*\]\s*\.\s*atMs\s*=\s*_edgeTimes\s*\[\s*i\s*\]", masked_header):
         raise AssertionError(f"{board}: drain must copy every retained timestamp to the caller")
     if not re.search(r"_edgeTimes\s*\[\s*_count\+\+\s*\]\s*=\s*nowMs", masked_header):

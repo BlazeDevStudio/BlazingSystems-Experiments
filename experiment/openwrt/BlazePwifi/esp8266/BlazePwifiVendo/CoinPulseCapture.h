@@ -80,16 +80,20 @@ class CoinPulseCapture {
     noInterrupts();
 #endif
     const uint8_t available = _count;
-    bool failed = _overflow || available > capacity || (available > 0 && events == nullptr);
-    uint8_t copyCount = available > capacity ? capacity : available;
-    if (events == nullptr) copyCount = 0;
-    for (uint8_t i = 0; i < copyCount; ++i) {
-      events[i].atMs = _edgeTimes[i];
+    // An undersized or null output must not consume events the caller cannot receive.
+    if (available > capacity || (available > 0 && events == nullptr)) {
+      *count = 0;
+      *overflow = true;
+    } else {
+      const bool failed = _overflow;
+      for (uint8_t i = 0; i < available; ++i) {
+        events[i].atMs = _edgeTimes[i];
+      }
+      *count = available;
+      *overflow = failed;
+      _count = 0;
+      _overflow = false;
     }
-    *count = copyCount;
-    *overflow = failed;
-    _count = 0;
-    _overflow = false;
 #if defined(ESP32)
     portEXIT_CRITICAL(&_mux);
 #else

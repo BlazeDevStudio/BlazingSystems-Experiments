@@ -107,6 +107,28 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     expect_rejected("attach-before-deny", source.replace(registration, swapped, 1), header, board)
 
     drain = extract_function(header, "void drain(")
+    output_guard = "if (available > capacity || (available > 0 && events == nullptr)) {"
+    if output_guard not in drain:
+        raise AssertionError(f"{board}: invalid-output preservation guard mutation anchor missing")
+    expect_rejected(
+        "drain-output-capacity-guard-removed",
+        source,
+        header.replace(drain, drain.replace(output_guard, "if (false) {", 1), 1),
+        board,
+    )
+    invalid_output_reset = drain.replace(
+        "*overflow = true;\n    } else {",
+        "*overflow = true;\n      _count = 0;\n      _overflow = false;\n    } else {",
+        1,
+    )
+    if invalid_output_reset == drain:
+        raise AssertionError(f"{board}: invalid-output reset mutation setup failed")
+    expect_rejected(
+        "drain-consumes-queue-on-invalid-output",
+        source,
+        header.replace(drain, invalid_output_reset, 1),
+        board,
+    )
     if board == "ESP32":
         early_unlock = drain.replace(
             "    const uint8_t available = _count;",
