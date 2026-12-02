@@ -1,15 +1,16 @@
 <!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:START -->
-# PHX-HARDWARE UTC15 — disabled pending-disposition side-effect guard (IN PROGRESS)
+# PHX-HARDWARE UTC15 — disabled pending-clear side-effect guard (COMMITTED_UNTESTED / EXACT-HEAD CI PENDING)
 
 - **Role / work item:** PHX-HARDWARE / `PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001`; no numeric Master assignment (`task_id=null`).
 - **Repository / PR:** `BlazeDevStudio/BlazingSystems-Experiments` / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
-- **Branch / starting HEAD:** `phoenix/hw-deny-only-controller-restack-20261202-utc05` / `354bc77288e40c9bbcf850829ae016e1e797c4f4`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Intent:** strengthen the deny-only `clearPending()` source contract so the disabled receipt-disposition guard cannot execute a pending-sequence commit, abandon, or persistence side effect before returning false.
-- **Affected surfaces:** `controller_deny_source_contract.py`; canonical Hardware handovers only. No firmware runtime/API/ledger/relay behavior is authorized to change.
-- **Hazards:** a weakened guard could mutate pending financial state while controller receipt authority is disabled. This task adds only source-contract checks and negative mutations; coin admission and relay must remain DENIED.
-- **Proof plan:** first add a mutation that injects `bp_pending_sequence_abandon(&pendingSequenceState)` inside the disabled guard and confirm the current contract rejects it (expected RED). Then enforce a side-effect-free guard body and rerun exact-head Hardware Poll. Preserve Full parity failure as a separate blocker.
-- **Rollback:** revert only the task commits on this isolated draft branch; do not force-push, merge, change base, or alter runtime firmware.
-- **NEXT:** commit the test-first mutation, inspect the expected exact-source failure, then add the narrow guard-body assertion and rerun Poll/Native/Full.
+- **Branch / base:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Source/test commits:** test-first mutation `feb7e98728ece3b82f7de5179815b24b9635c920`; guard implementation `fd88199ad1372f07d64a9934d7982906ed99f6dc`; whitespace-normalization correction `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+- **Proven contract gap:** the previous deny-only source contract required a false return inside the disabled `clearPending()` gate and checked that commit/abandon primitives existed after the gate, but it did not reject a sequence mutation inserted *inside* the gate before that return.
+- **Test-first RED:** Poll [#46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910), exact-source job `143585178041`, failed as intended with `unsafe mutation was accepted: clear-helper-side-effect-before-deny-return`. This was a contract false-negative, not a runtime firmware failure. PSA compatibility legs were still running at the latest check.
+- **Implemented test-contract correction:** the disabled guard body must normalize to exactly `returnfalse;`; added independent side-effect-before-return and weakened-return mutations. Mutation floor is now 13 per board (26 total expected). No `.ino/.h`, transport, coin, relay, financial ledger, replay, signer, witness, migration or production behavior changed.
+- **Current validation:** final exact-head Poll / Native / Full are PENDING after this handover synchronization. No green result is claimed yet.
+- **Safety / rollback:** test-contract only on this isolated draft branch; coin admission and relay remain DENIED. Revert only these branch commits if needed; no force-push, merge, retarget or production action.
+- **NEXT EXACT ACTION:** verify the exact-head Poll run rejects both new mutations on ESP8266 and ESP32, then inspect Native lab-only and Full parity/target results; preserve the controller parity blocker if unchanged.
 
 <!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:END -->
 
