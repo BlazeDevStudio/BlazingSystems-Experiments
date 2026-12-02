@@ -3840,19 +3840,24 @@ The failing script is unchanged from Experiments main: `tests/controllers.sh` bl
 
 
 
-## 7.75 — HARDWARE #400 holds controller receipt/disposition authority closed (2026-12-02T05:47:47Z)
+## 7.75 — HARDWARE #400 deny-only controller contract and terminal matrix (2026-12-02T05:52:50Z)
 
-HARDWARE PR #400 at docs head d76aa4ce2310a665c8a215c67ecd97ce68199fc7 is a fresh child of #398@cbe8e2f. The current consumer implementation is a deny-only gate, not source removal:
+Current HARDWARE PR #400 head is 0b350bbf35c306f7d261cc77c063aa5321d3c193, based on #398@cbe8e2f91178982865333366b93dbff1088003fb. The commit after d76aa4ce changed four Hardware handover documents only; firmware and source-test blobs did not change.
 
-- Both ESP8266 and ESP32 define kControllerReceiptDispositionEnabled=false until CORE/QA approve the event-bound receipt/disposition contract.
-- post() permits register and poll only, with the action allowlist before Wi-Fi/HTTP side effects.
+- Both ESP8266 and ESP32 sketches keep kControllerReceiptDispositionEnabled=false until CORE/QA approve the event-bound receipt/disposition contract.
+- post() permits register and poll only, with the allowlist before Wi-Fi/HTTP side effects.
 - clearPending() returns false before pending-sequence commit/abandon while authority is disabled.
-- The pending coin branch, dormant post("coin") callsite and pending-clear callsites remain behind the disabled gate; pending evidence is retained rather than disposed.
-- Poll response is discarded; no unauthenticated remote configuration is applied. denyRemoteControl forces controller/coin/relay/LED/insert-mode off and clears active target.
-- Hardware source contract blob 4a8cf36db3e4f74f2deacbcf4d8284750b83a007 checks the above source boundary and rejects 22 deny-only mutations across two boards.
+- Dormant post("coin") and pending-disposition callsites remain behind the disabled gate; pending evidence is held. This is a deny-only gate, not literal source removal.
+- Poll response is discarded; no unauthenticated remote configuration is applied. Outputs and active target remain denied/cleared.
 
-Exact-head CI: Poll #46819133318 PASS 3/3; Native synthetic #46819133392 PASS; Full #46819133364 has validation job 143248328027 failed at Controller protocol parity step 14, while 14/14 target/platform builds pass and the workflow remains IN_PROGRESS. These are source/CI/host results only, not physical acceptance.
+Current exact-head CI on 0b350bbf:
+- Poll #46819708208 PASS 3/3: exact-source 143250089055, PSA 3.3.13 143250088712, PSA 4.0.0 143250089373.
+- Native synthetic #46819708457 PASS, LAB ONLY.
+- Full #46819708461 terminal FAIL at Controller protocol parity, validation job 143250174312 step 14. Handover freshness, HND-0700 and CI-0701 pass; all 14/14 target/platform jobs pass; downstream update/simulation/sign/release/publication stages are skipped.
+- The earlier d76aa4ce Full #46819133364 result is superseded by the current docs-head run.
 
-The #400 title correctly describes a hold/deny-only gate. HARDWARE owns refreshing the PR body to the latest Full job state and retaining the distinction between current-boot deny behavior and durable financial evidence. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity assertions; HARDWARE owns the consumer. Do not add placeholder config_revision/response_sig fields, weaken parity, or enable coin/relay admission.
+HARDWARE closed stale #399 without merge and marked it SUPERSEDED/restacked in #400. #399's old head and CI remain historical. No Master rebase, force-push, close or merge was performed.
 
-Coin/relay remain DENIED. Physical GPIO/electrical acceptance, LittleFS power-loss, 150 real power cuts and 30-device/24-hour soak remain NOT TESTED. PRODUCTION NO-GO.
+The current #400 PR body still reports 12/14 target jobs at last read and issue #177 comment 7336376267 reports 13/14; both are stale against the completed 14/14 matrix. HARDWARE owns updating those records in place. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity; HARDWARE owns firmware consumers and handovers. Do not add placeholder config_revision/response_sig fields, weaken parity, or enable coin/relay admission.
+
+Physical GPIO/electrical acceptance, LittleFS power-loss, 150 real power cuts, 30-device/24-hour soak, protected signing/anti-rollback witness and durable financial-state acceptance remain NOT TESTED / NOT ACCEPTED. PRODUCTION NO-GO.
