@@ -7,7 +7,8 @@
 - **Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05
 - **Base:** #398@cbe8e2f91178982865333366b93dbff1088003fb
 - **Source/test commit:** 43333455bc8df9a312e39586d1cf1add5565521f
-- **Docs sync commit:** created after this source/test commit; exact SHA is in branch history.
+- **Evidence/docs head:** 148e0a9737eb6e663f91ec89268949d1a108d5bc
+- **Final handover sync:** this commit; exact SHA is in branch history.
 
 ## Change
 
@@ -19,23 +20,33 @@ The previous 346-line coin_pulse_capture_mutations.py function combined three fa
 
 The module contract enforces function ownership and one-way imports. Poll path filters include all new modules. No runtime firmware or public runner signature changed.
 
-## Exact-head evidence
+## Exact source/test-head evidence — commit 43333455
 
-- **Poll:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46859150740 — 3/3 PASS on source/test commit 43333455. Exact-source job 143383494339; ESP32 PSA 3.3.13 job 143383494765; PSA 4.0.0 job 143383495134.
+- **Poll:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46859150740 — 3/3 PASS; exact-source job 143383494339; ESP32 PSA 3.3.13 job 143383494765; PSA 4.0.0 job 143383495134.
 - **Failure injection:** 80/80 rejected (40 ESP8266, 40 ESP32), counted from successful rejection callbacks.
 - **Module boundary:** COIN_PULSE_CAPTURE_MODULE_BOUNDARY_PASS lifecycle=1 drain=1 admission=1 fail_closed=1.
 - **Host queue:** ESP8266 16 scenarios; ESP32 14 scenarios.
 - **Models:** 5 blocked-poll cases and 1 drain-race case.
 - **Native:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46859150613 — job 143383493977 PASS, SIMULATED / LAB ONLY.
-- **Full:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46859150729 — terminal FAILURE at validation job 143383817159, step 14 Controller protocol parity. CI-0701 job 143383662193 PASS. All 14/14 target/platform jobs PASS, including ESP8266, ESP32, Android, Ruijie, x86_64 and Orange Pi targets.
+- **Full:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46859150729 — terminal FAILURE at validation job 143383817159, step 14 Controller protocol parity. CI-0701 job 143383662193 PASS. All 14/14 target/platform jobs PASS.
+
+## Exact docs-head evidence — 148e0a
+
+- **Poll:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46860137266 — 3/3 PASS; exact-source 143386937509; PSA 3.3.13 143386937786; PSA 4.0.0 143386937025.
+- **Native:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46860137242 — job 143386937433 PASS, SIMULATED / LAB ONLY.
+- **Full:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46860137205 — terminal FAILURE at validation job 143387076905, step 14 Controller protocol parity. CI-0701 job 143386937905 PASS. All 14/14 target/platform jobs PASS:
+  - ESP32 143387077204; Android 143387077252; ESP8266 143387076957
+  - Orange Pi Zero3 143387077215; Ruijie 143387077220; x86_64 143387077126
+  - Orange Pi PC 143387077292; One 143387077408; PC Plus 143387077423; PC2 143387077504
+  - Zero 143387077417; Zero2 143387077300; Zero2W 143387077288; One Plus 143387077450
 
 ## Full blocker diagnosis
 
-The exact candidate sketches at this PR head contain zero config_revision occurrences each; current main sketches contain one each. The unchanged tests/controllers.sh exits 1 at the controller parity step. Main Vendo register/poll still lacks an approved controller response_sig producer contract. This task did not modify those shared interfaces. CORE owns the authenticated response contract and golden vectors; QA owns independent parity assertions; Master coordinates.
+Candidate ESP8266 and ESP32 sketches at this PR head each have zero config_revision occurrences; current main sketches each have one. The unchanged tests/controllers.sh exits 1 at the controller parity step. Main Vendo register/poll still has no approved controller response_sig producer. This task did not modify those shared interfaces. CORE owns the authenticated response contract/golden vectors; QA owns independent parity assertions; Master coordinates.
 
 ## Safety and limitations
 
-No .ino/.h runtime source, controller/API schema, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Coin and relay remain DENIED. Native evidence is simulated only. Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts and 30-device/24-hour soak are NOT TESTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+No runtime .ino/.h, controller/API schema, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Coin and relay remain DENIED. Native evidence is simulated only. Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts and 30-device/24-hour soak are NOT TESTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
 
 ## Next exact action
 
