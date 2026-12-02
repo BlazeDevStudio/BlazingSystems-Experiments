@@ -1,0 +1,46 @@
+# PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain
+
+**Role:** PHX-HARDWARE  
+**Task ID:** null — self-selected, bounded Hardware-owned regression hardening; no Master numeric assignment  
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED  
+**Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`  
+**Base:** #398@`cbe8e2f91178982865333366b93dbff1088003fb`  
+**Source/test commit:** `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4`
+
+## Finding
+
+The current bounded queue drain rejects an undersized output buffer without consuming queued timestamps. It also preserves the overflow flag in the invalid-output branch. Existing host coverage separately tested queue overflow and insufficient capacity, but did not combine them. That left the "overflow remains latched until a successful full drain" invariant without a direct source-linked host scenario.
+
+This is a test-coverage gap, not a confirmed runtime defect.
+
+## Changes
+
+- tests/host/coin_pulse_capture_host_test.cpp
+  - Adds testOverflowLatchSurvivesRejectedDrain().
+  - Enqueues 21 accepted edges into the 20-entry queue, causing a latched overflow.
+  - Attempts a drain with capacity 19 and asserts count == 0 and overflow == true.
+  - Retries with full capacity and asserts all 20 original timestamps are returned and overflow remains true.
+  - Updates expected board scenario totals to ESP8266 16 / ESP32 14.
+- esp8266/BlazePwifiVendo/coin_pulse_capture_source_contract.py
+  - Requires timestamp copy, queue reset, overflow reset, then unlock ordering.
+- esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py
+  - Adds one mutation that clears the overflow latch in the invalid-output branch.
+  - Adds one mutation that moves overflow reset before the output copy.
+  - Both must be rejected on ESP8266 and ESP32. Expected total is 40 rejections per board / 80 total if all prior 38-per-board cases remain unchanged.
+
+## Test status
+
+- Poll: NOT RUN on this source commit yet.
+- Native synthetic: NOT RUN on this source commit yet.
+- Full: NOT RUN on this source commit yet.
+- Local compiler execution: NOT RUN; connected GitHub Actions are the authoritative next test.
+- Physical GPIO, electrical pulse and LittleFS recovery: NOT TESTED.
+
+## Safety and scope
+
+No .ino or .h runtime file changed. No controller API, config_revision, response_sig, coin admission, relay, pending journal, financial state, v1-to-v2 migration, signer or witness changed. Coin and relay remain DENIED. This is CI regression coverage only, not hardware acceptance.
+
+## Exact next action
+
+Run Poll, Native and Full on the post-handover exact PR head. If Full fails at Controller protocol parity, retain that as a shared CORE/QA blocker and do not alter the shared contract. Keep #400 DRAFT and unmerged.
+

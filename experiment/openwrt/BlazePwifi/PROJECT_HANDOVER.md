@@ -1,3 +1,20 @@
+<!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:PROJECT:START -->
+# PHX-HARDWARE UTC09 — overflow-latch regression (COMMITTED_UNTESTED)
+
+**Status:** COMMITTED_UNTESTED — no CI result is claimed yet.  
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.  
+**Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`  
+**Source/test commit:** `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4`  
+**Base:** #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+
+The bounded queue host harness now covers an overflow-latched queue followed by an undersized rejected drain and a full retry. The source contract enforces timestamp copy → queue reset → overflow reset → unlock ordering. Two additional source mutations exercise clearing the overflow latch on invalid output and moving its reset before the copy. Expected host scenarios: ESP8266 16 / ESP32 14; expected mutation total 40 per board if the previous 38-per-board cases remain unchanged.
+
+No runtime firmware, controller/API, coin admission, relay, financial, journal, migration, signer or witness behavior changed. Coin and relay remain DENIED. Exact-head Poll/Native/Full are pending. Physical acceptance remains NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+Next: run exact-head Poll, Native and Full; report exact job IDs and terminal conclusions before updating this status.
+
+<!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:PROJECT:END -->
+
 <!-- PHX-HW-20261202T02Z-FAILCLOSED-CAPTURE-RETURNS:START -->
 ## PHX-HARDWARE UTC02 — every fail-closed capture branch returns
 
