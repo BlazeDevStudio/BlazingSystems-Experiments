@@ -1,4 +1,20 @@
 <!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:START -->
+# PHX-HARDWARE UTC15 — disabled pending-clear side-effect guard (SCOPED POLL CI VERIFIED / NATIVE SIMULATED / FULL PARITY FAILED / PRODUCTION NO-GO)
+
+PHX-HARDWARE strengthened the deny-only `clearPending()` source contract on PR [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400). The test-first mutation commit `feb7e98728ece3b82f7de5179815b24b9635c920` demonstrated that the previous contract accepted `bp_pending_sequence_abandon(&pendingSequenceState)` inserted inside the disabled receipt-disposition guard before its `return false;`.
+
+The guard now must contain only `return false;` after whitespace normalization. It adds independent side-effect-before-return and weakened-return mutations. Source/test commits: `fd88199ad1372f07d64a9934d7982906ed99f6dc` and regex correction `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+
+- Expected RED: [Poll #46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910), exact-source `143585178041`, failed because it accepted the injected side effect; both PSA legs passed.
+- Exact-head Poll: [#46917320922](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320922) at `a3d9c4c0cadbda2985585383f3c06bd08cc27dc8`, **PASS 3/3** — exact-source `143588827345`, PSA 4.0.0 `143588827909`, PSA 3.3.13 `143588827931`. Exact-source rejected 13 mutations per board, 26 total; capture mutations=122; host scenarios ESP8266=20 / ESP32=18.
+- Exact-head Native: [#46917320952](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320952), job `143588863233`, PASS / SIMULATED / LAB ONLY.
+- Exact-head Full: [#46917320731](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320731), terminal FAILURE at Controller protocol parity step 14, validation job `143589116197`; handover freshness/HND-0700/CI-0701 passed; target matrix 14/14 passed. Downstream update, simulation, signing, candidate and release jobs skipped.
+- Main `tests/controllers.sh` requires `config_revision`; main ESP8266/ESP32 sketches contain one each, candidate sketches contain zero. No dummy revision, invented signature or weakened assertion was added.
+- No runtime firmware or financial/relay behavior changed; coin admission and relay remain DENIED. Physical GPIO, power-loss, 150 power cuts, 30-device soak, signer/witness, migration, durable accounting/replay and independent QA/release acceptance remain NOT TESTED / NOT ACCEPTED. Production remains NO-GO.
+
+<!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:END -->
+
+<!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:START -->
 # PHX-HARDWARE UTC15 — disabled pending-clear side-effect guard (SCOPED POLL CI VERIFIED / NATIVE+FULL PENDING / PRODUCTION NO-GO)
 
 PHX-HARDWARE strengthened the deny-only `clearPending()` source contract on PR [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400). The test-first mutation commit `feb7e98728ece3b82f7de5179815b24b9635c920` demonstrated that the previous contract accepted `bp_pending_sequence_abandon(&pendingSequenceState)` inserted inside the disabled receipt-disposition guard before its `return false;`.
