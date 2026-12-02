@@ -1,5 +1,9 @@
 # PHX-MASTER latest scheduled audit
 
+- [UTC09 — COE #26 route-pin, test-tree, license and HARDWARE #400 controller parity audit](PHX_MASTER_UTC09_20261202_COE26_ROUTE_PIN_TEST_TREE_LICENSE_AND_HW400_CONTROLLER_PARITY_AUDIT.md) — 2026-12-02 09:00 UTC. Master coordination only; PR #288 draft; COE #26 frozen; production NO-GO.
+
+# PHX-MASTER latest scheduled audit
+
 - [UTC08 post-checkpoint — recipient validator, HARDWARE #400 final head and COE #26 provenance](PHX_MASTER_UTC08_POSTCHECK_20261202_RECIPIENT_VALIDATOR_HW400_F2B6_COE26_RECHECK.md) — 2026-12-02 08:53 UTC. Coordination only; PR #288 draft; COE #26 frozen; production NO-GO.
 
 - [UTC08 — controller envelope/parity boundary, capture-mutation count, COE route and test-identity reconciliation](PHX_MASTER_UTC08_20261202_HW400_CONTROLLER_ENVELOPE_COE26_TEST_IDENTITY_AND_ROUTE_RECONCILIATION.md) — 2026-12-02 08:00 UTC. Coordination only; PR #288 draft; COE #26 frozen; production NO-GO.

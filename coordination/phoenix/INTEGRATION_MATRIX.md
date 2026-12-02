@@ -1,3 +1,38 @@
+## PHX-MASTER UTC09 — exact-head integration and migration matrix (2026-12-02T09:00:43Z)
+
+### HARDWARE #400 — exact Full failure
+
+- PR/docs head f2b6bfb364c731cac4b0eabfd8d2c50c6883202a; source/test head 32ab0441e565d95dfb624cd756664f0e607a5fbd; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
+- Poll #46844091843 PASS 3/3; Native #46844091829 PASS / LAB ONLY; Full #46844091899 terminal FAIL in validation job 143331941284, step 14 Controller protocol parity.
+- The exact job log shows steps 1–13 pass, step 14 fails, and later target/downstream steps are skipped. The failing command is sh experiment/openwrt/BlazePwifi/tests/controllers.sh.
+- The unchanged test blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 contains grep -q 'config_revision' for both sketches. Main firmware blobs bfb94920eb0a189ca01d52e5443954fa133f5423 and 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 contain the token; candidate blobs f53e10982269c926c71898738531ecd6083bf208 and 667d8b54421e3fc1133ce15445c4967bf872c948 do not. The shared controller.sh blob 54bdc59949884bd3e734f8c07ddeb1d7c2cf9848 still emits config_revision.
+- This proves a source-level lexical compatibility failure, not authenticated response parity or hardware acceptance. Do not add a dummy field or weaken the test. CORE owns the authenticated response contract/golden vectors; QA owns independent semantic parity; HARDWARE owns firmware and handover corrections. Coin and relay remain DENIED.
+
+### COE #26 — frozen / no staging
+
+- Candidate head b382d233ff06c8791b1028bed3c617cc7b670d12; main a6513ab4412b4c014eee2863e45cbe32d06cb243; 205 changed paths.
+- Manifest OWNERSHIP_ROUTES.json: 11 routes, 9 eligible, 102 covered, 103 uncovered, 0 ambiguous. Source pin is stale; destination pin matches.
+- Pisowifi/SOURCE_INTAKE.json blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f: 61 detail rows = 46 byte-identical + 15 derived; summary still says 47 + 14. It pins historical source 6d4c9b487af4d768c4d7627654d119417fcc6e00 and stale destination branch feature/pisowifi-cleanup-stabilization, not the live candidate branch.
+- Exact recursive test-tree comparison: source 38 files, destination 19; 1 same relative path/blob/mode, 3 same-path differences, 34 source paths absent at the same destination path, 15 destination-only tests.
+- The root PisoWiFi LICENSE and the qrcode LICENSE, tailadmin LICENSE and tailadmin NOTICE under the runtime vendor subtree match exact blobs/modes. Four additional source license files are under Android/UI paths outside this PisoWiFi-only candidate; their absence is not treated as a destination omission. This is not a full legal approval.
+- Five candidate workflows remain CANCELLED. FROZEN / NO STAGING.
+
+### Other exact-head role CI
+
+| Role / PR | Exact head | Returned CI |
+|---|---|---|
+| CORE #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS; CORE remains reserved |
+| RENTAL #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS |
+| RENTAL #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build #45622918468 FAIL; API #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| QA #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Synthetic #43633486963 PASS; native COM NOT INVOKED |
+| QA #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head run returned |
+| RELEASE #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head run returned; mergeable=false |
+
+Master Actions for the current starting head returned no runs. Master repository tests were not executed in this environment.
+
+---
+
 ## PHX-MASTER UTC08 post-checkpoint — current exact-head matrix (2026-12-02T08:53:36Z)
 
 ### HARDWARE #400 current head

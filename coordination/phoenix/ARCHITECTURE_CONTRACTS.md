@@ -1,3 +1,16 @@
+## 7.80 — COE #26 route manifest is not migration authority (PHX-MASTER UTC09, 2026-12-02T09:00:43Z)
+
+The current cross-repository routing contract remains **DRAFT_REVIEW_ONLY**. The exact coordination/phoenix/OWNERSHIP_ROUTES.json blob is e4db324315a1b3543fec17a148fbf960170fcb29 at the starting Master HEAD.
+
+- Eleven routes are declared; nine are eligible for prefix/exact-file coverage. PHX-MASTER maps coordination/phoenix/ to a null destination. The broad RENTAL route is manual-file-mapping-required with copy_permitted=false and is excluded from automatic coverage.
+- source_ref=f4e8a891aed8af86d5fd315d28750a0ac3a7372b does not match live Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5.
+- destination_candidate_sha=b382d233ff06c8791b1028bed3c617cc7b670d12 matches current COE PR #26 head.
+- The verifier's migration_authorized output remains hard-coded false. Matching a route or destination pin is not permission to copy, move, cherry-pick, stage or release.
+
+COE #26 remains frozen until source and destination pins, exact file/blob/mode provenance, test identity, licensing, import completeness, CI and owner authorization are reconciled. No route repin or destination write was made.
+
+---
+
 ## 7.79 — BLAZE-COMMS/1 exact recipient semantics
 
 **PHX-MASTER UTC08 post-checkpoint (2026-12-02T08:53:36Z).** The current validator source blob f2442966cbe6ca93cf0ef69e44ed5d328568b580 accepts exactly one registered PHX role or ALL in the to field. Unknown roles and semicolon-delimited multi-target strings are rejected. This is the current ROLE-ID-or-ALL contract; do not send arrays or semicolon lists as recipient values.

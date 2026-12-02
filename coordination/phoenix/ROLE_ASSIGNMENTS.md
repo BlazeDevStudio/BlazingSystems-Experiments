@@ -1,3 +1,21 @@
+## PHX-MASTER UTC09 — exact role heads and CI (2026-12-02T09:00:43Z)
+
+| Role | PR | Exact head | Current returned CI / boundary |
+|---|---:|---|---|
+| MASTER | #288 | 5bf559b8000f201c32757d5981900f45144b89c6 | OPEN / DRAFT / UNMERGED; no Master Actions run returned |
+| CORE | #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS; CORE reserved and untouched by MASTER |
+| RENTAL | #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS |
+| RENTAL | #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build #45622918468 FAIL; API #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET | #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE | #400 | f2b6bfb364c731cac4b0eabfd8d2c50c6883202a | Poll #46844091843 PASS 3/3; Native #46844091829 PASS / LAB ONLY; Full #46844091899 FAIL at Controller protocol parity step 14; source/test head 32ab0441e565d95dfb624cd756664f0e607a5fbd |
+| QA | #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Synthetic #43633486963 PASS; native COM NOT INVOKED |
+| QA | #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head run returned; stale base b1ca02e2087f3b1a7169ceab9c34e52646e700df |
+| RELEASE | #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head run returned; mergeable=false |
+
+Automation inventory shows enabled PHX-HARDWARE task “Blaze Hourly Production Development”. The exact title “Blaze Production Continuation” was not found in inventory. CORE remains reserved by the user's role boundary; no CORE source work or automation change was made by MASTER.
+
+---
+
 ## PHX-MASTER UTC08 post-checkpoint — exact role heads and CI (2026-12-02T08:53:36Z)
 
 | Role | PR | Exact head | Exact-head CI / boundary |

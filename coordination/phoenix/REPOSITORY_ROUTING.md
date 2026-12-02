@@ -1,3 +1,20 @@
+## PHX-MASTER UTC09 — exact branch refs and route freshness (2026-12-02T09:00:43Z)
+
+- Experiments default branch: main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5.
+- Legacy development branch: blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5.
+- Active v0.6 comparison branch: blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859.
+- Master branch at activation: phoenix/master-coordination@5bf559b8000f201c32757d5981900f45144b89c6.
+- COE main: a6513ab4412b4c014eee2863e45cbe32d06cb243; COE PR #26 candidate: integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12.
+- Master PR #288 is OPEN / DRAFT / UNMERGED, head 5bf559b8000f201c32757d5981900f45144b89c6, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. PR file list: 358 paths, all under coordination/phoenix/. Live main is one unrelated commit ahead (one added path promp CallerID, 943 lines); no rebase/retarget was performed.
+- COE manifest blob e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY. Its source pin is stale, destination pin matches, and the exact route audit is 102/205 covered with 103 uncovered and 0 ambiguous. SOURCE_INTAKE details 46/15 contradict summary 47/14 and its destination branch field is stale.
+- Source/destination test trees remain 38/19 with only one same-path/blob/mode identity. Root and in-scope runtime vendor license/NOTICE blobs match; full import/legal review remains incomplete.
+- Private Drive registry v11 and newer corrections remain NOT RECOVERED: no Google Drive read connector is exposed. Older Library snapshots were not substituted; no private IDs or registry contents were published.
+- Experiments branch-protection reads returned 403 and repository rulesets are empty; effective protection remains unverified. COE AGENTS.md is absent on main/candidate (404). Experiments AGENTS.md was read at current main.
+
+No staging, copy, move, overwrite, route repin, cherry-pick or destination write.
+
+---
+
 ## PHX-MASTER UTC08 post-checkpoint — branch and migration provenance (2026-12-02T08:53:36Z)
 
 - Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; development branch blazepwifi-v0.5.3-development @ aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 branch blazepwifi-v0.6.0-audit-foundation @ 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start 096430af0af8612bb0d759652f9bb8fd5619f4c0; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243.

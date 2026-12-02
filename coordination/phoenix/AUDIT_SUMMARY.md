@@ -1,3 +1,22 @@
+## PHX-MASTER UTC09 — status and blockers (2026-12-02T09:00:43Z)
+
+**Scope:** coordination/phoenix, architecture/interface contracts, migration provenance and integration matrices only. Strict NO CODEX. No subsystem source branch or COE destination file changed.
+
+- Master starting HEAD: 5bf559b8000f201c32757d5981900f45144b89c6; current main: 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development: aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6: 2fbd2475e9f54878c316fa7cea2f228386b0e859.
+- Master PR #288 remains OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. The live main is one unrelated commit ahead; no rebase or retarget. Before this UTC09 update, the PR file list contained 358 paths, all coordination/phoenix.
+- A control-plane drift was found: issue #172 and the PR description still referenced the earlier UTC08 head 096430af and 357 paths, while the actual branch/PR head had advanced to 5bf559b and 358 paths. This UTC09 commit and metadata update reconcile the live state.
+- COE #26 remains FROZEN / NO STAGING: 102/205 routes covered, 103 uncovered, 0 ambiguous; source pin stale; destination pin matches; intake detail 46/15 contradicts summary 47/14; test trees 38/19 with one exact same-path/blob/mode identity; five workflows CANCELLED.
+- HARDWARE #400 Poll PASS 3/3, Native synthetic PASS / LAB ONLY, Full FAIL at Controller parity step 14 after 14/14 target jobs passed. The exact failing source test requires config_revision in both firmware sketches; candidate sketches omit it. CORE/QA/HARDWARE own resolution.
+- Cleanup #266 remains OPEN; the MASTER track is still incomplete because the full duplicate/canonical/dead-code inventory has not been completed. No mass move, rename or deletion.
+- Private Drive registry v11/newer corrections NOT RECOVERED; no Google Drive read connector. Older Library snapshots were not substituted.
+- Branch-protection reads returned 403; repository rulesets are empty. Effective protection remains unverified.
+- Local Git clone was blocked by unavailable DNS/network. Master repository suite NOT RUN; no Master Actions run returned. Connector-side exact-tree and metadata assertions were executed; they are not represented as repository tests.
+- No merge, release, flash, secret provisioning, payment operation, physical test, destination staging or migration.
+
+**PRODUCTION NO-GO:** independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified.
+
+---
+
 ## PHX-MASTER UTC08 post-checkpoint — status and blockers (2026-12-02T08:53:36Z)
 
 **Role boundary:** coordination/phoenix, architecture/interface contracts, cross-repository provenance, integration matrices and control-plane coordination only. No subsystem source branch or COE destination file changed. Strict NO CODEX.
