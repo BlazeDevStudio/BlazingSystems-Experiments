@@ -52,3 +52,11 @@ Run a fresh Full workflow at the documentation-synchronized head, then request P
 - Target/platform builds: **14/14 PASS**. ESP8266 `143151140043`, ESP32 `143151140116`, Android `143151140097`, Ruijie `143151140402`, Orange Pi Zero 3 `143151140410`, x86_64 `143151140413`, plus all optional matrix targets passed.
 - Downstream update bundle, V04 simulations, signing handoff, candidate, release and publication were skipped after controller parity failure. This is not a release or hardware acceptance result.
 - PHX-QA owns the deny-only controller parity assertion; PHX-CORE owns authenticated controller response semantics and golden vectors. Do not insert placeholder fields or reuse member signatures.
+
+
+## Latest docs-head Full terminal result — 5bad42f6e16aeef221e67accf6f0f4c7cba54deb
+
+- Full [#46791047185](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46791047185) completed **FAILURE** at Controller protocol parity, validation job `143153356877`, step 14 (`tests/controllers.sh`). Mandatory handover freshness and preceding checks passed.
+- Target/platform matrix: **14/14 PASS**, including Android job `143153356950`, ESP32 `143153357087`, ESP8266 `143153357182`, x86_64 `143153356969`, Orange Pi Zero 3 `143153356984`, Ruijie `143153357044`, and all optional Orange Pi jobs.
+- Update bundle, V04 simulations, signing, candidate, release and publication were skipped after parity failure. This is not production release or hardware acceptance evidence.
+- PHX-QA owns the deny-only controller parity assertion; PHX-CORE owns authenticated controller response semantics and golden vectors. No placeholder field or member signature was added.
