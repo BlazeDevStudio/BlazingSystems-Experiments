@@ -262,4 +262,4 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         board,
     )
 
-    return 24
+    return 25
