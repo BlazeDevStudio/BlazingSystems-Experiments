@@ -1,3 +1,16 @@
+## PHX-MASTER UTC05 — role boundary, current Hardware restack and registry access (2026-12-02T05:47:47Z)
+
+- MASTER owns coordination/phoenix/, architecture/interface contracts, cross-repository provenance, integration matrices and control-plane decisions only. CORE, RENTAL, PISONET, HARDWARE, QA and RELEASE retain their source branches, PRs, tests and handovers.
+- Current branch heads re-read: Experiments main 6be5d19b; legacy development aad3aade; active v0.6 2fbd2475; Master starting head d8917bd3; COE main a6513ab4. PR #288 base main@f4e8a891 remains one unrelated commit behind main.
+- HARDWARE #400 branch phoenix/hw-deny-only-controller-restack-20261202-utc05 is based on current #398@cbe8e2f. It holds receipt/disposition authority false, permits register/poll only, and blocks pending clear. Hardware owns all implementation, PR body and handover edits.
+- HARDWARE #399 remains stale/diverged; Master does not rebase, close or force-push it. CORE/QA own protocol producer/parity decisions.
+- COE #26 remains frozen. OWNERSHIP_ROUTES.json is unchanged, DRAFT_REVIEW_ONLY, Master destination null. No route repin or destination change is authorized by this audit.
+- Public Cloud Artifact Policy blob 5e503925750c4e511314e4b7624579d82f60aae2 and Storage Handover blob a15f14cb3baf46424b820e1a921462794422f06b were re-read. They require owner-private registry/ledger before mirror creation and forbid public disclosure of private Drive IDs.
+- Canonical private BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer Drive corrections remain NOT_RECOVERED because no Google Drive read connector is exposed. The Nov 9 Library checkpoint only references v11 as prior canonical state; it is not a replacement. No private IDs or content copied into public GitHub.
+- CORE remains reserved for its separate continuation; no competing CORE task was started. No subsystem source, migration destination, release, secret, hardware or payment system was touched.
+
+---
+
 ## PHX-MASTER UTC02 — role ownership and storage deconfliction (2026-12-02T02:18:09Z)
 
 - `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`: 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target `null`. No route or destination changed.
