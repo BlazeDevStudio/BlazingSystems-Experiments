@@ -1,4 +1,4 @@
-# PHX-HARDWARE UTC12 — durable denied-pulse quarantine
+# PHX-HARDWARE UTC12 — bounded local diagnostic quarantine
 
 **Role:** PHX-HARDWARE  
 **Repository:** BlazeDevStudio/BlazingSystems-Experiments  

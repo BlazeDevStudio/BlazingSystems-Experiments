@@ -5053,3 +5053,17 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Status:** in_progress; no code fix committed yet. No runtime behavior, queue order, financial disposition, controller contract, relay, signer, witness or migration will change.
 - **Rollback:** revert only the isolated test/source commits; no device or persistent business state touched.
 - **NEXT ACTION:** add test-first assertions and a mutation that rejects reintroduction of the false durability wording; expect exact-source Poll RED before correcting both sketches.
+
+
+## 2026-12-02 21:47 Asia/Manila — PHX-HW-20261202T13Z-QUARANTINE-DIAGNOSTIC-TERMINOLOGY-001 / P1 / committed_untested
+
+- **Scope:** both ESP8266/ESP32 Vendo sketches and Hardware-owned source/failure-injection contracts; PR #400; branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
+- **Commit chain:** in-progress checkpoint `4ee66ad586891a3e389f0a5824c5524fc37a5c8e`; test-first RED `f37bb6ef48dfe58655230de3f2de92e44b112e83`; firmware wording correction `9310c4d91e6ab93b8a24ae5570f83d17521faed7`; mutation anchor correction / current source-test head `a10131db00bb66353b3bb86bb5a7321746840c53`.
+- **Why:** the sketch described a bounded local diagnostic append/readback as durable, and a pending journal write/rename as durably committed despite no fsync or physical power-loss proof. The helper itself explicitly disclaims flash durability.
+- **Exact paths:** both board `.ino` sketches; `coin_pulse_quarantine_contract.py`; `coin_pulse_capture_source_contract.py`; `coin_pulse_capture_admission_mutations.py`; Hardware canonical handovers.
+- **RED evidence:** Poll #46894371463 / exact-source job 143506672738 failed on the intended new assertion `false durability claim: durably quarantined`.
+- **Preserved intermediate failure:** Poll #46894615841 / exact-source job 143507531854 failed at step 10 because two mutation anchors still referenced the old log strings. The exact failure was `missing failure-injection anchor: denied-pulse-not-fail-closed`; no quarantine contract or host compile ran in that attempt. The source fix remains behavior-neutral.
+- **Native evidence:** #46894616087 job 143507533199 PASS — SIMULATED/LAB ONLY.
+- **Full evidence:** PR #46894616143 validation 143507847916 and push #46894860788 validation 143508701544 failed mandatory handover freshness step 3; target jobs were incomplete at inspection. No full matrix claim.
+- **Status:** committed_untested pending a fresh exact-head Poll/Native/Full after this documentation synchronization. No physical or customer state touched. Rollback is revert of the isolated wording/test commits.
+- **NEXT ACTION:** verify the new docs-head Poll 3/3 and Full freshness; record controller parity independently. Do not merge, flash, credit or enable relays.

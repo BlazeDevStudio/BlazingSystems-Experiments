@@ -1,45 +1,41 @@
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:PROJECT:START -->
-# PHX-HARDWARE UTC13 — quarantine torn-prefix/read-failure regression (FOCUSED CI VERIFIED / FULL PARITY BLOCKED)
+# PHX-HARDWARE UTC13 — bounded local quarantine diagnostic integrity (SOURCE FIX COMMITTED / EXACT-HEAD CI REFRESH PENDING)
 
-- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Role / PR:** PHX-HARDWARE; [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
 - **Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Source/test commit:** `de5bf5ff7277db9b36c0836533f9353e8c028126`; **docs checkpoint:** `86e365e09d64a36dc45991e244a3bc356810f4fb`.
+- **Prior quarantine regression source/test:** `de5bf5ff7277db9b36c0836533f9353e8c028126`.
+- **Test-first terminology contract:** `f37bb6ef48dfe58655230de3f2de92e44b112e83`.
+- **Firmware wording correction:** `9310c4d91e6ab93b8a24ae5570f83d17521faed7`.
+- **Fail-closed mutation-anchor correction / current source-test HEAD:** `a10131db00bb66353b3bb86bb5a7321746840c53`.
+- **Documentation sync parent:** `a10131db00bb66353b3bb86bb5a7321746840c53`; this commit is the next canonical handover checkpoint. Exact resulting PR HEAD is read back in the PR and BLAZE-COMMS pointer.
 
-### Actual changes
-- Host fake filesystem can inject a read failure while fingerprinting the existing local quarantine prefix.
-- Added host tests proving an existing unterminated/torn tail and a prefix read failure both reject append and preserve the existing bytes.
-- Quarantine source contract now checks torn-tail refusal, prefix fingerprint, exact readback byte comparison, readback exhaustion, short-write rejection, and write/flush/close/check/readback order.
-- Four new source-contract mutations reject removal of the torn-tail guard, short-write guard, readback byte comparison, and prefix fingerprint comparison. Total quarantine source-contract mutations: **6**.
-- Host scenarios: **20 ESP8266 / 18 ESP32**.
-- No runtime `.ino/.h`, controller API, accounting, replay, relay, signer, witness or migration behavior changed.
+### Actual Hardware-owned changes
 
-### Exact-head CI
-- Hardware Poll [#46888998686](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998686): **3/3 PASS** — exact-source `143487668967`, ESP32 PSA 3.3.13 `143487669478`, PSA 4.0.0 `143487669504`. Exact-source log: **84/84** capture mutations rejected (42 per board), quarantine contract 6 mutations, host 20/18.
-- Native synthetic [#46888998648](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998648), job `143487669644`: PASS — **SIMULATED / LAB ONLY**.
-- The first Full [#46888998574](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998574) validation failed mandatory handover freshness step 3. All 14/14 target jobs later passed; this run did not reach parity.
-- After canonical handover sync at `86e365e`, docs-head Poll [#46889759363](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46889759363) passed **3/3** (exact-source `143490335790`, PSA3.3.13 `143490336184`, PSA4.0.0 `143490336619`); Native [#46889759301](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46889759301), job `143490336615`, PASS — SIMULATED / LAB ONLY.
-- Docs-head Full [#46889759333](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46889759333): mandatory handover freshness step 3 PASS; HND-0700, CI-0701 and validation steps 1–13 PASS; **Controller protocol parity step 14 FAILED** in validation job `143490471556`. All **14/14 target/platform jobs PASS**, including Android `143490471613`. Downstream update bundle, V04 simulations, production signing, candidate gate, prerelease and release publication skipped after parity failure.
+- Previous UTC13 quarantine hardening remains: fake-filesystem prefix-read failure and torn-tail refusal preserve existing bytes; source contract checks prefix fingerprint, readback, short-write and ordering; 20 ESP8266 / 18 ESP32 host scenarios.
+- Both ESP8266 and ESP32 sketches no longer call the bounded `/coin-pulse-quarantine-v1.log` append/readback path “durable”. The comment now describes a bounded local diagnostic log with byte-checked append and explicitly says it is not a controller receipt or flash power-loss guarantee.
+- The admission-denied log now says “local diagnostic record written”; the pending-journal failure log says “pending journal write returned success” rather than “durable ... committed”.
+- The denied-window comment now accurately says that edge is not written to the local diagnostic log.
+- `coin_pulse_quarantine_contract.py` now rejects three false durability claims, requires the accurate local-diagnostic wording, and includes two new failure injections. Total quarantine contract mutations: **8**.
+- `coin_pulse_capture_admission_mutations.py` was synchronized to the two new exact fail-closed log messages after its first post-fix run exposed stale text anchors.
+- `coin_pulse_capture_source_contract.py` changed only an inaccurate test diagnostic (“before durable handling” → “before persistence checks complete”).
+- **No queue ordering, acknowledgement, pending-sequence, controller API, finance, replay, relay, signer, witness, migration or production behavior changed.** No runtime binary was built or flashed.
 
-### Controller parity boundary
-At exact docs head `86e365e`, current main ESP8266/ESP32 sketches each contain one `config_revision` read; PR #400 candidate sketches contain zero. Unchanged `tests/controllers.sh` requires that token. Neither main nor candidate has an approved `response_sig` field. This is a shared CORE producer-contract / QA assertion dependency; Hardware must not add a placeholder revision or invent a signature.
+### Test-first and intermediate CI evidence
+
+- Expected RED: Hardware Poll [#46894371463](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46894371463), exact-source job `143506672738`, failed at the new assertion `false durability claim: durably quarantined`. This demonstrated the pre-fix source contradicted the new evidence contract.
+- First post-fix attempt: Poll [#46894615841](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46894615841): ESP32 PSA 3.3.13 job `143507531383` PASS; PSA 4.0.0 job `143507531814` PASS; exact-source job `143507531854` FAILED at step 10 because `coin_pulse_capture_admission_mutations.py` still expected the old “durable quarantine recorded” string. The quarantine contract step was skipped. This was a test-harness anchor mismatch introduced by the wording correction, not a firmware runtime regression.
+- Native synthetic [#46894616087](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46894616087), job `143507533199`: PASS — SIMULATED / LAB ONLY.
+- Full PR [#46894616143](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46894616143), validation job `143507847916`: failed mandatory handover freshness step 3 because the source/test commit followed the prior canonical checkpoint `4ee66ad586891a3e389f0a5824c5524fc37a5c8e`. Target jobs were still running at inspection; no complete target matrix is claimed.
+- Full push [#46894860788](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46894860788), validation job `143508701544`: same expected freshness failure; several target jobs remained in progress. No complete target matrix is claimed.
+- The exact current source/test HEAD `a10131db00bb66353b3bb86bb5a7321746840c53` contains the stale-anchor correction. A fresh docs-head Poll/Native/Full is triggered by this canonical handover sync; results are pending at commit time.
 
 ### Evidence boundary / safety
-The quarantine log is a bounded local diagnostic record, not an authoritative receipt, replay store, crash-atomic financial ledger, fsync guarantee or power-loss proof. New fake-filesystem cases are SIMULATED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts, and 30-device/24-hour soak remain NOT TESTED. Coin admission and relay activation remain DENIED. No flash, reset, live money, migration, merge, release or deployment.
+
+The quarantine helper is a bounded, uncredited local diagnostic record. Append/flush/close/readback is not fsync, atomic replacement, a controller receipt, replay authority, a financial ledger, or power-loss proof. The pending journal path also has no physical power-cut acceptance. All host models are SIMULATED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts, and 30-device/24-hour soak remain NOT TESTED. Coin admission and relay activation remain DENIED.
 
 ### Next exact action
-CORE publishes the authenticated register/poll response contract, canonical signed bytes and golden vectors; QA independently reconciles the parity assertion; MASTER coordinates the stack. Hardware implements only the approved consumer and repeats exact-head Poll/Native/Full. Keep #400 DRAFT and unmerged.
 
-
-
-### UTC13 follow-up — local-diagnostic durability wording (IN_PROGRESS)
-
-- **Work item:** Hardware-owned evidence-language correction; no Master numeric task ID was assigned.
-- **Base HEAD:** `2308d4e90b3badf8e644ff7212cbf0685466c43b`; PR #400 remains OPEN / DRAFT / UNMERGED.
-- **Proven inconsistency:** both board sketches describe the bounded `/coin-pulse-quarantine-v1.log` append/readback path as “durably quarantined” / “durable quarantine recorded”, while the shared helper explicitly says it is an uncredited local diagnostic record and does not prove flash durability. The pending-journal failure log also says “durable ... committed” although this path has no fsync or power-loss acceptance evidence.
-- **Planned change:** add a test-first source-contract rejection for those positive durability claims, then correct only comments/log wording in ESP8266 and ESP32 sketches plus inaccurate test diagnostics. No queue ordering, acknowledgement, pending-sequence, coin admission, relay, controller API, finance, replay, signer, witness or migration behavior will change.
-- **Hazards / rollback:** documentation-string and source-contract only; no device I/O or state migration. Revert the isolated test/source commits if the contract rejects a legitimate durability guarantee.
-- **Success evidence:** expected RED against the current false wording; then exact-head Hardware Poll 3/3 PASS with the new negative assertion, Native labelled SIMULATED/LAB ONLY, and Full freshness PASS with the known controller-parity gate reported separately.
-- **NEXT EXACT ACTION:** add the test-first contract assertion and prove it rejects the current false durability wording before editing firmware strings.
+Inspect the fresh exact-head Hardware Poll and Native runs triggered by this handover commit, then inspect Full: require Poll 3/3 PASS and Full handover freshness PASS; record the independent controller-parity result separately. CORE owns authenticated register/poll producer semantics and golden vectors; QA owns independent parity assertions; MASTER coordinates. Hardware must not invent `config_revision` or `response_sig`.
 
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:PROJECT:END -->
 

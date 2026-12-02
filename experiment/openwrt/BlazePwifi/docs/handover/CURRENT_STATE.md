@@ -1,23 +1,17 @@
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:START -->
-## PHX-HARDWARE UTC13 — quarantine prefix/read-failure regression (FOCUSED CI VERIFIED / FULL PARITY BLOCKED)
+## PHX-HARDWARE UTC13 — bounded local quarantine diagnostic integrity (SOURCE FIX COMMITTED / EXACT-HEAD CI REFRESH PENDING)
 
-- **Task ID:** null; self-selected Hardware-owned test hardening; no numeric Master assignment.
-- **PR:** #400 OPEN / DRAFT / UNMERGED. Branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`, base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Source/test SHA:** `de5bf5ff7277db9b36c0836533f9353e8c028126`; canonical docs checkpoint before terminal Full: `86e365e09d64a36dc45991e244a3bc356810f4fb`.
-- **Tests added:** fake-filesystem prefix read failure and existing torn-tail refusal, both preserving prior bytes. Host scenarios ESP8266 20 / ESP32 18. Quarantine contract now enforces torn-tail, prefix fingerprint, readback bytes/exhaustion, short-write check and write/flush/close/check/readback order; four new mutations, six total.
-- **Poll #46888998686:** 3/3 PASS; exact-source `143487668967`, PSA3.3.13 `143487669478`, PSA4.0.0 `143487669504`. Logs: 84 capture mutations rejected (42/board), quarantine contract 6 mutations, host 20/18.
-- **Native #46888998648:** job `143487669644` PASS — SIMULATED / LAB ONLY.
-- **First Full #46888998574:** freshness failed step 3; all 14/14 target jobs passed, parity not reached.
-- **After docs sync:** Poll #46889759363 3/3 PASS; Native #46889759301 job `143490336615` PASS, LAB ONLY. Full #46889759333 freshness PASS; Controller protocol parity step 14 FAILED in validation job `143490471556`; all 14/14 target/platform jobs PASS, including Android `143490471613`; downstream release/simulation/signing jobs skipped.
-- **Parity audit:** candidate ESP8266/ESP32 sketches have 0 `config_revision` occurrences; current main has 1 each; unchanged `tests/controllers.sh` requires the field. No approved `response_sig` exists in main or candidate. CORE owns producer semantics/golden vectors; QA owns independent assertions; Hardware owns consumer only after approval.
-- **Scope:** test/contract and handovers only; no runtime firmware, API, financial ledger, replay, relay, signer, witness or migration changes.
-- **Limits:** local quarantine is diagnostic only, not crash-atomic or a financial ledger. Physical GPIO, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak NOT TESTED. Coin/relay DENIED.
-- **Status:** focused Poll CI VERIFIED; Native SIMULATED; Full validation FAILED at shared controller parity after freshness passed and 14/14 target builds passed; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
-- **NEXT EXACT ACTION:** CORE publishes authenticated register/poll response contract and golden vectors; QA independently reconciles parity; MASTER coordinates; Hardware then implements only approved consumer changes and repeats Poll/Native/Full.
-
-- **UTC13 follow-up IN_PROGRESS:** remove positive durability claims for the bounded local quarantine diagnostic and the non-fsynced pending-journal path. Test-first source-contract RED is next; runtime behavior is explicitly out of scope.
-- **Base HEAD:** 2308d4e90b3badf8e644ff7212cbf0685466c43b; **NEXT EXACT ACTION:** add a negative assertion/mutation proving the current “durably quarantined” and “durable quarantine recorded” claims are rejected.
-
+- **Task ID:** null; self-selected Hardware-owned evidence-language correction, no new Master numeric assignment.
+- **PR / branch:** #400 OPEN / DRAFT / UNMERGED; `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Source/test HEAD:** `a10131db00bb66353b3bb86bb5a7321746840c53`; docs sync parent `a10131db00bb66353b3bb86bb5a7321746840c53`.
+- **Changes:** both board sketches now describe the quarantine file as a bounded local diagnostic log, not durable financial/power-loss storage; pending-journal error wording no longer overstates durability. The quarantine source contract now requires the accurate wording and rejects three false claims with two added mutations (8 total). Two stale fail-closed mutation anchors were corrected after the first post-fix attempt.
+- **Test-first RED:** Poll #46894371463 exact-source job 143506672738 failed as intended on `false durability claim: durably quarantined`.
+- **Intermediate Poll:** #46894615841 exact-source job 143507531854 FAILED at step 10 due stale mutation anchors; ESP32 PSA 3.3.13 / 4.0.0 jobs 143507531383 / 143507531814 PASS. The quarantine contract step did not run on that attempt.
+- **Native:** #46894616087 job 143507533199 PASS — SIMULATED / LAB ONLY.
+- **Full:** #46894616143 validation 143507847916 and #46894860788 validation 143508701544 both failed mandatory handover freshness step 3 because source/test commits were newer than the canonical docs checkpoint. Target matrices were not terminal at the time of inspection; no 14/14 claim.
+- **No runtime behavior, coin admission, relay, controller API, finance, replay, signer, witness or migration changes.** No physical flash or device I/O.
+- **Readiness:** source wording fix committed but exact-head green Poll remains pending; Native is SIMULATED; Full integration is not accepted. Physical GPIO/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **NEXT EXACT ACTION:** inspect exact-head Poll/Native/Full triggered by this canonical handover sync; Poll must reach 3/3 PASS and Full must pass freshness before controller parity is evaluated.
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:END -->
 
 <!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:STATE:START -->
