@@ -1,3 +1,15 @@
+## PHX-MASTER UTC08 — source/destination provenance and storage gate (2026-12-02T08:00:39Z)
+
+- Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start 67a7c228d57043e2f97ca0afd319640b09d2e2a4; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243.
+- PR #288 remains OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Live main is one commit ahead; compare shows only the unrelated “promp CallerID” addition (943 lines). No rebase or retarget.
+- OWNERSHIP_ROUTES.json blob e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY: 11 route records, 9 selective/reimplementation review routes, one manual-file-mapping route, one coordination-only route; PHX-MASTER target null. Source pin f4e8a891 is stale against live main 6be5d19b.
+- COE #26 has 205 changed paths; explicit eligible route coverage 102, uncovered 103, ambiguous 0. SOURCE_INTAKE blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f still records historical source 6d4c9b48 and stale destination branch feature/pisowifi-cleanup-stabilization rather than the live PR branch. Detailed runtime rows 46 exact / 15 derived contradict summary 47 / 14.
+- Exact tree comparison: source tests 38; destination tests 19; same-relative-path exact blob 1; same path but differing blob 3; source-only relative paths 34; destination-only 15. Root project LICENSE blob matches exactly, but full vendor/subproject legal review and import completeness are not accepted.
+- Five COE candidate workflows remain CANCELLED. No destination staging, copy, move, overwrite or route repin.
+- Experiments main, legacy development, active v0.6 and COE main branch metadata report protected=false; both repositories’ rulesets lists are empty. Detailed branch-protection endpoints returned 403 to the integration. Effective Master branch protection remains unverified; repository administrator verification required.
+- Exact private BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer Drive corrections remain NOT RECOVERED. No Google Drive read connector is exposed in this runtime. Library search did not locate v11; older snapshots were not substituted. No private Drive IDs or content were copied into public GitHub.
+- COE repository AGENTS.md fetch returned 404 on main and candidate; Experiments AGENTS.md was read at the active Master branch.
+
 ## PHX-MASTER UTC07 — source/destination provenance and storage gate (2026-12-02T07:55:21.075Z)
 
 - Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 2fbd2475e9f54878c316fa7cea2f228386b0e859; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243.

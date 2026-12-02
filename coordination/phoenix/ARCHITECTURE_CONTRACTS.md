@@ -1,3 +1,21 @@
+## 7.78 — controller register/poll revision and authentication boundary
+
+**PHX-MASTER UTC08 (2026-12-02T08:00:39Z) — exact-source clarification; no protocol values are being invented.**
+
+The current Controller parity failure is a mismatch between a legacy lexical test and the active deny-only candidate. It is not a firmware target-build failure and it is not proof of an authenticated controller envelope.
+
+- Main test: tests/controllers.sh blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 contains a literal grep for config_revision in each ESP8266/ESP32 sketch. It also greps generic tokens such as sig; it does not verify signature canonicalization, device binding, freshness, monotonic revision, nonce binding or authenticated response semantics.
+- Main firmware blobs bfb94920eb0a189ca01d52e5443954fa133f5423 (ESP8266) and 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 (ESP32) each contain one config_revision parser reference.
+- Main controller helper blob 54bdc59949884bd3e734f8c07ddeb1d7c2cf9848 emits config_revision in bp_controller_json. The main register|ping response wraps that controller object with server_time; poll wraps it with insert, target_nonce and expires.
+- Current HARDWARE #400 candidate blobs f53e10982269c926c71898738531ecd6083bf208 (ESP8266) and 667d8b54421e3fc1133ce15445c4967bf872c948 (ESP32) contain zero config_revision references. This candidate deliberately discards register/poll response bodies, holds receipt/disposition authority false, and keeps coin/relay denied.
+- Main CGI blob 2e3a1430d08cc6606429a042df3b5848f53c7267 has response_sig on member snapshot/auth/mutation endpoints, not on controller register/poll. A member-specific signature must not be repurposed as controller authentication.
+
+**Required ownership sequence:** PHX-CORE defines the authenticated controller response contract, canonical signed bytes, device/target binding, freshness/revision semantics and positive/negative golden vectors. PHX-QA independently reviews semantic parity and deny-only compatibility. PHX-HARDWARE implements the consumer only after that shared contract is approved.
+
+Do not add a placeholder config_revision merely to satisfy grep, invent response_sig, substitute a member signature, or weaken an assertion without QA review. Until the contract is approved and exact-head parity passes, register/poll remain discovery transport only, coin admission and relay actuation remain DENIED, and production remains NO-GO.
+
+Evidence: HARDWARE #400 Full run 46835255001, validation job 143302230726, Controller protocol parity step 14 FAILED; all 14/14 target/platform jobs passed. Exact candidate Poll run 46835255365 passed 3/3; Native synthetic run 46835255431 is LAB ONLY.
+
 ## 7.77 — bounded coin-pulse drain output validity and retry contract
 
 **PHX-MASTER UTC07 (2026-12-02T07:55:21.075Z) — source-grounded contract note from HARDWARE #400.**

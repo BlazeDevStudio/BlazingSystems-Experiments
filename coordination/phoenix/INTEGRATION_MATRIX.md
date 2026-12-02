@@ -1,3 +1,39 @@
+## PHX-MASTER UTC08 — exact-head integration matrix (2026-12-02T08:00:39Z)
+
+### HARDWARE #400 — deny-only capture and controller boundary
+
+- Current PR/docs head: c87ceb656cbf4ab0f8bd08762368075bcce7d836; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
+- Poll 46835255365: PASS 3/3. Exact-source job 143301987871, ESP32 PSA 3.3.13 job 143301987188, PSA 4.0.0 job 143301987648.
+- Exact Poll log contains 76 CAPTURE_MUTATION_REJECTED entries: 38 ESP8266 and 38 ESP32. It also reports bounded queue host scenarios ESP8266 15 and ESP32 13.
+- HARDWARE PR #400 body and its current handover still state 72/72. This is a source-grounded evidence-count discrepancy; HARDWARE owns correcting its PR and handover in place. MASTER did not edit Hardware-owned files.
+- Native synthetic 46835255431: PASS / LAB ONLY.
+- Full 46835255001: terminal FAILURE at Controller protocol parity, validation job 143302230726, step 14. All 14/14 target/platform jobs passed. Downstream signing, candidate, release and publication jobs were skipped.
+- Main controller test blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 lexically requires config_revision. Main controller helper emits it in the nested controller object; candidate #400 intentionally ignores register/poll response bodies and contains no config_revision token. Controller register/poll responses are not signed by the current main CGI. See Architecture Contract §7.78.
+
+### COE #26 — frozen / no staging
+
+- COE main: a6513ab4412b4c014eee2863e45cbe32d06cb243. PR #26 candidate: b382d233ff06c8791b1028bed3c617cc7b670d12, OPEN / DRAFT.
+- Candidate changed paths: 205. Current OWNERSHIP_ROUTES.json blob e4db324315a1b3543fec17a148fbf960170fcb29 has 11 routes: 9 selective/reimplementation review routes, 1 manual-file-mapping route and 1 PHX-MASTER coordination-only route with target null. Its source_ref f4e8a891aed8af86d5fd315d28750a0ac3a7372b is stale against live Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5.
+- Recomputed route coverage from the exact PR file list: 102/205 covered, 103 uncovered, 0 ambiguous. No route or destination changed.
+- SOURCE_INTAKE blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f has 61 runtime rows: 46 byte-identical and 15 derived. Its summary still says 47 identical / 14 derived. It pins historical source 6d4c9b487af4d768c4d7627654d119417fcc6e00 and destination branch feature/pisowifi-cleanup-stabilization, while live PR #26 uses integration/ecosystem-nonproprietary-candidate-20261111.
+- Exact recursive Git-tree comparison at Experiments main 6be5d19b and COE candidate b382d233: source test directory has 38 files; destination has 19. By same relative path and blob, 1 is identical, 3 differ, 34 source paths are absent at the same destination path, and 15 destination tests are destination-only.
+- Project root LICENSE blob 1ee55b94183417be977ca287cd7391f9a6f7e721 is identical. Source project tree contains additional Android/UI/vendor license files beyond the PisoWiFi target subset; this root LICENSE match is not a complete legal or import approval. Existing vendor qrcode and tailadmin LICENSE/NOTICE blobs are present in both trees. Full legal review remains incomplete.
+- Five candidate workflows remain CANCELLED: Rental 43096752563, Hardware 43096752800, PisoWiFi 43096752557, case-collision 43096752609, Pisonet 43096752632.
+
+No staging, copy, move, overwrite, cherry-pick, rebase, route repin or destination write occurred.
+
+### Other exact-head role CI
+
+| Role | PR / exact head | Current returned CI |
+|---|---|---|
+| CORE | #252 / c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build 42698139210 PASS; CORE reserved and untouched |
+| RENTAL | #289 / 68928774d0d7cf65adb26bc6b54199a3159d066c | Build 43653329229 PASS; native-auth 43653329235 PASS |
+| RENTAL | #328 / 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full build 45622918468 FAIL; API21/23 45622918364, native-auth 45622918551 and APK identity 45622918340 PASS |
+| PISONET | #255 / d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release 42462978704 PASS; physical COM NOT TESTED |
+| QA | #290 / 5c29d15994cee1279058f1eca12f2a3180704292 | Synthetic 43633486963 PASS; native COM NOT INVOKED |
+| QA | #292 / 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head run returned |
+| RELEASE | #291 / bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head run returned |
+
 ## PHX-MASTER UTC07 — current integration matrix (2026-12-02T07:55:21.075Z)
 
 ### HARDWARE #400

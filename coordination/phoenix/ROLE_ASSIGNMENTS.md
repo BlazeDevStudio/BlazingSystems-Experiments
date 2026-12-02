@@ -1,3 +1,18 @@
+## PHX-MASTER UTC08 — exact-head role reconciliation (2026-12-02T08:00:39Z)
+
+| Role | PR | Exact head | Current exact-head CI / state |
+|---|---:|---|---|
+| CORE | #252 | c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build 42698139210 PASS; CORE reserved, no CORE source work by MASTER. |
+| RENTAL | #289 | 68928774d0d7cf65adb26bc6b54199a3159d066c | Build 43653329229 PASS; native-auth 43653329235 PASS. |
+| RENTAL | #328 | 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Full build 45622918468 FAIL; API21/23 45622918364, native-auth 45622918551 and APK identity 45622918340 PASS. |
+| PISONET | #255 | d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release 42462978704 PASS; physical COM NOT TESTED. |
+| HARDWARE | #400 | c87ceb656cbf4ab0f8bd08762368075bcce7d836 | Poll 46835255365 PASS 3/3; Native 46835255431 PASS / LAB ONLY; Full 46835255001 FAIL at Controller parity step 14 after 14/14 target jobs PASS. Poll log shows 76/76 mutations, while Hardware PR/handover say 72/72; Hardware owns correction. |
+| QA | #290 | 5c29d15994cee1279058f1eca12f2a3180704292 | Synthetic 43633486963 PASS; native COM NOT INVOKED. |
+| QA | #292 | 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head run returned. |
+| RELEASE | #291 | bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head run returned. |
+
+CORE remains reserved for its separate continuation and untouched by PHX-MASTER. The automation inventory surfaced enabled PHX-HARDWARE task “Blaze Hourly Production Development”; the exact title “Blaze Production Continuation” was not returned. No CORE automation was modified or started.
+
 ## PHX-MASTER UTC07 — exact-head role reconciliation (2026-12-02T07:55:21.075Z)
 
 | Role | PR | Exact head | Current exact-head CI / state |

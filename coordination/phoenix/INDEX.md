@@ -1,5 +1,7 @@
 # PHX-MASTER latest scheduled audit
 
+- [UTC08 — controller envelope/parity boundary, capture-mutation count, COE route and test-identity reconciliation](PHX_MASTER_UTC08_20261202_HW400_CONTROLLER_ENVELOPE_COE26_TEST_IDENTITY_AND_ROUTE_RECONCILIATION.md) — 2026-12-02 08:00 UTC. Coordination only; PR #288 draft; COE #26 frozen; production NO-GO.
+
 - [UTC07 — HARDWARE #400 capture-drain contract, exact-head CI and COE #26 provenance re-audit](PHX_MASTER_UTC07_20261202_HW400_CAPTURE_DRAIN_STATUS_AND_COE26_PROVENANCE_REAUDIT.md) — 2026-12-02 07:55 UTC. Coordination only; PR #288 draft; COE #26 frozen; production NO-GO.
 
 
@@ -2152,7 +2154,7 @@ UTC01 evidence commit: `2c10817dc2ffc847109d89e86ce5a031cbcd4060`; provenance-po
 
 **Updated:** 2026-11-24T00:37:40Z
 **Updated:** 2026-11-22T23:34:12Z
-**Role:** PHX-MASTER — coordination / architecture / integration provenance only  
+**Role:** PHX-MASTER — coordination / architecture / integration provenance only
 **Safety:** DRAFT REVIEW ONLY · PRODUCTION NO-GO
 
 ## Latest live state — 2026-11-23 UTC10
@@ -2781,7 +2783,7 @@ Current coordination snapshot: Master PR #288 audit-start head `e2a6934cd2dba8e7
 
 [PHX-MASTER UTC14 — Hardware Mbed TLS lab, poll-fixture and COE migration provenance](PHX_MASTER_UTC14_20261122_HW342_MBEDTLS_LAB_AND_COE26_EXACT_TREE_PROVENANCE.md). Current Master PR #288 head `b7c6bb66...` (169 coordination-only paths); source refs main `f4e8a891...`, v0.6 `2fbd2475...`, v0.5.3 `aad3aade...`; COE main `a6513ab4...`, #26 `b382d233...`. New HARDWARE #342 head `4cd878d2...` reuses the shared lexical lab extractor; focused Quarantine PASS, Full cancelled after the inherited QA poll-signature fixture failure. Exact COE #26 tree comparison: 2,478/286 entries, 32/0 board-local Python helpers, divergent firmware/tests, identical PisoWiFi LICENSE, missing destination root NOTICE. No migration. COE #35 remains blocked by ULA /48 and Bubblewrap. Full Master suite NOT RUN (GitHub DNS); private Drive v11/newer corrections inaccessible. PRODUCTION NO-GO.
 
- 
+
 ## Latest PHX-MASTER refresh — UTC15, 2026-11-22
 
 - [Exact owner CI, route-mapped COE #26 provenance and cleanup inventory audit](PHX_MASTER_UTC15_20261122_EXACT_OWNER_CI_ROUTE_MAPPED_COE26_AND_CLEANUP_INVENTORY_AUDIT.md).
@@ -2794,7 +2796,7 @@ Current coordination snapshot: Master PR #288 audit-start head `e2a6934cd2dba8e7
 
 [Exact source-pin reconciliation and migration-status validator report](PHX_MASTER_UTC16_20261122_COE26_SOURCE_PIN_DRIFT_AND_MIGRATION_STATUS_VALIDATOR.md). The 61-row destination map/intake blob records agree, but their summary says 47/14 while actual blob equality computes 46/15. The candidate pins 6d4c9b, while the routing manifest points to current main f4e8; only 33/61 recorded source blobs still match current main (20 changed, 8 absent). COE #26 remains FROZEN; no destination edit.
 
- 
+
 ## Latest PHX-MASTER refresh — UTC17, 2026-11-22
 
 - [UTC17 exact owner-head/CI and COE #26 source-pin revalidation](PHX_MASTER_UTC17_20261122_EXACT_ROLE_CI_AND_COE26_SOURCE_PIN_REVALIDATION.md).

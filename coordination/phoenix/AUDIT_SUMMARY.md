@@ -1,3 +1,18 @@
+## PHX-MASTER UTC08 — status and blockers (2026-12-02T08:00:39Z)
+
+**Role boundary:** coordination/phoenix, architecture/interface contracts, cross-repository provenance, integration matrices and control-plane coordination only. No subsystem source branch changed. Strict NO CODEX.
+
+- Master starting HEAD 67a7c228d57043e2f97ca0afd319640b09d2e2a4; PR #288 OPEN / DRAFT / UNMERGED, base main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Live main 6be5d19b is one unrelated commit ahead (promp CallerID, 943 lines). No rebase/retarget.
+- PR #288 exact changed-file list: 356 before this activation, all under coordination/phoenix. The UTC07 issue snapshot's 362 count was stale; this activation adds one new report path, so expected final count is 357, all under coordination/phoenix.
+- Experiments main 6be5d19b; legacy development aad3aade; active v0.6 2fbd2475; COE main a6513ab4; COE #26 b382d233.
+- HARDWARE #400 Poll PASS 3/3, Native synthetic PASS / LAB ONLY, Full FAIL at Controller parity step 14 after 14/14 target jobs PASS. Exact Poll logs count 76 mutations rejected (38 per board), while Hardware PR/handover say 72/72. Hardware owns correction. CORE/QA own the shared authenticated controller contract and independent parity.
+- COE #26 remains FROZEN / NO STAGING: 102/205 routed, 103 uncovered, 0 ambiguous; runtime intake 46/15 vs summary 47/14; test tree 38 vs 19 with only one exact same-path/blob identity; five workflows CANCELLED. Root LICENSE matches but complete legal/import review is not accepted.
+- Cleanup #266 OPEN / 0-of-7. Financial #31/#32, acceptance #34 and witness #43 remain OPEN.
+- Branch metadata protected=false for Experiments main, legacy development, active v0.6 and COE main; rulesets empty. Detailed branch-protection reads 403; effective Master branch protection not verified.
+- Private Drive registry v11/newer corrections NOT RECOVERED; no Google Drive read connector exposed. No older snapshot substituted.
+- Master Actions at starting HEAD 67a7c228 returned no runs. Fresh UTC08 work consisted of connector-side source/tree reconciliation; Master repository suite NOT RUN.
+- No subsystem source, destination staging, physical test, payment, secret, merge or release operation. CORE reserved and untouched. PRODUCTION NO-GO.
+
 ## PHX-MASTER UTC07 — status and blockers (2026-12-02T07:55:21.075Z)
 
 **Role boundary:** coordination/phoenix, architecture/interface contracts, cross-repository provenance and integration matrices only. No subsystem source branch changed. Strict NO CODEX.
