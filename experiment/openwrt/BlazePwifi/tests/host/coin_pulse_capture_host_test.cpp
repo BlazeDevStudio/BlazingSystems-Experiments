@@ -291,6 +291,48 @@ static void testNullDrainOutputPreservesQueue() {
   assert(full[1].atMs == 2050);
 }
 
+static void testNullDrainCountPointerPreservesQueue() {
+  CoinPulseCapture capture;
+  resetCapture(capture);
+  fireEdge(3000);
+  fireEdge(3050);
+
+  CoinPulseEvent ignored[CoinPulseCapture::kMaxPulses] = {};
+  bool untouchedOverflow = true;
+  capture.drain(ignored, CoinPulseCapture::kMaxPulses, nullptr, &untouchedOverflow);
+  assert(untouchedOverflow);
+
+  CoinPulseEvent recovered[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  capture.drain(recovered, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 2);
+  assert(recovered[0].atMs == 3000);
+  assert(recovered[1].atMs == 3050);
+}
+
+static void testNullDrainOverflowPointerPreservesQueue() {
+  CoinPulseCapture capture;
+  resetCapture(capture);
+  fireEdge(4000);
+  fireEdge(4050);
+
+  CoinPulseEvent ignored[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t untouchedCount = 99;
+  capture.drain(ignored, CoinPulseCapture::kMaxPulses, &untouchedCount, nullptr);
+  assert(untouchedCount == 99);
+
+  CoinPulseEvent recovered[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  capture.drain(recovered, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 2);
+  assert(recovered[0].atMs == 4000);
+  assert(recovered[1].atMs == 4050);
+}
+
 int main() {
   testBeginRejectsInvalidPin();
   testBeginRejectsNullHandler();
@@ -304,12 +346,14 @@ int main() {
   testQueueOverflowIsLatched();
   testInsufficientDrainCapacityPreservesQueue();
   testNullDrainOutputPreservesQueue();
+  testNullDrainCountPointerPreservesQueue();
+  testNullDrainOverflowPointerPreservesQueue();
 #if defined(ESP8266)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=13");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=15");
 #elif defined(ESP32)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=11");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=13");
 #else
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=10");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=12");
 #endif
   return 0;
 }

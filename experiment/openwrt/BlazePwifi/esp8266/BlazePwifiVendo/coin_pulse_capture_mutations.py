@@ -107,6 +107,25 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     expect_rejected("attach-before-deny", source.replace(registration, swapped, 1), header, board)
 
     drain = extract_function(header, "void drain(")
+    status_guard = "if (count == nullptr || overflow == nullptr) return;"
+    if status_guard not in drain:
+        raise AssertionError(f"{board}: null status-pointer guard mutation anchor missing")
+    expect_rejected(
+        "drain-null-status-pointer-guard-removed",
+        source,
+        header.replace(drain, drain.replace(status_guard, "", 1), 1),
+        board,
+    )
+    expect_rejected(
+        "drain-null-status-pointer-guard-weakened",
+        source,
+        header.replace(
+            drain,
+            drain.replace(status_guard, "if (count == nullptr && overflow == nullptr) return;", 1),
+            1,
+        ),
+        board,
+    )
     output_guard = "if (available > capacity || (available > 0 && events == nullptr)) {"
     if output_guard not in drain:
         raise AssertionError(f"{board}: invalid-output preservation guard mutation anchor missing")
@@ -284,4 +303,4 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     fail_closed_return_mutations = verify_fail_closed_return_mutations(
         source, header, board, expect_rejected
     )
-    return 27 + fail_closed_return_mutations
+    return 29 + fail_closed_return_mutations
