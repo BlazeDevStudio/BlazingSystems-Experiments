@@ -3240,3 +3240,8 @@ The #397 head advanced to `71344c17222984c9456711626d44e7b39cde57bf`; Poll and N
 ### UTC01 second correction — HARDWARE #397 terminal Full
 
 Current #397 head `5bad42f6e16aeef221e67accf6f0f4c7cba54deb`: Poll and Native synthetic PASS; Full terminal FAIL at Controller parity step 14 after 14/14 target jobs PASS. Hardware handover/PR body still reports 13/14 at last read and requires owner correction. See [UTC01 audit](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).
+
+
+### UTC01 third correction — HARDWARE #397 current head
+
+Current #397 head `c87a0a58564a35fdcfd4dcdaa62f440a7604df0c`: Poll and Native synthetic PASS; Full terminal FAIL at Controller parity step 14 after 14/14 target/platform jobs PASS. Hardware handover/PR body still records predecessor #5bad42f6 and 13/14 at last read; owner correction required. See [UTC01 audit](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).

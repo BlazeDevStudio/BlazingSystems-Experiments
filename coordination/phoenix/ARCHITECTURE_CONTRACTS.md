@@ -3788,3 +3788,8 @@ At HARDWARE #397 current head `71344c17222984c9456711626d44e7b39cde57bf`, the do
 ## 7.72 — #397 terminal Full parity failure after 14/14 targets pass (UTC01)
 
 At current HARDWARE #397 head `5bad42f6e16aeef221e67accf6f0f4c7cba54deb`, exact-head Poll #46791047208 PASS 3/3 and Native synthetic #46791047182 PASS. Full #46791047185 is terminal FAILURE at Controller protocol parity step 14, after handover freshness and preceding validations pass. Exact job readback confirms 14/14 target/platform jobs PASS; downstream update/simulation/sign/release/publication gates are skipped. The PR body/handover's earlier 13/14 in-progress count is stale and must be corrected by HARDWARE. This does not establish hardware acceptance, durable quarantine, financial safety or production readiness. QA owns parity assertion; CORE owns authenticated producer semantics; HARDWARE owns its source/handover. See UTC01 report.
+
+
+## 7.73 — #397 latest docs-head Full still fails Controller parity after 14/14 targets (UTC01)
+
+At current HARDWARE #397 head `c87a0a58564a35fdcfd4dcdaa62f440a7604df0c`, Poll #46791571235 PASS 3/3 and Native synthetic #46791571117 PASS. Full #46791571240 is terminal FAILURE at Controller protocol parity step 14 after mandatory handover freshness and preceding validation pass. Exact job readback confirms 14/14 target/platform jobs PASS; downstream update/simulation/sign/release/publication gates are skipped. Current Hardware handover/PR description still records predecessor #5bad42f6 and a 13/14 in-progress snapshot; Hardware owns the correction. This is not hardware acceptance or production readiness. QA owns parity assertion; CORE owns authenticated producer semantics; HARDWARE owns source and handover.
