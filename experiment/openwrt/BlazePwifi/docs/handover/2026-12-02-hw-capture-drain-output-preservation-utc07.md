@@ -64,3 +64,36 @@ No `.ino` runtime sketch, credit authority, finance/journal schema, controller r
 
 **Status:** IN_PROGRESS — marker committed before the new test/contract edits. No new test result is claimed yet.
 <!-- PHX-HW-20261202T07Z-CAPTURE-STATUS-POINTER-GUARD:END -->
+
+
+<!-- PHX-HW-20261202T07Z-CAPTURE-STATUS-POINTER-GUARD-COMPLETE:START -->
+## PHX-HARDWARE UTC07 — null drain status-output guard regression coverage (CI VERIFIED)
+
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.  
+**Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; **current source/test head:** `32ab0441e565d95dfb624cd756664f0e607a5fbd`; **base:** #398@`cbe8e2f91178982865333366b93dbff1088003fb`.  
+**Test-first RED:** `d167f5a83029be4ae0b7717d5b5ddc7e8e11a76d`; **source-contract fix:** `32ab0441e565d95dfb624cd756664f0e607a5fbd`.
+
+### Change and finding
+
+The ESP8266/ESP32 `CoinPulseCapture::drain()` headers already returned before acquiring the queue lock when either status output pointer (`count` or `overflow`) was null. That behavior was not enforced by the source contract and had no host retry coverage. This was a **test-contract gap, not a confirmed runtime defect**.
+
+Hardware-owned changes:
+- `coin_pulse_capture_source_contract.py`: requires the exact `count == nullptr || overflow == nullptr` early return and requires it to precede the board queue lock.
+- `coin_pulse_capture_mutations.py`: removes and weakens the guard in two independent failure injections; both mutations must be rejected.
+- `coin_pulse_capture_host_test.cpp`: adds separate null-count and null-overflow tests. Each verifies output sentinels remain untouched and the queued timestamps are recovered by a subsequent valid drain.
+- Host scenarios now report ESP8266 **15** and ESP32 **13**. No runtime `.ino` or `.h` file changed in this extension.
+
+### Test-first and exact-head evidence
+
+- Expected RED: Poll [#46834602234](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834602234), exact-source job `143299820959`, failed because the existing source contract accepted `drain-null-status-pointer-guard-removed`. Both ESP32 PSA legs passed. This is the intended regression signal.
+- Final Poll: [#46834765342](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834765342) **3/3 PASS** — exact-source `143300373455`; PSA 3.3.13 `143300373406`; PSA 4.0.0 `143300372936`.
+- Exact-source log: **72/72** capture mutations rejected; blocked-poll model 5 cases; drain-race model 1 case; host queue tests ESP8266 15 / ESP32 13 PASS.
+- Native synthetic [#46834765197](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834765197), job `143300373399`: PASS / LAB ONLY.
+- Full [#46834765058](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834765058) validate job `143300595190` failed at mandatory handover freshness step 3 because this source-contract commit had not yet been documented. Controller parity was **not reached**. Target jobs were still running at the last readback; no Full matrix result is claimed. A post-handover Full rerun is required.
+
+### Safety and acceptance boundary
+
+No controller API, config revision, response signature, financial state, journal, migration, signer, witness, relay policy or positive coin-admission behavior changed. Coin/relay remain DENIED. Source/host regression coverage is CI VERIFIED; Native is SIMULATED / LAB ONLY. Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED: **NO**; PRODUCTION READY: **NO-GO**.
+
+**Next exact action:** run exact-head Poll/Native/Full on the post-handover documentation head; keep controller parity blocked pending the CORE authenticated register/poll contract and independent QA approval.
+<!-- PHX-HW-20261202T07Z-CAPTURE-STATUS-POINTER-GUARD-COMPLETE:END -->
