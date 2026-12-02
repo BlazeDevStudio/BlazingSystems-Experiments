@@ -3936,3 +3936,20 @@ HARDWARE closed stale #399 without merge and marked it SUPERSEDED/restacked in #
 The current #400 PR body still reports 12/14 target jobs at last read and issue #177 comment 7336376267 reports 13/14; both are stale against the completed 14/14 matrix. HARDWARE owns updating those records in place. CORE owns authenticated producer semantics/golden vectors; QA owns independent parity; HARDWARE owns firmware consumers and handovers. Do not add placeholder config_revision/response_sig fields, weaken parity, or enable coin/relay admission.
 
 Physical GPIO/electrical acceptance, LittleFS power-loss, 150 real power cuts, 30-device/24-hour soak, protected signing/anti-rollback witness and durable financial-state acceptance remain NOT TESTED / NOT ACCEPTED. PRODUCTION NO-GO.
+
+
+## 7.82 — ISR capture is not durable quarantine; preserve P0 #177 until physical and crash evidence (PHX-MASTER UTC11, 2026-12-02)
+
+The 3.5-second idle synchronous-poll first-sample gap must be tracked separately from event durability:
+
+1. PR #389's poll deferral only avoids a blocking poll while insertMode/pending conditions are active. Its idle path still runs synchronous post("poll") before the first digitalRead(runCoinPin), and its branch has no coin-pin ISR.
+2. PR #400 is a separate stack based on #398. It attaches a timestamped coin ISR after output denial and runtime-pin validation, before network waits. A fixed 20-event queue stores timestamps in volatile RAM and the loop drains it after the blocking poll.
+3. The #400 host regression directly invokes the registered callback while a test flag models the loop task as blocked. This proves a host queue schedule, not the actual HTTP client, electrical GPIO, interrupt hardware, power-loss behavior or physical firmware scheduler.
+4. When a captured edge is processed while insertMode is false, fsReady is false or activeTarget is empty, the candidate logs the event and calls failClosedCoinCapture(). That helper clears fsReady, sets pendingReady, denies outputs and logs; it does not append a durable quarantine record. A reset before the loop drains the RAM-only queue loses that edge evidence.
+5. Therefore #400 is a host-tested source mitigation, not closure of P0 #177. Keep coin and relay denied. Do not call the pulse durable, quarantined, credited or physically accepted until a durable record/recovery contract and independent physical tests prove it.
+
+Owner routing: CORE owns authenticated controller response semantics/golden vectors; QA owns independent protocol and first-edge regression review; HARDWARE owns firmware consumers, electrical/physical acceptance and durable quarantine implementation; MASTER records the cross-role boundary only.
+
+Exact references: #177 remains OPEN; #389 HEAD 32547c0ca8d5d64894df95423edcbd19878528f6; #400 HEAD 312a2f87fde6f6ffbe0d9c6db0e58812c18ded33; Poll #46870298137 PASS 3/3; Native #46870298146 PASS / LAB ONLY; Full #46870298143 fails Controller protocol parity after 14/14 target/platform builds pass. This contract does not authorize coin/relay admission, migration, signing, release or production.
+
+---

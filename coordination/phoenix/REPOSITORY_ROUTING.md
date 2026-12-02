@@ -1,3 +1,24 @@
+## PHX-MASTER UTC11 — exact live refs, stale Master pin correction and COE freeze (2026-12-02T11:46:14Z)
+
+- Experiments default branch: main @ 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5.
+- Legacy development branch: blazepwifi-v0.5.3-development @ aad3aade72c1156eecba1fed30907c6d0283b2c5.
+- Active v0.6 comparison branch: blazepwifi-v0.6.0-audit-foundation @ 2fbd2475e9f54878c316fa7cea2f228386b0e859.
+- PHX-MASTER branch at audit start: phoenix/master-coordination @ 4441907bb184b6732d8da1770a59762e7e83a1df. Direct Git ref and PR #288 head agree. PR #288 remains OPEN / DRAFT / UNMERGED, base main @ f4e8a891aed8af86d5fd315d28750a0ac3a7372b. Its exact changed-file list has 362 paths, all under coordination/phoenix/.
+- The UTC10 role/routing document text recorded 1237a726 as the current Master head. That is stale: the actual live ref and PR #288 both return 4441907. This UTC11 section supersedes that embedded head value; no rebase or retarget was performed.
+- COE main: a6513ab4412b4c014eee2863e45cbe32d06cb243. COE PR #26 candidate: integration/ecosystem-nonproprietary-candidate-20261111 @ b382d233ff06c8791b1028bed3c617cc7b670d12.
+- OWNERSHIP_ROUTES.json blob e4db324315a1b3543fec17a148fbf960170fcb29 remains DRAFT_REVIEW_ONLY with 11 routes. PHX-MASTER source is coordination/phoenix/ and target is null. Its source_ref f4e8a891 is stale against live Experiments main 6be5d19b; destination candidate pin b382d233 still matches PR #26. Do not repin without the private registry and owner review.
+- COE #26 SOURCE_INTAKE.json blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f still pins historical source 6d4c9b487af4d768c4d7627654d119417fcc6e00 and stale destination branch feature/pisowifi-cleanup-stabilization; the live PR branch is integration/ecosystem-nonproprietary-candidate-20261111.
+- The intake summary says 47 byte-identical / 14 derived; detailed runtime rows remain 46 byte-identical / 15 derived. release_authorized=false, hardware_tested=false, full_ci_tested=false, source_admission_complete=false. MIGRATION_MAP.md blob b54fc15d83bc2269de03db8aadd0e76259fd13d9 begins NO-GO FOR SHOP INSTALL.
+- Route coverage remains 102/205 explicitly covered, 103 uncovered, 0 ambiguous. Exact prior tree audit at the unchanged pinned source/candidate commits remains 149 source test blobs vs 19 candidate test blobs: 2 exact same-path/blob/mode, 2 same-path differences, 145 source-only, 15 destination-only. The prior license inventory remains 9 source LICENSE/NOTICE paths vs 4 candidate paths, with 5 source paths absent.
+- All five workflows on exact candidate head b382d233 are CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632.
+- No staging, copy, move, overwrite, cherry-pick, route repin or destination write. COE integration owner retains destination-side authority.
+- Private Drive BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer corrections remain NOT_RECOVERED. No Google Drive read connector is exposed in this runtime; Library search returned older v3-v7 snapshots only. No older snapshot was substituted and no private registry content or IDs were copied to public GitHub.
+- Experiments AGENTS.md was read at main. COE AGENTS.md returned 404 on main and candidate.
+- Branch metadata for Experiments main/development/v0.6 and COE main reports protected=false. Effective branch protection still requires administrator verification; no protection approval is claimed.
+
+---
+
+
 ## PHX-MASTER UTC10 — exact refs, stale route pin and storage gate (2026-12-02T10:53:44.231Z)
 
 - Experiments default branch: `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`.

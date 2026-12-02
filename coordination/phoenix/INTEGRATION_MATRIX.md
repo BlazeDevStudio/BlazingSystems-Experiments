@@ -1,3 +1,64 @@
+## PHX-MASTER UTC11 — #177 first-edge P0 reconciliation, current #400 evidence and COE #26 gate (2026-12-02T11:46:14Z)
+
+### HARDWARE #177 — keep the P0 OPEN; distinguish #389 from #400
+
+Issue #177 remains OPEN. Its title describes the 3.5-second synchronous idle-poll first-sample gap. That gap is still present in the older #389 stack, but #400 adds a separate ISR-capture candidate. The issue must not be closed merely because #400 host tests pass.
+
+| Item | Exact state | Interpretation |
+|---|---|---|
+| #389 | HEAD 32547c0ca8d5d64894df95423edcbd19878528f6; base #388 @ 490c71e67c75a9c33b430759459d87689c7c244e | Defers poll only while insertMode/pending conditions are active. When idle, synchronous post("poll") still precedes the first digitalRead(runCoinPin); the branch has no coin ISR. The poll_window_deferral_lab.py explicitly characterizes this remaining gap. |
+| #400 | HEAD 312a2f87fde6f6ffbe0d9c6db0e58812c18ded33; base #398 @ cbe8e2f91178982865333366b93dbff1088003fb | Separate restack, not a child/rebase of #389. Attaches a timestamped bounded coin ISR after output denial and pin validation, before network setup; drains queued events after synchronous poll. Candidate mitigation only. |
+| #400 source/test | 7a19d7b45de10cff497677104397584fd3cf80e7; docs head 312a2f87 | Adds host schedule regression and failure-injection coverage; no physical GPIO evidence. |
+
+Exact source blobs at #400 HEAD:
+- ESP8266 sketch f53e10982269c926c71898738531ecd6083bf208.
+- ESP32 sketch 667d8b54421e3fc1133ce15445c4967bf872c948.
+- ESP8266 CoinPulseCapture.h beef7c3efc798f89444fb5708b863aa7f7b186c2.
+- ESP32 CoinPulseCapture.h 31b07e336f1b3ba1f3caa96c97490d7610ea0128.
+- Host regression file 37be06fb551f0828e2a738c2aeb80d7aae401a3e.
+- #389 poll_window_deferral_lab.py ac7c85854d377b15acbb31ff9d2fcbb0ea1af0d9.
+
+### What #400 proves — and what it does not
+
+The #400 setup configures and validates runtime pins, calls denyRemoteControl(), then attaches coinPulseCapture before setupPortal()/connectSta(). The fixed queue retains up to 20 timestamped events in volatile memory; loop() drains before/after web handling and again after the blocking poll.
+
+The host test's simulateSynchronousPollInterrupts() sets a loopTaskBlocked model flag and directly invokes the registered callback at supplied edge times. The 18 ESP8266 / 16 ESP32 scenarios prove the queue/test contract under that host model; they do not execute the actual HTTP request, real GPIO electrical edge, interrupt controller or physical firmware scheduler.
+
+The denied-window path is particularly important: when !insertMode, !fsReady or no activeTarget, processCapturedCoinPulses() logs the captured edge and calls failClosedCoinCapture(). That helper sets fsReady=false, pendingReady=true, calls denyRemoteControl() and prints a serial message. It does not append a durable quarantine record. Because the ISR queue is RAM-only, a reset/power loss before the loop drains it loses the queued edge. Therefore:
+- #400 is a source-level/host-model mitigation for the idle polling sample gap, not physical acceptance.
+- Denied idle-window pulses remain fail-closed/no-credit but are not durably quarantined.
+- A power cut before drain can lose volatile edge evidence.
+- Coin and relay remain DENIED; #177 stays OPEN until physical capture, durable quarantine/recovery and independent QA are evidenced.
+
+### Exact-head #400 CI
+
+- Poll https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46870298137: PASS 3/3; exact-source job 143422382187, PSA 3.3.13 job 143422381756, PSA 4.0.0 job 143422382355.
+- Exact-source log: 84 CAPTURE_MUTATION_REJECTED markers (42 per board) plus two separate post-poll-drain mutation markers; 16/16 path coverage is reported by the Hardware owner.
+- Native https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46870298146: PASS, SIMULATED LAB ONLY.
+- Full https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46870298143: terminal FAIL at Controller protocol parity, validation job 143422554836, step 14; 14/14 target/platform builds PASS; downstream release stages skipped.
+- Hardware request/reconciliation checkpoint: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400#issuecomment-7343919273.
+
+### Other current role CI
+
+| Role | Exact PR/head | Current evidence |
+|---|---|---|
+| CORE | #252 @ c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS; CORE owner-reserved. |
+| RENTAL | #289 @ 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL | #328 @ 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build #45622918468 FAIL; API #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PISONET | #255 @ d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical COM NOT TESTED. |
+| QA | #290 @ 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic Release #43633486963 PASS; native COM NOT INVOKED. |
+| QA | #292 @ 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head run; stale base b1ca02e2087f3b1a7169ceab9c34e52646e700df. |
+| RELEASE | #291 @ bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head run; mergeable=false. |
+
+No subsystem source branch was changed by MASTER.
+
+### COE #26 — frozen migration candidate
+
+PR #26 remains OPEN / DRAFT / UNMERGED at b382d233ff06c8791b1028bed3c617cc7b670d12, base COE main a6513ab4412b4c014eee2863e45cbe32d06cb243. The exact five candidate workflows are all CANCELLED. Route coverage remains 102/205, with 103 uncovered and zero ambiguous. The intake source pin and destination branch field are stale; detail rows 46/15 contradict summary 47/14. The previously exact tree/license audit at unchanged pins remains 149 source test blobs vs 19 destination, and 9 source LICENSE/NOTICE paths vs 4 candidate, with five source paths absent. No staging or destination writes.
+
+---
+
+
 ## PHX-MASTER UTC10 — current integration and test-provenance matrix (2026-12-02T10:53:44.231Z)
 
 ### HARDWARE #400 — current head moved after UTC09

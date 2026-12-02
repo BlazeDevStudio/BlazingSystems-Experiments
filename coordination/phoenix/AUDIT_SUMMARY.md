@@ -1,3 +1,21 @@
+## PHX-MASTER UTC11 — current control-plane state (2026-12-02T11:46:14Z)
+
+**MASTER COORDINATION ONLY / PR #288 OPEN-DRAFT-UNMERGED / COE #26 FROZEN-NO-STAGING / CLEANUP #266 OPEN 0-OF-7 / P0 #177 OPEN / PRODUCTION NO-GO. Strict NO CODEX.**
+
+- Master branch at audit start: phoenix/master-coordination @ 4441907bb184b6732d8da1770a59762e7e83a1df. Direct Git ref and PR #288 agree. The UTC10 ROLE_ASSIGNMENTS/REPOSITORY_ROUTING embedded value 1237a726 is stale and corrected in the UTC11 section.
+- Experiments main 6be5d19b; legacy development aad3aade; active v0.6 2fbd2475; COE main a6513ab4; COE #26 candidate b382d233.
+- HARDWARE #400 current docs head 312a2f87: Poll PASS 3/3, Native synthetic PASS / LAB ONLY, Full FAIL at Controller protocol parity step 14 after 14/14 target/platform builds PASS. #400 host model is not physical capture or durable quarantine. P0 #177 stays OPEN.
+- HARDWARE #389 remains a separate older poll-deferral stack; its idle synchronous poll still precedes the first coin sample. Do not conflate #389 with the #400 ISR candidate.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit routes, 103 uncovered, 0 ambiguous; intake detail 46/15 vs summary 47/14; exact prior test-tree audit 149 source blobs vs 19 destination; five source LICENSE/NOTICE paths absent; five candidate workflows CANCELLED.
+- Cleanup #266 remains OPEN / 0-of-7; the MASTER cleanup track is not checked complete because the full canonical/duplicate/dead-code inventory is incomplete. No mass move, rename or deletion.
+- Private Drive registry v11 and newer corrections NOT_RECOVERED. No Google Drive read connector is exposed; older v3-v7 Library snapshots were not substituted.
+- Experiments main/development/v0.6 and COE main branch metadata report protected=false; effective protection remains administrator verification.
+- Master Python/unit suite NOT RUN; no Master Actions run returned. Hardware exact-head GitHub CI is recorded separately from Master tests.
+- CORE remains owner-reserved and untouched. No subsystem source or COE destination files changed.
+
+**PRODUCTION NO-GO:** independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain unverified.
+
+---
 ## PHX-MASTER UTC10 final HARDWARE #400 Full result (2026-12-02T11:02:40.452Z)
 
 - Current HARDWARE #400 HEAD: `0970b4e536bd7cd8568a26706d20240bc3e81fb6` (handover-only correction; no runtime source change).

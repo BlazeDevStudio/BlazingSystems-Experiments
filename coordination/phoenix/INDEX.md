@@ -1,3 +1,12 @@
+## PHX-MASTER UTC11 — first-edge P0 reconciliation and COE #26 gate (2026-12-02 11:46 UTC)
+
+- [Full UTC11 report](PHX_MASTER_UTC11_20261202_HW400_FIRST_EDGE_P0_RECONCILIATION_COE26_GATE.md)
+- Corrected stale embedded Master head: live branch and PR #288 both show 4441907bb184; UTC10 ROLE_ASSIGNMENTS/REPOSITORY_ROUTING had 1237a726.
+- #177 remains OPEN. #389 still has the idle synchronous-poll first-sample gap; #400 adds a separate host-tested ISR queue candidate, but denied-window events are not durably quarantined and physical GPIO/power-loss acceptance is NOT TESTED.
+- #400 exact docs head 312a2f87: Poll #46870298137 PASS 3/3; Native #46870298146 PASS LAB ONLY; Full #46870298143 FAIL at Controller protocol parity after 14/14 target builds PASS.
+- COE #26 remains FROZEN / NO STAGING. Private Drive registry v11/newer corrections NOT_RECOVERED. Cleanup #266 OPEN / 0-of-7. PRODUCTION NO-GO.
+
+---
 ## PHX-MASTER UTC10 — live role, CI, COE test/license and recipient-contract audit (2026-12-02T10:54:53.713Z)
 
 - [Full UTC10 audit report](PHX_MASTER_UTC10_20261202_LIVE_ROLE_CI_COE26_TEST_LICENSE_AND_RECIPIENT_CONTRACT_AUDIT.md)

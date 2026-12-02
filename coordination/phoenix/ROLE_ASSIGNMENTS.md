@@ -1,3 +1,33 @@
+## PHX-MASTER UTC11 — live role heads and exact-head CI (2026-12-02T11:46:14Z)
+
+| Role | PR / exact head | Exact-head CI and boundary |
+|---|---|---|
+| MASTER | #288 @ 4441907bb184b6732d8da1770a59762e7e83a1df; base main @ f4e8a891aed8af86d5fd315d28750a0ac3a7372b | OPEN / DRAFT / UNMERGED. No PR-triggered Master Actions run returned. The previous UTC10 role/routing snapshot incorrectly named 1237a726 as current; live branch ref and PR #288 both confirm 4441907. |
+| CORE | #252 @ c82705f2de865c89ab733b10efa84f26f56a5cc4 | Build #42698139210 PASS. CORE remains owner-reserved and untouched by MASTER. |
+| RENTAL | #289 @ 68928774d0d7cf65adb26bc6b54199a3159d066c | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL | #328 @ 10fc200b6dbf470a95e679d3acc58aff4ab2a67f | Build #45622918468 FAIL; API #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PISONET | #255 @ d01fd1642c105b3b0f6cd3343d1c9b67291f6e09 | Windows Release #42462978704 PASS; physical COM NOT TESTED. |
+| HARDWARE | #400 @ 312a2f87fde6f6ffbe0d9c6db0e58812c18ded33; base #398 @ cbe8e2f91178982865333366b93dbff1088003fb | Poll #46870298137 PASS 3/3; Native #46870298146 PASS / SIMULATED LAB ONLY; Full #46870298143 terminal FAIL at Controller protocol parity step 14 after 14/14 target/platform builds PASS. Source/test commit 7a19d7b45de10cff497677104397584fd3cf80e7; docs head 312a2f87. |
+| HARDWARE historical comparator | #389 @ 32547c0ca8d5d64894df95423edcbd19878528f6; base #388 @ 490c71e67c75a9c33b430759459d87689c7c244e | Poll-window deferral covers active insert/pending windows only. The idle synchronous-poll-before-first-sample gap remains in this separate older stack; no coin ISR is attached in this branch. |
+| QA | #290 @ 5c29d15994cee1279058f1eca12f2a3180704292 | Windows synthetic Release #43633486963 PASS; native COM NOT INVOKED. |
+| QA | #292 @ 75a3f66d9563e38a0a48b9cf487b0b057a91ea96 | No exact-head run; base b1ca02e2087f3b1a7169ceab9c34e52646e700df is stale. QA owns refresh and rerun. |
+| RELEASE | #291 @ bf339a76964a1abe2412fac45392fe06a8e66418 | No exact-head run returned; mergeable=false. |
+
+### HARDWARE #400 exact evidence
+
+- Poll run: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46870298137 — exact head 312a2f87; exact-source job 143422382187; PSA 3.3.13 job 143422381756; PSA 4.0.0 job 143422382355.
+- Native synthetic run: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46870298146 — job 143422382127 PASS, LAB ONLY.
+- Full run: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46870298143 — validation job 143422554836 fails at Controller protocol parity, step 14; all 14/14 target/platform jobs PASS; downstream update/simulation/signing/release/publication stages skipped.
+- Exact Poll log contains 84 CAPTURE_MUTATION_REJECTED markers (42 per board) plus two separate CAPTURE_POST_POLL_DRAIN_MUTATION_REJECTED markers (one per board). Host queue scenarios: ESP8266 18, ESP32 16. Hardware checkpoint reports workflow path coverage 16/16.
+- Hardware owner checkpoint: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400#issuecomment-7343919273.
+
+### Automation and ownership boundary
+
+Automation inventory shows Phoenix Master Hourly Development and the separate enabled Blaze Hourly Production Development task (PHX-HARDWARE). The exact title Blaze Production Continuation was not returned by the inventory. CORE remains reserved by the user's explicit ownership boundary; MASTER did not change any CORE branch, PR, issue or automation. No automation was created, disabled or retargeted.
+
+---
+
+
 ## PHX-MASTER UTC10 — exact live role heads and CI (2026-12-02T10:53:44.231Z)
 
 | Role | PR / exact HEAD | Current exact-head CI and boundary |
