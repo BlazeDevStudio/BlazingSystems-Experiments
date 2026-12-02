@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-from firmware_source_extract import extract_function, mask_non_code
+from firmware_source_extract import extract_function, has_empty_string_assignment, mask_non_code
 
 BLAZEPWIFI = Path(__file__).resolve().parents[2]
 SKETCHES = {
@@ -104,7 +104,7 @@ def assert_deny_only_controller(source: str, board: str) -> None:
     for flag in ("controllerEnabled", "coinEnabled", "relayEnabled", "ledEnabled", "insertMode"):
         if not re.search(rf"\b{flag}\s*=\s*false\s*;", deny):
             raise AssertionError(f"{board}: denyRemoteControl must force {flag}=false")
-    if not re.search(r'\bactiveTarget\s*=\s*""\s*;', deny_raw) or "applyOutputs();" not in deny:
+    if not has_empty_string_assignment(deny_raw, "activeTarget") or "applyOutputs();" not in deny:
         raise AssertionError(f"{board}: denyRemoteControl must clear target and apply outputs")
 
     apply_remote = mask_non_code(extract_function(source, "void applyRemoteConfig("))
