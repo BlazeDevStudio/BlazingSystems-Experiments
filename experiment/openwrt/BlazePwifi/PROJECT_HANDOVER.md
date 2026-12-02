@@ -2877,7 +2877,9 @@ No controller API, config revision, response signature, financial state, journal
 
 ## 2026-12-02 UTC10 — PHX-HARDWARE Poll path-filter regression guard
 
-**PR #400** remains OPEN / DRAFT / UNMERGED. Branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@\`cbe8e2f91178982865333366b93dbff1088003fb\`.
+*Follow-up cleanup:* the path-filter parser's whitespace character class now explicitly handles spaces and tabs. This affects test-tool parsing only; firmware/runtime behavior is unchanged.
+
+**PR #400** remains OPEN / DRAFT / UNMERGED. Branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
 
 A source audit found that `coin_pulse_capture_fail_closed_mutations.py` is an imported, executed capture-lab module but was absent from the Poll workflow's `pull_request.paths` filter. A change isolated to that module could therefore miss the focused Hardware Poll workflow.
 

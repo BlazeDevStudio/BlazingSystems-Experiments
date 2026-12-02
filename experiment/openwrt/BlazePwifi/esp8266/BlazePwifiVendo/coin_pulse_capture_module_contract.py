@@ -141,7 +141,7 @@ def required_workflow_paths() -> set[str]:
 
 
 def validate_workflow_path_coverage(workflow_text: str) -> None:
-    actual = set(re.findall(r"^[ \\t]*-[ \\t]*'([^']+)'[ \\t]*$", workflow_text, re.M))
+    actual = set(re.findall(r"^[ \t]*-[ \t]*'([^']+)'[ \t]*$", workflow_text, re.M))
     missing = sorted(required_workflow_paths() - actual)
     if missing:
         raise AssertionError(
@@ -153,7 +153,7 @@ def verify_workflow_path_failure_injections(workflow_text: str) -> int:
     paths = sorted(required_workflow_paths())
     for path in paths:
         mutated, count = re.subn(
-            r"(?m)^[ \\t]*-[ \\t]*'" + re.escape(path) + r"'[ \\t]*$",
+            r"(?m)^[ \t]*-[ \t]*'" + re.escape(path) + r"'[ \t]*$",
             "",
             workflow_text,
             count=1,
