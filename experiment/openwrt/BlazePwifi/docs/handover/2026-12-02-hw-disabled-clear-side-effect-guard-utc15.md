@@ -1,6 +1,6 @@
 # PHX-HARDWARE UTC15 — disabled pending-clear side-effect guard regression
 
-**Status:** source-contract correction committed; exact-head Poll/Native/Full pending. PR #400 remains OPEN / DRAFT / UNMERGED. Production NO-GO.
+**Disposition:** scoped Hardware Poll CI VERIFIED; Native and Full terminal evidence pending. PR #400 remains OPEN / DRAFT / UNMERGED. Production NO-GO.
 
 ## Identity
 
@@ -14,38 +14,27 @@
 - Contract fix: `fd88199ad1372f07d64a9934d7982906ed99f6dc`
 - Regex correction: `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`
 
-## Proven gap
+## Proven gap and correction
 
-The prior contract required `clearPending()` to return false while controller receipt disposition was disabled, and checked that the sequence commit/abandon functions remained after the guard. It did not reject a side-effect call inserted inside the guard before that false return.
+The old contract required `clearPending()` to return false while controller receipt disposition was disabled, but accepted a pending-sequence mutation inserted inside that guard before the return. The corrected contract requires the normalized disabled guard body to be exactly `returnfalse;`. It adds the side-effect-before-return and weakened-return failure injections.
 
-## Test-first evidence
+## Test-first and exact-head evidence
 
-Poll [#46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910), exact-source job `143585178041`, failed as intended:
-`unsafe mutation was accepted: clear-helper-side-effect-before-deny-return`.
+- Expected RED: Poll [#46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910), exact-source job `143585178041`, failed as intended with `unsafe mutation was accepted: clear-helper-side-effect-before-deny-return`. PSA 4.0.0 job `143585178773` and PSA 3.3.13 job `143585178870` passed.
+- Exact-head Poll: [#46916729270](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916729270), tested PR head `eb14965239f2c29c66586a5d0616da0ced01d335`: **3/3 PASS**. Exact-source `143586662059`; PSA 4.0.0 `143586662561`; PSA 3.3.13 `143586662739`.
+- Exact-source log: both new mutations rejected on ESP8266 and ESP32; `CONTROLLER_DENY_MUTATIONS_REJECTED cases=26`; `CONTROLLER_DENY_SOURCE_PASS boards=2 receipt_disposition=DISABLED transport=register,poll-only pending_clear=GUARDED`.
 
-This is a source-contract false-negative. It is not evidence of an observed runtime financial mutation. PSA legs were still running at the last read.
+## Scope and readiness
 
-## Correction
-
-`controller_deny_source_contract.py` now requires the normalized disabled guard body to equal `returnfalse;`. It adds:
-- `clear-helper-side-effect-before-deny-return`
-- `clear-helper-deny-return-weakened`
-
-The source contract now expects 13 rejected mutations per board, 26 total. The regex was checked and corrected to normalize whitespace rather than literal backslash characters.
-
-No runtime firmware, transport, controller API, coin admission, relay, financial ledger, replay, signer, witness, migration or release behavior changed.
-
-## Validation pending
-
-The final source/test SHA is `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`; canonical handover synchronization follows this source commit. Exact-head Poll/Native/Full results must be recorded after they finish. Full controller parity remains an independent blocker pending CORE's approved producer contract and QA review.
-
-## Safety and next action
+No runtime `.ino/.h`, controller API, transport, coin admission, relay, finance, journal, replay, signer, witness, migration or release behavior changed. This is deny-only source-contract hardening.
 
 - Coin admission: DENIED
 - Relay: DENIED
+- Native synthetic: SIMULATED / LAB ONLY (terminal evidence pending)
+- Full integration: pending; controller parity remains a separate blocker
 - Physical GPIO/electrical recovery: NOT TESTED
 - 150 power cuts / 30-device 24-hour soak: NOT TESTED
 - HARDWARE ACCEPTED: NO
 - PRODUCTION READY: NO-GO
 
-**NEXT EXACT ACTION:** verify exact-head Poll on the synchronized commit, then inspect Native (SIMULATED / LAB ONLY) and Full terminal result. Keep PR #400 DRAFT/unmerged and preserve the controller parity assertion.
+**NEXT EXACT ACTION:** inspect Native and Full terminal runs on the next docs-synchronized PR head. Do not weaken controller parity or promote this lab evidence to hardware acceptance.
