@@ -62,3 +62,10 @@ The first source-contract rerun after the firmware change exposed a mutation-har
 - Exact-source logs: capture host ESP8266 21 / ESP32 19; quarantine append 15 scenarios per board; missing-flush/close mutations rejected; runtime GPIO policy PASS both boards; package-hole and input-only domain-widening mutations rejected; NVS/timing/output/PSA checks PASS.
 - Build #46988927355: handover freshness/HND-0700/CI-0701 PASS; Controller protocol parity step 14 FAIL; ESP8266 target PASS; other target jobs pending at final inventory; downstream financial/replay/release stages skipped.
 - Final source/test SHA is CI VERIFIED for Poll/Native lab, not HARDWARE ACCEPTED. Physical GPIO, electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+## Final matrix completion — Full/build #46989431233
+
+- Controller protocol parity step 14 failed in validation job 143852275810 after handover freshness/HND-0700/CI-0701 passed.
+- All 14 target jobs completed PASS: ESP32, ESP8266, Android, x86_64, Ruijie, Orange Pi PC, PC2, One, One Plus, PC Plus, Zero, Zero2, Zero2W, Zero3.
+- Downstream accounting/replay, update bundle, signing, candidate and release jobs were skipped by parity failure.
+- This is CI target-build evidence only, not HARDWARE ACCEPTED. Physical GPIO/electrical/LittleFS, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
