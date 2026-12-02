@@ -1,16 +1,14 @@
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:START -->
-## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (COMMITTED_UNTESTED)
+## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (IN PROGRESS)
 
 - **Task ID:** null — self-selected Hardware-owned reversible regression hardening; no Master numeric assignment.
 - **PR/branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
-- **Source/test commits:** host/source-contract/mutation commit `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4`; dynamic mutation-counter correction `c0c9b96eeede29e72e307dbc260619826307faef`.
-- **Finding:** rejected undersized drain must preserve queued timestamps and a pre-existing overflow latch; host coverage now exercises the combined condition.
-- **Changes:** host test verifies 21 edges/20-slot queue, rejected capacity-19 drain, then full retry with all timestamps and overflow still latched. Source contract requires copy → queue reset → overflow reset → unlock. Two mutations clear overflow on invalid output or before copy. Host scenarios ESP8266 16 / ESP32 14.
-- **Count reconciliation:** the first exact-source log on f1ff contained 80 rejection lines (40/board) but the summary printed 76 because the mutation helper returned a manual constant. The helper now counts each successful rejected mutation dynamically; no test result is transferred to the new commit.
-- **Tests on c0c9:** NOT RUN yet. Exact-head Poll/Native/Full pending.
-- **Safety:** no runtime .ino/.h, controller/API, coin admission, relay, pending journal, finance, migration, signer or witness behavior changed. Coin/relay remain DENIED. Physical acceptance NOT TESTED.
-- **Rollback:** revert only this isolated test/contract work; no merge, flash or deployment.
-- **Next exact action:** run exact-head Poll, Native and Full after this synchronization; require aggregate mutation count to equal actual rejection lines.
+- **Current docs head:** `0d66658430563e7754253fd6884851bd8bd759fe`; source/test commits `ed0bd5a1` and `c0c9b96e`.
+- **Host tests:** ESP8266 16 / ESP32 14 PASS in exact-source job `143371656977`.
+- **Failure injections:** actual log contains 80 rejection lines (40/board), including both new overflow-latch mutations. The aggregate summary says 66 because seven fail-closed-return mutations per board are passed the original callback rather than the new counting wrapper.
+- **Next bounded correction:** pass `tracked_expect_rejected` into `verify_fail_closed_return_mutations` so the aggregate counts those seven callback-driven mutations too; rerun Poll and require summary=80, log lines=80.
+- **Other CI:** Native synthetic run `46855729180` PASS / LAB ONLY. Poll exact-source and PSA 3.3.13 PASS; PSA 4.0.0 still running at last readback. Full validation job `143372042463` fails at controller parity; target matrix still running.
+- **Safety:** no runtime .ino/.h, controller/API, coin admission, relay, journal, finance, migration, signer or witness behavior changed. Coin/relay remain DENIED; physical acceptance NOT TESTED.
 
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:END -->
 
