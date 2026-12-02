@@ -1,3 +1,7 @@
+## UTC15 post-checkpoint HARDWARE owner correction — 2026-12-02 15:45:43Z
+
+HARDWARE refreshed PR #400 and issue #177 to current docs HEAD `4c62ad2`, tested HEAD `a3d9c4c`, source/test SHA `95e7a5f`. Tested-head Full #46917320731 is terminal FAIL at Controller protocol parity after 14/14 target jobs PASS. Fresh docs-head Poll #46918100727 PASS 3/3, Native #46918100736 PASS / LAB ONLY, Full #46918101141 remains in progress with validation parity failure. See [UTC15 report](PHX_MASTER_UTC15_20261202_HW400_CLEAR_SIDE_EFFECT_GUARD_AND_COE26_EXACT_SOURCE_INTAKE_AUDIT.md).
+
 ## Latest UTC15 — 2026-12-02T15:41Z
 
 [UTC15 — HARDWARE #400 disabled pending-clear side-effect guard, current-head CI, COE #26 exact source/intake/test/license reconciliation](PHX_MASTER_UTC15_20261202_HW400_CLEAR_SIDE_EFFECT_GUARD_AND_COE26_EXACT_SOURCE_INTAKE_AUDIT.md) — Master coordination only; PR #288 remains draft; COE #26 frozen/no staging; cleanup #266 open 0-of-7; production NO-GO.

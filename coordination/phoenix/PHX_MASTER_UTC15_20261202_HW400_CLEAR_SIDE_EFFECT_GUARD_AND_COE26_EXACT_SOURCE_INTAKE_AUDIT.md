@@ -1,3 +1,13 @@
+## UTC15 post-checkpoint HARDWARE owner correction — 2026-12-02T15:45:43.572Z
+
+This correction supersedes the #400 current-head row in the UTC15 snapshot immediately below.
+
+- HARDWARE advanced #400 from tested docs HEAD `a3d9c4c0cadbda2985585383f3c06bd08cc27dc8` to current docs-only HEAD `4c62ad2d0b71c06edbb8a929b5dbecb130823425`; source/test SHA remains `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+- The HARDWARE owner updated the #400 PR description and issue #177 checkpoint in place. Issue comment [#7348305112](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7348305112) now identifies current docs HEAD `4c62ad2`, exact tested HEAD `a3d9c4c`, and the terminal Full parity failure. The stale `354bc772` reference is superseded.
+- At tested HEAD `a3d9c4c`: Poll [#46917320922](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320922) PASS 3/3; Native [#46917320952](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320952) PASS / LAB ONLY; Full [#46917320731](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320731) terminal FAILURE at Controller protocol parity step 14, validation job `143589116197`, after 14/14 target/platform jobs PASS. Downstream update/simulation/signing/candidate/release jobs skipped.
+- Current docs-only HEAD `4c62ad2` has fresh Poll [#46918100727](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918100727) PASS 3/3 and Native [#46918100736](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918100736) PASS / LAB ONLY. Current Full [#46918101141](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918101141) remains IN_PROGRESS at last read; its validation job has failed at step 14 Controller protocol parity while target jobs were still running. Do not call this newer Full run terminal.
+- MASTER did not edit HARDWARE source, PR description, issue #177, or owner handover.
+
 # PHX-MASTER UTC15 — HARDWARE #400 disabled pending-clear side-effect guard and COE #26 exact provenance audit
 
 **As of:** 2026-12-02T15:41:15Z  

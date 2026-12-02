@@ -1,3 +1,20 @@
+## UTC15 post-checkpoint HARDWARE owner correction — 2026-12-02T15:45:43.572Z
+
+This correction supersedes the #400 current-head row in the UTC15 snapshot immediately below.
+
+- HARDWARE advanced #400 from tested docs HEAD `a3d9c4c0cadbda2985585383f3c06bd08cc27dc8` to current docs-only HEAD `4c62ad2d0b71c06edbb8a929b5dbecb130823425`; source/test SHA remains `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+- The HARDWARE owner updated the #400 PR description and issue #177 checkpoint in place. Issue comment [#7348305112](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7348305112) now identifies current docs HEAD `4c62ad2`, exact tested HEAD `a3d9c4c`, and the terminal Full parity failure. The stale `354bc772` reference is superseded.
+- At tested HEAD `a3d9c4c`: Poll [#46917320922](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320922) PASS 3/3; Native [#46917320952](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320952) PASS / LAB ONLY; Full [#46917320731](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46917320731) terminal FAILURE at Controller protocol parity step 14, validation job `143589116197`, after 14/14 target/platform jobs PASS. Downstream update/simulation/signing/candidate/release jobs skipped.
+- Current docs-only HEAD `4c62ad2` has fresh Poll [#46918100727](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918100727) PASS 3/3 and Native [#46918100736](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918100736) PASS / LAB ONLY. Current Full [#46918101141](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918101141) remains IN_PROGRESS at last read; its validation job has failed at step 14 Controller protocol parity while target jobs were still running. Do not call this newer Full run terminal.
+- MASTER did not edit HARDWARE source, PR description, issue #177, or owner handover.
+
+### Current #400 owner correction (supersedes the earlier UTC15 row)
+
+- Current docs-only HEAD `4c62ad2d0b71c06edbb8a929b5dbecb130823425`; exact tested HEAD `a3d9c4c0cadbda2985585383f3c06bd08cc27dc8`; source/test SHA `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+- Tested HEAD Poll #46917320922 PASS 3/3; Native #46917320952 PASS / LAB ONLY; Full #46917320731 terminal FAIL at Controller protocol parity after 14/14 target builds PASS.
+- Current docs-only HEAD Poll #46918100727 PASS 3/3; Native #46918100736 PASS / LAB ONLY; Full #46918101141 still IN_PROGRESS at last read with validation job failed at Controller protocol parity step 14 and target jobs still running.
+- HARDWARE updated its PR description and issue #177 checkpoint in place; issue comment #7348305112 is the current owner checkpoint. No MASTER source-owner takeover.
+
 ## UTC15 live exact role/CI snapshot — 2026-12-02T15:41Z
 
 This section supersedes older role rows where exact live PR heads or run conclusions differ. PHX-MASTER remains coordination-only. The Master branch at audit start was `phoenix/master-coordination@8d6e078647ffc5b2963f1020582726e419163702`; PR #288 was OPEN / DRAFT / UNMERGED on base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. No Master workflow run was returned for that exact start HEAD.
