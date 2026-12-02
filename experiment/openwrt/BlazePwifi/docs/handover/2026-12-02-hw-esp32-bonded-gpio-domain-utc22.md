@@ -53,3 +53,12 @@ The first source-contract rerun after the firmware change exposed a mutation-har
 - Contract correction: `e0dec71a1a4bbc96007bf61e04ee53e2d565baea`
 - The intermediate Poll failures at `a887b65344c2466aad9eadfd4eafd54c6af79eec` are retained as harness feedback, not a pass.
 - Final exact-head Poll on `e0dec71a1a4bbc96007bf61e04ee53e2d565baea` is NOT YET OBSERVED at this update.
+
+## Final exact-head CI results — source/test SHA ccb9a266
+
+- Push Poll #46988921704: 3/3 PASS (exact-source 143850213219; PSA4.0.0 143850213651; PSA3.3.13 143850213740).
+- PR Poll #46988927284: 3/3 PASS (exact-source 143850233186; PSA3.3.13 143850233593; PSA4.0.0 143850233607).
+- Native #46988927354: PASS / SIMULATED LAB ONLY.
+- Exact-source logs: capture host ESP8266 21 / ESP32 19; quarantine append 15 scenarios per board; missing-flush/close mutations rejected; runtime GPIO policy PASS both boards; package-hole and input-only domain-widening mutations rejected; NVS/timing/output/PSA checks PASS.
+- Build #46988927355: handover freshness/HND-0700/CI-0701 PASS; Controller protocol parity step 14 FAIL; ESP8266 target PASS; other target jobs pending at final inventory; downstream financial/replay/release stages skipped.
+- Final source/test SHA is CI VERIFIED for Poll/Native lab, not HARDWARE ACCEPTED. Physical GPIO, electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
