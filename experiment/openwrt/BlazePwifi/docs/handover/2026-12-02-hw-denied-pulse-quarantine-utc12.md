@@ -64,3 +64,35 @@ Re-run exact-head Poll and Full workflows after the follow-up contract/handover 
 - ESP32 PSA jobs were still running at the checkpoint. Native synthetic run `46881666615` and Full build run `46881666745` were still in progress; no results are claimed.
 - The follow-up adds `block_after` to the module contract's exact function manifest. This is a test-structure declaration only; no runtime behavior is changed in this commit.
 - Next exact action: rerun Poll/Full on the new head, require the quarantine source contract and host failure-injection compile to execute, and inspect all target jobs. Keep the PR DRAFT and deny-only.
+
+
+<!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:START -->
+## PHX-HARDWARE UTC13 — quarantine torn-prefix and read-failure regression (CI VERIFIED / FULL HANDOVER REFRESH REQUIRED)
+
+- **Task ID:** null — self-selected Hardware-owned regression hardening; no numeric Master assignment.
+- **Repository / PR:** [BlazeDevStudio/BlazingSystems-Experiments #400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Source/test commit:** `de5bf5ff7277db9b36c0836533f9353e8c028126`; parent `161f956b0362022af3e81e6f6f34d4e54ae4bb0c`.
+
+### Actual changes
+- `tests/host/coin_pulse_capture_host_test.cpp`: added deterministic fake-filesystem read failure injection; verifies an existing unterminated/torn quarantine tail is rejected without appending; verifies a prefix read failure is rejected without modifying existing bytes. Host totals are ESP8266 **20** scenarios and ESP32 **18**.
+- `esp8266/BlazePwifiVendo/coin_pulse_quarantine_contract.py`: clarified the contract as **bounded local** quarantine, not durable accounting; asserts the torn-tail check, prefix fingerprint, readback byte comparison, readback exhaustion, short-write rejection, and write/flush/close/check/readback order.
+- Added four source-contract failure injections: torn-tail guard removed, short-write guard removed, readback byte comparison removed, and existing-prefix fingerprint check removed. Total source-contract quarantine mutations: **6**.
+- No runtime `.ino/.h`, controller API, accounting, replay, relay, signer, witness, or migration behavior changed.
+
+### Exact-head evidence — source/test SHA `de5bf5ff7277db9b36c0836533f9353e8c028126`
+- Hardware Poll [#46888998686](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998686): **3/3 PASS** — exact-source job `143487668967`, ESP32 PSA 3.3.13 `143487669478`, ESP32 PSA 4.0.0 `143487669504`.
+- Exact-source log: **84/84** capture mutations rejected (42 per board); quarantine source contract **6 mutations**; compiled host tests **20 ESP8266 / 18 ESP32**.
+- Native synthetic [#46888998648](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998648), job `143487669644`: PASS — **SIMULATED / LAB ONLY**.
+- Full build [#46888998574](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46888998574), validation job `143487806580`: FAILED at mandatory handover freshness step 3. The gate identifies `coin_pulse_capture_drain_mutations.py` and `coin_pulse_capture_source_contract.py` as newer than the root `PROJECT_HANDOVER.md` checkpoint `92353667d9356ca45f5d0a0ecb9bba10e258f613`. Target jobs were still running at inspection; no target-matrix pass is claimed for this run.
+- Prior Master exact-Full audit [#46881879617](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46881879617) reached and failed controller protocol parity after 14/14 target builds; current run #46888998574 did not reach parity because handover freshness failed first.
+
+### Evidence boundary / safety
+- The quarantine file is an uncredited local diagnostic record. Append/flush/close/readback checks are **not** fsync, atomic replacement, flash power-loss proof, a receipt, a replay authority, or a financial ledger.
+- The new fake-filesystem tests are **SIMULATED**. LittleFS reset/power-loss recovery, physical GPIO/electrical behavior, 150 power cuts, and 30-device/24-hour soak remain **NOT TESTED**.
+- Coin admission and relay activation remain **DENIED**. No physical flash, reset, live money, migration, merge, release, or deployment.
+
+### Next exact action
+Synchronize this source/test SHA into all three canonical handovers, then rerun exact-head Full so it passes freshness and reaches the independent controller parity gate. CORE owns the authenticated register/poll response contract and golden vectors; QA owns independent parity review; Hardware changes no consumer API until approved.
+
+<!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:END -->

@@ -5017,3 +5017,16 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - ESP32 PSA jobs were still running at the checkpoint. Native synthetic run `46881666615` and Full build run `46881666745` were still in progress; no results are claimed.
 - The follow-up adds `block_after` to the module contract's exact function manifest. This is a test-structure declaration only; no runtime behavior is changed in this commit.
 - Next exact action: rerun Poll/Full on the new head, require the quarantine source contract and host failure-injection compile to execute, and inspect all target jobs. Keep the PR DRAFT and deny-only.
+
+
+## 2026-12-02 21:03 Asia/Manila — PHX-HARDWARE UTC13 quarantine prefix/read failure tests
+
+- **ID:** `PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001`; **priority:** P1 data/evidence preservation; **status:** focused `validated`, Full `blocked` pending handover refresh.
+- **Why:** the local quarantine append path already rejects torn tails and short reads, but host coverage did not exercise a pre-existing torn tail or a read failure while fingerprinting the existing prefix.
+- **Scope / branch:** Hardware-owned test harness and source contract only, PR #400, `phoenix/hw-deny-only-controller-restack-20261202-utc05`, base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Files:** `experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host_test.cpp`; `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_quarantine_contract.py`.
+- **Commit:** `de5bf5ff7277db9b36c0836533f9353e8c028126`; no runtime `.ino/.h` change.
+- **Tests:** Poll #46888998686 PASS 3/3 (exact-source job 143487668967; PSA 3.3.13 job 143487669478; PSA 4.0.0 job 143487669504). Exact-source log: 84 capture mutation rejections (42/board), quarantine contract 6 mutations, host scenarios 20 ESP8266 / 18 ESP32. Native #46888998648 job 143487669644 PASS, SIMULATED/LAB ONLY.
+- **Full:** #46888998574 validation job 143487806580 failed step 3 mandatory handover freshness; target jobs were still running at inspection. Prior Master Full #46881879617 failed controller parity after 14/14 targets. No current Full or hardware acceptance claim.
+- **Hazards / rollback:** no money, device, firmware runtime, API, relay, migration, signing, witness or release path touched. Revert only the two test/contract files if review finds a false assertion; no device/data rollback.
+- **NEXT ACTION:** synchronize all canonical handovers at this SHA and rerun Full. Keep PR #400 DRAFT/unmerged, coin/relay DENIED, and local quarantine classified as diagnostic only.

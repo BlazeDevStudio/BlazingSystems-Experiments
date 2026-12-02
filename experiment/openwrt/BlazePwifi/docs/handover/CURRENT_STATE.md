@@ -1,25 +1,19 @@
-<!-- PHX-HW-20261202T12Z-SNAPSHOT-TIMESTAMP-MUTATION-001:START -->
-## PHX-HARDWARE UTC12 — capture snapshot and fail-closed mutation contract correction (IN PROGRESS)
+<!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:START -->
+## PHX-HARDWARE UTC13 — quarantine prefix/read failure regression (CI VERIFIED / FULL HANDOVER SYNC REQUIRED)
 
-- **Task ID:** null — self-selected Hardware-owned test-contract correction; no numeric Master assignment.
-- **PR / branch:** #400 OPEN / DRAFT / UNMERGED; `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
-- **Current PR HEAD:** `5cfeda3b7837684f67fcfe17a0dca7fc1f8c16ab`.
-- **Original defect:** Poll #46881880545 exact-source job 143462792698 showed `timestamp-copy-removed` changed the first timestamp copy in `snapshot()` while the source contract only asserted the legacy `drain()` copy.
-- **Correction 1:** source contract now requires the timestamp copy inside `snapshot()`; mutation module now separately injects snapshot-copy and drain-copy removal. Poll #46885057919 exact-source job 143473914730 confirmed both new mutations are rejected on ESP8266, but then FAILED in an existing fail-closed mutation because the source contract used `branch.index("failClosedCoinCapture(")`; removing the expected call raised uncaught `ValueError` rather than the `AssertionError` caught by the mutation runner.
-- **Correction 2 now in progress:** explicitly detect a missing fail-closed call and raise an intentional `AssertionError`, preserving the fail-closed mutation's rejection semantics.
-- **Scope:** only `coin_pulse_capture_source_contract.py` test logic plus Hardware-owned handovers; no runtime firmware/API change.
-- **Hazards:** do not weaken branch ordering, quarantine-before-ack, or deny-only assertions. Coin and relay remain DENIED.
-- **Success proof:** exact-head Poll must reject the fail-closed mutation as an expected assertion and proceed to quarantine contract and both-board host queue tests.
-- **Failure proof:** any escaped mutation, uncaught exception, or exact-head Poll failure leaves this task FAILED/BLOCKED.
-- **Rollback:** revert only the source-contract test change; no device or runtime state is affected.
-- **Status:** IN_PROGRESS; no passing result claimed.
-- **Next exact action:** replace the unchecked `.index()` with an explicit missing-call assertion, commit, then inspect exact-source and PSA job logs.
+- **Task ID:** null; self-selected Hardware-owned test hardening, no numeric Master assignment.
+- **PR:** #400 OPEN / DRAFT / UNMERGED. Branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`, base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Starting HEAD:** `161f956b0362022af3e81e6f6f34d4e54ae4bb0c`. **Source/test HEAD:** `de5bf5ff7277db9b36c0836533f9353e8c028126`.
+- **Change:** host fake-filesystem tests now inject a prefix read failure and an existing unterminated/torn tail; both must refuse append and preserve the existing bytes. Host scenarios: ESP8266 20 / ESP32 18. The quarantine source contract now enforces the torn-tail guard, prefix fingerprint, exact readback comparison, complete readback, short-write rejection and append/flush/close/check/readback ordering. Four new source mutations raise the quarantine contract total from 2 to 6.
+- **Poll #46888998686:** 3/3 PASS — exact-source `143487668967`, PSA 3.3.13 `143487669478`, PSA 4.0.0 `143487669504`. Exact-source log: 84 capture mutations rejected (42 per board); quarantine contract 6 mutations; host 20/18.
+- **Native #46888998648:** job `143487669644` PASS — SIMULATED / LAB ONLY.
+- **Full #46888998574:** validation job `143487806580` failed mandatory handover freshness step 3 because the root PROJECT_HANDOVER checkpoint predates `coin_pulse_capture_drain_mutations.py` and `coin_pulse_capture_source_contract.py`. Target jobs were still running; no target matrix result is claimed. Prior Master Full #46881879617 failed controller parity after 14/14 targets; the current run did not reach parity.
+- **Scope:** tests/contracts only; no runtime firmware, controller API, financial ledger, replay, relay, signer, witness or migration changes.
+- **Limit:** local quarantine is diagnostic and uncredited; no fsync/atomicity/power-loss guarantee. Physical GPIO, LittleFS recovery, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Coin/relay DENIED.
+- **Status:** focused Hardware Poll CI VERIFIED; Native SIMULATED; Full freshness BLOCKED pending handover synchronization; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+- **NEXT EXACT ACTION:** synchronize PROJECT_HANDOVER, CURRENT_STATE and CHANGE_LEDGER at this source SHA, then rerun exact-head Full. Do not touch controller consumer semantics until CORE publishes the authenticated response contract and QA independently reviews parity.
 
-<!-- PHX-HW-20261202T12Z-SNAPSHOT-TIMESTAMP-MUTATION-001:END -->
-
-
-
-
+<!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:END -->
 
 <!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:STATE:START -->
 ## PHX-HARDWARE UTC11 — idle synchronous-poll first-edge regression (CI VERIFIED / FULL BLOCKED)
