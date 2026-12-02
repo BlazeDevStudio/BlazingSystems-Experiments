@@ -1,3 +1,13 @@
+## UTC12 routing/provenance snapshot — 2026-12-02T12:35Z
+
+- Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `d379479931a5d54147f207251196b5c065b4bd9b`.
+- COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 candidate `b382d233ff06c8791b1028bed3c617cc7b670d12` on `integration/ecosystem-nonproprietary-candidate-20261111`.
+- `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29` is still `DRAFT_REVIEW_ONLY`; PHX-MASTER has `target:null`. Its source_ref `f4e8a891...` is stale against live main; candidate pin matches #26. The broad Rental route prohibits recursive copy and requires manual per-file mapping.
+- Exact route coverage: 102/205, 103 uncovered, 0 ambiguous. No route repin or destination staging is authorized.
+- COE intake pins historical source `6d4c9b48...` and stale destination branch `feature/pisowifi-cleanup-stabilization`. Its 61 runtime rows are 46 identical / 15 derived; summary says 47/14. Test tree is 149 source vs 19 destination, with 2 exact, 2 same-path differences, 145 source-only and 15 destination-only. Five source LICENSE/NOTICE paths are missing from candidate.
+- No Google Drive read connector is available for private registry v11/newer corrections. Do not substitute older snapshots or repin/stage without authorized registry evidence.
+---
+
 ## PHX-MASTER UTC11 — exact live refs, stale Master pin correction and COE freeze (2026-12-02T11:46:14Z)
 
 - Experiments default branch: main @ 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5.
