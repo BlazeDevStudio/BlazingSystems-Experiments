@@ -68,8 +68,18 @@ def verify_one(sketch: str, capture_header: str, quarantine_header: str) -> None
 
     assert persist.index("blaze_coin_quarantine::append(") < persist.index(
         "coinPulseCapture.acknowledge("
-    ), "queue acknowledgement must follow successful durable append"
+    ), "queue acknowledgement must follow successful verified local diagnostic append/readback"
     assert "if (!fsReady) return false;" in persist
+
+    for false_claim in (
+        "durably quarantined",
+        "durable quarantine recorded",
+        "durable pending journal committed",
+    ):
+        assert false_claim not in sketch.lower(), f"false durability claim: {false_claim}"
+    assert "bounded local diagnostic log" in process
+    assert "local diagnostic record written" in process
+    assert "pending journal write returned success" in sketch
     assert "pendingReady=true;" in fail_closed
     assert "denyRemoteControl();" in fail_closed
     assert "fsReady=false;" not in fail_closed
@@ -180,7 +190,17 @@ def main() -> None:
         quarantine.replace(prefix_compare, "if (false) { verify.close(); return false; }", 1),
     )
 
-    print("COIN_PULSE_QUARANTINE_CONTRACT_PASS boards=2 mutations=6")
+    false_quarantine_claim = sketch.replace(
+        "local diagnostic record written", "durable quarantine recorded", 1
+    )
+    must_reject("local diagnostic mislabelled as durable", false_quarantine_claim, capture, quarantine)
+
+    false_pending_claim = sketch.replace(
+        "pending journal write returned success", "durable pending journal committed", 1
+    )
+    must_reject("pending journal write mislabelled as durable", false_pending_claim, capture, quarantine)
+
+    print("COIN_PULSE_QUARANTINE_CONTRACT_PASS boards=2 mutations=8")
 
 
 if __name__ == "__main__":

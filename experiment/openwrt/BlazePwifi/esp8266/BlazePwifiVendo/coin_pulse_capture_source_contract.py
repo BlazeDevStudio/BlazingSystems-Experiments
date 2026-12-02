@@ -170,7 +170,7 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     ):
         raise AssertionError(f"{board}: loop-side processor must take a non-destructive timestamp snapshot")
     if "coinPulseCapture.drain(" in processor:
-        raise AssertionError(f"{board}: runtime must not consume volatile queue before durable handling")
+        raise AssertionError(f"{board}: runtime must not consume volatile queue before persistence checks complete")
     if "if (coinCapturePersistenceFault) return;" not in processor:
         raise AssertionError(f"{board}: persistence failure must latch the processor off")
     if not re.search(r"events\s*\[\s*i\s*\]\s*\.\s*atMs\s*-\s*previous", processor):
