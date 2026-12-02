@@ -1,3 +1,17 @@
+<!-- PHX-HW-20261202T18Z-QUARANTINE-APPEND-HOST-FAILURE-001:START -->
+# PHX-HARDWARE UTC18 — quarantine append host failure-injection coverage
+
+- PR #400 remains OPEN / DRAFT / UNMERGED on `phoenix/hw-deny-only-controller-restack-20261202-utc05`; parent #398 head at task start `482b48deaeaabcda6b798ea63a2e0ee2e9d2faff`.
+- New C++ fake-filesystem test: `tests/host/coin_pulse_quarantine_host_test.cpp`; source/test commit `cb9d7bfef8d22ce5c604909fa6e920e38884ef42`.
+- Poll workflow commit `f8274fb9956f66a5df0cdf428783eba99a6608d8` adds strict-warning C++11 compile/run for ESP8266 and ESP32, with 14 append/readback failure scenarios per board.
+- Local host test: PASS 14/14 per board using the current quarantine and capture headers plus existing host stubs; SIMULATED only.
+- Prior exact-head Poll [#46934967862](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46934967862) PASS 3/3 on `dbb0994ff66b575387149c5496a8c095d27c5c69`; exact-source job `143653995763`. This predates the new harness and does not verify it.
+- New final-head Poll / Native / Full: NOT TESTED until exact-SHA run records are returned. Controller protocol parity remains CORE/QA-owned and blocked; no firmware contract workaround.
+- No runtime firmware/API, coin, relay, finance, persistence authority, replay, signer, witness or migration behavior changed. Coin/relay DENIED. Physical GPIO/LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Production NO-GO.
+- Narrow handover: `docs/handover/2026-12-02-hw-quarantine-append-host-failure-injection-utc18.md`.
+
+<!-- PHX-HW-20261202T18Z-QUARANTINE-APPEND-HOST-FAILURE-001:END -->
+
 <!-- PHX-HW-20261202T16Z-DENY-TARGET-COMMENT-SPOOF-001:COMPLETE:START -->
 # PHX-HARDWARE UTC16 — executable target-clear assertion spoof regression (SOURCE FIX COMMITTED / CI NOT RUN / PRODUCTION NO-GO)
 
