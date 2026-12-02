@@ -1,3 +1,22 @@
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:SUMMARY:START -->
+## UTC20 — cleanup-first cross-PR path/blob overlap audit
+
+State: PHX-MASTER source inventory completed for 12 role PRs; PR #288 DRAFT; COE #26 FROZEN / NO STAGING; cleanup #266 OPEN / 0-of-7; PRODUCTION NO-GO.
+
+- Exact refs refreshed: Experiments main 6be5d19b, legacy development aad3aade, active v0.6 2fbd2475, Master 297ed88f, COE main a6513ab4, COE #26 b382d233.
+- PR #288 exact head matches Master; 370 changed files, zero outside coordination/phoenix; base remains one commit behind live main.
+- Changed-file lists across 12 role PRs: 198 occurrences, 163 unique paths, 10 overlapping path names. Exact blob comparison confirms nine distinct variants of PROJECT_HANDOVER and CHANGE_LEDGER across nine PRs, seven CURRENT_STATE variants, plus divergent firmware, workflow, Pisonet test and Rental debug files. No canonical choice or subsystem edit.
+- HARDWARE #400 current cff36e76: Poll + duplicate Poll PASS, Native synthetic PASS, Full parity FAIL after 14/14 targets. #400 PR body remains stale at f5243158; latest #177 comment is current. Hardware owns PR-body correction.
+- #383 exact-head Poll/Native PASS, build FAIL. #395 Poll PASS, build FAIL; no exact-head Full run returned.
+- COE #26 prior exact-tree evidence remains 61/61 intake rows, 46/15 actual vs 47/14 summary, tests 149/19, five missing legal artifacts, 102/205 routes. No new recursive scan this activation; no staging.
+- Registry v11/newer corrections NOT_RECOVERED; no Google Drive read connector. Branch protection API 403; administrator verification required.
+- Master Actions zero runs; Master suite NOT RUN. Source/tree inventory executed; no build/test claimed.
+- CORE untouched. No physical tests, payments, secrets, merge, release or migration.
+
+Next: owner-led handover/firmware/test reconciliation; CORE authenticated controller contract; QA parity and #292 refresh; COE owner provenance/legal/test correction; registry custodian supplies v11; MASTER continues #266 canonical/duplicate/dead-code inventory.
+
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:SUMMARY:END -->
+
 <!-- PHX-MASTER-20261202T18Z-OWNERSHIP-ROUTE-ROLE-VALIDATION-001:SUMMARY:START -->
 ## UTC18 — ownership-route validator hardening and live integration state
 
