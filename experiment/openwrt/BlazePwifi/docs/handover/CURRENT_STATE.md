@@ -1,3 +1,29 @@
+# CURRENT STATUS — PHX-HARDWARE UTC22 ESP32 bonded GPIO correction (scenario-count sync)
+
+**Role:** PHX-HARDWARE  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400) OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05  
+**Source/test HEAD:** ccb9a2665d55836c151c043ddba38c512fe0720d  
+**Parent:** #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff
+
+The standard ESP32 bonded GPIO correction is in place: capture and all runtime GPIO roles reject package holes 20, 24 and 28–31; coin INPUT_PULLUP and output roles reject input-only 34–39. `isOriginalEsp32Gpio()` is now the single range/domain authority. Host C++ tests enumerate the supported coin-pin map from -1..40 on both boards. Runtime host harness compiles the extracted helper and injects package-hole and input-only domain-widening mutations. ESP8266 runtime behavior unchanged.
+
+Latest exact-source Poll on the preceding source SHA `f0b76603d71780e4a5ef5e669e8d79c67c6325ec`: push run [#46988539515](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988539515) exact-source job `143848840988` PASS; ESP32 PSA 3.3.13 job `143848840382` PASS; PSA 4.0.0 still running at last read. Exact-source logs show:
+- `COIN_PULSE_CAPTURE_HOST_PASS` ESP8266 20 / ESP32 18 (before count-only correction)
+- `COIN_PULSE_QUARANTINE_HOST_PASS` 15 scenarios per board; missing-flush and missing-close mutations rejected for both boards
+- `RUNTIME_GPIO_POLICY_PASS` both boards; package-hole 20/24/28–31 and input-only 34–39 widening mutations rejected
+- ESP32 NVS, timing, output sequence and PSA SHA-256 checks pass in exact-source job.
+The C++ capture test now prints corrected scenario counts ESP8266 21 / ESP32 19 in commit `ccb9a266`; no runtime assertion changed. Final exact-head Poll after this count-only change is pending.
+
+Native #46988548614 PASS / SIMULATED LAB ONLY on prior docs head. Generic build #46988548831: CI-0701 PASS; ESP8266 target PASS; remaining target jobs and validation still running at last read. Do not treat partial target matrix as complete.
+
+No physical probing/flashing, device reset, coin/relay enable, live money, production migration or deployment. GPIO16/17 remain module-specific on PSRAM variants. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+**Next:** synchronize canonical handover after `ccb9a266`, rerun exact-head Poll/Native/build, and inspect final job results. Keep #400 DRAFT/unmerged; coin/relay denied.
+
+---
+
 # CURRENT STATUS — PHX-HARDWARE UTC22 ESP32 bonded GPIO correction (revised)
 
 **Role:** PHX-HARDWARE  
