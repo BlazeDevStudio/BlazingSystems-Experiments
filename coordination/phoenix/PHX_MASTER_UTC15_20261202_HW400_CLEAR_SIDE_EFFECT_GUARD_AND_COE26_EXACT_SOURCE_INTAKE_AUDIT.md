@@ -1,3 +1,13 @@
+## UTC15 final Full terminal correction — 2026-12-02T15:49:07.062Z
+
+This correction supersedes the prior note that current docs-head Full was still in progress.
+
+- HARDWARE #400 remains OPEN / DRAFT / UNMERGED at docs-only HEAD `4c62ad2d0b71c06edbb8a929b5dbecb130823425`; tested HEAD `a3d9c4c0cadbda2985585383f3c06bd08cc27dc8`; source/test SHA `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+- Current docs-head Poll [#46918100727](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918100727) PASS 3/3; Native [#46918100736](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918100736) PASS / LAB ONLY.
+- Current docs-head Full [#46918101141](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46918101141) is now TERMINAL FAILURE. Validation job `143591864782` fails step 14, Controller protocol parity. Handover freshness, HND-0700, CI-0701 and preceding static/config/template checks pass; all 14/14 target/platform jobs pass. Downstream update/simulation/signing/candidate/release jobs are skipped.
+- HARDWARE owner already updated PR #400 and issue #177 comment [#7348305112](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/issues/177#issuecomment-7348305112) in place with the exact tested/current-head relationship. MASTER did not edit those owner records.
+- No runtime firmware or financial/relay behavior changed; coin admission and relay remain DENIED. Controller parity remains with CORE producer contract and independent QA.
+
 ## UTC15 post-checkpoint HARDWARE owner correction — 2026-12-02T15:45:43.572Z
 
 This correction supersedes the #400 current-head row in the UTC15 snapshot immediately below.
