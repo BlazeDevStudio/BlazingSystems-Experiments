@@ -130,6 +130,42 @@ static void fireEdge(uint32_t atMs) {
   blaze_test_handler();
 }
 
+static void testValidReattachDoesNotDiscardQueuedEdge() {
+#if defined(ESP8266)
+  const int firstPin = 4;
+  const int secondPin = 5;
+#elif defined(ESP32)
+  const int firstPin = 27;
+  const int secondPin = 25;
+#endif
+  CoinPulseCapture probe;
+  blaze_test_handler = nullptr;
+  blaze_test_interrupt_override = -2;
+  blaze_test_last_detached_interrupt = -999;
+  blaze_test_mapping_calls = 0;
+  blaze_test_attach_calls = 0;
+  blaze_test_now_ms = 1000;
+  assert(probe.begin(firstPin, 1, onProbeEdge));
+  probe.recordFromIsr(1000, kDebounceMs);
+
+  const int mappingCallsBefore = blaze_test_mapping_calls;
+  const int attachCallsBefore = blaze_test_attach_calls;
+  assert(!probe.begin(secondPin, 1, onProbeEdge));
+  assert(blaze_test_mapping_calls == mappingCallsBefore);
+  assert(blaze_test_attach_calls == attachCallsBefore);
+  assert(blaze_test_handler == onProbeEdge);
+  assert(blaze_test_last_detached_interrupt == -999);
+
+  CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
+  uint8_t count = 0;
+  bool overflow = false;
+  probe.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(!overflow);
+  assert(count == 1);
+  assert(events[0].atMs == 1000);
+}
+
+
 static void testTimestampedTwoBurstDrain() {
   resetCapture();
   const uint32_t expected[] = {2000, 2050, 2600, 2650};
@@ -232,6 +268,7 @@ int main() {
   testBeginRejectsNullHandler();
   testBeginRejectsBoardInvalidPinsBeforeMapping();
   testInvalidReattachPreservesQueuedEdge();
+  testValidReattachDoesNotDiscardQueuedEdge();
   testBeginRejectsUnmappedInterruptAndPreservesQueuedEdge();
   testTimestampedTwoBurstDrain();
   testEdgeArrivingDuringDrainIsDeferred();
@@ -239,9 +276,9 @@ int main() {
   testQueueOverflowIsLatched();
   testInsufficientDrainCapacityFailsClosed();
 #if defined(ESP8266)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=10");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=11");
 #elif defined(ESP32)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=8");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=9");
 #else
   std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=8");
 #endif
