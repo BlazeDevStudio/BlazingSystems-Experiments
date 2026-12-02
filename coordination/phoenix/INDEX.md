@@ -1,3 +1,10 @@
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:INDEX:START -->
+## UTC20 — 2026-12-02T20:05Z
+
+[PHX-MASTER UTC20 — role-PR path/blob overlap and cleanup-first source inventory](PHX_MASTER_UTC20_20261202_ROLE_PR_PATH_OVERLAP_AND_CLEANUP_INVENTORY.md) — 12 role PRs, 198 path occurrences, 163 unique paths, 10 shared path names; all ten exact blob collisions are divergent. Current #400 exact-head Poll/Native pass, Full parity fails after 14/14 targets. COE #26 remains FROZEN / NO STAGING; cleanup #266 OPEN / 0-of-7; production NO-GO.
+
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:HW400-POSTCHECK:START -->
 ## UTC19 post-checkpoint — HARDWARE #400 current-head terminal CI (2026-12-02T19:56Z)
 
