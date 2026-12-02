@@ -5326,3 +5326,19 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - No runtime firmware, API, finance, coin/relay, journal authority, signer, witness, replay, migration or release behavior changed. Coin/relay remain DENIED.
 - Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
 - Next: CORE publishes authenticated register/poll contract and golden vectors; QA independently verifies parity; Hardware updates only the approved consumer.
+
+
+## 2026-12-03 06:44 Asia/Manila — PHX-HARDWARE UTC22 standard ESP32 bonded GPIO correction / P2
+
+- **Role / branch / PR:** PHX-HARDWARE; `phoenix/hw-deny-only-controller-restack-20261202-utc05`; PR #400 OPEN / DRAFT / UNMERGED; source/test SHA `85b68c2f5eec2c8a38a96efc094dfbd5de248622`.
+- **Finding:** standard ESP32 GPIO domain is non-contiguous. Espressif documents GPIO0–19, 21–23, 25–27, 32–39; GPIO20 is package-specific to PICO-V3. GPIO34–39 are input-only and lack software pull-ups. Former 0..33 range checks admitted unbonded 20, 24, 28–31.
+- **Source:** ESP32 `CoinPulseCapture::isSupportedCoinPin()` now checks bonded domain and retains flash/UART0/strap exclusions plus INPUT_PULLUP capability. ESP32 `validRuntimePins()` validates all coin/relay/LED roles through `isOriginalEsp32Gpio()` before pinMode/write side effects.
+- **Tests:** host C++ exact pin-map loop -1..40; invalid-pin begin list includes 20/24/28–31; runtime source contract checks explicit bonded ranges; host runtime harness compiles extracted helper and injects package-hole widening, input-only widening and role mutations.
+- **RED evidence:** Poll push #46986937839 exact-source job 143843123963 and PR Poll #46986946476 job 143843156501 failed at the new C++ assertion because invalid package holes were accepted. This is the intended pre-fix regression.
+- **Intermediate harness failures retained:** #46987088345 / #46987095994 and #46987236600 / #46987369185 exposed mutation masking, omitted helper extraction, and stale input-only mutation target; none is counted as a pass. #46987564257 exact-source failed at the obsolete input-only relay mutation. The mutation now widens the actual bonded-domain helper.
+- **Handover gate:** generic build #46987797355 failed validation because source commits were newer than PROJECT_HANDOVER. Canonical PROJECT_HANDOVER/CURRENT_STATE/CHANGE_LEDGER are now being synchronized after the code changes; rerun required.
+- **References:** https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32/api-reference/peripherals/gpio.html ; https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf#page=114
+- **Limits:** GPIO16/17 module-specific on PSRAM variants and require per-target qualification. Host tests are simulated, not hardware accepted. No ESP8266 behavior or controller/financial authority changed.
+- **Acceptance:** physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. Coin/relay DENIED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+- **NEXT ACTION:** run exact-head Poll and post-handover build; inspect runtime GPIO lab and both board target jobs. Keep PR #400 DRAFT/unmerged.
+
