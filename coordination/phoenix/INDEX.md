@@ -1,3 +1,10 @@
+## UTC04 — HARDWARE #398/#399 deny-only stack and COE #26 revalidation (2026-12-02T04:50:45Z)
+
+- [PHX-MASTER UTC04 full report](PHX_MASTER_UTC04_20261202_HW399_DENY_ONLY_STACK_DIVERGENCE_COE26_RECHECK.md)
+- #398 current docs head cbe8e2f / source-test a8023368: Polls PASS 3/3; Full fails Controller parity step 14 after 14/14 target builds pass.
+- #399 head 9ca28219 remains based on old #398 head 3ec0f6; current parent cbe8e2f is diverged 10/9. Its code gates coin transport and pending clear but does not remove those latent code paths; owner description/test reconciliation required.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit non-broad routes, 103 uncovered, 0 ambiguous; intake 46/15 vs 47/14; five workflows CANCELLED. Strict NO CODEX; PRODUCTION NO-GO.
+
 ## UTC02 — HARDWARE #397 denied-pulse guard and COE #26 route revalidation (2026-12-02T02:18:09Z)
 
 - [PHX-MASTER UTC02 full report](PHX_MASTER_UTC02_20261202_HW397_DENIED_PULSE_GUARD_AND_COE26_ROUTE_REVALIDATION.md)
