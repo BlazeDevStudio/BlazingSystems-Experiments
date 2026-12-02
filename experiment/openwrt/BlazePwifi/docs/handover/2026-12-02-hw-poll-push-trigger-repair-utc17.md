@@ -49,3 +49,10 @@ The first branch-only push-glob correction did not start a run: the workflow fil
 Readback verified the parent branch now serves workflow blob 76acbbfc53caf5560d74d4fcf0ef648b2002190b with all three paths present. PR #400 metadata still reported the previous base_sha cbe8e2f91178982865333366b93dbff1088003fb at this read, so this is explicitly a branch-file readback, not a claim that GitHub refreshed every PR metadata field. This follow-up commit synchronizes the child branch to produce a new PR event against the corrected base workflow.
 
 No runtime firmware, API, coin, relay, finance, persistence, replay, signer, witness, migration or release behavior changed. Exact-head Poll/Native/Full remain NOT TESTED until actual Actions runs are returned.
+
+
+## Final UTC17 base-ref refresh — PR synchronize trigger
+
+GitHub PR #400 metadata has now refreshed to base #398 head 482b48deaeaabcda6b798ea63a2e0ee2e9d2faff while keeping the same base branch name. This supersedes the earlier note that the PR base metadata was stale. Parent #398 remains OPEN / DRAFT / UNMERGED. The current child branch head before this documentation sync is 80f0e87cdcb67b8357ad8e892217404a035cc1a5.
+
+The parent workflow readback includes the controller deny source path and UTC16/UTC17 handover paths in pull_request.paths. This final docs-only commit advances the child PR head after the base refresh so the synchronize event can evaluate the corrected base workflow. Exact-head Poll/Native/Full are still NOT TESTED until run records for the new head appear. Do not infer CI from this PR metadata refresh.

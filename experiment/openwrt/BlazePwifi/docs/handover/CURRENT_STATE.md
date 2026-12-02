@@ -3255,3 +3255,10 @@ Verify the post-handover Full workflow on this commit. If freshness passes, pres
 - Child #400 was at 2d6cc376db8b4a35b6b0652c10079ce1898c53b0 before this follow-up. This docs-only commit is intended to create a new pull_request synchronize event against the corrected base workflow.
 - No exact-head Poll/Native/Full run or combined status has yet been returned for the UTC17 source/doc commits. No CI pass is claimed.
 - No runtime firmware/API/financial/relay behavior changed; coin/relay remain DENIED; physical acceptance NOT TESTED; production NO-GO.
+
+
+## Final UTC17 base-ref refresh — PR synchronize trigger
+
+GitHub PR #400 metadata has now refreshed to base #398 head 482b48deaeaabcda6b798ea63a2e0ee2e9d2faff while keeping the same base branch name. This supersedes the earlier note that the PR base metadata was stale. Parent #398 remains OPEN / DRAFT / UNMERGED. The current child branch head before this documentation sync is 80f0e87cdcb67b8357ad8e892217404a035cc1a5.
+
+The parent workflow readback includes the controller deny source path and UTC16/UTC17 handover paths in pull_request.paths. This final docs-only commit advances the child PR head after the base refresh so the synchronize event can evaluate the corrected base workflow. Exact-head Poll/Native/Full are still NOT TESTED until run records for the new head appear. Do not infer CI from this PR metadata refresh.

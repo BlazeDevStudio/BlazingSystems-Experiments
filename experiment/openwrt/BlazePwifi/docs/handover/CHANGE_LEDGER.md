@@ -5255,3 +5255,12 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - Child #400 pre-follow-up head: 2d6cc376db8b4a35b6b0652c10079ce1898c53b0; this docs-only successor is intended to generate a new pull_request synchronize event using the corrected base workflow.
 - Exact-head Poll/Native/Full: NOT TESTED pending actual Actions runs; no CI pass claimed.
 - No runtime firmware, API, coin, relay, finance, persistence, replay, signer, witness, migration or release behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+
+## 2026-12-03 01:49 Asia/Manila — PHX-HARDWARE UTC17 child PR base-ref refresh
+
+- PR #400 base metadata is now refreshed to #398 head 482b48deaeaabcda6b798ea63a2e0ee2e9d2faff; base branch name unchanged.
+- Parent #398 workflow blob 76acbbfc53caf5560d74d4fcf0ef648b2002190b contains controller_deny_source_contract.py and UTC16/UTC17 handover paths in pull_request.paths.
+- Child #400 head before this docs sync: 80f0e87cdcb67b8357ad8e892217404a035cc1a5. This handover-only commit advances the PR head after base refresh to request a new synchronize event against the corrected workflow.
+- Exact-head Poll/Native/Full: NOT TESTED until new Actions run records are returned.
+- No runtime firmware/API/coin/relay/finance/persistence/replay/signer/witness/migration/release behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
