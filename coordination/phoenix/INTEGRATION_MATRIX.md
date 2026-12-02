@@ -1,3 +1,14 @@
+## UTC12 exact-head integration snapshot — 2026-12-02T12:35Z
+
+- Experiments refs: main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `d379479931a5d54147f207251196b5c065b4bd9b`. COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- Master PR #288 is OPEN / DRAFT / UNMERGED; base main@f4e8a891; starting 363 paths, all coordination-only. Main is one unrelated commit ahead of the PR base (`promp CallerID`, +943 lines); no rebase/retarget.
+- HARDWARE #400 exact head `92353667d9356ca45f5d0a0ecb9bba10e258f613`: Poll #46881880545 FAIL (timestamp-copy mutation false negative); Native #46881879591 PASS / LAB ONLY; Full #46881879617 FAIL at Controller protocol parity after 14/14 targets pass. The new quarantine contract has no successful exact-head execution evidence. HARDWARE #254 exact head `aeade756a10894e1d653be2584190bbf9a4388f2` Full #46876319967: 26 success, 0 failed, 4 skipped; compatibility/auth lab only.
+- Other exact role heads: CORE #252 `c82705f2...` build PASS; RENTAL #289 `68928774...` build/native-auth PASS; RENTAL #328 `10fc200b...` build FAIL with focused API/auth/identity checks PASS; PISONET #255 `d01fd164...` Windows Release PASS, physical COM NOT TESTED; QA #290 `5c29d159...` synthetic PASS, native COM NOT INVOKED; QA #292 `75a3f66d...` no exact-head run/stale base; RELEASE #291 `bf339a76...` no exact-head run/mergeable=false.
+- COE #26: 205 candidate paths; 102 routed, 103 uncovered, 0 ambiguous. Intake 61 rows = 46 identical / 15 derived; summary still claims 47 / 14. Historical source test tree 149 blobs vs destination Pisowifi/tests 19; 2 exact, 2 same-path differences, 145 source-only, 15 destination-only. Source license/notice 9 vs destination 4; all 4 destination copies exact; 5 source paths absent. Five candidate workflows remain CANCELLED.
+- COE #26 remains FROZEN / NO STAGING. The route manifest is DRAFT_REVIEW_ONLY; source_ref is stale and MASTER target is null. No destination writes or migration staging occurred.
+
+---
+
 ## PHX-MASTER UTC11 — #177 first-edge P0 reconciliation, current #400 evidence and COE #26 gate (2026-12-02T11:46:14Z)
 
 ### HARDWARE #177 — keep the P0 OPEN; distinguish #389 from #400
