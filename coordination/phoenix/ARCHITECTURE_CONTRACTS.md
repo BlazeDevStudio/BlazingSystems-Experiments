@@ -1,3 +1,13 @@
+## 7.85 — latest HARDWARE handover-only successor does not clear controller parity (PHX-MASTER UTC13 post-checkpoint, 2026-12-02)
+
+- HARDWARE #400 advanced from docs head `2308d4e90b3badf8e644ff7212cbf0685466c43b` to `a561bcd7f2b1470417a1284d222af2b78effd3ae`. The successor changes five handover/ledger files only; no firmware/runtime source changed. Source/test commit remains `de5bf5ff7277db9b36c0836533f9353e8c028126`.
+- Exact-head Poll [#46895470376](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470376) PASS 3/3; Native [#46895470568](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470568) PASS / LAB ONLY; Full [#46895470720](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470720) FAIL at `tests/controllers.sh`, validation job `143510878777`, step 14. Handover freshness, HND-0700, CI-0701 and all 14/14 target/platform jobs pass.
+- This is the latest current-head result. The earlier 2308 Full run is superseded. The current #400 PR body and issue #177 checkpoint still point to 2308; HARDWARE owns refreshing them in place.
+- Controller contract ownership and production denial remain unchanged: CORE producer/golden vectors, QA independent parity, HARDWARE consumer/physical acceptance, MASTER coordination. Host quarantine tests and synthetic Native do not prove physical or crash-atomic durability. P0 #177 stays OPEN; coin/relay remain DENIED.
+
+
+---
+
 ## 7.84 — Controller parity remains a separate gate after quarantine host regressions (PHX-MASTER UTC13, 2026-12-02)
 
 **Contract classification:** a passing host Poll and synthetic Native workflow do not establish controller authentication, physical pulse capture or crash-atomic financial durability.
