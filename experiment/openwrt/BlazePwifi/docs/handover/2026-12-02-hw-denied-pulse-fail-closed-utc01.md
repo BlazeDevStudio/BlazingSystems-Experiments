@@ -44,3 +44,11 @@ At source/docs predecessor `533fbef32ac936bfe971f3e7e63c56248e60e196`:
 ## Next exact action
 
 Run a fresh Full workflow at the documentation-synchronized head, then request PHX-QA/CORE review of the deny-only pulse disposition. Do not add a fake controller revision field or alter the shared authentication contract.
+
+
+## Full integration terminal result — docs head 71344c17222984c9456711626d44e7b39cde57bf
+
+- Full [#46790394219](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46790394219) completed **FAILURE** at Controller protocol parity, validation job `143151140124`, step 14 (`tests/controllers.sh`). Mandatory handover freshness, HND-0700, CI-0701, form decoding, static validation, v0.3 foundation, admin security, config API and template gallery passed.
+- Target/platform builds: **14/14 PASS**. ESP8266 `143151140043`, ESP32 `143151140116`, Android `143151140097`, Ruijie `143151140402`, Orange Pi Zero 3 `143151140410`, x86_64 `143151140413`, plus all optional matrix targets passed.
+- Downstream update bundle, V04 simulations, signing handoff, candidate, release and publication were skipped after controller parity failure. This is not a release or hardware acceptance result.
+- PHX-QA owns the deny-only controller parity assertion; PHX-CORE owns authenticated controller response semantics and golden vectors. Do not insert placeholder fields or reuse member signatures.
