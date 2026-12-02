@@ -1,3 +1,23 @@
+## UTC14 exact live refs and routing hold — 2026-12-02T14:30Z
+
+| Repository / branch | Exact HEAD |
+|---|---|
+| Experiments default `main` | `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` |
+| Legacy development `blazepwifi-v0.5.3-development` | `aad3aade72c1156eecba1fed30907c6d0283b2c5` |
+| Active v0.6 comparison | `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859` |
+| PHX-MASTER start HEAD | `phoenix/master-coordination@e86439d8dc2e3635353326f8ff214b9d5c0d5d85` |
+| PR #288 base | `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b` |
+| COE default `main` | `a6513ab4412b4c014eee2863e45cbe32d06cb243` |
+| COE PR #26 candidate | `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12` |
+
+PR #288 head matched the Master branch start HEAD; its exact file list is 366 paths, all under coordination/phoenix. Live main is one commit ahead of the PR base, with only unrelated `promp CallerID`; no rebase or retarget.
+
+`OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, status `DRAFT_REVIEW_ONLY`, PHX-MASTER target null. Its source pin `f4e8a891...` is stale against live main `6be5d19b...`; COE candidate pin `b382d233...` still matches PR #26. Do not repin, stage or write the destination without authorized registry corrections and owner review.
+
+COE `SOURCE_INTAKE.json` remains blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`, pins historical source `6d4c9b48...` and stale destination branch `feature/pisowifi-cleanup-stabilization`; live PR branch is `integration/ecosystem-nonproprietary-candidate-20261111`. No route repin, copy, move, overwrite, cherry-pick or destination write.
+
+---
+
 ## UTC13 live refs and migration provenance — 2026-12-02T13:33:24Z
 
 | Repository / branch | Exact HEAD |
