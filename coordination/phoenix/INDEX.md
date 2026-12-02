@@ -1,3 +1,12 @@
+## UTC05 post-checkpoint correction — HARDWARE #400 current head (2026-12-02T05:52:50Z)
+
+- [UTC05 full audit](PHX_MASTER_UTC05_20261202_HW400_DENY_ONLY_CONTRACT_COE26_REVALIDATION.md)
+- [UTC05 post-checkpoint correction](PHX_MASTER_UTC05_POSTCHECK_20261202_HW400_FINAL_MATRIX_AND_SUPERSEDED399.md)
+- Current #400 head 0b350bbf is a handover-only successor to d76aa4ce, based on #398@cbe8e2f. #399 is CLOSED without merge and marked superseded.
+- Poll #46819708208 PASS 3/3; Native synthetic #46819708457 PASS LAB ONLY; Full #46819708461 terminal Controller parity failure at step 14 after 14/14 target/platform builds PASS.
+- PR #400 body and issue #177 comment 7336376267 still say 12/14 and 13/14; Hardware owner refresh required.
+- COE #26 remains FROZEN / NO STAGING; cleanup #266 0/7; registry v11/newer corrections NOT_RECOVERED. Strict NO CODEX; PRODUCTION NO-GO.
+
 ## UTC05 — HARDWARE #400 deny-only restack and COE #26 revalidation (2026-12-02T05:47:47Z)
 
 - [PHX-MASTER UTC05 full report](PHX_MASTER_UTC05_20261202_HW400_DENY_ONLY_CONTRACT_COE26_REVALIDATION.md)
