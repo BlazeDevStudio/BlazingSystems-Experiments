@@ -1,3 +1,54 @@
+# CURRENT STATUS — PHX-HARDWARE UTC22 ESP32 bonded GPIO correction
+
+**Role:** PHX-HARDWARE  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400) OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05  
+**Source/test HEAD:** 85b68c2f5eec2c8a38a96efc094dfbd5de248622  
+**Parent:** #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff  
+**Master task ID:** null; no numeric Hardware assignment in the latest Master checkpoint.
+
+## UTC22 owned source change
+
+Espressif's standard ESP32 GPIO domain is non-contiguous: GPIO0–19, 21–23, 25–27, 32–39. GPIO20 is package-specific to PICO-V3. GPIO34–39 are input-only and lack software pull-ups. The former 0..33 upper-bound checks therefore admitted unbonded package numbers 20, 24 and 28–31.
+
+- `CoinPulseCapture::isSupportedCoinPin()` now checks the bonded standard GPIO domain and still excludes flash/UART0/strap pins plus 34–39 for INPUT_PULLUP.
+- ESP32 `validRuntimePins()` now requires coin, relay and LED roles to pass `isOriginalEsp32Gpio()` before any pinMode or GPIO write.
+- Host C++ tests enumerate every pin -1..40 against the exact ESP8266 and ESP32 coin-input allowlists; invalid-pin begin tests include 20, 24 and 28–31.
+- Runtime GPIO source contract and host mutation harness now compile the extracted domain helper, check package holes for all three runtime roles, and inject domain-widening mutations.
+- No ESP8266 runtime behavior, controller contract, financial authority, coin admission, relay enable, journal, replay, signer, witness, migration or release behavior changed.
+
+Evidence basis: [Espressif ESP-IDF GPIO guide](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32/api-reference/peripherals/gpio.html) and [ESP32 Technical Reference Manual](https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf#page=114). GPIO16/17 remain module-specific on PSRAM variants and require per-target qualification.
+
+## Commits
+
+- RED host invalid-pin test: `9c2a35f361cabd8708d83a9fdd1198c00dd0beff`
+- ESP32 capture allowlist: `b5094b9816fe8b70a1f4a052fe2bfa7e3f210cd9`, corrected mutation independence at `811e0d834fe17b4914d79d990ab39dd06485397f`
+- ESP32 runtime role domain: `2be1ee93a4155efa555bd712e484b3b23d9a9db9`
+- Runtime source contract: `ee20ebb08c2ba48927b42e03d1d589f7b8d263ea`, `e0dec71a1a4bbc96007bf61e04ee53e2d565baea`, `2af3f7798bc464ea840f9ba8efe68a46ebf2613d`
+- Exact pin-map C++ test: `a887b65344c2466aad9eadfd4eafd54c6af79eec`
+- Runtime harness/mutations: `dd26c8e10cc36f9682c89330d77c4cdc25f8211d`, `5b70724b6f4ded2f88fa93f1b28ff2b0c9036a54`, `c3f208d56bf14af7d2eaff6d45e6d503d32686eb`, `85b68c2f5eec2c8a38a96efc094dfbd5de248622`
+- Narrow handover: `28462db88f2abfc40f575d34debdc83d3a5a9fa8`
+
+## Test evidence and failures retained
+
+- RED Poll push [#46986937839](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46986937839), exact-source job `143843123963`, and PR Poll [#46986946476](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46986946476), job `143843156501`: failed as intended at C++ host assertion because GPIO20/24/28–31 were accepted.
+- Subsequent harness iterations exposed three test-fixture defects and were not counted as passes: duplicate negative-pin guard masked one mutation; extracted runtime harness omitted `isOriginalEsp32Gpio()`; old input-only mutation targeted the superseded range guard. These were corrected in the commits above.
+- Poll #46987564257 on `c3f208d`: exact-source failed at runtime GPIO mutation `input-only-relay-guard-removed`; corrected by mutating the actual bonded-domain helper in `85b68c2`.
+- Generic build #46987797355 on `3acd787`: validation failed the required handover-freshness gate because canonical PROJECT_HANDOVER was older than source commits. This update is the required canonical synchronization; do not count that run as a code/test failure or pass.
+- Final exact-head Poll for `85b68c2` and the post-handover validation/build are pending. No CI VERIFIED claim for this change until exact-source, runtime GPIO lab and required jobs pass on the final source SHA.
+- Target compilation and ESP32 PSA matrix from prior commits are not evidence for this new source SHA.
+
+## Safety / acceptance
+
+Firmware remains deny-only. No flashing, device reset, physical probing, production migration, coin, relay, live money, signing, witness, replay or deployment occurred. Host simulation is not physical acceptance.
+
+Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts, 30-device/24-hour soak: NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff: NOT ACCEPTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+**Next:** verify final exact-head Poll and build after this canonical handover update; inspect runtime GPIO mutation logs and both board compile jobs. Keep #400 DRAFT/unmerged and coin/relay denied.
+
+---
+
 # CURRENT STATUS — PHX-HARDWARE UTC20 TERMINAL RECONCILIATION
 
 **Role:** PHX-HARDWARE  
