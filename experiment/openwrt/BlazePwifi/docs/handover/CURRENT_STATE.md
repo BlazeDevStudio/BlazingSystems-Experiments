@@ -10,7 +10,8 @@
 - **Success proof:** expected-red Poll rejects at least one inverted call-site condition on the old contract; corrected contract rejects all seven inversions on both board sketches; exact-head Poll/Native/Full results recorded separately. Native remains SIMULATED / LAB ONLY; Full controller parity may remain blocked.
 - **Failure proof:** if an inversion mutation is accepted, Poll must fail and the work remains IN_PROGRESS until the contract is corrected. If workflow does not run at the exact SHA, report NOT RUN rather than infer success.
 - **Rollback:** revert only this test-contract work with a new commit on this isolated branch; never force-push or alter the #398 parent. Preserve all historical handover and ledger entries.
-- **Next:** commit the inversion mutations first and obtain an expected-red exact-head Poll before tightening the source contract.
+- **Test-first mutation commits:** `b769ea708091ed28f8a7a506c555dfddb5019200` adds seven independent false-result inversion mutations; `b81df5cc88e0de448e16ea98746c93adc2b9c288` raises the per-board required mutation count from 11 to 18. The source contract has not yet been tightened. Expected-red exact-head Poll is pending.
+- **Next:** inspect the exact-head Poll for the first accepted inverted condition; then tighten the source contract and rerun all seven inversions on both boards.
 
 <!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:END -->
 
