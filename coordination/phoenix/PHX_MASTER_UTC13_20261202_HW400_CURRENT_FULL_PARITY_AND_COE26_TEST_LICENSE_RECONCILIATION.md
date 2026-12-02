@@ -1,3 +1,20 @@
+
+
+## 9. Post-checkpoint correction — HARDWARE #400 advanced during this Master activation (2026-12-02T13:52Z)
+
+After the first UTC13 Master snapshot and commit, HARDWARE #400 advanced to a new exact PR head:
+
+- Current PR #400 HEAD: `a561bcd7f2b1470417a1284d222af2b78effd3ae`, 30 changed paths, OPEN / DRAFT / UNMERGED.
+- Parent/source-test commit remains `de5bf5ff7277db9b36c0836533f9353e8c028126`.
+- The new a561 commit is documentation-only and changes exactly five handover/ledger files: `experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md`, `docs/handover/2026-12-02-hw-denied-pulse-quarantine-utc12.md`, `docs/handover/2026-12-02-hw-quarantine-diagnostic-wording-utc13.md`, `docs/handover/CHANGE_LEDGER.md`, and `docs/handover/CURRENT_STATE.md`. No runtime firmware source changed.
+- Latest Poll [#46895470376](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470376) PASS 3/3; Native [#46895470568](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470568) PASS / LAB ONLY; Full [#46895470720](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470720) FAIL.
+- Exact Full validation job `143510878777`: mandatory handover freshness passes; HND-0700 and CI-0701 pass; all 14/14 target/platform jobs pass; `tests/controllers.sh` exits 1 at step 14. Controller parity remains the current Full blocker.
+- The current PR #400 description still says docs head `2308d4e90b3badf8e644ff7212cbf0685466c43b`, and issue #177's latest checkpoint remains 13:24Z at that prior head. HARDWARE owns updating its PR body and issue #177 checkpoint in place; MASTER did not edit those records.
+- This correction supersedes the earlier UTC13 report's 2308 head as the latest current PR head. It does not alter the COE #26 audit or authorize any migration.
+
+
+---
+
 # PHX-MASTER UTC13 — current HARDWARE #400 Full parity result and COE #26 exact migration provenance
 
 **As-of:** 2026-12-02T13:33:24Z  
