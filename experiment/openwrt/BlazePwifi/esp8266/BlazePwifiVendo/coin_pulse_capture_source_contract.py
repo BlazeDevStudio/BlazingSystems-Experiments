@@ -63,6 +63,15 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
 
     drain = mask_non_code(extract_function(header, "void drain("))
     if not re.search(
+        r"if\s*\(\s*count\s*==\s*nullptr\s*\|\|\s*overflow\s*==\s*nullptr\s*\)\s*return\s*;",
+        drain,
+    ):
+        raise AssertionError(f"{board}: drain must reject either null status output before touching the queue")
+    status_guard_at = drain.find("if (count == nullptr || overflow == nullptr) return;")
+    lock_token = "portENTER_CRITICAL(&_mux);" if board == "ESP32" else "noInterrupts();"
+    if not (0 <= status_guard_at < drain.find(lock_token)):
+        raise AssertionError(f"{board}: null status outputs must be rejected before acquiring the queue lock")
+    if not re.search(
         r"if\s*\(\s*available\s*>\s*capacity\s*\|\|\s*\(\s*available\s*>\s*0\s*&&\s*events\s*==\s*nullptr\s*\)\s*\)\s*\{\s*\*count\s*=\s*0\s*;\s*\*overflow\s*=\s*true\s*;\s*\}\s*else\s*\{",
         drain,
         re.S,
