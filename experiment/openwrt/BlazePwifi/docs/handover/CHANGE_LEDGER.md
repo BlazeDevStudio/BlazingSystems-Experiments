@@ -5189,3 +5189,17 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Scope / safety:** no runtime `.ino/.h`, API, coin/relay, finance/replay, signer/witness, migration, device, production or release behavior changed. Coin and relay remain DENIED.
 - **State:** scoped_ci_verified / full_controller_parity_failed / target_matrix_ci_verified_14_of_14 / production_no_go.
 - **NEXT:** CORE publishes the approved authenticated register/poll contract and golden vectors; QA independently verifies semantic parity; HARDWARE consumes only the approved contract. Keep #400 DRAFT/unmerged.
+
+
+## 2026-12-02 23:31 Asia/Manila — PHX-HW disabled pending-clear side-effect guard / P1
+
+- **Status:** committed_untested; exact-head CI pending. **Priority:** P1 — deny-only financial disposition safety.
+- **Why:** the source contract accepted a mutation that inserted `bp_pending_sequence_abandon(&pendingSequenceState)` inside the compile-time-disabled `clearPending()` guard before its false return. The existing contract checked for a false return and for commit/abandon primitives after the guard, but did not forbid a side effect inside the guard.
+- **Repository / branch / PR:** `BlazeDevStudio/BlazingSystems-Experiments`; `phoenix/hw-deny-only-controller-restack-20261202-utc05`; PR [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Exact commits:** test-first RED `feb7e98728ece3b82f7de5179815b24b9635c920`; guard contract `fd88199ad1372f07d64a9934d7982906ed99f6dc`; whitespace-regex correction `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
+- **Paths:** `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/controller_deny_source_contract.py`; canonical handovers only.
+- **Test/reproduction:** Poll [#46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910), exact-source job `143585178041`, failed with the expected false-negative: `unsafe mutation was accepted: clear-helper-side-effect-before-deny-return`. This is expected RED on the pre-fix contract, not a firmware failure. PSA legs had not completed at the last read. Final Poll/Native/Full not run to terminal on final fix SHA yet.
+- **Behavior / risk:** no runtime `.ino/.h`, coin admission, relay, transport, finance, journal, replay, signer, witness or migration behavior changed. Mutation minimum now 13 per board. Coin and relay remain DENIED.
+- **Rollback:** revert the bounded test-contract commits on this role branch only; no force-push, merge, base update, deployment or flash.
+- **Dependencies:** PHX-MASTER owns stack sequencing; PHX-CORE owns authenticated controller producer/golden vectors; PHX-QA owns independent semantic review.
+- **NEXT ACTION:** verify exact-head Poll on the docs-synchronized commit; expected 13/13 controller-deny mutations per board (26 total) and green PSA compatibility; then inspect Native lab-only and Full controller parity/14-target evidence. Do not weaken parity.
