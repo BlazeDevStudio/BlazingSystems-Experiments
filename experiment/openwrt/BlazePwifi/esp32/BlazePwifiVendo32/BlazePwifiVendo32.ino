@@ -168,7 +168,7 @@ bool loadPending(){
   }
   pendingSequenceState=r;
   pendingPulses=r.pulses; pendingNonce=String(r.nonce); pendingTarget=String(r.target);
-  pendingReady=r.sequence!=0; 
+  pendingReady=r.sequence!=0;
   if(strcmp(chosen,"/pending.dat")!=0){ LittleFS.remove("/pending.dat"); LittleFS.rename(chosen,"/pending.dat"); }
   if(legacy && !persistPendingSequence(r)) return false;
   Serial.println("Recovered unacknowledged coin event from flash.");
@@ -509,7 +509,7 @@ void loop(){
     }
   }
 
-  if(pendingPulses && !pendingReady && millis()-lastEdge>runPulseGroupMs){ pendingReady=true;  applyOutputs(); }
+  if(pendingPulses && !pendingReady && millis()-lastEdge>runPulseGroupMs){ pendingReady=true; applyOutputs(); }
   // Pending journal evidence remains held. No coin POST, retry, ACK, clear,
   // or quarantine transition is authorized until CORE publishes the event-bound
   // receipt/disposition contract and QA verifies independent positive/negative vectors.

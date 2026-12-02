@@ -176,7 +176,7 @@ bool loadPending(){
   }
   pendingSequenceState=r;
   pendingPulses=r.pulses; pendingNonce=String(r.nonce); pendingTarget=String(r.target);
-  pendingReady=r.sequence!=0; 
+  pendingReady=r.sequence!=0;
   if(strcmp(chosen,"/pending.dat")!=0){
     LittleFS.remove("/pending.dat"); LittleFS.rename(chosen,"/pending.dat");
   }

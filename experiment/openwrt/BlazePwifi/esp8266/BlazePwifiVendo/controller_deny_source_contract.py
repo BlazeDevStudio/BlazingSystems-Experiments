@@ -38,7 +38,7 @@ def assert_deny_only_controller(source: str, board: str) -> None:
     if guard is None or post_mask[guard.start():guard.start() + 2] != "if":
         raise AssertionError(f"{board}: transport must allow only register and poll actions")
     guard_end = post_mask.find("}", guard.start())
-    if guard_end < 0 or "return;" not in post_mask[guard.start():guard_end]:
+    if guard_end < 0 or not re.search(r"\breturn\s*;", post_mask[guard.start():guard_end]):
         raise AssertionError(f"{board}: disallowed controller actions must return before network dispatch")
     network_positions = (
         post_mask.find("WiFi.status()"),

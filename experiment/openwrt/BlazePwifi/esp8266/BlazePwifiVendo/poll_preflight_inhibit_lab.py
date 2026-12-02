@@ -617,7 +617,7 @@ def assert_no_pending_dispatch(source: str) -> None:
     if guard is None or post_mask[guard.start():guard.start() + 2] != "if":
         raise AssertionError("controller transport must allow register/poll only")
     guard_end = post_mask.find("}", guard.start())
-    if guard_end < 0 or "return;" not in post_mask[guard.start():guard_end]:
+    if guard_end < 0 or not re.search(r"\breturn\s*;", post_mask[guard.start():guard_end]):
         raise AssertionError("disallowed controller action must return before HTTP dispatch")
     if not (guard.start() < post_mask.find("WiFi.status()") < post_mask.find("h.begin(") < post_mask.find("h.POST(")):
         raise AssertionError("controller action allowlist must precede network side effects")
