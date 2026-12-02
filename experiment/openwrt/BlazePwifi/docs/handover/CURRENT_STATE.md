@@ -2650,3 +2650,15 @@ Updated UTC: 2026-12-01T20:42:01Z
   "updated_utc": "2026-12-02T00:45:00Z"
 }
 ```
+
+<!-- PHX-HW-20261202T04Z-FAILCLOSED-POLL-ANDROID-RECONCILIATION-001:START -->
+## PHX-HARDWARE UTC04 — PR #398 terminal evidence reconciliation
+
+- Master UTC03 explicitly requested Hardware to refresh PR #398 and issue #177 with terminal Poll and Android retry results.
+- PR #398 remains OPEN / DRAFT / UNMERGED, child of #397 at base `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`; source/test head `c1326304e49cb8bb1b193d416550c1f66defb9d8`; docs predecessor `3ec0f6db04cf4fc00a6ccfd0afec4dc3f6981c8a`.
+- Push Poll #46798469906 and PR Poll #46798477183 both completed **3/3 PASS**; exact-source mutation suite rejected **64/64** return-removal mutations.
+- Full #46798477353 is terminal **FAIL** at Controller protocol parity, validation job `143179927088`, step 14. Mandatory handover freshness and CI-0701 passed.
+- Android initial job `143178671256` hit Maven Central HTTP 429; retry job `143179880297` completed PASS. The Full target matrix is now **14/14 PASS**. Downstream update/simulation/signing/candidate/release/publication stages remain skipped.
+- No runtime firmware or shared API change occurred in this reconciliation. Coin/relay remain DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- Full exact evidence: [narrow UTC04 handover](experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-failclosed-capture-terminal-ci-utc04.md) and [PR #398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/398).
+<!-- PHX-HW-20261202T04Z-FAILCLOSED-POLL-ANDROID-RECONCILIATION-001:END -->
