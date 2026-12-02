@@ -54,7 +54,7 @@ def harness(parse_fn: str, valid_fn: str, board: str, domain_fn: str = "") -> st
 """
     return r"""
 #include <iostream>
-""" + parse_fn + "\n" + valid_fn + r"""
+""" + parse_fn + "\n" + domain_fn + "\n" + valid_fn + r"""
 int main() {
     int value=-1;
     if (!parseGpioNumber("0", 16, value) || value!=0) return 1;
@@ -95,12 +95,15 @@ void writeLogical(int pin, bool logicalOn, bool activeHigh) {
 }
 void pinMode(int pin, int mode) { (void)pin; (void)mode; ++gpioEffects; }
 void digitalWrite(int pin, int level) { (void)pin; (void)level; ++gpioEffects; }
-""" + valid_fn + "\n" + configure_fn + r"""
+""" + domain_fn + "\n" + valid_fn + "\n" + configure_fn + r"""
 int main() {
     const int invalid[][3] = {
         {1,26,2}, {3,26,2},
         {27,1,2}, {27,3,2},
-        {27,26,1}, {27,26,3}
+        {27,26,1}, {27,26,3},
+        {20,26,2}, {24,26,2}, {28,26,2}, {29,26,2}, {30,26,2}, {31,26,2},
+        {27,20,2}, {27,24,2}, {27,28,2}, {27,29,2}, {27,30,2}, {27,31,2},
+        {27,26,20}, {27,26,24}, {27,26,28}, {27,26,29}, {27,26,30}, {27,26,31}
     };
     for (unsigned i = 0; i < sizeof(invalid) / sizeof(invalid[0]); ++i) {
         runtimePinConfigValid = true;
