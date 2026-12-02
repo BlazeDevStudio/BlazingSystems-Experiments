@@ -104,15 +104,16 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     drain = mask_non_code(extract_function(header, "void drain("))
     copy_at = drain.find("events[i].atMs = _edgeTimes[i];")
     reset_at = drain.find("_count = 0;")
+    overflow_reset_at = drain.find("_overflow = false;")
     if board == "ESP32":
         lock_at = drain.find("portENTER_CRITICAL(&_mux);")
         unlock_at = drain.find("portEXIT_CRITICAL(&_mux);")
     else:
         lock_at = drain.find("noInterrupts();")
         unlock_at = drain.find("interrupts();")
-    if not (0 <= lock_at < copy_at < reset_at < unlock_at):
+    if not (0 <= lock_at < copy_at < reset_at < overflow_reset_at < unlock_at):
         raise AssertionError(
-            f"{board}: drain lock must cover timestamp copy and queue reset before unlock"
+            f"{board}: drain lock must cover timestamp copy, then queue and overflow reset, before unlock"
         )
 
     callback = mask_non_code(extract_function(source, "void coinPulseIsr()"))

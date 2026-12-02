@@ -244,6 +244,31 @@ static void testQueueOverflowIsLatched() {
   assert(count == 0);
 }
 
+static void testOverflowLatchSurvivesRejectedDrain() {
+  CoinPulseCapture capture;
+  resetCapture(capture);
+  for (uint32_t i = 0; i < 21; ++i) fireEdge(5000U + i * 50U);
+
+  // The queue is full and its overflow latch is set. A caller with too little
+  // output capacity must receive no partial data and must not clear either state.
+  CoinPulseEvent undersized[CoinPulseCapture::kMaxPulses - 1] = {};
+  uint8_t count = 99;
+  bool overflow = false;
+  capture.drain(undersized, CoinPulseCapture::kMaxPulses - 1, &count, &overflow);
+  assert(overflow);
+  assert(count == 0);
+
+  CoinPulseEvent recovered[CoinPulseCapture::kMaxPulses] = {};
+  count = 0;
+  overflow = false;
+  capture.drain(recovered, CoinPulseCapture::kMaxPulses, &count, &overflow);
+  assert(overflow);
+  assert(count == CoinPulseCapture::kMaxPulses);
+  for (uint8_t i = 0; i < count; ++i) {
+    assert(recovered[i].atMs == 5000U + static_cast<uint32_t>(i) * 50U);
+  }
+}
+
 static void testInsufficientDrainCapacityPreservesQueue() {
   CoinPulseCapture capture;
   resetCapture(capture);
@@ -344,14 +369,15 @@ int main() {
   testEdgeArrivingDuringDrainIsDeferred();
   testWrapSafeDebounce();
   testQueueOverflowIsLatched();
+  testOverflowLatchSurvivesRejectedDrain();
   testInsufficientDrainCapacityPreservesQueue();
   testNullDrainOutputPreservesQueue();
   testNullDrainCountPointerPreservesQueue();
   testNullDrainOverflowPointerPreservesQueue();
 #if defined(ESP8266)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=15");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=16");
 #elif defined(ESP32)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=13");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=14");
 #else
   std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=12");
 #endif

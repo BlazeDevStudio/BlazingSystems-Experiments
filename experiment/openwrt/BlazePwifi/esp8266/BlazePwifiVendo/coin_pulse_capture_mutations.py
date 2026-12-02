@@ -148,6 +148,33 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         header.replace(drain, invalid_output_reset, 1),
         board,
     )
+    invalid_overflow_reset = drain.replace(
+        "*overflow = true;\n    } else {",
+        "*overflow = true;\n      _overflow = false;\n    } else {",
+        1,
+    )
+    if invalid_overflow_reset == drain:
+        raise AssertionError(f"{board}: invalid-output overflow reset mutation setup failed")
+    expect_rejected(
+        "drain-clears-overflow-latch-on-invalid-output",
+        source,
+        header.replace(drain, invalid_overflow_reset, 1),
+        board,
+    )
+
+    early_overflow_reset = drain.replace(
+        "const bool failed = _overflow;",
+        "const bool failed = _overflow;\n      _overflow = false;",
+        1,
+    )
+    if early_overflow_reset == drain:
+        raise AssertionError(f"{board}: early overflow reset mutation setup failed")
+    expect_rejected(
+        "drain-clears-overflow-before-output-copy",
+        source,
+        header.replace(drain, early_overflow_reset, 1),
+        board,
+    )
     if board == "ESP32":
         early_unlock = drain.replace(
             "    const uint8_t available = _count;",
@@ -303,4 +330,4 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     fail_closed_return_mutations = verify_fail_closed_return_mutations(
         source, header, board, expect_rejected
     )
-    return 29 + fail_closed_return_mutations
+    return 31 + fail_closed_return_mutations
