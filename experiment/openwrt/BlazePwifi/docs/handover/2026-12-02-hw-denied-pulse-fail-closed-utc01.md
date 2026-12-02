@@ -87,8 +87,31 @@ Only `coin_pulse_capture_source_contract.py` and `coin_pulse_capture_mutations.p
 Process correction: the initial test-only RED commit preceded the required IN-PROGRESS handover marker. This checkpoint records that sequencing deviation retrospectively; no runtime firmware or financial state was changed. Subsequent work follows marker-first change control.
 
 ### Next exact action
-This documentation-sync commit must be followed by a fresh exact-head Poll and Full. Verify handover freshness first, then record the terminal Full result. PHX-QA/CORE review remains required; keep #397 DRAFT/unmerged.
+PHX-QA and PHX-CORE review the deny-only pulse disposition and resolve Controller protocol parity through an approved authenticated controller response contract and golden vectors. HARDWARE must not add a placeholder `config_revision`, reuse member signatures, or alter shared API/financial schema. Keep #397 DRAFT/unmerged; physical acceptance remains NOT TESTED.
 
+
+## Terminal docs-head CI reconciliation — 2026-12-02T02:22:27Z
+
+The predecessor docs head `e662b4b3669b13325f57808d1f27710059f6a89f` is now terminally reconciled:
+
+- Push Poll [#46793507638](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793507638): **PASS 3/3** — exact-source `143161690424`, ESP32 PSA 3.3.13 `143161690904`, PSA 4.0.0 `143161690981`.
+- PR Poll [#46793514450](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514450): **PASS 3/3** — exact-source `143161715826`, ESP32 PSA 3.3.13 `143161716175`, PSA 4.0.0 `143161716332`.
+- Native synthetic [#46793514353](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514353), job `143161716742`: **PASS** (synthetic only).
+- Full [#46793514372](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514372): **terminal FAILURE** at Controller protocol parity, validation job `143161935468`, step 14 (`tests/controllers.sh`, exit 1). CI-0701 docs sync job `143161843912` passed; mandatory handover freshness and validation steps 3–13 passed.
+- Target/platform jobs: **14/14 PASS** — ESP8266 `143161935305`, ESP32 `143161935351`, Android `143161935364`, Orange Pi PC `143161935441`, x86_64 `143161935495`, Orange Pi Zero 3 `143161935522`, Orange Pi One `143161935530`, Ruijie `143161935536`, optional Orange Pi PC2 `143161935564`, Zero 2 `143161935567`, One Plus `143161935574`, PC Plus `143161935664`, Zero 2W `143161935678`, and Zero `143161935719`.
+- Update bundle, V04 simulations, Android emulator, signing handoff, candidate, release and publication jobs were skipped after the parity failure. This is not a successful Full integration run or a release.
+
+### Current-boot latch limitation
+
+Both sketches' `failClosedCoinCapture()` currently sets `fsReady=false` and `pendingReady=true`, calls `denyRemoteControl()`, then prints a Serial diagnostic. The latch is **in-memory/current-boot only**. The denied pulse does not create a durable quarantine record; a reboot cannot recover that pulse from this latch. Serial output is not durable evidence. Manual reconciliation is required; no credit, ACK, replay receipt or witness proof is created.
+
+### Controller parity ownership
+
+The unchanged `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; the current ESP8266 and ESP32 sketch blobs `979f5620dc360c3f705a8892b125ff4c8a00c01f` and `35f98c19d7661e2e8684b8036a5d36acf6e250c6` contain zero occurrences. PHX-QA owns the deny-only assertion; PHX-CORE owns the authenticated producer contract and golden vectors. No placeholder field or member-signature substitution is permitted.
+
+**Classification:** source/contract Poll CI VERIFIED; synthetic Native CI VERIFIED; target/platform matrix CI VERIFIED 14/14; Full integration BLOCKED/FAILED at parity; physical GPIO/electrical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO. Coin and relay remain DENIED.
+
+The above evidence applies to predecessor docs head `e662b4b3669b13325f57808d1f27710059f6a89f` and source/test head `a1fe2414f2b7520521738408b10b1b273a2b6f35`. This documentation reconciliation will trigger a fresh exact-head Poll/Full; no result is claimed for the successor until those runs complete.
 
 ### BLAZE-COMMS/1 — PHX-HW-20261202T02Z-DENIED-PULSE-RETURN-GUARD-001
 ```json
@@ -96,35 +119,39 @@ This documentation-sync commit must be followed by a fresh exact-head Poll and F
   "protocol": "BLAZE-COMMS/1",
   "message_id": "PHX-HW-20261202T02Z-DENIED-PULSE-RETURN-GUARD-001",
   "from": "PHX-HARDWARE",
-  "to": ["PHX-MASTER", "PHX-QA", "PHX-CORE"],
-  "type": "REQUEST_REVIEW",
+  "to": [
+    "PHX-MASTER",
+    "PHX-QA",
+    "PHX-CORE"
+  ],
+  "type": "PROGRESS",
   "priority": "P1",
   "task_id": null,
   "branch": "phoenix/hw-first-pulse-capture-restack-denied-pulse-latch-20261202-utc01",
   "base_sha": "460cb25bab8f39df06cbc823be48a92c19dc3710",
   "scope": [
-    "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_source_contract.py",
-    "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py",
-    "Hardware-owned Project handovers and append-only change ledger"
+    "PR #397 exact-head CI reconciliation",
+    "experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-denied-pulse-fail-closed-utc01.md",
+    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md"
   ],
-  "status": "IN_PROGRESS",
+  "status": "BLOCKED",
   "evidence": [
-    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/09c93cb445233f04cd5ae11d10da2a51d8fcb0d9",
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/397",
     "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/commit/a1fe2414f2b7520521738408b10b1b273a2b6f35",
-    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793021748",
-    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793134903",
-    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793140569",
-    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793135168",
-    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793140609"
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793507638",
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514450",
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514353",
+    "https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46793514372"
   ],
   "blockers": [
-    "Exact-head Full must be rerun after canonical handover freshness is restored; pre-sync Full attempts failed at step 3.",
-    "QA owns the deny-only controller parity assertion; CORE owns the authenticated controller response contract and golden vectors.",
-    "No durable quarantine record or physical hardware acceptance exists.",
-    "Private Drive registry v11 remains NOT_RECOVERED because no Google Drive read connector is exposed."
+    "Full integration fails QA-owned Controller protocol parity at validation step 14.",
+    "CORE must publish the authenticated controller response contract and golden vectors; QA must independently validate deny-only parity.",
+    "The denied-pulse latch is current-boot and non-durable; no quarantine/replay/witness proof exists.",
+    "Physical GPIO/electrical acceptance, 150 power cuts, and 30-device/24-hour soak are NOT TESTED.",
+    "Private Google Drive registry v11 remains NOT_RECOVERED."
   ],
-  "next_action": "Verify the docs-head Poll and Full; QA/CORE review the denied-pulse return guard and resolve controller parity without weakening fail-closed behavior.",
-  "updated_utc": "2026-12-02T02:14:08.465Z"
+  "next_action": "QA/CORE resolve the authenticated controller contract and deny-only parity; then HARDWARE revalidates the approved consumer boundary and exact-head CI without enabling coin or relay admission.",
+  "updated_utc": "2026-12-02T02:22:27Z"
 }
 ```
 
