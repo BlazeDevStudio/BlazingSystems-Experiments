@@ -1,3 +1,9 @@
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:INDEX:START -->
+## UTC17 — 2026-12-02T17:03Z
+
+[PHX-MASTER UTC17 — COE #26 pinned-tree/intake/license/route and HARDWARE #400 exact-head audit](PHX_MASTER_UTC17_20261202_COE26_PINNED_TREE_INTAKE_LICENSE_ROUTE_AND_HW400_EXACT_HEAD_AUDIT.md) — 61/61 runtime rows verified; summary 47/14 stale vs 46/15 detail; tests 149/19; five legal artifacts absent; 103 paths not eligible for copy; #400 current head has no exact CI. No staging. PR #288 draft; production NO-GO.
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:INDEX:END -->
+
 ## UTC15 final Full terminal correction — 2026-12-02T15:49:07.062Z
 
 HARDWARE #400 docs-only HEAD `4c62ad2`: Poll #46918100727 PASS 3/3, Native #46918100736 PASS / LAB ONLY, Full #46918101141 terminal FAIL at Controller protocol parity step 14 after 14/14 target jobs PASS. See [UTC15 audit report](PHX_MASTER_UTC15_20261202_HW400_CLEAR_SIDE_EFFECT_GUARD_AND_COE26_EXACT_SOURCE_INTAKE_AUDIT.md).
