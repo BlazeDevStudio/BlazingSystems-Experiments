@@ -1,40 +1,55 @@
 <!-- PHX-HW-20261202T14Z-WORKFLOW-DIAGNOSTIC-TERMINOLOGY-001:START -->
-# PHX-HARDWARE UTC14 — truthful quarantine workflow terminology (SOURCE CONTRACT CI VERIFIED / LEDGER FRESHNESS REPAIRED / FULL RECHECK PENDING)
+# PHX-HARDWARE UTC14 — truthful quarantine workflow terminology (SCOPED CI VERIFIED / FULL PARITY FAILED / PRODUCTION NO-GO)
 
 - **Role / task:** PHX-HARDWARE; task ID null (no numeric Master assignment).
 - **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
 - **Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398 @ cbe8e2f91178982865333366b93dbff1088003fb.
-- **Starting HEAD:** 717687717cf683a67af4605d8e034d97afb306a7.
-- **Test-first source/test commit:** 674d35e7fb6bb9d396e9ebf5436144b5da0d2683.
-- **Workflow wording correction:** feff9b92b8b67509be8f0cbe632fac8d9aea3e24.
-- **First canonical handover sync:** b39f05306f32cac573c5acee5ff91483c4366ac0.
-- **Append-only CHANGE_LEDGER freshness repair:** a6fcceacbbabef2b20db03a3a483594d743eadf2.
+- **Source/test commit:** 674d35e7fb6bb9d396e9ebf5436144b5da0d2683.
+- **Workflow correction commit:** feff9b92b8b67509be8f0cbe632fac8d9aea3e24.
+- **Canonical handover sync:** 3fec947118855c35119f8ac959307076ec28670d.
+- **Terminal CHANGE_LEDGER append:** 780b4b0e1718648cb0857e0a4ed3c2e8da17964a.
+- **Current docs head before this sync:** 780b4b0e1718648cb0857e0a4ed3c2e8da17964a.
 
 ## Proven inconsistency and bounded fix
 
-The Poll workflow step previously called the check “durable denied-pulse quarantine”, but both board helpers and sketch comments explicitly describe bounded local diagnostic append/readback only. It is not a controller receipt, replay authority, financial ledger entry, fsync guarantee, or flash power-loss proof.
+The Poll workflow step previously called the bounded local diagnostic append/readback “durable denied-pulse quarantine”. The actual helpers and sketch comments do not claim a controller receipt, financial ledger, replay authority, fsync guarantee, or flash power-loss durability.
 
-- The quarantine source contract now reads the Poll workflow, requires the truthful step label “Verify bounded local diagnostic append/readback and queue acknowledgement ordering”, and injects the old durable label as a negative mutation.
-- Quarantine contract output is now boards=2 / mutations=9 (up from 8).
-- The Poll workflow label was corrected. No runtime .ino/.h, queue ordering, acknowledgement, pending-sequence, controller API, coin admission, relay, finance, replay, signer, witness, migration, or release behavior changed.
+- The quarantine source contract now reads the Poll workflow, requires the truthful step label “Verify bounded local diagnostic append/readback and queue acknowledgement ordering”, and injects the old durable label as a rejected mutation.
+- Quarantine contract output is boards=2 / mutations=9 (up from 8).
+- The workflow step label was corrected. No runtime .ino/.h, queue ordering, acknowledgement, pending-sequence, controller API, coin admission, relay, finance, replay, signer, witness, migration, or release behavior changed.
 
-## Test-first and exact-head evidence
+## Exact-head CI evidence at 3fec947118855c35119f8ac959307076ec28670d
 
-- **Expected RED:** Poll [#46898884091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46898884091), exact-source job 143522673516, failed at the new assertion: “workflow step must describe bounded local diagnostic append/readback”.
-- **Corrected source/workflow HEAD feff:** Poll [#46899040713](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899040713) PASS 3/3 — exact-source 143523229930; ESP32 PSA 3.3.13 job 143523229650; ESP32 PSA 4.0.0 job 143523229063. Logs: 104 capture mutation rejections; quarantine contract 2 boards / 9 mutations; host 20 ESP8266 / 18 ESP32. Native [#46899040612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899040612), job 143523229537: PASS / SIMULATED LAB ONLY.
-- **Docs HEAD b39:** Poll [#46899408324](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899408324): exact-source job 143524557245 PASS (104 capture mutation rejections; quarantine 2 boards / 9 mutations; host 20/18); ESP32 PSA 3.3.13 job 143524556665 PASS; ESP32 PSA 4.0.0 job 143524556817 FAILED while installing esp32:esp-x32@2512 because upstream returned HTTP 403 Forbidden. This is an external dependency failure; no source compile failure is claimed. Native [#46899408512](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899408512), job 143524556257: PASS / SIMULATED LAB ONLY.
-- **Full on b39:** [#46899408556](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899408556), validation job 143524915136, failed mandatory handover freshness because CHANGE_LEDGER.md still ended at checkpoint commit 717687717cf683a67af4605d8e034d97afb306a7. This was corrected by append-only ledger commit a6fcceacbbabef2b20db03a3a483594d743eadf2. Target jobs from the stale run were not a complete accepted matrix.
-- Full on feff [#46899040587](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899040587), validation job 143523688225, also failed freshness before the canonical docs sync. It is an intermediate failure, not a final integration result.
-- The new post-ledger exact-head Poll/Native/Full runs must be read back before CI status is upgraded. Full must pass handover freshness and then controller parity remains an independent shared gate.
+- **Expected RED:** Poll [#46898884091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46898884091), exact-source job 143522673516, failed at the new workflow wording assertion while the old durable label remained.
+- **Poll:** [#46900092332](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46900092332) PASS 3/3 — exact-source 143526976643; ESP32 PSA 3.3.13 143526976521; ESP32 PSA 4.0.0 143526976039. Exact-source logs: 104 capture mutation rejections, module boundary PASS, quarantine contract boards=2/mutations=9, host scenarios ESP8266=20 / ESP32=18.
+- **Native:** [#46900092347](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46900092347), job 143526979006 PASS — SIMULATED / LAB ONLY.
+- **Full:** [#46900092575](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46900092575) terminal FAILURE. CI-0701 job 143527171846 PASS; mandatory handover freshness PASS; validation job 143527375101 failed Controller protocol parity at step 14. All 14/14 target/platform jobs PASS: Android 143527375040; ESP32 143527375111; ESP8266 143527375332; Orange Pi Zero 143527375261; Orange Pi PC Plus 143527375306; Orange Pi Zero 3 143527375417; x86_64 143527375422; Orange Pi PC 143527375436; Orange Pi One 143527375458; Orange Pi PC2 143527375465; Orange Pi Zero 2 143527375466; Ruijie 143527375501; Orange Pi Zero 2W 143527375530; Orange Pi One Plus 143527375542.
+- Downstream update bundle, v0.4 simulations, signing, candidate, prerelease and release publication were skipped after parity validation failed.
 
-## Readiness and next action
+## Shared controller parity blocker
 
-Controller parity remains blocked on CORE's authenticated register/poll response contract and QA's independent assertions. Candidate sketches still lack the approved config_revision and controller response_sig contract; do not invent either or weaken tests. #177 remains open; cleanup #266 remains 0/7; safety #34, financial #31/#32 and witness #43 remain open.
+Current main tests/controllers.sh blob 53a7af25fdee9a650e10e870c4204e0fb43239c6 lexically requires config_revision. Main ESP8266 blob bfb94920eb0a189ca01d52e5443954fa133f5423 and ESP32 blob 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 each contain one; #400 candidate blobs bb3198137dc85156c5b6cf9a2292b54419fee900 and ce3e72908105fd97cb7bd9ec41d57ab2bbecec07 contain zero by deny-only design. Main CGI blob 2e3a1430d08cc6606429a042df3b5848f53c7267 has member response_sig fields but no approved controller register/poll response_sig. Do not add a dummy revision, invent a signature, reuse member signatures or weaken QA assertions.
 
-Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts, 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. Coin admission and relay remain DENIED.
+- **PHX-CORE:** authenticated register/poll response contract, canonical signed bytes, revision/freshness semantics and golden vectors.
+- **PHX-QA:** independent semantic parity review and assertion reconciliation.
+- **PHX-MASTER:** cross-role sequencing.
+- **PHX-HARDWARE:** consumer implementation only after contract approval.
 
-**NEXT EXACT ACTION:** verify post-ledger exact-head Poll/Native/Full. Re-run only the ESP32 PSA4.0.0 job if the upstream 403 persists and the runner/toolchain endpoint is reachable; do not weaken or bypass the compile gate. Keep PR #400 DRAFT/unmerged.
+## Other live governance state
+
+Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; CoinOperatedEcosystem main a6513ab4412b4c014eee2863e45cbe32d06cb243. PR #239 d83b715b... OPEN/DRAFT Phase A deny; #254 aeade756... OPEN/DRAFT, prior Full 14/14 on tested docs head f7ca721 but Master stack selection pending; #283 4dd0b01... OPEN/DRAFT, failed append returns false before clearPending but quarantinePending has no active callsite; #288 4cb55906... OPEN/DRAFT Master coordination; CORE #252 c82705f2... unchanged. Cleanup #266 OPEN / 0-of-7; safety #34, finance #31/#32 and witness #43 OPEN.
+
+Exact private BLAZE_PROJECT_REGISTRY_v11_20261027.json bytes were not retrieved. No Google Drive connector was exposed; Library checkpoint BLAZE_PRODUCTION_CHECKPOINT_20261109_v2.json references v11 as previous canonical registry but is not a substitute. No Drive promotion or migration occurred.
+
+## Readiness
+
+Source/test and Poll CI VERIFIED; Native SIMULATED; Full integration FAILED at controller parity; 14/14 target builds CI VERIFIED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO. Coin admission and relay DENIED.
+
+**NEXT EXACT ACTION:** PHX-CORE publishes authenticated register/poll semantics, signed bytes, revision/freshness rules and golden vectors; PHX-QA independently reconciles parity; PHX-HARDWARE consumes only the approved contract. Keep PR #400 DRAFT/unmerged; no deploy, flash, migration or release.
+
+**Process note:** the mandatory pre-change IN_PROGRESS marker was not written before the first test-only commit 674d35e7; this sequencing deviation was discovered when reading HANDOVER_POLICY.md. No runtime firmware or production state was changed. Future activations must create the IN_PROGRESS checkpoint before any source write.
 <!-- PHX-HW-20261202T14Z-WORKFLOW-DIAGNOSTIC-TERMINOLOGY-001:END -->
+
 
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:START -->
 ## PHX-HARDWARE UTC13 — bounded local quarantine diagnostic integrity (CI VERIFIED / FULL PARITY BLOCKED)
