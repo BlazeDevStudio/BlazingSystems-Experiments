@@ -101,7 +101,7 @@ def verify_board(board: str, path: Path, header_path: Path) -> None:
     if board == "ESP8266":
         widened = header_begin.replace("pin <= 16", "pin <= 255", 1)
     else:
-        widened = header_begin.replace("pin <= 33", "pin <= 255", 1)
+        widened = header_begin.replace("pin <= 23", "pin <= 24", 1)
     require(widened != header_begin, f"{board}: begin pin-width mutation anchor missing")
     mutated_header = header.replace(header_begin, widened, 1)
     try:
