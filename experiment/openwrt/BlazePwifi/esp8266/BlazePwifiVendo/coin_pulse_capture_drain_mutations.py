@@ -110,10 +110,20 @@ def verify_drain_mutations(source: str, header: str, board: str, tracked_expect_
         board,
     )
 
+    snapshot = extract_function(header, "bool snapshot(")
+    snapshot_copy = "events[i].atMs = _edgeTimes[i];"
+    if snapshot_copy not in snapshot:
+        raise AssertionError(f"{board}: snapshot timestamp-copy mutation anchor missing")
     tracked_expect_rejected(
-        "timestamp-copy-removed",
+        "snapshot-timestamp-copy-removed",
         source,
-        header.replace("events[i].atMs = _edgeTimes[i];", "events[i].atMs = 0;", 1),
+        header.replace(snapshot, snapshot.replace(snapshot_copy, "events[i].atMs = 0;", 1), 1),
+        board,
+    )
+    tracked_expect_rejected(
+        "drain-timestamp-copy-removed",
+        source,
+        header.replace(drain, drain.replace("events[i].atMs = _edgeTimes[i];", "events[i].atMs = 0;", 1), 1),
         board,
     )
     tracked_expect_rejected(

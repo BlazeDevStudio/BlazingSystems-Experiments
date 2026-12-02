@@ -120,6 +120,16 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     acknowledge = mask_non_code(extract_function(header, "bool acknowledge("))
     if "_count = 0;" in snapshot or "_overflow = false;" in snapshot:
         raise AssertionError(f"{board}: snapshot must not consume queue state before persistence")
+    if not re.search(
+        r"for\s*\(\s*uint8_t\s+i\s*=\s*0\s*;\s*i\s*<\s*available\s*;\s*\+\+i\s*\)\s*events\s*\[\s*i\s*\]\s*\.\s*atMs\s*=\s*_edgeTimes\s*\[\s*i\s*\]\s*;",
+        snapshot,
+    ):
+        raise AssertionError(f"{board}: snapshot must copy every retained timestamp before persistence")
+    snapshot_copy_at = snapshot.find("events[i].atMs = _edgeTimes[i];")
+    snapshot_lock_at = snapshot.find(lock_token)
+    snapshot_unlock_at = snapshot.rfind(unlock_token)
+    if not (0 <= snapshot_lock_at < snapshot_copy_at < snapshot_unlock_at):
+        raise AssertionError(f"{board}: snapshot lock must cover timestamp copy before returning to persistence")
     if not re.search(r"if\s*\(\s*_overflowEpoch\s*==\s*observedOverflowEpoch\s*\)\s*_overflow\s*=\s*false\s*;", acknowledge):
         raise AssertionError(f"{board}: acknowledge must preserve a newer overflow epoch")
     if not re.search(r"_edgeTimes\s*\[\s*i\s*-\s*count\s*\]\s*=\s*_edgeTimes\s*\[\s*i\s*\]", acknowledge):
