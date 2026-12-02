@@ -5283,3 +5283,18 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - Prior Poll #46934967862 PASS 3/3 on SHA `dbb0994ff66b575387149c5496a8c095d27c5c69` predates this harness. New exact-head Poll is pending; Native/Full not run on the new change.
 - No runtime firmware, API, coin/relay admission, finance, signer, witness, migration or release behavior changed. Coin/relay remain DENIED; physical acceptance NOT TESTED; production NO-GO.
 
+
+
+## 2026-12-03 03:33 Asia/Manila — PHX-HARDWARE UTC19 quarantine append ordering regression / P2
+
+- **ID / status:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001; IN_PROGRESS (source/workflow committed; exact-head CI reconciliation pending). No numeric Master assignment; task_id=null.
+- **Role / branch / PR:** PHX-HARDWARE, phoenix/hw-deny-only-controller-restack-20261202-utc05, PR #400 OPEN / DRAFT / UNMERGED; base #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff.
+- **Why:** the prior fake filesystem did not assert that the append handle is flushed and closed before readback. This left a test-contract gap around an explicit operation order in the non-financial diagnostic append helper.
+- **Files:** tests/host/coin_pulse_quarantine_host_test.cpp; .github/workflows/phx-hw-poll-preflight-inhibit.yml; narrow handover docs/handover/2026-12-02-hw-quarantine-flush-close-order-utc19.md; canonical PROJECT_HANDOVER / CURRENT_STATE / CHANGE_LEDGER.
+- **Commits:** host test 64faf3b2939c1e2d43df2fca7545904cd031acf3; workflow mutation step 4cff69aec2c8b065dbfc7ff61ae7cbf57e08a943; escaped-newline anchor correction 989e4ddca539df2d4529183ab5b81d148e4db5bc.
+- **Test evidence:** Poll #46955423379 on exact SHA 989e4dd; exact-source job 143728246028 SUCCESS. Logs show ESP8266/ESP32 host scenarios=15 and four ordering mutations rejected (missing flush/close for each board). Poll compatibility legs were still in progress at checkpoint. Native not returned. Full #46955438010 was queued on pre-handover source SHA and requires a fresh post-sync run.
+- **Prior blocker evidence:** Full #46947733863 on SHA f524315 passed handover freshness and 14/14 target/platform builds, then failed controller parity at job 143701000783 step 14. Main controller sketches contain config_revision; deny-only candidate sketches do not. CORE owns authenticated producer contract/golden vectors; QA owns independent parity assertions. No dummy revision/signature or weakened assertion.
+- **Scope / hazard:** host filesystem is SIMULATED, not LittleFS or flash durability. No runtime .ino/.h, controller API, coin/relay, finance, replay, signer, witness, migration, flash, device reset, release or deployment behavior changed. Coin/relay remain DENIED.
+- **Process deviation:** canonical CURRENT_STATE IN_PROGRESS marker was not written before the source commits; this deviation is recorded and corrected in this checkpoint. Do not claim the required pre-change sequence was followed.
+- **Rollback:** revert only the branch-local host-test/workflow commits if the ordering assertion is invalid; no production state or device change exists.
+- **NEXT ACTION:** complete Poll compatibility legs; run Native and post-sync Full on final docs SHA; preserve parity failure and request CORE/QA review.

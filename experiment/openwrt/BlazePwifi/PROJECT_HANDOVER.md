@@ -1,3 +1,22 @@
+# CURRENT STATUS — PHX-HARDWARE UTC19
+
+**Work item:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001  
+**Role / repo:** PHX-HARDWARE / BlazeDevStudio/BlazingSystems-Experiments.  
+**PR / branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED; phoenix/hw-deny-only-controller-restack-20261202-utc05.  
+**Current code head before this docs sync:** 989e4ddca539df2d4529183ab5b81d148e4db5bc; source/test 64faf3b2939c1e2d43df2fca7545904cd031acf3; workflow 4cff69aec2c8b065dbfc7ff61ae7cbf57e08a943; workflow anchor correction 989e4ddca539df2d4529183ab5b81d148e4db5bc.
+
+**Current work:** the host filesystem test now asserts flush and close occur before readback. Poll workflow runs 15 baseline scenarios per ESP8266/ESP32 and injects missing-flush/missing-close header mutations; exact-source job 143728246028 on Poll #46955423379 passed and logged both board PASS markers plus four mutation-rejection markers. Poll compatibility legs were pending; Native not returned; Full #46955438010 was queued before this documentation synchronization and is not post-sync evidence.
+
+**Integration blocker:** Full on prior exact head f52431580436b60056b50ecd3ef7948232abf693 failed at tests/controllers.sh parity after handover freshness and 14/14 target builds passed. The shared test requires config_revision in both sketches; main has one occurrence each, deny-only candidate has zero. PHX-CORE owns authenticated producer semantics/golden vectors; PHX-QA owns independent semantic parity. HARDWARE will not invent fields/signatures or weaken assertions.
+
+**Safety / acceptance:** no runtime firmware or shared API changed. Coin admission and relay DENIED. Host tests are SIMULATED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+
+**Process note:** source/workflow commits preceded the canonical CURRENT_STATE IN_PROGRESS marker; this policy deviation is explicitly recorded in the UTC19 handover and ledger. No claim of pre-change marker compliance is made.
+
+**NEXT EXACT ACTION:** complete Poll compatibility legs, then obtain Native and a fresh post-sync Full run on the final docs SHA; request CORE/QA review of the controller contract. Keep #400 DRAFT/unmerged.
+
+---
+
 <!-- PHX-HW-20261202T16Z-DENY-TARGET-COMMENT-SPOOF-001:COMPLETE:START -->
 # PHX-HARDWARE UTC16 — executable target-clear assertion spoof regression (SOURCE FIX COMMITTED / CI NOT RUN / PRODUCTION NO-GO)
 

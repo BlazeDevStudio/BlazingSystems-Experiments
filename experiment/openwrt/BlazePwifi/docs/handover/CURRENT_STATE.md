@@ -1,3 +1,46 @@
+# CURRENT STATE — PHX-HARDWARE UTC19
+
+**Work item:** PHX-HW-20261202T19Z-QUARANTINE-ORDER-REGRESSION-001  
+**Status:** IN_PROGRESS — test/workflow commits are present; final exact-head Poll/Native/Full reconciliation is pending.  
+**Role / repository:** PHX-HARDWARE / BlazeDevStudio/BlazingSystems-Experiments.  
+**PR / branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED; phoenix/hw-deny-only-controller-restack-20261202-utc05.  
+**Source/test commit:** 64faf3b2939c1e2d43df2fca7545904cd031acf3.  
+**Workflow commits:** 4cff69aec2c8b065dbfc7ff61ae7cbf57e08a943, 989e4ddca539df2d4529183ab5b81d148e4db5bc.  
+**Current code head at checkpoint:** 989e4ddca539df2d4529183ab5b81d148e4db5bc (docs synchronization follows).
+
+## Intent and affected surfaces
+
+Assert the quarantine append helper's required ordering (append flush, append close, then readback open) and make the Poll workflow prove that deleting either call is rejected. Only the host test and its CI workflow are changed. No runtime firmware, controller API, or financial authority changes.
+
+- experiment/openwrt/BlazePwifi/tests/host/coin_pulse_quarantine_host_test.cpp
+- .github/workflows/phx-hw-poll-preflight-inhibit.yml
+- Narrow UTC19 handover and canonical handover/ledger records.
+
+## Hazards, success and failure criteria
+
+- Hazard: host fake filesystem is SIMULATED; it cannot prove LittleFS semantics, flush-to-media durability, electrical behavior or power-loss recovery. Do not label it durable financial storage.
+- Success: exact-source Poll logs 15 baseline scenarios per board and rejects both missing-flush and missing-close mutants on ESP8266 and ESP32; Native and Full are separately inspected on the same final SHA.
+- Failure: compile/test failure, any mutant accepted, or a result from a different SHA being represented as current.
+- Rollback: revert only the branch-local host-test/workflow commits; no firmware runtime rollback or device operation is involved.
+
+## Exact evidence at checkpoint
+
+Poll [#46955423379](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46955423379) on 989e4ddca539df2d4529183ab5b81d148e4db5bc: exact-source job 143728246028 SUCCESS; log proves 15 scenarios for both boards and four ordering mutations rejected. Poll compatibility legs were still in progress at checkpoint. Native exact-head result not yet returned. Full [#46955438010](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46955438010) was queued before canonical handover sync and must not be treated as post-sync evidence.
+
+Prior Full [#46947733863](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46947733863) on f52431580436b60056b50ecd3ef7948232abf693 passed handover freshness and 14/14 target/platform builds, then failed controller parity at validation job 143701000783, step 14. tests/controllers.sh requires config_revision in both candidate sketches; main has one occurrence per sketch, candidate has zero under deny-only behavior. CORE owns producer contract/golden vectors; QA owns independent parity. Do not add a dummy field or weaken checks.
+
+## Process deviation
+
+The source/test and workflow commits preceded the required canonical IN_PROGRESS marker. This is a recorded process deviation from HANDOVER_POLICY; it is not represented as compliant. The current marker is now being added and the task remains IN_PROGRESS pending exact-head reconciliation.
+
+## Safety / release status
+
+Coin admission DENIED; relay DENIED. No secrets, live money, physical flashing, reset, migration, signing, witness, release tag or deployment. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+**NEXT EXACT ACTION:** wait for Poll compatibility legs, then inspect Native and a post-sync Full on the final docs SHA; request CORE/QA parity review without changing shared API ownership.
+
+---
+
 <!-- PHX-HW-20261202T18Z-QUARANTINE-APPEND-HOST-FAILURE-001:START -->
 # PHX-HARDWARE UTC18 — quarantine append host failure-injection coverage
 
