@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Source contract for durable, fail-closed denied-pulse quarantine."""
+"""Source contract for bounded local, fail-closed denied-pulse quarantine."""
 
 from pathlib import Path
 
@@ -90,6 +90,24 @@ def verify_one(sketch: str, capture_header: str, quarantine_header: str) -> None
     assert "output.write(" in quarantine_header
     assert "return verifyAppend(" in quarantine_header
 
+    prefix = function_body(quarantine_header, "bool fingerprintPrefix(")
+    verify = function_body(quarantine_header, "bool verifyAppend(")
+    append = function_body(quarantine_header, "bool append(")
+    assert "prior.available()==0" in prefix
+    assert "last !=" in prefix, "existing torn tails must be refused"
+    assert "if ((~crc) != beforeFingerprint)" in verify
+    assert "static_cast<uint8_t>(value) != static_cast<uint8_t>(record[i])" in verify
+    assert "verify.available()==0" in verify
+    assert "if (written != length) return false;" in append
+    append_order = (
+        append.index("output.write("),
+        append.index("output.flush();"),
+        append.index("output.close();"),
+        append.index("if (written != length) return false;"),
+        append.index("return verifyAppend("),
+    )
+    assert append_order == tuple(sorted(append_order)), "append must close and check its write before readback"
+
 
 def must_reject(label: str, sketch: str, capture_header: str, quarantine_header: str) -> None:
     try:
@@ -129,7 +147,40 @@ def main() -> None:
     )
     must_reject("queue acknowledgement moved before append", early_ack, capture, quarantine)
 
-    print("COIN_PULSE_QUARANTINE_CONTRACT_PASS boards=2 mutations=2")
+
+    torn_tail = function_body(quarantine, "bool fingerprintPrefix(").replace("last !=", "last ==", 1)
+    must_reject(
+        "existing torn-tail guard removed",
+        sketch,
+        capture,
+        quarantine.replace(function_body(quarantine, "bool fingerprintPrefix("), torn_tail, 1),
+    )
+
+    short_write_guard = "if (written != length) return false;"
+    must_reject(
+        "short-write return guard removed",
+        sketch,
+        capture,
+        quarantine.replace(short_write_guard, "", 1),
+    )
+
+    readback_compare = "static_cast<uint8_t>(value) != static_cast<uint8_t>(record[i])"
+    must_reject(
+        "readback byte comparison removed",
+        sketch,
+        capture,
+        quarantine.replace(readback_compare, "false", 1),
+    )
+
+    prefix_compare = "if ((~crc) != beforeFingerprint) { verify.close(); return false; }"
+    must_reject(
+        "existing prefix fingerprint check removed",
+        sketch,
+        capture,
+        quarantine.replace(prefix_compare, "if (false) { verify.close(); return false; }", 1),
+    )
+
+    print("COIN_PULSE_QUARANTINE_CONTRACT_PASS boards=2 mutations=6")
 
 
 if __name__ == "__main__":

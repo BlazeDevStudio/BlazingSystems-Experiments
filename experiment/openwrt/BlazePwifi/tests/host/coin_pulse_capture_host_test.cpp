@@ -433,6 +433,7 @@ class FakeQuarantineFs {
   bool shortWrite=false;
   bool corruptReadback=false;
   bool appendCompleted=false;
+  int failReadAt=-1;
 
   bool exists(const char *path) const {
     return std::strcmp(path, "/coin-pulse-quarantine-v1.log")==0 && existsFlag;
@@ -459,6 +460,7 @@ int FakeQuarantineFile::available() const {
   return static_cast<int>(fs_->data.size()-pos_);
 }
 int FakeQuarantineFile::read() {
+  if (fs_->failReadAt >= 0 && pos_ >= static_cast<size_t>(fs_->failReadAt)) return -1;
   if (pos_>=fs_->data.size()) return -1;
   return static_cast<unsigned char>(fs_->data[pos_++]);
 }
@@ -550,6 +552,27 @@ static void testQuarantineShortWriteLeavesUnappendableTail() {
   assert(!blaze_coin_quarantine::append(fs,event,1,false,0x1234ULL,"ADMISSION_DENIED"));
 }
 
+static void testQuarantineRejectsExistingTornTailWithoutAppending() {
+  FakeQuarantineFs fs;
+  fs.data="partial-record";
+  fs.existsFlag=true;
+  const std::string before=fs.data;
+  CoinPulseEvent event[1]={{600}};
+  assert(!blaze_coin_quarantine::append(fs,event,1,false,0x1234ULL,"ADMISSION_DENIED"));
+  assert(fs.data==before);
+}
+
+static void testQuarantineRejectsPrefixReadFailureWithoutAppending() {
+  FakeQuarantineFs fs;
+  fs.data="seed\\n";
+  fs.existsFlag=true;
+  fs.failReadAt=2;
+  const std::string before=fs.data;
+  CoinPulseEvent event[1]={{700}};
+  assert(!blaze_coin_quarantine::append(fs,event,1,false,0x1234ULL,"ADMISSION_DENIED"));
+  assert(fs.data==before);
+}
+
 static void testQuarantineReadbackMismatchFailsClosed() {
   FakeQuarantineFs fs;
   fs.corruptReadback=true;
@@ -583,6 +606,8 @@ int main() {
   testQuarantineAppendReadbackAndOffsets();
   testOverflowOnlyQuarantineRecord();
   testQuarantineShortWriteLeavesUnappendableTail();
+  testQuarantineRejectsExistingTornTailWithoutAppending();
+  testQuarantineRejectsPrefixReadFailureWithoutAppending();
   testQuarantineReadbackMismatchFailsClosed();
   testQuarantineOpenFailureAndCapacityFailClosed();
   testQuarantineRejectsUnsafeReason();
@@ -603,9 +628,9 @@ int main() {
   testNullDrainCountPointerPreservesQueue();
   testNullDrainOverflowPointerPreservesQueue();
 #if defined(ESP8266)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=18");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP8266 scenarios=20");
 #elif defined(ESP32)
-  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=16");
+  std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=ESP32 scenarios=18");
 #else
   std::puts("COIN_PULSE_CAPTURE_HOST_PASS board=UNKNOWN scenarios=14");
 #endif
