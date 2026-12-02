@@ -4,6 +4,7 @@ on:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/ControllerAuthV1Lab.h'
       - 'experiment/openwrt/BlazePwifi/tests/v060_controller_auth_header_native.cpp'
+      - 'experiment/openwrt/BlazePwifi/tests/v060_controller_auth_version_guard.sh'
       - '.github/workflows/phx-hw-controller-auth-focused.yml'
   workflow_dispatch:
 jobs:
@@ -22,6 +23,8 @@ jobs:
           set -eu
           g++ -std=c++17 -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer experiment/openwrt/BlazePwifi/tests/v060_controller_auth_header_native.cpp -o /tmp/phx-hw-auth-test -lmbedtls -lmbedcrypto -lmbedx509
           /tmp/phx-hw-auth-test
+      - name: Reject unversioned and unsupported Mbed TLS versions
+        run: bash experiment/openwrt/BlazePwifi/tests/v060_controller_auth_version_guard.sh
       - name: Phase A admission remains denied
         run: |
           grep -Fq 'static constexpr bool kCoinAdmissionEnabled=false;' experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino
