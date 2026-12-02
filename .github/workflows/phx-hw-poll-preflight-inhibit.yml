@@ -6,6 +6,7 @@ on:
       - 'phoenix/hw-esp32-nvs-partial-commit-*'
       - 'phoenix/hw-poll-window-deferral-*'
       - 'phoenix/hw-first-pulse-capture-restack-*'
+      - 'phoenix/hw-deny-only-controller-restack-*'
   pull_request:
     paths:
       - 'experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino'
