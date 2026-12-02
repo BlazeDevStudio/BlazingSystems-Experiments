@@ -38,7 +38,7 @@ class DeniedPulseContractTests(unittest.TestCase):
         self.assertIn("#46793514450", self.section)
         self.assertIn("#46793514353", self.section)
         self.assertIn("#46793514372", self.section)
-        self.assertIn("14/14 target/platform jobs PASS", self.section)
+        self.assertIn("14/14 target/platform builds PASS", self.section)
         self.assertIn("terminal FAIL", self.section)
 
     def test_production_gate_remains_closed(self):
