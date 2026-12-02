@@ -2,12 +2,12 @@
 
 | Role | PR / exact HEAD | Current exact-head CI and boundary |
 |---|---|---|
-| MASTER | #288 @ `886e86a1e1756deed61443bc9964c43d7b61dbb1`; base main @ `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` | OPEN / DRAFT / UNMERGED; no Master Actions run or combined status returned. |
+| MASTER | #288 @ `1237a7265a8ec4858c0944e772adf2a9b509ce11`; base main @ `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` | OPEN / DRAFT / UNMERGED; no Master Actions run or combined status returned. |
 | CORE | Experiments #252 @ `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; deny-only/HMAC fixture evidence is not controller authorization. CORE source remains reserved and untouched by MASTER. |
 | RENTAL | Experiments #289 @ `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 and native-auth #43653329235 PASS. |
 | RENTAL | Experiments #328 @ `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
 | PISONET | Experiments #255 @ `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED. |
-| HARDWARE | Experiments #400 current HEAD `d01ac82176246f42bb298e14ab6136d7fb78dda4`; source/test fix `0c0f76541d2f37a9d2b8af5cc997928f2131fa90` | Current-head Poll #46865246424 PASS 3/3; Native #46865246434 PASS / SIMULATED LAB ONLY; Full/build #46865246446 IN_PROGRESS at readback. The earlier pre-fix path-filter Poll #46864464368 failed; owner fix added all 16 required Poll inputs and 16 omission injections. The PR body top snapshot still points at predecessor cb4dc0 and needs owner correction after Full. |
+| HARDWARE | Experiments #400 current HEAD `634ffe8e9e7bb078099caca109b7f23056150dcc`; source/test fix `0c0f76541d2f37a9d2b8af5cc997928f2131fa90` | Current-head Poll #46865978588 PASS 3/3; Native #46865978596 PASS / SIMULATED LAB ONLY; Full/build #46865978738 IN_PROGRESS at last read. Current head adds a whitespace-parser correction to the Poll path-filter test only. Prior docs-head d01ac821 Full #46865246446 failed at Mandatory handover freshness (not controller parity); the last completed Full at cb4dc0 failed Controller parity after 14/14 target/platform jobs passed. PR body top snapshot still points to cb4dc0; HARDWARE owns correction after current Full. |
 | QA | Experiments #290 @ `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic Release #43633486963 PASS; native COM NOT INVOKED. |
 | QA | Experiments #292 @ `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run; base `b1ca02e2` is stale. Current Master verifier blob `f2442966cbe6ca93cf0ef69e44ed5d328568b580` enforces one exact registered role or ALL; QA must rerun its recipient regression against this exact current source and refresh its base. |
 | RELEASE | Experiments #291 @ `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned; mergeable=false. |

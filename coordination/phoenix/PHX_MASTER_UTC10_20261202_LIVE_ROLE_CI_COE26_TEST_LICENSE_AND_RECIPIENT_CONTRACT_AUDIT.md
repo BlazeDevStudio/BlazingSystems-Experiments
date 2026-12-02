@@ -105,3 +105,19 @@ No staging, copy, move, overwrite, cherry-pick, route repin or destination write
 7. MASTER: continue coordination-only cleanup and integration-matrix audits; do not resolve owner source collisions by overwriting shared handovers.
 
 **Safety:** no merge, rebase, retarget, release, flash, secret provisioning, real payment operation, physical test or financial migration. **PRODUCTION NO-GO.** Independent protected signing/anti-rollback witness, crash-atomic durable financial state, reversible migration tests, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates remain mandatory.
+
+
+## UTC10 final HARDWARE #400 head readback correction (2026-12-02T10:58:40.272Z)
+
+The current #400 branch moved again after the initial UTC10 snapshot. Exact PR and branch readback now show:
+
+- Current HEAD: `634ffe8e9e7bb078099caca109b7f23056150dcc`.
+- Latest commit: test-tool whitespace parser correction in `coin_pulse_capture_module_contract.py` and a corresponding handover note. No runtime firmware or controller behavior changed.
+- Current-head Poll [#46865978588](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865978588): PASS 3/3.
+- Current-head Native [#46865978596](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865978596): PASS / SIMULATED LAB ONLY.
+- Current-head Full/build [#46865978738](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865978738): IN_PROGRESS at last read.
+- Previous docs head `d01ac82176246f42bb298e14ab6136d7fb78dda4` Full [#46865246446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865246446) completed FAILURE at Mandatory handover freshness (step 3), not controller parity. That run does not support a complete target matrix.
+- The last completed Full at `cb4dc0` still failed Controller protocol parity at step 14 after 14/14 target/platform jobs passed. No new parity result is claimed for the current head until its Full run terminates.
+- PR #400's top description snapshot still names `cb4dc0`; HARDWARE owns correcting that after the current Full run. MASTER did not edit the Hardware PR or source branch.
+
+This addendum supersedes the initial UTC10 report's statement that d01ac821 Full was still in progress; its actual terminal result is the handover-freshness failure above.

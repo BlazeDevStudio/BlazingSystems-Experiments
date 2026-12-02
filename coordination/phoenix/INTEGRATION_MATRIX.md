@@ -2,10 +2,10 @@
 
 ### HARDWARE #400 — current head moved after UTC09
 
-- Current PR head: `d01ac82176246f42bb298e14ab6136d7fb78dda4`; source/test fix: `0c0f76541d2f37a9d2b8af5cc997928f2131fa90`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- Current PR head: `634ffe8e9e7bb078099caca109b7f23056150dcc`; source/test fix: `0c0f76541d2f37a9d2b8af5cc997928f2131fa90`; latest test-only whitespace parser correction: `634ffe8e9e7bb078099caca109b7f23056150dcc`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
 - Test-first head `fb77211bba1310df5e169ebb3dddc9feffa2fa4a` exposed a Poll path-filter gap: the fail-closed mutation module was imported by the harness but omitted from `pull_request.paths`. Exact Poll #46864464368 failed the module-boundary check as intended.
 - Owner fix adds the missing input and verifies all 16 required Poll paths with 16 omission failure injections. Fix Poll #46864677789 PASS 3/3; Native #46864677760 PASS / LAB ONLY. Full #46864677828 was cancelled at mandatory handover freshness because the docs update had not yet been committed.
-- Current docs head Poll #46865246424 PASS 3/3; Native #46865246434 PASS / LAB ONLY; Full/build #46865246446 was IN_PROGRESS at readback. The PR body top snapshot still points to predecessor cb4dc0; HARDWARE owns its next correction. Controller parity remains unresolved from the last completed Full at cb4dc0: step 14 failed after 14/14 target/platform jobs passed. No new parity result is claimed until current Full completes.
+- Current head Poll #46865978588 PASS 3/3; Native #46865978596 PASS / LAB ONLY; Full/build #46865978738 was IN_PROGRESS at last read. The immediately preceding docs head d01ac821 Full #46865246446 completed FAILURE at Mandatory handover freshness (step 3), not controller parity; no complete target matrix is claimed for that run. The last completed Full at cb4dc0 failed Controller protocol parity at step 14 after 14/14 target/platform jobs passed. The PR body top snapshot still points to cb4dc0; HARDWARE owns its correction after current Full.
 - No runtime firmware, controller schema, coin/relay admission, finance, journal, migration, signer, witness or release behavior was changed by this Master audit. Coin and relay remain DENIED.
 
 ### COE #26 — frozen migration candidate

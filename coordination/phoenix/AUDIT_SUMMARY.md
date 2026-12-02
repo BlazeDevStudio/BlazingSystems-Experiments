@@ -1,3 +1,10 @@
+## PHX-MASTER UTC10 final HARDWARE #400 head correction (2026-12-02T10:58:40.272Z)
+
+- HARDWARE #400 advanced after the initial UTC10 report to current HEAD `634ffe8e9e7bb078099caca109b7f23056150dcc`. The latest commit is a test-tool whitespace-parser correction only; no firmware/runtime behavior changed.
+- Current-head Poll #46865978588 PASS 3/3; Native #46865978596 PASS / SIMULATED LAB ONLY; Full/build #46865978738 IN_PROGRESS at this correction's last read.
+- Previous docs head `d01ac82176246f42bb298e14ab6136d7fb78dda4` Full #46865246446 completed FAILURE at Mandatory handover freshness (step 3), not controller parity. That run does not provide a complete target matrix. The last completed Full at `cb4dc0` still failed Controller parity step 14 after 14/14 target/platform jobs passed.
+- HARDWARE #400 PR body top snapshot still points at `cb4dc0`; the Hardware owner must correct its own PR body after current Full completes. MASTER did not edit Hardware files or PR #400.
+
 ## PHX-MASTER UTC10 — live role, COE #26 and protocol audit (2026-12-02T10:54:53.713Z)
 
 - Master branch at start: `phoenix/master-coordination@886e86a1e1756deed61443bc9964c43d7b61dbb1`; current PR #288 remains OPEN / DRAFT / UNMERGED. Main is `6be5d19b`, legacy development `aad3aade`, active v0.6 `2fbd2475`; COE main `a6513ab4` and #26 candidate `b382d233`.

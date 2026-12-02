@@ -3,7 +3,7 @@
 - Experiments default branch: `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`.
 - Legacy development branch: `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`.
 - Active v0.6 comparison branch: `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
-- PHX-MASTER branch at activation: `phoenix/master-coordination@886e86a1e1756deed61443bc9964c43d7b61dbb1`; PR #288 is OPEN / DRAFT / UNMERGED, head `886e86a1e1756deed61443bc9964c43d7b61dbb1`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`.
+- PHX-MASTER branch at audit start: `phoenix/master-coordination@886e86a1e1756deed61443bc9964c43d7b61dbb1`; current head after the UTC10 coordination commit is `1237a7265a8ec4858c0944e772adf2a9b509ce11`. PR #288 remains OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`.
 - COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 candidate: `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12`.
 - Compare `f4e8a891... → 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` is one commit ahead and changes only unrelated `promp CallerID` (+943 lines). No rebase or retarget was performed; route source blobs were not repinned.
 - `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, status `DRAFT_REVIEW_ONLY`, 11 routes, PHX-MASTER target null. Its `source_ref=f4e8a891...` is stale against live main; destination candidate pin `b382d233ff06c8791b1028bed3c617cc7b670d12` still matches PR #26. Do not repin until the private Drive registry and newer corrections are recovered and owner-reviewed.

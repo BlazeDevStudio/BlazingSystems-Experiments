@@ -3308,3 +3308,7 @@ Current #397 head `5bad42f6e16aeef221e67accf6f0f4c7cba54deb`: Poll and Native sy
 ### UTC01 third correction — HARDWARE #397 current head
 
 Current #397 head `c87a0a58564a35fdcfd4dcdaa62f440a7604df0c`: Poll and Native synthetic PASS; Full terminal FAIL at Controller parity step 14 after 14/14 target/platform jobs PASS. Hardware handover/PR body still records predecessor #5bad42f6 and 13/14 at last read; owner correction required. See [UTC01 audit](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).
+
+### UTC10 final HARDWARE #400 readback correction (2026-12-02T10:58:40.272Z)
+
+The current #400 head is `634ffe8e9e7bb078099caca109b7f23056150dcc`: Poll #46865978588 PASS 3/3, Native #46865978596 PASS / LAB ONLY, Full/build #46865978738 IN_PROGRESS at last read. The previous d01ac821 Full #46865246446 failed at mandatory handover freshness, not controller parity. See the final-head correction addendum in the UTC10 report.
