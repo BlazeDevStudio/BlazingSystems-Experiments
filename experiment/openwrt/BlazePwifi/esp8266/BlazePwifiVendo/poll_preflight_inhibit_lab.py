@@ -164,7 +164,7 @@ def poll_guard_locations(source: str):
             )
     return loop, first_pre_guard, poll_matches[0].start(), last_post_guard
 
-def make_harness(write_fn: str, apply_fn: str, deny_fn: str, pending_guard: str) -> str:
+def make_harness(write_fn: str, apply_fn: str, deny_fn: str) -> str:
     return r"""
 #include <string>
 #include <iostream>
@@ -177,12 +177,6 @@ bool insertMode = true;
 bool fsReady = true;
 bool pendingReady = false;
 int pendingPulses = 1;
-int WL_CONNECTED = 3;
-int wifiStatus = WL_CONNECTED;
-struct WifiStub { int status() const { return wifiStatus; } } WiFi;
-unsigned long lastSend = 0;
-unsigned long millis() { return 1000; }
-int pendingPostCalls = 0;
 bool runRelayActiveHigh = true;
 bool runLedActiveHigh = true;
 int runRelayPin = 4;
@@ -200,7 +194,7 @@ void digitalWrite(int pin, int level) {
     if (pin == runLedPin) ledLevelHigh = levelHigh;
 }
 
-""" + write_fn + "\n" + apply_fn + "\n" + deny_fn + "\nvoid attemptPendingPost(){ if(" + pending_guard + ") ++pendingPostCalls; }\n" + r"""
+""" + write_fn + "\n" + apply_fn + "\n" + deny_fn + "\n" + r"""
 
 int main() {
     for (int polarity = 0; polarity < 2; ++polarity) {
@@ -236,36 +230,15 @@ int main() {
         }
         if (acceptedDuringWait != 0) return 13;
 
-        // The exact firmware pending-send predicate must fail closed when any
-        // controller authorization component is absent.
+        // Pending evidence remains held while every controller output is denied.
         pendingPulses = 1;
         pendingReady = true;
-        lastSend = 0;
-        wifiStatus = WL_CONNECTED;
-        controllerEnabled = false; coinEnabled = true; insertMode = true;
-        pendingPostCalls = 0; attemptPendingPost();
-        if (pendingPostCalls != 0) return 14;
-        controllerEnabled = true; coinEnabled = false; insertMode = true;
-        pendingPostCalls = 0; attemptPendingPost();
-        if (pendingPostCalls != 0) return 15;
-        controllerEnabled = true; coinEnabled = true; insertMode = false;
-        pendingPostCalls = 0; attemptPendingPost();
-        if (pendingPostCalls != 0) return 16;
-        controllerEnabled = true; coinEnabled = true; insertMode = true;
-        pendingReady = false; pendingPostCalls = 0; attemptPendingPost();
-        if (pendingPostCalls != 0) return 17;
-        pendingReady = true; wifiStatus = 0; pendingPostCalls = 0; attemptPendingPost();
-        if (pendingPostCalls != 0) return 18;
-        wifiStatus = WL_CONNECTED; pendingPostCalls = 0; attemptPendingPost();
-        if (pendingPostCalls != 1) return 19;
-
-        // A full deny must preserve the pending evidence but prevent dispatch.
-        pendingPostCalls = 0;
         denyRemoteControl();
-        if (pendingPulses != 1 || !pendingReady) return 20;
-        attemptPendingPost();
-        if (pendingPostCalls != 0) return 21;
-        std::cout << "PENDING_SEND_DENY_GUARD_PASS\n";
+        if (pendingPulses != 1 || !pendingReady) return 14;
+        if (controllerEnabled || coinEnabled || relayEnabled || ledEnabled || insertMode ||
+            !activeTarget.empty()) return 15;
+        if (relayLevelHigh == runRelayActiveHigh || ledLevelHigh == runLedActiveHigh) return 16;
+        std::cout << "PENDING_EVIDENCE_HELD_NO_DISPATCH_PASS\\n";
         std::cout << "SIMULATED_WAIT_TICKS=80 COIN_ACCEPTED=0\n";
     }
     std::cout << "POLL_INTAKE_GPIO_POLARITY_PASS 2/2\n";
@@ -428,25 +401,8 @@ def verify_board(name: str, path: Path):
     if not has_empty_string_assignment(deny_fn, "activeTarget"):
         raise AssertionError(f"{name}: denyRemoteControl does not clear active target")
     assert_deny_preserves_pending(deny_fn)
-    pending_guard = assert_pending_submission_guard(source)
-    pending_mutations = (
-        (r"\bcontrollerEnabled\s*&&\s*", "controllerEnabled"),
-        (r"\bcoinEnabled\s*&&\s*", "coinEnabled"),
-        (r"\binsertMode\s*&&\s*", "insertMode"),
-        (r"\bpendingPulses\s*&&\s*", "pendingPulses"),
-        (r"\bpendingReady\s*&&\s*", "pendingReady"),
-        (r"\bWiFi\.status\(\)\s*==\s*WL_CONNECTED\s*&&\s*", "WiFi status"),
-    )
-    for pattern, label in pending_mutations:
-        mutated_guard, count = re.subn(pattern, "", pending_guard, count=1)
-        if count != 1:
-            raise AssertionError(f"{name}: cannot create {label} pending-send mutation")
-        mutated_loop = loop.replace(pending_guard, mutated_guard, 1)
-        mutated_source = source.replace(loop, mutated_loop, 1)
-        expect_rejected(
-            lambda mutated_source=mutated_source: assert_pending_submission_guard(mutated_source),
-            f"{name} missing {label} pending-send guard",
-        )
+    assert_pending_authority_hold(source)
+    verify_pending_authority_mutations(name, source)
     mutated_pending_deny = deny_fn.replace("applyOutputs();", "pendingPulses=0; applyOutputs();", 1)
     expect_rejected(lambda: assert_deny_preserves_pending(mutated_pending_deny),
                     f"{name} pending journal mutation")
@@ -455,7 +411,7 @@ def verify_board(name: str, path: Path):
     if "if(relayEnabled)" not in apply_code or "writeLogical(runRelayPin,false,runRelayActiveHigh)" not in apply_code:
         raise AssertionError(f"{name}: relay-off GPIO branch is not explicit")
 
-    safe = make_harness(write_fn, apply_fn, deny_fn, pending_guard)
+    safe = make_harness(write_fn, apply_fn, deny_fn)
     compile_and_run(safe, True, f"{name} safe pre-poll state")
 
     # Reproduce the actual preprocessor bypass: the function body remains
@@ -489,7 +445,7 @@ def verify_board(name: str, path: Path):
     mutated_write = write_fn.replace("(on==activeHigh)", "(on!=activeHigh)", 1)
     if mutated_write == write_fn:
         raise AssertionError(f"{name}: cannot create GPIO writer polarity mutation")
-    mutated_writer = make_harness(mutated_write, apply_fn, deny_fn, pending_guard)
+    mutated_writer = make_harness(mutated_write, apply_fn, deny_fn)
     compile_and_run(mutated_writer, False, f"{name} inverted GPIO writer polarity mutation")
     print(f"GPIO_WRITER_SOURCE_BODY_PASS {name}")
     print(f"GPIO_WRITER_POLARITY_MUTATION_REJECTED {name}")
@@ -500,7 +456,7 @@ def verify_board(name: str, path: Path):
     for token in ("controllerEnabled=false;", "coinEnabled=false;",
                   "relayEnabled=false;", "insertMode=false;"):
         mutated_deny = remove_first_code_token(mutated_deny, token)
-    mutated_deny_harness = make_harness(write_fn, apply_fn, mutated_deny, pending_guard)
+    mutated_deny_harness = make_harness(write_fn, apply_fn, mutated_deny)
     compile_and_run(mutated_deny_harness, False, f"{name} deny-state mutation")
 
     # Failure injection: remove the pre-poll guard while retaining the
@@ -557,7 +513,7 @@ def verify_board(name: str, path: Path):
     print(f"POLL_INTAKE_GUARD_PASS {name}")
     print(f"POLL_INTAKE_DENY_MUTATION_REJECTED {name}")
     print(f"POLL_PREPOLL_ORDER_MUTATION_REJECTED {name}")
-    print(f"PENDING_SEND_GUARD_MUTATIONS_REJECTED {name} 6/6")
+    print(f"PENDING_AUTHORITY_HOLD_MUTATIONS_REJECTED {name} 5/5")
 
 
 def verify_source_extractor_decoy_regressions():
@@ -638,65 +594,78 @@ def assert_deny_preserves_pending(deny_fn: str):
         raise AssertionError("denyRemoteControl must not dispose or rewrite pending evidence")
 
 
-def assert_pending_submission_guard(source: str) -> str:
-    """Return the actual enclosing condition for the sole pending coin POST."""
-    source_masked = mask_non_code(source)
-    source_calls = [
-        match for match in re.finditer(r'\bpost\s*\(\s*"coin"\s*,', source)
-        if source_masked[match.start():match.start() + 4] == "post"
-    ]
-    if len(source_calls) != 1:
-        raise AssertionError(f"expected one pending coin POST callsite, found {len(source_calls)}")
+def assert_pending_authority_hold(source: str) -> None:
+    """Require the pending-disposition and transport gates to remain disabled."""
+    code = mask_non_code(source)
+    if not re.search(r"\bstatic\s+constexpr\s+bool\s+kControllerReceiptDispositionEnabled\s*=\s*false\s*;", code):
+        raise AssertionError("receipt/disposition authority must remain compile-time false")
+
+    post = extract_function(source, "String post(")
+    post_code = mask_non_code(post)
+    allow = re.search(
+        r'if\s*\(\s*strcmp\s*\(\s*action\.c_str\(\)\s*,\s*"register"\s*\)\s*!=\s*0\s*&&\s*strcmp\s*\(\s*action\.c_str\(\)\s*,\s*"poll"\s*\)\s*!=\s*0\s*\)\s*\{',
+        post,
+    )
+    if allow is None or post_code[allow.start():allow.start() + 2] != "if":
+        raise AssertionError("controller transport must allow register/poll only")
+    allow_end = post_code.find("}", allow.start())
+    if allow_end < 0 or not re.search(r"\breturn\s*;", post_code[allow.start():allow_end]):
+        raise AssertionError("disallowed action must return before HTTP dispatch")
+
+    clear_fn = extract_function(source, "bool clearPending(")
+    clear_code = mask_non_code(clear_fn)
+    clear_gate = re.search(r"if\s*\(\s*!\s*kControllerReceiptDispositionEnabled\s*\)\s*\{", clear_code)
+    if clear_gate is None:
+        raise AssertionError("pending clear helper must retain the disabled receipt gate")
+    gate_end = clear_code.find("}", clear_gate.start())
+    if gate_end < 0 or not re.search(r"\breturn\s+false\s*;", clear_code[clear_gate.start():gate_end]):
+        raise AssertionError("pending clear helper must return false while authority is disabled")
 
     loop = extract_function(source, "void loop()")
-    masked_loop = mask_non_code(loop)
-    loop_calls = [
-        match for match in re.finditer(r'\bpost\s*\(\s*"coin"\s*,', loop)
-        if masked_loop[match.start():match.start() + 4] == "post"
+    loop_code = mask_non_code(loop)
+    branch = re.search(r"if\s*\(\s*kControllerReceiptDispositionEnabled\s*&&", loop_code)
+    if branch is None:
+        raise AssertionError("coin dispatch branch must remain behind the disabled authority gate")
+    open_brace = loop_code.find("{", branch.end())
+    if open_brace < 0:
+        raise AssertionError("disabled coin branch body missing")
+    block = extract_braced(loop, open_brace)
+    coin_calls = [
+        m for m in re.finditer(r'\bpost\s*\(\s*"coin"\s*,', loop)
+        if loop_code[m.start():m.start() + 4] == "post"
     ]
-    if len(loop_calls) != 1:
-        raise AssertionError("pending coin POST must be inside loop exactly once")
-    call_at = loop_calls[0].start()
-    enclosing = []
+    if len(coin_calls) != 1 or not (open_brace <= coin_calls[0].start() < open_brace + len(block)):
+        raise AssertionError("coin POST must remain only inside the disabled authority branch")
+    clear_calls = [
+        m for m in re.finditer(r"\bclearPending\s*\(\s*(?:true|false)\s*\)", loop)
+        if loop_code[m.start():m.start() + len("clearPending")] == "clearPending"
+    ]
+    if len(clear_calls) != 2 or any(not (open_brace <= m.start() < open_brace + len(block)) for m in clear_calls):
+        raise AssertionError("pending clear dispositions must remain inside the disabled authority branch")
+    if len(re.findall(r"\bclearPending\s*\(", code)) != 3:
+        raise AssertionError("unexpected pending clear callsite outside the helper/disabled branch")
 
-    for candidate in re.finditer(r"\bif\s*\(", masked_loop):
-        open_paren = masked_loop.find("(", candidate.start())
-        depth = 0
-        close_paren = -1
-        for position in range(open_paren, len(masked_loop)):
-            if masked_loop[position] == "(":
-                depth += 1
-            elif masked_loop[position] == ")":
-                depth -= 1
-                if depth == 0:
-                    close_paren = position
-                    break
-        if close_paren < 0:
-            continue
-        brace = close_paren + 1
-        while brace < len(masked_loop) and masked_loop[brace].isspace():
-            brace += 1
-        if brace >= len(masked_loop) or masked_loop[brace] != "{":
-            continue
-        block = extract_braced(loop, brace)
-        if brace <= call_at < brace + len(block):
-            enclosing.append((len(block), loop[open_paren + 1:close_paren]))
 
-    if not enclosing:
-        raise AssertionError("pending coin POST is not inside a guarded if block")
-    condition = min(enclosing, key=lambda item: item[0])[1]
-    code = mask_non_code(condition)
-    required = (
-        (r"\bcontrollerEnabled\s*&&\s*coinEnabled\s*&&\s*insertMode\b", "controller/coin/insert authorization"),
-        (r"\bpendingPulses\s*&&\s*pendingReady\b", "durable pending state"),
-        (r"\bWiFi\.status\(\)\s*==\s*WL_CONNECTED\b", "connected transport"),
-        (r"\blastSend\s*==\s*0\b", "initial retry"),
-        (r"\bmillis\(\)\s*-\s*lastSend\s*>\s*900\b", "bounded retry interval"),
+def verify_pending_authority_mutations(name: str, source: str) -> None:
+    mutations = (
+        ("receipt-disposition-enabled", source.replace("kControllerReceiptDispositionEnabled=false;", "kControllerReceiptDispositionEnabled=true;", 1)),
+        ("coin-branch-gate-removed", source.replace("if(kControllerReceiptDispositionEnabled && controllerEnabled", "if(controllerEnabled", 1)),
+        ("clear-helper-gate-removed", source.replace("if(!kControllerReceiptDispositionEnabled){", "if(false){", 1)),
+        ("transport-coin-allowed", source.replace('strcmp(action.c_str(),"poll")!=0', 'strcmp(action.c_str(),"poll")!=0 && strcmp(action.c_str(),"coin")!=0', 1)),
+        ("transport-allowlist-removed", source.replace('if(strcmp(action.c_str(),"register")!=0 && strcmp(action.c_str(),"poll")!=0){', "if(false){", 1)),
     )
-    for pattern, label in required:
-        if not re.search(pattern, code):
-            raise AssertionError(f"pending coin POST lacks {label} guard")
-    return condition
+    for label, mutant in mutations:
+        if mutant == source:
+            raise AssertionError(f"{name}: {label} mutation anchor missing")
+        try:
+            assert_pending_authority_hold(mutant)
+        except AssertionError:
+            print(f"PENDING_AUTHORITY_MUTATION_REJECTED {name} {label}")
+        else:
+            raise AssertionError(f"{name}: unsafe pending-authority mutation accepted: {label}")
+
+
+
 
 
 def assert_startup_guard(source: str):
