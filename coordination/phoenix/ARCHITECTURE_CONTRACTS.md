@@ -1,3 +1,17 @@
+## 7.84 — Controller parity remains a separate gate after quarantine host regressions (PHX-MASTER UTC13, 2026-12-02)
+
+**Contract classification:** a passing host Poll and synthetic Native workflow do not establish controller authentication, physical pulse capture or crash-atomic financial durability.
+
+- HARDWARE #400 exact docs head is `2308d4e90b3badf8e644ff7212cbf0685466c43b`; source/test commit is `de5bf5ff7277db9b36c0836533f9353e8c028126`.
+- Poll [#46890850428](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850428) is PASS 3/3. Native [#46890850414](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850414) is PASS / SIMULATED LAB ONLY. Full [#46890850654](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850654) is terminal FAIL at `tests/controllers.sh`, validation job `143494442456`, step 14. CI-0701 docs sync and handover freshness pass; all 14/14 target/platform jobs pass. The latest Full run therefore confirms the current blocker is controller parity, not handover freshness.
+- The exact Full job log shows preceding shell checks passing and `tests/controllers.sh` exiting 1. The known mismatch remains: the independent QA assertion requires `config_revision`; the candidate sketches omit it, and the current main register/poll response does not provide an approved authenticated controller response envelope. Do not add a dummy field, reuse unrelated member-response signatures, or weaken the assertion.
+- Ownership remains: CORE defines authenticated register/poll response semantics, device binding, freshness/revision and golden vectors; QA independently validates the contract; HARDWARE implements only the approved deny-only consumer. MASTER coordinates and records evidence.
+- The current Hardware host evidence reports 84/84 capture mutations rejected (42 per board), six quarantine-contract mutations, and host scenarios ESP8266 20 / ESP32 18. This is source-extracted/host evidence; Native is LAB ONLY. It does not prove electrical GPIO behavior, physical flash behavior, atomic replacement, fsync-equivalent durability, reset/power-loss recovery, 150 power cuts or 30-device/24-hour soak.
+- Local quarantine append/readback and host failure injection remain diagnostic/host-model evidence, not a crash-atomic financial ledger. P0 #177 remains OPEN. Coin and relay remain DENIED.
+
+
+---
+
 ## 7.83 — Pulse quarantine evidence boundary and function-scoped mutation proof (2026-12-02)
 
 **Contract classification:** local diagnostic append/readback is not crash-atomic financial durability. A test mutation must alter the function it claims to exercise.
