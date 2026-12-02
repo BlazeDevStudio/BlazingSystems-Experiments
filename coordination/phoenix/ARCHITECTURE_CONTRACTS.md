@@ -3783,3 +3783,8 @@ The PR explicitly creates **no durable quarantine record**. Therefore the boot l
 ## 7.71 — #397 docs-head freshness is fixed; Controller parity remains blocked (UTC01)
 
 At HARDWARE #397 current head `71344c17222984c9456711626d44e7b39cde57bf`, the documentation-only successor adds canonical handover paths. Exact-head Poll #46790394221 PASS 3/3 and Native synthetic #46790394207 PASS. Full #46790394219 passes mandatory handover freshness but fails the QA/CORE-owned Controller protocol parity step 14; ESP8266 and ESP32 target jobs passed, Android remained in progress at last read. This is not a terminal Full matrix. The denied-pulse latch remains current-boot-only with no durable quarantine. HARDWARE owns the PR body/handover terminal correction; QA owns parity review; CORE owns authenticated producer semantics. See [UTC01 report](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).
+
+
+## 7.72 — #397 terminal Full parity failure after 14/14 targets pass (UTC01)
+
+At current HARDWARE #397 head `5bad42f6e16aeef221e67accf6f0f4c7cba54deb`, exact-head Poll #46791047208 PASS 3/3 and Native synthetic #46791047182 PASS. Full #46791047185 is terminal FAILURE at Controller protocol parity step 14, after handover freshness and preceding validations pass. Exact job readback confirms 14/14 target/platform jobs PASS; downstream update/simulation/sign/release/publication gates are skipped. The PR body/handover's earlier 13/14 in-progress count is stale and must be corrected by HARDWARE. This does not establish hardware acceptance, durable quarantine, financial safety or production readiness. QA owns parity assertion; CORE owns authenticated producer semantics; HARDWARE owns its source/handover. See UTC01 report.

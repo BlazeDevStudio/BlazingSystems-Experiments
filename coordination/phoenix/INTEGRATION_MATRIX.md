@@ -465,3 +465,15 @@ The earlier UTC01 snapshot at #397 head `533fbef32ac936bfe971f3e7e63c56248e60e19
 - PR #397 description still says GREEN Poll pending and does not record the docs-head CI. HARDWARE owns refreshing its PR body and appending terminal Full evidence to its canonical handover after the run completes. No durable quarantine record is created; the deny-only latch remains non-durable and not accounting evidence.
 
 This does not change CORE/QA/HARDWARE ownership, the COE #26 freeze, route counts, or production NO-GO.
+
+
+## UTC01 second current-head correction — HARDWARE #397 — HARDWARE #397 current exact head (2026-12-02T02:00:31.140Z)
+
+HARDWARE advanced #397 one handover-only commit from `71344c17222984c9456711626d44e7b39cde57bf` to current head `5bad42f6e16aeef221e67accf6f0f4c7cba54deb`, still based on #396 exact head `460cb25bab8f39df06cbc823be48a92c19dc3710`. The one-commit compare changes four canonical handover paths only; no firmware or test source changed.
+
+- Current exact-head Poll [#46791047208](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46791047208): **PASS 3/3** — exact-source `143153276292`, ESP32 PSA 4.0.0 `143153276418`, PSA 3.3.13 `143153276499`.
+- Current Native synthetic [#46791047182](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46791047182): **PASS**, job `143153276272`.
+- Current Full [#46791047185](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46791047185): **terminal FAILURE** at Controller protocol parity, validation job `143153356877`, step 14. Mandatory handover freshness, HND-0700, CI-0701 and validation steps 1–13 passed. The exact job readback now confirms **14/14 target/platform jobs PASS**, including Android `143153356950`, ESP32 `143153357087`, ESP8266 `143153357182`, x86_64 `143153356969`, and all Orange Pi/Ruijie matrix targets. Downstream update bundle, simulations, signing handoff and release/publication jobs were skipped after parity failure.
+- PR #397's current description and its latest handover checkpoint still say 13/14 targets had passed “at last read”. That count is superseded by the exact completed job list above. HARDWARE owns refreshing its PR description and append-only handover with the terminal 14/14 count; MASTER does not edit Hardware files.
+
+The parity failure remains QA/CORE-owned. #397's denied-pulse latch remains current-boot-only and non-durable; no quarantine record, credit, ACK, controller API or financial schema was added. Physical acceptance remains NOT TESTED.
