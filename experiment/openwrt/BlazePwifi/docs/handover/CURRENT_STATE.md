@@ -1,16 +1,17 @@
 <!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:START -->
-# PHX-HARDWARE UTC15 — disabled pending-clear side-effect guard (COMMITTED_UNTESTED / EXACT-HEAD CI PENDING)
+# PHX-HARDWARE UTC15 — disabled pending-clear side-effect guard (SCOPED POLL CI VERIFIED / NATIVE+FULL PENDING / PRODUCTION NO-GO)
 
 - **Role / work item:** PHX-HARDWARE / `PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001`; no numeric Master assignment (`task_id=null`).
 - **Repository / PR:** `BlazeDevStudio/BlazingSystems-Experiments` / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
 - **Branch / base:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
 - **Source/test commits:** test-first mutation `feb7e98728ece3b82f7de5179815b24b9635c920`; guard implementation `fd88199ad1372f07d64a9934d7982906ed99f6dc`; whitespace-normalization correction `95e7a5fb8232aed57809bbfc3879442ee8c58cd7`.
-- **Proven contract gap:** the previous deny-only source contract required a false return inside the disabled `clearPending()` gate and checked that commit/abandon primitives existed after the gate, but it did not reject a sequence mutation inserted *inside* the gate before that return.
-- **Test-first RED:** Poll [#46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910), exact-source job `143585178041`, failed as intended with `unsafe mutation was accepted: clear-helper-side-effect-before-deny-return`. This was a contract false-negative, not a runtime firmware failure. PSA compatibility legs were still running at the latest check.
-- **Implemented test-contract correction:** the disabled guard body must normalize to exactly `returnfalse;`; added independent side-effect-before-return and weakened-return mutations. Mutation floor is now 13 per board (26 total expected). No `.ino/.h`, transport, coin, relay, financial ledger, replay, signer, witness, migration or production behavior changed.
-- **Current validation:** final exact-head Poll / Native / Full are PENDING after this handover synchronization. No green result is claimed yet.
-- **Safety / rollback:** test-contract only on this isolated draft branch; coin admission and relay remain DENIED. Revert only these branch commits if needed; no force-push, merge, retarget or production action.
-- **NEXT EXACT ACTION:** verify the exact-head Poll run rejects both new mutations on ESP8266 and ESP32, then inspect Native lab-only and Full parity/target results; preserve the controller parity blocker if unchanged.
+- **Proven gap / expected RED:** the old source contract accepted `bp_pending_sequence_abandon(&pendingSequenceState)` inserted inside the disabled `clearPending()` guard before its false return. Poll [#46916318910](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916318910), exact-source job `143585178041`, failed as intended with `unsafe mutation was accepted: clear-helper-side-effect-before-deny-return`; both PSA legs passed.
+- **Implemented correction:** disabled guard body must normalize to exactly `returnfalse;`; independent side-effect-before-return and weakened-return mutations are now included. Exact-source logs report 13/13 rejected per board, 26 total.
+- **Exact-head Poll:** [#46916729270](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46916729270), tested PR head `eb14965239f2c29c66586a5d0616da0ced01d335`, **PASS 3/3** — exact-source `143586662059`, ESP32 PSA 4.0.0 `143586662561`, ESP32 PSA 3.3.13 `143586662739`. Exact-source confirms both new mutations rejected on ESP8266 and ESP32 and `CONTROLLER_DENY_MUTATIONS_REJECTED cases=26`.
+- **Native / Full:** exact-head terminal evidence pending after the next docs synchronization. Native is SIMULATED / LAB ONLY; Full must preserve the controller-parity blocker and independently report target builds.
+- **Behavior / safety:** no runtime `.ino/.h`, transport, controller API, coin admission, relay, financial ledger, replay, signer, witness, migration or release behavior changed. Coin admission and relay remain DENIED.
+- **Rollback:** revert only these branch-local test-contract commits; no force-push, merge, retarget, deployment, flash or production action.
+- **NEXT EXACT ACTION:** inspect Native and Full exact-head workflows after this synchronization; do not weaken controller parity.
 
 <!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:END -->
 
