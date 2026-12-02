@@ -1,3 +1,13 @@
+## PHX-MASTER UTC05 post-checkpoint correction — Hardware stack ownership (2026-12-02T05:52:50Z)
+
+- HARDWARE #400 is current at 0b350bbf35c306f7d261cc77c063aa5321d3c193, based on #398@cbe8e2f. Its latest one-commit successor to d76aa4ce changes four Hardware handover documents only; firmware and source-test blobs are unchanged.
+- HARDWARE #399 is CLOSED without merge and marked SUPERSEDED/restacked in #400. MASTER did not rebase, force-push or close it.
+- Current #400 Poll #46819708208 PASS 3/3; Native synthetic #46819708457 PASS LAB ONLY; Full #46819708461 terminal parity failure after 14/14 target builds PASS. Hardware owns refreshing stale 12/14 PR and 13/14 issue checkpoint counts to 14/14.
+- CORE owns authenticated controller producer/golden vectors; QA owns independent parity; HARDWARE owns firmware consumer, handover and PR-body updates. MASTER retains coordination/phoenix-only scope.
+- COE #26 remains frozen/no staging; no route repin or destination write. Registry v11/newer Drive corrections remain inaccessible; no private IDs/content disclosed. CORE remains reserved and untouched.
+
+---
+
 ## PHX-MASTER UTC05 — role boundary, current Hardware restack and registry access (2026-12-02T05:47:47Z)
 
 - MASTER owns coordination/phoenix/, architecture/interface contracts, cross-repository provenance, integration matrices and control-plane decisions only. CORE, RENTAL, PISONET, HARDWARE, QA and RELEASE retain their source branches, PRs, tests and handovers.
