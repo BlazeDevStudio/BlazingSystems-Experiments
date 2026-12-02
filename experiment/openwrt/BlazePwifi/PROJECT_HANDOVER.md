@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:PROJECT:START -->
+# PHX-HARDWARE UTC11 — first edge during idle synchronous poll (CI VERIFIED / FULL BLOCKED)
+
+- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; source/test commit `7a19d7b45de10cff497677104397584fd3cf80e7`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Actual test changes:** host C++ invokes the registered ISR callback while the loop task is modeled as blocked in synchronous `post("poll")`; it verifies one first edge and two timestamped bursts against the actual ESP8266/ESP32 queue headers. Lifecycle failure injection rejects removal of the ISR enqueue call and removal of the interrupt-attach block.
+- **Hardware Poll:** [#46869089807](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46869089807) **3/3 PASS** — exact-source `143418175251`; ESP32 PSA 3.3.13 `143418174686`; PSA 4.0.0 `143418175336`. Exact-source: **84/84** capture mutations rejected (42 per board), host **18 ESP8266 / 16 ESP32**, Poll path coverage 16/16, blocked-poll model 5, drain-race model 1.
+- **Native synthetic:** [#46869089842](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46869089842), job `143418175357` PASS — SIMULATED / LAB ONLY.
+- **Full:** [#46869090236](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46869090236), validation `143418316097` terminal FAIL at step 14 Controller protocol parity. CI-0701 `143418177206` PASS. All **14/14** target/platform jobs PASS: ESP32 `143418316020`, Android `143418316147`, x86_64 `143418316151`, ESP8266 `143418316205`, Ruijie `143418316279`, Orange Pi Zero 3 `143418316292`, One `143418316376`, PC `143418316391`, PC Plus `143418316217`, PC2 `143418316420`, Zero `143418316338`, Zero 2 `143418316351`, Zero 2W `143418316497`, One Plus `143418316248`. Downstream simulations, update bundle, signing, candidate, prerelease and publication skipped after parity failure.
+- **Source scope:** no runtime `.ino/.h`, shared controller API, financial state, journal, migration, signer, witness, coin admission or relay behavior changed. Coin/relay remain DENIED.
+- **P0 reconciliation:** current #400 candidate has timestamped ISR capture attached after output denial and before network waits, then drains after synchronous poll. Older #177 P0 text describes PR #389's active-window-only path; this candidate-level source/host evidence does not close the issue or prove physical capture. Denied pulses still lack durable quarantine evidence.
+- **Readiness:** source/host and focused CI **CI VERIFIED**; Native **SIMULATED**; Full integration **FAILED**; physical GPIO/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak **NOT TESTED**; HARDWARE ACCEPTED **NO**; PRODUCTION READY **NO-GO**.
+- **Next:** PHX-MASTER reconciles #177 P0 against #400/#389; PHX-QA reviews the ISR host regression; PHX-CORE publishes authenticated register/poll semantics and golden vectors before consumer changes.
+
+<!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:PROJECT:END -->
+
 <!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:PROJECT:START -->
 # PHX-HARDWARE UTC10 — capture mutation harness module separation (CI VERIFIED / FULL BLOCKED)
 

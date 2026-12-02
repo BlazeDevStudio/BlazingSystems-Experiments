@@ -4967,3 +4967,16 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - Host counts: ESP8266 18 / ESP32 16. Exact-head Poll/Native/Full pending.
 - No runtime firmware, API, financial, journal, migration, signer, witness, coin admission or relay behavior changed.
 - Narrow handover: `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-idle-poll-first-edge-host-regression-utc11.md`.
+
+## 2026-12-02 UTC11 — PHX-HARDWARE idle synchronous-poll first-edge host regression
+
+- Source/test commit: `7a19d7b45de10cff497677104397584fd3cf80e7`.
+- Paths: `experiment/openwrt/BlazePwifi/tests/host/coin_pulse_capture_host_test.cpp`; `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_lifecycle_mutations.py`.
+- New host cases compile the actual ESP8266/ESP32 queue headers and invoke the registered ISR callback during a modeled synchronous poll: one first edge and two bursts with exact timestamp preservation.
+- New failure injections reject ISR enqueue removal and interrupt-attach removal; **84/84** capture mutations rejected (42 per board); host scenarios ESP8266 18 / ESP32 16.
+- Hardware Poll [#46869089807](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46869089807): 3/3 PASS — exact-source `143418175251`, PSA3.3.13 `143418174686`, PSA4.0.0 `143418175336`; Poll path coverage 16/16.
+- Native [#46869089842](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46869089842), job `143418175357`: PASS — SIMULATED / LAB ONLY.
+- Full [#46869090236](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46869090236): terminal FAILURE at validation `143418316097`, step 14 Controller protocol parity; CI-0701 `143418177206` PASS; target/platform matrix 14/14 PASS. Downstream simulations/update/signing/release/publication skipped.
+- No runtime .ino/.h, API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Issue #177's older PR #389 P0 narrative must be reconciled against current #400 ISR candidate; host CI is not physical proof.
+- Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- Next exact action: Master reconciles #177 P0/stack sequence; QA reviews host regression; CORE publishes authenticated register/poll semantics/golden vectors; Hardware implements only approved consumer changes.

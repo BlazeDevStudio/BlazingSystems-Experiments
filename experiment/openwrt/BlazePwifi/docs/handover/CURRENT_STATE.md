@@ -1,3 +1,20 @@
+<!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:STATE:START -->
+## PHX-HARDWARE UTC11 — idle synchronous-poll first-edge regression (CI VERIFIED / FULL BLOCKED)
+
+- **Task ID:** null; self-selected Hardware-owned test/contract work; no new Master numeric assignment.
+- **PR / branch:** #400 OPEN / DRAFT / UNMERGED; `phoenix/hw-deny-only-controller-restack-20261202-utc05`; source/test commit `7a19d7b45de10cff497677104397584fd3cf80e7`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Files changed:** host C++ capture test, lifecycle mutation module, narrow UTC11 handover, and Hardware-owned canonical handover/ledger sync.
+- **New host tests:** first edge during modeled synchronous idle poll; two bursts preserve exact timestamps while loop task is blocked. Actual board-specific `CoinPulseCapture.h` is compiled and exercised.
+- **New failure injections:** ISR edge-not-enqueued and interrupt-attach-removed; **84/84** total capture mutations rejected, 42 per board.
+- **Poll #46869089807:** 3/3 PASS; exact-source `143418175251`, PSA3.3.13 `143418174686`, PSA4.0.0 `143418175336`; host 18/16; path coverage 16/16.
+- **Native #46869089842:** `143418175357` PASS — SIMULATED / LAB ONLY.
+- **Full #46869090236:** terminal FAILURE at controller parity step 14, validation `143418316097`; CI-0701 `143418177206` PASS; target matrix 14/14 PASS. Downstream release/signing/simulation stages skipped.
+- **P0 #177:** current #400 candidate source has ISR capture and post-poll drain; older issue text still describes PR #389. Host CI is not physical acceptance and does not prove durable quarantine.
+- **No runtime firmware/API/financial state changes.** Coin/relay DENIED. Physical GPIO/electrical, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+- **NEXT EXACT ACTION:** Master reconciles #177 P0 and stack sequencing; QA reviews host regression; CORE publishes authenticated register/poll contract; Hardware changes only approved consumer code.
+
+<!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:STATE:END -->
+
 <!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:START -->
 ## PHX-HARDWARE UTC10 — capture mutation harness module separation (CI VERIFIED / FULL BLOCKED)
 
