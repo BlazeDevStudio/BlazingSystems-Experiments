@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Failure-injection mutations for the source-linked coin capture contract."""
-import re
-
 from firmware_source_extract import extract_function
 
 from coin_pulse_capture_source_contract import assert_capture_source
+from coin_pulse_capture_fail_closed_mutations import verify_fail_closed_return_mutations
 
 
 def expect_rejected(label: str, source: str, header: str, board: str) -> None:
@@ -264,30 +263,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         board,
     )
 
-    processor = extract_function(source, "void processCapturedCoinPulses()")
-    fail_closed_reasons = re.findall(
-        r'failClosedCoinCapture\("([^"]+)"\);',
-        processor,
+    fail_closed_return_mutations = verify_fail_closed_return_mutations(
+        source, header, board, expect_rejected
     )
-    if not fail_closed_reasons:
-        raise AssertionError(f"{board}: no fail-closed capture branches were found")
-    for index, reason in enumerate(fail_closed_reasons, start=1):
-        call = f'failClosedCoinCapture("{reason}");'
-        mutated, count = re.subn(
-            re.escape(call) + r"(\s*)return\s*;",
-            call,
-            source,
-            count=1,
-        )
-        if count != 1:
-            raise AssertionError(
-                f"{board}: fail-closed branch {index} has no removable immediate return"
-            )
-        expect_rejected(
-            f"fail-closed-return-removed-{index}",
-            mutated,
-            header,
-            board,
-        )
-
-    return 25 + len(fail_closed_reasons)
+    return 25 + fail_closed_return_mutations
