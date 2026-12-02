@@ -440,3 +440,16 @@ No destination file was copied, moved, staged, cherry-picked or overwritten. No 
 | PR #395 body | Last updated \`2026-12-01T19:49:30Z\`; not yet aligned with docs head \`0776e22\` | HARDWARE-owned update required |
 
 The latest Full job log identifies the external ESP32 package failure as server HTTP 500 for \`esp32:esp32c3-libs@4.0.0\`. This does not establish a firmware compile failure. No firmware sketch/header or product runtime code changed in the docs-only head.
+
+
+## UTC01 — Hardware #395 → #396 → #397 lineage and COE hold (2026-12-02T01:50:13.954Z)
+
+| PR | Exact head | Exact base | Current exact-head evidence | Integration disposition |
+|---|---|---|---|---|
+| HARDWARE #395 | `e9d6497cda49f7d7c49cda391a3d4dfc8737acd2` | #393 `da107d04c9606e420624e1b5e9bce22b8ad7389d` | Poll #46773226289 PASS; Full #46773226282 Controller parity FAIL after 14/14 targets PASS | Parent baseline; no promotion |
+| HARDWARE #396 | `460cb25bab8f39df06cbc823be48a92c19dc3710` | #395 exact head | Poll #46781579685 PASS 3/3; Full #46781579778 parity FAIL at step 14 | Host-lab module split only; no exact Full success |
+| HARDWARE #397 | `533fbef32ac936bfe971f3e7e63c56248e60e196` | #396 exact head | Poll #46789846815 in progress; Native #46789846828 PASS; Full #46789846868 in progress, validation freshness FAIL at step 3 | No exact-head Full success; canonical handover update belongs to HARDWARE |
+
+#397 changes two firmware sketches and two host source-contract/mutation files. Its denied-window path latches fail-closed and never credits/ACKs, but creates no durable quarantine record. QA review is pending; serial-only diagnostics are not accounting evidence. No CORE interface, financial schema, signer, witness, migration or COE destination source changed. The controller parity failure in #396 and handover freshness failure in #397 are separate gates.
+
+COE #26 remains FROZEN / NO STAGING at `b382d233`; COE main remains `a6513ab4`. The unchanged Master manifest is `DRAFT_REVIEW_ONLY`, PHX-MASTER target null, source pin stale, destination pin matching #26. Last exact-tree count remains 102/205 explicit, 103 uncovered, 0 ambiguous; not recomputed this activation.

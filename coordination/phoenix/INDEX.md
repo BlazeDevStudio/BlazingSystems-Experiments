@@ -3223,3 +3223,10 @@ HARDWARE #389 current docs head is `ce2d847842a3b30daef91eb834fab66429e4fb7b`. P
 ## PHX-MASTER UTC12 in-hour revalidation — 2026-12-01T12:46:19Z
 
 Latest Master coordination refresh: existing [UTC12 report](PHX_MASTER_UTC12_20261201_HW392_FULL_PARITY_TERMINAL_AND_COE26_REAUDIT.md) updated in place; Master branch advances from `22c7f7c45b237d21217eefda04af8133d352849e` with coordination-only documentation. HARDWARE #392 current head `6988a6b2` now has Poll failure at the pendingReady contract, Native pass, and Full cancelled on external HTTP 618; owner correction required. COE #26 remains frozen: 61/61 runtime blob/mode records match, but intake counts, test mapping, license coverage, source pins, route coverage and CI remain unresolved. Private registry v11 not recovered. Cleanup #266 0/7. PRODUCTION NO-GO.
+
+
+## UTC01 — HARDWARE #397 denied-pulse and COE #26 revalidation
+
+- [PHX-MASTER UTC01 — #395/#396/#397 exact-head lineage, denied-pulse durability boundary and COE #26 no-staging revalidation](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md)
+- #397 current Full validation failed mandatory handover freshness; Poll remains in progress and Native synthetic gate passed. No terminal target matrix claimed.
+- #396 Full fails inherited Controller parity; QA/CORE ownership preserved. COE #26 remains FROZEN / NO STAGING. Strict NO CODEX; PRODUCTION NO-GO.

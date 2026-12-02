@@ -1371,3 +1371,16 @@ HARDWARE continued its owner-controlled #395 branch after the first Master snaps
 - Newer Full [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) remained run-level IN PROGRESS at this readback, although all visible jobs had completed: Controller protocol parity FAIL; ESP32 core installation FAIL because upstream returned HTTP 500 for \`esp32:esp32c3-libs@4.0.0\`; Android PASS; the other 12 target jobs PASS (13/14 target jobs successful overall). Downstream update/simulation/signing/publication jobs were skipped. Do not treat this run as Full acceptance.
 - PR #395 description still records the previous docs/source head and does not yet mention docs head \`0776e22\` or Poll/Full \`46730958341\`/\`46730958350\`; HARDWARE owns this description update.
 - No firmware or product behavior changed in the docs-only commit. Physical GPIO/electrical acceptance, native journal, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+
+## PHX-MASTER UTC01 — exact-head #397/#396 chain and role CI refresh (2026-12-02T01:50:13.954Z)
+
+- Current Master start: `a2432cc85360d6e6b55f54734797dc98ed5781bf`; Experiments main `6be5d19b`, legacy development `aad3aade`, active v0.6 `2fbd2475`; COE main `a6513ab4`; COE #26 `b382d233`. PR #288 starts OPEN/DRAFT/UNMERGED at `a2432cc85360d6e6b55f54734797dc98ed5781bf`, base `main@f4e8a891`; no rebase or retarget.
+- HARDWARE #395 `e9d6497c`: Poll #46773226289 PASS 3/3; Full #46773226282 FAIL at Controller parity after 14/14 target builds pass.
+- HARDWARE #396 `460cb25b`, child of #395 exact head: Poll #46781579685 PASS 3/3 (exact-source + ESP32 PSA 3.3.13/4.0.0); Full #46781579778 fails Controller parity at step 14 / `tests/controllers.sh`, job 143121008264. Module/mutation/model Poll checks pass; model-only is not hardware acceptance.
+- HARDWARE #397 current head `533fbef3`, child of #396 exact head: Poll #46789846815 in progress (exact-source + PSA 3.3.13 PASS; PSA 4.0.0 pending); Native synthetic #46789846828 PASS; Full/build #46789846868 in progress with CI-0701 PASS, validation job 143149398591 FAIL at mandatory handover freshness step 3, Controller parity skipped, Android still running. No terminal target matrix claimed. Four changed paths contain no canonical handover; HARDWARE owns the handover update and exact-head rerun.
+- #397 latches OFF and does not credit/ACK a denied-window pulse, but records no durable quarantine; serial diagnostics require operator reconciliation. QA review pending; CORE/controller interface ownership unchanged.
+- CORE #252 build PASS / #248 build FAIL; RENTAL #289 build+native-auth PASS / #328 build FAIL with focused API/auth/identity checks PASS; PISONET #255 Windows Release PASS (physical COM NOT TESTED); QA #290 synthetic PASS (native COM NOT INVOKED), #292 no exact-head run; RELEASE #291 no exact-head run and mergeable=false. Full run links are in the UTC01 report.
+- CORE and all subsystem source branches remain untouched. Strict NO CODEX; COE #26 remains FROZEN / NO STAGING; production NO-GO.
+
+[UTC01 full report](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).

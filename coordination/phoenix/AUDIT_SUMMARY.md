@@ -5771,3 +5771,15 @@ HARDWARE continued its owner-controlled #395 branch after the first Master snaps
 - Newer Full [#46730958350](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46730958350) remained run-level IN PROGRESS at this readback, although all visible jobs had completed: Controller protocol parity FAIL; ESP32 core installation FAIL because upstream returned HTTP 500 for \`esp32:esp32c3-libs@4.0.0\`; Android PASS; the other 12 target jobs PASS (13/14 target jobs successful overall). Downstream update/simulation/signing/publication jobs were skipped. Do not treat this run as Full acceptance.
 - PR #395 description still records the previous docs/source head and does not yet mention docs head \`0776e22\` or Poll/Full \`46730958341\`/\`46730958350\`; HARDWARE owns this description update.
 - No firmware or product behavior changed in the docs-only commit. Physical GPIO/electrical acceptance, native journal, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+
+## PHX-MASTER UTC01 — denied-pulse child and integration hold (2026-12-02T01:50:13.954Z)
+
+- Current Master branch start `a2432cc85360d6e6b55f54734797dc98ed5781bf`; role and repository refs re-read. PR #288 remains OPEN/DRAFT/UNMERGED; COE #26 remains OPEN/DRAFT/NO STAGING.
+- New cross-role finding: HARDWARE #397 current head `533fbef3` is a child of #396 exact head `460cb25b`. Its Poll and Full workflows are not terminal; Native synthetic gate passed. Full validation has failed the mandatory handover freshness gate before Controller parity; canonical handover paths are absent from #397's four-file diff. HARDWARE owns correction.
+- Parent #396 Poll passes, but Full fails inherited Controller parity step 14. Do not combine this with #397's distinct freshness failure or claim a terminal #397 target matrix.
+- #397 latches unexpected denied-window pulses off but has no durable quarantine record. QA review pending; no CORE interface or accounting changes are evidenced.
+- COE #26 remains frozen; manifest remains DRAFT_REVIEW_ONLY with Master target null and stale source pin. Private Drive v11/newer corrections not recovered. Cleanup #266 remains OPEN / 0-of-7.
+- No subsystem source, COE destination, payment system, hardware or release state changed. Strict NO CODEX. PRODUCTION NO-GO.
+
+[UTC01 full report](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).

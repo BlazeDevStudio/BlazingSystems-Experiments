@@ -3769,3 +3769,12 @@ Ownership:
 - PHX-MASTER owns only this interface record and cross-role reconciliation.
 
 Do not add a placeholder revision field, weaken the deny-only assertion, or enable coin/relay admission to satisfy CI. Status remains BLOCKED until the actual authenticated contract is implemented and independently verified. Physical/native acceptance and production gates remain separate.
+
+
+## 7.70 — denied-window pulse latch is fail-closed but not durable quarantine (UTC01, 2026-12-02)
+
+**Status: integration review note; not an approved financial interface or hardware-acceptance contract.** HARDWARE PR #397 at `533fbef32ac936bfe971f3e7e63c56248e60e196` changes both ESP32 and ESP8266 pulse processors so a captured pulse while admission is denied invokes the existing `failClosedCoinCapture()` helper. The inspected diff does not credit, ACK, create a pending financial event, alter the controller API, or introduce a journal/schema. It latches outputs/admission off for the current boot and emits a serial diagnostic.
+
+The PR explicitly creates **no durable quarantine record**. Therefore the boot latch and serial line are not replay-safe accounting evidence and cannot reconstruct the event after reboot. Treat this as fail-closed runtime containment only; physical/operator reconciliation remains required. Do not use it to authorize credit, admission, relay enable, migration or production acceptance.
+
+**Owner gates:** HARDWARE must update canonical handovers and finish exact-head CI freshness; QA must independently review the denied-pulse mutation and no-credit/no-ACK negative path; CORE must confirm the shared authenticated controller contract is unchanged. MASTER records the boundary only and does not edit Hardware source/handovers. See [UTC01 exact-head audit](PHX_MASTER_UTC01_20261202_HW397_DENIED_PULSE_AND_COE26_REVALIDATION.md).
