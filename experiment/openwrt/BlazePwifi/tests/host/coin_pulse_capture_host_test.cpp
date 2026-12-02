@@ -20,6 +20,24 @@ static const uint16_t kDebounceMs = 40;
 
 static void onProbeEdge() {}
 
+static void testSupportedCoinPinMapExact() {
+#if defined(ESP8266)
+  const int expectedPins[] = {4, 5, 12, 13, 14};
+#elif defined(ESP32)
+  // Standard ESP32 GPIOs with INPUT_PULLUP; package holes and 34..39 are excluded.
+  const int expectedPins[] = {4, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33};
+#else
+#error "Host pin policy test requires ESP8266 or ESP32"
+#endif
+  for (int pin = -1; pin <= 40; ++pin) {
+    bool expected = false;
+    for (size_t i = 0; i < sizeof(expectedPins) / sizeof(expectedPins[0]); ++i) {
+      if (expectedPins[i] == pin) expected = true;
+    }
+    assert(CoinPulseCapture::isSupportedCoinPin(pin) == expected);
+  }
+}
+
 static void testBeginRejectsInvalidPin() {
   CoinPulseCapture probe;
   blaze_test_handler = nullptr;
@@ -603,6 +621,7 @@ static void testQuarantineRejectsUnsafeReason() {
 
 int main() {
   testBeginRejectsInvalidPin();
+  testSupportedCoinPinMapExact();
   testSnapshotRetainsEdgesUntilAcknowledged();
   testOverflowEpochSurvivesOverflowDuringPersistence();
   testQuarantineAppendReadbackAndOffsets();
