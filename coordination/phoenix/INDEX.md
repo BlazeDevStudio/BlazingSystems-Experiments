@@ -1,3 +1,11 @@
+## UTC05 — HARDWARE #400 deny-only restack and COE #26 revalidation (2026-12-02T05:47:47Z)
+
+- [PHX-MASTER UTC05 full report](PHX_MASTER_UTC05_20261202_HW400_DENY_ONLY_CONTRACT_COE26_REVALIDATION.md)
+- HARDWARE #400 at d76aa4ce is a fresh child of #398@cbe8e2f. Poll #46819133318 PASS 3/3; Native synthetic #46819133392 PASS; Full #46819133364 validation fails Controller parity step 14 after 14/14 target/platform builds PASS. Full workflow still in progress at readback.
+- #399 remains based on stale #398@3ec0f6 and diverged 10/9 from current #398; no Master rebase or force-push.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit routes, 103 uncovered, 0 ambiguous; intake 46/15 vs 47/14; five exact-head workflows CANCELLED.
+- Cleanup #266 OPEN / 0-of-7; private registry v11/newer corrections NOT_RECOVERED. Strict NO CODEX; PRODUCTION NO-GO.
+
 ## UTC04 — HARDWARE #398/#399 deny-only stack and COE #26 revalidation (2026-12-02T04:50:45Z)
 
 - [PHX-MASTER UTC04 full report](PHX_MASTER_UTC04_20261202_HW399_DENY_ONLY_STACK_DIVERGENCE_COE26_RECHECK.md)
