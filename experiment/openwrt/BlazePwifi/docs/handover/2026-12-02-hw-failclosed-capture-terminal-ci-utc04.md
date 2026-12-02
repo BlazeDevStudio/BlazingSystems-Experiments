@@ -117,3 +117,31 @@ PHX-CORE publishes the authenticated controller response contract and golden vec
   "updated_utc": "2026-12-02T04:05:39Z"
 }
 ```
+
+
+## UTC04 exact docs-head terminal verification — 707c751
+
+Read back at 2026-12-02T04:18:42.140Z. These results apply to exact docs head `707c751faa585aea219cc0f524df412a376199e2`, with source/test head unchanged at `c1326304e49cb8bb1b193d416550c1f66defb9d8`.
+
+- Push Poll [#46808382371](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46808382371): **3/3 PASS** — exact-source `143212072741`; ESP32 PSA 4.0.0 `143212073164`; PSA 3.3.13 `143212073204`.
+- PR Poll [#46808385298](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46808385298): **3/3 PASS** — exact-source `143212082321`; PSA 4.0.0 `143212082608`; PSA 3.3.13 `143212082765`.
+- Full [#46808385397](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46808385397): terminal **FAIL** at Controller protocol parity, validation job `143212186071`, step 14. Mandatory handover freshness step 3 and CI-0701 job `143212103404` PASS.
+- Full target/platform matrix: **14/14 PASS**:
+  - Android `143212186001`
+  - ESP8266 `143212186081`
+  - ESP32 `143212186029`
+  - x86_64 `143212186215`
+  - Ruijie `143212186130`
+  - Orange Pi Zero 3 `143212186203`
+  - Orange Pi One `143212186064`
+  - Orange Pi PC `143212186098`
+  - Orange Pi PC2 `143212186109`
+  - Orange Pi PC Plus `143212186145`
+  - Orange Pi Zero `143212186313`
+  - Orange Pi Zero 2 `143212186239`
+  - Orange Pi Zero 2W `143212186259`
+  - Orange Pi One Plus `143212186200`
+- Update bundle, V04 browser/Ruijie/x86/Orange Pi/ESP simulations, Android emulator, production signing, candidate, prerelease, release and publication jobs were SKIPPED after parity failure.
+- This confirms the same integration blocker on the exact current docs head; it is not a target build failure. No source/runtime files changed in this terminal reconciliation.
+
+**Final classification on 707c751:** focused Poll CI VERIFIED 3/3; target matrix CI VERIFIED 14/14; Full integration BLOCKED/FAILED at Controller parity; physical hardware NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
