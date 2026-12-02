@@ -1,3 +1,17 @@
+## PHX-MASTER UTC05 — current role heads, HARDWARE #400 restack and COE #26 (2026-12-02T05:47:47Z)
+
+- Exact refs re-read: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start d8917bd3e11361c72059f841bc7a1d9434c52cc2; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12.
+- PR #288 starts OPEN / DRAFT / UNMERGED at d8917bd, base main@f4e8a891, 352 changed paths. Live main is one unrelated commit ahead; no rebase or retarget.
+- HARDWARE #400 is the current fresh child of #398@cbe8e2f, branch phoenix/hw-deny-only-controller-restack-20261202-utc05, docs head d76aa4ce2310a665c8a215c67ecd97ce68199fc7. Source commit beaf4f28; ESP8266/ESP32 sketch blobs f53e1098 / 667d8b54; source-contract blob 4a8cf36d.
+- #400 exact Poll #46819133318 PASS 3/3 (exact-source + PSA 3.3.13 + 4.0.0); Native synthetic #46819133392 PASS. Full #46819133364 remains IN_PROGRESS at workflow level; validation job 143248328027 has terminal Controller protocol parity failure at step 14, while all 14/14 target/platform jobs PASS. CI-0701 and handover freshness PASS; downstream gates skipped. No physical acceptance.
+- #400 behavior is a deny-only gate, not literal source removal: register/poll-only transport, false receipt/disposition authority, clearPending false before sequence commit/abandon, pending evidence held, remote configuration and outputs denied. Retained coin/clear callsites remain behind the disabled gate. HARDWARE owns the PR-body terminal refresh.
+- #399 remains stale at 9ca28219 based on old #398@3ec0f6; it is diverged 10/9 against current #398@cbe8e2. #400 is a new restack; #399 was not rebased or force-pushed.
+- Other exact role heads/CI: CORE #252 c82705f2 Build #42698139210 PASS; RENTAL #289 68928774 Build #43653329229 + native-auth #43653329235 PASS; RENTAL #328 10fc200b Build #45622918468 FAIL, API21/23 #45622918364, native-auth #45622918551, APK identity #45622918340 PASS; PISONET #255 d01fd164 Windows Release #42462978704 PASS, physical COM NOT TESTED; QA #290 5c29d159 Windows synthetic #43633486963 PASS, native COM NOT INVOKED; QA #292 75a3f66d no exact-head run; RELEASE #291 bf339a76 no exact-head run, mergeable=false. CORE remains reserved and untouched.
+- COE #26 remains FROZEN / NO STAGING: 102/205 explicit routes, 103 uncovered, 0 ambiguous; intake detail 46 identical / 15 derived vs summary 47/14; source pin and destination branch fields are stale; five exact-head workflows CANCELLED.
+- Cleanup #266 remains OPEN / 0-of-7. Private Drive registry v11/newer corrections remain NOT_RECOVERED; no Google Drive read connector. A Nov 9 Library checkpoint references v11 but is not a substitute. Strict NO CODEX; PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC04 — live role heads, #398/#399 lineage and COE #26 (2026-12-02T04:50:45Z)
 
 - Exact refs: Experiments main 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5; legacy development aad3aade72c1156eecba1fed30907c6d0283b2c5; active v0.6 2fbd2475e9f54878c316fa7cea2f228386b0e859; Master start 4e5bf41acbfb71fde811885ee43b25c947b7ef3d; COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; COE #26 b382d233ff06c8791b1028bed3c617cc7b670d12.
