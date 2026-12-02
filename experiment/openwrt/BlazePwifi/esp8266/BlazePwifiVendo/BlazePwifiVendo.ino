@@ -474,8 +474,10 @@ void processCapturedCoinPulses() {
     havePrevious=true;
   }
 
-  // Denied/ambiguous pulses are durably quarantined before their RAM queue
-  // prefix is acknowledged. A failed append leaves the ISR queue untouched.
+  // Denied/ambiguous pulses are appended to the bounded local diagnostic log
+  // and byte-checked before their RAM queue prefix is acknowledged. This is
+  // not a controller receipt or flash power-loss guarantee. A failed append
+  // leaves the ISR queue untouched.
   if (pendingReady) {
     if (!persistCapturedCoinQuarantine(events, captured, false, overflowEpoch, "PENDING_AWAITING_DISPOSITION")) {
       failClosedCoinCaptureStorage("CRITICAL: pending-disposition quarantine failed; captured edges remain queued; relay disabled.");
@@ -488,7 +490,7 @@ void processCapturedCoinPulses() {
     if (!persistCapturedCoinQuarantine(events, captured, false, overflowEpoch, "ADMISSION_DENIED")) {
       failClosedCoinCaptureStorage("CRITICAL: denied-pulse quarantine failed; captured edges remain queued; no credit.");
     } else {
-      failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; durable quarantine recorded; no credit.");
+      failClosedCoinCapture("CRITICAL: unexpected pulse while admission denied; local diagnostic record written; no credit.");
     }
     return;
   }
@@ -547,7 +549,7 @@ void processCapturedCoinPulses() {
 
   if (!coinPulseCapture.acknowledge(captured, overflowEpoch)) {
     coinCapturePersistenceFault=true;
-    failClosedCoinCapture("CRITICAL: durable pending journal committed but ISR queue acknowledgement failed; no dispatch; manual reconciliation required.");
+    failClosedCoinCapture("CRITICAL: pending journal write returned success but ISR queue acknowledgement failed; no dispatch; manual reconciliation required.");
     return;
   }
 }
@@ -582,7 +584,7 @@ void loop(){
 
   if(WiFi.status()==WL_CONNECTED && millis()-lastPoll>1500){
     // The idle poll is synchronous. Keep outputs denied before and after it.
-    // A denied-window edge latches OFF; it is never credited and is not durably quarantined.
+    // A denied-window edge latches OFF; it is never credited and is not written to the local diagnostic log.
     if(!insertMode && pendingPulses==0 && !pendingReady){
       wifiFailures=0;
       denyRemoteControl();
