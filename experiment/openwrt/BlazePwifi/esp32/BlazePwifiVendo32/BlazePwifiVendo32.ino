@@ -65,7 +65,13 @@ bool parseGpioNumber(const char *text,int maximum,int &value){
   return true;
 }
 
+bool isOriginalEsp32Gpio(int pin){
+  // Standard ESP32 output-capable GPIO domain; excludes package holes and input-only 34..39.
+  return (pin>=0&&pin<=19)||(pin>=21&&pin<=23)||(pin>=25&&pin<=27)||(pin>=32&&pin<=33);
+}
+
 bool validRuntimePins(int coinPin,int relayPin,int ledPin){
+  if(!isOriginalEsp32Gpio(coinPin)||!isOriginalEsp32Gpio(relayPin)||!isOriginalEsp32Gpio(ledPin)) return false;
   if(coinPin<0||coinPin>33||relayPin<0||relayPin>33||ledPin<0||ledPin>33) return false;
   if((coinPin>=6&&coinPin<=11)||(relayPin>=6&&relayPin<=11)||(ledPin>=6&&ledPin<=11)) return false;
   // GPIO1/TX and GPIO3/RX are UART0 defaults used by Serial.begin; reserve every runtime role.
