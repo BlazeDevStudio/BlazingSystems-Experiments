@@ -1,17 +1,24 @@
 <!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:START -->
-# PHX-HARDWARE UTC14 — quarantine append/ack return guard (TEST-FIRST RED REPRODUCED / FIX IN PROGRESS)
+# PHX-HARDWARE UTC14 — quarantine append/ack return guard (SCOPED CI VERIFIED / FULL FRESHNESS REPAIR PENDING / PRODUCTION NO-GO)
 
 - **Role / task:** PHX-HARDWARE; task ID null (no numeric Master assignment).
 - **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
 - **Branch / base:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Test-first commit:** `05a2fd5f5237237a94b5645eb4db6313801b2a8b`.
-- **Starting source baseline:** `e17685709f77adb483b02b142db7b923927b4857`; IN_PROGRESS marker commit `ad3694bf93d406308dc72224620cd8e74c59b9a8`.
-- **Proven gap:** `persistCapturedCoinQuarantine()` currently checks that append appears before acknowledgement, but the source contract does not require a failed append to return false or require the acknowledgement result to be propagated. Removing the append failure guard therefore remains accepted by the existing contract.
-- **Test-first RED:** Poll [#46906366779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46906366779), exact-source job `143549514305`, FAILED as intended on ESP8266 with `unsafe capture mutation was accepted: quarantine-append-failure-not-propagated`. This is an expected negative-test discovery, not a runtime firmware failure.
-- **Actual test changes:** added two mutations: ignored quarantine append failure and ignored queue acknowledgement result; raised the expected per-board fail-closed mutation count from 9 to 11. The contract has not yet been corrected.
-- **Safety:** test-only; no runtime `.ino/.h`, controller API, coin admission, relay, finance, replay, signer, witness, migration, device or production state changed.
-- **NEXT EXACT ACTION:** require the append-failure return guard and propagated `coinPulseCapture.acknowledge()` result in `coin_pulse_capture_source_contract.py`, then prove both mutations are rejected on both boards with exact-head Poll.
+- **IN_PROGRESS marker:** `ad3694bf93d406308dc72224620cd8e74c59b9a8`; **test-first mutation commit:** `05a2fd5f5237237a94b5645eb4db6313801b2a8b`; **source-contract fix:** `29c3bfd214171b145bcaa57ec41aae35502d743e`; **comment-only clarification / exact tested head:** `2b66b67adc1b8037260f0bdd1481fa1fb62f9152`.
+- **Actual gap closed:** the old source contract only checked that quarantine append appeared before queue acknowledgement. It accepted a mutation that ignored a failed append, which could acknowledge and drop the in-RAM ISR evidence. It also did not require propagation of acknowledgement failure.
+- **Test-first RED:** Poll [#46906366779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46906366779), exact-source job `143549514305`, failed as intended with `unsafe capture mutation was accepted: quarantine-append-failure-not-propagated`.
+- **Fix:** `coin_pulse_capture_source_contract.py` now requires the filesystem-ready guard, append failure `return false`, and propagated `coinPulseCapture.acknowledge()` result in order. `coin_pulse_capture_fail_closed_mutations.py` injects both ignored-append and ignored-ack mutations; `coin_pulse_capture_admission_mutations.py` requires at least 11 fail-closed/return mutations per board. The module manifest and Poll path filter now include this narrow handover.
+- **Exact tested-head Poll:** [#46907492314](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46907492314) PASS 3/3 at `2b66b67adc1b8037260f0bdd1481fa1fb62f9152`: exact-source `143553566920`; ESP32 PSA 3.3.13 `143553566711`; ESP32 PSA 4.0.0 `143553566453`. Logs: `CAPTURE_FAILURE_INJECTION_REJECTED cases=108`; both new mutations rejected on ESP8266 and ESP32; Poll path coverage required=21/failure_injections=21; module boundary PASS; host scenarios ESP8266=20 / ESP32=18; quarantine contract boards=2/mutations=9.
+- **Exact tested-head Native:** [#46907492455](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46907492455), job `143553567399`, PASS — SIMULATED / LAB ONLY.
+- **Pre-sync Full:** [#46907492357](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46907492357), validation job `143554013241`, FAILED at the expected handover freshness gate because `PROJECT_HANDOVER.md` still ended at `106fe622ee4a9c869fe0113c0a60813672bf935b` while source changed at `29c3bfd...`. This commit synchronizes the canonical handovers; a new exact-head Full is required. Target jobs from the pre-sync run were still in progress and are not counted here.
+- **No runtime behavior changed:** no `.ino/.h`, controller API, coin admission, relay, finance, replay, signer, witness, migration, device, production state or release behavior changed. This is test-contract hardening only.
+- **Readiness:** scoped Hardware Poll CI VERIFIED; Native SIMULATED; Full freshness repair pending; physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO; coin admission and relay DENIED.
+- **Coordination:** PHX-CORE still owns authenticated register/poll producer/consumer semantics and golden vectors; PHX-QA owns independent parity review; PHX-MASTER owns stack sequencing. Current main still has no approved controller `response_sig` for register/poll. PR #283's original unconditional-clear pattern is absent at its current head, but `quarantinePending()` remains definition-only and the positive response contract remains blocked.
+- **Drive:** exact private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` bytes were not retrieved; no Google Drive connector is exposed in this runtime. No historical checkpoint was substituted and no Drive promotion/migration occurred.
+- **NEXT EXACT ACTION:** run exact-head Poll/Native/Full after this handover synchronization; require Full handover freshness PASS, then record the independent controller parity result. Keep PR #400 DRAFT/unmerged.
 <!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:END -->
+
+
 
 
 
