@@ -29,6 +29,18 @@ The quarantine log is a bounded local diagnostic record, not an authoritative re
 ### Next exact action
 CORE publishes the authenticated register/poll response contract, canonical signed bytes and golden vectors; QA independently reconciles the parity assertion; MASTER coordinates the stack. Hardware implements only the approved consumer and repeats exact-head Poll/Native/Full. Keep #400 DRAFT and unmerged.
 
+
+
+### UTC13 follow-up — local-diagnostic durability wording (IN_PROGRESS)
+
+- **Work item:** Hardware-owned evidence-language correction; no Master numeric task ID was assigned.
+- **Base HEAD:** `2308d4e90b3badf8e644ff7212cbf0685466c43b`; PR #400 remains OPEN / DRAFT / UNMERGED.
+- **Proven inconsistency:** both board sketches describe the bounded `/coin-pulse-quarantine-v1.log` append/readback path as “durably quarantined” / “durable quarantine recorded”, while the shared helper explicitly says it is an uncredited local diagnostic record and does not prove flash durability. The pending-journal failure log also says “durable ... committed” although this path has no fsync or power-loss acceptance evidence.
+- **Planned change:** add a test-first source-contract rejection for those positive durability claims, then correct only comments/log wording in ESP8266 and ESP32 sketches plus inaccurate test diagnostics. No queue ordering, acknowledgement, pending-sequence, coin admission, relay, controller API, finance, replay, signer, witness or migration behavior will change.
+- **Hazards / rollback:** documentation-string and source-contract only; no device I/O or state migration. Revert the isolated test/source commits if the contract rejects a legitimate durability guarantee.
+- **Success evidence:** expected RED against the current false wording; then exact-head Hardware Poll 3/3 PASS with the new negative assertion, Native labelled SIMULATED/LAB ONLY, and Full freshness PASS with the known controller-parity gate reported separately.
+- **NEXT EXACT ACTION:** add the test-first contract assertion and prove it rejects the current false durability wording before editing firmware strings.
+
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:PROJECT:END -->
 
 <!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:PROJECT:START -->

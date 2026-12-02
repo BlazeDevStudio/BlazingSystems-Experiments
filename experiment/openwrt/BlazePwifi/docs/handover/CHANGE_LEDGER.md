@@ -5042,3 +5042,14 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Parity cause:** candidate ESP8266/ESP32 sketches contain no `config_revision`; current main has one each; unchanged `tests/controllers.sh` requires it. Neither main nor candidate exposes an approved `response_sig`. Shared CORE/QA ownership; no placeholder or ad-hoc API was added.
 - **Scope/rollback:** no runtime firmware, controller, finance, replay, relay, signer, witness or migration change. Revert only the host test and source-contract commit if QA finds a false positive. No physical state or customer data touched.
 - **NEXT ACTION:** CORE publishes canonical authenticated register/poll response bytes and golden vectors; QA independently reconciles parity; MASTER coordinates. Hardware implements only the approved consumer, then repeats exact-head Poll/Native/Full. Keep coin/relay denied and PR #400 DRAFT.
+
+
+## 2026-12-02 21:34 Asia/Manila — PHX-HW-20261202T13Z-QUARANTINE-DIAGNOSTIC-TERMINOLOGY-001 / P1 / in_progress
+
+- **Scope:** Hardware-owned ESP8266/ESP32 coin-capture wording and its source contract only; branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`, base `2308d4e90b3badf8e644ff7212cbf0685466c43b`, PR #400 OPEN/DRAFT/UNMERGED.
+- **Why:** the sketch calls the bounded local `/coin-pulse-quarantine-v1.log` append/readback “durable”, while `CoinPulseQuarantine.h` explicitly says the record is uncredited and does not prove flash durability. The pending-journal failure message also overstates a write/rename path with no fsync or physical power-loss acceptance evidence.
+- **Paths planned:** both Vendo `.ino` sketches; `coin_pulse_quarantine_contract.py`; source-contract diagnostic wording; canonical Hardware handovers.
+- **Current proof:** live source at 2308d4e90b3badf8e644ff7212cbf0685466c43b contains the positive “durably quarantined”, “durable quarantine recorded”, and “durable pending journal committed” phrases; helper comment explicitly denies flash-durability proof.
+- **Status:** in_progress; no code fix committed yet. No runtime behavior, queue order, financial disposition, controller contract, relay, signer, witness or migration will change.
+- **Rollback:** revert only the isolated test/source commits; no device or persistent business state touched.
+- **NEXT ACTION:** add test-first assertions and a mutation that rejects reintroduction of the false durability wording; expect exact-source Poll RED before correcting both sketches.

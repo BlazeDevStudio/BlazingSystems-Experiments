@@ -15,6 +15,9 @@
 - **Status:** focused Poll CI VERIFIED; Native SIMULATED; Full validation FAILED at shared controller parity after freshness passed and 14/14 target builds passed; HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
 - **NEXT EXACT ACTION:** CORE publishes authenticated register/poll response contract and golden vectors; QA independently reconciles parity; MASTER coordinates; Hardware then implements only approved consumer changes and repeats Poll/Native/Full.
 
+- **UTC13 follow-up IN_PROGRESS:** remove positive durability claims for the bounded local quarantine diagnostic and the non-fsynced pending-journal path. Test-first source-contract RED is next; runtime behavior is explicitly out of scope.
+- **Base HEAD:** 2308d4e90b3badf8e644ff7212cbf0685466c43b; **NEXT EXACT ACTION:** add a negative assertion/mutation proving the current “durably quarantined” and “durable quarantine recorded” claims are rejected.
+
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:END -->
 
 <!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:STATE:START -->
