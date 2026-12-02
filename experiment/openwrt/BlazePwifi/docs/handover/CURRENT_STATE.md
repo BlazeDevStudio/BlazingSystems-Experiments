@@ -1,20 +1,24 @@
 <!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:START -->
-# PHX-HARDWARE UTC15 — quarantine result call-site contract (EXPECTED RED REPRODUCED / FIX IN PROGRESS)
+# PHX-HARDWARE UTC15 — quarantine result call-site contract (SCOPED CI VERIFIED / FULL DOC SYNC REQUIRED / PRODUCTION NO-GO)
 
-- **Local work item:** PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001 (not a Master numeric assignment; task_id remains null).
-- **Role / repository / PR:** PHX-HARDWARE / BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
-- **Branch / starting HEAD:** `phoenix/hw-deny-only-controller-restack-20261202-utc05` @ `958ef2e2e3d1a8ee55dc6a536b3c195ff5f12020`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Intent:** close a proven source-contract gap: seven firmware call-sites invoke `persistCapturedCoinQuarantine(...)`, but the current contract checks only call presence/order and does not assert that a false return selects the storage-failure branch. Add one deterministic inversion failure injection per disposition branch, then require the exact negative-result condition and branch-specific fail-closed handling.
-- **Affected surfaces:** Hardware-owned ESP8266 firmware test modules under `experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/`; canonical Hardware handovers only. No QA-owned `tests/controllers.sh`, CORE API, or other role files.
-- **Hazards / guardrails:** test-contract-only; do not change runtime `.ino/.h`, controller schema, coin admission, relay, finance, replay, signer, witness or migration. Coin and relay remain DENIED. No flash, reset, live money, merge, release or deployment.
-- **Success proof:** expected-red Poll rejects at least one inverted call-site condition on the old contract; corrected contract rejects all seven inversions on both board sketches; exact-head Poll/Native/Full results recorded separately. Native remains SIMULATED / LAB ONLY; Full controller parity may remain blocked.
-- **Failure proof:** if an inversion mutation is accepted, Poll must fail and the work remains IN_PROGRESS until the contract is corrected. If workflow does not run at the exact SHA, report NOT RUN rather than infer success.
-- **Rollback:** revert only this test-contract work with a new commit on this isolated branch; never force-push or alter the #398 parent. Preserve all historical handover and ledger entries.
-- **Test-first mutation commits:** `b769ea708091ed28f8a7a506c555dfddb5019200` adds seven independent false-result inversion mutations; `b81df5cc88e0de448e16ea98746c93adc2b9c288` raises the per-board required mutation count from 11 to 18. The source contract has not yet been tightened. Expected-red exact-head Poll is pending.
-- **Expected RED:** Poll [#46910810612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46910810612), exact-source job `143565388797`, FAILED as intended at `quarantine-result-inverted-queue_overflow`; the old contract accepted the inverted `if (persistCapturedCoinQuarantine(...))` condition. The two ESP32 PSA jobs were still running at the last read and are not counted as passed.
-- **Next:** tighten the source contract to require the exact negative-result condition and the distinct storage-failure/success-failure branches for all seven dispositions, then rerun Poll on both board sketches.
+- **Role / task:** PHX-HARDWARE; local work item PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001; no Master numeric assignment, so task_id=null.
+- **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch / source base:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Test-first commits:** `b769ea708091ed28f8a7a506c555dfddb5019200` adds seven independent false-result inversion mutations; `b81df5cc88e0de448e16ea98746c93adc2b9c288` raises the per-board mutation minimum 11→18.
+- **Expected RED:** Poll [#46910810612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46910810612), exact-source job `143565388797`, FAILED as intended: `unsafe capture mutation was accepted: quarantine-result-inverted-queue_overflow`. This proved the previous contract did not enforce that a false quarantine result selects the storage-failure branch.
+- **Source-contract fix:** `ca5391882457121700e5679e07e2675c202d6a9d` requires the exact `if (!persistCapturedCoinQuarantine(...))` condition, `failClosedCoinCaptureStorage()` in its false branch, and the coin-denied `failClosedCoinCapture()` path only in the successful local-diagnostic branch.
+- **Exact-source Poll:** [#46911107584](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107584), job `143566469630`, PASS at source SHA `ca5391882457121700e5679e07e2675c202d6a9d`. Exact log: `CAPTURE_FAILURE_INJECTION_REJECTED cases=122`; all seven quarantine-result inversions rejected on ESP8266 and ESP32; blocked-poll model cases=5; drain-race model cases=1; host queue scenarios ESP8266=20 / ESP32=18; quarantine contract boards=2 / mutations=9.
+- **ESP32 compatibility:** PSA 3.3.13 job `143566470049` PASS; PSA 4.0.0 job `143566470224` PASS. Poll 3/3 PASS.
+- **Native:** [#46911107672](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107672), job `143566569037`, PASS — SIMULATED / LAB ONLY.
+- **Pre-sync Full:** [#46911107655](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911107655), CI-0701 job `143566527606` PASS; validation job `143566782449` FAILED at mandatory handover freshness because source commits `b769ea7`, `b81df5c`, and `ca53918` postdated the prior canonical checkpoint `958ef2e`. This is an expected documentation-sync failure, not controller parity evidence. Target jobs from that pre-sync run are not counted as a completed matrix.
+- **Runtime boundary:** no `.ino/.h`, controller API, coin admission, relay, finance, replay, signer, witness, migration, device, production state or release behavior changed. This is source-contract and failure-injection hardening only.
+- **Readiness:** scoped Poll CI VERIFIED; Native SIMULATED; pre-sync Full freshness FAILED pending this canonical synchronization; physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED; protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO; coin admission and relay DENIED.
+- **Drive:** exact private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` bytes remain NOT RETRIEVED; no Google Drive read connector is exposed. No historical registry substitute or Drive promotion was used.
+- **NEXT EXACT ACTION:** complete canonical handover synchronization, then verify exact-head Poll/Native/Full. Full must pass handover freshness and preserve the independent controller parity result; no parity assertion is to be weakened.
 
 <!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:END -->
+
+
 
 <!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:START -->
 # PHX-HARDWARE UTC14 — quarantine append/ack return guard (SCOPED CI VERIFIED / FULL FRESHNESS REPAIR PENDING / PRODUCTION NO-GO)
