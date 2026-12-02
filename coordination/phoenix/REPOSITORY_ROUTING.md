@@ -1,3 +1,25 @@
+## UTC13 live refs and migration provenance — 2026-12-02T13:33:24Z
+
+| Repository / branch | Exact HEAD |
+|---|---|
+| Experiments default `main` | `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` |
+| Experiments legacy development | `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5` |
+| Experiments active v0.6 comparison | `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859` |
+| PHX-MASTER branch at audit start | `phoenix/master-coordination@b1441115ecab340465b18da36d3b465828d10eb2` |
+| PR #288 base | `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b` |
+| COE default `main` | `a6513ab4412b4c014eee2863e45cbe32d06cb243` |
+| COE PR #26 candidate | `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12` |
+
+The exact compare `f4e8a891... → 6be5d19b...` is one commit ahead, zero behind; the only file is unrelated `promp CallerID` (+943 lines). PR #288 was not rebased or retargeted.
+
+`coordination/phoenix/OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, status `DRAFT_REVIEW_ONLY`, with PHX-MASTER target null. Its `source_ref=f4e8a891...` is stale against live main; the COE candidate pin still matches #26. Do not repin or stage without the private registry corrections and owner review.
+
+COE #26 `Pisowifi/SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` pins historical source `6d4c9b487af4d768c4d7627654d119417fcc6e00` and destination branch `feature/pisowifi-cleanup-stabilization`, which is stale against the live PR branch `integration/ecosystem-nonproprietary-candidate-20261111`. Its recorded prior destination head `cf59b41e...` is not the candidate HEAD. `MIGRATION_MAP.md` blob `b54fc15d83bc2269de03db8aadd0e76259fd13d9` begins **NO-GO FOR SHOP INSTALL**.
+
+No route repin, copy, move, overwrite, cherry-pick, staging or COE destination write occurred. Private Drive v11/newer corrections remain NOT_RECOVERED; do not substitute older Library snapshots.
+
+---
+
 ## UTC12 routing/provenance snapshot — 2026-12-02T12:35Z
 
 - Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master start `d379479931a5d54147f207251196b5c065b4bd9b`.
