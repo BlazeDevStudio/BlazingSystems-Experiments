@@ -5136,3 +5136,14 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Pre-sync Full:** [#46907492357](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46907492357), validation `143554013241`, FAILED at mandatory handover freshness because source commit `29c3bfd...` postdated prior checkpoint `106fe622...`. The current canonical handover synchronization and narrow handover repair this; rerun Full at the new docs head.
 - **Safety:** no runtime .ino/.h, API, coin/relay/finance/replay, signer/witness, migration, device or production state changed. Coin and relay remain DENIED; PRODUCTION NO-GO.
 - **NEXT:** run exact-head Poll/Native/Full after this docs sync; require freshness PASS and record controller parity separately. Keep #400 DRAFT/unmerged.
+
+
+## 2026-12-02 15:08Z — PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001 / P1 / expected_red_reproduced
+
+- **Branch / PR:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`, #400 OPEN/DRAFT/UNMERGED; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **IN_PROGRESS marker:** `b4204e998638658df106c570b226ed541f5482e9`.
+- **Test-first changes:** `b769ea708091ed28f8a7a506c555dfddb5019200` adds seven independent quarantine-result inversion mutations; `b81df5cc88e0de448e16ea98746c93adc2b9c288` raises the minimum fail-closed mutation count 11→18.
+- **Expected RED:** Poll [#46910810612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46910810612), exact-source job `143565388797`, FAILED as intended: `unsafe capture mutation was accepted: quarantine-result-inverted-queue_overflow`. This proves the prior source contract checked call presence/order but did not verify the boolean result selects the storage-failure branch. The ESP32 PSA jobs were still running at the last read; no terminal result is claimed for them.
+- **Scope:** tests only; no runtime `.ino/.h`, controller/API, coin/relay, finance, replay, signer, witness, migration, device or production state changed.
+- **State:** expected_red_reproduced / fix in progress. Coin and relay remain DENIED; PRODUCTION NO-GO.
+- **NEXT:** make `coin_pulse_capture_source_contract.py` require `if (!persistCapturedCoinQuarantine(...))`, `failClosedCoinCaptureStorage()` in the false branch, and `failClosedCoinCapture()` in the successful local-diagnostic branch; rerun the seven inversion mutations on ESP8266 and ESP32 with exact-head Poll.
