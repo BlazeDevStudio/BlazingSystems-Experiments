@@ -1,7 +1,18 @@
 #!/usr/bin/env python3
-"""Failure injections for every branch that must stop after fail-closed handling."""
+"""Failure injections for fail-closed returns and quarantine-result handling."""
 
 from firmware_source_extract import extract_function
+
+
+QUARANTINE_BRANCHES = (
+    ("if (overflow)", "true", "QUEUE_OVERFLOW"),
+    ("if (pendingReady)", "false", "PENDING_AWAITING_DISPOSITION"),
+    ("if (!insertMode || !fsReady || !activeTarget.length())", "false", "ADMISSION_DENIED"),
+    ("if (groups > 1)", "false", "MULTIPLE_GROUPS"),
+    ("if (pendingPulses > 20 || captured > (20 - pendingPulses))", "false", "PENDING_CAPACITY"),
+    ("if (pendingTarget != activeTarget)", "false", "TARGET_CHANGED"),
+    ("if (!savePending())", "false", "PENDING_WRITE_FAILED"),
+)
 
 
 BRANCH_MARKERS = (
@@ -54,6 +65,26 @@ def verify_fail_closed_return_mutations(source: str, header: str, board: str, ex
         )
         rejected += 1
 
+    # Every disposition branch must treat a false quarantine result as failure.
+    # Invert each one independently so the source contract cannot accept a
+    # successful-append failure path or a failed-append success path.
+    for marker, overflow_value, reason in QUARANTINE_BRANCHES:
+        branch = block_after(processor, marker, board)
+        call = f'persistCapturedCoinQuarantine(events, captured, {overflow_value}, overflowEpoch, "{reason}")'
+        condition = f"if (!{call})"
+        if condition not in branch:
+            raise AssertionError(f"{board}: {reason} quarantine result condition anchor missing")
+        inverted = branch.replace(condition, f"if ({call})", 1)
+        if inverted == branch:
+            raise AssertionError(f"{board}: {reason} quarantine result inversion setup failed")
+        mutated_processor = processor.replace(branch, inverted, 1)
+        expect_rejected(
+            f"quarantine-result-inverted-{reason.lower()}",
+            source.replace(processor, mutated_processor, 1),
+            header,
+            board,
+        )
+        rejected += 1
 
     # Quarantine persistence is a two-step local diagnostic transaction: a failed
     # append must retain the ISR queue, and a failed acknowledgement must propagate.
