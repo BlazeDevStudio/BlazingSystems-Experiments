@@ -54,6 +54,10 @@ def assert_source_contract(source):
     require('if(body.isEmpty()) return "";' in post_fn,
             "post must not transmit a request with an empty signed body")
     require("h.POST(body)" in post_fn, "post must transmit the checked body")
+    deny_action_guard = 'if(strcmp(action.c_str(),"register")!=0 && strcmp(action.c_str(),"poll")!=0){'
+    require(deny_action_guard in post_fn, "post must deny every action except register/poll")
+    require(post_fn.index(deny_action_guard) < post_fn.index("h.begin"),
+            "controller action allowlist must precede HTTP client setup")
     require(post_fn.index('if(body.isEmpty()) return "";') < post_fn.index("h.begin"),
             "digest failure guard must precede HTTP client setup")
     return hex_fn, signed_fn, post_fn
@@ -81,6 +85,7 @@ def build_and_run(hex_fn, signed_fn, post_fn):
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <string.h>
 #include <iostream>
 #include <string>
 
@@ -238,16 +243,21 @@ int main() {
     if (body.value() != expected) return 19;
 
     reset_http();
-    const String response = post(String("coin"), String("2"), String("target"),
-                                 String("nonce"));
+    const String denied_coin = post(String("coin"), String("2"), String("target"),
+                                    String("nonce"));
+    if (!denied_coin.isEmpty() || begin_calls != 0 || post_calls != 0 || end_calls != 0) return 20;
+
+    const String expected_poll = signedBody(String("poll"), String("0"), String(""), String("nonce"));
+    reset_http();
+    const String response = post(String("poll"), String("0"), String(""), String("nonce"));
     if (response.value() != "ok" ||
-        begin_calls != 1 || post_calls != 1 || end_calls != 1) return 20;
+        begin_calls != 1 || post_calls != 1 || end_calls != 1) return 21;
     if (last_url.value() != "http://controller:4455/cgi-bin/vendo" ||
-        last_body.value() != expected) return 21;
+        last_body.value() != expected_poll.value()) return 22;
 
     std::cout << "PSA_SHA256_VECTOR_FORMAT_PASS abc+empty+signed-body\n";
     std::cout << "PSA_SHA256_FAILURE_INJECTION_PASS init+hash+short-output+no-http-on-failure\n";
-    std::cout << "PSA_SHA256_SIGNED_BODY_POST_RUNTIME_PASS\n";
+    std::cout << "PSA_SHA256_DENY_ONLY_TRANSPORT_PASS coin-no-http poll-http-only\n";
     return 0;
 }
 '''
