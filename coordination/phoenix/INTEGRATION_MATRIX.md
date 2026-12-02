@@ -1,3 +1,23 @@
+## UTC13 exact-head integration matrix — 2026-12-02T13:33:24Z
+
+### HARDWARE #400 / P0 #177
+
+Current PR #400 docs HEAD `2308d4e90b3badf8e644ff7212cbf0685466c43b`; source/test commit `de5bf5ff7277db9b36c0836533f9353e8c028126`; PR remains OPEN / DRAFT / UNMERGED on the #398 base. Poll [#46890850428](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850428) PASS 3/3; Native [#46890850414](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850414) PASS / LAB ONLY; Full [#46890850654](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46890850654) FAIL at `tests/controllers.sh` step 14, job `143494442456`. CI-0701 and handover freshness pass; all 14/14 target/platform builds pass. The latest Full log confirms controller parity is the current failure, not the prior handover freshness gate.
+
+The UTC13 Hardware host evidence reports 84/84 capture mutations rejected (42 per board), six quarantine-contract mutations, and host scenarios ESP8266 20 / ESP32 18. Native remains SIMULATED / LAB ONLY. These tests do not prove electrical GPIO behavior, filesystem crash atomicity or power-loss recovery. CORE owns authenticated register/poll response semantics and golden vectors; QA owns independent parity; HARDWARE owns firmware and physical acceptance. Coin/relay remain DENIED.
+
+### COE #26 — FROZEN / NO STAGING
+
+- Candidate changed paths: 205; explicitly covered routes: 102; uncovered: 103; ambiguous: 0.
+- `SOURCE_INTAKE.json` has 61 runtime rows: 46 `byte_identical`, 15 `derived_cleanup_review_required_real_router_test`; its summary says 47/14. This is an unresolved one-row classification discrepancy.
+- Exact pinned source test tree `7e3b16f2a981c1c8ecab3b1da0d34a82b4e44f17`: 149 blobs. Candidate `Pisowifi/tests` tree `47f49a223a8e9f9d9d34f6f3eb60eaf8de258ca4`: 19 blobs. Path/blob/mode comparison: 2 exact, 2 same-path differences, 145 source-only, 15 destination-only.
+- Project-root LICENSE/NOTICE inventory (excluding Experiments repository-root NOTICE): 9 source paths vs 4 candidate paths; five source license files are absent: Android Launcher3 `LICENSE`, its `assets/license.html`, jsqr vendor `LICENSE`, UI qrcode `LICENSE`, and UI Tabler `LICENSE`. The candidate PR's “resolved and removed” licensing statement is not supported by this inventory.
+- Five exact candidate workflows remain CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632.
+
+No migration staging or destination writes. Owner must reconcile the route gaps, source/destination pins, intake row discrepancy, test import identity and missing license files before proposing a reviewed migration.
+
+---
+
 ## UTC12 post-checkpoint exact-head correction — 2026-12-02T12:57:10Z
 
 - Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master branch at correction start `43e6f55d35ad6a063bb7b5d262760d28ba694069`.
