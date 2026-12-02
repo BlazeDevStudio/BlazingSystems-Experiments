@@ -4,7 +4,7 @@
 - PR #400 remains OPEN / DRAFT / UNMERGED: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400
 - Branch: phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398 at cbe8e2f91178982865333366b93dbff1088003fb.
 - Source/test commit: 43333455bc8df9a312e39586d1cf1add5565521f.
-- Docs sync commit: pending (this checkpoint).
+- Docs sync commit: 148e0a9737eb6e663f91ec89268949d1a108d5bc; final handover-only checkpoint before the Poll path-filter follow-up: cb4dc0b416cab675e38166fd48d42c97ef5668df.
 - Change: split the 346-line mutation function into lifecycle/setup, queue-drain, and admission/fail-closed modules. The public verify_mutations(source, header, board) coordinator and dynamic rejection counter are preserved.
 - Module boundary: PASS; explicit one-way imports and function ownership enforced.
 - Exact-head Poll #46859150740: 3/3 PASS; exact-source job 143383494339, ESP32 PSA 3.3.13 job 143383494765, PSA 4.0.0 job 143383495134. 80/80 mutations rejected (40 per board); host queue 16 ESP8266 / 14 ESP32; 5 blocked-poll models and 1 drain-race model.
@@ -2893,3 +2893,17 @@ A source audit found that `coin_pulse_capture_fail_closed_mutations.py` is an im
 - [Full/build #46865246446](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46865246446), validation job `143405100763`, failed at step 3, Mandatory handover freshness: the previous `PROJECT_HANDOVER.md` checkpoint predates the Poll path-filter fix. Controller parity was not reached in that run. This appended entry is the live handover correction; a post-handover Full rerun is required.
 
 No runtime firmware, API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Coin and relay remain DENIED. This is CI VERIFIED test/trigger coverage, not hardware acceptance.
+
+
+## 2026-12-02 UTC10 follow-up — Poll path-filter coverage and handover freshness
+
+PHX-HARDWARE found that the imported/executed fail-closed mutation module was missing from the focused Poll workflow's PR path filter. Test-first commit fb77211bba1310df5e169ebb3dddc9feffa2fa4a produced the expected RED at Poll #46864464368, exact-source job 143402023518. Fix commit 0c0f76541d2f37a9d2b8af5cc997928f2131fa90 adds the path and enforces coverage for 16 required source/test/workflow inputs with 16 path-removal failure injections. Commit 634ffe8e9e7bb078099caca109b7f23056150dcc normalizes whitespace parsing and co-commits this live project handover.
+
+- Current source/test/docs head: 634ffe8e9e7bb078099caca109b7f23056150dcc.
+- Poll #46865978588: 3/3 PASS — exact-source 143407349138; ESP32 PSA 3.3.13 143407349390; ESP32 PSA 4.0.0 143407349041.
+- Exact-source: path filter coverage 16/16; module boundary PASS; capture mutations 80/80 rejected; ESP8266 host 16 scenarios; ESP32 host 14 scenarios; blocked-poll models 5; drain-race model 1.
+- Native #46865978596, job 143407406863: PASS — SIMULATED / LAB ONLY.
+- Full #46865978738, validation job 143407551380: failed at step 3, Mandatory handover freshness, because CURRENT_STATE.md still had checkpoint 148e0a and predated the source/workflow fix. Controller parity was not reached in that run. The current-state and change-ledger append in this same docs-only checkpoint reconcile those role-owned records.
+- No runtime firmware, controller/API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Coin and relay remain DENIED.
+
+The post-checkpoint Full run is the authoritative next integration result. Its exact terminal result will be recorded in PR #400 and the existing UTC10 GitHub checkpoint in place; no further source or handover commits are planned in this activation.

@@ -2990,3 +2990,22 @@ No controller API, config revision, response signature, financial state, journal
 
 **Next exact action:** run exact-head Poll/Native/Full on the post-handover documentation head; keep controller parity blocked pending the CORE authenticated register/poll contract and independent QA approval.
 <!-- PHX-HW-20261202T07Z-CAPTURE-STATUS-POINTER-GUARD-COMPLETE:END -->
+
+
+## PHX-HARDWARE UTC10 follow-up — Poll path-filter coverage (CI VERIFIED)
+
+- Role: PHX-HARDWARE; task ID null (self-selected, owned CI reliability task; no new Master numeric assignment).
+- PR #400 remains OPEN / DRAFT / UNMERGED. Branch: phoenix/hw-deny-only-controller-restack-20261202-utc05.
+- Current source/test/docs head: 634ffe8e9e7bb078099caca109b7f23056150dcc; parent #398 at cbe8e2f91178982865333366b93dbff1088003fb.
+- Proven gap: coin_pulse_capture_fail_closed_mutations.py is an executed module but was omitted from the Poll workflow pull_request.paths filter.
+- Test-first RED: fb77211bba1310df5e169ebb3dddc9feffa2fa4a; Poll #46864464368, exact-source job 143402023518, failed on the missing path.
+- Fix: 0c0f76541d2f37a9d2b8af5cc997928f2131fa90. The module contract now requires 16 source/test/workflow paths and injects removal of every required path.
+- Poll #46865978588: 3/3 PASS — exact-source 143407349138, PSA 3.3.13 143407349390, PSA 4.0.0 143407349041.
+- Exact-source log: POLL_PATH_FILTER_COVERAGE_PASS required=16 failure_injections=16; module-boundary PASS; capture mutations 80/80 rejected; host ESP8266 16 / ESP32 14; model cases 5 + 1.
+- Native synthetic #46865978596, job 143407406863: PASS — SIMULATED / LAB ONLY.
+- Full #46865978738 validation job 143407551380 failed at mandatory handover freshness step 3 because this file and CHANGE_LEDGER.md still had the earlier checkpoint 148e0a. This commit refreshes both role-owned records; controller parity was not reached in that run.
+- No runtime .ino/.h, API, coin, relay, financial, journal, migration, signer, witness or release behavior changed.
+
+## NEXT EXACT ACTION
+
+Verify the post-handover Full workflow on this commit. If freshness passes, preserve the separate CORE/QA-owned controller parity failure without weakening assertions; wait for CORE's authenticated register/poll contract and QA review before any firmware consumer change. Keep coin and relay DENIED.

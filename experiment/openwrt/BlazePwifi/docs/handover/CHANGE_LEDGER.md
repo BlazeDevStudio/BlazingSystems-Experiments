@@ -4946,3 +4946,16 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Blockers / dependencies:** CORE owns authenticated register/poll response producer contract and golden vectors; QA owns independent parity assertions; Master coordinates the stacked sequence.
 - **NEXT ACTION:** wait for Master-coordinated CORE/QA contract resolution; then implement only the approved firmware consumer and rerun Poll/Full.
 
+
+
+## 2026-12-02 UTC10 — PHX-HARDWARE Poll path-filter coverage regression guard
+
+- Test-first module-contract commit: fb77211bba1310df5e169ebb3dddc9feffa2fa4a.
+- Expected RED: Poll #46864464368, exact-source job 143402023518; missing fail-closed mutation module path correctly rejected.
+- Workflow fix: 0c0f76541d2f37a9d2b8af5cc997928f2131fa90; added coin_pulse_capture_fail_closed_mutations.py to the Poll PR path filter.
+- Contract cleanup: 634ffe8e9e7bb078099caca109b7f23056150dcc; checks all 16 required capture-lab paths and injects removal of each path.
+- Poll #46865978588: 3/3 PASS; exact-source 143407349138; PSA 3.3.13 143407349390; PSA 4.0.0 143407349041. Exact-source 16/16 path-filter failure injections, 80/80 capture mutations rejected, host 16/14, models 5+1.
+- Native #46865978596, job 143407406863: PASS — SIMULATED / LAB ONLY.
+- Full #46865978738 validation job 143407551380 failed at step 3, mandatory handover freshness, because CURRENT_STATE.md and CHANGE_LEDGER.md had not yet been refreshed after the source/workflow fix. Controller parity was not reached. This append is the live ledger checkpoint; a post-update Full run is required.
+- No runtime firmware, financial state, controller API, coin/relay admission, journal, migration, signer, witness or release behavior changed.
+- Next: verify Full on the post-handover head; CORE/QA must resolve the shared authenticated register/poll contract before any consumer change.
