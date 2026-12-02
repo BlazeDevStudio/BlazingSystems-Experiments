@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:START -->
+## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (IN PROGRESS)
+
+- **Task ID:** null — self-selected, Hardware-owned reversible regression hardening; no Master numeric assignment.
+- **PR/branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
+- **Starting HEAD:** `f2b6bfb364c731cac4b0eabfd8d2c50c6883202a`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Intent:** extend the actual ESP8266/ESP32 bounded-queue host harness to prove a rejected undersized drain preserves both queued timestamps and the already-latched overflow condition. Strengthen the source contract and failure injections only where the current invariant is not explicitly ordered.
+- **Affected paths:** `tests/host/coin_pulse_capture_host_test.cpp`, `esp8266/BlazePwifiVendo/coin_pulse_capture_source_contract.py`, `esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py`, Hardware-owned handovers/ledger.
+- **Hazards:** regression tests only; no controller/API, coin admission, relay, pending journal, financial state, migration, signer, witness or board runtime behavior may change. Existing deny-only gates remain closed.
+- **Success proof:** test must fail if invalid drain clears the queue overflow latch or if the successful-drain reset is moved before output copy; exact-head Poll and Native jobs must pass on both boards.
+- **Failure proof:** retain a rejected mutation or host assertion failure with exact job/log; do not claim acceptance.
+- **Rollback:** revert only this task's commits on the isolated #400 branch; no merge/flash/deployment.
+- **Current state:** marker committed before source/test edits; no implementation change yet.
+
+<!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:END -->
+
 <!-- PHX-HW-20261202T02Z-FAILCLOSED-CAPTURE-RETURNS:START -->
 ## PHX-HARDWARE UTC02 — every fail-closed capture branch returns
 
