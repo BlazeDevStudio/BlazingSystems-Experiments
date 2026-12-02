@@ -62,6 +62,9 @@ def assert_deny_only_controller(source: str, board: str) -> None:
     clear_end = clear_code.find("}", clear_gate.start())
     if clear_end < 0 or not re.search(r"\breturn\s+false\s*;", clear_code[clear_gate.start():clear_end]):
         raise AssertionError(f"{board}: pending clear helper must return false while authority is disabled")
+    guard_body = clear_code[clear_gate.end():clear_end]
+    if re.sub(r"\\s+", "", guard_body) != "returnfalse;":
+        raise AssertionError(f"{board}: disabled pending-clear guard must have no sequence or persistence side effects")
     for token in ("bp_pending_sequence_commit", "bp_pending_sequence_abandon"):
         if token not in clear_code[clear_end:]:
             raise AssertionError(f"{board}: pending sequence primitive missing after hold gate")
@@ -146,6 +149,7 @@ def verify_mutations(source: str, board: str) -> int:
     expect_rejected("coin-branch-gate-removed", source.replace("if(kControllerReceiptDispositionEnabled && controllerEnabled", "if(controllerEnabled", 1), board)
     expect_rejected("clear-helper-gate-removed", replace_function(source, "bool clearPending(", "if(!kControllerReceiptDispositionEnabled){", "if(false){", board, "clear-helper-gate-removed"), board)
     expect_rejected("clear-helper-side-effect-before-deny-return", replace_function(source, "bool clearPending(", "if(!kControllerReceiptDispositionEnabled){", "if(!kControllerReceiptDispositionEnabled){bp_pending_sequence_abandon(&pendingSequenceState);", board, "clear-helper-side-effect-before-deny-return"), board)
+    expect_rejected("clear-helper-deny-return-weakened", replace_function(source, "bool clearPending(", "return false;", "return true;", board, "clear-helper-deny-return-weakened"), board)
     expect_rejected("transport-coin-allowed", replace_function(source, "String post(", 'strcmp(action.c_str(),"poll")!=0', 'strcmp(action.c_str(),"poll")!=0 && strcmp(action.c_str(),"coin")!=0', board, "transport-coin-allowed"), board)
     expect_rejected("transport-allowlist-removed", replace_function(source, "String post(", 'if(strcmp(action.c_str(),"register")!=0 && strcmp(action.c_str(),"poll")!=0){', "if(false){", board, "transport-allowlist-removed"), board)
     expect_rejected("deny-coin-enabled", replace_function(source, "void denyRemoteControl()", "coinEnabled=false;", "coinEnabled=true;", board, "deny-coin-enabled"), board)
@@ -155,7 +159,7 @@ def verify_mutations(source: str, board: str) -> int:
     loop = extract_function(source, "void loop()")
     expect_rejected("poll-response-applied", source.replace(loop, loop.replace('(void)post("poll");', '(void)post("poll");\n      applyRemoteConfig(String());', 1), 1), board)
     expect_rejected("clear-call-outside-disabled-branch", source.replace(loop, loop.replace("if(setupApOn", "clearPending(true);\n  if(setupApOn", 1), 1), board)
-    return 12
+    return 13
 
 
 def main() -> int:
