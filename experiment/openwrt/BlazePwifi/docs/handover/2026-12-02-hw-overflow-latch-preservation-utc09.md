@@ -92,7 +92,7 @@ Source/test head: 57604efd65589a39eb6a80c888628c921f55a13b. Tested documentation
   - Ruijie 143374157938
   - Orange Pi PC2 143374157956
   - Orange Pi Zero 143374157959
-  - Orange Pi 2W 143374157978
+  - Orange Pi Zero 2W 143374157978
   - Orange Pi One Plus 143374157992
   - Orange Pi Zero 2 143374158003
   - Orange Pi PC Plus 143374158016
