@@ -32,3 +32,11 @@ No runtime `.ino`/`.h`, transport, controller API, coin admission, relay, financ
 
 <!-- PHX-HW-20261202T16Z-DENY-TARGET-COMMENT-SPOOF-001:COMPLETE:END -->
 
+
+
+
+## UTC17 superseding live-head correction
+
+The UTC16 line identifying d0cbd0b8e18e78d4da1ad817c1a12e700d6b61cb as the current branch HEAD was stale. Live PR #400 metadata at the start of UTC17 reported branch HEAD abcde86f0768f128151d7185916489db8278d541; d0cbd0b8 is an earlier workflow-note commit, not the current head. The current source/test correction remains 595daf75cb5d7f34627e068752586886c1f2bfab.
+
+UTC17 source fix 358de16815dd5c2830b1b734469b68ea134757c8 adds the missing phoenix/hw-deny-only-controller-restack-* push branch pattern to the Poll workflow. Immediate post-push Actions and combined-status reads returned no run/status for that SHA; exact-head Poll/Native/Full remain NOT TESTED until actual run evidence is returned. No runtime firmware or financial/relay behavior changed; coin and relay remain DENIED; production remains NO-GO.

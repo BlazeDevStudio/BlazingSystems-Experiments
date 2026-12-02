@@ -5233,3 +5233,15 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 
 > **NEXT:** obtain exact-head Poll/Native/Full through an authorized Actions UI or dispatch-capable runner, capture exact job IDs/logs, then request independent QA review. No merge, flash, reset, migration, signing, release or deployment.
 
+
+
+## 2026-12-03 01:37 Asia/Manila — PHX-HARDWARE UTC17 Poll push-branch trigger repair / P1
+
+- Task: PHX-HW-20261202T17Z-POLL-PUSH-BRANCH-TRIGGER-001; PR #400 OPEN / DRAFT / UNMERGED; branch phoenix/hw-deny-only-controller-restack-20261202-utc05.
+- Start head: abcde86f0768f128151d7185916489db8278d541; workflow source commit: 358de16815dd5c2830b1b734469b68ea134757c8.
+- Proven gap: the current Hardware branch did not match any configured Poll push.branches glob; the base #398 pull_request path filter did not include the UTC16 controller-deny source contract path.
+- Fix: added phoenix/hw-deny-only-controller-restack-* to the Poll workflow push branch allowlist. No job steps, permissions or firmware runtime behavior changed.
+- Local structural trigger test: pre-fix missing pattern RED; post-fix branch matched PASS.
+- Exact-head CI: immediate post-push reads returned no push/pull_request run and no combined status for 358de16815dd5c2830b1b734469b68ea134757c8; Poll / Native / Full NOT TESTED on this SHA. No workflow-dispatch action is exposed.
+- Scope/safety: workflow only; no runtime .ino/.h, controller/API, coin, relay, finance, persistence, replay, signer, witness, migration or release behavior changed. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- Next: recheck exact-head Actions after propagation; if absent, obtain an authorized manual Poll run, then Native and Full. Keep PR #400 DRAFT/unmerged.

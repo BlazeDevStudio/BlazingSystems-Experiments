@@ -3214,3 +3214,19 @@ The post-checkpoint Full run is the authoritative next integration result. Its e
 - ESP32 PSA jobs were still running at the checkpoint. Native synthetic run `46881666615` and Full build run `46881666745` were still in progress; no results are claimed.
 - The follow-up adds `block_after` to the module contract's exact function manifest. This is a test-structure declaration only; no runtime behavior is changed in this commit.
 - Next exact action: rerun Poll/Full on the new head, require the quarantine source contract and host failure-injection compile to execute, and inspect all target jobs. Keep the PR DRAFT and deny-only.
+
+
+## PHX-HARDWARE UTC17 — Poll workflow push-branch trigger repair
+
+- Role / task: PHX-HARDWARE / PHX-HW-20261202T17Z-POLL-PUSH-BRANCH-TRIGGER-001; no numeric Master assignment (task_id=null).
+- PR: #400 (https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- Branch: phoenix/hw-deny-only-controller-restack-20261202-utc05; parent #398 remains cbe8e2f91178982865333366b93dbff1088003fb.
+- Start-of-run head: abcde86f0768f128151d7185916489db8278d541.
+- Workflow fix commit: 358de16815dd5c2830b1b734469b68ea134757c8 (parent abcde86f0768f128151d7185916489db8278d541).
+- Changed path: .github/workflows/phx-hw-poll-preflight-inhibit.yml only in the source fix.
+- Proven trigger gap: the active branch phoenix/hw-deny-only-controller-restack-20261202-utc05 matched none of the four existing Poll workflow push.branches globs. The base #398 PR path filter also did not include the UTC16 controller-deny contract source, so relying only on pull_request paths could leave this source change without exact-head Poll.
+- Correction: add phoenix/hw-deny-only-controller-restack-* to the Poll workflow push branch allowlist. The workflow remains read-only for contents and keeps its existing job/target constraints.
+- Local trigger-contract check: pre-fix branch family missing (RED); post-fix current branch matches the new glob (PASS). This is a structural check, not CI.
+- Immediate post-push Actions read: no run/status was returned yet for 358de16815dd5c2830b1b734469b68ea134757c8; Poll / Native / Full remain NOT TESTED on this SHA until exact-head run records are returned. No workflow-dispatch operation is exposed by the connected GitHub toolset.
+- Safety: no runtime .ino/.h, controller API, coin admission, relay, finance, persistence, replay, signer, witness, migration or release behavior changed. Coin admission and relay remain DENIED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED: NO; PRODUCTION READY: NO-GO.
+- Next: recheck exact-head Poll after scheduler propagation; then verify Native and Full if triggered. If still absent, request an authorized manual Actions run. Keep #400 DRAFT/unmerged.
