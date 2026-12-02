@@ -1,17 +1,23 @@
 <!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:PROJECT:START -->
-# PHX-HARDWARE UTC10 — capture mutation harness module separation (CI PENDING)
+# PHX-HARDWARE UTC10 — capture mutation harness module separation (CI VERIFIED / FULL BLOCKED)
 
-- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
-- **Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
-- **Starting HEAD:** 8280708d9b278f28e8a80ca550f2253a29ef7ad1.
-- **Task ID:** null — self-selected Hardware-owned cleanup-first task.
-- **Change:** split the previous 346-line mutation coordinator into lifecycle/setup, queue-drain, and admission/fail-closed modules. The public verify_mutations(source, header, board) API and dynamic rejection counter remain.
-- **Contract:** module boundary now requires explicit one-way imports; runner remains thin; pure models remain isolated. Poll path filters include all three new modules.
-- **Scope:** Python source-linked tests, module contract, workflow path filters, and Hardware handovers only. No runtime .ino/.h, API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed.
-- **Status:** SOURCE REFACTOR COMMITTED; exact-head CI PENDING.
-- **Next:** run Poll/Native/Full and reconcile exact job IDs and controller parity failure.
+- PR #400 remains OPEN / DRAFT / UNMERGED: https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400
+- Branch: phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398 at cbe8e2f91178982865333366b93dbff1088003fb.
+- Source/test commit: 43333455bc8df9a312e39586d1cf1add5565521f.
+- Docs sync commit: pending (this checkpoint).
+- Change: split the 346-line mutation function into lifecycle/setup, queue-drain, and admission/fail-closed modules. The public verify_mutations(source, header, board) coordinator and dynamic rejection counter are preserved.
+- Module boundary: PASS; explicit one-way imports and function ownership enforced.
+- Exact-head Poll #46859150740: 3/3 PASS; exact-source job 143383494339, ESP32 PSA 3.3.13 job 143383494765, PSA 4.0.0 job 143383495134. 80/80 mutations rejected (40 per board); host queue 16 ESP8266 / 14 ESP32; 5 blocked-poll models and 1 drain-race model.
+- Native #46859150613: job 143383493977 PASS — SIMULATED / LAB ONLY.
+- Full #46859150729: terminal FAILURE at validation job 143383817159, step 14 Controller protocol parity. CI-0701 job 143383662193 PASS. All 14/14 target/platform jobs PASS.
+- Direct parity cause: candidate ESP8266/ESP32 sketches each have 0 config_revision occurrences; main has 1 each. Main register/poll does not provide an approved controller response_sig. CORE owns producer contract/golden vectors; QA owns parity assertions; Master coordinates. No placeholder or signature was invented.
+- No runtime .ino/.h, controller/API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Coin/relay remain DENIED.
+- Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- Next exact action: Master coordinates CORE/QA on the authenticated controller response contract; Hardware waits for the approved consumer contract and then re-runs exact-head Poll/Full.
 
 <!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:PROJECT:END -->
+
+
 
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:PROJECT:START -->
 # PHX-HARDWARE UTC09 — overflow-latch regression (CI VERIFIED / FULL BLOCKED)

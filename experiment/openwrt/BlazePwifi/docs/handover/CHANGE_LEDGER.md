@@ -4931,3 +4931,18 @@ PHX-HARDWARE-20261201T19Z-UNBOUNDED-PROCESS-API-GUARD-003 | PR #395 DRAFT child 
 - **Blockers / dependencies:** Full controller parity remains CORE/QA-owned; Master coordinates shared contract. No API change.
 - **NEXT ACTION:** inspect exact-head CI; if module boundary and all capture mutations pass, record job IDs and retain PR #400 as Draft.
 
+
+## 2026-12-02 — PHX-HW-UTC10 validation reconciliation: capture mutation module separation
+
+- **ID / scope:** PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001; Hardware-owned coin-pulse capture test harness structure.
+- **Status:** validated (scoped source contract) / Full integration blocked; **priority:** P2 maintainability and regression isolation.
+- **Source/test commit:** 43333455bc8df9a312e39586d1cf1add5565521f on phoenix/hw-deny-only-controller-restack-20261202-utc05; docs sync follows this entry.
+- **Paths:** experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_mutations.py; new lifecycle/drain/admission modules; module contract; Poll workflow path filters; UTC10 narrow handover.
+- **Exact-head Poll:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46859150740 — 3/3 PASS; jobs 143383494339 / 143383494765 / 143383495134. Module boundary PASS; 80 mutations rejected (40 per board); host queue 16/14; blocked-poll models 5; drain-race model 1.
+- **Native synthetic:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46859150613 — job 143383493977 PASS, SIMULATED / LAB ONLY.
+- **Full:** https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46859150729 — terminal FAILURE; validation job 143383817159 fails step 14 Controller protocol parity. CI-0701 job 143383662193 PASS. All 14 target/platform jobs PASS (ESP32 143383817135; Android 143383817173; ESP8266 143383817208; Orange Pi PC 143383817228; Orange Pi One 143383817334; PC Plus 143383817345; PC2 143383817371; One Plus 143383817411; Zero2 143383817416; Zero2W 143383817426; Zero 143383817468; Zero3 143383817563; Ruijie 143383817576; x86_64 143383817595).
+- **Failure diagnosis:** candidate ESP8266/ESP32 sketches each have 0 config_revision occurrences versus 1 on main; tests/controllers.sh exits 1. Main register/poll still lacks approved controller response_sig. No API or assertion was changed.
+- **Rollback / migration:** revert source/test commit 43333455; no runtime migration, device state, flash, or release artifact changed.
+- **Blockers / dependencies:** CORE owns authenticated register/poll response producer contract and golden vectors; QA owns independent parity assertions; Master coordinates the stacked sequence.
+- **NEXT ACTION:** wait for Master-coordinated CORE/QA contract resolution; then implement only the approved firmware consumer and rerun Poll/Full.
+

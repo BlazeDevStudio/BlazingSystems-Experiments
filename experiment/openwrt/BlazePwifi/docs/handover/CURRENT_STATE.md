@@ -1,17 +1,22 @@
 <!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:START -->
-## PHX-HARDWARE UTC10 — capture mutation harness module separation (CI PENDING)
+## PHX-HARDWARE UTC10 — capture mutation harness module separation (CI VERIFIED / FULL BLOCKED)
 
-- **Task ID:** null — self-selected Hardware-owned cleanup-first task; no Master numeric assignment.
-- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
-- **Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
-- **Source/test commit:** current branch source-refactor commit; exact SHA to be recorded after readback.
-- **Change:** 346-line mutation function split into lifecycle/setup, drain/timestamp, and admission/fail-closed modules; thin coordinator retains the public runner API and dynamic rejection counter.
-- **Tests:** exact-head Poll/Native/Full pending. Existing source mutations and host tests remain mandatory; no result is inferred from a prior head.
-- **Safety:** no runtime firmware, API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed.
-- **Known blocker:** Full controller parity remains CORE/QA-owned; no placeholder revision/signature will be added.
-- **NEXT EXACT ACTION:** inspect exact-head Poll/Native/Full results, fix only any Hardware-owned module regression, and update this checkpoint with exact job IDs.
+- Task ID: null — self-selected Hardware-owned cleanup-first task; no Master numeric assignment.
+- PR: #400 OPEN / DRAFT / UNMERGED.
+- Branch: phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398@cbe8e2f91178982865333366b93dbff1088003fb.
+- Source/test commit: 43333455bc8df9a312e39586d1cf1add5565521f.
+- Change: 346-line mutation function split into lifecycle/setup, drain/timestamp, and admission/fail-closed modules. Thin coordinator preserves the public runner API and dynamically counts successful rejection callbacks.
+- Exact-head Poll #46859150740: 3/3 PASS; exact-source 143383494339, PSA 3.3.13 143383494765, PSA 4.0.0 143383495134. Module boundary PASS; mutations 80/80 (40 per board); host queue ESP8266 16 / ESP32 14; model cases 5 blocked-poll + 1 drain-race.
+- Native #46859150613: 143383493977 PASS — SIMULATED / LAB ONLY.
+- Full #46859150729: terminal FAILURE at Controller protocol parity, validation job 143383817159 step 14. CI-0701 143383662193 PASS. Target/platform matrix 14/14 PASS.
+- Parity cause: candidate sketches lack config_revision (0 occurrences each; main has 1 each). Main register/poll has no approved controller response_sig. CORE/QA own the shared contract and assertions; Master coordinates.
+- Safety: no runtime firmware, controller/API, coin admission, relay, finance, journal, migration, signer, witness or release behavior changed. Coin/relay remain DENIED.
+- Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- NEXT EXACT ACTION: Master coordinates CORE/QA on the authenticated response contract; Hardware implements only the approved consumer and repeats exact-head Poll/Full.
 
 <!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:END -->
+
+
 
 <!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:START -->
 ## PHX-HARDWARE UTC10 — capture mutation module separation (IN PROGRESS)
