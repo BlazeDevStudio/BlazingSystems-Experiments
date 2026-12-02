@@ -16,6 +16,17 @@
 
 See [UTC02 exact-head and route audit](PHX_MASTER_UTC02_20261202_HW397_DENIED_PULSE_GUARD_AND_COE26_ROUTE_REVALIDATION.md).
 
+
+### UTC02 post-checkpoint correction — HARDWARE #397 successor docs head (2026-12-02T02:40:49Z)
+
+HARDWARE #397 advanced from docs head `e662b4b3669b13325f57808d1f27710059f6a89f` to current PR head `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`, still based on #396 `460cb25bab8f39df06cbc823be48a92c19dc3710`. The exact compare is 2 commits ahead / 0 behind and changes only two Hardware handover documents: `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-denied-pulse-fail-closed-utc01.md` and `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md`. No firmware or test source path changed in this successor. Source/test head remains `a1fe2414f2b7520521738408b10b1b273a2b6f35`.
+
+- Current docs-head push Poll [#46795446653](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46795446653): **PASS 3/3**.
+- Current PR Poll [#46795449501](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46795449501): **PASS 3/3** (exact source, ESP32 PSA 3.3.13 and 4.0.0).
+- Native synthetic [#46795449412](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46795449412): **PASS** (synthetic only).
+- Full [#46795449593](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46795449593): **terminal FAIL** at Controller protocol parity, validation job `143168432354`, step 14. CI-0701 and mandatory handover freshness pass; exact target matrix is **14/14 PASS**. Downstream update bundle, simulations, signing, release and publication are skipped after parity failure.
+- HARDWARE's current PR body now records the `843b96d3` head and these exact run IDs; the predecessor `e662b4b3` runs are not current-head evidence. QA owns deny-only parity assertions; CORE owns authenticated response semantics/golden vectors; HARDWARE owns firmware and its handovers. The current-boot denied-pulse latch is not durable quarantine or financial evidence. Coin/relay remain DENIED; physical acceptance NOT TESTED.
+
 ---
 
 ## PHX-MASTER UTC00 — live role heads, exact CI and controller parity recheck (2026-12-02T00:39:18Z)
