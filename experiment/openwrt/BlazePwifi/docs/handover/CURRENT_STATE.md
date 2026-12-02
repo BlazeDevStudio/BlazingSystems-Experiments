@@ -2870,3 +2870,18 @@ The change does not enable positive coin admission, relay activation, financial 
 
 **Next exact action:** rerun exact-head Poll and Full on the post-source handover head; keep CORE/QA-owned controller parity blocked until the authenticated producer contract and golden vectors are approved.
 
+
+
+<!-- PHX-HW-20261202T07Z-CAPTURE-DRAIN-OUTPUT-PRESERVATION-001:START -->
+## PHX-HARDWARE UTC07 — capture queue invalid-output preservation
+
+PR #400 remains OPEN / DRAFT / UNMERGED. Branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; source/test head `5fae6cec8c59cc4c3b16e12833b9d23ba25073a7`; source fix `dc2302d01045988016925b7b9fea3bd8ea128b4d`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+
+Both ESP8266/ESP32 `CoinPulseCapture::drain()` implementations now fail closed without consuming queued timestamps when output capacity is insufficient or a non-empty queue is passed a null buffer. A sufficient-buffer retry returns the same events; the successful path still clears the queue. Source contract and two mutation injections enforce the behavior. Host tests: ESP8266 13 scenarios, ESP32 11; 68 capture mutations rejected.
+
+Final source/test Poll [#46831433956](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46831433956) PASS 3/3 (exact-source `143289206338`, PSA3.3.13 `143289206172`, PSA4.0.0 `143289205898`). Native synthetic [#46831433932](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46831433932) PASS / LAB ONLY. Pre-handover Full #46831433980 stopped at freshness step 3; controller parity was not reached. Full will be re-run on the post-handover head.
+
+No financial/API/journal/migration/signer/witness/relay/coin-admission behavior changed. This does not provide durable queue storage or physical acceptance. Coin/relay DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO. Narrow handover: [capture drain output preservation UTC07](experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-capture-drain-output-preservation-utc07.md).
+
+**Next:** verify exact post-handover Poll/Native/Full; await CORE authenticated response contract and QA parity review.
+<!-- PHX-HW-20261202T07Z-CAPTURE-DRAIN-OUTPUT-PRESERVATION-001:END -->
