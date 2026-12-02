@@ -1,3 +1,8 @@
+## PHX-MASTER UTC09 follow-up — source-tree and shared-path overlap audit
+
+- [Exact branch-tree and cross-role path-overlap report](PHX_MASTER_UTC09_20261202_BRANCH_TREE_AND_SHARED_PATH_OVERLAP_AUDIT.md)
+- [Machine-readable exact-head PR/blob/CI snapshot](PHX_MASTER_UTC09_20261202_PR_PATH_OVERLAP_AUDIT.json)
+
 # PHX-MASTER latest scheduled audit
 
 - [UTC09 — COE #26 route-pin, test-tree, license and HARDWARE #400 controller parity audit](PHX_MASTER_UTC09_20261202_COE26_ROUTE_PIN_TEST_TREE_LICENSE_AND_HW400_CONTROLLER_PARITY_AUDIT.md) — 2026-12-02 09:00 UTC. Master coordination only; PR #288 draft; COE #26 frozen; production NO-GO.

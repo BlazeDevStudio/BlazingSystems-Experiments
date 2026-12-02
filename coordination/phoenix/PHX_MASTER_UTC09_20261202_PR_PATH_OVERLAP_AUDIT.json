@@ -1,0 +1,383 @@
+{
+  "schema": "phoenix/pr-path-overlap-audit/v1",
+  "audit_utc": "2026-12-02T09:24:57Z",
+  "source_repository": "BlazeDevStudio/BlazingSystems-Experiments",
+  "destination_repository": "BlazeDevStudio/CoinOperatedEcosystem",
+  "refs": {
+    "experiments_main": "6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5",
+    "legacy_development": "aad3aade72c1156eecba1fed30907c6d0283b2c5",
+    "active_v06": "2fbd2475e9f54878c316fa7cea2f228386b0e859",
+    "master_parent": "d7cb75f6c58e3c69606610adc1884f62eaeca3fe",
+    "coe_main": "a6513ab4412b4c014eee2863e45cbe32d06cb243",
+    "coe_pr26": "b382d233ff06c8791b1028bed3c617cc7b670d12"
+  },
+  "tree_comparisons": {
+    "experiments_main_vs_v06": {
+      "left_files": 1765,
+      "right_files": 1846,
+      "shared_paths": 1629,
+      "identical_blob_and_mode": 1542,
+      "different_blob_or_mode": 87,
+      "left_only": 136,
+      "right_only": 217
+    },
+    "legacy_development_vs_v06": {
+      "left_files": 1573,
+      "right_files": 1846,
+      "shared_paths": 1573,
+      "identical_blob_and_mode": 1495,
+      "different_blob_or_mode": 78,
+      "left_only": 0,
+      "right_only": 273
+    },
+    "coe_main_vs_pr26": {
+      "left_files": 2,
+      "right_files": 207,
+      "shared_paths": 2,
+      "identical_blob_and_mode": 2,
+      "different_blob_or_mode": 0,
+      "left_only": 0,
+      "right_only": 205
+    }
+  },
+  "role_prs": [
+    {
+      "role": "PHX-CORE",
+      "pr": 252,
+      "head": "c82705f2de865c89ab733b10efa84f26f56a5cc4",
+      "base": "a1f80f305614531a7b3ec8e9815d6e7027076bca",
+      "changed_paths": 13,
+      "ci": [
+        {
+          "run": 42698139210,
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "role": "PHX-RENTAL",
+      "pr": 289,
+      "head": "68928774d0d7cf65adb26bc6b54199a3159d066c",
+      "base": "a7d113fb8ae3f0c5e838e64d31cae7a154e37b56",
+      "changed_paths": 12,
+      "ci": [
+        {
+          "run": 43653329229,
+          "result": "PASS"
+        },
+        {
+          "run": 43653329235,
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "role": "PHX-RENTAL",
+      "pr": 328,
+      "head": "10fc200b6dbf470a95e679d3acc58aff4ab2a67f",
+      "base": "68928774d0d7cf65adb26bc6b54199a3159d066c",
+      "changed_paths": 11,
+      "ci": [
+        {
+          "run": 45622918468,
+          "result": "FAIL"
+        },
+        {
+          "run": 45622918364,
+          "result": "PASS"
+        },
+        {
+          "run": 45622918551,
+          "result": "PASS"
+        },
+        {
+          "run": 45622918340,
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "role": "PHX-PISONET",
+      "pr": 255,
+      "head": "d01fd1642c105b3b0f6cd3343d1c9b67291f6e09",
+      "base": "0496482a22c28eab30d2850b72d13db366ae969e",
+      "changed_paths": 11,
+      "ci": [
+        {
+          "run": 42462978704,
+          "result": "PASS"
+        }
+      ],
+      "hardware": "Physical COM NOT TESTED"
+    },
+    {
+      "role": "PHX-HARDWARE",
+      "pr": 400,
+      "head": "f2b6bfb364c731cac4b0eabfd8d2c50c6883202a",
+      "base": "cbe8e2f91178982865333366b93dbff1088003fb",
+      "changed_paths": 17,
+      "ci": [
+        {
+          "run": 46844091843,
+          "result": "PASS"
+        },
+        {
+          "run": 46844091829,
+          "result": "PASS_LAB_ONLY"
+        },
+        {
+          "run": 46844091899,
+          "result": "FAIL_CONTROLLER_PARITY_STEP_14"
+        }
+      ]
+    },
+    {
+      "role": "PHX-QA",
+      "pr": 290,
+      "head": "5c29d15994cee1279058f1eca12f2a3180704292",
+      "base": "d01fd1642c105b3b0f6cd3343d1c9b67291f6e09",
+      "changed_paths": 5,
+      "ci": [
+        {
+          "run": 43633486963,
+          "result": "PASS_SYNTHETIC"
+        }
+      ],
+      "hardware": "Native COM NOT INVOKED"
+    },
+    {
+      "role": "PHX-QA",
+      "pr": 292,
+      "head": "75a3f66d9563e38a0a48b9cf487b0b057a91ea96",
+      "base": "b1ca02e2087f3b1a7169ceab9c34e52646e700df",
+      "changed_paths": 3,
+      "ci": []
+    },
+    {
+      "role": "PHX-RELEASE",
+      "pr": 291,
+      "head": "bf339a76964a1abe2412fac45392fe06a8e66418",
+      "base": "734b89d9e7792247e8376335c3f3685500ab3f89",
+      "changed_paths": 36,
+      "ci": []
+    },
+    {
+      "role": "PHX-HARDWARE",
+      "pr": 254,
+      "head": "4bc1011aa6e130eedb643dd55f4dd8cf54b1bd94",
+      "base": "d83b715b116185107737fef721c2eece8feebf39",
+      "changed_paths": 20,
+      "ci": [
+        {
+          "run": 46527107698,
+          "result": "PASS"
+        },
+        {
+          "run": 46527107779,
+          "result": "PASS"
+        },
+        {
+          "run": 46527107695,
+          "result": "PASS_LAB_ONLY"
+        },
+        {
+          "run": 46527107807,
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "role": "PHX-HARDWARE",
+      "pr": 283,
+      "head": "4dd0b01bf04cf80aec6d4dd6fc93b2fdc633da30",
+      "base": "f4e8a891aed8af86d5fd315d28750a0ac3a7372b",
+      "changed_paths": 17,
+      "ci": [
+        {
+          "run": 45057637196,
+          "result": "FAIL"
+        },
+        {
+          "run": 45057637178,
+          "result": "PASS"
+        }
+      ]
+    }
+  ],
+  "shared_path_blobs": {
+    "experiment/openwrt/BlazePwifi/PROJECT_HANDOVER.md": {
+      "252": "72e8e487d333a9488f77c2c3e68652d1a650ff85",
+      "254": "f32b3579476f04ebae311a1a8e3c893ff04c8e49",
+      "255": "d3e66608280644af8c42635168a7e27c8fba8f31",
+      "283": "f86c0ae9b14853963b8a9b835e1100eb5178d1a6",
+      "289": "936b82d2593eb154e67225a4e2ed14776528fd3c",
+      "290": "83db03cf387f280ba2d595ff6e9d58ffa23417c5",
+      "291": "f1a2bb4c87c02b69c4b5438b9471e5b7ea1ee0ab",
+      "328": "936b82d2593eb154e67225a4e2ed14776528fd3c",
+      "400": "2f567b4fbb6689a93412a9024b7a37e8f617b64c"
+    },
+    "experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md": {
+      "252": "df50981c1596838b1abf544e94f68e89ad556b7d",
+      "254": "9d03f6ecd7d6efec0892d35dc37a2844b8b3e806",
+      "255": "02963d32018ea09ad2a6a5a95b487de1f65ff4f2",
+      "289": "9d276a4d67deaa886722369a1f528bef46e5515e",
+      "290": "3180e1a93c852e5c983f947e8ca45a897df0479f",
+      "291": "e5f4c1a6d44182132a295ace44c6d45b76e8e7a6",
+      "328": "9d276a4d67deaa886722369a1f528bef46e5515e",
+      "400": "51f2d01f8441905814e335674b22ec61ab6efae0"
+    },
+    "experiment/openwrt/BlazePwifi/docs/handover/CURRENT_STATE.md": {
+      "252": "72c38aeb93377f3aedb758c91d670ff1150e87bd",
+      "254": "7b487438ebb11483dd4f2517a01cd3237d0a7aee",
+      "255": "47e07b7c0e06766d0d4ebb18bc13bfb274adfe22",
+      "289": "4211988f9649e2b81827777abfadebd14f0ab45a",
+      "290": "73b9d1d6acbd8b58c13f2d1b9d17512c392f444a",
+      "291": "85dd3c1e9254d947c4e75daaeaf3351ef3e105e3",
+      "328": "4211988f9649e2b81827777abfadebd14f0ab45a",
+      "400": "47bc55f97db06a9dff521bf80d0cc4fad12485d4"
+    },
+    "experiment/openwrt/BlazePwifi/android/BlazeRentalLauncher/PHX_RENTAL_DEBUGGING.md": {
+      "289": "050d23eb25a8c64712812817e16715b0591fde26",
+      "328": "799921c5fd05067f51d4a7946ab8c502cd0e70d1"
+    },
+    "experiment/openwrt/BlazePwifi/esp32/BlazePwifiVendo32/BlazePwifiVendo32.ino": {
+      "252": "29f1125d52ff474a0d028ad41f7af201be1f0f9d",
+      "254": "d4ae37e873a5612b84daf302af88cf20251484f3",
+      "255": "29f1125d52ff474a0d028ad41f7af201be1f0f9d",
+      "283": "e8dc5c4bfe659326c74bab1aeac367fb5f404afe",
+      "289": "29f1125d52ff474a0d028ad41f7af201be1f0f9d",
+      "290": "29f1125d52ff474a0d028ad41f7af201be1f0f9d",
+      "291": "29f1125d52ff474a0d028ad41f7af201be1f0f9d",
+      "328": "29f1125d52ff474a0d028ad41f7af201be1f0f9d",
+      "400": "667d8b54421e3fc1133ce15445c4967bf872c948"
+    },
+    "experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/BlazePwifiVendo.ino": {
+      "252": "12c4bb82b6fddafe813674a0b5f692c1d3634073",
+      "254": "02a189ef2e306239444b8749faca46896597db38",
+      "255": "12c4bb82b6fddafe813674a0b5f692c1d3634073",
+      "283": "70b524485e960665e078856fed8434bc55cb4942",
+      "289": "12c4bb82b6fddafe813674a0b5f692c1d3634073",
+      "290": "12c4bb82b6fddafe813674a0b5f692c1d3634073",
+      "291": "12c4bb82b6fddafe813674a0b5f692c1d3634073",
+      "328": "12c4bb82b6fddafe813674a0b5f692c1d3634073",
+      "400": "f53e10982269c926c71898738531ecd6083bf208"
+    }
+  },
+  "shared_path_summary": {
+    "project_handover": {
+      "pr_count": 9,
+      "distinct_blob_count": 8,
+      "roles": [
+        "PHX-CORE",
+        "PHX-RENTAL",
+        "PHX-PISONET",
+        "PHX-HARDWARE",
+        "PHX-QA",
+        "PHX-RELEASE"
+      ],
+      "disposition": "DIVERGENT_REVIEW_REQUIRED"
+    },
+    "change_ledger": {
+      "pr_count": 8,
+      "distinct_blob_count": 7,
+      "roles": [
+        "PHX-CORE",
+        "PHX-RENTAL",
+        "PHX-PISONET",
+        "PHX-HARDWARE",
+        "PHX-QA",
+        "PHX-RELEASE"
+      ],
+      "disposition": "DIVERGENT_REVIEW_REQUIRED"
+    },
+    "current_state": {
+      "pr_count": 8,
+      "distinct_blob_count": 7,
+      "roles": [
+        "PHX-CORE",
+        "PHX-RENTAL",
+        "PHX-PISONET",
+        "PHX-HARDWARE",
+        "PHX-QA",
+        "PHX-RELEASE"
+      ],
+      "disposition": "DIVERGENT_REVIEW_REQUIRED"
+    },
+    "rental_debugging": {
+      "pr_count": 2,
+      "distinct_blob_count": 2,
+      "roles": [
+        "PHX-RENTAL"
+      ],
+      "disposition": "SAME_ROLE_STACK_REVIEW"
+    },
+    "firmware_sketches": {
+      "pr_count": 9,
+      "distinct_blob_count": 4,
+      "roles": [
+        "PHX-HARDWARE"
+      ],
+      "disposition": "HARDWARE_OWNER_REVIEW"
+    }
+  },
+  "coe_migration": {
+    "pr26_state": "OPEN_DRAFT_FROZEN_NO_STAGING",
+    "manifest_status": "DRAFT_REVIEW_ONLY",
+    "declared_routes": 11,
+    "eligible_routes": 9,
+    "explicitly_covered_paths": 102,
+    "changed_paths": 205,
+    "uncovered_paths": 103,
+    "ambiguous_paths": 0,
+    "source_ref_in_manifest": "f4e8a891aed8af86d5fd315d28750a0ac3a7372b",
+    "live_source_main": "6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5",
+    "destination_pin_matches_pr26": true,
+    "intake_detail": {
+      "rows": 61,
+      "byte_identical": 46,
+      "derived": 15
+    },
+    "intake_summary": {
+      "byte_identical": 47,
+      "derived": 14
+    },
+    "test_tree": {
+      "source": 38,
+      "destination": 19,
+      "same_path_blob_mode": 1,
+      "same_path_different": 3,
+      "source_only": 34,
+      "destination_only": 15
+    },
+    "workflows": [
+      {
+        "run": 43096752563,
+        "result": "CANCELLED"
+      },
+      {
+        "run": 43096752800,
+        "result": "CANCELLED"
+      },
+      {
+        "run": 43096752557,
+        "result": "CANCELLED"
+      },
+      {
+        "run": 43096752609,
+        "result": "CANCELLED"
+      },
+      {
+        "run": 43096752557,
+        "result": "CANCELLED"
+      }
+    ],
+    "staging_authorized": false
+  },
+  "limitations": [
+    "No dead-code deletion candidate is inferred from tree membership alone; reachability/build/import review remains required.",
+    "No source or destination files were changed, moved, renamed, deleted, copied or staged.",
+    "Private BLAZE_PROJECT_REGISTRY_v11_20261027.json and newer corrections were not retrieved; no Google Drive read connector was available and no v11 match was found in the Library search.",
+    "Master repository tests were not run; no Actions run was returned for the starting Master head.",
+    "Branch API metadata reports protected=false on inspected refs; effective branch/ruleset protection remains unverified."
+  ]
+}

@@ -1,3 +1,9 @@
+## PHX-MASTER UTC09 post-checkpoint — cross-role shared-path collisions (2026-12-02T09:24:57Z)
+
+The exact open role PR heads and CI remain as recorded in the UTC09 matrix above. A new exact-tree comparison found that #252 CORE, #289 RENTAL, #255 PISONET, #400 HARDWARE, #290 QA and #291 RELEASE branches carry divergent blobs for the shared aggregate files PROJECT_HANDOVER.md, docs/handover/CHANGE_LEDGER.md and docs/handover/CURRENT_STATE.md. The distinct blob counts are 8, 7 and 7 respectively. #289/#328 are a same-role RENTAL stack with identical aggregate handover blobs; their role-specific PHX_RENTAL_DEBUGGING.md differs. HARDWARE #400/#254/#283 also have four distinct versions across each firmware sketch. This is a merge-order/canonical-writer risk, not a proven semantic conflict. Owners must reconcile their own files; MASTER does not edit subsystem handovers. Full evidence: [UTC09 path-overlap report](PHX_MASTER_UTC09_20261202_BRANCH_TREE_AND_SHARED_PATH_OVERLAP_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC09 — exact role heads and CI (2026-12-02T09:00:43Z)
 
 | Role | PR | Exact head | Current returned CI / boundary |

@@ -1,3 +1,11 @@
+## PHX-MASTER UTC09 follow-up — cleanup inventory progress (2026-12-02T09:24:57Z)
+
+- Exact tree comparison confirms active v0.6 is not byte-identical to legacy development (78 changed shared paths; 273 added) or default main (87 changed shared paths; 136 main-only; 217 v0.6-only).
+- Current role PR heads contain divergent versions of three shared aggregate handover files across CORE, RENTAL, PISONET, HARDWARE, QA and RELEASE. Cleanup #266 MASTER track remains IN PROGRESS; checkbox stays unchecked.
+- No file is classified dead from tree membership alone. No subsystem source, move, rename or deletion was performed. See [UTC09 path-overlap report](PHX_MASTER_UTC09_20261202_BRANCH_TREE_AND_SHARED_PATH_OVERLAP_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC09 — status and blockers (2026-12-02T09:00:43Z)
 
 **Scope:** coordination/phoenix, architecture/interface contracts, migration provenance and integration matrices only. Strict NO CODEX. No subsystem source branch or COE destination file changed.

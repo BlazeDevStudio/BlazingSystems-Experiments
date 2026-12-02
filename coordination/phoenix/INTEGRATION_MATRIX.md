@@ -1,3 +1,14 @@
+## PHX-MASTER UTC09 follow-up — exact tree and shared-path collision inventory (2026-12-02T09:24:57Z)
+
+- Exact recursive tree counts: main/v0.6 = 1,765/1,846 files, 1,629 shared, 1,542 identical blob+mode, 87 different, 136 main-only, 217 v0.6-only; legacy-dev/v0.6 = 1,573/1,846, all 1,573 paths shared, 1,495 identical, 78 different, 273 v0.6-only; COE main/#26 = 2/207 files, 2 identical shared, 205 candidate-only.
+- Current open role PR trees reveal three cross-role aggregate handover paths with divergent blob identities: PROJECT_HANDOVER.md (9 PR heads / 8 blobs), docs/handover/CHANGE_LEDGER.md (8 / 7), docs/handover/CURRENT_STATE.md (8 / 7). These are path collisions, not adjudicated semantic conflicts. No canonical blob selected.
+- #289/#328 are a same-role RENTAL stack: identical aggregate handover blobs, but two different PHX_RENTAL_DEBUGGING.md blobs. HARDWARE #400/#254/#283 have distinct firmware sketch blobs; Hardware owns their reconciliation.
+- Exact role CI and COE #26 frozen state are recorded in [the UTC09 follow-up report](PHX_MASTER_UTC09_20261202_BRANCH_TREE_AND_SHARED_PATH_OVERLAP_AUDIT.md) and machine-readable [snapshot](PHX_MASTER_UTC09_20261202_PR_PATH_OVERLAP_AUDIT.json).
+- Cleanup #266 MASTER item remains unchecked. No dead-code classification, deletion, move, rename, source rewrite or migration staging is authorized by tree membership alone.
+- No Master repository tests or new Actions run; JSON parse/count invariants passed in-memory. PRODUCTION NO-GO.
+
+---
+
 ## PHX-MASTER UTC09 — exact-head integration and migration matrix (2026-12-02T09:00:43Z)
 
 ### HARDWARE #400 — exact Full failure
