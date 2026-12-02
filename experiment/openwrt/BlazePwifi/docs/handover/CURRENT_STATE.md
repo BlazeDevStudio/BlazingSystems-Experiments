@@ -3,17 +3,21 @@
 
 - **Task ID:** null — self-selected Hardware-owned test-contract correction; no numeric Master assignment.
 - **PR / branch:** #400 OPEN / DRAFT / UNMERGED; `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
-- **Starting PR HEAD:** `92353667d9356ca45f5d0a0ecb9bba10e258f613`.
-- **Observed failure:** Hardware Poll #46881880545, exact-source job 143462792698 failed because the `timestamp-copy-removed` injection modified the first timestamp copy (now in `snapshot()`) while the contract only required the legacy `drain()` copy; the mutation therefore escaped.
-- **Intent:** make the source contract require timestamp copying specifically inside the non-destructive `snapshot()` path and retarget the mutation to that exact function, without changing firmware behavior.
+- **Current PR HEAD:** `f2a2cda7e3d297bca67ee1232bcccdd837e8e9b3`; source/test commit after the initial correction.
+- **Original failure:** Poll #46881880545, exact-source job 143462792698, showed the `timestamp-copy-removed` mutation edited the first timestamp copy in `snapshot()` while the contract only asserted the legacy `drain()` copy; the mutation escaped.
+- **First correction attempt:** commit `f2a2cda7e3d297bca67ee1232bcccdd837e8e9b3` added snapshot-specific source assertions and separate snapshot/drain mutations. Poll #46884798539 exact-source job 143472993259 then FAILED in the new assertion with `NameError: unlock_token is not defined`; the quarantine contract and C++ host tests were skipped.
+- **Intent now:** define the board-specific snapshot unlock token, keep the timestamp-copy assertions scoped to `snapshot()`, and rerun exact-head Poll. No firmware runtime change is intended.
 - **Owned paths:** `coin_pulse_capture_source_contract.py`, `coin_pulse_capture_drain_mutations.py`, Hardware-owned handovers only.
-- **Hazards:** this is test-contract code around coin evidence preservation; do not weaken checks, alter controller APIs, enable coin/relay, or claim flash durability.
-- **Success proof:** exact-head Poll must reject the snapshot timestamp-removal mutation and proceed through quarantine contract and host tests; Full remains separately subject to controller parity.
-- **Failure proof:** any escaped mutation, source-contract false pass, or exact-head Poll failure leaves this item FAILED/BLOCKED.
-- **Rollback:** revert only the two test-contract file changes; no device or runtime state changes are involved.
-- **Status:** IN_PROGRESS; no fix or passing result claimed yet.
+- **Hazards:** do not weaken the contract, alter controller APIs, enable coin/relay, or claim LittleFS flash durability.
+- **Success proof:** exact-head Poll rejects both snapshot and drain timestamp-removal mutations, then completes quarantine contract and both-board host queue tests.
+- **Failure proof:** any escaped mutation, assertion error, or exact-head Poll failure leaves this task FAILED/BLOCKED.
+- **Rollback:** revert only the test-contract changes; no device or runtime state is affected.
+- **Status:** IN_PROGRESS; no fix or passing result claimed.
+- **Next exact action:** set `unlock_token` from ESP32/ESP8266 board semantics, commit, then inspect exact-source and PSA job logs.
 
 <!-- PHX-HW-20261202T12Z-SNAPSHOT-TIMESTAMP-MUTATION-001:END -->
+
+
 
 <!-- PHX-HW-20261202T11Z-IDLE-POLL-FIRST-EDGE-HOST-REGRESSION-001:STATE:START -->
 ## PHX-HARDWARE UTC11 — idle synchronous-poll first-edge regression (CI VERIFIED / FULL BLOCKED)
