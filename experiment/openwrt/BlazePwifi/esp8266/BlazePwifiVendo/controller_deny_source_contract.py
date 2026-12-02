@@ -145,6 +145,7 @@ def verify_mutations(source: str, board: str) -> int:
     expect_rejected("receipt-disposition-enabled", source.replace("kControllerReceiptDispositionEnabled=false;", "kControllerReceiptDispositionEnabled=true;", 1), board)
     expect_rejected("coin-branch-gate-removed", source.replace("if(kControllerReceiptDispositionEnabled && controllerEnabled", "if(controllerEnabled", 1), board)
     expect_rejected("clear-helper-gate-removed", replace_function(source, "bool clearPending(", "if(!kControllerReceiptDispositionEnabled){", "if(false){", board, "clear-helper-gate-removed"), board)
+    expect_rejected("clear-helper-side-effect-before-deny-return", replace_function(source, "bool clearPending(", "if(!kControllerReceiptDispositionEnabled){", "if(!kControllerReceiptDispositionEnabled){bp_pending_sequence_abandon(&pendingSequenceState);", board, "clear-helper-side-effect-before-deny-return"), board)
     expect_rejected("transport-coin-allowed", replace_function(source, "String post(", 'strcmp(action.c_str(),"poll")!=0', 'strcmp(action.c_str(),"poll")!=0 && strcmp(action.c_str(),"coin")!=0', board, "transport-coin-allowed"), board)
     expect_rejected("transport-allowlist-removed", replace_function(source, "String post(", 'if(strcmp(action.c_str(),"register")!=0 && strcmp(action.c_str(),"poll")!=0){', "if(false){", board, "transport-allowlist-removed"), board)
     expect_rejected("deny-coin-enabled", replace_function(source, "void denyRemoteControl()", "coinEnabled=false;", "coinEnabled=true;", board, "deny-coin-enabled"), board)
@@ -154,7 +155,7 @@ def verify_mutations(source: str, board: str) -> int:
     loop = extract_function(source, "void loop()")
     expect_rejected("poll-response-applied", source.replace(loop, loop.replace('(void)post("poll");', '(void)post("poll");\n      applyRemoteConfig(String());', 1), 1), board)
     expect_rejected("clear-call-outside-disabled-branch", source.replace(loop, loop.replace("if(setupApOn", "clearPending(true);\n  if(setupApOn", 1), 1), board)
-    return 11
+    return 12
 
 
 def main() -> int:
