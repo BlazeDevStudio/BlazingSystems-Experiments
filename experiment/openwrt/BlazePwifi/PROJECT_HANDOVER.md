@@ -2782,3 +2782,19 @@ No financial/API/journal/migration/signer/witness/relay/coin-admission behavior 
 
 **Next:** verify exact post-handover Poll/Native/Full; await CORE authenticated response contract and QA parity review.
 <!-- PHX-HW-20261202T07Z-CAPTURE-DRAIN-OUTPUT-PRESERVATION-001:END -->
+
+
+<!-- PHX-HW-20261202T07Z-CAPTURE-STATUS-POINTER-GUARD:START -->
+## PHX-HARDWARE UTC07 — drain status-pointer null safety (IN PROGRESS)
+
+- **Role:** PHX-HARDWARE; **Task ID:** null (self-selected, reversible test-contract coverage; no Master task ID assigned).
+- **PR/branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), `phoenix/hw-deny-only-controller-restack-20261202-utc05`; current parent `657d8049e0e873b6543f3953add547793f511b5b`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Scope:** ESP8266/ESP32 `CoinPulseCapture::drain()` null status-output arguments; Hardware-owned source contract, failure-injection mutations, native host tests and this role's handovers only.
+- **Observed implementation:** both headers currently return before acquiring the queue lock when `count == nullptr || overflow == nullptr`. The source contract and host harness do not yet prove that either null pointer leaves queued timestamps intact. This is a test-coverage gap, not a confirmed runtime defect.
+- **Planned RED:** add separate host cases for null `count` and null `overflow` output pointers, then add a mutation that removes/weakens the early guard. Expected RED is acceptance of the unsafe mutation by the current source contract; no production firmware behavior is changed by the test-only step.
+- **Fix plan:** require the exact OR guard before queue locking/consumption and keep the host retry assertions. If the tests expose a real source defect, fix only the Hardware-owned header(s), preserving DENY-only admission and relay-off behavior.
+- **Validation plan:** exact-head Hardware Poll, Native synthetic and Full; report controller parity separately and do not alter CORE/QA-owned producer or assertions.
+- **Safety:** no API, finance, journal, migration, signer, witness, relay, positive coin-admission, release, flash or device-reset change. Physical GPIO, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+
+**Status:** IN_PROGRESS — marker committed before the new test/contract edits. No new test result is claimed yet.
+<!-- PHX-HW-20261202T07Z-CAPTURE-STATUS-POINTER-GUARD:END -->
