@@ -63,5 +63,5 @@ def verify_admission_mutations(source: str, header: str, board: str, tracked_exp
         )
 
     return_mutations = verify_fail_closed_return_mutations(source, header, board, tracked_expect_rejected)
-    if return_mutations < 9:
-        raise AssertionError(f"{board}: expected snapshot/ack and seven disposition branch return mutations, got {return_mutations}")
+    if return_mutations < 11:
+        raise AssertionError(f"{board}: expected snapshot/ack, seven disposition branch, and two quarantine persistence mutations, got {return_mutations}")
