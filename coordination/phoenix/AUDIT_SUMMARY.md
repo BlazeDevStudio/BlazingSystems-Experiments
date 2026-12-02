@@ -1,3 +1,14 @@
+## PHX-MASTER UTC06 — status and blockers (2026-12-02T06:35:58Z)
+
+**Master role:** coordination/phoenix, architecture/interface contracts, provenance and integration matrices only. No subsystem source branches changed. Strict NO CODEX.
+
+- Master branch started at `6d6439df863f4b1edfb03daa14541081acbb8e44`; PR #288 was OPEN / DRAFT / UNMERGED, base main@`f4e8a891aed8af86d5fd315d28750a0ac3a7372b`, one unrelated commit behind live main `6be5d19b...`. No rebase, retarget or merge.
+- 13/13 read-only live-data assertions passed for branch pins, PR state, route coverage, intake mismatch, test states and checkpoint deduplication. These are connector-side audit assertions, NOT the repository Python test suite.
+- Master repository tests were NOT RUN; Master HEAD had no GitHub Actions runs returned. Exact role-owned CI is listed in ROLE_ASSIGNMENTS.md. Source/tree inspection is not reported as test execution.
+- Branch API metadata reports `protected=false` for Experiments main, legacy development, active v0.6 and Master; repository rulesets list is empty. Detailed classic protection read returned 403, so repository administrator must independently verify effective policy.
+- Cleanup #266 remains OPEN / 0-of-7. Financial #31/#32, physical acceptance #34 and witness #43 remain OPEN.
+- Private Drive registry v11/newer corrections NOT RECOVERED. No Google Drive read connector is exposed.
+- PRODUCTION NO-GO: protected independent signing/anti-rollback witness, crash-atomic durable financial state, reversible v1→v2 migration, independent QA, native acceptance, 150 real power cuts, 30-device/24-hour soak and owner-authorized release gates are not independently verified.
 ## PHX-MASTER UTC05 post-checkpoint correction — #400 terminal Full matrix (2026-12-02T05:52:50Z)
 
 - Current HARDWARE #400 head 0b350bbf35c306f7d261cc77c063aa5321d3c193, base #398@cbe8e2f. One handover-only commit after d76aa4ce; four handover docs changed, no source/test change.

@@ -1,3 +1,7 @@
+# PHX-MASTER latest scheduled audit
+
+- [UTC06 — HARDWARE #400 exact-head CI, COE #26 route/intake recount and live role CI](PHX_MASTER_UTC06_20261202_HW400_COE26_INTAKE_RECOUNT_AND_ROLE_CI_AUDIT.md) — 2026-12-02 06:35 UTC. Master coordination only; PR #288 remains draft; COE #26 frozen; production NO-GO.
+
 ## UTC05 post-checkpoint correction — HARDWARE #400 current head (2026-12-02T05:52:50Z)
 
 - [UTC05 full audit](PHX_MASTER_UTC05_20261202_HW400_DENY_ONLY_CONTRACT_COE26_REVALIDATION.md)

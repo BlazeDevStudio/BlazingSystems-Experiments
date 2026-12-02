@@ -1,3 +1,19 @@
+## PHX-MASTER UTC06 — live role heads and exact-head CI (2026-12-02T06:35:58Z)
+
+| Role | Current owned draft | Exact head | Exact-head CI / state |
+|---|---|---|---|
+| CORE | [#252](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/252) | `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; CORE remains reserved to its separate continuation |
+| RENTAL | [#289](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/289) | `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 PASS; native-auth #43653329235 PASS |
+| RENTAL | [#328](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/328) | `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API21/23 #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS |
+| PISONET | [#255](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/255) | `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED |
+| HARDWARE | [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400) | `f7dc0ea2ee5b8c04c79a0d4169df2052a5593863` | Poll #46823891881 PASS 3/3; Native #46823891905 PASS LAB ONLY; Full #46823891889 FAIL at Controller protocol parity after 14/14 target builds PASS |
+| QA | [#290](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/290) | `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic #43633486963 PASS; native COM NOT INVOKED |
+| QA | [#292](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/292) | `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head workflow run returned |
+| RELEASE | [#291](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/291) | `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head workflow run returned; mergeable=false |
+
+**Branch refs re-read:** Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`; Master `6d6439df863f4b1edfb03daa14541081acbb8e44`. COE main is `a6513ab4412b4c014eee2863e45cbe32d06cb243`.
+
+CORE source and its automation were not touched. CORE remains reserved under the user's separate-owner instruction. No competing worker was started.
 ## PHX-MASTER UTC05 post-checkpoint correction — HARDWARE #400 terminal matrix (2026-12-02T05:52:50Z)
 
 - HARDWARE #400 advanced by one handover-only commit from d76aa4ce to current docs head 0b350bbf35c306f7d261cc77c063aa5321d3c193; base remains #398@cbe8e2f91178982865333366b93dbff1088003fb. Exact compare: 1 ahead / 0 behind, four handover documents changed, no firmware/test source changed.

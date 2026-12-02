@@ -1,3 +1,12 @@
+## PHX-MASTER UTC06 — route and storage gate (2026-12-02T06:35:58Z)
+
+- Live route manifest blob `e4db324315a1b3543fec17a148fbf960170fcb29` remains `DRAFT_REVIEW_ONLY`; PHX-MASTER source is `coordination/phoenix/`, destination target is null.
+- Manifest source pin `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` does not match Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`. Destination candidate pin matches COE PR #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- Recomputed PR #26 coverage: 102/205 covered, 103 uncovered, 0 ambiguous. No manifest route was changed. Broad/manual mappings remain non-copy-safe.
+- SOURCE_INTAKE detail is 46 identical / 15 derived while its summary says 47 / 14. The source commit and destination branch fields do not match the live source main/current PR branch. Destination test identity and legal review are incomplete; five destination CI workflows are CANCELLED.
+- Source/destination project LICENSE blob matches exactly; one representative portal runtime file is identical across historical source, live source main and destination; derived auth logic differs and needs a reviewed diff plus real-router evidence. This is a provenance sample, not full import approval.
+- Google Drive read connector is not available in this runtime; exact private `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections remain NOT RECOVERED. Library search did not locate v11. No older registry substituted; no private IDs or registry contents disclosed.
+- No new mirror folder, artifact, destination file or private registry record was created or modified.
 ## PHX-MASTER UTC05 post-checkpoint correction — Hardware stack ownership (2026-12-02T05:52:50Z)
 
 - HARDWARE #400 is current at 0b350bbf35c306f7d261cc77c063aa5321d3c193, based on #398@cbe8e2f. Its latest one-commit successor to d76aa4ce changes four Hardware handover documents only; firmware and source-test blobs are unchanged.

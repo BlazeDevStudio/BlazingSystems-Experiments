@@ -1,3 +1,9 @@
+## 7.76 — UTC06 controller deny boundary and migration provenance (2026-12-02T06:35:58Z)
+
+HARDWARE #400 current docs head `f7dc0ea2ee5b8c04c79a0d4169df2052a5593863` retains the deny-only controller consumer gate. Poll is register/poll-only; receipt/disposition authority remains disabled; pending clear remains guarded; coin/relay remain denied. Exact Full run #46823891889 fails Controller protocol parity after 14/14 target/platform builds pass. The main `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`, absent from both candidate sketches. CORE owns the authenticated producer contract/golden vectors, QA owns independent parity, and HARDWARE owns consumer firmware. No placeholder field or parity weakening is authorized by this coordination record.
+
+COE PR #26 remains DRAFT_REVIEW_ONLY / FROZEN / NO STAGING. The Master route target remains null. Live source pin, intake aggregate, test identities and complete license review remain unresolved; no destination write or migration is authorized.
+
 ## 7.70 — denied-admission captured pulse must latch outputs off and return before pending/credit processing (2026-12-02T02:18:09Z)
 
 **Scope:** PHX-MASTER interface contract only. No Hardware source, QA assertion, CORE producer, financial schema or owner branch is modified by this section.

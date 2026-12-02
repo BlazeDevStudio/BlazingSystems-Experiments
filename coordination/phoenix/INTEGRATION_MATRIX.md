@@ -1,3 +1,24 @@
+## PHX-MASTER UTC06 — exact-head integration reconciliation (2026-12-02T06:35:58Z)
+
+### HARDWARE #400
+
+- Current PR head `f7dc0ea2ee5b8c04c79a0d4169df2052a5593863`, based on #398@`cbe8e2f91178982865333366b93dbff1088003fb`; firmware source commit `beaf4f28f96ac0995a380468b72f5b36651c2966`.
+- Poll [#46823891881](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46823891881) PASS 3/3; Native synthetic [#46823891905](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46823891905) PASS LAB ONLY.
+- Full [#46823891889](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46823891889) terminal FAIL at Controller protocol parity (validation job `143264163212`, step 14) after 14/14 target/platform jobs PASS. Downstream update/simulation/sign/release/publication stages skipped.
+- Main controller parity test blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires `config_revision`; current candidate ESP8266/ESP32 sketch blobs `f53e10982269c926c71898738531ecd6083bf208` / `667d8b54421e3fc1133ce15445c4967bf872c948` contain zero occurrences. CORE owns authenticated producer semantics/golden vectors; QA owns parity assertions; HARDWARE owns consumer firmware. No placeholder field or weakened assertion.
+- Coin and relay remain DENIED. Native synthetic is LAB ONLY, not physical acceptance.
+
+### COE #26 — frozen, no staging
+
+- COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 head `b382d233ff06c8791b1028bed3c617cc7b670d12`, branch `integration/ecosystem-nonproprietary-candidate-20261111`, base main at the same SHA.
+- `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29`: 11 routes, status `DRAFT_REVIEW_ONLY`, PHX-MASTER target null. Its source pin `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` is stale against live Experiments main `6be5d19b...`; destination candidate pin matches PR #26.
+- Exact PR #26 path recount: 205 changed paths; 102 covered by 9 eligible routes; 103 uncovered; 0 ambiguous.
+- `SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f`: 61 runtime rows actually classify as 46 byte-identical / 15 derived, while aggregate summary says 47 / 14 (one-row contradiction). Historical source pin is `6d4c9b487af4d768c4d7627654d119417fcc6e00`; recorded destination branch `feature/pisowifi-cleanup-stabilization` is stale against the live PR branch.
+- Test identity: 4 original rows (2 derived cleanup, 2 byte-identical); 15 derived tests (11 NOT_RUN, 4 PENDING_CI_RUN). Destination test directory has 19 entries; historical source test directory has 143 entries and current main has 38 entries. This is not proof of complete test import.
+- Project MIT LICENSE blob matches source/destination `1ee55b94183417be977ca287cd7391f9a6f7e721`. Portal JSON is byte-identical at historical source, live main and destination (`96d549c10713afbe408ed1a36df915c0f2519448`). A derived `auth.sh` is not byte-identical (source `ecf2f1e8...`, destination `872385df...`) and requires reviewed diff/test evidence. Vendor license/notice files are present in the intake; full legal review remains incomplete.
+- All five candidate workflows remain CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632.
+
+No destination staging, copy, move, overwrite, route repin or source migration occurred.
 ## PHX-MASTER UTC05 post-checkpoint correction — current HARDWARE head and terminal Full result (2026-12-02T05:52:50Z)
 
 | Integration surface | Exact current ref | Current evidence | Disposition |
