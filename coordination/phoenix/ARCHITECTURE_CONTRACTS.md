@@ -3824,3 +3824,17 @@ At current HARDWARE #397 head `5bad42f6e16aeef221e67accf6f0f4c7cba54deb`, exact-
 ## 7.73 — #397 latest docs-head Full still fails Controller parity after 14/14 targets (UTC01)
 
 At current HARDWARE #397 head `c87a0a58564a35fdcfd4dcdaa62f440a7604df0c`, Poll #46791571235 PASS 3/3 and Native synthetic #46791571117 PASS. Full #46791571240 is terminal FAILURE at Controller protocol parity step 14 after mandatory handover freshness and preceding validation pass. Exact job readback confirms 14/14 target/platform jobs PASS; downstream update/simulation/sign/release/publication gates are skipped. Current Hardware handover/PR description still records predecessor #5bad42f6 and a 13/14 in-progress snapshot; Hardware owns the correction. This is not hardware acceptance or production readiness. QA owns parity assertion; CORE owns authenticated producer semantics; HARDWARE owns source and handover.
+
+
+## 7.74 — #398 branch-return regression guard is CI-verified; controller parity remains blocked (2026-12-02T03:40:16Z)
+
+HARDWARE PR #398 is OPEN / DRAFT / UNMERGED at docs head `3ec0f6db04cf4fc00a6ccfd0afec4dc3f6981c8a`, source/test head `c1326304e49cb8bb1b193d416550c1f66defb9d8`, functional source-contract fix `4f8dc171e10e56f5f5fac7f9d1bdbf3226ed3295`, stacked on exact #397 base `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`.
+
+The Hardware-owned source contract now requires every `failClosedCoinCapture()` call in `processCapturedCoinPulses()` to be followed by `return;` before the branch closes. Its mutation harness rejects seven return-removal mutations on each board. Exact-source evidence in the #398 PR body reports 64/64 mutations rejected, blocked-poll model 5 cases, drain-race model 1 case, and bounded C++ queue host compile/run for ESP8266 and ESP32 PASS. Poll #46798469906 and #46798477183 each PASS 3/3.
+
+Full #46798477353 is terminal FAIL at Controller protocol parity, validation job 143179927088 step 14. Android retry job 143179880297 completed PASS; the exact run's target/platform matrix is 14/14 PASS after retry. Update bundle, simulations, signing handoff, release and publication remain skipped.
+
+The failing script is unchanged from Experiments main: `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires the literal `config_revision` in both candidate sketches. At #398 head, ESP8266 blob `979f5620dc360c3f705a8892b125ff4c8a00c01f` and ESP32 blob `35f98c19d7661e2e8684b8036a5d36acf6e250c6` each contain zero occurrences; the current-main sketch blobs contain one each. This is a lexical assertion only, not a complete authenticated protocol contract.
+
+**Ownership:** PHX-CORE owns authenticated register/poll/coin response semantics and golden vectors; PHX-QA owns independent semantic/deny-only assertions; PHX-HARDWARE owns firmware consumers and its PR/handovers; PHX-MASTER records the cross-role interface boundary only. Do not add a placeholder field or weaken the assertion. The current-boot fail-closed latch is not a durable quarantine record or replay-safe financial evidence. Coin/relay remain DENIED; physical acceptance NOT TESTED; production NO-GO.
+

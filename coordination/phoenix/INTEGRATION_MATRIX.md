@@ -532,3 +532,15 @@ HARDWARE advanced #397 one handover-only commit from `5bad42f6e16aeef221e67accf6
 - The current Hardware handover and PR description still stop at the prior `5bad42f6` run and its in-progress 13/14 snapshot. The current `c87a0a58` Full run's terminal 14/14 target result is not yet recorded there. HARDWARE owns the next append-only handover/PR-body correction; MASTER does not edit Hardware files.
 
 The parity failure remains QA/CORE-owned. #397's denied-pulse latch remains current-boot-only and non-durable; no quarantine record, credit, ACK, controller API or financial schema was added. Physical acceptance remains NOT TESTED.
+
+
+## PHX-MASTER UTC03 — COE #26 exact route and intake revalidation (2026-12-02T03:40:16Z)
+
+- Live refs: Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- Current `OWNERSHIP_ROUTES.json` blob `e4db324315a1b3543fec17a148fbf960170fcb29`: 11 routes, `DRAFT_REVIEW_ONLY`, PHX-MASTER target `null`; source_ref `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` is stale versus live Experiments main. Destination pin matches PR #26. The broad Rental route remains manual-file-mapping-only with copy forbidden.
+- Recomputed against all 205 changed PR #26 paths: 102 explicit non-broad route matches, 103 uncovered, 0 ambiguous. COE candidate tree contains 286 entries. No route or destination change is authorized.
+- Current `Pisowifi/SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` still pins historical source commit `6d4c9b487af4d768c4d7627654d119417fcc6e00` and destination branch `feature/pisowifi-cleanup-stabilization`, while live PR #26 uses `integration/ecosystem-nonproprietary-candidate-20261111`. It declares 47 byte-identical / 14 derived, but its 61 runtime rows classify 46 byte-identical / 15 derived. Destination admission/full CI/hardware/release authorization flags remain false in the existing intake record.
+- Exact PR #26 head workflows #43096752563 (Rental), #43096752800 (Hardware), #43096752557 (PisoWiFi), #43096752609 (case-collision), and #43096752632 (Pisonet) are all CANCELLED.
+- Previous exact-tree/test/license findings remain open; this activation did not repeat the full recursive source-vs-destination blob/license/test inventory. Do not interpret this route/intake refresh as import completeness.
+- Decision: FROZEN / NO STAGING. No copy, move, overwrite, cherry-pick, rebase, route repin or destination write.
+

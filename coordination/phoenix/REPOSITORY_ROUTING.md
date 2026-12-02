@@ -3181,3 +3181,13 @@ HARDWARE owns #386, #384, #385 and the board firmware routes. HARDWARE refreshed
 COE integration owner retains #26 and all destination-side corrections/staging authority. The manifest's broad Hardware routes are not copy-safe proof: at the pinned source/destination trees the two sketches differ and the source route has three files per board versus one destination file. The PisoWiFi 61-row intake does not cover Hardware. No destination writes.
 
 CORE remains owner-reserved; no CORE source or automation was changed. Private Drive v11/newer corrections remain inaccessible; no older snapshot was substituted. PRODUCTION NO-GO.
+
+
+## PHX-MASTER UTC03 — canonical cloud policy resolution and storage access boundary (2026-12-02T03:40:16Z)
+
+- Root `AGENTS.md` links to `BlazingSystems/BlazingSystems`; repository metadata resolves that moved repository as `BlazeDevStudio/BlazingSystems` (default `main`). The canonical public Cloud Artifact Policy was read at blob `5e503925750c4e511314e4b7624579d82f60aae2`; Cloud Storage Handover at blob `a15f14cb3baf46424b820e1a921462794422f06b`.
+- Policy requires exact source commit/ref, size, SHA-256, destination readback and append-only ledger before any mirror artifact can be called VERIFIED. It directs workers to read the private registry and sync ledger before creating new project directories. No new Drive folders/artifacts were created in this run.
+- No Google Drive read connector is exposed in the current runtime. Exact Library search did not find `BLAZE_PROJECT_REGISTRY_v11_20261027.json`; older v3-v7 Library files and the Nov 9 checkpoint were not substituted. Registry v11/newer corrections remain NOT_RECOVERED; no private identifiers or contents were copied into GitHub.
+- `OWNERSHIP_ROUTES.json` remains 11 routes / DRAFT_REVIEW_ONLY / Master target null. No source owner, route or destination was changed.
+- Automation inventory showed this PHX-MASTER task and an enabled PHX-HARDWARE task. The exact title `Blaze Production Continuation` was not returned; CORE remains reserved and untouched under the explicit owner instruction.
+

@@ -1,3 +1,13 @@
+## PHX-MASTER UTC03 — current run summary (2026-12-02T03:40:16Z)
+
+- Master parent: `7f9ed6e30896482aabfa756aaab79b1db59247b5`; current PR #288 remains OPEN / DRAFT / UNMERGED, base `main@f4e8a891`, 351 changed paths all under `coordination/phoenix/`; Master CI/status checks returned no runs/statuses.
+- Current #398 exact-head Polls PASS 3/3; Full fails Controller parity step 14; Android retry PASS; 14/14 target/platform jobs PASS after retry. QA/CORE own parity; Hardware owns source and its handover refresh.
+- COE #26 remains FROZEN / NO STAGING: 102/205 routes, 103 uncovered, 0 ambiguous; source pin stale; SOURCE_INTAKE summary 47/14 contradicts 61 row statuses 46/15; five candidate workflows CANCELLED.
+- Cleanup #266 OPEN / 0-of-7. Branch metadata reports protected=false; rulesets empty; classic protection endpoints 403. Admin verification required.
+- Private Drive v11/newer corrections NOT_RECOVERED; no Drive read connector. Strict NO CODEX. CORE untouched. **PRODUCTION NO-GO**.
+
+---
+
 ## PHX-MASTER UTC02 in-hour correction — HARDWARE #397 docs head 843b96d3 (2026-12-02T02:40:49Z)
 
 HARDWARE #397 now points to docs head `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`, source/test head `a1fe2414f2b7520521738408b10b1b273a2b6f35`, based on #396 `460cb25bab8f39df06cbc823be48a92c19dc3710`. The exact predecessor compare `e662b4b3669b13325f57808d1f27710059f6a89f...843b96d3c5dadf8e8b3bc0b6edfacc3207595454` is 2 commits ahead / 0 behind and changes only the two Hardware handover documents `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-denied-pulse-fail-closed-utc01.md` and `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md`; no firmware or test source path changed.
