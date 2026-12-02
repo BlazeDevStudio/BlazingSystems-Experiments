@@ -1,18 +1,19 @@
 <!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:START -->
-## PHX-HARDWARE UTC14 — IN PROGRESS: quarantine append/ack return guard regression
+# PHX-HARDWARE UTC14 — quarantine append/ack return guard (TEST-FIRST RED REPRODUCED / FIX IN PROGRESS)
 
 - **Role / task:** PHX-HARDWARE; task ID null (no numeric Master assignment).
-- **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / #400 OPEN / DRAFT / UNMERGED.
+- **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
 - **Branch / base:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Starting HEAD:** `e17685709f77adb483b02b142db7b923927b4857`.
-- **Intent:** close a proven source-contract gap: the current contract checks that local quarantine append appears before queue acknowledgement, but does not require append failure to return false or require acknowledgement failure to propagate.
-- **Affected paths:** `coin_pulse_capture_source_contract.py`, `coin_pulse_capture_fail_closed_mutations.py`, and canonical Hardware handovers only.
-- **Hazards / exclusions:** test-contract-only; no runtime `.ino/.h`, controller API, coin admission, relay, finance, replay, signer, witness, migration, device or production state changes.
-- **Success proof:** first run the new guard-removal mutations against the unchanged contract and preserve the expected RED; then strengthen the source contract and require both mutations to be rejected on ESP8266 and ESP32; run exact-head Poll and record Full independently.
-- **Failure proof:** if either unsafe mutation is accepted after the contract change, or exact-head Poll fails, retain the failure evidence and keep PR #400 DRAFT.
-- **Rollback:** revert only the isolated test-contract commits; no hardware or persistent business state is touched.
-- **NEXT EXACT ACTION:** add append-failure and acknowledgement-result failure injections to the fail-closed mutation module, then run the exact-head Poll workflow.
+- **Test-first commit:** `05a2fd5f5237237a94b5645eb4db6313801b2a8b`.
+- **Starting source baseline:** `e17685709f77adb483b02b142db7b923927b4857`; IN_PROGRESS marker commit `ad3694bf93d406308dc72224620cd8e74c59b9a8`.
+- **Proven gap:** `persistCapturedCoinQuarantine()` currently checks that append appears before acknowledgement, but the source contract does not require a failed append to return false or require the acknowledgement result to be propagated. Removing the append failure guard therefore remains accepted by the existing contract.
+- **Test-first RED:** Poll [#46906366779](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46906366779), exact-source job `143549514305`, FAILED as intended on ESP8266 with `unsafe capture mutation was accepted: quarantine-append-failure-not-propagated`. This is an expected negative-test discovery, not a runtime firmware failure.
+- **Actual test changes:** added two mutations: ignored quarantine append failure and ignored queue acknowledgement result; raised the expected per-board fail-closed mutation count from 9 to 11. The contract has not yet been corrected.
+- **Safety:** test-only; no runtime `.ino/.h`, controller API, coin admission, relay, finance, replay, signer, witness, migration, device or production state changed.
+- **NEXT EXACT ACTION:** require the append-failure return guard and propagated `coinPulseCapture.acknowledge()` result in `coin_pulse_capture_source_contract.py`, then prove both mutations are rejected on both boards with exact-head Poll.
 <!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:END -->
+
+
 
 <!-- PHX-HW-20261202T14Z-WORKFLOW-DIAGNOSTIC-TERMINOLOGY-001:START -->
 # PHX-HARDWARE UTC14 — truthful quarantine workflow terminology (SCOPED CI VERIFIED / FULL PARITY FAILED / PRODUCTION NO-GO)
