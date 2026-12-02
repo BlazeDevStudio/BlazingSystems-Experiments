@@ -1,3 +1,16 @@
+## PHX-MASTER UTC02 in-hour correction — HARDWARE #397 docs head 843b96d3 (2026-12-02T02:40:49Z)
+
+HARDWARE #397 now points to docs head `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`, source/test head `a1fe2414f2b7520521738408b10b1b273a2b6f35`, based on #396 `460cb25bab8f39df06cbc823be48a92c19dc3710`. The exact predecessor compare `e662b4b3669b13325f57808d1f27710059f6a89f...843b96d3c5dadf8e8b3bc0b6edfacc3207595454` is 2 commits ahead / 0 behind and changes only the two Hardware handover documents `experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-denied-pulse-fail-closed-utc01.md` and `experiment/openwrt/BlazePwifi/docs/handover/CHANGE_LEDGER.md`; no firmware or test source path changed.
+
+- Push Poll [#46795446653](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46795446653) and PR Poll [#46795449501](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46795449501): **PASS 3/3**.
+- Native synthetic [#46795449412](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46795449412): **PASS** (synthetic only).
+- Full [#46795449593](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46795449593): **terminal FAIL** at Controller protocol parity, validation job `143168432354`, step 14, after **14/14 target/platform jobs PASS**. CI-0701 and handover freshness pass; update/simulation/sign/release/publication jobs are skipped.
+- HARDWARE's PR #397 body records this exact current head and CI. The predecessor `e662b4b3` runs are not current-head evidence. QA owns deny-only parity assertions; CORE owns authenticated controller producer semantics/golden vectors; HARDWARE owns firmware and handovers. The denied-pulse latch is current-boot-only, not durable financial evidence. Coin/relay remain DENIED; physical acceptance NOT TESTED.
+
+This correction supersedes the #397 current-head/CI lines in the following 02:18 snapshot only; earlier entries remain historical. COE #26 route coverage and staging disposition are unchanged.
+
+---
+
 ## PHX-MASTER UTC02 — exact route coverage, intake mismatch and no-staging revalidation (2026-12-02T02:18:09Z)
 
 | Exact ref | SHA |
