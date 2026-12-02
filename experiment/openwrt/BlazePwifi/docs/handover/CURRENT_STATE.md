@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:START -->
+## PHX-HARDWARE UTC14 — IN PROGRESS: quarantine append/ack return guard regression
+
+- **Role / task:** PHX-HARDWARE; task ID null (no numeric Master assignment).
+- **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / #400 OPEN / DRAFT / UNMERGED.
+- **Branch / base:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Starting HEAD:** `e17685709f77adb483b02b142db7b923927b4857`.
+- **Intent:** close a proven source-contract gap: the current contract checks that local quarantine append appears before queue acknowledgement, but does not require append failure to return false or require acknowledgement failure to propagate.
+- **Affected paths:** `coin_pulse_capture_source_contract.py`, `coin_pulse_capture_fail_closed_mutations.py`, and canonical Hardware handovers only.
+- **Hazards / exclusions:** test-contract-only; no runtime `.ino/.h`, controller API, coin admission, relay, finance, replay, signer, witness, migration, device or production state changes.
+- **Success proof:** first run the new guard-removal mutations against the unchanged contract and preserve the expected RED; then strengthen the source contract and require both mutations to be rejected on ESP8266 and ESP32; run exact-head Poll and record Full independently.
+- **Failure proof:** if either unsafe mutation is accepted after the contract change, or exact-head Poll fails, retain the failure evidence and keep PR #400 DRAFT.
+- **Rollback:** revert only the isolated test-contract commits; no hardware or persistent business state is touched.
+- **NEXT EXACT ACTION:** add append-failure and acknowledgement-result failure injections to the fail-closed mutation module, then run the exact-head Poll workflow.
+<!-- PHX-HW-20261202T14Z-QUARANTINE-ACK-RETURN-GUARD-001:END -->
+
 <!-- PHX-HW-20261202T14Z-WORKFLOW-DIAGNOSTIC-TERMINOLOGY-001:START -->
 # PHX-HARDWARE UTC14 — truthful quarantine workflow terminology (SCOPED CI VERIFIED / FULL PARITY FAILED / PRODUCTION NO-GO)
 
