@@ -60,3 +60,53 @@ The first exact-source run on docs head f1ff5df had 80 actual CAPTURE_MUTATION_R
 The first dynamic wrapper counted direct mutation callsites but did not count the seven fail-closed-return mutations per board because verify_fail_closed_return_mutations was still passed the original expect_rejected callback. Commit 57604efd65589a39eb6a80c888628c921f55a13b passes tracked_expect_rejected into that helper, so the count should include both direct and helper-generated rejections. This commit has not yet been tested; prior aggregate counts 76 and 66 are explicitly superseded as count-implementation defects, while their actual log lines (80) remain historical.
 
 Next: run exact-head Poll, Native and Full on the post-handover docs head and require aggregate count = actual rejection lines = 80.
+
+
+## UTC09 — terminal exact-head CI
+
+Source/test head: 57604efd65589a39eb6a80c888628c921f55a13b. Tested documentation head: b2e9275f139cc1b2fb0a06844dce146316c72322.
+
+### Poll
+
+- [Run 46856280087](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280087): **3/3 PASS**.
+- Exact-source job 143373561392 PASS; ESP32 PSA 3.3.13 job 143373561826 PASS; ESP32 PSA 4.0.0 job 143373562163 PASS.
+- Exact-source log summary is **80**; independent count of CAPTURE_MUTATION_REJECTED lines is also **80**, split **40 ESP8266 + 40 ESP32**.
+- New mutations drain-clears-overflow-latch-on-invalid-output and drain-clears-overflow-before-output-copy are rejected on both boards.
+- Host tests: ESP8266 16 scenarios; ESP32 14 scenarios. Blocked-poll model 5 cases; drain-race model 1 case.
+
+### Native synthetic
+
+- [Run 46856280319](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280319), job 143373670843: PASS / SIMULATED / LAB ONLY. This is not physical storage or accounting acceptance.
+
+### Full integration
+
+- [Run 46856280152](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280152): terminal FAILURE.
+- CI-0701 job 143373725636 PASS; mandatory handover freshness PASS; validation job 143374157831 fails at step 14, Controller protocol parity.
+- All 14/14 target/platform builds passed:
+  - ESP8266 143374157784
+  - ESP32 143374157849
+  - x86_64 143374157868
+  - Orange Pi One 143374157904
+  - Orange Pi Zero 3 143374157913
+  - Android 143374157929
+  - Ruijie 143374157938
+  - Orange Pi PC2 143374157956
+  - Orange Pi Zero 143374157959
+  - Orange Pi 2W 143374157978
+  - Orange Pi One Plus 143374157992
+  - Orange Pi Zero 2 143374158003
+  - Orange Pi PC Plus 143374158016
+  - Orange Pi PC 143374158043
+- Browser/V04 simulations, update bundle, Android emulator, candidate gate, production signing, prerelease, release and publication stages were skipped after validation failure.
+
+### Shared controller parity blocker
+
+- Current candidate ESP8266 sketch blob f53e10982269c926c71898738531ecd6083bf208: config_revision occurrences 0, response_sig occurrences 0.
+- Current candidate ESP32 sketch blob 667d8b54421e3fc1133ce15445c4967bf872c948: config_revision occurrences 0, response_sig occurrences 0.
+- Current main ESP8266 blob bfb94920eb0a189ca01d52e5443954fa133f5423 and ESP32 blob 117c6e937e8f12f3890ace2ae23b3a23ff1c3df0 each contain one config_revision and zero response_sig.
+- The current tests/controllers.sh positive lexical contract requires config_revision in both candidate sketches. Do not add placeholder values, invent controller signatures, reuse member signatures, or weaken QA. CORE owns the authenticated producer semantics/golden vectors; QA owns semantic parity; Master coordinates; Hardware waits for approval before consumer changes.
+
+## Safety and production gates
+
+No runtime .ino/.h changed in this UTC09 task. Coin admission and relay remain DENIED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff remain NOT ACCEPTED. HARDWARE ACCEPTED NO; PRODUCTION READY NO-GO.
+

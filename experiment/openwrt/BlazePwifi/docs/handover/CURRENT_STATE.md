@@ -1,15 +1,19 @@
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:START -->
-## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (COMMITTED_UNTESTED)
+## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (CI VERIFIED / FULL BLOCKED)
 
-- **Task ID:** null — self-selected Hardware-owned reversible regression hardening; no Master numeric assignment.
-- **PR/branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
-- **Source/test commits:** `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4` (host/source-contract/mutations), `c0c9b96eeede29e72e307dbc260619826307faef` (dynamic counter), `57604efd65589a39eb6a80c888628c921f55a13b` (route all helper mutations through counter).
-- **Current source/test HEAD:** `57604efd65589a39eb6a80c888628c921f55a13b`; docs sync pending.
-- **Changes:** host test combines full queue + overflow latch + rejected capacity-19 drain + successful full retry; source contract enforces copy → queue reset → overflow reset → unlock; two new mutations cover invalid-output clearing and pre-copy reset.
-- **Count correction:** dynamic counter now wraps direct mutations and the fail-closed-return helper callback. Previous f1ff/c0c9 runs showed 80 actual rejection lines but summaries 76/66; no count result is transferred to this new head.
-- **Tests on 57604:** NOT RUN yet. Poll/Native/Full pending.
-- **Safety:** no runtime .ino/.h, controller/API, coin admission, relay, journal, finance, migration, signer or witness behavior changed. Coin/relay remain DENIED; physical acceptance NOT TESTED.
-- **Next exact action:** synchronize this source commit, rerun exact-head Poll/Native/Full, and verify summary count equals actual mutation lines.
+- **Task ID:** null — self-selected Hardware-owned regression hardening; no Master numeric assignment.
+- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Source/test HEAD:** `57604efd65589a39eb6a80c888628c921f55a13b`; tested docs head `b2e9275f139cc1b2fb0a06844dce146316c72322`.
+- **Changes:** host regression combines a full 20-entry queue and latched overflow with rejected capacity-19 drain then full retry; source contract requires timestamp copy → queue reset → overflow reset → unlock; two new mutations reject invalid-output overflow clearing and pre-copy reset. Dynamic mutation counter now wraps direct and helper-generated mutations.
+- **Exact-head Poll:** [run #46856280087](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280087) **3/3 PASS** — exact-source job `143373561392`, PSA 3.3.13 `143373561826`, PSA 4.0.0 `143373562163`. Exact-source summary=80 and actual log lines=80 (40 ESP8266 + 40 ESP32); host scenarios ESP8266 16 / ESP32 14; blocked-poll model 5; drain-race model 1.
+- **Native synthetic:** [run #46856280319](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280319), job `143373670843` PASS — SIMULATED / LAB ONLY.
+- **Full:** [run #46856280152](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280152) terminal FAILURE. CI-0701 job `143373725636` PASS; mandatory handover freshness PASS; validation `143374157831` fails at step 14, Controller protocol parity. All 14/14 target/platform jobs PASS (IDs in narrow handover).
+- **Parity blocker:** current candidate ESP8266/ESP32 sketches each contain zero `config_revision` occurrences; current main sketches each contain one. Neither main nor candidate sketches contains `response_sig`. Do not invent a field/signature or weaken QA. CORE owns producer contract/golden vectors; QA owns semantic parity; Master coordinates; Hardware waits for approved consumer contract.
+- **Other gates:** #266 cleanup-first remains OPEN / 0-of-7 accepted; safety #34, financial #31/#32 and witness #43 remain OPEN. #239/#254/#283 remain OPEN / DRAFT / UNMERGED; #254 cleanup commit remains ancestor (22 ahead, 0 behind); #283 quarantine helper is append-before-clear but has no active callsite.
+- **Safety:** no runtime .ino/.h changed in this UTC09 task; no controller/API, coin admission, relay, journal, finance, migration, signer or witness behavior changed. Coin/relay remain DENIED. Native is SIMULATED. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak remain NOT TESTED.
+- **HARDWARE ACCEPTED:** NO. **PRODUCTION READY:** NO-GO.
+- **Next exact action:** CORE publishes authenticated register/poll response contract and golden vectors; QA independently reconciles parity; Master coordinates; Hardware implements only the approved consumer and reruns Poll/Native/Full.
 
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:END -->
 

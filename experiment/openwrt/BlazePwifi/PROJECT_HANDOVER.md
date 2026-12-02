@@ -1,17 +1,21 @@
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:PROJECT:START -->
-# PHX-HARDWARE UTC09 — overflow-latch regression (COMMITTED_UNTESTED)
+# PHX-HARDWARE UTC09 — overflow-latch regression (CI VERIFIED / FULL BLOCKED)
 
-**Current source/test head:** `57604efd65589a39eb6a80c888628c921f55a13b`  
 **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.  
-**Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+**Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.  
+**Source/test HEAD:** `57604efd65589a39eb6a80c888628c921f55a13b`; tested docs head `b2e9275f139cc1b2fb0a06844dce146316c72322`.
 
-The host harness now covers overflow-latch retention after a rejected undersized drain and successful full retry (ESP8266 16 / ESP32 14). The source contract enforces copy → queue reset → overflow reset → unlock ordering. Two new failure injections target clearing the overflow latch on invalid output and moving reset before the copy.
+**Actual source/test work:** host test proves a rejected undersized drain preserves both all 20 queued timestamps and a latched overflow flag until a successful full retry. The source contract now enforces copy → queue reset → overflow reset → unlock. Two new mutations verify invalid-output overflow clearing and pre-copy reset are rejected. The mutation counter is derived from successful rejection callbacks, not a manual constant.
 
-A second reporting defect was found: the first dynamic counter wrapper did not receive the callback-driven fail-closed return mutations. The latest source commit routes that helper through the same counter, so every successful rejection should contribute to the aggregate. Prior 80-line logs with summary 76/66 are historical failures of the count implementation, not current proof.
+**Exact-head Poll:** [#46856280087](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280087) 3/3 PASS; exact-source `143373561392`, ESP32 PSA3.3.13 `143373561826`, PSA4.0.0 `143373562163`. Mutation summary and log both 80 (40 per board); host scenarios 16/14; model cases 5 blocked-poll + 1 drain-race.
 
-Fresh exact-head Poll, Native and Full are NOT RUN yet. No runtime firmware, controller/API, coin admission, relay, financial, journal, migration, signer or witness behavior changed. Coin/relay remain DENIED. Physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+**Native:** [#46856280319](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280319), job `143373670843` PASS — SIMULATED / LAB ONLY.
 
-Next: run exact-head Poll/Native/Full and compare aggregate mutation count with actual log lines.
+**Full:** [#46856280152](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46856280152) terminal FAILURE at Controller protocol parity step 14; CI-0701 and mandatory handover freshness passed. All 14 target/platform builds passed. Candidate sketches lack `config_revision` (0 occurrences each; main has 1 each); no approved controller `response_sig` exists in main or candidate. CORE/QA/Master own this shared blocker.
+
+No runtime .ino/.h, controller/API, coin admission, relay, financial, journal, migration, signer or witness behavior changed in UTC09. Coin/relay remain DENIED. Physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+
+Next: CORE publishes authenticated response semantics and golden vectors; QA independently resolves parity; Master coordinates; Hardware implements the approved consumer only.
 
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:PROJECT:END -->
 
