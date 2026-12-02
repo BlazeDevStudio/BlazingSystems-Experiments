@@ -1,3 +1,14 @@
+## 2026-12-02 UTC11 — PHX-HW-20261202T11Z-CONTROLLERAUTH-VERSION-GUARD-001
+
+- **PR:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), OPEN / DRAFT / UNMERGED; branch `phoenix/hardware-core252-deny-consumer-20261030`; base #239@`d83b715b116185107737fef721c2eece8feebf39`.
+- **Source/test head before this co-commit:** `1df6a0e169a98a879e3783297255722fb2f4b8b5`.
+- **Change:** negative/positive preprocessor contract for `ControllerAuthV1Lab.h`: Mbed TLS 2.x/3.x accepted; unversioned, 1.x and 4.x rejected by explicit guard. Focused workflow now executes this check and path-filters the script.
+- **Initial exact CI:** controller focused #46874896091 job 143438393708 PASS (header 5/5, version negative cases 3/3); SHA compatibility #46874896175 job 143438395101 PASS (Mbed TLS 2/3 vectors and PSA4 failure injection).
+- **Full:** #46874896215 validation job 143438508942 failed at mandatory handover freshness because this source/workflow change was not yet in canonical handovers. The gate correctly blocked downstream validation. Canonical handovers are updated in the current co-commit; new exact-head Full must verify them.
+- **Native synthetic:** #46874896208 was IN_PROGRESS at this record; terminal status not inferred.
+- **Scope:** no runtime sketch, controller API, HMAC adapter, coin/relay, finance, signer, witness, migration, physical hardware or release behavior changed. SHA-256 PSA4 compatibility does not imply HMAC/ControllerAuthV1Lab PSA4 support.
+- **Next exact action:** read the new exact-head focused/SHA/Native/Full runs; if Full freshness passes, preserve its terminal status and leave #254 pending Master stack selection and QA review.
+
 ## 2026-12-01 UTC22 — PHX-HW-20261201T22Z-ESP32-SHA256-PSA4-COMPAT — FULL CI TERMINAL SUCCESS
 
 - **PR / branch:** [#254](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/254), `phoenix/hardware-core252-deny-consumer-20261030`, OPEN / DRAFT / UNMERGED; base #239@`d83b715b116185107737fef721c2eece8feebf39`.

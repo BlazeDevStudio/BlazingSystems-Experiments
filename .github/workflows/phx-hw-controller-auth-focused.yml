@@ -23,7 +23,7 @@ jobs:
           set -eu
           g++ -std=c++17 -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer experiment/openwrt/BlazePwifi/tests/v060_controller_auth_header_native.cpp -o /tmp/phx-hw-auth-test -lmbedtls -lmbedcrypto -lmbedx509
           /tmp/phx-hw-auth-test
-      - name: Reject unversioned and unsupported Mbed TLS versions
+      - name: Verify ControllerAuthV1Lab version allowlist and fail-closed rejections
         run: bash experiment/openwrt/BlazePwifi/tests/v060_controller_auth_version_guard.sh
       - name: Phase A admission remains denied
         run: |

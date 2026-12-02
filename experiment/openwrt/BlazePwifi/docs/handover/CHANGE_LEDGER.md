@@ -52,3 +52,15 @@
 - **Disposition:** CI VERIFIED for the bounded SHA provider compatibility source and target build. PR #254 remains OPEN/DRAFT/UNMERGED and pending Master stack selection. Hardware NOT TESTED; PRODUCTION NO-GO.
 - **Next:** Master selects #254 child placement versus move to #239; QA reviews failure-injection coverage; no retarget/rebase/merge until selection.
 
+
+## 2026-12-02 UTC11 — PHX-HW-20261202T11Z-CONTROLLERAUTH-VERSION-GUARD-001
+
+- **PR / branch:** #254 / `phoenix/hardware-core252-deny-consumer-20261030`; OPEN / DRAFT / UNMERGED; base #239@`d83b715b116185107737fef721c2eece8feebf39`.
+- **Starting head:** `1df6a0e169a98a879e3783297255722fb2f4b8b5`; initial test/workflow commit `1df6a0e169a98a879e3783297255722fb2f4b8b5`.
+- **Change:** add `tests/v060_controller_auth_version_guard.sh` and run it in `phx-hw-controller-auth-focused.yml`. The first version rejected unversioned, Mbed TLS 1.x and 4.x. This co-commit adds positive Mbed TLS 2.x/3.x allowlist checks, keeping the PSA4 SHA adapter separate from the legacy HMAC lab.
+- **Exact initial focused:** [#46874896091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46874896091), job 143438393708 PASS; header 5/5 and negative version guard 3/3.
+- **Exact SHA compatibility:** [#46874896175](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46874896175), job 143438395101 PASS; Mbed TLS 2/3 vector and PSA4 init/hash/length failure injection PASS.
+- **Initial Full:** [#46874896215](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46874896215), validation job 143438508942 FAILED at mandatory handover freshness because the source/workflow commit preceded the canonical handover. The gate behaved as designed; no downstream Full acceptance is inferred.
+- **Native synthetic:** [#46874896208](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46874896208) was in progress at this entry; no terminal claim.
+- **Safety:** test-only guard coverage; no firmware runtime, protocol, coin, relay, finance, witness, migration, signer, flash, reset or release changes. Coin/relay DENIED; hardware NOT TESTED; production NO-GO.
+
