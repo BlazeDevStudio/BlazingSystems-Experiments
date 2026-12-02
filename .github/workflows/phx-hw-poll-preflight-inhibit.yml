@@ -106,7 +106,7 @@ jobs:
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_module_contract.py
       - name: Verify timestamp-preserving bounded coin ISR capture and blocked-poll bursts
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_capture_contract.py
-      - name: Verify durable denied-pulse quarantine and queue acknowledgement ordering
+      - name: Verify bounded local diagnostic append/readback and queue acknowledgement ordering
         run: python3 experiment/openwrt/BlazePwifi/esp8266/BlazePwifiVendo/coin_pulse_quarantine_contract.py
       - name: Compile and execute the actual bounded capture queue for ESP8266 and ESP32
         run: |
