@@ -1,3 +1,12 @@
+## UTC13 post-checkpoint correction — current HARDWARE #400 head
+
+- #400 advanced after the first UTC13 snapshot to handover-only HEAD `a561bcd7f2b1470417a1284d222af2b78effd3ae`; source/test remains `de5bf5ff7277db9b36c0836533f9353e8c028126`.
+- Latest Full [#46895470720](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46895470720) still fails current controller parity at `tests/controllers.sh` step 14 after handover freshness, HND-0700, CI-0701 and 14/14 target builds pass.
+- See the post-checkpoint correction section in the UTC13 audit below. PR #400 description and issue #177 checkpoint still need Hardware-owner refresh.
+
+
+---
+
 ## Latest PHX-MASTER checkpoint — 2026-12-02T13:33:24Z
 
 - [UTC13 — current HARDWARE #400 Full parity result, COE #26 exact test/license provenance and role CI](PHX_MASTER_UTC13_20261202_HW400_CURRENT_FULL_PARITY_AND_COE26_TEST_LICENSE_RECONCILIATION.md). Master coordination only; PR #288 remains draft; COE #26 frozen; cleanup #266 0-of-7; production NO-GO.
