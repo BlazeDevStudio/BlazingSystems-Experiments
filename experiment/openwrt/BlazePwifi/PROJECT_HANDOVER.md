@@ -1,4 +1,20 @@
 <!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:START -->
+# PHX-HARDWARE UTC15 — quarantine result call-site contract (SCOPED CI VERIFIED / FULL PARITY FAILED / PRODUCTION NO-GO)
+
+- **Role / work item:** PHX-HARDWARE / PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001; task_id=null (no Master numeric assignment).
+- **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Test-first mutation commits:** `b769ea708091ed28f8a7a506c555dfddb5019200`, `b81df5cc88e0de448e16ea98746c93adc2b9c288`; source-contract fix `ca5391882457121700e5679e07e2675c202d6a9d`.
+- **Exact tested docs/head:** `8c768badd196462057185b1c7e2517eb948cac8e`.
+- **Poll:** [#46911738221](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738221) PASS 3/3; exact-source `143568724971`, PSA 3.3.13 `143568723998`, PSA 4.0.0 `143568724724`; 122 capture mutations rejected, all seven result inversions on both boards.
+- **Native:** [#46911738514](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738514), job `143568757980`, PASS / SIMULATED / LAB ONLY.
+- **Full:** [#46911738422](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46911738422): CI-0701 and handover freshness PASS; validation `143568956841` failed Controller protocol parity step 14; target matrix 14/14 PASS. Downstream release/signing/publication skipped.
+- **Safety:** no runtime .ino/.h or API changes; coin and relay DENIED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- **NEXT:** CORE approved register/poll contract and golden vectors; QA independent semantic review; HARDWARE consumer only after approval.
+
+<!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:END -->
+
+<!-- PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001:START -->
 # PHX-HARDWARE UTC15 — quarantine result call-site contract (SCOPED CI VERIFIED / FULL DOC SYNC / PRODUCTION NO-GO)
 
 - **Role / work item:** PHX-HARDWARE / PHX-HW-20261202T15Z-QUARANTINE-RESULT-CALLSITE-001; no Master numeric assignment.
