@@ -3,6 +3,7 @@
 from firmware_source_extract import extract_function
 
 from coin_pulse_capture_source_contract import assert_capture_source
+from coin_pulse_capture_fail_closed_mutations import verify_fail_closed_return_mutations
 
 
 def expect_rejected(label: str, source: str, header: str, board: str) -> None:
@@ -262,4 +263,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         board,
     )
 
-    return 25
+    fail_closed_return_mutations = verify_fail_closed_return_mutations(
+        source, header, board, expect_rejected
+    )
+    return 25 + fail_closed_return_mutations

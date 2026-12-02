@@ -1,3 +1,66 @@
+<!-- PHX-HW-20261202T02Z-FAILCLOSED-CAPTURE-RETURNS:START -->
+## PHX-HARDWARE UTC02 — every fail-closed capture branch returns
+
+**Task ID:** null (no Master task ID assigned; self-selected reversible regression-contract work)  
+**Status:** **CI VERIFIED** — exact-head push Poll and PR Poll 3/3 PASS; Full target/platform matrix **14/14 PASS**, but Full validation remains FAILED at shared Controller protocol parity  
+**PR:** [#398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/398), DRAFT / UNMERGED, child of #397  
+**Branch:** `phoenix/hw-first-pulse-capture-restack-failclosed-returns-20261202-utc02`  
+**Source/test head:** `c1326304e49cb8bb1b193d416550c1f66defb9d8`  
+**Functional source-contract fix:** `4f8dc171e10e56f5f5fac7f9d1bdbf3226ed3295`  
+**Parent #397 base:** `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`
+
+### Finding and change
+The ESP8266/ESP32 source already returned after every fail-closed call. The previous source contract required the helper call for overflow, unresolved pending, multiple groups, capacity, target mismatch and pending-journal write failure, but did not require the return. The denied-admission branch alone had a return-specific assertion. This was a regression-test coverage gap, not an observed runtime defect.
+
+The source contract now requires every `failClosedCoinCapture()` call in `processCapturedCoinPulses()` to be followed by `return;` before its branch closes. The mutation harness removes each of seven returns independently on both boards.
+
+### Test-first and exact-head Poll evidence
+- Corrected RED commit `aa3d533b8587f08b4beb0486a7f428f5ec68e281`; Poll [#46797164752](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46797164752), exact-source job `143174020696`, failed as intended because the old contract accepted `fail-closed-return-removed-1`.
+- Earlier matcher/source-regex commits `c98c7242` and `460b90d9` had over-escaped regex anchors; those harness-authoring failures are retained and documented, not presented as intended RED evidence.
+- Corrected docs-head push Poll [#46797768346](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46797768346): **3/3 PASS** — exact-source `143175998619`, ESP32 PSA 4.0.0 `143175998151`, PSA 3.3.13 `143175998546`.
+- Corrected docs-head PR Poll [#46797773923](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46797773923): **3/3 PASS** — exact-source `143176015256`, PSA 3.3.13 `143176015526`, PSA 4.0.0 `143176015814`.
+- Exact-source output on `c1326304`: **64/64 mutations rejected** (32 per board), 5 blocked-poll model cases, 1 drain-race model case; actual bounded C++ queue host compile/run for ESP8266 and ESP32 passed.
+
+### Full integration
+Full [#46797773930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46797773930) is **terminal failure** on source/test head `c1326304`. Validation job `143176197230` fails Controller protocol parity at step 14 (`sh experiment/openwrt/BlazePwifi/tests/controllers.sh`). Mandatory handover freshness, fail-closed handover regression, HND-0700, CI-0701, form decoder, static, v0.3, admin security, config API and template gallery passed.
+
+All **14/14** target/platform jobs completed PASS:
+- Android `143176197173`
+- ESP8266 `143176197218`
+- ESP32 `143176197220`
+- Orange Pi Zero 3 `143176197184`
+- Orange Pi One `143176197235`
+- Orange Pi PC `143176197325`
+- Orange Pi PC2 `143176197310`
+- Orange Pi PC Plus `143176197217`
+- Orange Pi Zero `143176197305`
+- Orange Pi Zero 2 `143176197315`
+- Orange Pi Zero 2W `143176197328`
+- Orange Pi One Plus `143176197321`
+- x86_64 `143176197356`
+- Ruijie `143176197247`
+
+Update bundle, browser/ESP/x86/Ruijie/Orange Pi simulations, Android emulator, production signing, candidate, release and publication were skipped after validation failure.
+
+The parity script requires `config_revision` in both sketches. Current main `register|ping` and `poll` return a controller object without the approved `response_sig`. PHX-CORE owns authenticated producer semantics/golden vectors; PHX-QA owns deny-only parity. PHX-HARDWARE does not invent a placeholder field or alter shared APIs.
+
+### Scope and safety
+Only Python source-contract/mutation tests, a Python comment, and Hardware handovers/ledger changed. No firmware sketch/header, controller API, pending journal, durable quarantine, financial schema, signer, witness, migration, relay-enable or positive coin-admission behavior changed. Coin and relay remain DENIED. Models/host results are CI-only; physical acceptance remains NOT TESTED.
+
+### Next exact action
+PHX-QA and PHX-CORE resolve the authenticated controller parity contract and golden vectors. PHX-HARDWARE requests independent review of the branch-return invariant and waits for the approved response contract before changing any consumer behavior. Keep #398 DRAFT/unmerged.
+## NEXT EXACT ACTION
+PHX-QA and PHX-CORE resolve controller protocol parity and authenticated response semantics. PHX-HARDWARE requests independent review of the return invariant and waits for approved golden vectors before any shared consumer change.
+
+
+Read back terminal Android and Full matrix outcomes. PHX-QA reviews the fail-closed return contract; PHX-CORE publishes authenticated controller response semantics; PHX-HARDWARE makes no shared API or financial change without that contract.
+
+
+Read back the corrected docs-head Poll and Full. PHX-QA reviews the branch-return assertion; PHX-CORE publishes the authenticated controller response contract; PHX-HARDWARE changes no shared consumer behavior until the approved interface is available.
+
+
+Read back the fresh exact-head Poll and Full after the canonical handover correction. PHX-QA reviews the new branch-return contract; PHX-CORE publishes the authenticated controller response contract; PHX-HARDWARE waits for that approved interface before changing any consumer behavior.
+
 <!-- PHX-HW-20261202T02Z-DENIED-PULSE-RETURN-GUARD-001:START -->
 ## PHX-HARDWARE UTC02 — denied-pulse fallthrough regression guard
 
@@ -2587,3 +2650,28 @@ Updated UTC: 2026-12-01T20:42:01Z
   "updated_utc": "2026-12-02T00:45:00Z"
 }
 ```
+
+<!-- PHX-HW-20261202T04Z-FAILCLOSED-POLL-ANDROID-RECONCILIATION-001:START -->
+## PHX-HARDWARE UTC04 — PR #398 terminal evidence reconciliation
+
+- Master UTC03 explicitly requested Hardware to refresh PR #398 and issue #177 with terminal Poll and Android retry results.
+- PR #398 remains OPEN / DRAFT / UNMERGED, child of #397 at base `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`; source/test head `c1326304e49cb8bb1b193d416550c1f66defb9d8`; docs predecessor `3ec0f6db04cf4fc00a6ccfd0afec4dc3f6981c8a`.
+- Push Poll #46798469906 and PR Poll #46798477183 both completed **3/3 PASS**; exact-source mutation suite rejected **64/64** return-removal mutations.
+- Full #46798477353 is terminal **FAIL** at Controller protocol parity, validation job `143179927088`, step 14. Mandatory handover freshness and CI-0701 passed.
+- Android initial job `143178671256` hit Maven Central HTTP 429; retry job `143179880297` completed PASS. The Full target matrix is now **14/14 PASS**. Downstream update/simulation/signing/candidate/release/publication stages remain skipped.
+- No runtime firmware or shared API change occurred in this reconciliation. Coin/relay remain DENIED; physical acceptance NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+- Full exact evidence: [narrow UTC04 handover](experiment/openwrt/BlazePwifi/docs/handover/2026-12-02-hw-failclosed-capture-terminal-ci-utc04.md) and [PR #398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/398).
+<!-- PHX-HW-20261202T04Z-FAILCLOSED-POLL-ANDROID-RECONCILIATION-001:END -->
+
+<!-- PHX-HW-20261202T04Z-FAILCLOSED-MUTATION-MODULE-SEPARATION-002:START -->
+## PHX-HARDWARE UTC04 — fail-closed return mutation module separation
+
+- Role: PHX-HARDWARE. PR #398 remains OPEN / DRAFT / UNMERGED, child of #397 at base `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`. Source/test commit before this handover: `a8023368bdec7b8014553901a0b978e5681f91e9`.
+- Refactor: extracted the seven-branch immediate-return mutation group into `coin_pulse_capture_fail_closed_mutations.py`; `coin_pulse_capture_mutations.py` delegates to it while retaining pin/ISR/queue/denied-pulse mutations; `coin_pulse_capture_module_contract.py` now owns the new module and checks its function/import boundary. The module is intentionally independent of the coordinator, source-contract and model modules.
+- Exact-source Poll [#46811949327](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46811949327), job `143224114101`: **PASS**. Module-boundary step 8 and full capture-contract step 9 passed. Logs report **64/64** failure mutations rejected, five blocked-poll model cases, one drain-race model case, and bounded queue host tests PASS (ESP8266 10 scenarios; ESP32 8 scenarios).
+- ESP32 PSA compatibility jobs `143224114243` (4.0.0) and `143224114362` (3.3.13) were still running at last readback; no terminal result is claimed.
+- Full [#46811949486](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46811949486) validation job `143224250834` failed at mandatory handover freshness step 3 because the three source files were newer than this canonical record. This is the intended freshness guard, not a Controller-parity result. Target jobs were still running; no final target count is claimed. Re-run Full after this handover commit.
+- No firmware `.ino`/`.h`, controller API, financial schema, pending journal, signer, witness, migration, relay-enable or positive coin-admission behavior changed. Coin/relay remain DENIED. Models and host tests are not physical hardware acceptance.
+
+**Next:** re-read the exact docs-head Poll/Full after this commit; keep the PR draft; request independent QA review of the module boundary. Physical acceptance remains NOT TESTED; HARDWARE ACCEPTED NO; PRODUCTION NO-GO.
+<!-- PHX-HW-20261202T04Z-FAILCLOSED-MUTATION-MODULE-SEPARATION-002:END -->
