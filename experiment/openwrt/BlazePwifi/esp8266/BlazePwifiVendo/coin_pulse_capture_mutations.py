@@ -49,25 +49,21 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         board,
     )
     expect_rejected(
-        "begin-does-not-store-resolved-interrupt",
-        source,
-        header.replace("_interrupt = interrupt;", "_interrupt = pin;", 1),
-        board,
-    )
-    expect_rejected(
         "begin-accepts-null-handler",
         source,
         header.replace("if (!isSupportedCoinPin(pin) || handler == nullptr)", "if (!isSupportedCoinPin(pin) || false)", 1),
         board,
     )
     expect_rejected(
-        "begin-does-not-detach-on-invalid-request",
+        "begin-allows-reinitialization",
         source,
-        header.replace(
-            "if (!isSupportedCoinPin(pin) || handler == nullptr) {\n      detachIfAttached();",
-            "if (!isSupportedCoinPin(pin) || handler == nullptr) {",
-            1,
-        ),
+        header.replace("if (_attached) return false;", "if (false) return false;", 1),
+        board,
+    )
+    expect_rejected(
+        "begin-resets-queue-before-reinitialization-guard",
+        source,
+        header.replace("if (_attached) return false;", "_count = 0;\n    if (_attached) return false;", 1),
         board,
     )
     setup_failure_block = (

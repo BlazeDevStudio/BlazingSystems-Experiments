@@ -37,26 +37,19 @@ class CoinPulseCapture {
         _overflow(false),
         _lastAcceptedMs(0),
         _hasLastAccepted(false),
-        _interrupt(-1),
         _attached(false) {}
 
   bool begin(int pin, int edgeMode, void (*handler)()) {
-    if (!isSupportedCoinPin(pin) || handler == nullptr) {
-      detachIfAttached();
-      return false;
-    }
+    // One-shot per object: a second begin must not detach or reset queued edges.
+    if (_attached) return false;
+    if (!isSupportedCoinPin(pin) || handler == nullptr) return false;
     const int interrupt = digitalPinToInterrupt(pin);
-    if (interrupt < 0) {
-      detachIfAttached();
-      return false;
-    }
-    detachIfAttached();
+    if (interrupt < 0) return false;
     _count = 0;
     _overflow = false;
     _lastAcceptedMs = 0;
     _hasLastAccepted = false;
-    _interrupt = interrupt;
-    attachInterrupt(_interrupt, handler, edgeMode);
+    attachInterrupt(interrupt, handler, edgeMode);
     _attached = true;
     return true;
   }
@@ -105,18 +98,11 @@ class CoinPulseCapture {
   }
 
  private:
-  void detachIfAttached() {
-    if (_attached) detachInterrupt(_interrupt);
-    _interrupt = -1;
-    _attached = false;
-  }
-
   volatile uint8_t _count;
   volatile bool _overflow;
   volatile uint32_t _lastAcceptedMs;
   volatile bool _hasLastAccepted;
   uint32_t _edgeTimes[kMaxPulses];
-  int _interrupt;
   bool _attached;
 #if defined(ESP32)
   portMUX_TYPE _mux = portMUX_INITIALIZER_UNLOCKED;

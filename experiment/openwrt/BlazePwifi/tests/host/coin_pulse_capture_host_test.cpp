@@ -13,7 +13,7 @@ int blaze_test_last_detached_interrupt = -999;
 int blaze_test_mapping_calls = 0;
 int blaze_test_attach_calls = 0;
 
-static CoinPulseCapture capture;
+static CoinPulseCapture *activeCapture = nullptr;
 static const uint16_t kDebounceMs = 40;
 
 static void onProbeEdge() {}
@@ -32,29 +32,17 @@ static void testBeginRejectsNullHandler() {
   assert(blaze_test_handler == nullptr);
 }
 
-static void testBeginRejectsUnmappedInterruptAndPreservesQueuedEdge() {
+static void testBeginRejectsUnmappedInterruptWithoutAttaching() {
   CoinPulseCapture probe;
   blaze_test_handler = nullptr;
-  blaze_test_interrupt_override = -2;
-  blaze_test_last_detached_interrupt = -999;
-  blaze_test_now_ms = 1000;
-  assert(probe.begin(4, 1, onProbeEdge));
-  assert(blaze_test_handler == onProbeEdge);
-  probe.recordFromIsr(1000, kDebounceMs);
-
   blaze_test_interrupt_override = -1;
-  assert(!probe.begin(5, 1, onProbeEdge));
+  blaze_test_mapping_calls = 0;
+  blaze_test_attach_calls = 0;
+  assert(!probe.begin(4, 1, onProbeEdge));
+  assert(blaze_test_mapping_calls == 1);
+  assert(blaze_test_attach_calls == 0);
   assert(blaze_test_handler == nullptr);
-  assert(blaze_test_last_detached_interrupt == 4);
   blaze_test_interrupt_override = -2;
-
-  CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
-  uint8_t count = 0;
-  bool overflow = false;
-  probe.drain(events, CoinPulseCapture::kMaxPulses, &count, &overflow);
-  assert(!overflow);
-  assert(count == 1);
-  assert(events[0].atMs == 1000);
 }
 
 
@@ -98,8 +86,8 @@ static void testInvalidReattachPreservesQueuedEdge() {
   assert(!probe.begin(256, 1, onProbeEdge));
   assert(blaze_test_mapping_calls == 0);
   assert(blaze_test_attach_calls == 0);
-  assert(blaze_test_handler == nullptr);
-  assert(blaze_test_last_detached_interrupt == validPin);
+  assert(blaze_test_handler == onProbeEdge);
+  assert(blaze_test_last_detached_interrupt == -999);
 
   CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
   uint8_t count = 0;
@@ -111,16 +99,21 @@ static void testInvalidReattachPreservesQueuedEdge() {
 }
 
 static void onCoinEdge() {
-  capture.recordFromIsr(millis(), kDebounceMs);
+  assert(activeCapture != nullptr);
+  activeCapture->recordFromIsr(millis(), kDebounceMs);
 }
 
-static void resetCapture() {
+static void resetCapture(CoinPulseCapture &target) {
+  activeCapture = &target;
+  blaze_test_handler = nullptr;
   blaze_test_now_ms = 0;
   blaze_test_interrupt_pending = false;
   blaze_test_interrupts_enabled = true;
   blaze_test_interrupt_override = -2;
   blaze_test_last_detached_interrupt = -999;
-  assert(capture.begin(4, 1, onCoinEdge));
+  blaze_test_mapping_calls = 0;
+  blaze_test_attach_calls = 0;
+  assert(target.begin(4, 1, onCoinEdge));
   assert(blaze_test_handler == onCoinEdge);
 }
 
@@ -167,7 +160,8 @@ static void testValidReattachDoesNotDiscardQueuedEdge() {
 
 
 static void testTimestampedTwoBurstDrain() {
-  resetCapture();
+  CoinPulseCapture capture;
+  resetCapture(capture);
   const uint32_t expected[] = {2000, 2050, 2600, 2650};
   for (uint32_t stamp : expected) fireEdge(stamp);
 
@@ -181,7 +175,8 @@ static void testTimestampedTwoBurstDrain() {
 }
 
 static void testEdgeArrivingDuringDrainIsDeferred() {
-  resetCapture();
+  CoinPulseCapture capture;
+  resetCapture(capture);
   fireEdge(1000);
 
   CoinPulseEvent first[CoinPulseCapture::kMaxPulses] = {};
@@ -209,7 +204,8 @@ static void testEdgeArrivingDuringDrainIsDeferred() {
 }
 
 static void testWrapSafeDebounce() {
-  resetCapture();
+  CoinPulseCapture capture;
+  resetCapture(capture);
   fireEdge(0xFFFFFFF0UL);
   fireEdge(0x0000001EUL);  // 46 ms after wrap: accepted.
   fireEdge(0x00000040UL);  // 34 ms after last accepted edge: debounced.
@@ -227,7 +223,8 @@ static void testWrapSafeDebounce() {
 }
 
 static void testQueueOverflowIsLatched() {
-  resetCapture();
+  CoinPulseCapture capture;
+  resetCapture(capture);
   for (uint32_t i = 0; i < 21; ++i) fireEdge(1000U + i * 50U);
 
   CoinPulseEvent events[CoinPulseCapture::kMaxPulses] = {};
@@ -248,7 +245,8 @@ static void testQueueOverflowIsLatched() {
 }
 
 static void testInsufficientDrainCapacityFailsClosed() {
-  resetCapture();
+  CoinPulseCapture capture;
+  resetCapture(capture);
   fireEdge(1000);
   fireEdge(1050);
   fireEdge(1100);
@@ -269,7 +267,7 @@ int main() {
   testBeginRejectsBoardInvalidPinsBeforeMapping();
   testInvalidReattachPreservesQueuedEdge();
   testValidReattachDoesNotDiscardQueuedEdge();
-  testBeginRejectsUnmappedInterruptAndPreservesQueuedEdge();
+  testBeginRejectsUnmappedInterruptWithoutAttaching();
   testTimestampedTwoBurstDrain();
   testEdgeArrivingDuringDrainIsDeferred();
   testWrapSafeDebounce();
