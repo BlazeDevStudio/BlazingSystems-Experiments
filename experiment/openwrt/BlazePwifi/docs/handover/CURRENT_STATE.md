@@ -1,3 +1,20 @@
+<!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:START -->
+## PHX-HARDWARE UTC10 — capture mutation module separation (IN PROGRESS)
+
+- **Task ID:** null — self-selected, Hardware-owned cleanup-first task; no Master numeric assignment.
+- **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** `phoenix/hw-deny-only-controller-restack-20261202-utc05`; base #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Starting HEAD:** `834b469e5dbd9046d1254679724fff89806fec03`.
+- **Intent:** split the 346-line `coin_pulse_capture_mutations.py` into lifecycle/setup, queue-drain, and admission/fail-closed mutation modules while retaining the public `verify_mutations(source, header, board)` coordinator contract and dynamically counted rejection callbacks.
+- **Owned paths:** coin-pulse capture mutation harness, module-boundary contract, Poll workflow path filters, and Hardware handovers only.
+- **Safety:** no runtime `.ino/.h`, controller/API schema, coin admission, relay, finance, journal, migration, signer, witness, or release behavior change. Existing deny-only firmware gates remain unchanged.
+- **Validation plan:** exact-head Hardware Poll (module boundary, source-linked failure injections, ESP8266/ESP32 host queue); Native synthetic lab; Full integration and all target builds. A module-boundary failure is a hard stop, not something to bypass.
+- **Rollback:** revert only the module split commit; no runtime state or device action is involved.
+- **Status:** IN_PROGRESS; no source change or test result is claimed yet.
+- **Next:** commit the focused module split, then run exact-head Poll/Native/Full.
+
+<!-- PHX-HW-20261202T10Z-CAPTURE-MUTATION-MODULE-SPLIT-001:END -->
+
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:START -->
 ## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (CI VERIFIED / FULL BLOCKED)
 
