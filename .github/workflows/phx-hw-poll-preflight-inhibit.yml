@@ -128,6 +128,31 @@ jobs:
             if [ "$BOARD" = ESP8266 ]; then HEADER_DIR="$ESP8266_HEADERS"; else HEADER_DIR="$ESP32_HEADERS"; fi
             g++ -std=c++11 -Wall -Wextra -Werror -pedantic -D"$BOARD" -I"$STUBS" -I"$HEADER_DIR" "$TEST" -o "$TMP/quarantine-$BOARD"
             "$TMP/quarantine-$BOARD"
+            for MUTATION in missing-flush missing-close; do
+              MUTANT_DIR="$TMP/$BOARD-$MUTATION"
+              mkdir -p "$MUTANT_DIR"
+              python3 - "$HEADER_DIR/CoinPulseQuarantine.h" "$MUTANT_DIR/CoinPulseQuarantine.h" "$MUTATION" <<'PY'
+          import pathlib, sys
+          source = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+          destination = pathlib.Path(sys.argv[2])
+          mutation = sys.argv[3]
+          needle = "  output.flush();\\n" if mutation == "missing-flush" else "  output.close();\\n"
+          if source.count(needle) != 1:
+              raise SystemExit(f"expected exactly one {mutation} anchor")
+          destination.write_text(source.replace(needle, "", 1), encoding="utf-8")
+          PY
+              g++ -std=c++11 -Wall -Wextra -Werror -pedantic -D"$BOARD" -I"$MUTANT_DIR" -I"$STUBS" -I"$HEADER_DIR" "$TEST" -o "$TMP/quarantine-$BOARD-$MUTATION"
+              ulimit -c 0 || true
+              set +e
+              "$TMP/quarantine-$BOARD-$MUTATION" >/dev/null 2>&1
+              MUTATION_STATUS=$?
+              set -e
+              if [ "$MUTATION_STATUS" -eq 0 ]; then
+                echo "quarantine ordering mutation unexpectedly accepted: $BOARD $MUTATION" >&2
+                exit 1
+              fi
+              echo "COIN_PULSE_QUARANTINE_ORDER_MUTATION_REJECTED board=$BOARD mutation=$MUTATION"
+            done
           done
       - name: Compile and execute the actual bounded capture queue for ESP8266 and ESP32
         run: |
