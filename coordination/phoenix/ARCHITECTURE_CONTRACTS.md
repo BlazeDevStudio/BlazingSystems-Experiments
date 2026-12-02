@@ -1,3 +1,18 @@
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ARCH:START -->
+## §7.87 — Cross-repository migration evidence must be row-derived and pin-exact
+
+A destination migration candidate is not copy-safe because a PR is mergeable or a manifest says “recovered.” Before staging, owners must supply exact immutable refs and:
+
+1. **Source/destination pins:** repository, commit, tree and branch identities. Historical source pins remain provenance and must not be confused with current main. Stale destination branch names and route source refs are surfaced, never silently rewritten.
+2. **Row-level blob authority:** each runtime row matches actual source blob, destination blob and Git mode. Aggregate counts are derived; if summary counts differ from verified rows, the summary is invalid until regenerated.
+3. **Test identity:** compare complete test trees by relative path, blob and mode; report exact, changed-same-path, source-only and destination-only counts and classify unmatched tests.
+4. **License/notice completeness:** compare all in-scope LICENSE/NOTICE files by mapped path, blob and mode. Missing source notices block staging until owner/legal review.
+5. **Route semantics:** selective routes are candidate mappings; manual-file-mapping routes are not recursive-copy permissions; reimplementation routes need separate tests; coordination-only routes have no destination target. Count unmatched and overlapping paths separately.
+6. **Exact-head CI:** candidate workflows must complete on the exact destination head. Cancelled, absent, synthetic-only or stale-head runs are not migration acceptance.
+
+The UTC17 COE #26 audit applies this contract; it does not authorize staging or change subsystem ownership.
+<!-- PHX-MASTER-20261202T17Z-COE26-PINNED-TREE-HW400-EXACT-HEAD-001:ARCH:END -->
+
 ## 7.86 — exact-head Full terminal failure remains controller parity (PHX-MASTER UTC14 post-checkpoint, 2026-12-02)
 
 A current-head run must not remain labelled “in progress” after its job inventory reaches terminal state.
