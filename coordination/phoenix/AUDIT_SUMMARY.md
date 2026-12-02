@@ -1,3 +1,19 @@
+## UTC13 live readiness snapshot — 2026-12-02T13:33:24Z
+
+**Disposition:** coordination audit complete; PR #288 remains draft; COE #26 remains frozen; PRODUCTION NO-GO.
+
+- Master branch at audit start: `phoenix/master-coordination@b1441115ecab340465b18da36d3b465828d10eb2`; PR #288 OPEN / DRAFT / UNMERGED, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`. The exact base-to-live-main comparison is one commit ahead and zero behind, affecting only unrelated `promp CallerID`; no rebase/retarget.
+- Experiments main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- HARDWARE #400 current docs/source-test heads `2308d4e90b3badf8e644ff7212cbf0685466c43b` / `de5bf5ff7277db9b36c0836533f9353e8c028126`. Poll PASS 3/3, Native PASS / LAB ONLY, Full FAIL at current Controller parity step 14 after CI-0701/handover freshness and 14/14 target builds pass.
+- COE #26 remains 102/205 routes covered, 103 uncovered; runtime intake 46/15 vs summary 47/14; root test tree 149 source blobs vs 19 destination blobs; two exact, two differing, 145 source-only, 15 destination-only; five project-root LICENSE/NOTICE files absent; five candidate workflows CANCELLED.
+- Cleanup #266 remains OPEN / MASTER 0-of-7. Private Drive registry v11 and newer corrections NOT_RECOVERED. Branch metadata for main, legacy development and active v0.6 reports `protected=false`; effective protection needs administrator verification.
+- No subsystem source, COE destination, payment, secrets, hardware or release operation. Master repository test suite NOT RUN; no Master Actions run returned.
+
+See [UTC13 full audit](PHX_MASTER_UTC13_20261202_HW400_CURRENT_FULL_PARITY_AND_COE26_TEST_LICENSE_RECONCILIATION.md). No release approval is implied.
+
+---
+
 ## PHX-MASTER UTC12 current disposition — 2026-12-02T12:35Z
 
 **Master audit complete; integration remains blocked; PRODUCTION NO-GO.** Starting Master HEAD was `d379479931a5d54147f207251196b5c065b4bd9b`. UTC12 report: [HW #400 quarantine/mutation and COE #26 revalidation](PHX_MASTER_UTC12_20261202_HW400_QUARANTINE_MUTATION_AND_COE26_REVALIDATION.md).
