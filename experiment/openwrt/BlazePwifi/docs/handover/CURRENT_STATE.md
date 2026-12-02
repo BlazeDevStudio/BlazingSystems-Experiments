@@ -1,18 +1,16 @@
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:START -->
-## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (COMMITTED_UNTESTED)
+## PHX-HARDWARE UTC09 — overflow-latch preservation after rejected drain (IN PROGRESS)
 
 - **Task ID:** null — self-selected Hardware-owned reversible regression hardening; no Master numeric assignment.
 - **PR/branch:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), `phoenix/hw-deny-only-controller-restack-20261202-utc05`.
-- **Source/test commit:** `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4`; docs synchronization pending.
-- **Base:** #398@`cbe8e2f91178982865333366b93dbff1088003fb`.
-- **Finding:** the queue drain already rejects undersized output without consuming events. Existing host coverage tested queue preservation but did not combine that path with a previously latched overflow flag.
-- **Changes:** host test now fills the 20-entry queue with 21 accepted edges, calls drain with capacity 19, verifies count=0/overflow=true, then retries at full capacity and verifies all 20 original timestamps plus the still-latched overflow flag. ESP8266 scenario count 16; ESP32 14.
-- **Source contract:** requires overflow reset only after all timestamp copies and queue reset, while still inside the board lock.
-- **Failure injections:** add invalid-output overflow-latch clearing and pre-copy overflow reset mutations; both must be rejected on each board. Mutation runner total increases by two per board (expected 40 each / 80 total if all prior 38-per-board cases remain unchanged).
-- **Tests:** NOT RUN on this source commit yet. No pass is claimed.
-- **Safety:** no runtime .ino/.h, controller/API, coin admission, relay, pending journal, financial state, migration, signer or witness behavior changed. Coin/relay remain DENIED.
-- **Rollback:** revert only this isolated test/contract commit; no merge, flash or deployment.
-- **Next exact action:** run exact-head Poll, Native and Full after this handover synchronization; record all terminal results and correct any test failures.
+- **Source/test commit:** `ed0bd5a1832cb81054c3c96e1d98c29a0d0e85d4`; docs head `f1ff5dfbac957180cd04904632047c584df4ea8e`.
+- **Changes:** host regression combines 21 edges / 20-entry queue, rejected capacity-19 drain, and full retry; source contract enforces timestamp copy → queue reset → overflow reset → unlock; two overflow-latch mutations added.
+- **Exact-source Poll job:** `143369115974` PASS. Actual log contains **80** CAPTURE_MUTATION_REJECTED lines: 40 ESP8266 + 40 ESP32; host tests ESP8266 16 / ESP32 14.
+- **Evidence discrepancy discovered:** the runner's aggregate line says `CAPTURE_FAILURE_INJECTION_REJECTED cases=76`, despite 80 actual rejection lines. The mutation helper returns a manually maintained constant. This is a reporting/counting defect, not a rejected mutation or source failure.
+- **Next bounded correction:** replace the hard-coded mutation return total with a local counter incremented only after each successful rejection; rerun exact-source Poll to reconcile aggregate=80 with 80 log lines.
+- **Other tests:** ESP32 PSA jobs, Native and Full are still pending at last readback.
+- **Safety:** no runtime .ino/.h, controller/API, coin admission, relay, pending journal, finance, migration, signer or witness behavior changed. Coin/relay remain DENIED. Physical acceptance NOT TESTED.
+- **Rollback:** revert only this isolated test/contract work; no merge, flash or deployment.
 
 <!-- PHX-HW-20261202T09Z-OVERFLOW-LATCH-REJECTED-DRAIN-001:END -->
 
