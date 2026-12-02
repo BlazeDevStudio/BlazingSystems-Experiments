@@ -544,3 +544,24 @@ The parity failure remains QA/CORE-owned. #397's denied-pulse latch remains curr
 - Previous exact-tree/test/license findings remain open; this activation did not repeat the full recursive source-vs-destination blob/license/test inventory. Do not interpret this route/intake refresh as import completeness.
 - Decision: FROZEN / NO STAGING. No copy, move, overwrite, cherry-pick, rebase, route repin or destination write.
 
+
+
+## PHX-MASTER UTC04 — HARDWARE deny-only stack and COE #26 route gate (2026-12-02T04:50:45Z)
+
+### HARDWARE #398 / #399 — current integration state
+
+- #398 current docs head cbe8e2f91178982865333366b93dbff1088003fb; source/test head a8023368bdec7b8014553901a0b978e5681f91e9. Exact-head Poll #46812205539 and #46812211560 PASS 3/3; Full #46812211685 fails at Controller protocol parity step 14 after 14/14 target/platform jobs pass. The previous Full #46811949486 failed handover freshness before validation; that stale result is superseded by cbe8e2f and its current Full run.
+- #399 current head 9ca2821975a9d4ac417069120bd307a918249115 still targets #398 at old base 3ec0f6db04cf4fc00a6ccfd0afec4dc3f6981c8a. Compare against current #398 cbe8e2f: branches diverged 10/9. No rebase/restack was performed by MASTER.
+- #399 Poll #46806982655 PASS 3/3; Native synthetic #46806982569 PASS; Full #46806982812 fails Controller parity step 14 after 14/14 target builds pass.
+- Exact source review: the new action allowlist and compile-time false receipt/disposition flag deny coin HTTP and pending clear. The coin callsite and clearPending code remain in the sketches behind that disabled gate, and the new Hardware source-contract test explicitly expects them. This is not literal source removal; the PR title/body should be corrected or the owner should remove the latent path and adapt its tests.
+- Both #398 and #399 candidate sketches have zero config_revision while current main sketches have one each; unchanged tests/controllers.sh requires the token. This is a lexical parity gate, not proof of authenticated controller compatibility. CORE owns the producer contract/golden vectors; QA owns independent assertions; HARDWARE owns firmware/handovers.
+
+### COE #26 — no staging
+
+- Current refs: COE main a6513ab4412b4c014eee2863e45cbe32d06cb243; candidate PR #26 b382d233ff06c8791b1028bed3c617cc7b670d12.
+- OWNERSHIP_ROUTES.json blob e4db324315a1b3543fec17a148fbf960170fcb29 remains 11 routes / DRAFT_REVIEW_ONLY / PHX-MASTER target null. Its source_ref f4e8a891 is stale; destination candidate pin matches #26. Broad Rental route remains manual-file-mapping-only and copy-forbidden.
+- Recomputed from all 205 changed PR paths: 102 explicit non-broad matches, 103 uncovered, 0 ambiguous.
+- Pisowifi/SOURCE_INTAKE.json blob 1b9018ff944f7f673934d0fc2a97e0a0090d3f5f has 61 runtime rows: 46 byte-identical and 15 derived; summary remains 47/14. Source pin 6d4c9b48 is historical; destination branch pin is stale; release_authorized, hardware_tested, full_ci_tested and source_admission_complete are all false.
+- Five exact-head PR #26 workflows are CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609 and #43096752632. No source/destination blob, license, test identity or full import inventory was re-run in this activation; do not treat route coverage as migration completeness.
+- Decision remains FROZEN / NO STAGING. No copy, move, overwrite, cherry-pick, route repin or destination write.
+
