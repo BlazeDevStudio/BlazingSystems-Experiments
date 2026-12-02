@@ -72,7 +72,6 @@ bool isOriginalEsp32Gpio(int pin){
 
 bool validRuntimePins(int coinPin,int relayPin,int ledPin){
   if(!isOriginalEsp32Gpio(coinPin)||!isOriginalEsp32Gpio(relayPin)||!isOriginalEsp32Gpio(ledPin)) return false;
-  if(coinPin<0||coinPin>33||relayPin<0||relayPin>33||ledPin<0||ledPin>33) return false;
   if((coinPin>=6&&coinPin<=11)||(relayPin>=6&&relayPin<=11)||(ledPin>=6&&ledPin<=11)) return false;
   // GPIO1/TX and GPIO3/RX are UART0 defaults used by Serial.begin; reserve every runtime role.
   if(coinPin==1||coinPin==3||relayPin==1||relayPin==3||ledPin==1||ledPin==3) return false;
