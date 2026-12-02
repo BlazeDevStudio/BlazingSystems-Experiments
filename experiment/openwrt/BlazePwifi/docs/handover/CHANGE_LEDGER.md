@@ -5410,3 +5410,45 @@ No physical probing/flashing, device reset, coin/relay enable, live money, produ
 
 ---
 
+
+## 2026-12-03 06:55 Asia/Manila — PHX-HARDWARE UTC22 exact-head CI results
+
+# CURRENT STATUS — PHX-HARDWARE UTC22 ESP32 bonded GPIO exact-head results
+
+**Role:** PHX-HARDWARE  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400) OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05  
+**Source/test SHA:** ccb9a2665d55836c151c043ddba38c512fe0720d  
+**Tested docs HEAD:** 9dd5ddf313bd52e690d36825bef9d89324ec9fe6  
+**Parent:** #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff
+
+## Owned correction
+
+The standard ESP32 GPIO domain is non-contiguous. Espressif documents GPIO0–19, 21–23, 25–27, 32–39; GPIO20 is package-specific to PICO-V3. GPIO34–39 are input-only and lack software pull-ups. The previous 0..33 bounds admitted unbonded GPIO20, 24 and 28–31.
+
+- ESP32 coin capture now checks the bonded domain and retains flash/UART0/strap and INPUT_PULLUP exclusions.
+- ESP32 runtime coin/relay/LED roles all use `isOriginalEsp32Gpio()` as the single domain/range authority before side effects.
+- Host C++ test exhaustively checks pin support from -1..40 on ESP8266/ESP32; output counts are 21 / 19.
+- Runtime GPIO host harness compiles the extracted helper, checks all three runtime roles and rejects package-hole and input-only domain-widening mutations.
+- ESP8266 runtime behavior, controller APIs, finance, coin/relay authority, journal, replay, signer, witness and migration unchanged.
+
+## Exact-head CI
+
+- Push Poll [#46988921704](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988921704): **3/3 PASS**. Exact-source job `143850213219`; ESP32 PSA 4.0.0 `143850213651`; PSA 3.3.13 `143850213740`.
+- PR Poll [#46988927284](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927284): **3/3 PASS**. Exact-source `143850233186`; PSA 3.3.13 `143850233593`; PSA 4.0.0 `143850233607`.
+- Exact-source logs: C++ capture host PASS ESP8266 21 / ESP32 19; quarantine append host PASS 15 scenarios per board; missing-flush/missing-close mutations rejected; runtime GPIO policy PASS both boards; package-hole 20/24/28–31 and input-only 34–39 widening mutations rejected; ESP32 NVS/timing/output/PSA checks PASS.
+- Native [#46988927354](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927354): PASS / SIMULATED LAB ONLY.
+- Build / Full [#46988927355](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927355): mandatory handover freshness step 3 PASS; HND-0700 step 5 PASS; CI-0701 step 6 PASS; Controller protocol parity step 14 FAIL (validation job `143850448648`). ESP8266 target job `143850448547` PASS. Remaining target jobs were still running at last inventory; no 14/14 matrix claim. Accounting/replay, bundle, signing, candidate and release stages skipped by parity failure.
+- Previous build #46987797355 had stale-handover failure because ccb9a266 postdated the canonical handover; this was corrected. Current #46988927355 freshness passes but still fails controller parity.
+
+## Governance / blockers
+
+CORE owns the authenticated controller register/poll response contract and canonical signed bytes/golden vectors; QA owns independent parity review; MASTER coordinates. Do not synthesize `config_revision` or `response_sig`, and do not weaken `tests/controllers.sh`. Cleanup-first #266 remains 0/7. Financial #31/#32, safety #34 and witness #43 remain open. Private Drive registry v11 was not retrieved in this run; no older registry substituted.
+
+GPIO16/17 remain module-specific on PSRAM variants and require per-target qualification. No physical probing/flashing, device reset, live money, coin/relay enable, production migration or deployment. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts and 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+**Next:** finish target-job inventory, retain controller parity failure, and await CORE/QA contract approval before any consumer API work. Keep #400 DRAFT/unmerged; coin/relay denied.
+
+---
+
