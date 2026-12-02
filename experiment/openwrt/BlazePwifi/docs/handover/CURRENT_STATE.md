@@ -1,3 +1,17 @@
+# CURRENT STATE — PHX-HARDWARE UTC22 ESP32 bonded GPIO domain
+
+PR #400 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; source/test HEAD `85b68c2f5eec2c8a38a96efc094dfbd5de248622`; parent #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff.
+
+**Change:** ESP32 coin capture and runtime coin/relay/LED validation now reject unbonded standard-package GPIO numbers 20, 24 and 28–31. GPIO34–39 remain excluded for coin INPUT_PULLUP and output roles. Host C++ pin map enumerates -1..40; runtime GPIO lab compiles the extracted bonded-domain helper and injects widened-domain mutations. ESP8266 behavior and all financial/controller authority remain unchanged.
+
+**CI history:** RED Poll #46986937839 / #46986946476 reproduced acceptance of package holes. Later Poll attempts exposed and corrected mutation-fixture omissions; #46987564257 failed at the superseded input-only mutation. Generic build #46987797355 failed only the mandatory PROJECT_HANDOVER freshness gate; canonical handover is being synchronized after the source commits. Final Poll/build on the final source SHA remain pending; no CI VERIFIED claim yet.
+
+**Safety:** no physical GPIO probing/flashing, no device reset, no money, no coin/relay admission, no production migration or deployment. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO. Physical electrical/power-loss tests, 150 power cuts and 30-device/24-hour soak NOT TESTED; signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED.
+
+**Next:** verify exact-head Poll and post-handover build; keep #400 DRAFT/unmerged and fail closed.
+
+---
+
 # CURRENT STATUS — PHX-HARDWARE UTC20 TERMINAL RECONCILIATION
 
 **Role:** PHX-HARDWARE  
