@@ -1,3 +1,19 @@
+<!-- PHX-HW-20261202T01Z-DENIED-PULSE-LATCH-001:START -->
+## PHX-HARDWARE UTC01 — unexpected pulse while admission is denied
+
+- **PR:** [#397](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/397), OPEN / DRAFT / UNMERGED; child of [#396](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/396).
+- **Branch:** `phoenix/hw-first-pulse-capture-restack-denied-pulse-latch-20261202-utc01`; base #396 at `460cb25bab8f39df06cbc823be48a92c19dc3710`; source/docs predecessor `533fbef32ac936bfe971f3e7e63c56248e60e196`.
+- **Test-first RED:** `277f63ef0226ff39074cc0be9210d7a1edb0da23`; Poll [#46789427587](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46789427587), exact-source job `143147775487`, failed as intended at the new denied-pulse fail-closed assertion.
+- **Firmware fix:** `c501f3c5226e3dfd27f33341250dfaa5c7bae41f`; both ESP8266 and ESP32 sketches now log unexpected edge/group counts and call `failClosedCoinCapture()` when a pulse is drained while `insertMode` is false, storage is unavailable, or there is no active target. Coin/relay outputs are latched OFF; no credit, coin POST, ACK, or pending financial event is created.
+- **Test accounting:** `01103cdeba9e8cb771968d7da2ac346b43f9ff64` corrects the mutation count to 24 per board; `533fbef32ac936bfe971f3e7e63c56248e60e196` clarifies that the unexpected edge is not durably quarantined.
+- **Exact-head Poll:** push [#46789838642](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46789838642) **PASS 3/3** — exact-source job `143149151902`, ESP32 PSA 3.3.13 `143149151568`, PSA 4.0.0 `143149152001`. PR Poll [#46789846815](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46789846815) **PASS 3/3** — jobs `143149179057`, `143149179352`, `143149178642`.
+- **Failure injection:** exact-source log rejects `48/48` mutations (24 per board), including removal of the denied-pulse fail-closed call. Host capture queue tests pass ESP8266 10/10 and ESP32 8/8; blocked-poll model 5 cases and drain-race model 1 case pass. Native synthetic journal gate [#46789846828](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46789846828), job `143149178720`, PASS. These are CI/model results, not hardware acceptance.
+- **Full integration:** pre-handover Full [#46789846868](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46789846868) stopped at mandatory handover freshness before the canonical docs update; no target-matrix or parity conclusion is transferred. A new docs-head Full is required after this commit.
+- **Scope:** only both Vendo sketches, the Hardware-owned coin-capture source contract/mutation test, and Hardware handovers changed. No durable quarantine/journal schema, CORE API, controller authentication, finance, signer, witness, migration, relay-enable, or release behavior was introduced. The serial diagnostic is not durable evidence; physical/operator inspection is still required.
+- **Readiness:** source contract CI VERIFIED; ESP32 PSA compatibility CI VERIFIED; native synthetic gate CI VERIFIED; physical GPIO/electrical recovery, LittleFS durability, 150 power cuts, 30-device/24-hour soak NOT TESTED. HARDWARE ACCEPTED=NO; PRODUCTION READY=NO-GO.
+- **Next exact action:** run a fresh Full at the documentation-synchronized head; request PHX-QA/CORE review of the deny-only pulse disposition and preserve controller-parity ownership. Keep #397 DRAFT.
+<!-- PHX-HW-20261202T01Z-DENIED-PULSE-LATCH-001:END -->
+
 <!-- PHX-HW-20261201T21Z-POSIX-API-BOUNDARY-FINAL:START -->
 ## PHX-HARDWARE UTC21 — terminal docs-head Full result
 
