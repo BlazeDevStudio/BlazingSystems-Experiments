@@ -155,11 +155,12 @@ def verify_mutations(source: str, board: str) -> int:
     expect_rejected("deny-coin-enabled", replace_function(source, "void denyRemoteControl()", "coinEnabled=false;", "coinEnabled=true;", board, "deny-coin-enabled"), board)
     expect_rejected("deny-relay-enabled", replace_function(source, "void denyRemoteControl()", "relayEnabled=false;", "relayEnabled=true;", board, "deny-relay-enabled"), board)
     expect_rejected("deny-target-not-cleared", replace_function(source, "void denyRemoteControl()", 'activeTarget="";', "activeTarget=activeTarget;", board, "deny-target-not-cleared"), board)
+    expect_rejected("deny-target-comment-spoof", replace_function(source, "void denyRemoteControl()", 'activeTarget="";', '// activeTarget="";', board, "deny-target-comment-spoof"), board)
     expect_rejected("remote-config-no-deny", replace_function(source, "void applyRemoteConfig(", "denyRemoteControl();", "(void)0;", board, "remote-config-no-deny"), board)
     loop = extract_function(source, "void loop()")
     expect_rejected("poll-response-applied", source.replace(loop, loop.replace('(void)post("poll");', '(void)post("poll");\n      applyRemoteConfig(String());', 1), 1), board)
     expect_rejected("clear-call-outside-disabled-branch", source.replace(loop, loop.replace("if(setupApOn", "clearPending(true);\n  if(setupApOn", 1), 1), board)
-    return 13
+    return 14
 
 
 def main() -> int:
