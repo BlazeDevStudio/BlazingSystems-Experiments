@@ -1,3 +1,39 @@
+# CURRENT STATUS — PHX-HARDWARE UTC22 ESP32 bonded GPIO correction (revised)
+
+**Role:** PHX-HARDWARE  
+**Repository:** BlazeDevStudio/BlazingSystems-Experiments  
+**PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400) OPEN / DRAFT / UNMERGED  
+**Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05  
+**Source/test HEAD:** f0b76603d71780e4a5ef5e669e8d79c67c6325ec  
+**Parent:** #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff  
+**Master task ID:** null.
+
+## Change
+
+The standard ESP32 GPIO domain is non-contiguous. Espressif documents GPIO0–19, 21–23, 25–27, 32–39; GPIO20 is package-specific to PICO-V3. GPIO34–39 are input-only and lack software pull-ups. Former 0..33 checks admitted unbonded 20, 24 and 28–31.
+
+- Coin capture allowlist now checks standard bonded pins and retains flash/UART0/strap exclusions plus INPUT_PULLUP capability.
+- Runtime coin/relay/LED roles all use `isOriginalEsp32Gpio()` as the single range/domain authority before side effects; redundant 0..33 bounds were removed.
+- C++ host test enumerates -1..40 on both boards; invalid begin tests include package holes.
+- Runtime host harness compiles the extracted domain helper, tests package holes for all three roles, and mutates the bonded domain to re-admit GPIO20, 24, 28–31 and 34–39.
+- No ESP8266 behavior, controller API, financial authority, coin/relay admission, journal, replay, signer, witness, migration or release behavior changed.
+
+## Evidence history
+
+- RED Poll #46986937839 / #46986946476 reproduced accepted package-hole pins at the C++ host assertion.
+- Intermediate exact-source Poll failures were retained: duplicate negative-pin guard masking; missing helper extraction; source-contract range mutation not targeting bonded domain; obsolete input-only mutation masked by redundant range check. Corrections are in branch commits and no intermediate failure is counted as pass.
+- Poll #46988117431 / #46988127072 reached the runtime GPIO lab but exact-source failed because the input-only mutation was masked by the old >33 guard. The latest source removes that redundant guard so the bonded-domain helper is the sole authority.
+- Native #46988127440 PASS / SIMULATED LAB ONLY on the previous docs head.
+- Canonical handover must be refreshed after the latest source commit before generic build validation. Final exact-head Poll/Native/build remain pending; no CI VERIFIED claim yet.
+
+## Safety
+
+GPIO16/17 remain module-specific on PSRAM variants and require per-target qualification. No physical probing/flashing, device reset, live money, coin/relay enable, production migration or deployment. Physical GPIO/electrical recovery, LittleFS power-loss, 150 power cuts, 30-device/24-hour soak NOT TESTED. Protected signer/witness, v1-to-v2 migration, durable accounting/replay and independent QA/release signoff NOT ACCEPTED. HARDWARE ACCEPTED: NO. PRODUCTION READY: NO-GO.
+
+**Next:** synchronize canonical handover after latest source SHA, rerun exact-head Poll and inspect all mutation cases; keep #400 DRAFT/unmerged and coin/relay denied.
+
+---
+
 # CURRENT STATE — PHX-HARDWARE UTC22 ESP32 bonded GPIO domain
 
 PR #400 OPEN / DRAFT / UNMERGED; branch `phoenix/hw-deny-only-controller-restack-20261202-utc05`; source/test HEAD `85b68c2f5eec2c8a38a96efc094dfbd5de248622`; parent #398@482b48deaeaabcda6b798ea63a2e0ee2e9d2faff.
