@@ -1,3 +1,38 @@
+<!-- PHX-HW-20261202T14Z-WORKFLOW-DIAGNOSTIC-TERMINOLOGY-001:START -->
+# PHX-HARDWARE UTC14 — truthful quarantine workflow terminology (TEST-FIRST RED / WORDING FIX COMMITTED / EXACT-HEAD CI PENDING)
+
+- **Role / task:** PHX-HARDWARE; task ID null (no numeric Master assignment).
+- **Repository:** BlazeDevStudio/BlazingSystems-Experiments; **PR:** [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch:** phoenix/hw-deny-only-controller-restack-20261202-utc05; base #398 @ cbe8e2f91178982865333366b93dbff1088003fb.
+- **Starting HEAD:** 717687717cf683a67af4605d8e034d97afb306a7.
+- **Test-first source/test commit:** 674d35e7fb6bb9d396e9ebf5436144b5da0d2683.
+- **Workflow terminology correction:** feff9b92b8b67509be8f0cbe632fac8d9aea3e24.
+- **Current pre-handover docs HEAD:** feff9b92b8b67509be8f0cbe632fac8d9aea3e24.
+
+## Proven inconsistency and bounded fix
+
+The Poll workflow step label called the check “durable denied-pulse quarantine”, while both board helpers and the current sketch comments explicitly describe a bounded local diagnostic append/readback that is **not** a controller receipt, replay authority, financial ledger entry, fsync guarantee, or flash power-loss proof. This was a documentation/evidence-label defect, not a new firmware defect.
+
+- The quarantine source contract now reads the Poll workflow, requires the truthful label “Verify bounded local diagnostic append/readback and queue acknowledgement ordering”, and includes a mutation that restores the old durable wording and must be rejected.
+- The quarantine source-contract count increases from 8 to **9** checks/mutations.
+- The workflow step name now matches the actual bounded local diagnostic behavior.
+- No runtime .ino/.h, queue ordering, acknowledgement, pending-sequence, controller API, coin admission, relay, finance, replay, signer, witness, migration, or release behavior changed.
+
+## Test-first and exact-head evidence
+
+- **Expected RED:** Poll [#46898884091](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46898884091), exact-source job 143522673516, failed at the quarantine contract step with “AssertionError: workflow step must describe bounded local diagnostic append/readback”. This proves the old workflow label was rejected.
+- Full on the test-only commit [#46898884136](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46898884136), validation job 143522820197, failed mandatory handover freshness because the source/test commit preceded this canonical handover update. It is an intermediate expected freshness failure, not a final integration result.
+- Corrected-head runs queued/in progress at this checkpoint: Poll [#46899040713](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899040713), Native [#46899040612](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899040612), Full [#46899040587](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46899040587). Results must be read back before any pass/fail claim.
+- **Native remains SIMULATED / LAB ONLY.** No physical device test or financial authority is implied.
+
+## Readiness and next action
+
+Controller parity remains a shared CORE/QA blocker; candidate sketches still lack the approved config_revision and authenticated controller register/poll response_sig contract. Do not invent either or weaken the assertion. #177 remains open; cleanup #266 remains 0/7; safety #34, financial #31/#32 and witness #43 remain open.
+
+Physical GPIO/electrical recovery, LittleFS power-loss, 150 controlled power cuts, 30-device/24-hour soak, protected signer/witness, v1-to-v2 migration, durable accounting/replay, and independent QA/release signoff remain NOT TESTED / NOT ACCEPTED. Coin admission and relay remain DENIED.
+
+**NEXT EXACT ACTION:** read back corrected-head Poll/Native/Full after this canonical handover sync; preserve the controller parity blocker and keep PR #400 DRAFT/unmerged.
+<!-- PHX-HW-20261202T14Z-WORKFLOW-DIAGNOSTIC-TERMINOLOGY-001:END -->
 <!-- PHX-HW-20261202T13Z-QUARANTINE-PREFIX-FAILURE-INJECTION-001:PROJECT:START -->
 # PHX-HARDWARE UTC13 — bounded local quarantine diagnostic integrity (FOCUSED CI VERIFIED / FULL PARITY BLOCKED)
 
