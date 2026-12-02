@@ -87,7 +87,7 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     if not re.search(r"_edgeTimes\s*\[\s*_count\+\+\s*\]\s*=\s*nowMs", masked_header):
         raise AssertionError(f"{board}: ISR must enqueue the timestamp for each accepted edge")
     if not re.search(
-        r"if\s*\(\s*_count\s*>=\s*kMaxPulses\s*\)\s*\{\s*_overflow\s*=\s*true\s*;\s*\}\s*else\s*\{\s*_edgeTimes\s*\[\s*_count\+\+\s*\]\s*=\s*nowMs\s*;\s*\}",
+        r"if\s*\(\s*_count\s*>=\s*kMaxPulses\s*\)\s*\{\s*_overflow\s*=\s*true\s*;\s*\+\+_overflowEpoch\s*;\s*\}\s*else\s*\{\s*_edgeTimes\s*\[\s*_count\+\+\s*\]\s*=\s*nowMs\s*;\s*\}",
         masked_header,
     ):
         raise AssertionError(f"{board}: overflow must latch rather than truncate silently")
@@ -115,6 +115,15 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         raise AssertionError(
             f"{board}: drain lock must cover timestamp copy, then queue and overflow reset, before unlock"
         )
+
+    snapshot = mask_non_code(extract_function(header, "bool snapshot("))
+    acknowledge = mask_non_code(extract_function(header, "bool acknowledge("))
+    if "_count = 0;" in snapshot or "_overflow = false;" in snapshot:
+        raise AssertionError(f"{board}: snapshot must not consume queue state before persistence")
+    if not re.search(r"if\s*\(\s*_overflowEpoch\s*==\s*observedOverflowEpoch\s*\)\s*_overflow\s*=\s*false\s*;", acknowledge):
+        raise AssertionError(f"{board}: acknowledge must preserve a newer overflow epoch")
+    if not re.search(r"_edgeTimes\s*\[\s*i\s*-\s*count\s*\]\s*=\s*_edgeTimes\s*\[\s*i\s*\]", acknowledge):
+        raise AssertionError(f"{board}: acknowledge must retain edges appended after the snapshot")
 
     callback = mask_non_code(extract_function(source, "void coinPulseIsr()"))
     if not re.search(
@@ -145,87 +154,85 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
     processor_raw = extract_function(source, "void processCapturedCoinPulses()")
     processor = mask_non_code(processor_raw)
     if not re.search(
-        r"coinPulseCapture\s*\.\s*drain\s*\(\s*events\s*,\s*CoinPulseCapture::kMaxPulses\s*,\s*&captured\s*,\s*&overflow\s*\)",
+        r"coinPulseCapture\s*\.\s*snapshot\s*\(\s*events\s*,\s*CoinPulseCapture::kMaxPulses\s*,\s*&captured\s*,\s*&overflow\s*,\s*&overflowEpoch\s*\)",
         processor,
     ):
-        raise AssertionError(f"{board}: loop-side processor must drain the timestamped event array")
-    if not re.search(r"if\s*\(\s*overflow\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(", processor, re.S):
-        raise AssertionError(f"{board}: queue overflow must fail closed")
-    if not re.search(
-        r"if\s*\(\s*groups\s*>\s*1\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
-        processor,
-        re.S,
-    ):
-        raise AssertionError(f"{board}: multiple pulse groups must not be merged into one pending record")
-    if not re.search(
-        r"if\s*\(\s*pendingReady\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
-        processor,
-        re.S,
-    ):
-        raise AssertionError(f"{board}: a pulse during an unresolved pending event must fail closed")
-    if not re.search(
-        r"if\s*\(\s*!\s*insertMode\s*\|\|\s*!\s*fsReady\s*\|\|\s*!\s*activeTarget\.length\s*\(\s*\)\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\([^)]*\)\s*;\s*return\s*;\s*\}",
-        processor,
-        re.S,
-    ):
-        raise AssertionError(
-            f"{board}: denied-admission pulses must fail closed and return before pending/credit processing"
-        )
+        raise AssertionError(f"{board}: loop-side processor must take a non-destructive timestamp snapshot")
+    if "coinPulseCapture.drain(" in processor:
+        raise AssertionError(f"{board}: runtime must not consume volatile queue before durable handling")
+    if "if (coinCapturePersistenceFault) return;" not in processor:
+        raise AssertionError(f"{board}: persistence failure must latch the processor off")
     if not re.search(r"events\s*\[\s*i\s*\]\s*\.\s*atMs\s*-\s*previous", processor):
         raise AssertionError(f"{board}: group boundaries must be computed from each captured timestamp")
-    if not re.search(r"lastEdge\s*=\s*events\s*\[\s*i\s*\]\s*\.\s*atMs\s*;", processor):
-        raise AssertionError(f"{board}: lastEdge must use the captured edge time, not loop time")
+    if not re.search(r"lastEdge\s*=\s*events\s*\[\s*captured\s*-\s*1\s*\]\s*\.\s*atMs\s*;", processor):
+        raise AssertionError(f"{board}: lastEdge must use the final captured edge timestamp")
     if not re.search(r"savePending\s*\(\s*\)", processor):
         raise AssertionError(f"{board}: admitted events must use the existing pending journal")
+    if not re.search(r"savePending\s*\(\s*\)[\s\S]*coinPulseCapture\.acknowledge\s*\(", processor):
+        raise AssertionError(f"{board}: normal queue acknowledgement must follow pending-journal persistence")
+    if "clearPending(" in processor:
+        raise AssertionError(f"{board}: capture/quarantine must not acknowledge financial disposition")
 
-    fail_closed_requirements = (
-        (
-            r"if\s*\(\s*pendingTarget\s*!=\s*activeTarget\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
-            "target/session mismatch",
-        ),
-        (
-            r"if\s*\(\s*!\s*savePending\s*\(\s*\)\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
-            "pending-journal persistence failure",
-        ),
-        (
-            r"if\s*\(\s*pendingPulses\s*>\s*20\s*\|\|\s*captured\s*>\s*\(\s*20\s*-\s*pendingPulses\s*\)\s*\)\s*\{[^{}]*failClosedCoinCapture\s*\(",
-            "pending event capacity",
-        ),
+    def block_after(text: str, marker: str) -> str:
+        start = text.find(marker)
+        if start < 0:
+            raise AssertionError(f"{board}: missing branch {marker}")
+        opening = text.find("{", start)
+        if opening < 0:
+            raise AssertionError(f"{board}: missing branch body {marker}")
+        depth = 0
+        for index in range(opening, len(text)):
+            if text[index] == "{":
+                depth += 1
+            elif text[index] == "}":
+                depth -= 1
+                if depth == 0:
+                    return text[opening + 1:index]
+        raise AssertionError(f"{board}: unterminated branch {marker}")
+
+    branches = (
+        ("if (overflow)", "true", "QUEUE_OVERFLOW"),
+        ("if (pendingReady)", "false", "PENDING_AWAITING_DISPOSITION"),
+        ("if (!insertMode || !fsReady || !activeTarget.length())", "false", "ADMISSION_DENIED"),
+        ("if (groups > 1)", "false", "MULTIPLE_GROUPS"),
+        ("if (pendingPulses > 20 || captured > (20 - pendingPulses))", "false", "PENDING_CAPACITY"),
+        ("if (pendingTarget != activeTarget)", "false", "TARGET_CHANGED"),
+        ("if (!savePending())", "false", "PENDING_WRITE_FAILED"),
     )
-    for pattern, label in fail_closed_requirements:
-        if not re.search(pattern, processor, re.S):
-            raise AssertionError(f"{board}: {label} must fail closed")
+    for marker, overflow_value, reason in branches:
+        branch = block_after(processor_raw, marker)
+        call = f'persistCapturedCoinQuarantine(events, captured, {overflow_value}, overflowEpoch, "{reason}")'
+        if call not in branch:
+            raise AssertionError(f"{board}: {reason} must persist raw timestamps before fail-closed")
+        if branch.index(call) > branch.index("failClosedCoinCapture("):
+            raise AssertionError(f"{board}: {reason} must append quarantine before latching fail-closed")
+        if "return;" not in branch:
+            raise AssertionError(f"{board}: {reason} branch must return without credit processing")
 
-    # The fail-closed helper latches outputs but does not unwind this processor.
-    # Require every guarded branch to return before later pulse-state mutations.
-    fail_closed_calls = list(re.finditer(r"\bfailClosedCoinCapture\s*\(", processor))
-    if not fail_closed_calls:
-        raise AssertionError(f"{board}: capture processor has no fail-closed branches")
-    for branch_index, call in enumerate(fail_closed_calls, start=1):
-        branch_end = processor.find("}", call.end())
-        if branch_end < 0:
-            raise AssertionError(
-                f"{board}: fail-closed capture branch {branch_index} has no closing branch"
-            )
-        branch = processor[call.start():branch_end]
-        if not re.search(
-            r"\bfailClosedCoinCapture\s*\([^;]*\)\s*;\s*return\s*;",
-            branch,
-            re.S,
-        ):
-            raise AssertionError(
-                f"{board}: fail-closed capture branch {branch_index} must return immediately after latching"
-            )
+    for marker in ("if (!coinPulseCapture.snapshot(", "if (!coinPulseCapture.acknowledge("):
+        branch = block_after(processor_raw, marker)
+        if "failClosedCoinCapture(" not in branch or "return;" not in branch:
+            raise AssertionError(f"{board}: queue snapshot/acknowledgement errors must fail closed and return")
 
-    helper = mask_non_code(extract_function(source, "void failClosedCoinCapture(const char *reason)"))
+    persist = mask_non_code(extract_function(source, "bool persistCapturedCoinQuarantine("))
+    if not (persist.find("blaze_coin_quarantine::append(") < persist.find("coinPulseCapture.acknowledge(")):
+        raise AssertionError(f"{board}: quarantine queue acknowledgement must follow append/readback success")
+    fail_closed = mask_non_code(extract_function(source, "void failClosedCoinCapture(const char *reason)"))
     for token, label in (
-        ("fsReady=false;", "storage readiness"),
         ("pendingReady=true;", "pending fail-closed latch"),
         ("denyRemoteControl();", "coin and relay output denial"),
         ("Serial.println(reason);", "loop-side failure reason"),
     ):
-        if token not in helper:
+        if token not in fail_closed:
             raise AssertionError(f"{board}: fail-closed helper missing {label}")
+    if "fsReady=false;" in fail_closed:
+        raise AssertionError(f"{board}: healthy LittleFS must remain readable after a successful quarantine append")
+    storage_fault = mask_non_code(extract_function(source, "void failClosedCoinCaptureStorage("))
+    if "fsReady=false;" not in storage_fault or "coinCapturePersistenceFault=true;" not in storage_fault:
+        raise AssertionError(f"{board}: failed persistence must disable filesystem use and latch intake off")
+
+    if not re.search(r"kControllerReceiptDispositionEnabled\s*=\s*false", masked):
+        raise AssertionError(f"{board}: controller receipt disposition must remain disabled")
 
     loop_source = extract_function(source, "void loop()")
     loop = mask_non_code(loop_source)
@@ -235,7 +242,7 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         r"processCapturedCoinPulses\s*\(\s*\)\s*;\s*web\s*\.\s*handleClient\s*\(\s*\)\s*;\s*processCapturedCoinPulses\s*\(\s*\)\s*;",
         loop,
     ):
-        raise AssertionError(f"{board}: drain before and after potentially blocking web handling")
+        raise AssertionError(f"{board}: capture processor must run before and after potentially blocking web handling")
     poll_matches = [
         match for match in re.finditer(r'\bpost\s*\(\s*"poll"\s*\)', loop_source)
         if loop[match.start():match.start() + 4] == "post"
@@ -245,4 +252,4 @@ def assert_capture_source(source: str, header: str, board: str) -> None:
         loop_source[poll_matches[0].start():] if poll_matches else "",
         re.S,
     ):
-        raise AssertionError(f"{board}: blocked-poll events must be drained only after outputs are denied")
+        raise AssertionError(f"{board}: blocked-poll events must be processed only after outputs are denied")

@@ -124,7 +124,7 @@ def verify_drain_mutations(source: str, header: str, board: str, tracked_expect_
     )
     tracked_expect_rejected(
         "timestamp-not-used-for-lastEdge",
-        source.replace("lastEdge=events[i].atMs;", "lastEdge=millis();", 1),
+        source.replace("lastEdge=events[captured-1].atMs;", "lastEdge=millis();", 1),
         header,
         board,
     )
@@ -138,10 +138,34 @@ def verify_drain_mutations(source: str, header: str, board: str, tracked_expect_
         "overflow-truncated",
         source,
         header.replace(
-            "if (_count >= kMaxPulses) {\n        _overflow = true;\n      } else {\n        _edgeTimes[_count++] = nowMs;\n      }",
+            "if (_count >= kMaxPulses) {\n        _overflow = true;\n        ++_overflowEpoch;\n      } else {\n        _edgeTimes[_count++] = nowMs;\n      }",
             "_edgeTimes[_count++] = nowMs;",
             1,
         ),
+        board,
+    )
+
+    tracked_expect_rejected(
+        "overflow-epoch-increment-removed",
+        source,
+        header.replace("++_overflowEpoch;", "", 1),
+        board,
+    )
+    tracked_expect_rejected(
+        "overflow-epoch-ack-unconditional-clear",
+        source,
+        header.replace(
+            "if (_overflowEpoch == observedOverflowEpoch) _overflow = false;",
+            "_overflow = false;",
+            1,
+        ),
+        board,
+    )
+    snapshot = extract_function(header, "bool snapshot(")
+    tracked_expect_rejected(
+        "snapshot-consumes-queue-before-persist",
+        source,
+        header.replace(snapshot, snapshot.replace("return true;", "_count = 0;\n    return true;", 1), 1),
         board,
     )
     tracked_expect_rejected(

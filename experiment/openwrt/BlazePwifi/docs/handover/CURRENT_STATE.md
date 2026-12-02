@@ -123,18 +123,12 @@ Only Python source-contract/mutation tests, a Python comment, and Hardware hando
 ### Next exact action
 PHX-QA and PHX-CORE resolve the authenticated controller parity contract and golden vectors. PHX-HARDWARE requests independent review of the branch-return invariant and waits for the approved response contract before changing any consumer behavior. Keep #398 DRAFT/unmerged.
 ## NEXT EXACT ACTION
-PHX-QA and PHX-CORE resolve controller protocol parity and authenticated response semantics. PHX-HARDWARE requests independent review of the return invariant and waits for approved golden vectors before any shared consumer change.
 
-
-Read back terminal Android and Full matrix outcomes. PHX-QA reviews the fail-closed return contract; PHX-CORE publishes authenticated controller response semantics; PHX-HARDWARE makes no shared API or financial change without that contract.
-
-
-Read back the corrected docs-head Poll and Full. PHX-QA reviews the branch-return assertion; PHX-CORE publishes the authenticated controller response contract; PHX-HARDWARE changes no shared consumer behavior until the approved interface is available.
-
-
-Read back the fresh exact-head Poll and Full after the canonical handover correction. PHX-QA reviews the new branch-return contract; PHX-CORE publishes the authenticated controller response contract; PHX-HARDWARE waits for that approved interface before changing any consumer behavior.
-
-<!-- PHX-HW-20261202T02Z-DENIED-PULSE-RETURN-GUARD-001:START -->
+1. Revalidate the follow-up Hardware commit with the exact-source Poll workflow, including the new queue/quarantine host tests and both ESP32 PSA target builds.
+2. Inspect the Full workflow independently; controller register/poll parity remains a separate CORE/QA blocker and must not be patched with guessed signatures.
+3. Request independent PHX-QA review of the quarantine format, failure paths and source/host tests. Keep PR #400 DRAFT and all coin/relay admission denied.
+4. Obtain the private v11 Drive registry through an authenticated Drive read path before claiming registry/provenance synchronization.
+5. Keep physical GPIO, LittleFS power-cut, 150-cut, 30-device/24-hour and electrical recovery gates NOT TESTED until noncustomer hardware evidence exists.
 ## PHX-HARDWARE UTC02 — denied-pulse fallthrough regression guard
 
 **Status: IN PROGRESS / PR #397 DRAFT / UNMERGED**  
