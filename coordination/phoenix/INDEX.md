@@ -1,7 +1,7 @@
-<!-- PHX-MASTER-20261202T22Z-HW400-POSTCHECK-001:INDEX:START -->
-## UTC22 post-check — 2026-12-02T22:48Z
+<!-- PHX-MASTER-20261202T22Z-HW400-POLLED-SOURCE-POSTCHECK-002:INDEX:START -->
+## UTC22 final post-check — 2026-12-02T22:50Z
 
-HARDWARE #400 post-check: docs head `67bfaf6f`, source/test `f0b76603`; exact-source Poll PASS, Native synthetic LAB PASS, Full/Build nonterminal. See [UTC22 audit and post-check](PHX_MASTER_UTC22_20261202_LIVE_ROLE_CI_AND_HW400_MUTATION_REGRESSION_AUDIT.md#post-check-correction--hardware-400-owner-fix-and-exact-head-ci-2026-12-02t224808z).
+HARDWARE #400 source/test `ccb9a266`, docs head `9dd5ddf3`: exact-source Poll PASS 3/3; Native synthetic LAB PASS; docs-head Poll in progress; Build/Full queued. See [UTC22 audit](PHX_MASTER_UTC22_20261202_LIVE_ROLE_CI_AND_HW400_MUTATION_REGRESSION_AUDIT.md#final-post-check-correction--hardware-400-bonded-domain-sourcetest-sha-2026-12-02t225043z).
 
-<!-- PHX-MASTER-20261202T22Z-HW400-POSTCHECK-001:INDEX:END -->
+<!-- PHX-MASTER-20261202T22Z-HW400-POLLED-SOURCE-POSTCHECK-002:INDEX:END -->
 

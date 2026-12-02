@@ -108,3 +108,17 @@ This supersedes the earlier §3 snapshot for current #400 status; earlier failur
 - PR #400's description still starts with stale docs head `1e997a12`; HARDWARE owns that PR-description correction. No Master edit to Hardware files.
 
 **Current interpretation:** Poll exact-source PASS and Native synthetic LAB PASS; Full/Build still running. This is not hardware acceptance and does not clear CORE/QA controller parity, protected signer, financial durability, migration, power-cut or soak gates.
+
+
+## Final post-check correction — HARDWARE #400 bonded-domain source/test SHA (2026-12-02T22:50:43Z)
+
+This supersedes the prior post-check for current #400 status while preserving the earlier failures as historical evidence.
+
+- Current PR docs/handover head: `9dd5ddf313bd52e690d36825bef9d89324ec9fe6`.
+- Current source/test head: `ccb9a2665d55836c151c043ddba38c512fe0720d`; this is a test-only scenario-count correction in `tests/host/coin_pulse_capture_host_test.cpp` after the ESP32 bonded-domain single-authority change.
+- Exact-source Poll [#46988877464](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988877464): all 3 jobs PASS, including exact-source job `143850060441` and both ESP32 PSA compatibility jobs.
+- Current docs-head Poll [#46988927284](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927284): IN_PROGRESS at last read.
+- Native synthetic [#46988927354](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927354): PASS / SIMULATED LAB ONLY.
+- Build/Full [#46988927355](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46988927355): QUEUED. No terminal Full result or physical acceptance.
+
+**Current interpretation:** source/test Poll PASS 3/3; Native synthetic LAB PASS; docs-head Poll rerun in progress; Full/Build queued. Controller parity, independent QA, native hardware acceptance and all production financial gates remain unresolved.
