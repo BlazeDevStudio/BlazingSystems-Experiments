@@ -150,10 +150,10 @@ def verify_mutations(source: str, header: str, board: str) -> int:
         board,
     )
 
-    reset_marker = "    _count = 0;\n    _overflow = false;"
+    reset_marker = "      _count = 0;\n      _overflow = false;"
     early_reset_unlock = drain.replace(
         reset_marker,
-        "    _overflow = false;\n#if defined(ESP32)\n    portEXIT_CRITICAL(&_mux);\n#else\n    interrupts();\n#endif\n    _count = 0;",
+        "      _overflow = false;\n#if defined(ESP32)\n      portEXIT_CRITICAL(&_mux);\n#else\n      interrupts();\n#endif\n      _count = 0;",
         1,
     )
     if early_reset_unlock == drain:
@@ -284,4 +284,4 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     fail_closed_return_mutations = verify_fail_closed_return_mutations(
         source, header, board, expect_rejected
     )
-    return 25 + fail_closed_return_mutations
+    return 27 + fail_closed_return_mutations
