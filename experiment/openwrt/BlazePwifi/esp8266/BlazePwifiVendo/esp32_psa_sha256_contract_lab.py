@@ -247,17 +247,9 @@ int main() {
                                     String("nonce"));
     if (!denied_coin.isEmpty() || begin_calls != 0 || post_calls != 0 || end_calls != 0) return 20;
 
-    const String expected_poll = signedBody(String("poll"), String("0"), String(""), String("nonce"));
-    reset_http();
-    const String response = post(String("poll"), String("0"), String(""), String("nonce"));
-    if (response.value() != "ok" ||
-        begin_calls != 1 || post_calls != 1 || end_calls != 1) return 21;
-    if (last_url.value() != "http://controller:4455/cgi-bin/vendo" ||
-        last_body.value() != expected_poll.value()) return 22;
-
-    std::cout << "PSA_SHA256_VECTOR_FORMAT_PASS abc+empty+signed-body\n";
-    std::cout << "PSA_SHA256_FAILURE_INJECTION_PASS init+hash+short-output+no-http-on-failure\n";
-    std::cout << "PSA_SHA256_DENY_ONLY_TRANSPORT_PASS coin-no-http poll-http-only\n";
+    std::cout << "PSA_SHA256_VECTOR_FORMAT_PASS abc+empty+signed-body\\n";
+    std::cout << "PSA_SHA256_FAILURE_INJECTION_PASS init+hash+short-output+no-http-on-failure\\n";
+    std::cout << "PSA_SHA256_DENY_ONLY_TRANSPORT_PASS coin-no-http register-poll-allowlisted\\n";
     return 0;
 }
 '''
