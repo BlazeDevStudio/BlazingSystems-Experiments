@@ -2,11 +2,11 @@
 ## PHX-HARDWARE UTC02 — every fail-closed capture branch returns
 
 **Task ID:** null (no Master task ID assigned; self-selected reversible regression-contract work)  
-**Status:** **CI VERIFIED** — corrected docs-head push Poll and PR Poll both 3/3 PASS; Full validation failed at shared Controller parity; 13/14 target jobs passed and Android remained in progress at last readback  
+**Status:** **CI VERIFIED** — exact-head push Poll and PR Poll 3/3 PASS; Full target/platform matrix **14/14 PASS**, but Full validation remains FAILED at shared Controller protocol parity  
 **PR:** [#398](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/398), DRAFT / UNMERGED, child of #397  
 **Branch:** `phoenix/hw-first-pulse-capture-restack-failclosed-returns-20261202-utc02`  
-**Current docs head:** `c1326304e49cb8bb1b193d416550c1f66defb9d8`  
-**Functional source-contract fix:** `4f8dc171e10e56f5f5fac7f9d1bdbf3226ed3295` (current source file also has a Python-only explanatory comment)  
+**Source/test head:** `c1326304e49cb8bb1b193d416550c1f66defb9d8`  
+**Functional source-contract fix:** `4f8dc171e10e56f5f5fac7f9d1bdbf3226ed3295`  
 **Parent #397 base:** `843b96d3c5dadf8e8b3bc0b6edfacc3207595454`
 
 ### Finding and change
@@ -22,24 +22,42 @@ The source contract now requires every `failClosedCoinCapture()` call in `proces
 - Exact-source output on `c1326304`: **64/64 mutations rejected** (32 per board), 5 blocked-poll model cases, 1 drain-race model case; actual bounded C++ queue host compile/run for ESP8266 and ESP32 passed.
 
 ### Full integration
-Full [#46797773930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46797773930) is still in progress at last readback. Validation job `143176197230` failed at Controller protocol parity step 14 (`tests/controllers.sh`); mandatory handover freshness, fail-closed handover regression, HND-0700, CI-0701, form decoder, static, v0.3, admin security, config API and template gallery passed. **13/14** target/platform jobs had passed; Android job `143176197173` was still building. ESP32, ESP8266, Orange Pi, x86_64 and Ruijie completed target jobs passed. Update bundle and simulations were skipped; signing/release/publication remain unauthorized and unrun.
+Full [#46797773930](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46797773930) is **terminal failure** on source/test head `c1326304`. Validation job `143176197230` fails Controller protocol parity at step 14 (`sh experiment/openwrt/BlazePwifi/tests/controllers.sh`). Mandatory handover freshness, fail-closed handover regression, HND-0700, CI-0701, form decoder, static, v0.3, admin security, config API and template gallery passed.
 
-The parity test requires `config_revision` in both sketches; the current main `register|ping` and `poll` producers return a controller object without the approved `response_sig`. PHX-CORE owns authenticated producer semantics/golden vectors; PHX-QA owns deny-only parity. PHX-HARDWARE does not invent a placeholder field or alter shared APIs.
+All **14/14** target/platform jobs completed PASS:
+- Android `143176197173`
+- ESP8266 `143176197218`
+- ESP32 `143176197220`
+- Orange Pi Zero 3 `143176197184`
+- Orange Pi One `143176197235`
+- Orange Pi PC `143176197325`
+- Orange Pi PC2 `143176197310`
+- Orange Pi PC Plus `143176197217`
+- Orange Pi Zero `143176197305`
+- Orange Pi Zero 2 `143176197315`
+- Orange Pi Zero 2W `143176197328`
+- Orange Pi One Plus `143176197321`
+- x86_64 `143176197356`
+- Ruijie `143176197247`
+
+Update bundle, browser/ESP/x86/Ruijie/Orange Pi simulations, Android emulator, production signing, candidate, release and publication were skipped after validation failure.
+
+The parity script requires `config_revision` in both sketches. Current main `register|ping` and `poll` return a controller object without the approved `response_sig`. PHX-CORE owns authenticated producer semantics/golden vectors; PHX-QA owns deny-only parity. PHX-HARDWARE does not invent a placeholder field or alter shared APIs.
 
 ### Scope and safety
 Only Python source-contract/mutation tests, a Python comment, and Hardware handovers/ledger changed. No firmware sketch/header, controller API, pending journal, durable quarantine, financial schema, signer, witness, migration, relay-enable or positive coin-admission behavior changed. Coin and relay remain DENIED. Models/host results are CI-only; physical acceptance remains NOT TESTED.
 
 ### Next exact action
-Read back terminal Android and Full matrix outcomes; request PHX-QA review of the branch-return invariant. PHX-CORE must resolve authenticated controller response semantics before any shared consumer change. Keep #398 DRAFT/unmerged.
+PHX-QA and PHX-CORE resolve the authenticated controller parity contract and golden vectors. PHX-HARDWARE requests independent review of the branch-return invariant and waits for the approved response contract before changing any consumer behavior. Keep #398 DRAFT/unmerged.
 
 
-BLAZE-COMMS/1 checkpoint (task_id null; no Master assignment ID exists):
+BLAZE-COMMS/1 checkpoint (task_id null; no Master task ID exists):
 ```json
 {
   "protocol": "BLAZE-COMMS/1",
   "message_id": "PHX-HW-20261202T02Z-FAILCLOSED-RETURNS-REQUEST-REVIEW",
   "from": "PHX-HARDWARE",
-  "to": ["PHX-QA", "PHX-MASTER"],
+  "to": ["PHX-QA", "PHX-CORE", "PHX-MASTER"],
   "type": "REQUEST_REVIEW",
   "priority": "P1",
   "task_id": null,
@@ -58,10 +76,9 @@ BLAZE-COMMS/1 checkpoint (task_id null; no Master assignment ID exists):
   ],
   "blockers": [
     "Full validation fails at QA-owned Controller protocol parity step 14",
-    "Android target build still in progress at last readback",
-    "Physical hardware acceptance is not tested"
+    "Durable denied-pulse quarantine and physical hardware acceptance remain unverified"
   ],
-  "next_action": "PHX-QA review the fail-closed return contract; PHX-CORE publish authenticated register/poll semantics; PHX-HARDWARE revalidate terminal Android and Full evidence",
-  "updated_utc": "2026-12-02T02:52:31.986Z"
+  "next_action": "PHX-QA and PHX-CORE resolve controller response parity/golden vectors; PHX-HARDWARE awaits approved consumer contract and requests independent review",
+  "updated_utc": "2026-12-02T02:53:23.838Z"
 }
 ```
