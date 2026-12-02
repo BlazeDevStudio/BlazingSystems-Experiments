@@ -1,3 +1,17 @@
+<!-- PHX-HW-20261202T16Z-DENY-TARGET-COMMENT-SPOOF-001:IN_PROGRESS:START -->
+# PHX-HARDWARE UTC16 — IN_PROGRESS: executable target-clear assertion spoof regression
+
+- **Role / work item:** PHX-HARDWARE / PHX-HW-20261202T16Z-DENY-TARGET-COMMENT-SPOOF-001; no Master numeric assignment (task_id=null).
+- **Repository / PR:** BlazeDevStudio/BlazingSystems-Experiments / [#400](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/400), OPEN / DRAFT / UNMERGED.
+- **Branch / starting HEAD:** `phoenix/hw-deny-only-controller-restack-20261202-utc05` @ `4c62ad2d0b71c06edbb8a929b5dbecb130823425`.
+- **Base:** PR #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- **Scope:** test-only correction to `controller_deny_source_contract.py`; verify that `denyRemoteControl()` clears `activeTarget` in executable C++ rather than in a comment/string literal.
+- **Test-first plan:** add a mutation that replaces the real `activeTarget=""` statement with a line comment containing the same text. The old raw-source regex appears capable of accepting this spoof; run the exact-source Poll to confirm expected RED before correcting the assertion.
+- **Safety:** no firmware runtime, transport, coin admission, relay, finance, persistence, replay, signer, witness, migration, device or release behavior is in scope. Coin and relay remain DENIED. No flash/reset/deployment.
+- **Next:** run the mutation on both board sketches, correct the source contract using the shared offset-preserving code mask/assignment helper, then run exact-head Poll, Native and Full. Keep #400 DRAFT/unmerged.
+
+<!-- PHX-HW-20261202T16Z-DENY-TARGET-COMMENT-SPOOF-001:IN_PROGRESS:END -->
+
 <!-- PHX-HW-20261202T15Z-DISABLED-CLEAR-SIDE-EFFECT-GUARD-001:START -->
 # PHX-HARDWARE UTC15 — disabled pending-clear side-effect guard (SCOPED POLL CI VERIFIED / NATIVE SIMULATED / FULL PARITY FAILED / PRODUCTION NO-GO)
 
