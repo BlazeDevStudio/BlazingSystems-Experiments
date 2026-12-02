@@ -1,3 +1,23 @@
+## PHX-MASTER UTC10 — exact refs, stale route pin and storage gate (2026-12-02T10:53:44.231Z)
+
+- Experiments default branch: `main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`.
+- Legacy development branch: `blazepwifi-v0.5.3-development@aad3aade72c1156eecba1fed30907c6d0283b2c5`.
+- Active v0.6 comparison branch: `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f54878c316fa7cea2f228386b0e859`.
+- PHX-MASTER branch at activation: `phoenix/master-coordination@886e86a1e1756deed61443bc9964c43d7b61dbb1`; PR #288 is OPEN / DRAFT / UNMERGED, head `886e86a1e1756deed61443bc9964c43d7b61dbb1`, base `main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b`.
+- COE main: `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 candidate: `integration/ecosystem-nonproprietary-candidate-20261111@b382d233ff06c8791b1028bed3c617cc7b670d12`.
+- Compare `f4e8a891... → 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5` is one commit ahead and changes only unrelated `promp CallerID` (+943 lines). No rebase or retarget was performed; route source blobs were not repinned.
+- `OWNERSHIP_ROUTES.json` remains blob `e4db324315a1b3543fec17a148fbf960170fcb29`, status `DRAFT_REVIEW_ONLY`, 11 routes, PHX-MASTER target null. Its `source_ref=f4e8a891...` is stale against live main; destination candidate pin `b382d233ff06c8791b1028bed3c617cc7b670d12` still matches PR #26. Do not repin until the private Drive registry and newer corrections are recovered and owner-reviewed.
+- COE #26 `Pisowifi/SOURCE_INTAKE.json` blob `1b9018ff944f7f673934d0fc2a97e0a0090d3f5f` still pins historical source `6d4c9b487af4d768c4d7627654d119417fcc6e00` and stale destination branch `feature/pisowifi-cleanup-stabilization`; the actual PR candidate branch is `integration/ecosystem-nonproprietary-candidate-20261111`.
+- Route coverage recomputed from all 205 PR paths and exact manifest: 102 covered, 103 uncovered, 0 ambiguous. This is not migration permission.
+- Exact recursive test-tree audit: source `original_tests_tree=7e3b16f2a981c1c8ecab3b1da0d34a82b4e44f17` contains 149 blobs; candidate `Pisowifi/tests/` contains 19. Two same-path/blob/mode matches, two same-path differences, 145 source-only, 15 destination-only. This raw tree count supersedes the earlier narrow 38-source-file count.
+- Exact LICENSE/NOTICE inventory: 9 source files under pinned BlazePwifi project root; 4 destination candidate LICENSE/NOTICE files, all 4 byte-identical. Five source license/notice files are absent from candidate tree (Android launcher LICENSE and assets/license.html, test vendor jsqr LICENSE, UI vendor qrcode LICENSE and tabler LICENSE). Candidate does not establish complete license/import coverage.
+- Runtime intake remains 61 detailed rows: 46 byte-identical / 15 derived, while summary says 47 / 14. All admission/release/hardware/full-CI flags remain false.
+- Private Drive `BLAZE_PROJECT_REGISTRY_v11_20261027.json` and newer corrections remain BLOCKED / NOT_RECOVERED: no Google Drive read connector is exposed and Library search contains only older v3-v7 snapshots. No older snapshot was substituted; no private content or IDs were published.
+- COE `AGENTS.md` is absent at main and candidate (404); Experiments `AGENTS.md` was read at current main.
+- No staging, copy, move, overwrite, route repin, cherry-pick or destination write. COE integration owner retains destination-side authority.
+
+---
+
 ## PHX-MASTER UTC09 — exact branch refs and route freshness (2026-12-02T09:00:43Z)
 
 - Experiments default branch: main@6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5.

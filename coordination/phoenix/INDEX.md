@@ -1,3 +1,14 @@
+## PHX-MASTER UTC10 — live role, CI, COE test/license and recipient-contract audit (2026-12-02T10:54:53.713Z)
+
+- [Full UTC10 audit report](PHX_MASTER_UTC10_20261202_LIVE_ROLE_CI_COE26_TEST_LICENSE_AND_RECIPIENT_CONTRACT_AUDIT.md)
+- [Current PHX-MASTER PR #288](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/pull/288) remains draft; no merge/rebase/retarget.
+- Key new finding: exact COE #26 source test tree is 149 files vs 19 destination files; five source LICENSE/NOTICE files are not present in candidate; runtime intake detailed count is 46/15 vs summary 47/14. COE remains FROZEN / NO STAGING.
+- Current HARDWARE #400 head `d01ac821`: Poll PASS, Native LAB PASS, Full still running at readback. Controller parity remains unresolved from last completed Full.
+- Strict NO CODEX; CORE ownership preserved; private Drive registry v11/newer corrections NOT_RECOVERED; PRODUCTION NO-GO.
+
+
+---
+
 ## PHX-MASTER UTC09 follow-up — source-tree and shared-path overlap audit
 
 - [Exact branch-tree and cross-role path-overlap report](PHX_MASTER_UTC09_20261202_BRANCH_TREE_AND_SHARED_PATH_OVERLAP_AUDIT.md)

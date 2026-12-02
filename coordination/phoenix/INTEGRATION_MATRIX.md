@@ -1,3 +1,29 @@
+## PHX-MASTER UTC10 — current integration and test-provenance matrix (2026-12-02T10:53:44.231Z)
+
+### HARDWARE #400 — current head moved after UTC09
+
+- Current PR head: `d01ac82176246f42bb298e14ab6136d7fb78dda4`; source/test fix: `0c0f76541d2f37a9d2b8af5cc997928f2131fa90`; base #398 @ `cbe8e2f91178982865333366b93dbff1088003fb`.
+- Test-first head `fb77211bba1310df5e169ebb3dddc9feffa2fa4a` exposed a Poll path-filter gap: the fail-closed mutation module was imported by the harness but omitted from `pull_request.paths`. Exact Poll #46864464368 failed the module-boundary check as intended.
+- Owner fix adds the missing input and verifies all 16 required Poll paths with 16 omission failure injections. Fix Poll #46864677789 PASS 3/3; Native #46864677760 PASS / LAB ONLY. Full #46864677828 was cancelled at mandatory handover freshness because the docs update had not yet been committed.
+- Current docs head Poll #46865246424 PASS 3/3; Native #46865246434 PASS / LAB ONLY; Full/build #46865246446 was IN_PROGRESS at readback. The PR body top snapshot still points to predecessor cb4dc0; HARDWARE owns its next correction. Controller parity remains unresolved from the last completed Full at cb4dc0: step 14 failed after 14/14 target/platform jobs passed. No new parity result is claimed until current Full completes.
+- No runtime firmware, controller schema, coin/relay admission, finance, journal, migration, signer, witness or release behavior was changed by this Master audit. Coin and relay remain DENIED.
+
+### COE #26 — frozen migration candidate
+
+- PR #26 remains OPEN / DRAFT / UNMERGED at `b382d233ff06c8791b1028bed3c617cc7b670d12`, base main @ `a6513ab4412b4c014eee2863e45cbe32d06cb243`. All five candidate workflows are CANCELLED: #43096752563, #43096752800, #43096752557, #43096752609, #43096752632.
+- 102/205 explicit routes, 103 uncovered, 0 ambiguous. The manifest source pin and destination branch recorded in SOURCE_INTAKE are stale.
+- Full test-tree identity is 149 source blobs vs 19 destination blobs; 2 exact, 2 changed at same path, 145 source-only, 15 destination-only. The earlier 38/19 summary is superseded by this exact raw tree-object count.
+- 9 source LICENSE/NOTICE files vs 4 candidate files; the 4 candidate files are exact matches, but 5 source license/notice files are not present in the candidate tree. Runtime intake 46/15 contradicts summary 47/14.
+- Release/hardware/full-CI/source-admission flags remain false. No staging, copy, move, overwrite or destination write.
+
+### Coordination protocol
+
+Current Master verifier `verify_coordination.py` blob `f2442966cbe6ca93cf0ef69e44ed5d328568b580` requires `to` to be exactly one registered role ID or `ALL`, matching BLAZE-COMMS/1. QA PR #292 remains based on stale Master base `b1ca02e2`, has no exact-head run, and must be rerun against the current verifier before review. No role-owned test branch was modified.
+
+Master cleanup #266 remains OPEN / 0-of-7 accepted. Cross-role aggregate handover path collisions recorded at UTC09 remain owner-reconciliation items; no canonical blob was selected.
+
+---
+
 ## PHX-MASTER UTC09 follow-up — exact tree and shared-path collision inventory (2026-12-02T09:24:57Z)
 
 - Exact recursive tree counts: main/v0.6 = 1,765/1,846 files, 1,629 shared, 1,542 identical blob+mode, 87 different, 136 main-only, 217 v0.6-only; legacy-dev/v0.6 = 1,573/1,846, all 1,573 paths shared, 1,495 identical, 78 different, 273 v0.6-only; COE main/#26 = 2/207 files, 2 identical shared, 205 candidate-only.

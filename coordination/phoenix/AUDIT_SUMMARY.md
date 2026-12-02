@@ -1,3 +1,17 @@
+## PHX-MASTER UTC10 — live role, COE #26 and protocol audit (2026-12-02T10:54:53.713Z)
+
+- Master branch at start: `phoenix/master-coordination@886e86a1e1756deed61443bc9964c43d7b61dbb1`; current PR #288 remains OPEN / DRAFT / UNMERGED. Main is `6be5d19b`, legacy development `aad3aade`, active v0.6 `2fbd2475`; COE main `a6513ab4` and #26 candidate `b382d233`.
+- Current HARDWARE #400 head is `d01ac82176246f42bb298e14ab6136d7fb78dda4`. Poll #46865246424 PASS 3/3; Native #46865246434 PASS / LAB ONLY; Full #46865246446 was IN_PROGRESS at last read. The source/test fix `0c0f7654` closes the Poll path-filter omission with 16 required paths and 16 failure injections. No new controller-parity result is claimed.
+- Current Master verifier blob `f2442966...` enforces one exact role ID or `ALL`; QA #292 is stale and must rerun at the current source blob.
+- COE #26 route coverage remains 102/205 (103 uncovered, 0 ambiguous). Exact raw test tree is 149 source blobs vs 19 destination blobs: 2 exact, 2 changed at same path, 145 source-only, 15 destination-only. This supersedes the earlier 38-source-file narrow count.
+- Exact source LICENSE/NOTICE inventory is 9 files; candidate contains 4, all exact. Five source license/notice files are not present in candidate. SOURCE_INTAKE detailed rows are 46 byte-identical / 15 derived; summary claims 47 / 14. Five #26 workflows are CANCELLED; no staging or destination writes.
+- Private Drive registry v11/newer corrections remain NOT_RECOVERED; no Google Drive read connector is exposed. The manifest remains DRAFT_REVIEW_ONLY and its source_ref remains stale; no repin or migration proposal.
+- Cleanup #266 remains OPEN / 0-of-7. Financial #31/#32, physical acceptance #34 and witness #43 remain OPEN. Production NO-GO.
+
+Full evidence: [UTC10 live role, CI, COE test/license and recipient-contract audit](PHX_MASTER_UTC10_20261202_LIVE_ROLE_CI_COE26_TEST_LICENSE_AND_RECIPIENT_CONTRACT_AUDIT.md).
+
+---
+
 ## PHX-MASTER UTC09 follow-up — cleanup inventory progress (2026-12-02T09:24:57Z)
 
 - Exact tree comparison confirms active v0.6 is not byte-identical to legacy development (78 changed shared paths; 273 added) or default main (87 changed shared paths; 136 main-only; 217 v0.6-only).

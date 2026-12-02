@@ -1,3 +1,17 @@
+## 7.81 — BLAZE-COMMS/1 recipient is one exact role ID or ALL (PHX-MASTER UTC10, 2026-12-02T10:54:53.713Z)
+
+The uploaded `00_MASTER_PROJECT_PHOENIX(1).txt` defines `to` as `ROLE-ID-or-ALL`; it does not define an array or semicolon-separated multi-recipient field. The coordination envelope therefore has one recipient token:
+
+- Allowed: exactly one registered role (`PHX-MASTER`, `PHX-CORE`, `PHX-RENTAL`, `PHX-PISONET`, `PHX-HARDWARE`, `PHX-QA`, `PHX-RELEASE`) or `ALL`.
+- Reject: empty values, unknown role IDs, arrays, comma/semicolon-separated strings, or any partially valid multi-target value. Use `ALL` or separate messages instead.
+- `from` must also be one exact registered role. This envelope check is coordination validation, not a substitute for GitHub repository permissions.
+
+Current Master implementation: `coordination/phoenix/verify_coordination.py` blob `f2442966cbe6ca93cf0ef69e44ed5d328568b580`; its `validate_envelope` rejects any `to` value other than a registered role or `ALL`. QA PR #292 carries independent positive/negative tests but remains on stale base `b1ca02e2`, with no exact-head CI run. Historical QA evidence used prior verifier blob `903df403...`; QA must rerun the same test against the current `f2442966...` blob and the exact combined candidate before review. MASTER did not edit the QA branch or claim a test pass for the current blob.
+
+This contract clarifies the envelope only. It does not approve controller signatures, finance, migration, hardware, or production release.
+
+---
+
 ## 7.80 — COE #26 route manifest is not migration authority (PHX-MASTER UTC09, 2026-12-02T09:00:43Z)
 
 The current cross-repository routing contract remains **DRAFT_REVIEW_ONLY**. The exact coordination/phoenix/OWNERSHIP_ROUTES.json blob is e4db324315a1b3543fec17a148fbf960170fcb29 at the starting Master HEAD.

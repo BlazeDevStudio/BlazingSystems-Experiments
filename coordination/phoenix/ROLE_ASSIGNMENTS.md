@@ -1,3 +1,33 @@
+## PHX-MASTER UTC10 — exact live role heads and CI (2026-12-02T10:53:44.231Z)
+
+| Role | PR / exact HEAD | Current exact-head CI and boundary |
+|---|---|---|
+| MASTER | #288 @ `886e86a1e1756deed61443bc9964c43d7b61dbb1`; base main @ `f4e8a891aed8af86d5fd315d28750a0ac3a7372b` | OPEN / DRAFT / UNMERGED; no Master Actions run or combined status returned. |
+| CORE | Experiments #252 @ `c82705f2de865c89ab733b10efa84f26f56a5cc4` | Build #42698139210 PASS; deny-only/HMAC fixture evidence is not controller authorization. CORE source remains reserved and untouched by MASTER. |
+| RENTAL | Experiments #289 @ `68928774d0d7cf65adb26bc6b54199a3159d066c` | Build #43653329229 and native-auth #43653329235 PASS. |
+| RENTAL | Experiments #328 @ `10fc200b6dbf470a95e679d3acc58aff4ab2a67f` | Build #45622918468 FAIL; API #45622918364, native-auth #45622918551 and APK identity #45622918340 PASS. |
+| PISONET | Experiments #255 @ `d01fd1642c105b3b0f6cd3343d1c9b67291f6e09` | Windows Release #42462978704 PASS; physical COM NOT TESTED. |
+| HARDWARE | Experiments #400 current HEAD `d01ac82176246f42bb298e14ab6136d7fb78dda4`; source/test fix `0c0f76541d2f37a9d2b8af5cc997928f2131fa90` | Current-head Poll #46865246424 PASS 3/3; Native #46865246434 PASS / SIMULATED LAB ONLY; Full/build #46865246446 IN_PROGRESS at readback. The earlier pre-fix path-filter Poll #46864464368 failed; owner fix added all 16 required Poll inputs and 16 omission injections. The PR body top snapshot still points at predecessor cb4dc0 and needs owner correction after Full. |
+| QA | Experiments #290 @ `5c29d15994cee1279058f1eca12f2a3180704292` | Windows synthetic Release #43633486963 PASS; native COM NOT INVOKED. |
+| QA | Experiments #292 @ `75a3f66d9563e38a0a48b9cf487b0b057a91ea96` | No exact-head run; base `b1ca02e2` is stale. Current Master verifier blob `f2442966cbe6ca93cf0ef69e44ed5d328568b580` enforces one exact registered role or ALL; QA must rerun its recipient regression against this exact current source and refresh its base. |
+| RELEASE | Experiments #291 @ `bf339a76964a1abe2412fac45392fe06a8e66418` | No exact-head run returned; mergeable=false. |
+
+### COE role-side exact heads
+
+| Role / PR | Exact HEAD | Returned CI |
+|---|---|---|
+| CORE #29 | `d0830332dee8a1844a85606150681b41d91fe796` | Shell suite #43653906675 and case-collision #43653906676 PASS. |
+| CORE #45 | `9d76a134c1f6512aa40c20ec4d247306a71a8cce` | OpenWrt overlay/shell #44295049727 and case-collision #44295049903 PASS; contract vectors only, not financial acceptance. |
+| PISONET #30 | `4897348d94a0cf7884ecd53244bfcd59e7bf2fbc` | Windows synthetic #43653415598 PASS. |
+| QA #32 | `29b6fe08b10688182d981a66745f482758bd6630` | Windows synthetic #43653540607 PASS. |
+| RENTAL #19 | `04c97030096aa5e5a854952e0cc377ffe31d5d07` | Case-collision #43061768902 PASS only; no full CI claim. |
+| RELEASE #31 | `59ed44d0b911e176f1a95b9cf5585ef811ffd31b` | Release ImageBuilder sandbox #44222517263 FAIL; Shared CI #44222517238 and case-collision #44222517258 PASS. |
+| RELEASE #44 | `582fd5d5e83e36b36546ac28534740298ba94af4` | Release ImageBuilder sandbox #44390136327 FAIL; Shared CI #44390136309 and case-collision #44390136296 PASS. |
+
+Automation inventory shows active `Phoenix Master Hourly Development` and `Blaze Hourly Production Development`; the exact title `Blaze Production Continuation` was not returned. The explicit CORE ownership boundary remains honored: no CORE source branch, issue, PR or automation was changed by MASTER.
+
+---
+
 ## PHX-MASTER UTC09 post-checkpoint — cross-role shared-path collisions (2026-12-02T09:24:57Z)
 
 The exact open role PR heads and CI remain as recorded in the UTC09 matrix above. A new exact-tree comparison found that #252 CORE, #289 RENTAL, #255 PISONET, #400 HARDWARE, #290 QA and #291 RELEASE branches carry divergent blobs for the shared aggregate files PROJECT_HANDOVER.md, docs/handover/CHANGE_LEDGER.md and docs/handover/CURRENT_STATE.md. The distinct blob counts are 8, 7 and 7 respectively. #289/#328 are a same-role RENTAL stack with identical aggregate handover blobs; their role-specific PHX_RENTAL_DEBUGGING.md differs. HARDWARE #400/#254/#283 also have four distinct versions across each firmware sketch. This is a merge-order/canonical-writer risk, not a proven semantic conflict. Owners must reconcile their own files; MASTER does not edit subsystem handovers. Full evidence: [UTC09 path-overlap report](PHX_MASTER_UTC09_20261202_BRANCH_TREE_AND_SHARED_PATH_OVERLAP_AUDIT.md).
