@@ -26,7 +26,15 @@ class CoinPulseCapture {
 
   static bool isSupportedCoinPin(int pin) {
     // INPUT_PULLUP-capable original ESP32 GPIOs only; reserve flash, UART0 and boot straps.
-    return pin >= 0 && pin <= 33 &&
+    // Standard ESP32 packages expose GPIO0-19, 21-23, 25-27 and 32-39.
+    // Coin input additionally requires INPUT_PULLUP, so GPIO34-39 are excluded.
+    // GPIO20 is package-specific (PICO-V3 only), not part of this target contract.
+    const bool bondedInput =
+        (pin >= 0 && pin <= 19) ||
+        (pin >= 21 && pin <= 23) ||
+        (pin >= 25 && pin <= 27) ||
+        (pin >= 32 && pin <= 33);
+    return pin >= 0 && pin <= 33 && bondedInput &&
            !(pin >= 6 && pin <= 11) &&
            pin != 0 && pin != 1 && pin != 2 && pin != 3 && pin != 5 && pin != 12 && pin != 15;
   }
