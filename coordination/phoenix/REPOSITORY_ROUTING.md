@@ -1,3 +1,23 @@
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ROUTING:START -->
+## UTC20 exact refs and routing / cleanup overlap
+
+| Repository / branch | Exact HEAD |
+|---|---|
+| Experiments main | 6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5 |
+| Legacy development | aad3aade72c1156eecba1fed30907c6d0283b2c5 (blazepwifi-v0.5.3-development) |
+| Active v0.6 comparison | 2fbd2475e9f54878c316fa7cea2f228386b0e859 |
+| PHX-MASTER | 297ed88f57a7132528f3bc44b94fa3a31faabadb |
+| COE main | a6513ab4412b4c014eee2863e45cbe32d06cb243 |
+| COE PR #26 candidate | b382d233ff06c8791b1028bed3c617cc7b670d12 |
+
+PR #288 base remains main@f4e8a891aed8af86d5fd315d28750a0ac3a7372b, one commit behind live main. No rebase or retarget.
+
+The 12-PR cleanup inventory found 10 shared path names. Three canonical handover files have 9 / 9 / 7 distinct blob variants at exact role PR heads. Firmware, workflow and test collisions also have divergent blobs. These are ownership/reconciliation blockers, not copy permissions. No canonical blob selected.
+
+COE OWNERSHIP_ROUTES.json remains DRAFT_REVIEW_ONLY, 11 routes, Master target null; source pin f4e8a891... stale vs live main 6be5d19b...; destination candidate pin matches #26. COE #26 remains FROZEN / NO STAGING.
+
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:ROUTING:END -->
+
 <!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:HW400-POSTCHECK:START -->
 ## UTC19 post-checkpoint — HARDWARE #400 current-head terminal CI (2026-12-02T19:56Z)
 
