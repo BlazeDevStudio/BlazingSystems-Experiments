@@ -87,7 +87,7 @@ Hardware-owned changes:
 
 - Expected RED: Poll [#46834602234](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834602234), exact-source job `143299820959`, failed because the existing source contract accepted `drain-null-status-pointer-guard-removed`. Both ESP32 PSA legs passed. This is the intended regression signal.
 - Final Poll: [#46834765342](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834765342) **3/3 PASS** — exact-source `143300373455`; PSA 3.3.13 `143300373406`; PSA 4.0.0 `143300372936`.
-- Exact-source log: **72/72** capture mutations rejected; blocked-poll model 5 cases; drain-race model 1 case; host queue tests ESP8266 15 / ESP32 13 PASS.
+- Exact-source log: **76/76** capture mutations rejected (38 ESP8266 + 38 ESP32); blocked-poll model 5 cases; drain-race model 1 case; host queue tests ESP8266 15 / ESP32 13 PASS.
 - Native synthetic [#46834765197](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834765197), job `143300373399`: PASS / LAB ONLY.
 - Full [#46834765058](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834765058) validate job `143300595190` failed at mandatory handover freshness step 3 because this source-contract commit had not yet been documented. Controller parity was **not reached**. Target jobs were still running at the last readback; no Full matrix result is claimed. A post-handover Full rerun is required.
 
@@ -97,3 +97,13 @@ No controller API, config revision, response signature, financial state, journal
 
 **Next exact action:** run exact-head Poll/Native/Full on the post-handover documentation head; keep controller parity blocked pending the CORE authenticated register/poll contract and independent QA approval.
 <!-- PHX-HW-20261202T07Z-CAPTURE-STATUS-POINTER-GUARD-COMPLETE:END -->
+
+
+## UTC08 — exact Poll mutation-count correction
+
+Master's UTC08 audit downloaded and counted the actual exact-source job logs rather than relying on the earlier summary text. Both relevant Poll logs contain **76** `CAPTURE_MUTATION_REJECTED` lines, split **38 ESP8266 + 38 ESP32**:
+
+- Source/test-head Poll [#46834765342](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46834765342), exact-source job `143300373455`: 76 lines.
+- Current docs-head Poll [#46835255365](https://github.com/BlazeDevStudio/BlazingSystems-Experiments/actions/runs/46835255365), exact-source job `143301987871`: 76 lines.
+
+This supersedes the prior **72/72** summary, which undercounted both logs. The host queue scenarios remain ESP8266 15 / ESP32 13; blocked-poll model 5 cases; drain-race model 1 case. The exact-head Poll jobs remain 3/3 PASS; Full remains failed at controller protocol parity after 14/14 target/platform jobs passed. This is an evidence/documentation correction only: no source, runtime firmware, controller API, coin admission, relay, finance, journal, migration, signer or witness behavior changed in UTC08.
