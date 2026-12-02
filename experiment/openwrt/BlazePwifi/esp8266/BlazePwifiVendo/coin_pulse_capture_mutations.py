@@ -266,7 +266,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
 
     processor = extract_function(source, "void processCapturedCoinPulses()")
     fail_closed_reasons = re.findall(
-        r'failClosedCoinCapture\\("([^"]+)"\\);',
+        r'failClosedCoinCapture\("([^"]+)"\);',
         processor,
     )
     if not fail_closed_reasons:
@@ -274,7 +274,7 @@ def verify_mutations(source: str, header: str, board: str) -> int:
     for index, reason in enumerate(fail_closed_reasons, start=1):
         call = f'failClosedCoinCapture("{reason}");'
         mutated, count = re.subn(
-            re.escape(call) + r"(\\s*)return\\s*;",
+            re.escape(call) + r"(\s*)return\s*;",
             call,
             source,
             count=1,
