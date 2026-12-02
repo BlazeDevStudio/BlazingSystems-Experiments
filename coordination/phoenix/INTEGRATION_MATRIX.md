@@ -1,3 +1,22 @@
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:MATRIX:START -->
+## UTC20 — exact-head integration and cleanup path-overlap matrix
+
+| Boundary | Exact evidence | Disposition |
+|---|---|---|
+| Master #288 | 297ed88f...; base f4e8a891...; 370 files, all coordination/phoenix | OPEN / DRAFT / UNMERGED |
+| Role PR overlap | 12 PRs, 198 path occurrences, 163 unique paths, 10 shared paths; all 10 collisions have divergent blob identities | Owner-led reconciliation; no canonical selection |
+| HARDWARE #400 | cff36e76...; Poll 3/3 PASS; Native synthetic PASS; Full parity FAIL after 14/14 target jobs PASS | QA/CORE parity blocker; HARDWARE owns PR body correction |
+| HARDWARE #383 | 47dd4c91...; Poll + synthetic Native PASS; build FAIL | Cleanup contribution only; no acceptance |
+| HARDWARE #395 | e9d6497c...; Poll PASS; build FAIL; no exact-head Full run returned | Cleanup contribution only; no acceptance |
+| COE #26 | b382d233...; previous exact-tree audit 61/61 intake rows, 46/15 vs 47/14, tests 149/19, five missing legal artifacts, 102/205 route coverage | FROZEN / NO STAGING |
+| Cleanup #266 | OPEN / 0-of-7 accepted | MASTER inventory remains incomplete |
+| Private registry | v11/newer corrections not recovered | BLOCKED |
+| Branch protection | API read 403 | UNKNOWN / admin verification required |
+
+COE tree/test/license counts above are carried forward from the latest exact recursive-tree audit; this UTC20 activation verified the candidate SHA remained unchanged but did not repeat the full recursive scan.
+
+<!-- PHX-MASTER-20261202T20Z-ROLE-PR-PATH-OVERLAP-001:MATRIX:END -->
+
 <!-- PHX-MASTER-20261202T19Z-ROUTE-SOURCE-PATH-VALIDATION-HW400-COE26-001:HW400-POSTCHECK:START -->
 ## UTC19 post-checkpoint — HARDWARE #400 current-head terminal CI (2026-12-02T19:56Z)
 
