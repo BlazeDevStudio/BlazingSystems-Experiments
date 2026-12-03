@@ -1,3 +1,15 @@
+<!-- PHX-MASTER-20261203T05Z-LIVE-BRANCH-CI-REGISTRY-RECONCILIATION-001:INDEX:START -->
+## UTC05 — 2026-12-03T05:35Z
+
+Master re-read live branch refs, PR #288 path set, exact ownership manifest, all seven role streams and COE #26. The current #400 Full failure remains Controller protocol parity step 14; all 14/14 target/platform jobs passed. Master remains coordination-only; COE frozen; registry v11 not recovered; cleanup #266 open; production NO-GO.
+
+- [UTC05 live branch, routing, role-CI and registry reconciliation](PHX_MASTER_UTC05_20261203_LIVE_BRANCH_CI_REGISTRY_AND_ROUTING_RECONCILIATION.md)
+- PR #288 head was verified at the starting SHA; all 378 changed paths are under coordination/phoenix/.
+- OWNERSHIP_ROUTES.json blob 503c7290: 11 routes, DRAFT_REVIEW_ONLY, Master target null, broad Rental copy forbidden.
+- CORE remains reserved to its designated continuation owner; no CORE source work by Master.
+
+<!-- PHX-MASTER-20261203T05Z-LIVE-BRANCH-CI-REGISTRY-RECONCILIATION-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261203T02Z-CONTROLLER-PARITY-CI-REVALIDATION-001:INDEX:START -->
 ## UTC02 — 2026-12-03T02:35Z
 
