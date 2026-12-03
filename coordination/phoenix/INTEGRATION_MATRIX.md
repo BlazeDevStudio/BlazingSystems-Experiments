@@ -87,3 +87,17 @@ Exact-head role CI is recorded in [UTC09 report](PHX_MASTER_UTC09_20261203_EXACT
 #291/#292 have no exact-head runs. #283/#328/#383/#395/#398 builds fail with selected focused passes. COE #26 remains OPEN/DRAFT but FROZEN/NO STAGING; five candidate workflows CANCELLED. Manifest stays DRAFT_REVIEW_ONLY, Master target null. No Master Actions/test suite ran. PRODUCTION NO-GO.
 
 <!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:MATRIX:END -->
+
+<!-- PHX-MASTER-20261203T10Z-EXACT-HEAD-ROLE-CI-BASE-DRIFT-REGISTRY-AUDIT-001:MATRIX:START -->
+## UTC10 — current role PR heads and exact-head CI
+
+Exact PR heads and pull_request Actions were freshly queried; full run IDs and URLs are in [UTC10 audit](PHX_MASTER_UTC10_20261203_EXACT_HEAD_ROLE_CI_BASE_DRIFT_AND_REGISTRY_ACCESS_AUDIT.md).
+
+- CORE #252 Build PASS; HARDWARE #254 four workflows PASS; PISONET #255 Windows Release PASS; RENTAL #289 Build/native-auth PASS; QA #290 Windows Release PASS.
+- HARDWARE #283/#383/#395/#398 Build FAIL with selected focused journal/Poll checks PASS. RENTAL #328 Build FAIL while API21/23 smoke, native-auth/installer recovery and APK identity checks PASS.
+- HARDWARE #400 Poll PASS, synthetic Native PASS / LAB ONLY, Full Build FAIL at Controller protocol parity step 14; 14/14 target/platform jobs pass and downstream update/simulation/signing/candidate/release stages skipped.
+- QA #292 and RELEASE #291 returned no exact-head pull_request runs.
+- COE #26 candidate `b382d233ff06`: all five candidate workflows CANCELLED; FROZEN / NO STAGING.
+- Master #288 head `1ec48765` is one commit behind live main only because main adds unrelated root `promp CallerID`; no rebase.
+- No Master Actions or local tests were run. No physical acceptance inferred.
+<!-- PHX-MASTER-20261203T10Z-EXACT-HEAD-ROLE-CI-BASE-DRIFT-REGISTRY-AUDIT-001:MATRIX:END -->
