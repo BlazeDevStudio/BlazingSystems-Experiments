@@ -74,3 +74,17 @@ Master re-read the live control plane, cleanup gate, default/development/v0.6 re
 - Automation inventory did not return an enabled exact-title `Blaze Production Continuation`; CORE remains untouched and ownership is not reassigned.
 
 <!-- PHX-MASTER-20261203T07Z-EXACT-HEAD-ROLE-CI-AUTOMATION-001:INDEX:END -->
+
+
+<!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:INDEX:START -->
+## UTC08 — live branch identity, role CI and registry reconciliation
+
+Master re-read the full Master prompt, latest README_FIRST and BLAZE-COMMS/1, branch AGENTS.md, live control/cleanup issues, exact default/development/v0.6/Master refs, PR #288 and all 381 changed paths, routing manifest, current role PR heads and exact-head Actions, COE main/#26, and the private Library inventory. The report records current exact heads and run IDs.
+
+- [UTC08 live role-CI, branch identity and registry report](PHX_MASTER_UTC08_20261203_LIVE_ROLE_CI_BRANCH_IDENTITY_AND_REGISTRY_RECONCILIATION.md)
+- #288 remains OPEN/DRAFT/UNMERGED at `16a0c1ea162eae15b98f38f0927419eb58ea769c`; all 381 changed paths are under coordination/phoenix/.
+- Current #400 head `169f4981`: Poll PASS, synthetic Native LAB PASS, Build/Full FAIL. #328/#383/#395/#398/#283 also retain build failures; #291/#292 have no exact-head runs.
+- COE #26 remains FROZEN / NO STAGING; route manifest remains DRAFT_REVIEW_ONLY with Master target null. Private registry v11/newer corrections NOT_RECOVERED.
+- Cleanup #266 remains OPEN/incomplete; no subsystem source changed. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:INDEX:END -->
