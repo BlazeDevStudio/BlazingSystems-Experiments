@@ -110,3 +110,11 @@ See [UTC11 full report](PHX_MASTER_UTC11_20261203_LIVE_ROLE_CI_CONTROL_PLANE_AND
 
 COE #26 candidate exact-head workflows all five CANCELLED; FROZEN / NO STAGING. No physical or production acceptance inferred.
 <!-- PHX-MASTER-20261203T11Z-EXACT-HEAD-ROLE-CI-001:MATRIX:END -->
+
+<!-- PHX-MASTER-20261203T12Z-ROUTE-VERIFIER-TARGET-GUARDS-001:MATRIX:START -->
+## UTC12 — exact role CI and route-verifier test update
+
+Master PR #288 final head and all 13 role PR exact-head results are recorded in [the UTC12 report](PHX_MASTER_UTC12_20261203_ROUTE_VERIFIER_TARGET_GUARDS_AND_LIVE_HEAD_RECONCILIATION.md). CORE #252 build PASS; HARDWARE #254 four workflows PASS; PISONET #255 Windows Release PASS; HARDWARE #283/#383/#395/#398 builds FAIL with their listed focused checks PASS; RENTAL #289 build/native-auth PASS; QA #290 Windows Release PASS; RELEASE #291 and QA #292 no exact-head runs; RENTAL #328 build FAIL with focused checks PASS; HARDWARE #400 Full FAIL, Poll PASS, synthetic Native PASS / LAB only. Master exact-head Actions/status empty.
+
+Ownership manifest blob 503c7290844820d0fe9153c02d69999b438553b5 remains 11 routes, DRAFT_REVIEW_ONLY, source pin matches Experiments main, candidate pin matches COE #26. COE #26 five workflows CANCELLED; FROZEN / NO STAGING. The route verifier test suite now passes 23/23 in an isolated local Python run after correcting the overlap fixture and adding three target-path negatives. This is not CI and does not authorize migration.
+<!-- PHX-MASTER-20261203T12Z-ROUTE-VERIFIER-TARGET-GUARDS-001:MATRIX:END -->
