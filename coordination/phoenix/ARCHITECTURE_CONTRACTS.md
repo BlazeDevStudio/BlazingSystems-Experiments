@@ -1,3 +1,9 @@
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:ARCH:START -->
+## §7.92 — Deny-only controller consumers must not be tested as authenticated config consumers
+
+Until CORE publishes an authenticated register/poll response envelope and QA independently verifies it, firmware consumers remain discovery-only and deny remote configuration. A test requiring an unauthenticated `config_revision` consumer literal in a deny-only sketch is stale; QA must separately test producer schema and fail-closed consumer behavior. A signed request does not authenticate an unsigned response. This contract grants no coin, relay, migration, signing, flash, merge or release authority. See [controller register/poll authentication contract](CONTROLLER_REGISTER_POLL_AUTH_CONTRACT.md) and UTC00 audit.
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:ARCH:END -->
+
 <!-- PHX-MASTER-20261202T21Z-CI-SOURCE-SHA-IDENTITY-001:ARCH:START -->
 ## §7.91 — CI evidence must identify the tested source SHA separately from docs-only PR heads
 

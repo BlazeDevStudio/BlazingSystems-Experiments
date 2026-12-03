@@ -1,3 +1,12 @@
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:SUMMARY:START -->
+## UTC00 — controller parity test-fidelity audit
+
+HARDWARE #400 validation fails because active v0.6 `tests/controllers.sh:21` requires a `config_revision` consumer literal absent from both deny-only candidate sketches. The candidate intentionally does not consume unsigned register/poll configuration. QA owns test correction; CORE owns authenticated response contract/golden vectors; HARDWARE owns firmware and rerun. See [UTC00 report](PHX_MASTER_UTC00_20261203_CONTROLLER_PARITY_TEST_FIDELITY_AUDIT.md) and [auth contract](CONTROLLER_REGISTER_POLL_AUTH_CONTRACT.md).
+
+Master #288 starting head `8de7939a...`; main `6be5d19b...`; base `f4e8a891...`. COE #26 FROZEN / NO STAGING. Registry v11 unavailable. Cleanup #266 OPEN / 0-of-7. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:SUMMARY:END -->
+
 <!-- PHX-MASTER-20261202T23Z-ROUTE-SOURCE-PIN-REFRESH-001:SUMMARY:START -->
 ## UTC23 — routing provenance corrected; COE remains incomplete
 

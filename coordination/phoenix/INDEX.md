@@ -1,3 +1,15 @@
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:INDEX:START -->
+## UTC00 — 2026-12-03T00:37Z
+
+Master audited the #400 controller parity failure. The candidate deliberately rejects unsigned register/poll configuration; active v0.6 test still requires a `config_revision` consumer literal. QA owns test correction, CORE owns authenticated response contract/golden vectors, HARDWARE owns firmware and rerun. MASTER coordination only.
+
+- [UTC00 audit report](PHX_MASTER_UTC00_20261203_CONTROLLER_PARITY_TEST_FIDELITY_AUDIT.md)
+- [Controller register/poll authentication contract](CONTROLLER_REGISTER_POLL_AUTH_CONTRACT.md)
+
+COE #26 frozen; registry v11 unavailable; cleanup #266 open; production NO-GO.
+
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261202T23Z-ROUTE-SOURCE-PIN-REFRESH-001:INDEX:START -->
 ## UTC23 — 2026-12-02T23:40Z
 

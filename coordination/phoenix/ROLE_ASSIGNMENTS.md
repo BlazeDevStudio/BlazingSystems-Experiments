@@ -1,3 +1,16 @@
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:ROLES:START -->
+## UTC00 — owner actions and exact-head CI
+
+**Controller parity dependency**
+- **PHX-QA:** review `tests/controllers.sh:21`; replace stale consumer-side `config_revision` grep with independent deny-only register/poll behavior assertions. Keep producer schema checks.
+- **PHX-CORE:** publish authenticated register/poll schema, canonical signed bytes, key identity, nonce/device/action binding, revision rules and golden vectors.
+- **PHX-HARDWARE:** keep register/poll consumers deny-only until CORE contract review and QA verification; rerun exact-head Full afterward.
+- **PHX-MASTER:** coordinate evidence only; no subsystem source changes.
+
+Exact heads/CI: CORE #252 `c82705f2` build PASS; RENTAL #289 `68928774` build/native-auth PASS; RENTAL #328 `10fc200b` build FAIL / focused checks PASS; PISONET #255 `d01fd164` Windows Release PASS (physical COM untested); HARDWARE #254 `aeade756` focused checks PASS; #283 `4dd0b01b` build FAIL/quarantine PASS; #383 `47dd4c91` build FAIL/Native+Poll PASS; #395 `e9d6497c` build FAIL/Poll PASS; #400 `169f4981` PR Poll+Native PASS / Build parity FAIL; QA #290 `5c29d159` synthetic Release PASS; QA #292 `75a3f66d` no exact-head run; RELEASE #291 `bf339a76` no exact-head run.
+
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:ROLES:END -->
+
 <!-- PHX-MASTER-20261202T23Z-ROUTE-SOURCE-PIN-REFRESH-001:ROLE:START -->
 ## UTC23 — current role heads and HARDWARE #400 parity correction
 

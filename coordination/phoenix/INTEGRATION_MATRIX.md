@@ -1,3 +1,12 @@
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:MATRIX:START -->
+## UTC00 — exact-head controller parity and role CI
+
+HARDWARE #400 docs HEAD `169f4981b9435ccaca5be25c1e68254103ead1fd`, source/test `ccb9a2665d55836c151c043ddba38c512fe0720d`: PR Poll #46990152310 PASS; Native Synthetic #46990152443 PASS / LAB only; Build #46990152379 FAIL at Controller parity (job 143854794569). All 14/14 target/platform builds pass. The parity test's `config_revision` consumer grep is incompatible with the intentionally deny-only candidate. See UTC00 report and [controller auth contract](CONTROLLER_REGISTER_POLL_AUTH_CONTRACT.md).
+
+CORE #252 build PASS; RENTAL #289 build/native-auth PASS; #328 build FAIL with focused API21/23/native-auth/APK identity PASS; PISONET #255 Windows Release PASS (physical COM untested); HARDWARE #254 focused PASS; #283/#383/#395 build FAIL with recorded focused passes; QA #290 synthetic Windows Release PASS; QA #292 and RELEASE #291 no exact-head runs. Exact heads and run IDs in UTC00 report. COE #26 five workflows CANCELLED; FROZEN / NO STAGING.
+
+<!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:MATRIX:END -->
+
 <!-- PHX-MASTER-20261202T23Z-ROUTE-SOURCE-PIN-REFRESH-001:MATRIX:START -->
 ## UTC23 — COE exact mapped route comparison and role CI
 
