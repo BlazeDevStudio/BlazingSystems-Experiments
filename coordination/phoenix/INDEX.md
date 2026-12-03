@@ -88,3 +88,15 @@ Master re-read the full Master prompt, latest README_FIRST and BLAZE-COMMS/1, br
 - Cleanup #266 remains OPEN/incomplete; no subsystem source changed. PRODUCTION NO-GO.
 
 <!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:INDEX:END -->
+
+
+<!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:INDEX:START -->
+## UTC09 — exact-head CI and controller parity contract reconciliation
+
+- [UTC09 exact-head CI/control-plane/COE report](PHX_MASTER_UTC09_20261203_EXACT_HEAD_CI_CONTROL_AND_INTEGRATION_GATE_RECONCILIATION.md)
+- Live refs verified: main `6be5d19b`, legacy development `aad3aade`, active v0.6 `2fbd2475`, Master `90771b25`, COE main `a6513ab4`, COE #26 `b382d233`.
+- Exact current role PR heads and pull_request Actions were queried. #400 Poll PASS, synthetic Native LAB PASS, Full FAIL at controller parity step 14; the exact source test requires a token absent from both exact-head sketches. CORE/QA/HARDWARE retain contract/test/firmware ownership.
+- #291/#292 have no exact-head runs; #283/#328/#383/#395/#398 builds fail despite selected focused passes. COE #26 remains FROZEN / NO STAGING; all five candidate workflows cancelled. Private registry v11/newer corrections NOT RECOVERED.
+- #172 body remains at UTC22 while its latest checkpoint comment is UTC08; this report and one new checkpoint append the UTC09 correction. Cleanup #266 remains open/incomplete. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:INDEX:END -->
