@@ -75,3 +75,15 @@ Exact-head CI: CORE #252 Build PASS; HARDWARE #254 four focused/build workflows 
 The #400 Full failure is not waived by focused passes. CORE owns the authenticated response contract, QA independent semantic parity, and HARDWARE firmware/PR follow-up. No source ownership changed. No Master tests or Actions were run. COE #26 remains frozen; no destination staging.
 
 <!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:MATRIX:END -->
+
+
+<!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:MATRIX:START -->
+## UTC09 — exact refs and current role CI
+
+Experiments main `6be5d19b743e`; legacy development `aad3aade72c1`; active v0.6 `2fbd2475e9f5`; Master report commit `90771b25291d`, index update is on this branch. COE main `a6513ab4412b`; candidate #26 `b382d233ff06`. Branch comparison confirms development is 294 commits behind main; v0.6 and main are diverged (v0.6 +1,876 from merge base, main +23).
+
+Exact-head role CI is recorded in [UTC09 report](PHX_MASTER_UTC09_20261203_EXACT_HEAD_CI_CONTROL_AND_INTEGRATION_GATE_RECONCILIATION.md). #400 docs/source head `169f4981`: Poll PASS, synthetic Native LAB PASS, Full FAIL at Controller protocol parity step 14; 14/14 target/platform jobs pass. Exact blobs show the lexical `config_revision` check in `tests/controllers.sh` is absent from both current sketches. This is not an authenticated protocol; CORE/QA/HARDWARE own resolution.
+
+#291/#292 have no exact-head runs. #283/#328/#383/#395/#398 builds fail with selected focused passes. COE #26 remains OPEN/DRAFT but FROZEN/NO STAGING; five candidate workflows CANCELLED. Manifest stays DRAFT_REVIEW_ONLY, Master target null. No Master Actions/test suite ran. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:MATRIX:END -->
