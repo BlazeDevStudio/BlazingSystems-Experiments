@@ -85,3 +85,11 @@ COE #26 remains FROZEN / NO STAGING. Master routing remains DRAFT_REVIEW_ONLY. T
 [Detailed UTC09 report](PHX_MASTER_UTC09_20261203_EXACT_HEAD_CI_CONTROL_AND_INTEGRATION_GATE_RECONCILIATION.md). Live branch refs, all current role PR heads/CI, #172/#266, routing manifest, COE #26 and current instructions were re-read. #400 exact-head Full fails at controller parity step 14 despite 14/14 target/platform jobs and focused Poll/synthetic LAB Native passes. A lexical test token is absent from both sketches; this is not an authenticated protocol. CORE/QA/HARDWARE retain contract/test/firmware responsibilities. COE #26 remains frozen/no staging, all five candidate workflows cancelled; private registry v11 unavailable; cleanup #266 incomplete. Master tests NOT RUN. PRODUCTION NO-GO.
 
 <!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:SUMMARY:END -->
+
+<!-- PHX-MASTER-20261203T10Z-EXACT-HEAD-ROLE-CI-BASE-DRIFT-REGISTRY-AUDIT-001:SUMMARY:START -->
+## UTC10 — role CI and control-plane revalidation
+
+[Detailed report](PHX_MASTER_UTC10_20261203_EXACT_HEAD_ROLE_CI_BASE_DRIFT_AND_REGISTRY_ACCESS_AUDIT.md). Exact current role PR heads and Actions were queried. CORE #252, HARDWARE #254, PISONET #255, RENTAL #289 and QA #290 returned their named successful workflows. #283/#328/#383/#395/#398/#400 have failing full builds despite selected focused passes; #400 fails Controller protocol parity at step 14 after 14/14 target/platform builds. QA #292 and RELEASE #291 have no exact-head pull_request runs.
+
+Master PR #288 remains OPEN/DRAFT/UNMERGED at `1ec4876554d1b4f0fa58dd55ae35ab5618272b6e`; its base trails main by one unrelated root CallerID addition, so no rebase was made. COE #26 remains frozen with five cancelled workflows; private registry v11/newer corrections NOT_RECOVERED. Cleanup #266 remains incomplete. Master tests NOT RUN; no Master Actions returned. PRODUCTION NO-GO.
+<!-- PHX-MASTER-20261203T10Z-EXACT-HEAD-ROLE-CI-BASE-DRIFT-REGISTRY-AUDIT-001:SUMMARY:END -->
