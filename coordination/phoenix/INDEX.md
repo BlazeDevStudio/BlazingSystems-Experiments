@@ -60,3 +60,17 @@ HARDWARE #400 docs head `84326b44`, source/test `ccb9a266`: source Poll PASS, Na
 
 <!-- PHX-MASTER-20261202T22Z-HW400-FULL-PARITY-POSTCHECK-003:INDEX:END -->
 
+
+
+<!-- PHX-MASTER-20261203T07Z-EXACT-HEAD-ROLE-CI-AUTOMATION-001:INDEX:START -->
+## UTC07 — exact-head role CI and automation ownership reconciliation
+
+Master re-read the live control plane, cleanup gate, default/development/v0.6 refs, Master PR and routing manifest, current role PR heads and their exact-head Actions runs, COE main/#26, uploaded Master prompt, README_FIRST and BLAZE-COMMS/1. The UTC07 report records current refs and workflow evidence.
+
+- [UTC07 exact-head role CI and automation reconciliation](PHX_MASTER_UTC07_20261203_EXACT_HEAD_ROLE_CI_AND_AUTOMATION_OWNERSHIP_RECONCILIATION.md)
+- #400 current docs head `169f4981`: Poll PASS, synthetic Native LAB PASS, Full FAIL at controller parity. CORE contract, QA independent parity and Hardware consumer remain role-owned.
+- #395/#398/#383/#328 retain build failures despite focused passes. #291/#292 have no exact-head pull_request runs.
+- Registry v11/newer corrections NOT RECOVERED; COE #26 FROZEN / NO STAGING; cleanup #266 remains open and incomplete.
+- Automation inventory did not return an enabled exact-title `Blaze Production Continuation`; CORE remains untouched and ownership is not reassigned.
+
+<!-- PHX-MASTER-20261203T07Z-EXACT-HEAD-ROLE-CI-AUTOMATION-001:INDEX:END -->
