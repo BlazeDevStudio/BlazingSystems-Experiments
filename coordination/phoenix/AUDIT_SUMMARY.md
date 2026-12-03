@@ -77,3 +77,11 @@ COE #26 remains FROZEN / NO STAGING. Master routing remains DRAFT_REVIEW_ONLY. T
 [Detailed report](PHX_MASTER_UTC08_20261203_LIVE_ROLE_CI_BRANCH_IDENTITY_AND_REGISTRY_RECONCILIATION.md). Master verified default main, actual legacy development branch, active v0.6, current Master head, PR #288 path scope, routing manifest, exact role PR heads and exact-head CI, COE main/#26, and current instructions. The #400 Poll and synthetic LAB Native pass, but its exact-head Build/Full fails; #328/#383/#395/#398/#283 also retain build failures. #291/#292 have no exact-head runs. COE #26 remains FROZEN / NO STAGING. Private registry v11/newer corrections NOT_RECOVERED. Cleanup #266 remains open/incomplete. No subsystem source or destination changed; Master tests NOT RUN. PRODUCTION NO-GO.
 
 <!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:SUMMARY:END -->
+
+
+<!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:SUMMARY:START -->
+## UTC09 — exact-head integration and controller parity gate
+
+[Detailed UTC09 report](PHX_MASTER_UTC09_20261203_EXACT_HEAD_CI_CONTROL_AND_INTEGRATION_GATE_RECONCILIATION.md). Live branch refs, all current role PR heads/CI, #172/#266, routing manifest, COE #26 and current instructions were re-read. #400 exact-head Full fails at controller parity step 14 despite 14/14 target/platform jobs and focused Poll/synthetic LAB Native passes. A lexical test token is absent from both sketches; this is not an authenticated protocol. CORE/QA/HARDWARE retain contract/test/firmware responsibilities. COE #26 remains frozen/no staging, all five candidate workflows cancelled; private registry v11 unavailable; cleanup #266 incomplete. Master tests NOT RUN. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:SUMMARY:END -->
