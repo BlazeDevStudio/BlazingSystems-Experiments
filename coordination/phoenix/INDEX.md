@@ -1,3 +1,15 @@
+<!-- PHX-MASTER-20261203T02Z-CONTROLLER-PARITY-CI-REVALIDATION-001:INDEX:START -->
+## UTC02 — 2026-12-03T02:35Z
+
+Master revalidated the active v0.6 controller parity assertion against exact HARDWARE #400 source/test blobs and the latest completed docs-head CI. The lexical `config_revision` check remains mismatched with both deny-only candidate sketches; this is not semantic protocol proof. CORE owns the authenticated response contract/golden vectors, QA owns semantic negative/parity tests, HARDWARE owns consumers and reruns. No subsystem source changed.
+
+- [UTC02 controller parity and CI revalidation](PHX_MASTER_UTC02_20261203_CONTROLLER_PARITY_AND_CI_REVALIDATION.md)
+- HARDWARE #400 Poll PASS, Native synthetic LAB PASS, Full FAIL at controller parity; 14/14 target/platform jobs PASS.
+- CORE #252 Build PASS; does not establish authenticated controller response or protected freshness witness.
+- COE #26 remains FROZEN / NO STAGING; private registry v11 unavailable; cleanup #266 remains open; PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T02Z-CONTROLLER-PARITY-CI-REVALIDATION-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:INDEX:START -->
 ## UTC00 — 2026-12-03T00:37Z
 
