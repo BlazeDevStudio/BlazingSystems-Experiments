@@ -18,7 +18,7 @@ class Tests(unittest.TestCase):
  def test_null_target_excluded(self):
   s,e=verify(copy.deepcopy(M),["coordination/phoenix/INDEX.md"]); self.assertEqual(e,[]); self.assertEqual(s["uncovered_count"],1)
  def test_overlap(self):
-  m=copy.deepcopy(M); m["routes"].append({"role":"PHX-QA","target":"Pisowifi/","kind":"selective-review"})
+  m=copy.deepcopy(M); m["routes"].append({"role":"PHX-QA","source":"qa/tests/","target":"Pisowifi/","kind":"selective-review"})
   s,e=verify(m,["Pisowifi/runtime/a"]); self.assertEqual(s["ambiguous_count"],1); self.assertTrue(any("multiple" in x for x in e))
  def test_traversal(self):
   s,e=verify(copy.deepcopy(M),["Pisowifi/../secret"]); self.assertTrue(e); self.assertEqual(s["changed_path_count"],0)
@@ -44,30 +44,34 @@ class Tests(unittest.TestCase):
   self.assertEqual(s["source_head_status"],"INVALID_INPUT"); self.assertTrue(any("source_head must" in x for x in e))
  def test_unknown_role_is_rejected_and_cannot_cover(self):
   m=copy.deepcopy(M); m["routes"].append({"role":"PHX-UNKNOWN","target":"Unknown/","kind":"selective-review"})
-  s,e=verify(m,["Unknown/file"])
-  self.assertEqual(s["uncovered_count"],1)
-  self.assertEqual(s["covered_count"],0)
-  self.assertTrue(any("registered Phoenix role" in x for x in e))
-  self.assertFalse(s["migration_authorized"])
+  s,e=verify(m,["Unknown/file"]); self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("registered Phoenix role" in x for x in e)); self.assertFalse(s["migration_authorized"])
  def test_all_is_not_an_owner_route(self):
   m=copy.deepcopy(M); m["routes"].append({"role":"ALL","target":"Shared/","kind":"selective-review"})
-  s,e=verify(m,["Shared/file"])
-  self.assertEqual(s["uncovered_count"],1)
-  self.assertEqual(s["covered_count"],0)
-  self.assertTrue(any("registered Phoenix role" in x for x in e))
+  s,e=verify(m,["Shared/file"]); self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("registered Phoenix role" in x for x in e)); self.assertFalse(s["migration_authorized"])
  def test_unsafe_source_traversal_is_rejected_and_cannot_cover(self):
   m=copy.deepcopy(M); m["routes"].append({"role":"PHX-CORE","source":"../outside/","target":"External/","kind":"selective-review"})
-  s,e=verify(m,["External/file"])
-  self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  s,e=verify(m,["External/file"]); self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
   self.assertTrue(any("source unsafe" in x for x in e)); self.assertFalse(s["migration_authorized"])
  def test_absolute_source_is_rejected_and_cannot_cover(self):
   m=copy.deepcopy(M); m["routes"].append({"role":"PHX-CORE","source":"/outside/","target":"External/","kind":"selective-review"})
-  s,e=verify(m,["External/file"])
-  self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  s,e=verify(m,["External/file"]); self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
   self.assertTrue(any("source unsafe" in x for x in e))
  def test_missing_source_is_rejected_and_cannot_cover(self):
   m=copy.deepcopy(M); m["routes"][0].pop("source")
-  s,e=verify(m,["Pisowifi/runtime/a"])
-  self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  s,e=verify(m,["Pisowifi/runtime/a"]); self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
   self.assertTrue(any("source is missing" in x for x in e))
+ def test_target_traversal_is_rejected_and_cannot_cover(self):
+  m=copy.deepcopy(M); m["routes"].append({"role":"PHX-CORE","source":"safe/source/","target":"../outside/","kind":"selective-review"})
+  s,e=verify(m,["outside/file"]); self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("target unsafe" in x for x in e)); self.assertFalse(s["migration_authorized"])
+ def test_absolute_target_is_rejected_and_cannot_cover(self):
+  m=copy.deepcopy(M); m["routes"].append({"role":"PHX-CORE","source":"safe/source/","target":"/outside/","kind":"selective-review"})
+  s,e=verify(m,["outside/file"]); self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("target unsafe" in x for x in e))
+ def test_target_with_backslash_is_rejected_and_cannot_cover(self):
+  m=copy.deepcopy(M); m["routes"].append({"role":"PHX-CORE","source":"safe/source/","target":"outside\\nested/","kind":"selective-review"})
+  s,e=verify(m,["outside/nested/file"]); self.assertEqual(s["uncovered_count"],1); self.assertEqual(s["covered_count"],0)
+  self.assertTrue(any("target unsafe" in x for x in e))
 if __name__=="__main__": unittest.main()
