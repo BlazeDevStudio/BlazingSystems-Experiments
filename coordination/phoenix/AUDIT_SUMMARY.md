@@ -1,3 +1,16 @@
+<!-- PHX-MASTER-20261203T02Z-CONTROLLER-PARITY-CI-REVALIDATION-001:SUMMARY:START -->
+## UTC02 — controller parity / exact-head CI revalidation
+
+HARDWARE #400 docs-head `169f4981b9435ccaca5be25c1e68254103ead1fd`: Poll #46990152310 PASS; Native synthetic #46990152443 PASS / LAB only; Full #46990152379 FAIL at Controller protocol parity step 14. Validation job 143854794569 failed; ESP8266, ESP32, Android and 14/14 target/platform jobs passed. Downstream update/simulation/signing/candidate/publication jobs skipped. CORE #252 exact head `c82705f2de865c89ab733b10efa84f26f56a5cc4` Build #42698139210 PASS.
+
+Source comparison confirms active v0.6 `tests/controllers.sh` blob `53a7af25fdee9a650e10e870c4204e0fb43239c6` requires literal `config_revision`; exact #400 candidate sketch blobs `bb3198137dc85156c5b6cf9a2292b54419fee900` and `6e2b8a95d1c9cffe385ced7fde6a7fa9f1cb4658` contain none. This is a lexical test mismatch, not semantic protocol acceptance. CORE owns authenticated producer contract/golden vectors; QA owns independent semantic parity; HARDWARE owns firmware and reruns.
+
+COE #26 remains FROZEN / NO STAGING. Canonical private registry v11/newer corrections NOT_RECOVERED. Cleanup #266 remains OPEN; MASTER canonical/duplicate/dead-code inventory remains incomplete. Master suite NOT RUN; no Master Actions returned. PRODUCTION NO-GO.
+
+See [UTC02 report](PHX_MASTER_UTC02_20261203_CONTROLLER_PARITY_AND_CI_REVALIDATION.md).
+
+<!-- PHX-MASTER-20261203T02Z-CONTROLLER-PARITY-CI-REVALIDATION-001:SUMMARY:END -->
+
 <!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:SUMMARY:START -->
 ## UTC00 — controller parity test-fidelity audit
 
