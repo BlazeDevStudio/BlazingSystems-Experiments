@@ -1,3 +1,16 @@
+<!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:MATRIX:START -->
+## UTC06 — current source branch identities, role CI and handover collision evidence
+
+Source trees (non-truncated): main `6be5d19b743e` = 1,765 blobs; legacy development `aad3aade72c1` = 1,573; active v0.6 `2fbd2475e9f5` = 1,846. Exact path/blob/mode comparisons: main vs legacy 1,573 shared / 1,542 identical / 31 different / 192 main-only; main vs v0.6 1,629 shared / 1,542 identical / 87 different / 136 main-only / 217 v0.6-only; legacy vs v0.6 1,573 shared / 1,495 identical / 78 different / 273 v0.6-only. Do not substitute branches.
+
+Role exact-head CI was reconciled in the [UTC06 report](PHX_MASTER_UTC06_20261203_CLEANUP_BRANCH_TREE_AND_ROLE_HANDOVER_BLOB_AUDIT.md). #400 docs head `169f4981b943`, source/test `ccb9a2665d55`: Poll #46990152310 PASS; synthetic Native #46990152443 PASS / LAB only; Full #46990152379 FAIL at controller parity step 14. CORE #252 Build PASS; RENTAL #289 Build/native-auth PASS; RENTAL #328 Build FAIL with focused API21/23/auth/APK identity PASS; PISONET #255 Windows Release PASS; HARDWARE #254 focused checks PASS; #283/#383/#395/#398 builds FAIL with their named focused checks PASS; QA #290 Windows Release PASS (not native COM lab); QA #292 and RELEASE #291 have no exact-head runs. No Master Actions run returned.
+
+Exact aggregate handover blobs: `PROJECT_HANDOVER.md` differs across eight sampled role PR heads (#252/#289/#255/#254/#383/#395/#400/#290). `CHANGE_LEDGER.md` and `CURRENT_STATE.md` each differ across four sampled heads (#252/#255/#395/#290). Treat as ancestry/owner reconciliation, not dead-code evidence. No subsystem handover edited.
+
+COE #26 remains FROZEN / NO STAGING; current candidate remains `b382d233ff06` against COE main `a6513ab4412b`. Private registry v11 unavailable. Cleanup #266 remains IN PROGRESS. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:MATRIX:END -->
+
 <!-- PHX-MASTER-20261203T00Z-CONTROLLER-PARITY-TEST-FIDELITY-001:MATRIX:START -->
 ## UTC00 — exact-head controller parity and role CI
 
