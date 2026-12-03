@@ -1,3 +1,16 @@
+<!-- PHX-MASTER-20261203T13Z-EXACT-HEAD-CONTROLLER-PARITY-ROLE-CI-001:INDEX:START -->
+## UTC13 — 2026-12-03T13:33Z
+
+Exact branch/PR refs and 13 role PR heads were re-read. HARDWARE #400 Full at 169f4981b9435ccaca5be25c1e68254103ead1fd fails controller protocol parity step 14; exact source/test ccb9a2665d55836c151c043ddba38c512fe0720d shows the test's literal config_revision requirement is absent from both deny-only sketches. This is a stale test contract, not evidence of authenticated register/poll semantics. CORE owns protocol/golden vectors, QA owns semantic negative tests, HARDWARE owns firmware and Full rerun; Master remains coordination-only.
+
+- [UTC13 exact-head controller parity, role CI and registry access audit](PHX_MASTER_UTC13_20261203_EXACT_HEAD_CONTROLLER_PARITY_ROLE_CI_AND_REGISTRY_ACCESS_AUDIT.md)
+- Exact current role CI: #252 Build PASS; #254 four workflows PASS; #255 Windows PASS; #289 Build/native-auth PASS; #290 Windows PASS. #283/#328/#383/#395/#398 builds fail despite selected focused passes; #291/#292 have no exact-head pull_request runs; #400 Poll PASS, synthetic Native LAB PASS, Full FAIL.
+- Experiments main 6be5d19b; legacy development aad3aade; active v0.6 2fbd2475; Master 0ac99f79. COE main a6513ab4; PR #26 b382d233.
+- Routing manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master target null; COE #26 five candidate workflows CANCELLED and FROZEN / NO STAGING.
+- Private registry v11/newer corrections NOT_RECOVERED; cleanup #266 remains open and MASTER checklist intentionally unchecked. Master tests NOT RUN; Master Actions/status empty. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T13Z-EXACT-HEAD-CONTROLLER-PARITY-ROLE-CI-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:INDEX:START -->
 ## UTC06 — 2026-12-03T06:38Z
 
