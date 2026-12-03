@@ -1,3 +1,11 @@
+<!-- PHX-MASTER-20261203T13Z-EXACT-HEAD-CONTROLLER-PARITY-ROLE-CI-001:SUMMARY:START -->
+## UTC13 — controller parity test-contract mismatch and live role CI
+
+Exact HARDWARE #400 source/test blobs show a lexical mismatch: tests/controllers.sh requires config_revision, absent from both deny-only sketches. GitHub Full run #46990152379 fails at controller parity step 14 after 14/14 target/platform jobs pass; Poll passes and Native is synthetic LAB only. CORE owns response contract/golden vectors, QA owns independent semantic tests, HARDWARE owns firmware and rerun. This is not authenticated protocol acceptance.
+
+All 13 role PR heads and exact-head pull_request runs were re-read. See [UTC13 full report](PHX_MASTER_UTC13_20261203_EXACT_HEAD_CONTROLLER_PARITY_ROLE_CI_AND_REGISTRY_ACCESS_AUDIT.md). COE #26 remains FROZEN / NO STAGING; private registry v11/newer corrections NOT_RECOVERED; cleanup #266 open/incomplete. Master tests NOT RUN; no Master Actions/status. PRODUCTION NO-GO.
+<!-- PHX-MASTER-20261203T13Z-EXACT-HEAD-CONTROLLER-PARITY-ROLE-CI-001:SUMMARY:END -->
+
 <!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:SUMMARY:START -->
 ## UTC06 — cleanup provenance audit increment
 
