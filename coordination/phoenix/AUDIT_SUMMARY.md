@@ -69,3 +69,11 @@ COE #26 remains FROZEN / NO STAGING. Master routing remains DRAFT_REVIEW_ONLY. T
 [Detailed UTC07 report](PHX_MASTER_UTC07_20261203_EXACT_HEAD_ROLE_CI_AND_AUTOMATION_OWNERSHIP_RECONCILIATION.md). Master recorded current default/development/v0.6/Master and COE refs, exact role PR heads, and pull_request Actions results. #400 docs head `169f4981` has Poll PASS and synthetic Native LAB PASS, but Full FAIL at controller parity. #395/#398/#383/#328 builds fail despite focused checks; #291/#292 have no exact-head runs. No source subsystem changed and no tests were executed by Master. Automation inventory showed Phoenix Master active, Blaze Hourly Production Development paused, and no enabled exact-title Blaze Production Continuation; CORE remains untouched. Private registry v11/newer corrections NOT_RECOVERED; COE #26 FROZEN / NO STAGING; cleanup #266 open/incomplete. PRODUCTION NO-GO.
 
 <!-- PHX-MASTER-20261203T07Z-EXACT-HEAD-ROLE-CI-AUTOMATION-001:SUMMARY:END -->
+
+
+<!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:SUMMARY:START -->
+## UTC08 — exact-head and branch-identity reconciliation
+
+[Detailed report](PHX_MASTER_UTC08_20261203_LIVE_ROLE_CI_BRANCH_IDENTITY_AND_REGISTRY_RECONCILIATION.md). Master verified default main, actual legacy development branch, active v0.6, current Master head, PR #288 path scope, routing manifest, exact role PR heads and exact-head CI, COE main/#26, and current instructions. The #400 Poll and synthetic LAB Native pass, but its exact-head Build/Full fails; #328/#383/#395/#398/#283 also retain build failures. #291/#292 have no exact-head runs. COE #26 remains FROZEN / NO STAGING. Private registry v11/newer corrections NOT_RECOVERED. Cleanup #266 remains open/incomplete. No subsystem source or destination changed; Master tests NOT RUN. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:SUMMARY:END -->
