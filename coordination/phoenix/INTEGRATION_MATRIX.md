@@ -63,3 +63,15 @@ HARDWARE #400 remains at docs head `169f4981b9435ccaca5be25c1e68254103ead1fd`, s
 COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN/DRAFT. Manifest remains DRAFT_REVIEW_ONLY; no staging. Requested private Drive registry v11/newer corrections remain NOT_RECOVERED; only older Library snapshots surfaced, not substituted. Cleanup #266 OPEN / 0-of-7. Master tests and Actions NOT RUN / no runs returned. PRODUCTION NO-GO.
 
 <!-- PHX-MASTER-20261203T01Z-LIVE-ROLE-CI-RECONCILIATION-001:MATRIX:END -->
+
+
+<!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:MATRIX:START -->
+## UTC08 — exact current refs and role PR CI
+
+Experiments: default main `6be5d19b743e`; legacy development `blazepwifi-v0.5.3-development@aad3aade72c1`; active v0.6 `blazepwifi-v0.6.0-audit-foundation@2fbd2475e9f5`; Master `phoenix/master-coordination@16a0c1ea162e`. No branch literally named `development` exists. COE main `a6513ab4412b`; PR #26 candidate `b382d233ff06`.
+
+Exact-head CI: CORE #252 Build PASS; HARDWARE #254 four focused/build workflows PASS; PISONET #255 Windows Release PASS; HARDWARE #283 Build FAIL / synthetic journal PASS; RENTAL #289 Build + native-auth PASS; QA #290 Windows Release PASS; RELEASE #291 and QA #292 no exact-head runs; RENTAL #328 Build FAIL / API21-23, native-auth and APK identity PASS; HARDWARE #383 Build FAIL / synthetic journal + Poll PASS; #395 Poll PASS / Build FAIL; #398 Poll PASS / Build FAIL; #400 Poll PASS / synthetic Native LAB PASS / Build FAIL. Exact SHAs, run IDs and URLs are in [UTC08 report](PHX_MASTER_UTC08_20261203_LIVE_ROLE_CI_BRANCH_IDENTITY_AND_REGISTRY_RECONCILIATION.md).
+
+The #400 Full failure is not waived by focused passes. CORE owns the authenticated response contract, QA independent semantic parity, and HARDWARE firmware/PR follow-up. No source ownership changed. No Master tests or Actions were run. COE #26 remains frozen; no destination staging.
+
+<!-- PHX-MASTER-20261203T08Z-LIVE-ROLE-CI-BRANCH-IDENTITY-001:MATRIX:END -->
