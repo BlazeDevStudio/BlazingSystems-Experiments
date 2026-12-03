@@ -1,3 +1,18 @@
+<!-- PHX-MASTER-20261203T17Z-LIVE-REF-ROLE-CI-REGISTRY-ACCESS-001:INDEX:START -->
+## UTC17 — 2026-12-03T17:35Z
+
+Re-read the uploaded Master prompt, README_FIRST, BLAZE-COMMS/1, repository AGENTS.md, live issues #172/#266, PR #288, exact branch refs, 11-route ownership manifest, 13 role PR heads and exact-head pull_request Actions, COE main/#26 and private Library search. Master added a coordination-only audit; no subsystem source or COE destination changed.
+
+- [UTC17 live branch, role CI and private registry access audit](PHX_MASTER_UTC17_20261203_LIVE_BRANCH_ROLE_CI_AND_PRIVATE_REGISTRY_ACCESS_AUDIT.md)
+- PR #288 starting head `60df02471c76e1d75de20dbcc4c9cb962446d088`; 388 changed paths, all under coordination/phoenix. Master Actions/status empty at starting head.
+- Experiments main `6be5d19b`; legacy development `aad3aade`; active v0.6 `2fbd2475`; COE main `a6513ab4`; COE #26 `b382d233`.
+- Exact role-head Actions: CORE #252 build PASS; HARDWARE #254 four named workflows PASS; PISONET #255 Windows PASS; RENTAL #289 build/native-auth PASS; QA #290 Windows PASS. #283/#328/#383/#395/#398/#400 builds fail with separate focused checks passing. RELEASE #291 and QA #292 have no exact-head pull_request runs.
+- COE #26's five candidate workflows CANCELLED; FROZEN / NO STAGING. Route manifest remains 11 routes / DRAFT_REVIEW_ONLY / Master destination null.
+- Private checkpoint artifact references canonical registry history, but canonical v11 bytes/newer corrections NOT RECOVERED. No private IDs or contents published; older v3-v7 snapshots not substituted.
+- Cleanup #266 remains OPEN; Master checkbox intentionally unchecked. CORE ownership remains reserved; no CORE source work. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T17Z-LIVE-REF-ROLE-CI-REGISTRY-ACCESS-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261203T13Z-EXACT-HEAD-CONTROLLER-PARITY-ROLE-CI-001:INDEX:START -->
 ## UTC13 — 2026-12-03T13:33Z
 
