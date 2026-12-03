@@ -4,6 +4,8 @@
 Run: python3 -m unittest discover -s coordination/phoenix -p 'test_verify_coordination.py' -v
 """
 import copy
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,6 +18,15 @@ class CoordinationContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.routes = load_json_strict((HERE / "OWNERSHIP_ROUTES.json").read_text(encoding="utf-8"))
         cls.example = load_json_strict((HERE / "COMMUNICATION_EXAMPLE.json").read_text(encoding="utf-8"))
+
+    def test_intake_verifiers_run_as_modules(self):
+        for module in ("verify_source_intake_manifest", "verify_migration_map"):
+            with self.subTest(module=module):
+                result = subprocess.run(
+                    [sys.executable, "-m", f"coordination.phoenix.{module}", "--help"],
+                    cwd=REPO_ROOT, capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_real_routes_pass_static_validation(self):
         self.assertEqual(validate_routes(self.routes, REPO_ROOT), [])

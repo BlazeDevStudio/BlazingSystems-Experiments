@@ -234,7 +234,8 @@ class PollResponseArchitectureTests(unittest.TestCase):
 
 
     def test_firmware_build_reproducibility_requires_exact_toolchain_and_retained_artifacts(self):
-        section = DOC[DOC.index("## 7.23 Firmware build provenance and reproducibility gate"):]
+        section = between("## 7.23 Firmware build provenance and reproducibility gate",
+                          "## 7.24 Active v0.6 coin-pulse sampling")
         for required in (
             "source/test commit SHA",
             "source tree SHA",
@@ -242,7 +243,7 @@ class PollResponseArchitectureTests(unittest.TestCase):
             "Arduino CLI version and binary checksum",
             "package-index URL and SHA-256",
             "compiler, linker, bundled tool and transitive package versions",
-            "runner OS/architecture and immutable image/container digest",
+            "Runner OS/architecture and immutable image/container digest",
             "board FQBN",
             "Firmware binary, byte size, SHA-256",
             "Two independent clean builds",

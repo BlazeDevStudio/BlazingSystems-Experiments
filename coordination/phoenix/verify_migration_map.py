@@ -8,10 +8,14 @@ live source/destination trees.
 from __future__ import annotations
 
 import argparse
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+
+if __package__:
+    from .verify_source_intake_manifest import load_json_strict
+else:
+    from verify_source_intake_manifest import load_json_strict
 
 _SHA1 = re.compile(r"^[0-9a-f]{40}$")
 _ROOTFS_SECTION = "## Migrated OpenWrt overlay files"
@@ -146,8 +150,8 @@ def verify_documents(manifest_text: str, migration_map: str) -> tuple[dict[str, 
     """Return computed counts and all consistency errors without mutating inputs."""
     errors: list[str] = []
     try:
-        manifest = json.loads(manifest_text)
-    except json.JSONDecodeError as exc:
+        manifest = load_json_strict(manifest_text)
+    except ValueError as exc:
         return {}, [f"SOURCE_INTAKE.json is invalid JSON: {exc}"]
 
     summary = manifest.get("summary")

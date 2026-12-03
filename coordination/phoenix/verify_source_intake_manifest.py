@@ -4,14 +4,32 @@
 Usage: python3 coordination/phoenix/verify_source_intake_manifest.py /path/to/SOURCE_INTAKE.json
 No network, Git writes, payment operations or release authorization.
 """
+from __future__ import annotations
+
 import argparse
 from collections import Counter
 import json
+from pathlib import Path
 import sys
 
 IDENTICAL = "byte_identical"
 DERIVED = "derived_cleanup_review_required_real_router_test"
 VALID_STATUSES = frozenset({IDENTICAL, DERIVED})
+
+
+def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    """Build JSON objects without silently accepting duplicate decoded keys."""
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON object key: {key!r}")
+        result[key] = value
+    return result
+
+
+def load_json_strict(text: str) -> object:
+    """Parse JSON and reject duplicate keys at every object depth."""
+    return json.loads(text, object_pairs_hook=_unique_object)
 
 
 def verify(data):
@@ -85,8 +103,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", help="pinned COE SOURCE_INTAKE.json path")
     args = parser.parse_args()
-    with open(args.manifest, encoding="utf-8") as handle:
-        data = json.load(handle)
+    try:
+        data = load_json_strict(Path(args.manifest).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"FAIL: cannot read intake manifest: {exc}", file=sys.stderr)
+        return 1
     errors = verify(data)
     for error in errors:
         print("FAIL:", error, file=sys.stderr)
