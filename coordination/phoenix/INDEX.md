@@ -112,3 +112,16 @@ Master re-read the full Master prompt, latest README_FIRST and BLAZE-COMMS/1, br
 - Automation inventory: Phoenix Master active; no enabled exact-title Blaze Production Continuation found; Blaze Hourly Production Development paused. CORE ownership remains reserved; no takeover.
 - Cleanup #266 remains OPEN/incomplete; Master tests NOT RUN; PRODUCTION NO-GO.
 <!-- PHX-MASTER-20261203T10Z-EXACT-HEAD-ROLE-CI-BASE-DRIFT-REGISTRY-AUDIT-001:INDEX:END -->
+
+
+<!-- PHX-MASTER-20261203T11Z-LIVE-ROLE-CI-CONTROL-RECONCILIATION-001:INDEX:START -->
+## UTC11 — live refs, exact-head role CI and control-plane freshness
+
+- [UTC11 live audit](PHX_MASTER_UTC11_20261203_LIVE_ROLE_CI_CONTROL_PLANE_AND_MIGRATION_GATE_RECONCILIATION.md)
+- Exact refs: Experiments main `6be5d19b`, legacy development `aad3aade`, active v0.6 `2fbd2475`, Master pre-write `72023d5a`; COE main `a6513ab4`, COE #26 candidate `b382d233`.
+- #288 remains OPEN/DRAFT/UNMERGED; 384/384 changed paths are under coordination/phoenix. Its base trails main by one commit, solely root `promp CallerID` (+943 lines); no rebase. Master exact-head Actions: no runs.
+- Exact role heads/Actions are recorded in the UTC11 report. #400 Full fails Controller parity step 14 after 14/14 target/platform jobs pass; Poll PASS and Native synthetic LAB PASS do not clear it. #328/#283/#383/#395/#398 builds fail; #291/#292 have no exact-head runs.
+- COE #26 five candidate workflows CANCELLED; route manifest DRAFT_REVIEW_ONLY, Master target null; FROZEN / NO STAGING.
+- Private registry v11/newer corrections NOT_RECOVERED. Cleanup #266 remains OPEN/incomplete. CORE ownership remains reserved; no source takeover. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T11Z-LIVE-ROLE-CI-CONTROL-RECONCILIATION-001:INDEX:END -->

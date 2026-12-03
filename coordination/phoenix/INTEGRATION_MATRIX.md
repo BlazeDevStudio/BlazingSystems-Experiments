@@ -101,3 +101,12 @@ Exact PR heads and pull_request Actions were freshly queried; full run IDs and U
 - Master #288 head `1ec48765` is one commit behind live main only because main adds unrelated root `promp CallerID`; no rebase.
 - No Master Actions or local tests were run. No physical acceptance inferred.
 <!-- PHX-MASTER-20261203T10Z-EXACT-HEAD-ROLE-CI-BASE-DRIFT-REGISTRY-AUDIT-001:MATRIX:END -->
+
+
+<!-- PHX-MASTER-20261203T11Z-EXACT-HEAD-ROLE-CI-001:MATRIX:START -->
+## UTC11 — exact current role PR heads and Actions
+
+See [UTC11 full report](PHX_MASTER_UTC11_20261203_LIVE_ROLE_CI_CONTROL_PLANE_AND_MIGRATION_GATE_RECONCILIATION.md) for all exact PR SHAs and run URLs. CORE #252 Build PASS; HARDWARE #254 Full/focused workflows PASS (Native synthetic only); PISONET #255 Windows Release PASS; RENTAL #289 Build/native-auth PASS; QA #290 Windows Release PASS. HARDWARE #283/#383/#395/#398 and RENTAL #328 Build FAIL despite selected focused passes. QA #292 and RELEASE #291 have no exact-head runs. HARDWARE #400 Full #46990152379 FAIL at Controller parity step 14; Poll #46990152310 PASS; Native #46990152443 PASS / synthetic LAB only; 14/14 target/platform jobs pass, downstream stages skipped. No Master Actions run returned.
+
+COE #26 candidate exact-head workflows all five CANCELLED; FROZEN / NO STAGING. No physical or production acceptance inferred.
+<!-- PHX-MASTER-20261203T11Z-EXACT-HEAD-ROLE-CI-001:MATRIX:END -->
