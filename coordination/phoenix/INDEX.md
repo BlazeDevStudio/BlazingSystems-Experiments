@@ -1,3 +1,15 @@
+<!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:INDEX:START -->
+## UTC06 — 2026-12-03T06:38Z
+
+Master completed a fresh non-truncated recursive tree comparison across main, legacy development and active v0.6, then read exact PR-head blobs for shared aggregate handover paths. Branches are not interchangeable (31/87/78 differing shared path blobs; active v0.6 adds 217 paths vs main and 273 vs legacy). Eight sampled role PR heads contain eight different `PROJECT_HANDOVER.md` blobs; four sampled PRs each contain distinct `CHANGE_LEDGER.md` and `CURRENT_STATE.md` blobs. This is merge-order/provenance risk, not proof of dead code or a canonical winner. No subsystem files changed.
+
+- [UTC06 branch-tree and role handover blob audit](PHX_MASTER_UTC06_20261203_CLEANUP_BRANCH_TREE_AND_ROLE_HANDOVER_BLOB_AUDIT.md)
+- PR #288 remains OPEN / DRAFT / UNMERGED at `e4a75ac73fbd3a2a1325584269213cf33892a135`; 379 changed paths, all Master coordination.
+- #400 exact-head Full remains FAIL at controller parity; focused Poll and synthetic LAB Native pass. CORE/QA/HARDWARE ownership unchanged.
+- COE #26 remains FROZEN / NO STAGING; private registry v11/newer corrections not recovered; cleanup #266 remains open; PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:INDEX:END -->
+
 <!-- PHX-MASTER-20261203T05Z-LIVE-BRANCH-CI-REGISTRY-RECONCILIATION-001:INDEX:START -->
 ## UTC05 — 2026-12-03T05:35Z
 
