@@ -36,3 +36,17 @@ Docs head `84326b445b64bf2ee281e10fd57504dad038cffb`; source/test `ccb9a2665d558
 
 <!-- PHX-MASTER-20261202T22Z-HW400-FULL-PARITY-POSTCHECK-003:MATRIX:END -->
 
+
+
+<!-- PHX-MASTER-20261203T01Z-LIVE-ROLE-CI-RECONCILIATION-001:MATRIX:START -->
+## UTC01 — exact role-head CI and handover recheck
+
+[Full UTC01 report](PHX_MASTER_UTC01_20261203_LIVE_ROLE_HEAD_CI_AND_HANDOVER_RECONCILIATION.md). Master branch/PR #288 head remains `29df51bbd3e6eb541054e3e5ffdbadfad8366c20`; main `6be5d19b743e7bc3e089f674ffc8bcbbe50d6be5`; legacy development `aad3aade72c1156eecba1fed30907c6d0283b2c5`; active v0.6 `2fbd2475e9f54878c316fa7cea2f228386b0e859`. Main is one commit ahead of PR #288 base solely by new root file `promp CallerID` (+943 lines); no existing path/blob/mode changed. No rebase.
+
+Exact-head workflow inventory: CORE #252 build PASS; RENTAL #289 build/native-auth PASS; RENTAL #328 build FAIL while API21/23, native-auth and APK identity pass; PISONET #255 Windows Release PASS (physical COM untested); HARDWARE #254 four focused/build workflows PASS; #283/#383/#395 build FAIL with their recorded focused checks passing; #400 Poll PASS, Native Synthetic PASS / LAB only, Full/build FAIL; QA #290 synthetic Windows Release PASS; QA #292 and RELEASE #291 have no exact-head pull_request runs. Exact SHAs and run URLs are in the linked report.
+
+HARDWARE #400 remains at docs head `169f4981b9435ccaca5be25c1e68254103ead1fd`, source/test `ccb9a2665d55836c151c043ddba38c512fe0720d`; base #398@ `482b48deaeaabcda6b798ea63a2e0ee2e9d2faff`, which equals live PR #398 head. Full #46990152379 failed; Poll #46990152310 passed; Native #46990152443 passed as synthetic LAB only. CORE authenticated register/poll contract and independent QA parity remain prerequisites. No Hardware-owned source changed.
+
+COE main `a6513ab4412b4c014eee2863e45cbe32d06cb243`; PR #26 candidate `b382d233ff06c8791b1028bed3c617cc7b670d12`, OPEN/DRAFT. Manifest remains DRAFT_REVIEW_ONLY; no staging. Requested private Drive registry v11/newer corrections remain NOT_RECOVERED; only older Library snapshots surfaced, not substituted. Cleanup #266 OPEN / 0-of-7. Master tests and Actions NOT RUN / no runs returned. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T01Z-LIVE-ROLE-CI-RECONCILIATION-001:MATRIX:END -->
