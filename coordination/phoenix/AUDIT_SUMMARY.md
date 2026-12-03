@@ -1,3 +1,12 @@
+<!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:SUMMARY:START -->
+## UTC06 — cleanup provenance audit increment
+
+Exact recursive branch trees show main/legacy/v0.6 divergence; exact current role PR heads show multiple distinct aggregate handover blobs. The report records the source refs, blob SHAs, role PR heads and CI links. This advances the cleanup inventory but does not complete canonical/duplicate/dead-code classification. No subsystem source, handover or COE destination changed. COE #26 remains frozen, registry v11 unavailable, and production NO-GO.
+
+[UTC06 report](PHX_MASTER_UTC06_20261203_CLEANUP_BRANCH_TREE_AND_ROLE_HANDOVER_BLOB_AUDIT.md)
+
+<!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:SUMMARY:END -->
+
 <!-- PHX-MASTER-20261203T02Z-CONTROLLER-PARITY-CI-REVALIDATION-001:SUMMARY:START -->
 ## UTC02 — controller parity / exact-head CI revalidation
 
