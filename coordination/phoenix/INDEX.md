@@ -100,3 +100,15 @@ Master re-read the full Master prompt, latest README_FIRST and BLAZE-COMMS/1, br
 - #172 body remains at UTC22 while its latest checkpoint comment is UTC08; this report and one new checkpoint append the UTC09 correction. Cleanup #266 remains open/incomplete. PRODUCTION NO-GO.
 
 <!-- PHX-MASTER-20261203T09Z-EXACT-HEAD-CI-CONTROL-RECONCILIATION-001:INDEX:END -->
+
+<!-- PHX-MASTER-20261203T10Z-EXACT-HEAD-ROLE-CI-BASE-DRIFT-REGISTRY-AUDIT-001:INDEX:START -->
+## UTC10 — exact-head role CI, PR base drift and registry access
+
+- [UTC10 exact-head role CI/base drift/registry audit](PHX_MASTER_UTC10_20261203_EXACT_HEAD_ROLE_CI_BASE_DRIFT_AND_REGISTRY_ACCESS_AUDIT.md)
+- Re-read current default main `6be5d19b`, legacy development `aad3aade`, active v0.6 `2fbd2475`, Master `1ec48765`, COE main `a6513ab4`, and COE #26 `b382d233`.
+- #288 remains OPEN/DRAFT/UNMERGED at `1ec4876554d1b4f0fa58dd55ae35ab5618272b6e`, 383 paths. Its base is one commit behind live main solely due to unrelated root `promp CallerID` (+943 lines); no rebase.
+- Exact current role-head Actions: #252/#254/#255/#289/#290 PASS; #283/#328/#383/#395/#398/#400 Build/Full FAIL despite focused passes; #291/#292 no exact-head pull_request runs. #400 Full fails Controller protocol parity step 14; synthetic Native is LAB ONLY.
+- COE #26 five candidate workflows CANCELLED; route manifest remains DRAFT_REVIEW_ONLY, Master target null, manual Rental copy blocked. Private registry v11/newer corrections NOT_RECOVERED.
+- Automation inventory: Phoenix Master active; no enabled exact-title Blaze Production Continuation found; Blaze Hourly Production Development paused. CORE ownership remains reserved; no takeover.
+- Cleanup #266 remains OPEN/incomplete; Master tests NOT RUN; PRODUCTION NO-GO.
+<!-- PHX-MASTER-20261203T10Z-EXACT-HEAD-ROLE-CI-BASE-DRIFT-REGISTRY-AUDIT-001:INDEX:END -->
