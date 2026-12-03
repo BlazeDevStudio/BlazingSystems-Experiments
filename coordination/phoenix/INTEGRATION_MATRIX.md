@@ -1,3 +1,13 @@
+<!-- PHX-MASTER-20261203T13Z-EXACT-HEAD-CONTROLLER-PARITY-ROLE-CI-001:MATRIX:START -->
+## UTC13 — exact-head controller parity and role CI correction
+
+The current #400 Full failure is explained by the exact source/test blobs, not a firmware authentication acceptance: controllers.sh requires config_revision, while both deny-only sketches contain zero occurrences. The candidate applyRemoteConfig compatibility function calls denyRemoteControl; it does not apply response fields. See the [UTC13 source-grounded report](PHX_MASTER_UTC13_20261203_EXACT_HEAD_CONTROLLER_PARITY_ROLE_CI_AND_REGISTRY_ACCESS_AUDIT.md).
+
+Exact-head role results: #252 Build PASS; #254 four workflows PASS; #255 Windows PASS; #283 Build FAIL / focused quarantine PASS; #289 Build + native-auth PASS; #290 Windows PASS; #291/#292 no exact-head runs; #328 Build FAIL / three focused checks PASS; #383 Build FAIL / synthetic journal + Poll PASS; #395 Build FAIL / Poll PASS; #398 Build FAIL / Poll PASS; #400 Full FAIL / Poll PASS / Native synthetic LAB PASS. Focused checks do not override failed builds. Master Actions/status empty.
+
+CORE owns authenticated producer contract and vectors; QA owns semantic parity tests; HARDWARE owns firmware and Full rerun. No subsystem changes by Master. COE #26 remains FROZEN / NO STAGING; registry v11 NOT_RECOVERED; cleanup #266 incomplete; PRODUCTION NO-GO.
+<!-- PHX-MASTER-20261203T13Z-EXACT-HEAD-CONTROLLER-PARITY-ROLE-CI-001:MATRIX:END -->
+
 <!-- PHX-MASTER-20261203T06Z-CLEANUP-BRANCH-TREE-AND-HANDOVER-BLOB-AUDIT-001:MATRIX:START -->
 ## UTC06 — current source branch identities, role CI and handover collision evidence
 
