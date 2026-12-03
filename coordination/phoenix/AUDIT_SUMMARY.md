@@ -27,3 +27,15 @@ HARDWARE #400 bonded GPIO source/test `ccb9a2665d55836c151c043ddba38c512fe0720d`
 
 <!-- PHX-MASTER-20261202T22Z-HW400-FULL-PARITY-POSTCHECK-003:SUMMARY:END -->
 
+
+
+<!-- PHX-MASTER-20261203T01Z-LIVE-ROLE-CI-RECONCILIATION-001:SUMMARY:START -->
+## UTC01 — live exact-head reconciliation
+
+[Detailed report](PHX_MASTER_UTC01_20261203_LIVE_ROLE_HEAD_CI_AND_HANDOVER_RECONCILIATION.md). Re-read live CONTROL PLANE #172, cleanup #266, Master PR #288, repository AGENTS.md, Master routing manifest, all 12 role PR heads and exact-head pull_request Actions, COE main/#26, and available prompt/protocol handover files. Master #288/branch head remained `29df51bbd3e6eb541054e3e5ffdbadfad8366c20`; no existing work was superseded. Experiments main `6be5d19b...`, development `aad3aade...`, v0.6 `2fbd2475...`; main's sole commit ahead of PR base adds only `promp CallerID` (+943 lines), so no rebase.
+
+The exact-head matrix confirms #400 Full failure at controller parity despite Poll PASS and synthetic Native LAB PASS; CORE's authenticated register/poll contract and independent QA parity remain open. #328, #283, #383 and #395 also retain build failures despite focused passes. #292 and #291 have no exact-head pull_request run. PISONET Windows Release and QA synthetic Windows Release do not establish physical COM acceptance.
+
+COE #26 remains FROZEN / NO STAGING. Master routing remains DRAFT_REVIEW_ONLY. The private Drive v11 registry and newer corrections were not found; older Library snapshots were not substituted. Cleanup #266 remains OPEN / 0-of-7. No Master tests or Actions ran. No subsystem source, destination, financial, secret or hardware changes. PRODUCTION NO-GO.
+
+<!-- PHX-MASTER-20261203T01Z-LIVE-ROLE-CI-RECONCILIATION-001:SUMMARY:END -->
